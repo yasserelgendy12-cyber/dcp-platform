@@ -1834,6 +1834,21 @@ table.v2t td.hc:not(.v2-x):not(.s-fu),table.v2t tr.hr>td.v2-c:not(.s-fu){box-sha
 .vlfs .v2-lg{order:0}.vlfs .v2-lgb{font-size:12px;padding:3px 9px;gap:6px}.vlfs .v2-lgb i{width:13px;height:11px}
 .vlfs-ks{flex:0 0 auto}.vlfs .vlfs-ks .v2-k{flex:0 0 auto;padding:3px 10px;background:#fff}.vlfs .vlfs-ks .v2-k span{font-size:9.5px}.vlfs .vlfs-ks .v2-k b{font-size:15px}.vlfs .vlfs-ks .v2-k em{font-size:10.5px}
 
+/* level labels in full, levels at the edges, rows from the bottom, print set (29-Nov-2026) */
+table.v2t col.v2-lc{width:34px}html[dir=rtl] table.v2t col.v2-lc{width:44px}table.v2t .v2-l{width:auto}
+.vlfs table.v2t col.v2-lc{width:40px}html[dir=rtl] .vlfs table.v2t col.v2-lc{width:52px}
+table.v2t th.v2-spc{background:transparent}table.v2t td.v2-spc{background:transparent}
+.v2-w{display:flex;flex-direction:column;justify-content:flex-end}
+.v2-btn:disabled{opacity:.45;cursor:default}.v2-btn.ps b{margin-inline-start:3px;background:#0E4A55;color:#fff;border-radius:8px;padding:0 5px;font-size:9px;line-height:14px}
+.v2-psl{display:flex;flex-direction:column;gap:5px;max-height:52vh;overflow:auto}
+.v2-psi{display:flex;align-items:center;gap:8px;border:1px solid #E1E7EC;border-radius:8px;padding:6px 8px;font-size:12px}.v2-psi>b{flex:0 0 22px;height:22px;border-radius:50%;background:#0E4A55;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px}.v2-psi>span{flex:1;min-width:0}
+
+.v2-c .v2-in{display:flex;align-items:center;justify-content:center;gap:8px;height:100%;overflow:hidden;white-space:nowrap}
+table.v2t .v2-c .v2-in em{margin:0}table.v2t .v2-c .v2-in small{margin:0}
+.v2-pset{gap:4px}.v2-btn.ps{padding:2px 6px}
+/* print: the layout fills the sheet (rows share the height of the sheet) */
+.rpp .v2-w{display:block}.rpp table.v2t{height:100%}.rpp table.v2t{font-size:calc(var(--fs,9px) * 1.15)}
+
 </style>
 </head>
 <body>
@@ -11289,11 +11304,13 @@ RP.prHead = (pg, el) => { const cut = rpCut(), sch = SCH(), u = pg.upd ? rpUpd()
   return RP.shHead({ t: rpLbl(pg), chip: `${RP.repTitle()}${cut ? ` · ${T('report_no')} <bdi dir="ltr">${h(cut.reportNo || '')}</bdi>` : ''}`,
     meta: [cut && [T('cutoff'), D.fmt(cut.date)], sch && [T('data_date'), D.fmt(sch.dataDate)], u && [LBL('Update', 'التحديث'), `${h(u.lbl)} · ${D.fmt(u.ddp || u.dd)}`]] }); };
 RP.print = async keys => {   // keys: the pages to print in report order (default: the page on screen)
-  if (RP.printing) return; const pgs = [...RP.main(), ...RP.tools().filter(p => p.tool)].filter(p => (keys || [S.ui.rpPage]).includes(p.k));   // a portal tool page (Information Check) prints from its own Print button if (!pgs.length) return toast(LBL('Open a report page to print it.', 'افتح صفحة من التقرير لطباعتها.'), 'bad');
+  if (RP.printing) return; const AP = [...RP.main(), ...RP.tools().filter(p => p.tool)], K = keys || [S.ui.rpPage];
+  // keys = page keys (printed in report order), or sheets {k, pre} (29-Nov-2026: a print set of one page in several states, in the order given – pre() sets the state of that sheet)
+  const set = K.some(x => x && typeof x === 'object'), its = set ? K.map(x => typeof x === 'object' ? x : { k: x }).filter(x => AP.some(p => p.k === x.k)) : AP.filter(p => K.includes(p.k)).map(p => ({ k: p.k })), pgs = its.map(x => AP.find(p => p.k === x.k));   // a portal tool page (Information Check) prints from its own Print button if (!pgs.length) return toast(LBL('Open a report page to print it.', 'افتح صفحة من التقرير لطباعتها.'), 'bad');
   RP.printing = true; RV.popClose(); toast(pgs.length > 1 ? LBL(`Preparing ${pgs.length} pages for printing…`, `جارٍ تجهيز ${pgs.length} صفحة للطباعة…`) : LBL('Preparing the page for printing…', 'جارٍ تجهيز الصفحة للطباعة…'));
   const box = document.createElement('div'); box.id = 'rpPrint'; box.className = 'rps'; box.dir = document.documentElement.dir; box.style.cssText = 'display:block;position:fixed;left:-20000px;top:0'; document.body.appendChild(box);
   try {
-    for (const pg of pgs) {
+    for (let ii = 0; ii < pgs.length; ii++) { const pg = pgs[ii], it = its[ii]; if (it.pre) it.pre();
       const kind = pg.k === 'cover' ? 'cov' : pg.k === 'end' ? 'end' : 'std', sh = document.createElement('section'); sh.className = `rpp lps rps-${kind}`; sh.dataset.pk = pg.k;
       sh.innerHTML = `${kind === 'std' ? RP.prHead(pg) + `<div class="lps-sel" data-psel>${RP.prSel(pg)}</div>` : ''}<div class="lps-b rps-b"><div class="rp-page rps-pg"><div class="pb-main ${kind === 'cov' ? 'pb-bare' : ''}"></div></div></div>${kind === 'cov' ? '' : RP.shFoot()}`;
       box.appendChild(sh); const sl = sh.querySelector('[data-psel]'); if (sl && !sl.textContent.trim()) sl.remove();
@@ -11545,7 +11562,8 @@ RP.P.playout = (el, pg) => {
   const cyC = cfg ? `<div class="v2-g v2-cyb"><button class="v2-btn" data-vlcy title="${LBL('Days per floor for each building – the cycle plan', 'أيام الدور لكل مبنى – خطة الدورة')}">${ic('gear')}<span>${P ? LBL('Days', 'الأيام') : LBL('Set cycle', 'إعداد الدورة')}</span></button>${P ? `<button class="v2-btn rc" data-vlrc title="${LBL('Recycle: rebuild the planned dates of every floor not done yet from the latest actual dates, with the same or new days', 'إعادة الدورة: إعادة بناء تواريخ كل دور لم يُنفذ من آخر التواريخ الفعلية، بنفس المدد أو بمدد جديدة')}">${ic('sync')}<span>${LBL('Recycle', 'إعادة الدورة')}</span></button>` : ''}</div>` : '';
   const FSI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>';
   /* controls (on screen only – the print sheet writes them in its selection line) */
-  const ctl = prt ? '' : `<div class="v2-ctl">${elC}<span class="sp"></span>${bsC}${laC}${cyC}<button class="v2-btn v2-fsb" data-vlfs title="${LBL('Full screen – the layout and its filters on the whole screen (Esc to leave)', 'ملء الشاشة – المخطط وفلاتره على كامل الشاشة (Esc للخروج)')}">${FSI}<span>${LBL('Full screen', 'ملء الشاشة')}</span></button></div>`;
+  const nSet = (S.ui.vlSet || []).length, psC = rpCan('rprint') ? `<div class="v2-g v2-pset"><button class="v2-btn" data-vlpa title="${LBL('Add this view (filters, element, dates, look-ahead) to the print set – then change the filters and add the next view', 'إضافة هذا العرض (الفلاتر، العنصر، التواريخ، الأعمال القادمة) إلى مجموعة الطباعة – ثم غيّر الفلاتر وأضف العرض التالي')}">${ic('plus')}<span>${LBL('Add view', 'إضافة عرض')}</span></button><button class="v2-btn ps" data-vlps ${nSet ? '' : 'disabled'} title="${LBL('Print set – one A4 sheet per view, all in one PDF', 'مجموعة الطباعة – ورقة A4 لكل عرض، كلها في ملف PDF واحد')}" aria-label="${LBL('Print set', 'مجموعة الطباعة')}">${ic('print')}<b dir="ltr">${nSet}</b></button></div>` : '';
+  const ctl = prt ? '' : `<div class="v2-ctl">${elC}<span class="sp"></span>${bsC}${laC}${cyC}${psC}<button class="v2-btn v2-fsb" data-vlfs title="${LBL('Full screen – the layout and its filters on the whole screen (Esc to leave)', 'ملء الشاشة – المخطط وفلاتره على كامل الشاشة (Esc للخروج)')}">${FSI}<span>${LBL('Full screen', 'ملء الشاشة')}</span></button></div>`;
   const ks = [[sdT, `<bdi dir="ltr">${D_fmt(B.sd)}</bdi>`, '', ''],
     [`${vlElName(L.el)} ${LBL('done', 'منفذة')}`, `${fmtN(nDone)}<small>/${fmtN(all.length)}</small>`, fmtPct(all.length ? nDone / all.length : 0, 1), 'dn'],
     ...(laOn ? [[LBL('Look-ahead', 'الأعمال القادمة'), fmtN(nLa), `→ <bdi dir="ltr">${D_fmt(we)}</bdi>`, nLa ? 'la' : '']] : []),
@@ -11567,7 +11585,7 @@ RP.P.playout = (el, pg) => {
     return rpTip(b ? `${b.name} · ${zN(c.z)}` : zN(c.z), rows); };
   const pI = p => L.PH.indexOf(p), hA = (ci, zi) => `${ci != null && ci >= 0 ? ` data-c="${ci}"` : ''}${zi != null ? ` data-z="${zi}"` : ''}`;   // column / phase of a cell (hover shading)
   const td = (c, x, span, ci, zi) => { if (!c) return `<td class="v2-x${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)}></td>`;
-    return `<td class="v2-c s-${c.s}${c.rf ? ' rf' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)} data-vlq="${h(c.k)}" data-tp="${tip(c)}"><em>${c.rf ? LBL('Roof', 'السطح') : /^L/.test(c.lv) ? 'L' + vlLvTxt(c.lv) : vlLvTxt(c.lv)}</em><span dir="ltr">${c.d ? D.fmt(c.d) : '—'}</span>${!c.done && c.started && cols.length <= 8 ? `<small>${fmtN(c.pct, 0)}%</small>` : ''}${!c.done && c.started ? `<i class="v2-pg" style="width:${Math.max(4, Math.min(100, c.pct)).toFixed(0)}%"></i>` : ''}</td>`; };
+    return `<td class="v2-c s-${c.s}${c.rf ? ' rf' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)} data-vlq="${h(c.k)}" data-tp="${tip(c)}"><div class="v2-in"><em>${c.rf ? LBL('Roof', 'السطح') : /^L/.test(c.lv) ? 'L' + vlLvTxt(c.lv) : vlLvTxt(c.lv)}</em><span dir="ltr">${c.d ? D.fmt(c.d) : '—'}</span>${!c.done && c.started && cols.length <= 8 ? `<small dir="ltr">${fmtN(c.pct, 0)}%</small>` : ''}</div>${!c.done && c.started ? `<i class="v2-pg" style="width:${Math.max(4, Math.min(100, c.pct)).toFixed(0)}%"></i>` : ''}</td>`; };
   const cols = L.cols, zE = (x, i) => i > 0 && cols[i - 1].p !== x.p ? ' zs' : '';
   const nRows = L.maxRow + L.sub.length;
   const head1 = L.PH.map((p, i) => `<th class="v2-ph${i ? ' zs' : ''}" colspan="${Math.max(1, p.bs.length)}" data-z="${i}" style="--pc:${p.col}" data-vlf="${h(p.z)}" title="${h(p.name)}">${h(p.name)}</th>`).join('');
@@ -11575,13 +11593,15 @@ RP.P.playout = (el, pg) => {
     const nm = x.b ? x.b.code : vlCode(x.p.name), fl = x.b ? `${x.b.maxN}${x.b.cs.some(c => c.rf) ? '+R' : ''}` : LBL('below GF', 'تحت الأرض'), k = x.b ? x.b.k : x.p.z;
     return `<th class="v2-b${fc(x)}${zE(x, i)}${foc === k ? ' on' : ''}"${hA(i, pI(x.p))} style="--pc:${x.p.col}" data-vlf="${h(k)}" data-tp="${rpTip(x.b ? `${x.b.name} · ${x.p.name}` : x.p.name, [[LBL('Floors', 'الأدوار'), fl], [`${vlElName(L.el)} ${LBL('done', 'منفذة')}`, `${d} / ${t} · ${t ? Math.round(d / t * 100) : 0}%`], [LBL('Days per floor', 'أيام الدور'), L.days[k] ? `${L.days[k]} ${LBL('d', 'ي')}` : '—'], [LBL('Click', 'اضغط'), LBL('focus on it / back to all', 'التركيز عليه / رجوع للكل')]])}"><b>${h(nm)}</b><span dir="ltr">${fl} · ${d}/${t}</span><i class="v2-bp"><i style="width:${t ? (d / t * 100).toFixed(0) : 0}%"></i></i></th>`; }).join('');
   const lvH = (t, cls) => `<th class="v2-l${cls || ''}" scope="row">${t}</th>`;
+  const spc = cols.length <= 6, sp = (th) => spc ? (th ? '<th class="v2-spc"></th>' : '<td class="v2-spc"></td>') : '';   // few buildings: the level columns stay at the edges, the buildings keep a readable width in the middle
   let body = '';
-  for (let r = L.maxRow; r >= 1; r--) body += `<tr>${lvH(r)}${cols.map((x, i) => x.b ? td(x.b.cs.find(c => c.row === r), fc(x) + zE(x, i), 0, i, pI(x.p)) : `<td class="v2-x${fc(x)}${zE(x, i)}"${hA(i, pI(x.p))}></td>`).join('')}${lvH(r, ' e')}</tr>`;
+  for (let r = L.maxRow; r >= 1; r--) body += `<tr>${lvH(r)}${sp()}${cols.map((x, i) => x.b ? td(x.b.cs.find(c => c.row === r), fc(x) + zE(x, i), 0, i, pI(x.p)) : `<td class="v2-x${fc(x)}${zE(x, i)}"${hA(i, pI(x.p))}></td>`).join('')}${sp()}${lvH(r, ' e')}</tr>`;
   L.sub.forEach((lv, j) => { let cells = ''; L.PH.forEach((p, pi) => { const zs = pi && ' zs', ff = foc && p.z !== foc && !p.bs.some(b => b.k === foc) ? ' fdm' : '';
       if (p.zs[lv] || !p.bs.length) cells += td(p.zs[lv], ff + (zs || ''), Math.max(1, p.bs.length) > 1 ? p.bs.length : 0, p.bs.length ? null : cols.findIndex(x => x.p === p), pi);
       else p.bs.forEach((b, bi) => { cells += td(b.sub[lv], (foc && b.k !== foc && p.z !== foc ? ' fdm' : '') + (bi === 0 && zs ? zs : ''), 0, cols.findIndex(x => x.b === b), pi); }); });
-    body += `<tr class="v2-sub${j === 0 ? ' v2-gnd' : ''}">${lvH(vlLvTxt(lv))}${cells}${lvH(vlLvTxt(lv), ' e')}</tr>`; });
-  const tbl = cols.length ? `<table class="v2t${cols.length <= 8 ? ' wide' : ''}" data-rows="${nRows}"${cols.length <= 6 ? ` style="max-width:${60 + cols.length * 250}px"` : ''}><thead><tr><th class="v2-l"></th>${head1}<th class="v2-l e"></th></tr><tr><th class="v2-l">${LBL('Level', 'الدور')}</th>${head2}<th class="v2-l e">${LBL('Level', 'الدور')}</th></tr></thead><tbody>${body}</tbody></table>` : `<div class="empty">${LBL('No floors for this selection.', 'لا توجد أدوار لهذا الاختيار.')}</div>`;
+    body += `<tr class="v2-sub${j === 0 ? ' v2-gnd' : ''}">${lvH(vlLvTxt(lv))}${sp()}${cells}${sp()}${lvH(vlLvTxt(lv), ' e')}</tr>`; });
+  const cg = `<colgroup><col class="v2-lc">${spc ? '<col>' : ''}${cols.map(() => `<col${spc ? ' style="width:250px"' : ''}>`).join('')}${spc ? '<col>' : ''}<col class="v2-lc"></colgroup>`;
+  const tbl = cols.length ? `<table class="v2t${cols.length <= 8 ? ' wide' : ''}${spc ? ' spc' : ''}" data-rows="${nRows}">${cg}<thead><tr><th class="v2-l"></th>${sp(1)}${head1}${sp(1)}<th class="v2-l e"></th></tr><tr><th class="v2-l">${LBL('Level', 'الدور')}</th>${sp(1)}${head2}${sp(1)}<th class="v2-l e">${LBL('Level', 'الدور')}</th></tr></thead><tbody>${body}</tbody></table>` : `<div class="empty">${LBL('No floors for this selection.', 'لا توجد أدوار لهذا الاختيار.')}</div>`;
   const note = B.wbs === 'codes' ? `<span class="v2-nt" title="${LBL('The WBS names are read with the next update XER (Data Collection › Sources & outputs › Read new updates); until then the names come from the P6 activity codes.', 'تُقرأ أسماء WBS مع ملف التحديث القادم (بوابة جمع البيانات › المصادر والمخرجات › قراءة التحديثات الجديدة)؛ وحتى ذلك تُؤخذ الأسماء من أكواد أنشطة P6.')}">${ic('info')}${LBL('names from the activity codes', 'الأسماء من أكواد الأنشطة')}</span>` : '';
   el.innerHTML = `<div class="xs v2">${ctl}<div class="v2-top">${kp}${note}${lg}</div>
     <div class="xc v2-cc" data-v="vl" data-vl="${h(LBL('Vertical progress', 'التقدم الرأسي'))}"><div class="v2-w">${tbl}</div></div></div>`;
@@ -11594,7 +11614,7 @@ RP.P.playout = (el, pg) => {
     app.appendChild(ov); }
   /* rows fill the height of the visual (font follows) */
   const fitIn = (root, big) => { const w = root.querySelector('.v2-w'), t = root.querySelector('table.v2t'); if (!w || !t) return; const H = w.clientHeight || 520; let rh = 12;
-    const set = v => { rh = Math.max(7, Math.min(big ? 44 : 32, Math.floor(v * 10) / 10)); t.style.setProperty('--rh', rh + 'px'); t.style.setProperty('--fs', Math.max(7.4, Math.min(big ? 16 : 13, rh * (rh < 14 ? 0.84 : 0.72))).toFixed(1) + 'px'); };
+    const set = v => { rh = Math.max(7, Math.min(big ? 28 : prt ? 24 : 18, Math.floor(v * 10) / 10)); t.style.setProperty('--rh', rh + 'px'); t.style.setProperty('--fs', Math.max(7.4, Math.min(big || prt ? 16 : 13, rh * (rh < 14 ? 0.84 : 0.74))).toFixed(1) + 'px'); };   // rows not stretched beyond a readable height: the levels start from the bottom
     set((H - 50) / Math.max(1, nRows)); for (let i = 0; i < 7 && t.offsetHeight; i++) { const d = t.offsetHeight - H; if (d <= 0 && d > -Math.max(3, nRows * 0.35)) break; const v = rh - (d + (d > 0 ? 1 : 0)) / Math.max(1, nRows); if (Math.abs(v - rh) < 0.05) { if (d > 0 && rh > 7) set(rh - 0.2); else break; } else set(v); } };
   [[el, false], ...(ov ? [[ov, true]] : [])].forEach(([root, big]) => { const fit = () => fitIn(root, big); fit(); requestAnimationFrame(fit); const vw = root.querySelector('.v2-w'); if (vw && window.ResizeObserver) { let lh = 0; new ResizeObserver(() => { if (vw.clientHeight && Math.abs(vw.clientHeight - lh) > 1) { lh = vw.clientHeight; fit(); } }).observe(vw); } });
   rpTipWire();
@@ -11613,10 +11633,33 @@ RP.P.playout = (el, pg) => {
     const rc = root.querySelector('[data-vlrc]'); if (rc) rc.onclick = () => rpVLplan(L, re, true);
     root.querySelectorAll('[data-vlq]').forEach(c => c.onclick = () => { if (S.ui.rvEdit) return; rpVLcell(L, c.dataset.vlq, re); });
   });
+  const pa = el.querySelector('[data-vlpa]'); if (pa) pa.onclick = () => { vlSetAdd(pg); re(); };
+  const ps = el.querySelector('[data-vlps]'); if (ps) ps.onclick = () => vlSetDialog(pg, re);
   const fb = el.querySelector('[data-vlfs]'); if (fb) fb.onclick = () => { ui.fs = true; const d = document.documentElement; try { if (d.requestFullscreen && !document.fullscreenElement) d.requestFullscreen().catch(() => { }); } catch (e) { } re(); };
   if (ov) { ov.querySelectorAll('[data-sl]').forEach(b => b.onclick = () => RPF.open(b)); const rs = ov.querySelector('[data-rs]'); if (rs) rs.onclick = () => { S.ui.rpF = {}; RP.render(); };
     ov.querySelector('[data-vlfsx]').onclick = () => vlFsExit(); }
 };
+/* print set (29-Nov-2026): the layout in several states – e.g. Phase 01, then Phase 02 … – printed together, one A4 sheet per view, in one PDF */
+function vlSetAdd(pg) { const L = S.ui.vlSet = S.ui.vlSet || []; if (L.length >= 20) return toast(LBL('The print set holds 20 views at most', 'مجموعة الطباعة 20 عرضاً كحد أقصى'), 'bad');
+  L.push({ rpF: clone(S.ui.rpF || {}), vl: Object.assign(clone(S.ui.vl || {}), { fs: false }), sel: RP.prSel(pg) }); toast(`${LBL('Added to the print set', 'أُضيف إلى مجموعة الطباعة')} · ${L.length}`, 'ok'); }
+function vlSetDialog(pg, re) {
+  const draw = (m, close) => { const L = S.ui.vlSet || [];
+    m.querySelector('[data-pl]').innerHTML = L.length ? L.map((x, i) => `<div class="v2-psi"><b dir="ltr">${i + 1}</b><span>${x.sel}</span><button class="btn sm ghost" data-up="${i}" ${i ? '' : 'disabled'} title="${LBL('Up', 'أعلى')}">↑</button><button class="btn sm ghost" data-dn="${i}" ${i < L.length - 1 ? '' : 'disabled'} title="${LBL('Down', 'أسفل')}">↓</button><button class="btn sm ghost" data-rm="${i}" title="${LBL('Remove', 'حذف')}">✕</button></div>`).join('') : `<div class="muted small">${LBL('No view yet – set the filters on the page and press Add view.', 'لا يوجد عرض بعد – اضبط الفلاتر في الصفحة ثم اضغط إضافة عرض.')}</div>`;
+    m.querySelector('[data-pgo]').disabled = !L.length; m.querySelector('[data-pgo] b').textContent = L.length;
+    m.querySelectorAll('[data-up]').forEach(b => b.onclick = () => { const i = +b.dataset.up; [L[i - 1], L[i]] = [L[i], L[i - 1]]; draw(m, close); });
+    m.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { const i = +b.dataset.dn; [L[i + 1], L[i]] = [L[i], L[i + 1]]; draw(m, close); });
+    m.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { L.splice(+b.dataset.rm, 1); draw(m, close); }); };
+  modal({ title: `${LBL('Print set', 'مجموعة الطباعة')} · ${rpLbl(pg)}`, size: 'lg', body: `<div class="muted small" style="margin-bottom:8px">${LBL('One A4 sheet per view, in this order, all in one PDF. To add a view: close this window, change the filters (phase, building, element, dates, look-ahead) and press Add view.', 'ورقة A4 لكل عرض، بهذا الترتيب، كلها في ملف PDF واحد. لإضافة عرض: أغلق النافذة، غيّر الفلاتر (المرحلة، المبنى، العنصر، التواريخ، الأعمال القادمة) ثم اضغط إضافة عرض.')}</div><div class="v2-psl" data-pl></div>`,
+    foot: `<button class="btn" data-pclr>${LBL('Clear the set', 'مسح المجموعة')}</button><button class="btn" data-padd>${ic('plus')}${LBL('Add the view on screen', 'إضافة العرض الحالي')}</button><span class="sp"></span><button class="btn" data-px>${T('cancel')}</button><button class="btn pri" data-pgo>${ic('print')}${LBL('Print', 'طباعة')} <b dir="ltr"></b> ${LBL('sheets', 'ورقة')}</button>`,
+    onMount: (m, close) => { draw(m, close);
+      m.querySelector('[data-px]').onclick = () => { close(); re(); };
+      m.querySelector('[data-pclr]').onclick = () => { S.ui.vlSet = []; draw(m, close); };
+      m.querySelector('[data-padd]').onclick = () => { vlSetAdd(pg); draw(m, close); };
+      m.querySelector('[data-pgo]').onclick = async () => { const L = (S.ui.vlSet || []).slice(); if (!L.length) return; close();
+        const keep = { rpF: S.ui.rpF, vl: S.ui.vl };
+        try { await RP.print(L.map(x => ({ k: 'playout', pre: () => { S.ui.rpF = clone(x.rpF); S.ui.vl = clone(x.vl); } }))); }
+        finally { S.ui.rpF = keep.rpF; S.ui.vl = keep.vl; RP.render(); } }; } });
+}
 /* very light shading of the phase / building column and the level row under the pointer (the colours and the dates stay as they are) */
 function vlShade(t) {
   const clr = () => t.querySelectorAll('.hc,.hr').forEach(x => x.classList.remove('hc', 'hr'));
@@ -12312,7 +12355,7 @@ setInterval(() => { if (S.portal === 'rp') RVIS.beat(); }, 60000);
 
 /* ---------- print permission ---------- */
 const rpNoPrint = () => toast(LBL('Printing is not enabled for your user – ask the portal manager.', 'الطباعة غير مفعّلة لمستخدمك – اطلبها من مدير البوابة.'), 'warn');
-{ const p0 = RP.print; RP.print = async keys => { if (!rpCan('rprint')) return rpNoPrint(); try { RVIS.print(keys || [S.ui.rpPage]); } catch (e) { } return p0(keys); }; }
+{ const p0 = RP.print; RP.print = async keys => { if (!rpCan('rprint')) return rpNoPrint(); try { RVIS.print((keys || [S.ui.rpPage]).map(x => (x && x.k) || x)); } catch (e) { } return p0(keys); }; }
 { const d0 = RP.printDialog; RP.printDialog = () => rpCan('rprint') ? d0() : rpNoPrint(); }
 { const l0 = RP.laPrint; RP.laPrint = async el => { if (!rpCan('rprint')) return rpNoPrint(); try { RVIS.print(['lookahead-sheet']); } catch (e) { } return l0(el); }; }
 

@@ -1848,6 +1848,8 @@ table.v2t .v2-c .v2-in em{margin:0}table.v2t .v2-c .v2-in small{margin:0}
 .v2-pset{gap:4px}.v2-btn.ps{padding:2px 6px}
 /* print: the layout fills the sheet (rows share the height of the sheet) */
 .rpp .v2-w{display:block}.rpp table.v2t{height:100%}.rpp table.v2t{font-size:calc(var(--fs,9px) * 1.15)}
+.v2-plt th small{display:block;font-weight:400;font-size:10px;opacity:.75}.v2-plt td.v2-hi{background:#EAF4F6}.v2-plt thead th.v2-hi{background:#2E7D8F;color:#fff;box-shadow:inset 0 -3px 0 #F2B544}.v2-plt td[data-pt]{white-space:nowrap}
+.v2-plb label{display:inline-flex;align-items:center;gap:4px}.v2-plb label .in{width:64px}.v2-cyb .v2-btn b{font-weight:700}
 
 </style>
 </head>
@@ -11380,8 +11382,11 @@ window.RP = RP;   // the 4D frame calls RP.s4sync
    - Actual date = the actual finish entered by the team (PROG.eff of the report cut-off); a wrongly entered date can be corrected here (db.playout.act),
      the corrected date is the one the cycle is built on.
    - Planned dates (two bases only): the latest update XER (forecast finish of the pour / the element), or the planner's CYCLE: days per floor for each
-     building (calendar days) from the latest actual date. A cycle plan is saved (db.playout.plan[element], revision, date, by) so the delays are measured
+     building (calendar days) from the latest actual date. A cycle plan is saved (db.playout.plan[group], revision, date, by) so the delays are measured
      against it; RECYCLE rebuilds it from the latest actual dates with the same or new days (not before the status date by default).
+     Cycle groups (decision 129): the CONCRETE elements (flag 'c': slabs, columns, walls & cores) share one cycle per floor = the columns and walls of the
+     floor, then its slab (plan.conc: cv = column / wall days, cs = slab days, floor cycle = cv + cs); every other element (blockwork, plastering … and any
+     element added later without the flag) has its own cycle = the days of that element on one floor (plan[element].cy).
    - Three colours: done · due in the look-ahead (green) · delayed (planned date passed, not done); the rest white with the planned date.
    - Status date = the 4D data date (the cut-off when the team entered progress after the P6 data date, else the P6 data date).
    - rpVL(o) returns every floor with its dates and status: the source of the 4D look-ahead later (same cells, same cycle). */
@@ -11469,34 +11474,37 @@ function rpVLbase() {
   return (VLC.key = key, VLC.d = { zones, Z, els, elK, sd, cutDd: hasEnt && X.cut.date > asOf, lbl, eff, wbs: WT ? (S.db.schedule || {}).wbsT ? 'schedule' : (xh.wbs || {}).t ? 'scan' : 'baseline' : 'codes', nAct: E.length });
 }
 const vlElName = k => { const r = VL_EK.find(x => x[0] === k); return r ? LBL(r[2], r[3]) : k; };
-const vlDays = (B, ck, el, cs) => {   // days per floor of a column: the cycle plan, else the saved days, else the baseline cycle of the column (median, 3–30 d)
-  const P = ((S.db.playout || {}).plan || {})[el]; if (P && P.cy && P.cy[ck]) return P.cy[ck]; const s = ((S.db.playout || {}).cyc || {})[ck + '|' + el]; if (s) return s;
+const vlConc = el => !!(VL_EK.find(r => r[0] === el) || [])[4];   // a concrete element: its cycle is the concrete cycle of the floor
+const vlGrp = el => vlConc(el) ? 'conc' : el;                       // cycle group = the key of the plan
+const vlGrpName = (el, sh) => vlConc(el) ? (sh ? LBL('Concrete', 'الخرسانة') : LBL('Concrete – columns + slab', 'الخرسانة – أعمدة + بلاطة')) : vlElName(el);
+/* the cycle plan of an element: the concrete plan for slabs / columns / walls & cores (an older plan saved for one concrete element is read as the concrete
+   plan: its days split 40 % columns / 60 % slab, its dates kept), else the plan of the element */
+function vlPlanOf(el) {
+  const pl = (S.db.playout || {}).plan || {}; if (!vlConc(el)) return pl[el] || null; if (pl.conc) return pl.conc;
+  const ok = ['slab', 'cols', 'cwall'].find(k => pl[k] && pl[k].cy); if (!ok) return null; const o = pl[ok], pre = ok === 'slab' ? 's|' : 'v|', cv = {}, cs = {};
+  Object.keys(o.cy).forEach(k => { const t = Math.max(2, o.cy[k]); cs[k] = Math.max(1, Math.round(t * 0.6)); cv[k] = Math.max(1, t - cs[k]); });
+  const mp = m => { const r = {}; Object.keys(m || {}).forEach(k => r[pre + k] = m[k]); return r; };
+  return { rev: o.rev, at: o.at, by: o.by, sd: o.sd, nb: o.nb, cv, cs, d: mp(o.d), t: mp(o.t), legacy: ok };
+}
+const vlDays = (P, ck, el, cs) => {   // days per floor of a column: the cycle plan, else the saved days, else the baseline cycle of the column (median, 3–30 d)
+  if (P && P.cy && P.cy[ck]) return P.cy[ck]; const s = ((S.db.playout || {}).cyc || {})[ck + '|' + el]; if (s) return s;
   const v = cs.map(c => c.bl).filter(Boolean), d = []; for (let i = 1; i < v.length; i++) { const x = D.diff(v[i], v[i - 1]); if (x > 0 && x < 60) d.push(x); } d.sort((a, b) => a - b); return Math.max(3, Math.min(30, Math.round(d.length ? d[d.length >> 1] : 10)));
 };
-/* the cycle dates of one column (cells bottom → top): done floors keep their actual date; the others = the saved plan date, else the previous date + days
-   (the first open floor of a column without an actual date starts on its update forecast); nb = not before the status date (provisional plan, recycle) */
-function vlChain(cs, days, anc, P, nb, SD) {
-  let prev = anc || null;
-  cs.forEach(c => { if (c.done) { prev = c.act; c.cy = null; return; }
-    let d = P && P.d && P.d[c.k]; c.typed = !!(P && P.t && P.t[c.k] && d);
-    if (!d) { d = prev ? D.add(prev, days) : (c.up || c.bl); if (nb && d && d <= SD) d = D.add(SD, 1); }
-    c.cy = d; prev = d || prev; });
-}
 /* the layout for the current choices: columns, cells with actual / planned dates and their status */
 function rpVL(o) {
   const B = rpVLbase(); if (!B) return null;
   const el = B.elK.includes(o.el) ? o.el : B.elK[0]; if (!el) return { B, el: '', PH: [], sub: [], maxRow: 0, all: [], cols: [] };
-  const sch = SCH(), cfg = S.db.playout || {}, act = cfg.act || {}, P = (cfg.plan || {})[el] || null, SD = B.sd, WE = o.we;
+  const sch = SCH(), cfg = S.db.playout || {}, act = cfg.act || {}, P = vlPlanOf(el), SD = B.sd, WE = o.we;
   const pass = a => !RPF.on() || RPF.pass(sch.byId.get(a.id) || a);
-  const conc = !!(VL_EK.find(r => r[0] === el) || [])[4];
-  const mk = x => { const as = x.acts.filter(pass); if (!as.length) return null;
-    let gov = as; if (conc) { const p = as.filter(a => /pour|casting|placing/i.test(a.name)), c = as.filter(a => /concret/i.test(a.name)); gov = p.length ? p : c.length ? c : as; }
+  const conc = vlConc(el);
+  const mk = (x, e) => { const as = x.acts.filter(pass); if (!as.length) return null;
+    let gov = as; if (vlConc(e)) { const p = as.filter(a => /pour|casting|placing/i.test(a.name)), c = as.filter(a => /concret/i.test(a.name)); gov = p.length ? p : c.length ? c : as; }
     const E = a => B.eff.get(a.id) || { pct: N(a.pct), status: a.status, af: a.af }, done = gov.every(a => E(a).status === 'Completed');
-    const mx = v => v.filter(Boolean).sort().pop() || null, raw = done ? mx(gov.map(a => E(a).af || a.af)) : null, fix = act[x.k + '|' + el];
+    const mx = v => v.filter(Boolean).sort().pop() || null, raw = done ? mx(gov.map(a => E(a).af || a.af)) : null, fix = act[x.k + '|' + e];
     const w = sum(as, a => Math.max(1, N(a.od))), pct = sum(as, a => Math.max(1, N(a.od)) * N(E(a).pct)) / (w || 1);
-    return { k: x.k, z: x.z, b: x.b, lv: x.lv, ids: as.map(a => a.id), names: as.map(a => a.name), gov: gov.map(a => a.id), done, actRaw: raw, act: done ? (fix || raw) : null, fixed: !!(done && fix),
+    return { k: x.k, dk: x.k, el: e, z: x.z, b: x.b, lv: x.lv, ids: as.map(a => a.id), names: as.map(a => a.name), gov: gov.map(a => a.id), done, actRaw: raw, act: done ? (fix || raw) : null, fixed: !!(done && fix),
       up: done ? (fix || raw) : mx(gov.filter(a => E(a).status !== 'Completed').map(a => a.ef || a.pf)), bl: mx(gov.map(a => a.bl ? (a.bl.pf || a.bl.ef) : null)), pct, started: as.some(a => N(E(a).pct) > 0) }; };
-  const M = B.els[el] || {}, cell = k => M[k] ? mk(M[k]) : null;
+  const CM = {}, cellE = (e, k) => { const m = CM[e] = CM[e] || {}; if (!(k in m)) { const x = (B.els[e] || {})[k]; m[k] = x ? mk(x, e) : null; } return m[k]; }, cell = k => cellE(el, k);
   const subAll = new Set(), PH = [];
   B.zones.forEach(z => {
     const zs = {}; [...z.sub].forEach(lv => { const c = cell(z.k + '|' + lv); if (c) { zs[lv] = c; subAll.add(lv); } });
@@ -11507,34 +11515,55 @@ function rpVL(o) {
     if (bs.length || Object.keys(zs).length) PH.push({ z: z.k, name: z.name, col: z.col, zs, bs });
   });
   const sub = [...subAll].sort((a, b) => vlSubOrd(a) - vlSubOrd(b)), subUp = [...sub].reverse();   // rows top → bottom: GF, B1 … raft; chains bottom → top
-  /* cycle: zone chain (raft → GF), then every building (own floors below ground, then level 1 → roof) on the GF of its phase */
-  const nb = !P, days = {};
-  PH.forEach(p => { const zc = subUp.map(lv => p.zs[lv]).filter(Boolean); if (zc.length) { days[p.z] = vlDays(B, p.z, el, zc); vlChain(zc, days[p.z], null, P, nb, SD); }
-    const gf = p.zs.GF || zc[zc.length - 1] || null, base = gf ? (gf.done ? gf.act : gf.cy) : null;
-    p.bs.forEach(b => { const bc = [...subUp.map(lv => b.sub[lv]).filter(Boolean), ...b.cs]; days[b.k] = vlDays(B, b.k, el, bc); const own = b.sub.GF || null; vlChain(bc, days[b.k], own ? null : base, P, nb, SD); }); });
+  /* cycle chains: the zone chain (raft → GF) of every phase, then every building (its own floors below ground, then level 1 → roof) on the GF of its phase.
+     Concrete: one floor = the columns / walls of the floor (previous floor + column days), then its slab (columns + slab days); the slab ends the floor.
+     Other elements: previous floor + the days of the element. Done floors keep their actual date; a saved / typed plan date wins; nb = not before the status date. */
+  const nb = o.nb != null ? !!o.nb : !P, VE = conc ? VL_EK.filter(r => r[4] && r[0] !== 'slab' && B.els[r[0]]).map(r => r[0]) : [], SE = conc ? (B.els.slab ? 'slab' : '') : el, CE = [SE, ...VE].filter(Boolean);
+  const ordUp = lvs => [...lvs.filter(vlBelow).sort((a, b) => vlSubOrd(b) - vlSubOrd(a)), ...lvs.filter(l => !vlBelow(l)).sort((a, b) => (a === 'RF') - (b === 'RF') || vlLvN(a) - vlLvN(b))];
+  const flr = (ck, lv) => ({ k: ck, lv, s: SE ? cellE(SE, ck) : null, v: VE.map(e => cellE(e, ck)).filter(Boolean) }), has = f => f.s || f.v.length;
+  const CH = []; B.zones.forEach(z => {
+    const zf = ordUp([...z.sub]).map(lv => flr(z.k + '|' + lv, lv)).filter(has), zc = zf.length ? { k: z.k, z: z.k, ph: z.name, n: `${z.name} – ${LBL('below ground', 'تحت الأرض')}`, fl: zf } : null; if (zc) CH.push(zc);
+    z.bl.forEach(b => { const bf = ordUp([...b.lvs]).map(lv => flr(b.k + '|' + lv, lv)).filter(has); if (bf.length) CH.push({ k: b.k, z: z.k, b: b.k, ph: z.name, n: b.name, code: b.code, up: bf.some(f => f.lv === 'GF') ? null : zc, fl: bf }); }); });
+  const mx = (a, b) => !a ? b : !b ? a : a > b ? a : b, md = v => { v.sort((a, b) => a - b); return v.length ? v[v.length >> 1] : null; };
+  const days = {}, dv = {}, ds = {}, cc = [], fix = d => nb && d && d <= SD ? D.add(SD, 1) : d;
+  CH.forEach(ch => { const k = ch.k;
+    if (conc) { const sc = ch.fl.map(f => f.s).filter(Boolean), tot = Math.max(2, vlDays(null, k, 'slab', sc.length ? sc : ch.fl.map(f => f.v[0]).filter(Boolean)));
+      const sp = md(ch.fl.filter(f => f.s && f.s.bl && f.v.some(c => c.bl)).map(f => D.diff(f.s.bl, f.v.map(c => c.bl).filter(Boolean).sort().pop())).filter(x => x > 0 && x < tot));
+      const s0 = Math.max(1, Math.min(tot - 1, sp || Math.round(tot * 0.6))); ds[k] = (P && P.cs && P.cs[k]) || s0; dv[k] = (P && P.cv && P.cv[k]) || tot - s0; days[k] = dv[k] + ds[k]; }
+    else days[k] = vlDays(P, k, el, ch.fl.map(f => f.s).filter(Boolean));
+    const one = (c, pre, from, d0) => { c.dk = conc ? pre + c.k : c.k; cc.push(c); if (c.done) { c.cy = null; return c.act; }
+      let d = P && P.d && P.d[c.dk]; c.typed = !!(P && P.t && P.t[c.dk] && d); if (!d) d = fix(from ? D.add(from, d0) : (c.up || c.bl)); c.cy = d; return d; };
+    let prev = ch.up ? ch.up.end : null;
+    ch.fl.forEach(f => { let vr = null; f.v.forEach(c => { vr = mx(vr, one(c, 'v|', prev, dv[k])); });
+      const end = f.s ? (conc && vr ? one(f.s, 's|', vr, ds[k]) : one(f.s, 's|', prev, days[k])) : vr; prev = end || prev; });
+    ch.end = prev; });
   const all = [], basis = o.basis === 'cy' ? 'cy' : 'up';
-  const stat = c => { if (!c) return; c.d = c.done ? c.act : basis === 'cy' ? c.cy : c.up; c.pd = P && P.d ? P.d[c.k] || null : null;
+  const stat = c => { if (!c) return; c.d = c.done ? c.act : basis === 'cy' ? c.cy : c.up; c.pd = P && P.d ? P.d[c.dk] || null : null;
     c.s = c.done ? 'done' : !c.d ? 'fu' : c.d <= SD ? 'od' : c.d <= WE && o.la !== false ? 'la' : 'fu'; c.late = c.s === 'od' ? D.diff(SD, c.d) : 0; all.push(c); };
   PH.forEach(p => { Object.values(p.zs).forEach(stat); p.bs.forEach(b => { Object.values(b.sub).forEach(stat); b.cs.forEach(stat); }); });
   const maxRow = Math.max(0, ...PH.flatMap(p => p.bs.map(b => b.top)));
   const cyc2 = f => { const d = []; PH.forEach(p => p.bs.forEach(b => { const v = b.cs.map(f).filter(Boolean); for (let i = 1; i < v.length; i++) { const x = D.diff(v[i], v[i - 1]); if (x > 0 && x < 90) d.push(x); } })); return d.length ? sum(d, x => x) / d.length : null; };
   const cols = PH.flatMap(p => p.bs.length ? p.bs.map(b => ({ p, b })) : [{ p, b: null }]);
-  const dv = Object.values(days); return { B, el, PH, sub, maxRow, all, cols, SD, WE, basis, P, days, cycA: cyc2(c => c.done ? c.act : null), cycP: dv.length ? sum(dv, x => x) / dv.length : null };
+  const dd = Object.values(days); return { B, el, conc, gk: vlGrp(el), PH, sub, maxRow, all, cols, SD, WE, basis, P, days, dv, ds, CH, cc, cycA: cyc2(c => c.done ? c.act : null), cycP: dd.length ? sum(dd, x => x) / dd.length : null };
 }
-/* a new cycle plan from the latest actual dates (Recycle): days per column, not before the status date, the typed floor dates kept or not */
+/* a new cycle plan from the latest actual dates (Recycle): days per column (concrete: column + slab days), not before the status date, the typed floor dates
+   kept or not; the plan of the group (plan.conc for the concrete elements, plan[element] for the others) */
 function vlMakePlan(el, cy, opt) {
-  const B = rpVLbase(), cfg = clone(S.db.playout || {}); cfg.plan = cfg.plan || {}; const old = cfg.plan[el] || null;
+  const B = rpVLbase(), gk = vlGrp(el), conc = gk === 'conc', cfg = clone(S.db.playout || {}); cfg.plan = cfg.plan || {}; const old = vlPlanOf(el);
   const keep = opt.keep && old && old.t ? { d: {}, t: {} } : null; if (keep) Object.keys(old.t).forEach(k => { if (old.d[k] && old.d[k] > B.sd) { keep.d[k] = old.d[k]; keep.t[k] = 1; } });
-  const pl = { rev: (old ? old.rev || 1 : 0) + (opt.edit ? 0 : 1), at: nowISO(), by: S.user.name, sd: B.sd, nb: opt.nb ? 1 : 0, cy: Object.assign({}, old && opt.edit ? old.cy : {}, cy), d: {}, t: {} };
-  const base = keep || opt.P || null; cfg.plan[el] = Object.assign({}, pl, { d: base ? Object.assign({}, base.d) : {}, t: base ? Object.assign({}, base.t) : {} });
+  const pl = { rev: (old ? old.rev || 1 : 0) + (opt.edit ? 0 : 1), at: nowISO(), by: S.user.name, sd: B.sd, nb: opt.nb ? 1 : 0 };
+  if (conc) { pl.cv = Object.assign({}, old && opt.edit ? old.cv : {}, cy.cv || {}); pl.cs = Object.assign({}, old && opt.edit ? old.cs : {}, cy.cs || {}); }
+  else pl.cy = Object.assign({}, old && opt.edit ? old.cy : {}, cy);
+  const base = keep || opt.P || null; cfg.plan[gk] = Object.assign({}, pl, { d: base ? Object.assign({}, base.d) : {}, t: base ? Object.assign({}, base.t) : {} });
+  const hs = cfg.revs = cfg.revs || {};
+  if (conc && old && old.legacy) { if (!hs.conc && hs[old.legacy]) hs.conc = hs[old.legacy].slice(); ['slab', 'cols', 'cwall'].forEach(k => { delete cfg.plan[k]; delete hs[k]; }); }   // the plan of one concrete element becomes the concrete plan
   const save = S.db.playout; S.db.playout = cfg; const F = S.ui.rpF; S.ui.rpF = {};   // the plan covers the whole project, whatever the slicers
-  try { const L = rpVL({ el, basis: 'cy', we: B.sd }); if (opt.nb) { /* rebuild the open floors from the actuals, not before the status date */
-      L.PH.forEach(p => { const zc = [...L.sub].reverse().map(lv => p.zs[lv]).filter(Boolean); vlChain(zc, pl.cy[p.z] || L.days[p.z], null, base, true, B.sd);
-        const gf = p.zs.GF || zc[zc.length - 1] || null, gb = gf ? (gf.done ? gf.act : gf.cy) : null; p.bs.forEach(b => { const bc = [...[...L.sub].reverse().map(lv => b.sub[lv]).filter(Boolean), ...b.cs]; vlChain(bc, pl.cy[b.k] || L.days[b.k], b.sub.GF ? null : gb, base, true, B.sd); }); }); }
-    const d = {}; L.all.forEach(c => { if (!c.done && c.cy) d[c.k] = c.cy; }); cfg.plan[el].d = d; Object.keys(L.days).forEach(k => { if (!cfg.plan[el].cy[k]) cfg.plan[el].cy[k] = L.days[k]; });
+  try { const L = rpVL({ el, basis: 'cy', we: B.sd, nb: !!opt.nb }), P2 = cfg.plan[gk];
+    const d = {}; L.cc.forEach(c => { if (!c.done && c.cy) d[c.dk] = c.cy; }); P2.d = d;
+    if (conc) Object.keys(L.dv).forEach(k => { if (!P2.cv[k]) P2.cv[k] = L.dv[k]; if (!P2.cs[k]) P2.cs[k] = L.ds[k]; }); else Object.keys(L.days).forEach(k => { if (!P2.cy[k]) P2.cy[k] = L.days[k]; });
   } finally { S.ui.rpF = F; S.db.playout = save; }
-  const hs = cfg.revs = cfg.revs || {}; if (!opt.edit) (hs[el] = hs[el] || []).push({ rev: pl.rev, at: pl.at, by: pl.by, sd: pl.sd, n: Object.keys(cfg.plan[el].d).length }); if ((hs[el] || []).length > 30) hs[el] = hs[el].slice(-30);
-  S.db.playout = stamp(cfg); touch(opt.edit ? 'progress layout cycle date' : 'progress layout recycle', `${vlElName(el)} · Rev ${pl.rev}${opt.note ? ' · ' + opt.note : ''}`); return cfg.plan[el];
+  if (!opt.edit) (hs[gk] = hs[gk] || []).push({ rev: pl.rev, at: pl.at, by: pl.by, sd: pl.sd, n: Object.keys(cfg.plan[gk].d).length }); if ((hs[gk] || []).length > 30) hs[gk] = hs[gk].slice(-30);
+  S.db.playout = stamp(cfg); touch(opt.edit ? 'progress layout cycle date' : 'progress layout recycle', `${vlGrpName(el)} · Rev ${pl.rev}${opt.note ? ' · ' + opt.note : ''}`); return cfg.plan[gk];
 }
 /* page */
 RP.P.playout = (el, pg) => {
@@ -11552,14 +11581,14 @@ RP.P.playout = (el, pg) => {
   const sdT = B.cutDd ? LBL('Cut-off', 'تاريخ القطع') : LBL('Data date', 'تاريخ البيانات');
   const revT = P ? `${LBL('Cycle', 'الدورة')} · Rev ${P.rev || 1}` : LBL('Cycle', 'الدورة');
   const bN = { up: `${LBL('Update', 'التحديث')} · ${h(B.lbl)}`, cy: P ? revT : `${LBL('Cycle', 'الدورة')} <small>${LBL('draft', 'مؤقتة')}</small>` };
-  const bT = { up: `${LBL('Forecast dates of the latest update XER', 'التواريخ المتوقعة في آخر ملف تحديث XER')} (${B.lbl})`, cy: P ? `${LBL('Cycle plan', 'خطة الدورة')} Rev ${P.rev || 1} · ${D.fmt((P.at || '').slice(0, 10))} · ${P.by || ''}` : LBL('Cycle from the latest actual dates – not saved yet (Set cycle)', 'الدورة من آخر التواريخ الفعلية – لم تُحفظ بعد (إعداد الدورة)') };
+  const bT = { up: `${LBL('Forecast dates of the latest update XER', 'التواريخ المتوقعة في آخر ملف تحديث XER')} (${B.lbl})`, cy: P ? `${LBL('Cycle plan', 'خطة الدورة')} · ${vlGrpName(L.el)} · Rev ${P.rev || 1} · ${D.fmt((P.at || '').slice(0, 10))} · ${P.by || ''}` : `${LBL('Cycle from the latest actual dates – not saved yet (Set cycle)', 'الدورة من آخر التواريخ الفعلية – لم تُحفظ بعد (إعداد الدورة)')} · ${vlGrpName(L.el)}` };
   const stN = { done: LBL('Done', 'منفذ'), la: LBL('Look-ahead', 'الأعمال القادمة'), od: LBL('Delayed', 'متأخر'), fu: LBL('Not due yet', 'لم يحن موعده') };
   /* controls (on screen only – the print sheet writes them in its selection line) */
   const elC = `<div class="v2-g v2-els" role="group" aria-label="${LBL('Element', 'العنصر')}"><span class="v2-gl">${LBL('Element', 'العنصر')}</span>${B.elK.map(k => `<button class="v2-e ${ui.el === k ? 'on' : ''}" data-vle="${k}" title="${h(vlElName(k))}"><b aria-hidden="true">${VL_ICON[k] || '▭'}</b><span>${vlElName(k)}</span></button>`).join('')}</div>`;
   const bsC = `<div class="v2-g"><span class="v2-gl">${LBL('Planned dates', 'التواريخ المخططة')}</span><div class="v2-seg">${['up', 'cy'].map(k => `<button class="${ui.basis === k ? 'on' : ''}" data-vlb="${k}" title="${h(bT[k])}">${bN[k]}</button>`).join('')}</div></div>`;
   const laC = `<div class="v2-g v2-lag ${laOn ? '' : 'off'}" role="group" aria-label="${LBL('Look-ahead', 'الأعمال القادمة')}"><button class="v2-sw ${laOn ? 'on' : ''}" data-vlla role="switch" aria-checked="${laOn}" title="${laOn ? LBL('Look-ahead shown – click to remove the look-ahead and its colour from the layout', 'الأعمال القادمة ظاهرة – اضغط لإزالتها ولونها من العرض') : LBL('Look-ahead off – click to show it again', 'الأعمال القادمة مخفية – اضغط لإظهارها')}"><i></i><span>${LBL('Look-ahead', 'الأعمال القادمة')}</span></button>
     <div class="v2-seg">${LA_WIN.map(n => `<button class="${!ui.to && n === ui.w ? 'on' : ''}" data-vlw="${n}" ${laOn ? '' : 'disabled'}>${n} ${LBL('wks', 'أسابيع')}</button>`).join('')}<label class="v2-to ${ui.to ? 'on' : ''}" title="${LBL('Look-ahead until a date', 'الأعمال القادمة حتى تاريخ')}"><span>${LBL('Until', 'حتى')}</span><input type="date" data-vlto value="${we}" min="${D.add(B.sd, 1)}" ${laOn ? '' : 'disabled'}></label></div></div>`;
-  const cyC = cfg ? `<div class="v2-g v2-cyb"><button class="v2-btn" data-vlcy title="${LBL('Days per floor for each building – the cycle plan', 'أيام الدور لكل مبنى – خطة الدورة')}">${ic('gear')}<span>${P ? LBL('Days', 'الأيام') : LBL('Set cycle', 'إعداد الدورة')}</span></button>${P ? `<button class="v2-btn rc" data-vlrc title="${LBL('Recycle: rebuild the planned dates of every floor not done yet from the latest actual dates, with the same or new days', 'إعادة الدورة: إعادة بناء تواريخ كل دور لم يُنفذ من آخر التواريخ الفعلية، بنفس المدد أو بمدد جديدة')}">${ic('sync')}<span>${LBL('Recycle', 'إعادة الدورة')}</span></button>` : ''}</div>` : '';
+  const cyC = cfg ? `<div class="v2-g v2-cyb"><button class="v2-btn" data-vlcy title="${L.conc ? LBL('Concrete cycle of each building: columns & walls days + slab days of one floor – the same plan for Slabs, Columns and Walls & cores', 'دورة الخرسانة لكل مبنى: أيام الأعمدة والحوائط + أيام البلاطة للدور الواحد – خطة واحدة للبلاطات والأعمدة والحوائط والأنوية') : `${LBL('Days of', 'أيام')} ${vlElName(L.el)} ${LBL('on one floor for each building – its own cycle plan', 'في الدور الواحد لكل مبنى – خطة دورة خاصة به')}`}">${ic('gear')}<span>${P ? LBL('Cycle', 'الدورة') : LBL('Set cycle', 'إعداد الدورة')} · <b>${vlGrpName(L.el, 1)}</b></span></button>${P ? `<button class="v2-btn rc" data-vlrc title="${LBL('Recycle: rebuild the planned dates of every floor not done yet from the latest actual dates, with the same or new days', 'إعادة الدورة: إعادة بناء تواريخ كل دور لم يُنفذ من آخر التواريخ الفعلية، بنفس المدد أو بمدد جديدة')}">${ic('sync')}<span>${LBL('Recycle', 'إعادة الدورة')}</span></button>` : ''}</div>` : '';
   const FSI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>';
   /* controls (on screen only – the print sheet writes them in its selection line) */
   const nSet = (S.ui.vlSet || []).length, psC = rpCan('rprint') ? `<div class="v2-g v2-pset"><button class="v2-btn" data-vlpa title="${LBL('Add this view (filters, element, dates, look-ahead) to the print set – then change the filters and add the next view', 'إضافة هذا العرض (الفلاتر، العنصر، التواريخ، الأعمال القادمة) إلى مجموعة الطباعة – ثم غيّر الفلاتر وأضف العرض التالي')}">${ic('plus')}<span>${LBL('Add view', 'إضافة عرض')}</span></button><button class="v2-btn ps" data-vlps ${nSet ? '' : 'disabled'} title="${LBL('Print set – one A4 sheet per view, all in one PDF', 'مجموعة الطباعة – ورقة A4 لكل عرض، كلها في ملف PDF واحد')}" aria-label="${LBL('Print set', 'مجموعة الطباعة')}">${ic('print')}<b dir="ltr">${nSet}</b></button></div>` : '';
@@ -11681,56 +11710,69 @@ function rpVLcell(L, q, re) {
   const c = L.all.find(x => x.k === q); if (!c) return; const can = rpCan('rcfg'), B = L.B, key = q + '|' + L.el, P = L.P;
   const zN = ((L.PH.find(p => p.z === c.z) || {}).name) || c.z, b = c.b ? L.PH.flatMap(p => p.bs).find(x => x.k === c.b) : null;
   const row = (k, v) => `<div class="vl-dr"><span>${k}</span><b dir="ltr">${v}</b></div>`;
+  const ch = L.CH.find(x => x.fl.some(f => f.s === c || f.v.includes(c))), ck = ch ? ch.k : '', d_ = LBL('d', 'ي');
+  const cyR = !ck ? '' : L.conc ? row(LBL('Concrete cycle of the floor', 'دورة الخرسانة للدور'), `${LBL('columns', 'أعمدة')} ${L.dv[ck]} + ${LBL('slab', 'بلاطة')} ${L.ds[ck]} = ${L.days[ck]} ${d_}`) : row(`${LBL('Cycle', 'الدورة')} · ${vlElName(L.el)}`, `${L.days[ck]} ${d_} / ${LBL('floor', 'دور')}`);
   const body = `<div class="vl-dd">${row(LBL('Element', 'العنصر'), vlElName(L.el))}${c.done ? row(LBL('Actual finish', 'تاريخ التنفيذ الفعلي'), D_fmt(c.act) + (c.fixed ? ' ✎' : '')) + (c.fixed ? row(LBL('Entered by the team', 'المسجل من الفريق'), D_fmt(c.actRaw)) : '') : row(LBL('Progress recorded', 'نسبة الإنجاز المسجلة'), fmtN(c.pct, 0) + '%')}
-      ${row(`${LBL('Latest update', 'آخر تحديث')} ${B.lbl}`, D_fmt(c.done ? c.up : c.up))}${!c.done ? row(P ? `${LBL('Cycle plan', 'خطة الدورة')} Rev ${P.rev || 1}` : LBL('Cycle (not saved)', 'الدورة (غير محفوظة)'), D_fmt(c.cy) + (c.typed ? ' ✎' : '')) : c.pd ? row(LBL('Cycle plan date', 'تاريخ خطة الدورة'), D_fmt(c.pd)) : ''}${row(LBL('Baseline', 'الأساسي'), D_fmt(c.bl))}
+      ${row(`${LBL('Latest update', 'آخر تحديث')} ${B.lbl}`, D_fmt(c.done ? c.up : c.up))}${!c.done ? row(P ? `${LBL('Cycle plan', 'خطة الدورة')} Rev ${P.rev || 1}` : LBL('Cycle (not saved)', 'الدورة (غير محفوظة)'), D_fmt(c.cy) + (c.typed ? ' ✎' : '')) : c.pd ? row(LBL('Cycle plan date', 'تاريخ خطة الدورة'), D_fmt(c.pd)) : ''}${row(LBL('Baseline', 'الأساسي'), D_fmt(c.bl))}${cyR}
       <div class="vl-da">${c.ids.map((id, i) => `<div class="${c.gov.includes(id) ? 'gv' : ''}"><code>${h(id)}</code> <span dir="auto">${h(c.names[i])}</span></div>`).join('')}</div>
       ${can ? (c.done ? `<label class="f" style="margin-top:10px">${LBL('Correct the actual date (when the team entered it wrongly) – the cycle builds on this date', 'تصحيح التاريخ الفعلي (إذا سُجل بالخطأ) – تُبنى الدورة على هذا التاريخ')}<input class="in" type="date" data-vld value="${c.act || ''}" max="${B.sd}"></label>`
-        : `<label class="f" style="margin-top:10px">${LBL('Cycle date of this floor – the floors above follow it (saved in the cycle plan)', 'تاريخ هذا الدور في الدورة – الأدوار التي فوقه تتبعه (يُحفظ في خطة الدورة)')}<input class="in" type="date" data-vld value="${c.cy || ''}"></label>`) : ''}</div>`;
+        : `<label class="f" style="margin-top:10px">${L.conc ? LBL('Cycle date of this floor – the concrete above follows it (saved in the concrete cycle plan)', 'تاريخ هذا الدور في الدورة – خرسانة الأدوار التي فوقه تتبعه (يُحفظ في خطة دورة الخرسانة)') : LBL('Cycle date of this floor – the floors above follow it (saved in the cycle plan)', 'تاريخ هذا الدور في الدورة – الأدوار التي فوقه تتبعه (يُحفظ في خطة الدورة)')}<input class="in" type="date" data-vld value="${c.cy || ''}"></label>`) : ''}</div>`;
   modal({ title: `${h(b ? b.name : zN)} · ${vlLvTxt(c.lv, 1)}${b ? ` <small class="muted">${h(zN)}</small>` : ''}`, size: 'sm', body,
     foot: can ? `${c.done && c.fixed ? `<button class="btn" data-vlc>${LBL('Back to the entered date', 'الرجوع للتاريخ المسجل')}</button>` : !c.done && c.typed ? `<button class="btn" data-vlc>${LBL('Clear typed date', 'مسح التاريخ المكتوب')}</button>` : ''}<span class="sp"></span><button class="btn pri" data-vls2>${T('save')}</button>` : '',
     onMount: (m, close) => {
       const sv = v => { if (c.done) { const o = clone(S.db.playout || {}); o.act = o.act || {}; if (v && v !== c.actRaw) o.act[key] = v; else delete o.act[key]; S.db.playout = stamp(o); touch('progress layout actual date', `${q} ${L.el}: ${v || '—'} (${LBL('entered', 'المسجل')} ${c.actRaw || '—'})`); }
         else { const o = P ? { d: Object.assign({}, P.d), t: Object.assign({}, P.t || {}) } : { d: {}, t: {} };
-          const col = L.cols.find(x => x.b ? x.b.k === c.b : x.p.z === c.z), cs = col ? (col.b ? [...Object.values(col.b.sub), ...col.b.cs] : Object.values(col.p.zs)) : [], up = cs.filter(x => !x.done && x !== c && (c.lv === 'RF' || vlLvN(x.lv) > vlLvN(c.lv) || (vlBelow(c.lv) && !vlBelow(x.lv)) || (vlBelow(c.lv) && vlBelow(x.lv) && vlSubOrd(x.lv) < vlSubOrd(c.lv))));
-          up.forEach(x => { if (!o.t[x.k]) delete o.d[x.k]; }); if (v) { o.d[q] = v; o.t[q] = 1; } else { delete o.d[q]; delete o.t[q]; }
+          const ch = L.CH.find(x => x.fl.some(f => f.s === c || f.v.includes(c))), fi = ch ? ch.fl.findIndex(f => f.s === c || f.v.includes(c)) : -1;   // the floors above follow (and the slab of this floor after its columns)
+          if (ch) { const fr = (f, xs) => xs.filter(Boolean).forEach(x => { if (!x.done && x !== c && !o.t[x.dk]) delete o.d[x.dk]; }); ch.fl.slice(fi + 1).forEach(f => fr(f, [f.s, ...f.v])); if (ch.fl[fi].s !== c) fr(ch.fl[fi], [ch.fl[fi].s]); }
+          if (v) { o.d[c.dk] = v; o.t[c.dk] = 1; } else { delete o.d[c.dk]; delete o.t[c.dk]; }
           vlMakePlan(L.el, {}, { edit: !!P, nb: !P, P: o, note: `${q}: ${v || '—'}` }); S.ui.vl.basis = 'cy'; }
         close(); re(); };
       const s = m.querySelector('[data-vls2]'); if (s) s.onclick = () => { const v = m.querySelector('[data-vld]').value; if (!v) return toast(LBL('Choose a date', 'اختر تاريخاً'), 'bad'); if (c.done && v > B.sd) return toast(LBL('The actual date cannot be after the status date', 'لا يمكن أن يكون التاريخ الفعلي بعد تاريخ الحالة'), 'bad'); sv(v); };
       const cl = m.querySelector('[data-vlc]'); if (cl) cl.onclick = () => sv(''); } });
 }
-/* the cycle plan: days per floor of every building / phase, Recycle from the latest actual dates (same or new days), revisions */
+/* the cycle plan of the element's group: concrete (column & wall days + slab days of one floor, one plan for slabs / columns / walls & cores) or the element
+   alone (its days on one floor); Recycle from the latest actual dates (same or new days), revisions */
 function rpVLplan(L, re, recyc) {
-  const B = L.B, el = L.el, P = L.P, revs = (((S.db.playout || {}).revs || {})[el] || []).slice().reverse();
-  const rows = L.PH.flatMap(p => [...(Object.keys(p.zs).length ? [{ k: p.z, n: `${p.name} – ${LBL('below ground', 'تحت الأرض')}`, ph: p.name, cs: [...L.sub].reverse().map(lv => p.zs[lv]).filter(Boolean) }] : []),
-    ...p.bs.map(b => ({ k: b.k, n: b.name, code: b.code, ph: p.name, cs: [...[...L.sub].reverse().map(lv => b.sub[lv]).filter(Boolean), ...b.cs] }))]);
-  const last = r => { const d = r.cs.filter(c => c.done).pop(); return d ? `${vlLvTxt(d.lv)} · ${D.fmt(d.act)}` : '—'; }, nxt = r => r.cs.find(c => !c.done);
-  const typed = P && P.t && Object.keys(P.t).length;
-  modal({ title: `${recyc ? LBL('Recycle', 'إعادة الدورة') : LBL('Cycle plan', 'خطة الدورة')} · ${vlElName(el)}`, size: 'lg', body: `<div class="v2-pl">
+  const B = L.B, el = L.el, gk = L.gk, conc = L.conc, P = L.P, revs = (((S.db.playout || {}).revs || {})[gk] || []).slice().reverse(), d_ = LBL('d', 'ي');
+  const end = f => f.s || f.v[0], dn = f => f.s ? f.s.done : f.v.every(c => c.done), fa = f => f.s && f.s.done ? f.s.act : f.v.map(c => c.act).filter(Boolean).sort().pop();
+  const rows = L.CH.map(ch => ({ k: ch.k, n: ch.n, code: ch.code || '', ph: ch.ph, fl: ch.fl }));
+  const last = r => { const f = r.fl.filter(dn).pop(); return f ? `${vlLvTxt(f.lv)} · ${D.fmt(fa(f))}` : '—'; }, nxt = r => r.fl.find(f => !dn(f));
+  const typed = P && P.t && Object.keys(P.t).length, hiV = conc && el !== 'slab', hiS = conc && el === 'slab';
+  const inp = (a, k, v) => `<input class="in" type="number" min="1" max="90" step="1" ${a}="${h(k)}" value="${v || ''}">`;
+  const hd = conc ? `<th class="${hiV ? 'v2-hi' : ''}">${LBL('Columns & walls', 'الأعمدة والحوائط')}<small>${LBL('days', 'أيام')}</small></th><th class="${hiS ? 'v2-hi' : ''}">${LBL('Slab', 'البلاطة')}<small>${LBL('days', 'أيام')}</small></th><th>${LBL('Floor cycle', 'دورة الدور')}</th>` : `<th class="v2-hi">${vlElName(el)}<small>${LBL('days / floor', 'أيام / دور')}</small></th>`;
+  const dc = r => conc ? `<td class="${hiV ? 'v2-hi' : ''}">${inp('data-pv', r.k, L.dv[r.k])}</td><td class="${hiS ? 'v2-hi' : ''}">${inp('data-ps', r.k, L.ds[r.k])}</td><td data-pt dir="ltr"><b>${L.days[r.k] || '—'}</b> ${d_}</td>` : `<td class="v2-hi">${inp('data-pk', r.k, L.days[r.k])}</td>`;
+  const intro = conc ? LBL('One concrete cycle per floor: the columns and walls of the floor, then its slab – floor cycle = columns + slab days. The same plan gives the dates of Slabs, Columns and Walls & cores; Blockwork and the other works have their own cycle.', 'دورة خرسانة واحدة لكل دور: أعمدة وحوائط الدور ثم بلاطته – دورة الدور = أيام الأعمدة + أيام البلاطة. نفس الخطة تعطي تواريخ البلاطات والأعمدة والحوائط والأنوية؛ والبلوك وباقي الأعمال لكل منها دورته الخاصة.')
+    : `${LBL('Calendar days of', 'أيام تقويمية لأعمال')} <b>${vlElName(el)}</b> ${LBL('on one floor – its own cycle, apart from the concrete cycle.', 'في الدور الواحد – دورة خاصة بها منفصلة عن دورة الخرسانة.')}`;
+  const all1 = conc ? `<label>${LBL('Columns', 'الأعمدة')} <input class="in" type="number" min="1" max="90" data-pallv placeholder="—"></label><label>${LBL('Slab', 'البلاطة')} <input class="in" type="number" min="1" max="90" data-palls placeholder="—"></label>` : `<label>${LBL('Same days for all', 'نفس الأيام للكل')} <input class="in" type="number" min="1" max="90" data-pall placeholder="—"></label>`;
+  modal({ title: `${recyc ? LBL('Recycle', 'إعادة الدورة') : LBL('Cycle plan', 'خطة الدورة')} · ${vlGrpName(el)}`, size: 'lg', body: `<div class="v2-pl">
       <div class="v2-pls">${P ? `<span class="chip">${LBL('Current', 'الحالية')}: <b>Rev ${P.rev || 1}</b> · <bdi dir="ltr">${D.fmt((P.at || '').slice(0, 10))}</bdi> · ${h(P.by || '')}</span>` : `<span class="chip warn">${LBL('No cycle plan saved yet – the cycle shown is provisional', 'لم تُحفظ خطة دورة بعد – الدورة المعروضة مؤقتة')}</span>`}
-        <span class="muted small">${LBL('Calendar days between two floors of', 'أيام تقويمية بين دورين من')} <b>${vlElName(el)}</b>. ${recyc || P ? LBL('Recycle rebuilds the planned date of every floor not done yet from the latest actual date of each building – keep the days or change them.', 'إعادة الدورة تبني التاريخ المخطط لكل دور لم يُنفذ من آخر تاريخ فعلي لكل مبنى – بنفس الأيام أو بأيام جديدة.') : LBL('Saving fixes the planned date of every floor not done yet; the delays are then measured against it until the next Recycle.', 'الحفظ يثبت التاريخ المخطط لكل دور لم يُنفذ؛ وتُقاس التأخيرات عليه حتى إعادة الدورة التالية.')}</span></div>
-      <div class="v2-plb"><label>${LBL('Same days for all', 'نفس الأيام للكل')} <input class="in" type="number" min="1" max="90" data-pall placeholder="—"></label><button class="btn sm" data-papp>${LBL('Apply', 'تطبيق')}</button><span class="sp"></span>
+        <span class="muted small">${intro} ${recyc || P ? LBL('Recycle rebuilds the planned date of every floor not done yet from the latest actual date of each building – keep the days or change them.', 'إعادة الدورة تبني التاريخ المخطط لكل دور لم يُنفذ من آخر تاريخ فعلي لكل مبنى – بنفس الأيام أو بأيام جديدة.') : LBL('Saving fixes the planned date of every floor not done yet; the delays are then measured against it until the next Recycle.', 'الحفظ يثبت التاريخ المخطط لكل دور لم يُنفذ؛ وتُقاس التأخيرات عليه حتى إعادة الدورة التالية.')}</span></div>
+      <div class="v2-plb">${all1}<button class="btn sm" data-papp>${LBL('Apply to all', 'تطبيق على الكل')}</button><span class="sp"></span>
         <label class="ck"><input type="checkbox" data-pnb checked> ${LBL('Next floor not before', 'الدور التالي ليس قبل')} <bdi dir="ltr">${D.fmt(D.add(B.sd, 1))}</bdi></label>${typed ? `<label class="ck"><input type="checkbox" data-pkt checked> ${LBL('Keep the dates typed for single floors', 'الإبقاء على التواريخ المكتوبة لأدوار منفردة')}</label>` : ''}</div>
-      <div class="v2-plt"><table class="t"><thead><tr><th>${LBL('Phase', 'المرحلة')}</th><th>${LBL('Building', 'المبنى')}</th><th>${LBL('Last done', 'آخر دور منفذ')}</th><th>${LBL('Open floors', 'أدوار متبقية')}</th><th>${LBL('Days / floor', 'أيام / دور')}</th><th>${LBL('Next floor', 'الدور التالي')}</th><th>${LBL('Last floor', 'آخر دور')}</th></tr></thead>
-        <tbody>${rows.map(r => { const n = nxt(r); return `<tr data-pr="${h(r.k)}"><td>${h(r.ph)}</td><td><b>${h(r.code || '')}</b> ${h(r.n)}</td><td dir="ltr">${last(r)}</td><td>${fmtN(r.cs.filter(c => !c.done).length)}</td><td><input class="in" type="number" min="1" max="90" step="1" data-pk="${h(r.k)}" value="${L.days[r.k] || ''}"></td><td dir="ltr" data-pn>${n ? `${vlLvTxt(n.lv)} · ${D_fmt(n.cy)}` : '—'}</td><td dir="ltr" data-pe>${D_fmt((r.cs.filter(c => !c.done).pop() || {}).cy)}</td></tr>`; }).join('')}</tbody></table></div>
+      <div class="v2-plt"><table class="t${conc ? ' v2-plc' : ''}"><thead><tr><th>${LBL('Phase', 'المرحلة')}</th><th>${LBL('Building', 'المبنى')}</th><th>${LBL('Last done', 'آخر دور منفذ')}</th><th>${LBL('Open floors', 'أدوار متبقية')}</th>${hd}<th>${LBL('Next floor', 'الدور التالي')}</th><th>${LBL('Last floor', 'آخر دور')}</th></tr></thead>
+        <tbody>${rows.map(r => { const n = nxt(r), op = r.fl.filter(f => !dn(f)); return `<tr data-pr="${h(r.k)}"><td>${h(r.ph)}</td><td><b>${h(r.code)}</b> ${h(r.n)}</td><td dir="ltr">${last(r)}</td><td>${fmtN(op.length)}</td>${dc(r)}<td dir="ltr" data-pn>${n ? `${vlLvTxt(n.lv)} · ${D_fmt(end(n).cy || end(n).act)}` : '—'}</td><td dir="ltr" data-pe>${D_fmt(op.length ? end(op[op.length - 1]).cy : null)}</td></tr>`; }).join('')}</tbody></table></div>
       ${revs.length ? `<div class="v2-plh"><b>${LBL('Revisions', 'المراجعات')}</b>${revs.slice(0, 6).map(v => `<span>Rev ${v.rev} · <bdi dir="ltr">${D.fmt((v.at || '').slice(0, 10))}</bdi> · ${h(v.by || '')} · ${LBL('status', 'الحالة')} <bdi dir="ltr">${D.fmt(v.sd)}</bdi></span>`).join('')}</div>` : ''}</div>`,
     foot: `${P ? `<button class="btn danger" data-pclr>${LBL('Delete the cycle plan', 'حذف خطة الدورة')}</button>` : ''}<span class="sp"></span><button class="btn" data-pcx>${T('cancel')}</button><button class="btn pri" data-psv>${ic('sync')}${P ? `${LBL('Recycle', 'إعادة الدورة')} → Rev ${(P.rev || 1) + 1}` : LBL('Save cycle plan (Rev 1)', 'حفظ خطة الدورة (Rev 1)')}</button>`,
     onMount: (m, close) => {
-      const cy = () => { const o = {}; m.querySelectorAll('[data-pk]').forEach(i => { const v = Math.round(+i.value); if (v >= 1 && v <= 90) o[i.dataset.pk] = v; }); return o; };
-      const prev = () => { const d = cy(), nb = m.querySelector('[data-pnb]').checked; rows.forEach(r => { const t = m.querySelector(`tr[data-pr="${CSS.escape(r.k)}"]`); if (!t || !d[r.k]) return; let p = (r.cs.filter(c => c.done).pop() || {}).act || null, n = null, e = null;
-          r.cs.filter(c => !c.done).forEach((c, i) => { let x = p ? D.add(p, d[r.k]) : (c.up || c.bl); if (nb && x && x <= B.sd) x = D.add(B.sd, 1); if (!i) n = [c, x]; e = x; p = x; });
+      const rd = a => { const o = {}; m.querySelectorAll(`[${a}]`).forEach(i => { const v = Math.round(+i.value); if (v >= 1 && v <= 90) o[i.getAttribute(a)] = v; }); return o; };
+      const cy = () => conc ? { cv: rd('data-pv'), cs: rd('data-ps') } : rd('data-pk'), tot = (d, k) => conc ? (d.cv[k] && d.cs[k] ? d.cv[k] + d.cs[k] : 0) : d[k] || 0;
+      const prev = () => { const d = cy(), nb = m.querySelector('[data-pnb]').checked; rows.forEach(r => { const t = m.querySelector(`tr[data-pr="${CSS.escape(r.k)}"]`), n0 = tot(d, r.k); if (!t) return; if (conc) t.querySelector('[data-pt]').innerHTML = `<b>${n0 || '—'}</b> ${d_}`; if (!n0) return;
+          let p = fa(r.fl.filter(dn).pop() || { v: [] }) || null, n = null, e = null;
+          r.fl.filter(f => !dn(f)).forEach((f, i) => { let x = p ? D.add(p, n0) : (end(f).up || end(f).bl); if (nb && x && x <= B.sd) x = D.add(B.sd, 1); if (!i) n = [f, x]; e = x; p = x; });
           t.querySelector('[data-pn]').textContent = n ? `${vlLvTxt(n[0].lv)} · ${D.fmt(n[1])}` : '—'; t.querySelector('[data-pe]').textContent = e ? D.fmt(e) : '—'; }); };
-      m.querySelectorAll('[data-pk]').forEach(i => i.oninput = prev); m.querySelector('[data-pnb]').onchange = prev;
-      m.querySelector('[data-papp]').onclick = () => { const v = Math.round(+m.querySelector('[data-pall]').value); if (!(v >= 1 && v <= 90)) return toast(LBL('Days: 1 to 90', 'الأيام: من 1 إلى 90'), 'bad'); m.querySelectorAll('[data-pk]').forEach(i => i.value = v); prev(); };
+      m.querySelectorAll('[data-pk],[data-pv],[data-ps]').forEach(i => i.oninput = prev); m.querySelector('[data-pnb]').onchange = prev;
+      m.querySelector('[data-papp]').onclick = () => { const set = (a, b) => { const v = Math.round(+m.querySelector(`[${a}]`).value); if (!m.querySelector(`[${a}]`).value) return true; if (!(v >= 1 && v <= 90)) return false; m.querySelectorAll(`[${b}]`).forEach(i => i.value = v); return true; };
+        if (!(conc ? set('data-pallv', 'data-pv') && set('data-palls', 'data-ps') : set('data-pall', 'data-pk'))) return toast(LBL('Days: 1 to 90', 'الأيام: من 1 إلى 90'), 'bad'); prev(); };
       m.querySelector('[data-pcx]').onclick = close;
-      m.querySelector('[data-psv]').onclick = () => { const kt = m.querySelector('[data-pkt]'); const p = vlMakePlan(el, cy(), { nb: m.querySelector('[data-pnb]').checked, keep: kt ? kt.checked : false }); S.ui.vl.basis = 'cy'; close(); toast(`${LBL('Cycle plan saved', 'تم حفظ خطة الدورة')} · Rev ${p.rev}`, 'ok'); re(); };
-      const cl = m.querySelector('[data-pclr]'); if (cl) cl.onclick = async () => { if (!(await confirmBox(LBL('Delete the cycle plan of this element? The cycle goes back to provisional (from the latest actual dates).', 'حذف خطة الدورة لهذا العنصر؟ تعود الدورة مؤقتة (من آخر التواريخ الفعلية).'), LBL('Delete', 'حذف'), true))) return;
-        const o = clone(S.db.playout || {}); if (o.plan) delete o.plan[el]; S.db.playout = stamp(o); touch('progress layout cycle deleted', vlElName(el)); close(); re(); };
+      m.querySelector('[data-psv]').onclick = () => { const kt = m.querySelector('[data-pkt]'); const p = vlMakePlan(el, cy(), { nb: m.querySelector('[data-pnb]').checked, keep: kt ? kt.checked : false }); S.ui.vl.basis = 'cy'; close(); toast(`${LBL('Cycle plan saved', 'تم حفظ خطة الدورة')} · ${vlGrpName(el, 1)} · Rev ${p.rev}`, 'ok'); re(); };
+      const cl = m.querySelector('[data-pclr]'); if (cl) cl.onclick = async () => { if (!(await confirmBox(conc ? LBL('Delete the concrete cycle plan (slabs, columns, walls & cores)? The cycle goes back to provisional (from the latest actual dates).', 'حذف خطة دورة الخرسانة (البلاطات والأعمدة والحوائط والأنوية)؟ تعود الدورة مؤقتة (من آخر التواريخ الفعلية).') : LBL('Delete the cycle plan of this element? The cycle goes back to provisional (from the latest actual dates).', 'حذف خطة الدورة لهذا العنصر؟ تعود الدورة مؤقتة (من آخر التواريخ الفعلية).'), LBL('Delete', 'حذف'), true))) return;
+        const o = clone(S.db.playout || {}); if (o.plan) { delete o.plan[gk]; if (conc) ['slab', 'cols', 'cwall'].forEach(k => delete o.plan[k]); } S.db.playout = stamp(o); touch('progress layout cycle deleted', vlGrpName(el)); close(); re(); };
     } });
 }
 /* print selection line of the page */
 { const ps0 = RP.prSel; RP.prSel = (pg, el) => { const s = ps0(pg, el); if (pg.k !== 'playout') return s; const ui = S.ui.vl || {}, B = rpVLbase(); if (!B) return s;
-  const we = ui.to && ui.to > B.sd ? ui.to : D.add(B.sd, (ui.w || 3) * 7), P = ((S.db.playout || {}).plan || {})[ui.el];
-  const bN = ui.basis === 'cy' ? (P ? `${LBL('Cycle plan', 'خطة الدورة')} Rev ${P.rev || 1} (${D.fmt((P.at || '').slice(0, 10))})` : LBL('Cycle (not saved)', 'الدورة (غير محفوظة)')) : `${LBL('Latest update', 'آخر تحديث')} ${h(B.lbl)}`;
+  const we = ui.to && ui.to > B.sd ? ui.to : D.add(B.sd, (ui.w || 3) * 7), P = vlPlanOf(ui.el || B.elK[0]);
+  const bN = ui.basis === 'cy' ? (P ? `${LBL('Cycle plan', 'خطة الدورة')} (${vlGrpName(ui.el || B.elK[0], 1)}) Rev ${P.rev || 1} (${D.fmt((P.at || '').slice(0, 10))})` : LBL('Cycle (not saved)', 'الدورة (غير محفوظة)')) : `${LBL('Latest update', 'آخر تحديث')} ${h(B.lbl)}`;
   const fx = { done: LBL('Done', 'منفذ'), la: LBL('Look-ahead', 'الأعمال القادمة'), od: LBL('Delayed', 'متأخر'), fu: LBL('Not due yet', 'لم يحن موعده') }[ui.fx];
   const fz = ui.foc ? (B.zones.find(z => z.k === ui.foc) || B.zones.flatMap(z => z.bl).find(b => b.k === ui.foc) || {}).name : '';
   return [s, `${LBL('Element', 'العنصر')}: <b>${vlElName(ui.el || B.elK[0])}</b>`, `${LBL('Planned dates', 'التواريخ المخططة')}: <b>${bN}</b>`, `${LBL('Look-ahead to', 'الأعمال القادمة حتى')} <b dir="ltr">${D_fmt(we)}</b>`, fx ? `${LBL('Showing', 'العرض')}: <b>${fx}</b>` : '', fz ? `${LBL('Focus', 'التركيز')}: <b>${h(fz)}</b>` : ''].filter(Boolean).join(' · '); }; }

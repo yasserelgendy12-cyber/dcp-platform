@@ -1811,6 +1811,29 @@ table.v2t .v2-c small{margin-inline-start:8px;font-size:.84em;font-weight:600;op
 .vlfs .pb-sb{height:20px}.vlfs .pb-s>span{font-size:8px;line-height:1.1}
 .vlfs-bar2 .v2-k{padding:0 6px}.vlfs-bar2 .v2-k b{font-size:11px}.vlfs-bar2 .v2-k em{font-size:8px}
 
+/* hover shading (29-Nov-2026): the column of the building / phase and the row of the level under the pointer, very light – only the empty and not-due cells take it */
+table.v2t td.hc.v2-x,table.v2t tr.hr>td.v2-x,table.v2t td.hc.s-fu,table.v2t tr.hr>td.s-fu{background-color:#EAF4F6}
+table.v2t td.hc.v2-x.zs,table.v2t tr.hr>td.v2-x{background-clip:padding-box}
+table.v2t tr.hr>th.v2-l{background:#D8ECEF;color:#0E4A55}
+table.v2t th.v2-b.hc{background:linear-gradient(#EAF4F6,#DCEEF1)}table.v2t th.v2-b.hc.on{background:var(--pc)}
+table.v2t th.v2-ph.hc{filter:brightness(1.12)}
+table.v2t td.hc:not(.v2-x):not(.s-fu),table.v2t tr.hr>td.v2-c:not(.s-fu){box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+/* full screen bars – larger and in two clear rows (29-Nov-2026) */
+.vlfs-bar{position:relative;z-index:5;min-height:44px;padding:4px 10px;gap:10px}
+.vlfs-bar2{position:relative;z-index:4;flex-direction:column;align-items:stretch;gap:5px;padding:5px 10px}
+.vlfs-main{position:relative;z-index:1}
+.vlfs-r{display:flex;align-items:center;gap:12px;flex-wrap:wrap;row-gap:4px}
+.vlfs-t span{font-size:9.5px}.vlfs-t b{font-size:16px}
+.vlfs .pb-s>span{font-size:10px;line-height:1.2}.vlfs .pb-sb{height:26px;font-size:12px;padding:0 9px}.vlfs .pb-rs{height:28px;font-size:12px;padding:0 12px}
+.vlfs-x{font-size:12.5px;padding:5px 12px}.vlfs-x svg{width:15px;height:15px}
+.vlfs .v2-gl{font-size:9.5px}
+.vlfs .v2-e{font-size:12.5px;padding:3px 11px;border-radius:7px}.vlfs .v2-e b{font-size:13.5px}
+.vlfs .v2-seg>button{font-size:12px;padding:3px 10px}.vlfs .v2-seg small{font-size:10px}
+.vlfs .v2-to{font-size:11px}.vlfs .v2-to input{font-size:12px;width:118px}
+.vlfs .v2-sw{font-size:11.5px;padding:3px 9px 3px 5px}.vlfs .v2-sw i{width:24px;height:13px;flex-basis:24px}.vlfs .v2-sw i::after{width:10px;height:10px}
+.vlfs .v2-lg{order:0}.vlfs .v2-lgb{font-size:12px;padding:3px 9px;gap:6px}.vlfs .v2-lgb i{width:13px;height:11px}
+.vlfs-ks{flex:0 0 auto}.vlfs .vlfs-ks .v2-k{flex:0 0 auto;padding:3px 10px;background:#fff}.vlfs .vlfs-ks .v2-k span{font-size:9.5px}.vlfs .vlfs-ks .v2-k b{font-size:15px}.vlfs .vlfs-ks .v2-k em{font-size:10.5px}
+
 </style>
 </head>
 <body>
@@ -11531,6 +11554,7 @@ RP.P.playout = (el, pg) => {
     [LBL('Last floor', 'آخر دور'), `<bdi dir="ltr">${D_fmt(fin)}</bdi>`, dFin != null ? `${dFin > 0 ? '+' : ''}${fmtN(dFin)} ${LBL('d', 'ي')}` : '', dFin > 0 ? 'od' : '']];
   const kp = `<div class="v2-ks" data-v="kp" data-vl="${h(LBL('Key figures', 'المؤشرات'))}">${ks.map(([l, v, s, c]) => `<div class="v2-k ${c}" title="${h(String(l).replace(/<[^>]+>/g, ''))}"><span>${l}</span><b dir="ltr">${v}</b><em>${s}</em></div>`).join('')}</div>`;
   const lg = `<div class="v2-lg" data-v="lg" data-vl="${h(LBL('Legend', 'مفتاح الألوان'))}">${[['done', nDone], ...(laOn ? [['la', nLa]] : []), ['od', nOd], ['fu', nFu]].map(([k, n]) => `<button class="v2-lgb s-${k} ${ui.fx === k ? 'on' : ''}" data-vlfx="${k}" title="${LBL('Show only these floors (click again: all)', 'عرض هذه الأدوار فقط (اضغط مرة أخرى: الكل)')}"><i></i>${stN[k]}<b dir="ltr">${fmtN(n)}</b></button>`).join('')}</div>`;
+  const kpFs = `<div class="v2-ks vlfs-ks">${[ks[0], ks.find(k => k[0] === LBL('Cycle / floor', 'دورة الدور'))].filter(Boolean).map(([l, v, s, c]) => `<div class="v2-k ${c}"><span>${l}</span><b dir="ltr">${v}</b><em>${s}</em></div>`).join('')}</div>`;   // full screen: data date and cycle per floor only
   /* the layout */
   const fx = ui.fx, dimS = c => fx !== 'all' && c.s !== fx;
   const foc = ui.foc && L.cols.some(x => (x.b ? x.b.k : x.p.z) === ui.foc || x.p.z === ui.foc) ? ui.foc : null;
@@ -11541,20 +11565,21 @@ RP.P.playout = (el, pg) => {
     if (c.done) { rows.push([LBL('Actual finish', 'تاريخ التنفيذ الفعلي'), D.fmt(c.act) + (c.fixed ? ` ✎ (${LBL('entered', 'المسجل')} ${D.fmt(c.actRaw)})` : '')]); if (c.pd) rows.push([LBL('vs cycle plan', 'مقابل خطة الدورة'), `${D.diff(c.act, c.pd) > 0 ? '+' : ''}${D.diff(c.act, c.pd)} ${LBL('d', 'ي')}`]); }
     else { rows.push([basisT, D_fmt(c.d) + (c.typed && ui.basis === 'cy' ? ' ✎' : '')], [LBL('Status', 'الحالة'), c.s === 'od' ? `${stN.od} ${c.late} ${LBL('d', 'ي')}` : stN[c.s]]); if (c.started) rows.push([LBL('Progress recorded', 'نسبة الإنجاز المسجلة'), fmtN(c.pct, 0) + '%']); if (ui.basis === 'cy' && c.up) rows.push([`${LBL('Latest update', 'آخر تحديث')} ${B.lbl}`, D.fmt(c.up)]); else if (ui.basis === 'up' && c.cy) rows.push([LBL('Cycle', 'الدورة'), D.fmt(c.cy)]); }
     return rpTip(b ? `${b.name} · ${zN(c.z)}` : zN(c.z), rows); };
-  const td = (c, x, span) => { if (!c) return `<td class="v2-x${x || ''}"${span ? ` colspan="${span}"` : ''}></td>`;
-    return `<td class="v2-c s-${c.s}${c.rf ? ' rf' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}${x || ''}"${span ? ` colspan="${span}"` : ''} data-vlq="${h(c.k)}" data-tp="${tip(c)}"><em>${c.rf ? LBL('Roof', 'السطح') : /^L/.test(c.lv) ? 'L' + vlLvTxt(c.lv) : vlLvTxt(c.lv)}</em><span dir="ltr">${c.d ? D.fmt(c.d) : '—'}</span>${!c.done && c.started && cols.length <= 8 ? `<small>${fmtN(c.pct, 0)}%</small>` : ''}${!c.done && c.started ? `<i class="v2-pg" style="width:${Math.max(4, Math.min(100, c.pct)).toFixed(0)}%"></i>` : ''}</td>`; };
+  const pI = p => L.PH.indexOf(p), hA = (ci, zi) => `${ci != null && ci >= 0 ? ` data-c="${ci}"` : ''}${zi != null ? ` data-z="${zi}"` : ''}`;   // column / phase of a cell (hover shading)
+  const td = (c, x, span, ci, zi) => { if (!c) return `<td class="v2-x${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)}></td>`;
+    return `<td class="v2-c s-${c.s}${c.rf ? ' rf' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)} data-vlq="${h(c.k)}" data-tp="${tip(c)}"><em>${c.rf ? LBL('Roof', 'السطح') : /^L/.test(c.lv) ? 'L' + vlLvTxt(c.lv) : vlLvTxt(c.lv)}</em><span dir="ltr">${c.d ? D.fmt(c.d) : '—'}</span>${!c.done && c.started && cols.length <= 8 ? `<small>${fmtN(c.pct, 0)}%</small>` : ''}${!c.done && c.started ? `<i class="v2-pg" style="width:${Math.max(4, Math.min(100, c.pct)).toFixed(0)}%"></i>` : ''}</td>`; };
   const cols = L.cols, zE = (x, i) => i > 0 && cols[i - 1].p !== x.p ? ' zs' : '';
   const nRows = L.maxRow + L.sub.length;
-  const head1 = L.PH.map((p, i) => `<th class="v2-ph${i ? ' zs' : ''}" colspan="${Math.max(1, p.bs.length)}" style="--pc:${p.col}" data-vlf="${h(p.z)}" title="${h(p.name)}">${h(p.name)}</th>`).join('');
+  const head1 = L.PH.map((p, i) => `<th class="v2-ph${i ? ' zs' : ''}" colspan="${Math.max(1, p.bs.length)}" data-z="${i}" style="--pc:${p.col}" data-vlf="${h(p.z)}" title="${h(p.name)}">${h(p.name)}</th>`).join('');
   const head2 = cols.map((x, i) => { const cs = x.b ? [...Object.values(x.b.sub), ...x.b.cs] : Object.values(x.p.zs), d = cs.filter(c => c.done).length, t = cs.length;
     const nm = x.b ? x.b.code : vlCode(x.p.name), fl = x.b ? `${x.b.maxN}${x.b.cs.some(c => c.rf) ? '+R' : ''}` : LBL('below GF', 'تحت الأرض'), k = x.b ? x.b.k : x.p.z;
-    return `<th class="v2-b${fc(x)}${zE(x, i)}${foc === k ? ' on' : ''}" style="--pc:${x.p.col}" data-vlf="${h(k)}" data-tp="${rpTip(x.b ? `${x.b.name} · ${x.p.name}` : x.p.name, [[LBL('Floors', 'الأدوار'), fl], [`${vlElName(L.el)} ${LBL('done', 'منفذة')}`, `${d} / ${t} · ${t ? Math.round(d / t * 100) : 0}%`], [LBL('Days per floor', 'أيام الدور'), L.days[k] ? `${L.days[k]} ${LBL('d', 'ي')}` : '—'], [LBL('Click', 'اضغط'), LBL('focus on it / back to all', 'التركيز عليه / رجوع للكل')]])}"><b>${h(nm)}</b><span dir="ltr">${fl} · ${d}/${t}</span><i class="v2-bp"><i style="width:${t ? (d / t * 100).toFixed(0) : 0}%"></i></i></th>`; }).join('');
+    return `<th class="v2-b${fc(x)}${zE(x, i)}${foc === k ? ' on' : ''}"${hA(i, pI(x.p))} style="--pc:${x.p.col}" data-vlf="${h(k)}" data-tp="${rpTip(x.b ? `${x.b.name} · ${x.p.name}` : x.p.name, [[LBL('Floors', 'الأدوار'), fl], [`${vlElName(L.el)} ${LBL('done', 'منفذة')}`, `${d} / ${t} · ${t ? Math.round(d / t * 100) : 0}%`], [LBL('Days per floor', 'أيام الدور'), L.days[k] ? `${L.days[k]} ${LBL('d', 'ي')}` : '—'], [LBL('Click', 'اضغط'), LBL('focus on it / back to all', 'التركيز عليه / رجوع للكل')]])}"><b>${h(nm)}</b><span dir="ltr">${fl} · ${d}/${t}</span><i class="v2-bp"><i style="width:${t ? (d / t * 100).toFixed(0) : 0}%"></i></i></th>`; }).join('');
   const lvH = (t, cls) => `<th class="v2-l${cls || ''}" scope="row">${t}</th>`;
   let body = '';
-  for (let r = L.maxRow; r >= 1; r--) body += `<tr>${lvH(r)}${cols.map((x, i) => x.b ? td(x.b.cs.find(c => c.row === r), fc(x) + zE(x, i)) : `<td class="v2-x${fc(x)}${zE(x, i)}"></td>`).join('')}${lvH(r, ' e')}</tr>`;
+  for (let r = L.maxRow; r >= 1; r--) body += `<tr>${lvH(r)}${cols.map((x, i) => x.b ? td(x.b.cs.find(c => c.row === r), fc(x) + zE(x, i), 0, i, pI(x.p)) : `<td class="v2-x${fc(x)}${zE(x, i)}"${hA(i, pI(x.p))}></td>`).join('')}${lvH(r, ' e')}</tr>`;
   L.sub.forEach((lv, j) => { let cells = ''; L.PH.forEach((p, pi) => { const zs = pi && ' zs', ff = foc && p.z !== foc && !p.bs.some(b => b.k === foc) ? ' fdm' : '';
-      if (p.zs[lv] || !p.bs.length) cells += td(p.zs[lv], ff + (zs || ''), Math.max(1, p.bs.length) > 1 ? p.bs.length : 0);
-      else p.bs.forEach((b, bi) => { cells += td(b.sub[lv], (foc && b.k !== foc && p.z !== foc ? ' fdm' : '') + (bi === 0 && zs ? zs : '')); }); });
+      if (p.zs[lv] || !p.bs.length) cells += td(p.zs[lv], ff + (zs || ''), Math.max(1, p.bs.length) > 1 ? p.bs.length : 0, p.bs.length ? null : cols.findIndex(x => x.p === p), pi);
+      else p.bs.forEach((b, bi) => { cells += td(b.sub[lv], (foc && b.k !== foc && p.z !== foc ? ' fdm' : '') + (bi === 0 && zs ? zs : ''), 0, cols.findIndex(x => x.b === b), pi); }); });
     body += `<tr class="v2-sub${j === 0 ? ' v2-gnd' : ''}">${lvH(vlLvTxt(lv))}${cells}${lvH(vlLvTxt(lv), ' e')}</tr>`; });
   const tbl = cols.length ? `<table class="v2t${cols.length <= 8 ? ' wide' : ''}" data-rows="${nRows}"${cols.length <= 6 ? ` style="max-width:${60 + cols.length * 250}px"` : ''}><thead><tr><th class="v2-l"></th>${head1}<th class="v2-l e"></th></tr><tr><th class="v2-l">${LBL('Level', 'الدور')}</th>${head2}<th class="v2-l e">${LBL('Level', 'الدور')}</th></tr></thead><tbody>${body}</tbody></table>` : `<div class="empty">${LBL('No floors for this selection.', 'لا توجد أدوار لهذا الاختيار.')}</div>`;
   const note = B.wbs === 'codes' ? `<span class="v2-nt" title="${LBL('The WBS names are read with the next update XER (Data Collection › Sources & outputs › Read new updates); until then the names come from the P6 activity codes.', 'تُقرأ أسماء WBS مع ملف التحديث القادم (بوابة جمع البيانات › المصادر والمخرجات › قراءة التحديثات الجديدة)؛ وحتى ذلك تُؤخذ الأسماء من أكواد أنشطة P6.')}">${ic('info')}${LBL('names from the activity codes', 'الأسماء من أكواد الأنشطة')}</span>` : '';
@@ -11565,7 +11590,7 @@ RP.P.playout = (el, pg) => {
   let ov = null;
   if (fs && app) { ov = document.createElement('div'); ov.id = 'vlfs'; ov.className = 'vlfs'; ov.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
     ov.innerHTML = `<div class="vlfs-bar"><div class="vlfs-t"><span>${h(projTitle(S.db.project))}</span><b>${rpLbl(pg)}</b></div>${RPF.html()}<button class="pb-rs" data-rs title="${LBL('Clear the filters on every page', 'مسح الفلاتر في كل الصفحات')}">${LBL('Reset', 'مسح الفلاتر')}</button><button class="vlfs-x" data-vlfsx title="${LBL('Leave full screen (Esc)', 'الخروج من ملء الشاشة (Esc)')}">${ic('x')}<span>${LBL('Exit', 'خروج')}</span></button></div>
-      <div class="vlfs-bar2">${elC}${bsC}${laC}${lg}${kp}</div><div class="vlfs-main"><div class="v2-w">${tbl}</div></div>`;
+      <div class="vlfs-bar2"><div class="vlfs-r">${elC}${bsC}${laC}</div><div class="vlfs-r">${lg}<span class="sp"></span>${kpFs}</div></div><div class="vlfs-main"><div class="v2-w">${tbl}</div></div>`;
     app.appendChild(ov); }
   /* rows fill the height of the visual (font follows) */
   const fitIn = (root, big) => { const w = root.querySelector('.v2-w'), t = root.querySelector('table.v2t'); if (!w || !t) return; const H = w.clientHeight || 520; let rh = 12;
@@ -11574,6 +11599,7 @@ RP.P.playout = (el, pg) => {
   [[el, false], ...(ov ? [[ov, true]] : [])].forEach(([root, big]) => { const fit = () => fitIn(root, big); fit(); requestAnimationFrame(fit); const vw = root.querySelector('.v2-w'); if (vw && window.ResizeObserver) { let lh = 0; new ResizeObserver(() => { if (vw.clientHeight && Math.abs(vw.clientHeight - lh) > 1) { lh = vw.clientHeight; fit(); } }).observe(vw); } });
   rpTipWire();
   if (prt) return;
+  [el, ov].filter(Boolean).forEach(root => { const t = root.querySelector('table.v2t'); if (t) vlShade(t); });
   const re = () => RP.show(document.getElementById('rpPage'), pg);
   [el, ov].filter(Boolean).forEach(root => {
     root.querySelectorAll('[data-vle]').forEach(b => b.onclick = () => { ui.el = b.dataset.vle; re(); });
@@ -11591,6 +11617,16 @@ RP.P.playout = (el, pg) => {
   if (ov) { ov.querySelectorAll('[data-sl]').forEach(b => b.onclick = () => RPF.open(b)); const rs = ov.querySelector('[data-rs]'); if (rs) rs.onclick = () => { S.ui.rpF = {}; RP.render(); };
     ov.querySelector('[data-vlfsx]').onclick = () => vlFsExit(); }
 };
+/* very light shading of the phase / building column and the level row under the pointer (the colours and the dates stay as they are) */
+function vlShade(t) {
+  const clr = () => t.querySelectorAll('.hc,.hr').forEach(x => x.classList.remove('hc', 'hr'));
+  t.addEventListener('mouseover', e => { const c = e.target.closest('td,th'); if (!c || !t.contains(c)) return; clr();
+    const ci = c.dataset.c, zi = c.dataset.z, tr = c.closest('tr'), body = !!c.closest('tbody');
+    if (ci != null) t.querySelectorAll(`[data-c="${ci}"]`).forEach(x => x.classList.add('hc'));
+    else if (zi != null) t.querySelectorAll(`[data-z="${zi}"]`).forEach(x => x.classList.add('hc'));
+    if (body && tr) tr.classList.add('hr'); });
+  t.addEventListener('mouseleave', clr);
+}
 /* leave the full screen of the layout (button, Esc, the browser leaving full screen, another page) */
 function vlFsExit(noDraw) { const ui = S.ui.vl || {}; if (!ui.fs) return; ui.fs = false; const o = document.getElementById('vlfs'); if (o) o.remove(); try { if (document.fullscreenElement) document.exitFullscreen().catch(() => { }); } catch (e) { } if (!noDraw && S.portal === 'rp' && S.ui.rpPage === 'playout') RP.show(document.getElementById('rpPage'), RP_PAGES.find(p => p.k === 'playout')); }
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && S.ui && S.ui.vl && S.ui.vl.fs) vlFsExit(); });

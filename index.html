@@ -1850,6 +1850,14 @@ table.v2t .v2-c .v2-in em{margin:0}table.v2t .v2-c .v2-in small{margin:0}
 .rpp .v2-w{display:block}.rpp table.v2t{height:100%}.rpp table.v2t{font-size:calc(var(--fs,9px) * 1.15)}
 .v2-plt th small{display:block;font-weight:400;font-size:10px;opacity:.75}.v2-plt td.v2-hi{background:#EAF4F6}.v2-plt thead th.v2-hi{background:#2E7D8F;color:#fff;box-shadow:inset 0 -3px 0 #F2B544}.v2-plt td[data-pt]{white-space:nowrap}
 .v2-plb label{display:inline-flex;align-items:center;gap:4px}.v2-plb label .in{width:64px}.v2-cyb .v2-btn b{font-weight:700}
+.v2-esel{display:inline-flex;align-items:center;gap:4px;border:1px solid #D5DEE4;background:#F7F9FA;border-radius:6px;padding:0 4px 0 7px;font-size:10.2px;font-weight:600}.v2-esel b{font-size:11px;color:#0E4A55;font-weight:400}
+.v2-esel select{border:0;background:transparent;font:inherit;font-weight:600;color:inherit;max-width:190px;padding:2px 0;cursor:pointer}.v2-esel.on{background:#0E4A55;border-color:#0E4A55;color:#fff}.v2-esel.on b{color:#E8A33D}.v2-esel.on select{color:#fff}.v2-esel.on option{color:#1B2B33}
+.v2-ecb{padding:2px 5px}.v2-ecb svg{width:13px;height:13px}.vlfs .v2-esel{font-size:12.5px;padding:2px 6px 2px 10px}
+.v2-ed{display:flex;flex-direction:column;gap:10px}.v2-eds{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.v2-edr th{width:220px;text-align:start;font-weight:600}.v2-edr code{font-size:12px}.v2-ed .v2-plt{max-height:46vh;overflow:auto}
+.v2-els:has(.v2-esel){flex-wrap:nowrap}.v2-esel select{max-width:150px}.vlfs .v2-esel select{max-width:220px}
+.v2-cyb .v2-btn span b{display:inline-block;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.v2-els:has(.v2-esel){flex-shrink:0}.v2-ctl .v2-esel select{max-width:128px}
+.v2-ctl:has(.v2-esel) .v2-pset [data-vlpa] span,.v2-ctl:has(.v2-esel) .v2-fsb span,.v2-ctl:has(.v2-esel) .v2-cyb .rc span{display:none}
 
 </style>
 </head>
@@ -2234,6 +2242,7 @@ const XER = (() => {
       if (!codeMeta[name] || (sc === 'G' && codeMeta[name][0] !== 'G')) codeMeta[name] = [sc, num(a.seq_num)];
     });
     const codes = {}; recs(T, 'ACTVCODE').forEach(c => codes[c.actv_code_id] = (c.actv_code_name || c.short_name || '').trim());
+    const codeSeq = {}; recs(T, 'ACTVCODE').forEach(c => { const tn = types[c.actv_code_type_id], v = codes[c.actv_code_id]; if (tn && v) { const m = codeSeq[tn] = codeSeq[tn] || {}; if (m[v] == null) m[v] = num(c.seq_num); } });   // 29-Nov-2026: P6 order of the code values (Vertical Progress Layout: phases, buildings, elements)
     const tcodes = {};
     recs(T, 'TASKACTV').forEach(a => {
       if (a.proj_id && a.proj_id !== projId) return;
@@ -2319,7 +2328,7 @@ const XER = (() => {
       relCount: recs(T, 'TASKPRED').filter(r => !r.proj_id || r.proj_id === projId).length,
       labUnits: r2(labUnits),
       currency: hdr[0] === 'ERMHDR' && hdr.length >= 9 ? hdr[hdr.length - 1] : '',
-      codeMeta,
+      codeMeta, codeSeq,
       dataDate: d10(ddRaw), asOf,
       planStart: d10(proj.plan_start_date),
       planEnd: d10(proj.scd_end_date || proj.plan_end_date),
@@ -11371,7 +11380,12 @@ window.RP = RP;   // the 4D frame calls RP.s4sync
 
 /* ===== VERTICAL PROGRESS LAYOUT – page 'playout' of the 4D group (rev. 2, 29-Nov-2026, decision 125; rev. 1 18-Nov-2026, decision 98) =====
    The project as it rises on site: every phase, building and level of the programme as a vertical stack of floors, one date per floor.
-   - Structure = the WBS of the XER (phases → buildings → levels): db.schedule.wbsT (names and P6 order by WBS path, reader of 29-Nov-2026),
+   - Structure (decision 130) = the GLOBAL ACTIVITY CODES of the XER files (baseline + updates, the roles of Lists & settings › P6 activity codes):
+     Zone & Phase → the phase bands, Building → the columns, Level → the floors, Work Type → the elements (names and P6 order of the code values);
+     activities of the not-built codes (design, approvals, procurement, delivery, milestones, handover …) are left out; a zone-wide work (building
+     All / General / the zone itself) is one column of the zone above ground and the shared floors of the phase below ground. Nothing to set by hand:
+     a new project builds its page from its XER files, offline. When the codes do not give the floors, the WBS is read as before:
+   - Structure (no codes) = the WBS of the XER (phases → buildings → levels): db.schedule.wbsT (names and P6 order by WBS path, reader of 29-Nov-2026),
      else the WBS names of the latest update file kept by the report scan (db.xhist.wbs), else the WBS leaf names + the P6 codes (roles zone / building).
      A level is the WBS node named like a level (Floor 05, Level 3, Basement 02, Ground floor, Roof, B1, L05, F12); the node above it is the building and the
      one above that the phase. Floors below ground (basements, ground floor, raft) under a phase node belong to the phase: one cell across its buildings.
@@ -11414,6 +11428,7 @@ const vlLvW = s => {   // a WBS node named like a level → L1 … / RF / GF / B
   if (/^(raft|foundations?)( level| slab| works?)?$/i.test(t)) return 'RAFT';
   let m = /\bbasement\s*-?\s*0*(\d{1,2})\b/i.exec(t) || /^(?:b|bf|bsmt)\s*-?\s*0*(\d{1,2})$/i.exec(t); if (m) return 'B' + (+m[1]);
   if (/\b(ground|grd)\b/i.test(t) || /^(g|gf|lgf|ugf)$/i.test(t)) return 'GF';
+  if (/\b(upper|top|stair|machine|mumty)\s*roof\b|\broof\s*(2|upper|top)\b/i.test(t)) return 'UR';
   if (/\broof\b/i.test(t) || /^(r|rf)$/i.test(t)) return 'RF';
   m = /\b(?:floor|level|lvl)\s*-?\s*0*(\d{1,3})\b/i.exec(t) || /^(?:l|f)\s*-?\s*0*(\d{1,3})$/i.exec(t); return m ? 'L' + (+m[1]) : '';
 };
@@ -11425,24 +11440,61 @@ const vlLvA = s => {   // level from an activity name (when the WBS has no level
 };
 const vlBelow = lv => lv === 'GF' || lv === 'RAFT' || /^B\d+$/.test(lv);
 const vlSubOrd = lv => lv === 'GF' ? 0 : lv === 'RAFT' ? 99 : +lv.slice(1);   // GF, B1 … Bn, raft (top → bottom)
-const vlLvN = lv => lv === 'RF' ? 1e3 : /^L\d+$/.test(lv) ? +lv.slice(1) : 0;
-const vlLvTxt = (lv, long) => lv === 'RAFT' ? LBL('Raft', 'اللبشة') : lv === 'RF' ? LBL('Roof', 'السطح') : lv === 'GF' ? (long ? LBL('Ground floor', 'الدور الأرضي') : LBL('GF', 'أرضي')) : /^B\d+$/.test(lv) ? (long ? `${LBL('Basement', 'البدروم')} ${lv.slice(1)}` : lv) : /^L\d+$/.test(lv) ? (long ? `${LBL('Level', 'الدور')} ${+lv.slice(1)}` : String(+lv.slice(1))) : lv;
+const vlLvN = lv => lv === 'RF' ? 1e3 : lv === 'UR' ? 1001 : /^L\d+$/.test(lv) ? +lv.slice(1) : 0;
+const vlLvTxt = (lv, long) => lv === 'RAFT' ? LBL('Raft', 'اللبشة') : lv === 'RF' ? LBL('Roof', 'السطح') : lv === 'UR' ? (long ? LBL('Upper roof', 'السطح العلوي') : LBL('UR', 'علوي')) : lv === 'GF' ? (long ? LBL('Ground floor', 'الدور الأرضي') : LBL('GF', 'أرضي')) : /^B\d+$/.test(lv) ? (long ? `${LBL('Basement', 'البدروم')} ${lv.slice(1)}` : lv) : /^L\d+$/.test(lv) ? (long ? `${LBL('Level', 'الدور')} ${+lv.slice(1)}` : String(+lv.slice(1))) : lv;
 const vlNk = s => String(s || '').toUpperCase().replace(/[\s_]+/g, ' ').replace(/\b0+(\d)/g, '$1').trim();
 const vlNice = s => { const t = String(s || '').trim(); return t && t === t.toUpperCase() && /[A-Z]/.test(t) ? t.toLowerCase().replace(/(^|[\s\-/(&])([a-z])/g, (m, a, b) => a + b.toUpperCase()) : t; };
 const vlCode = s => String(s || '').replace(/\([^)]*\)/g, ' ').split(/\s*(?:&|\band\b|\+)\s*/i).filter(x => x.trim()).map(vlCode1).join('&');
-const vlCode1 = s => { const w = String(s || '').split(/[\s\-_/]+/).filter(Boolean), n = w.map(x => /^\d+$/.test(x) ? String(+x) : '').filter(Boolean).pop() || ''; const l = w.filter(x => /^[A-Za-z]/.test(x)).map(x => x[0].toUpperCase()).join(''); return (l || String(s).slice(0, 3)) + n; };
+const vlCode1 = s => { const w = String(s || '').split(/[\s\-_/]+/).filter(Boolean), n = w.map(x => /^\d+$/.test(x) ? String(+x) : '').filter(Boolean).pop() || ''; const l = w.filter(x => /^[A-Za-z]/.test(x)).map(x => /^build/i.test(x) ? 'BL' : x[0].toUpperCase()).join(''); return (l || String(s).slice(0, 3)) + n; };   // "Building 03" → BL3 (B3 is a basement)
 const VLC = { key: '', d: null };
+const VL_GEN = /^(all\b.*|general\b.*|common\b.*|multiple\b.*|n\/?a|none|-|site ?works?|external ?works?|project[- ]?wide|whole project)$/i;   // a code value that names no building / zone (work of the whole zone / project)
+const VL_UNS = /^\(|new code value|^\s*$/i;   // a code value left unassigned in P6 ("(New Code Value)")
+const VL_NOTB = /design|drawing|submi|approv|procure|purchase|deliver|material|milestone|mobili[sz]|mobliz|handover|close ?out|authorit|snag|cleaning|engineering|preliminar|\bbim\b|survey|long lead|bulk items|crane|hoist/i;   // code values of the work that is not built on a floor
+/* the layout from the Global activity codes (decision 130): returns the floor entries and the elements (work-type values), or null when the codes do
+   not give the floors (no Level / Work Type role, or fewer than 20 activities on a level) */
+function vlFromCodes(sch, wOrd) {
+  const kZ = CODE.role('zone'), kB = CODE.role('building', kZ), kL = CODE.role('level'), kW = CODE.role('work'); if (!kL || !kW || (!kZ && !kB)) return null;
+  const kX = [CODE.role('main'), CODE.role('life'), ...sch.codeTypes.filter(k => /categor/i.test(k))].filter(k => k && k !== kW);
+  const SQ = Object.assign({}, (S.db.baseline || {}).codeSeq, (S.db.schedule || {}).codeSeq), sq = (k, v) => { const m = SQ[k]; return m && m[v] != null ? m[v] : null; };
+  const od = (k, v, a) => { const q = sq(k, v); return q != null ? String(q).padStart(9, '0') + ':' + v : (wOrd(a) || '~') + ':' + v; };   // P6 order of the value, else the WBS order of its first activity
+  const E = [], cnt = {}; let bad = 0;
+  sch.activities.forEach(a => {
+    if (a.type === 'TT_Mile' || a.type === 'TT_FinMile' || a.type === 'TT_LOE' || a.type === 'TT_WBS' || VL_XA.test(a.name || '')) return;
+    const c = a.codes || {}; if (kX.some(k => VL_NOTB.test(c[k] || ''))) return;
+    const lv = vlLvW(c[kL]), wv = String(c[kW] || '').trim(); if (!lv || !wv || VL_GEN.test(wv) || VL_NOTB.test(wv)) return;
+    let zn = kZ ? String(c[kZ] || '').trim() : '', bn = kB ? String(c[kB] || '').trim() : '';
+    if ((kZ && VL_UNS.test(zn)) || (kB && VL_UNS.test(bn))) { bad++; return; }   // a floor activity without its phase / building code: counted, not placed
+    if (VL_GEN.test(zn)) zn = ''; if (VL_GEN.test(bn) || (zn && vlNk(bn) === vlNk(zn))) bn = '';
+    if (!zn && !bn) return;   // work of the whole project (stairs, ramps of every zone) has no column
+    const below = vlBelow(lv), zo = zn ? od(kZ, zn, a) : '', bo = bn ? od(kB, bn, a) : zo;
+    const zd = zn ? CODE.val(kZ, zn) : LBL('Project', 'المشروع'); if (!zn) zn = '~PROJECT'; let bd = bn ? CODE.val(kB, bn) : '';
+    if (!bn && !below) { bn = zn; bd = zd; }   // zone-wide work above ground: one column for the zone
+    E.push({ a, lv, wv, zn, zd, zo: zo || bo, bn, bd, bo, below }); cnt[wv] = (cnt[wv] || 0) + 1; });
+  if (E.length < 20) return null;
+  /* elements = the work-type values; the concrete ones share the keys of the concrete cycle (slab / cols / cwall), the others keep a key of their own */
+  const vs = Object.keys(cnt).sort((x, y) => cnt[y] - cnt[x]), key = {}, used = new Set(), elN = {};
+  vs.forEach(v => { const c0 = vlEl(v), cc = c0 && (VL_EK.find(r => r[0] === c0) || [])[4]; let k = c0 && (cc || !used.has(c0)) ? c0 : 'w:' + v.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    key[v] = k; used.add(k); if (!elN[k]) elN[k] = CODE.val(kW, v); });
+  const kO = k => { const i = ['slab', 'cols', 'cwall'].indexOf(k); if (i >= 0) return 'a' + i; const v = vs.find(x => key[x] === k), q = sq(kW, v); return 'b' + (q != null ? String(q).padStart(9, '0') : '~') + v; };
+  const kD = CODE.role('disc'), dc = {}, elD = {}, elC = {}; E.forEach(e => { e.ek = key[e.wv]; elC[e.ek] = (elC[e.ek] || 0) + 1; const d = kD ? String(e.a.codes[kD] || '').trim() : ''; if (d) { const m = dc[e.ek] = dc[e.ek] || {}; m[d] = (m[d] || 0) + 1; } });
+  Object.keys(dc).forEach(k => { const d = Object.keys(dc[k]).sort((x, y) => dc[k][y] - dc[k][x])[0]; elD[k] = CODE.val(kD, d); });
+  return { E, elN, elD, elC, elO: Object.keys(elN).sort((x, y) => kO(x).localeCompare(kO(y))), src: { zone: kZ, building: kB, level: kL, work: kW }, bad };
+}
 /* structure of the project from the WBS (cached until the database changes) */
 function rpVLbase() {
   const sch = SCH(); if (!sch) return null;
   const X = rpRows(), xh = S.db.xhist || {}, WT = (S.db.schedule || {}).wbsT || (xh.wbs || {}).t || (S.db.baseline || {}).wbsT || null;
-  const key = [S.db.id, S.db._at, X ? X.cut._id : '', S.lang, WT ? Object.keys(WT).length : 0, JSON.stringify(S.db.codeCfg || {}).length].join('|'); if (VLC.key === key) return VLC.d;
+  const key = [S.db.id, S.db._at, X ? X.cut._id : '', S.lang, WT ? Object.keys(WT).length : 0, JSON.stringify(S.db.codeCfg || {}).length, JSON.stringify((S.db.playout || {}).elc || {}), (S.db.playout || {}).src || ''].join('|'); if (VLC.key === key) return VLC.d;
   const acts = sch.activities, leaf = {}; acts.forEach(a => { if (a.wbs && a.wbsName) leaf[a.wbs] = a.wbsName; });
   const nmOf = p => (WT && WT[p] && WT[p][0]) || leaf[p] || '', sqOf = p => WT && WT[p] ? N(WT[p][1]) : null;
   const ordOf = p => { const ps = p.split('.'), o = []; for (let i = 1; i < ps.length; i++) { const q = ps.slice(0, i + 1).join('.'), s = sqOf(q); o.push(String(s != null ? s : 0).padStart(6, '0') + ':' + ps[i]); } return o.join('|'); };
   const roleK = { building: CODE.role('building'), zone: CODE.role('zone') }, codeN = (ids, r) => { const k = roleK[r]; if (!k) return ''; const c = {}; ids.forEach(a => { const v = a.codes[k]; if (v) c[v] = (c[v] || 0) + 1; }); const v = Object.keys(c).sort((x, y) => c[y] - c[x])[0]; return v ? CODE.val(k, v) : ''; };
+  /* source (decision 130): the P6 codes; Auto falls back to the WBS (or the activity names) when the codes are incomplete (more than 2 % of the
+     floor activities without their phase / building code); the portal manager can choose the source on the page (db.playout.src = auto | p6 | wbs) */
+  const sm = (S.db.playout || {}).src || 'auto', C0 = sm === 'wbs' ? null : vlFromCodes(sch, a => a.wbs ? ordOf(a.wbs) : '');
+  const C = C0 && (sm === 'p6' || C0.bad <= (C0.E.length + C0.bad) * 0.02) ? C0 : null;
   const E = [], byP = {};
-  acts.forEach(a => {
+  if (!C) acts.forEach(a => {
     if (!a.wbs || a.type === 'TT_Mile' || a.type === 'TT_FinMile' || a.type === 'TT_LOE' || a.type === 'TT_WBS' || VL_XA.test(a.name || '')) return;
     const ps = a.wbs.split('.'), an = []; for (let i = 1; i < ps.length; i++) { const p = ps.slice(0, i + 1).join('.'); an.push({ p, sh: ps[i], nm: nmOf(p) }); }
     if (!an.length || an.some(x => VL_X.test(x.nm))) return;
@@ -11457,24 +11509,28 @@ function rpVLbase() {
   const pref = as => { if (!as || as.length < 2) return ''; const c = {}; as.forEach(a => { const v = String(a.name || '').split(/\s*-\s*/)[0].trim(); if (v && v.length <= 40 && !vlLvA(v)) c[v] = (c[v] || 0) + 1; }); const v = Object.keys(c).sort((x, y) => c[y] - c[x])[0]; return v && c[v] >= as.length * 0.6 ? v : ''; };
   const nameP = (p, r) => { const w = nmOf(p); if (w && !/^(slab|columns?|col|masonry|ma)$/i.test(w)) return vlNice(w); const as = byP[p] || [], f = vlNice(pref(as)), c = gen(codeN(as, r)) ? '' : codeN(as, r); return (r === 'zone' ? c || f : f || c) || (p ? p.split('.').pop() : ''); };
   const phl = s => /phase|zone|sector|area|stage|package|plot|مرحلة|منطقة|قطاع/i.test(s || '');
-  const Z = new Map(), zOf = (k, n, o) => { let z = Z.get(k); if (!z) Z.set(k, z = { k, name: n, ord: o, bs: new Map(), sub: new Set() }); if (o < z.ord) z.ord = o; return z; };
-  E.forEach(e => {
-    const cn = nameP(e.colP, e.below ? 'zone' : 'building');
-    if (e.below && phl(cn)) { const z = zOf(vlNk(cn), cn, ordOf(e.colP)); e.zk = z.k; e.bk = ''; z.sub.add(e.lv); return; }
-    const zn = e.bandP ? nameP(e.bandP, 'zone') : LBL('Project', 'المشروع'), z = zOf(vlNk(zn), zn, e.bandP ? ordOf(e.bandP) : ordOf(e.colP)), bk = z.k + '/' + vlNk(cn);
-    let b = z.bs.get(bk); if (!b) z.bs.set(bk, b = { k: bk, z: z.k, name: cn, ord: ordOf(e.colP), lvs: new Set() }); b.lvs.add(e.lv); e.zk = z.k; e.bk = bk;
-  });
+  /* the WBS entries take the same shape as the code entries: phase (zn / zo) and building (bn / bo, '' = the shared floors of the phase below ground) */
+  if (!C) E.forEach(e => { const cn = nameP(e.colP, e.below ? 'zone' : 'building');
+    if (e.below && phl(cn)) { e.zn = cn; e.zo = ordOf(e.colP); e.bn = ''; return; }
+    e.zn = e.bandP ? nameP(e.bandP, 'zone') : LBL('Project', 'المشروع'); e.zo = e.bandP ? ordOf(e.bandP) : ordOf(e.colP); e.bn = cn; e.bo = ordOf(e.colP); });
+  const F = C ? C.E : E, elc = (S.db.playout || {}).elc || {};
+  const Z = new Map(), zOf = (n, o, d) => { const k = vlNk(n); let z = Z.get(k); if (!z) Z.set(k, z = { k, name: d || n, ord: o, bs: new Map(), sub: new Set() }); if (o < z.ord) z.ord = o; return z; };
+  F.forEach(e => { const z = zOf(e.zn, e.zo, e.zd); e.zk = z.k; if (!e.bn) { e.bk = ''; z.sub.add(e.lv); return; }
+    const bk = z.k + '/' + vlNk(e.bn); let b = z.bs.get(bk); if (!b) z.bs.set(bk, b = { k: bk, z: z.k, name: e.bd || e.bn, ord: e.bo, lvs: new Set() }); if (e.bo < b.ord) b.ord = e.bo; b.lvs.add(e.lv); e.bk = bk; });
   const zones = [...Z.values()].sort((a, b) => a.ord.localeCompare(b.ord)), used = new Set();
   zones.forEach((z, i) => { z.col = VL_PHC[i % VL_PHC.length]; z.bl = [...z.bs.values()].sort((a, b) => a.ord.localeCompare(b.ord)); z.bl.forEach(b => { let c = vlCode(b.name), n = 2; while (used.has(c)) c = vlCode(b.name) + String.fromCharCode(96 + n++); used.add(c); b.code = c; }); });
-  const els = {}; E.forEach(e => { const ck = (e.bk || e.zk) + '|' + e.lv, m = els[e.ek] = els[e.ek] || {}; (m[ck] = m[ck] || { k: ck, z: e.zk, b: e.bk, lv: e.lv, acts: [] }).acts.push(e.a); });
-  const elK = VL_EK.map(r => r[0]).filter(k => els[k]);
+  const els = {}; F.forEach(e => { const ck = (e.bk || e.zk) + '|' + e.lv, m = els[e.ek] = els[e.ek] || {}; (m[ck] = m[ck] || { k: ck, z: e.zk, b: e.bk, lv: e.lv, acts: [] }).acts.push(e.a); });
+  const elA = (C ? C.elO : VL_EK.map(r => r[0])).filter(k => els[k]), elK = elA.filter(k => elc[k] !== 'x'), elN = C ? C.elN : null;   // elK = the elements shown (the portal manager can hide one)
   const asOf = sch.asOf || sch.dataDate, hasEnt = !!(X && X.rows.some(r => r.e.changed)), sd = hasEnt && X.cut.date > asOf ? X.cut.date : asOf;
   const H = (xh.updates || []).filter(u => u.dd), hi = H.findIndex(u => u.f === sch.fileName || u.dd === asOf), lbl = 'UPD-' + String((hi >= 0 ? hi : H.length) + 1).padStart(2, '0');
   const eff = new Map(); if (X) X.rows.forEach(r => eff.set(r.a.id, r.e));
-  return (VLC.key = key, VLC.d = { zones, Z, els, elK, sd, cutDd: hasEnt && X.cut.date > asOf, lbl, eff, wbs: WT ? (S.db.schedule || {}).wbsT ? 'schedule' : (xh.wbs || {}).t ? 'scan' : 'baseline' : 'codes', nAct: E.length });
+  return (VLC.key = key, VLC.d = { zones, Z, els, elK, sd, cutDd: hasEnt && X.cut.date > asOf, lbl, eff, srcM: sm, cBad: C0 ? C0.bad : null, cN: C0 ? C0.E.length : 0, wbs: C ? 'p6' : WT ? (S.db.schedule || {}).wbsT ? 'schedule' : (xh.wbs || {}).t ? 'scan' : 'baseline' : 'codes', src: C ? C.src : null, elA, elN, elD: C ? C.elD : {}, elC: C ? C.elC : (() => { const o = {}; F.forEach(e => o[e.ek] = (o[e.ek] || 0) + 1); return o; })(), nAct: F.length });
 }
-const vlElName = k => { const r = VL_EK.find(x => x[0] === k); return r ? LBL(r[2], r[3]) : k; };
-const vlConc = el => !!(VL_EK.find(r => r[0] === el) || [])[4];   // a concrete element: its cycle is the concrete cycle of the floor
+const vlElName = k => { const n = VLC.d && VLC.d.elN && VLC.d.elN[k]; if (n) return n; const r = VL_EK.find(x => x[0] === k); return r ? LBL(r[2], r[3]) : String(k || '').replace(/^w:/, ''); };
+/* part of an element in the cycle: 's' slab of the concrete cycle, 'v' columns / walls of the concrete cycle, 'o' a cycle of its own, 'x' hidden;
+   set by the portal manager on the page (db.playout.elc), else the slab / column / wall words of the element */
+const vlPart = el => { const o = ((S.db && S.db.playout) || {}).elc || {}; if (o[el]) return o[el]; return el === 'slab' ? 's' : (VL_EK.find(r => r[0] === el) || [])[4] ? 'v' : 'o'; };
+const vlConc = el => { const p = vlPart(el); return p === 's' || p === 'v'; };   // a concrete element: its cycle is the concrete cycle of the floor
 const vlGrp = el => vlConc(el) ? 'conc' : el;                       // cycle group = the key of the plan
 const vlGrpName = (el, sh) => vlConc(el) ? (sh ? LBL('Concrete', 'الخرسانة') : LBL('Concrete – columns + slab', 'الخرسانة – أعمدة + بلاطة')) : vlElName(el);
 /* the cycle plan of an element: the concrete plan for slabs / columns / walls & cores (an older plan saved for one concrete element is read as the concrete
@@ -11510,7 +11566,7 @@ function rpVL(o) {
     const zs = {}; [...z.sub].forEach(lv => { const c = cell(z.k + '|' + lv); if (c) { zs[lv] = c; subAll.add(lv); } });
     const bs = z.bl.map(b => { const cs = {}, sub = {}; [...b.lvs].forEach(lv => { const c = cell(b.k + '|' + lv); if (!c) return; if (vlBelow(lv)) { sub[lv] = c; subAll.add(lv); } else cs[lv] = c; });
       const up = Object.values(cs).sort((x, y) => vlLvN(x.lv) - vlLvN(y.lv)); if (!up.length && !Object.keys(sub).length) return null;
-      const maxN = Math.max(0, ...up.filter(c => c.lv !== 'RF').map(c => vlLvN(c.lv))); up.forEach(c => { c.rf = c.lv === 'RF'; c.row = c.rf ? maxN + 1 : vlLvN(c.lv); });
+      const maxN = Math.max(0, ...up.filter(c => c.lv !== 'RF' && c.lv !== 'UR').map(c => vlLvN(c.lv))), hasR = up.some(c => c.lv === 'RF'); up.forEach(c => { c.rf = c.lv === 'RF' || c.lv === 'UR'; c.row = c.lv === 'RF' ? maxN + 1 : c.lv === 'UR' ? maxN + (hasR ? 2 : 1) : vlLvN(c.lv); });
       return { k: b.k, z: z.k, name: b.name, code: b.code, cs: up, sub, maxN, top: Math.max(0, ...up.map(c => c.row)) }; }).filter(Boolean);
     if (bs.length || Object.keys(zs).length) PH.push({ z: z.k, name: z.name, col: z.col, zs, bs });
   });
@@ -11518,24 +11574,24 @@ function rpVL(o) {
   /* cycle chains: the zone chain (raft → GF) of every phase, then every building (its own floors below ground, then level 1 → roof) on the GF of its phase.
      Concrete: one floor = the columns / walls of the floor (previous floor + column days), then its slab (columns + slab days); the slab ends the floor.
      Other elements: previous floor + the days of the element. Done floors keep their actual date; a saved / typed plan date wins; nb = not before the status date. */
-  const nb = o.nb != null ? !!o.nb : !P, VE = conc ? VL_EK.filter(r => r[4] && r[0] !== 'slab' && B.els[r[0]]).map(r => r[0]) : [], SE = conc ? (B.els.slab ? 'slab' : '') : el, CE = [SE, ...VE].filter(Boolean);
-  const ordUp = lvs => [...lvs.filter(vlBelow).sort((a, b) => vlSubOrd(b) - vlSubOrd(a)), ...lvs.filter(l => !vlBelow(l)).sort((a, b) => (a === 'RF') - (b === 'RF') || vlLvN(a) - vlLvN(b))];
-  const flr = (ck, lv) => ({ k: ck, lv, s: SE ? cellE(SE, ck) : null, v: VE.map(e => cellE(e, ck)).filter(Boolean) }), has = f => f.s || f.v.length;
+  const nb = o.nb != null ? !!o.nb : !P, VE = conc ? B.elK.filter(e => vlPart(e) === 'v') : [], SE = conc ? B.elK.filter(e => vlPart(e) === 's') : [el];
+  const ordUp = lvs => [...lvs.filter(vlBelow).sort((a, b) => vlSubOrd(b) - vlSubOrd(a)), ...lvs.filter(l => !vlBelow(l)).sort((a, b) => vlLvN(a) - vlLvN(b))];
+  const flr = (ck, lv) => { const ss = SE.map(e => cellE(e, ck)).filter(Boolean); return { k: ck, lv, ss, s: ss[0] || null, v: VE.map(e => cellE(e, ck)).filter(Boolean) }; }, has = f => f.ss.length || f.v.length;
   const CH = []; B.zones.forEach(z => {
     const zf = ordUp([...z.sub]).map(lv => flr(z.k + '|' + lv, lv)).filter(has), zc = zf.length ? { k: z.k, z: z.k, ph: z.name, n: `${z.name} – ${LBL('below ground', 'تحت الأرض')}`, fl: zf } : null; if (zc) CH.push(zc);
     z.bl.forEach(b => { const bf = ordUp([...b.lvs]).map(lv => flr(b.k + '|' + lv, lv)).filter(has); if (bf.length) CH.push({ k: b.k, z: z.k, b: b.k, ph: z.name, n: b.name, code: b.code, up: bf.some(f => f.lv === 'GF') ? null : zc, fl: bf }); }); });
   const mx = (a, b) => !a ? b : !b ? a : a > b ? a : b, md = v => { v.sort((a, b) => a - b); return v.length ? v[v.length >> 1] : null; };
   const days = {}, dv = {}, ds = {}, cc = [], fix = d => nb && d && d <= SD ? D.add(SD, 1) : d;
   CH.forEach(ch => { const k = ch.k;
-    if (conc) { const sc = ch.fl.map(f => f.s).filter(Boolean), tot = Math.max(2, vlDays(null, k, 'slab', sc.length ? sc : ch.fl.map(f => f.v[0]).filter(Boolean)));
+    if (conc) { const sc = ch.fl.map(f => f.s).filter(Boolean), tot = Math.max(2, vlDays(null, k, SE[0] || 'slab', sc.length ? sc : ch.fl.map(f => f.v[0]).filter(Boolean)));
       const sp = md(ch.fl.filter(f => f.s && f.s.bl && f.v.some(c => c.bl)).map(f => D.diff(f.s.bl, f.v.map(c => c.bl).filter(Boolean).sort().pop())).filter(x => x > 0 && x < tot));
       const s0 = Math.max(1, Math.min(tot - 1, sp || Math.round(tot * 0.6))); ds[k] = (P && P.cs && P.cs[k]) || s0; dv[k] = (P && P.cv && P.cv[k]) || tot - s0; days[k] = dv[k] + ds[k]; }
     else days[k] = vlDays(P, k, el, ch.fl.map(f => f.s).filter(Boolean));
-    const one = (c, pre, from, d0) => { c.dk = conc ? pre + c.k : c.k; cc.push(c); if (c.done) { c.cy = null; return c.act; }
+    const one = (c, pre, from, d0) => { c.dk = conc ? pre + (pre === 's|' && c.el !== 'slab' ? c.el + '|' : '') + c.k : c.k; cc.push(c); if (c.done) { c.cy = null; return c.act; }
       let d = P && P.d && P.d[c.dk]; c.typed = !!(P && P.t && P.t[c.dk] && d); if (!d) d = fix(from ? D.add(from, d0) : (c.up || c.bl)); c.cy = d; return d; };
     let prev = ch.up ? ch.up.end : null;
     ch.fl.forEach(f => { let vr = null; f.v.forEach(c => { vr = mx(vr, one(c, 'v|', prev, dv[k])); });
-      const end = f.s ? (conc && vr ? one(f.s, 's|', vr, ds[k]) : one(f.s, 's|', prev, days[k])) : vr; prev = end || prev; });
+      let end = null; f.ss.forEach(c => { end = mx(end, conc && vr ? one(c, 's|', vr, ds[k]) : one(c, 's|', prev, days[k])); }); if (!f.ss.length) end = vr; prev = end || prev; });
     ch.end = prev; });
   const all = [], basis = o.basis === 'cy' ? 'cy' : 'up';
   const stat = c => { if (!c) return; c.d = c.done ? c.act : basis === 'cy' ? c.cy : c.up; c.pd = P && P.d ? P.d[c.dk] || null : null;
@@ -11584,7 +11640,12 @@ RP.P.playout = (el, pg) => {
   const bT = { up: `${LBL('Forecast dates of the latest update XER', 'التواريخ المتوقعة في آخر ملف تحديث XER')} (${B.lbl})`, cy: P ? `${LBL('Cycle plan', 'خطة الدورة')} · ${vlGrpName(L.el)} · Rev ${P.rev || 1} · ${D.fmt((P.at || '').slice(0, 10))} · ${P.by || ''}` : `${LBL('Cycle from the latest actual dates – not saved yet (Set cycle)', 'الدورة من آخر التواريخ الفعلية – لم تُحفظ بعد (إعداد الدورة)')} · ${vlGrpName(L.el)}` };
   const stN = { done: LBL('Done', 'منفذ'), la: LBL('Look-ahead', 'الأعمال القادمة'), od: LBL('Delayed', 'متأخر'), fu: LBL('Not due yet', 'لم يحن موعده') };
   /* controls (on screen only – the print sheet writes them in its selection line) */
-  const elC = `<div class="v2-g v2-els" role="group" aria-label="${LBL('Element', 'العنصر')}"><span class="v2-gl">${LBL('Element', 'العنصر')}</span>${B.elK.map(k => `<button class="v2-e ${ui.el === k ? 'on' : ''}" data-vle="${k}" title="${h(vlElName(k))}"><b aria-hidden="true">${VL_ICON[k] || '▭'}</b><span>${vlElName(k)}</span></button>`).join('')}</div>`;
+  /* elements: chips; with many work types (P6 codes) the concrete elements stay chips and the other works are in one list grouped by discipline */
+  const many = B.elK.length > 7, cK = many ? B.elK.filter(vlConc) : B.elK, oK = many ? B.elK.filter(k => !vlConc(k)) : [];
+  const chip = k => `<button class="v2-e ${ui.el === k ? 'on' : ''}" data-vle="${h(k)}" title="${h(vlElName(k))}${B.elD[k] ? ' · ' + h(B.elD[k]) : ''}"><b aria-hidden="true">${VL_ICON[k] || '▪'}</b><span>${h(vlElName(k))}</span></button>`;
+  const oG = {}; oK.forEach(k => (oG[B.elD[k] || LBL('Other', 'أخرى')] = oG[B.elD[k] || LBL('Other', 'أخرى')] || []).push(k));
+  const sel = oK.length ? `<label class="v2-esel ${oK.includes(ui.el) ? 'on' : ''}" title="${LBL('Other works – from the Work Type code of the XER', 'أعمال أخرى – من كود Work Type في ملف XER')}"><b aria-hidden="true">${oK.includes(ui.el) ? (VL_ICON[ui.el] || '▪') : '▾'}</b><select data-vles>${oK.includes(ui.el) ? '' : `<option value="">${LBL('Other works', 'أعمال أخرى')} (${oK.length})</option>`}${Object.keys(oG).map(g => `<optgroup label="${h(g)}">${oG[g].map(k => `<option value="${h(k)}" ${ui.el === k ? 'selected' : ''}>${h(vlElName(k))}</option>`).join('')}</optgroup>`).join('')}</select></label>` : '';
+  const elC = `<div class="v2-g v2-els" role="group" aria-label="${LBL('Element', 'العنصر')}"><span class="v2-gl">${LBL('Element', 'العنصر')}</span>${cK.map(chip).join('')}${sel}${cfg ? `<button class="v2-btn v2-ecb" data-vlec title="${LBL('Elements & source of the layout (P6 activity codes / WBS), cycle part of each element', 'العناصر ومصدر المخطط (أكواد أنشطة P6 / WBS)، وجزء كل عنصر من الدورة')}">${ic('list')}</button>` : ''}</div>`;
   const bsC = `<div class="v2-g"><span class="v2-gl">${LBL('Planned dates', 'التواريخ المخططة')}</span><div class="v2-seg">${['up', 'cy'].map(k => `<button class="${ui.basis === k ? 'on' : ''}" data-vlb="${k}" title="${h(bT[k])}">${bN[k]}</button>`).join('')}</div></div>`;
   const laC = `<div class="v2-g v2-lag ${laOn ? '' : 'off'}" role="group" aria-label="${LBL('Look-ahead', 'الأعمال القادمة')}"><button class="v2-sw ${laOn ? 'on' : ''}" data-vlla role="switch" aria-checked="${laOn}" title="${laOn ? LBL('Look-ahead shown – click to remove the look-ahead and its colour from the layout', 'الأعمال القادمة ظاهرة – اضغط لإزالتها ولونها من العرض') : LBL('Look-ahead off – click to show it again', 'الأعمال القادمة مخفية – اضغط لإظهارها')}"><i></i><span>${LBL('Look-ahead', 'الأعمال القادمة')}</span></button>
     <div class="v2-seg">${LA_WIN.map(n => `<button class="${!ui.to && n === ui.w ? 'on' : ''}" data-vlw="${n}" ${laOn ? '' : 'disabled'}>${n} ${LBL('wks', 'أسابيع')}</button>`).join('')}<label class="v2-to ${ui.to ? 'on' : ''}" title="${LBL('Look-ahead until a date', 'الأعمال القادمة حتى تاريخ')}"><span>${LBL('Until', 'حتى')}</span><input type="date" data-vlto value="${we}" min="${D.add(B.sd, 1)}" ${laOn ? '' : 'disabled'}></label></div></div>`;
@@ -11614,7 +11675,7 @@ RP.P.playout = (el, pg) => {
     return rpTip(b ? `${b.name} · ${zN(c.z)}` : zN(c.z), rows); };
   const pI = p => L.PH.indexOf(p), hA = (ci, zi) => `${ci != null && ci >= 0 ? ` data-c="${ci}"` : ''}${zi != null ? ` data-z="${zi}"` : ''}`;   // column / phase of a cell (hover shading)
   const td = (c, x, span, ci, zi) => { if (!c) return `<td class="v2-x${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)}></td>`;
-    return `<td class="v2-c s-${c.s}${c.rf ? ' rf' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)} data-vlq="${h(c.k)}" data-tp="${tip(c)}"><div class="v2-in"><em>${c.rf ? LBL('Roof', 'السطح') : /^L/.test(c.lv) ? 'L' + vlLvTxt(c.lv) : vlLvTxt(c.lv)}</em><span dir="ltr">${c.d ? D.fmt(c.d) : '—'}</span>${!c.done && c.started && cols.length <= 8 ? `<small dir="ltr">${fmtN(c.pct, 0)}%</small>` : ''}</div>${!c.done && c.started ? `<i class="v2-pg" style="width:${Math.max(4, Math.min(100, c.pct)).toFixed(0)}%"></i>` : ''}</td>`; };
+    return `<td class="v2-c s-${c.s}${c.rf ? ' rf' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)} data-vlq="${h(c.k)}" data-tp="${tip(c)}"><div class="v2-in"><em>${c.lv === 'UR' ? LBL('Upper roof', 'سطح علوي') : c.rf ? LBL('Roof', 'السطح') : /^L/.test(c.lv) ? 'L' + vlLvTxt(c.lv) : vlLvTxt(c.lv)}</em><span dir="ltr">${c.d ? D.fmt(c.d) : '—'}</span>${!c.done && c.started && cols.length <= 8 ? `<small dir="ltr">${fmtN(c.pct, 0)}%</small>` : ''}</div>${!c.done && c.started ? `<i class="v2-pg" style="width:${Math.max(4, Math.min(100, c.pct)).toFixed(0)}%"></i>` : ''}</td>`; };
   const cols = L.cols, zE = (x, i) => i > 0 && cols[i - 1].p !== x.p ? ' zs' : '';
   const nRows = L.maxRow + L.sub.length;
   const head1 = L.PH.map((p, i) => `<th class="v2-ph${i ? ' zs' : ''}" colspan="${Math.max(1, p.bs.length)}" data-z="${i}" style="--pc:${p.col}" data-vlf="${h(p.z)}" title="${h(p.name)}">${h(p.name)}</th>`).join('');
@@ -11652,6 +11713,8 @@ RP.P.playout = (el, pg) => {
   const re = () => RP.show(document.getElementById('rpPage'), pg);
   [el, ov].filter(Boolean).forEach(root => {
     root.querySelectorAll('[data-vle]').forEach(b => b.onclick = () => { ui.el = b.dataset.vle; re(); });
+    root.querySelectorAll('[data-vles]').forEach(x => x.onchange = () => { if (x.value) { ui.el = x.value; re(); } });
+    root.querySelectorAll('[data-vlec]').forEach(b => b.onclick = () => vlElDialog(B, re));
     root.querySelectorAll('[data-vlb]').forEach(b => b.onclick = () => { ui.basis = b.dataset.vlb; re(); });
     root.querySelectorAll('[data-vlw]').forEach(b => b.onclick = () => { ui.w = +b.dataset.vlw; ui.to = null; re(); });
     root.querySelectorAll('[data-vlla]').forEach(b => b.onclick = () => { ui.la = !laOn; if (!ui.la && ui.fx === 'la') ui.fx = 'all'; re(); });
@@ -11710,7 +11773,7 @@ function rpVLcell(L, q, re) {
   const c = L.all.find(x => x.k === q); if (!c) return; const can = rpCan('rcfg'), B = L.B, key = q + '|' + L.el, P = L.P;
   const zN = ((L.PH.find(p => p.z === c.z) || {}).name) || c.z, b = c.b ? L.PH.flatMap(p => p.bs).find(x => x.k === c.b) : null;
   const row = (k, v) => `<div class="vl-dr"><span>${k}</span><b dir="ltr">${v}</b></div>`;
-  const ch = L.CH.find(x => x.fl.some(f => f.s === c || f.v.includes(c))), ck = ch ? ch.k : '', d_ = LBL('d', 'ي');
+  const ch = L.CH.find(x => x.fl.some(f => f.ss.includes(c) || f.v.includes(c))), ck = ch ? ch.k : '', d_ = LBL('d', 'ي');
   const cyR = !ck ? '' : L.conc ? row(LBL('Concrete cycle of the floor', 'دورة الخرسانة للدور'), `${LBL('columns', 'أعمدة')} ${L.dv[ck]} + ${LBL('slab', 'بلاطة')} ${L.ds[ck]} = ${L.days[ck]} ${d_}`) : row(`${LBL('Cycle', 'الدورة')} · ${vlElName(L.el)}`, `${L.days[ck]} ${d_} / ${LBL('floor', 'دور')}`);
   const body = `<div class="vl-dd">${row(LBL('Element', 'العنصر'), vlElName(L.el))}${c.done ? row(LBL('Actual finish', 'تاريخ التنفيذ الفعلي'), D_fmt(c.act) + (c.fixed ? ' ✎' : '')) + (c.fixed ? row(LBL('Entered by the team', 'المسجل من الفريق'), D_fmt(c.actRaw)) : '') : row(LBL('Progress recorded', 'نسبة الإنجاز المسجلة'), fmtN(c.pct, 0) + '%')}
       ${row(`${LBL('Latest update', 'آخر تحديث')} ${B.lbl}`, D_fmt(c.done ? c.up : c.up))}${!c.done ? row(P ? `${LBL('Cycle plan', 'خطة الدورة')} Rev ${P.rev || 1}` : LBL('Cycle (not saved)', 'الدورة (غير محفوظة)'), D_fmt(c.cy) + (c.typed ? ' ✎' : '')) : c.pd ? row(LBL('Cycle plan date', 'تاريخ خطة الدورة'), D_fmt(c.pd)) : ''}${row(LBL('Baseline', 'الأساسي'), D_fmt(c.bl))}${cyR}
@@ -11722,19 +11785,45 @@ function rpVLcell(L, q, re) {
     onMount: (m, close) => {
       const sv = v => { if (c.done) { const o = clone(S.db.playout || {}); o.act = o.act || {}; if (v && v !== c.actRaw) o.act[key] = v; else delete o.act[key]; S.db.playout = stamp(o); touch('progress layout actual date', `${q} ${L.el}: ${v || '—'} (${LBL('entered', 'المسجل')} ${c.actRaw || '—'})`); }
         else { const o = P ? { d: Object.assign({}, P.d), t: Object.assign({}, P.t || {}) } : { d: {}, t: {} };
-          const ch = L.CH.find(x => x.fl.some(f => f.s === c || f.v.includes(c))), fi = ch ? ch.fl.findIndex(f => f.s === c || f.v.includes(c)) : -1;   // the floors above follow (and the slab of this floor after its columns)
-          if (ch) { const fr = (f, xs) => xs.filter(Boolean).forEach(x => { if (!x.done && x !== c && !o.t[x.dk]) delete o.d[x.dk]; }); ch.fl.slice(fi + 1).forEach(f => fr(f, [f.s, ...f.v])); if (ch.fl[fi].s !== c) fr(ch.fl[fi], [ch.fl[fi].s]); }
+          const ch = L.CH.find(x => x.fl.some(f => f.ss.includes(c) || f.v.includes(c))), fi = ch ? ch.fl.findIndex(f => f.ss.includes(c) || f.v.includes(c)) : -1;   // the floors above follow (and the slab of this floor after its columns)
+          if (ch) { const fr = (f, xs) => xs.filter(Boolean).forEach(x => { if (!x.done && x !== c && !o.t[x.dk]) delete o.d[x.dk]; }); ch.fl.slice(fi + 1).forEach(f => fr(f, [...f.ss, ...f.v])); if (!ch.fl[fi].ss.includes(c)) fr(ch.fl[fi], ch.fl[fi].ss); }
           if (v) { o.d[c.dk] = v; o.t[c.dk] = 1; } else { delete o.d[c.dk]; delete o.t[c.dk]; }
           vlMakePlan(L.el, {}, { edit: !!P, nb: !P, P: o, note: `${q}: ${v || '—'}` }); S.ui.vl.basis = 'cy'; }
         close(); re(); };
       const s = m.querySelector('[data-vls2]'); if (s) s.onclick = () => { const v = m.querySelector('[data-vld]').value; if (!v) return toast(LBL('Choose a date', 'اختر تاريخاً'), 'bad'); if (c.done && v > B.sd) return toast(LBL('The actual date cannot be after the status date', 'لا يمكن أن يكون التاريخ الفعلي بعد تاريخ الحالة'), 'bad'); sv(v); };
       const cl = m.querySelector('[data-vlc]'); if (cl) cl.onclick = () => sv(''); } });
 }
+/* elements & source (portal manager): where the layout comes from (Auto / P6 activity codes / WBS), the code of each part, and the part of every element in
+   the cycle – Slab or Columns & walls of the concrete cycle, a cycle of its own, or hidden (db.playout.elc, db.playout.src) – decision 130 */
+function vlElDialog(B, re) {
+  const cfg = S.db.playout || {}, elc = cfg.elc || {}, sm = cfg.src || 'auto', d_ = LBL('activities', 'نشاط');
+  const used = B.wbs === 'p6' ? LBL('P6 activity codes', 'أكواد أنشطة P6') : B.wbs === 'codes' ? LBL('Activity names', 'أسماء الأنشطة') : LBL('WBS of the XER', 'تقسيم WBS لملف XER');
+  const R0 = B.src || { zone: CODE.role('zone'), building: CODE.role('building', CODE.role('zone')), level: CODE.role('level'), work: CODE.role('work') };
+  const rl = [[LBL('Phase bands', 'نطاقات المراحل'), R0.zone], [LBL('Building columns', 'أعمدة المباني'), R0.building], [LBL('Floors', 'الأدوار'), R0.level], [LBL('Elements', 'العناصر'), R0.work]];
+  const PT = [['s', LBL('Concrete – slab', 'خرسانة – بلاطة')], ['v', LBL('Concrete – columns & walls', 'خرسانة – أعمدة وحوائط')], ['o', LBL('Own cycle', 'دورة خاصة')], ['x', LBL('Hidden', 'مخفي')]];
+  const opt = (k, v, t) => `<label class="ck"><input type="radio" name="vlsrc" value="${v}" ${sm === v ? 'checked' : ''}> ${t}</label>`;
+  modal({ title: LBL('Elements & source of the layout', 'العناصر ومصدر المخطط'), size: 'lg', body: `<div class="v2-ed">
+      <div class="v2-eds"><b>${LBL('Source', 'المصدر')}</b>${opt(0, 'auto', LBL('Auto', 'تلقائي'))}${opt(0, 'p6', LBL('P6 activity codes', 'أكواد أنشطة P6'))}${opt(0, 'wbs', LBL('WBS', 'تقسيم WBS'))}
+        <span class="chip">${LBL('In use', 'المستخدم الآن')}: <b>${used}</b></span></div>
+      <div class="muted small">${LBL('Auto reads the Global activity codes of the XER files (baseline + updates); when more than 2 % of the floor activities have no phase / building code it reads the WBS. Nothing else to set: a new project builds this page from its XER files, offline.', 'التلقائي يقرأ أكواد الأنشطة العامة (Global) في ملفات XER (الأساسي + التحديثات)؛ وإذا كان أكثر من 2% من أنشطة الأدوار بدون كود مرحلة / مبنى يقرأ تقسيم WBS. لا شيء آخر للإعداد: أي مشروع جديد تُبنى صفحته من ملفات XER بدون إنترنت.')}</div>
+      <table class="t v2-edr"><tbody>${rl.map(([t, k]) => `<tr><th>${t}</th><td>${k ? `<code>${h(k)}</code>` : '—'}</td></tr>`).join('')}<tr><th>${LBL('Floor activities placed', 'أنشطة الأدوار المعروضة')}</th><td>${fmtN(B.cN || B.nAct)}${B.cBad ? ` · <span class="neg">${fmtN(B.cBad)} ${LBL('without a phase / building code (New Code Value)', 'بدون كود مرحلة / مبنى (New Code Value)')}</span>` : ''}</td></tr></tbody></table>
+      <div class="muted small">${LBL('The codes of each part are set on Data Collection › Lists & settings › P6 activity codes (roles).', 'أكواد كل جزء تُحدد من جمع البيانات › القوائم والإعدادات › أكواد أنشطة P6 (الأدوار).')}</div>
+      <div class="v2-plt"><table class="t"><thead><tr><th>${LBL('Element', 'العنصر')}</th><th>${LBL('Discipline', 'التخصص')}</th><th>${LBL('Activities', 'الأنشطة')}</th><th>${LBL('Part in the cycle', 'الجزء في الدورة')}</th></tr></thead>
+        <tbody>${B.elA.map(k => `<tr><td><b>${VL_ICON[k] || '▪'}</b> ${h(vlElName(k))}</td><td>${h(B.elD[k] || '')}</td><td>${fmtN(B.elC[k] || 0)} ${d_}</td><td><select class="in" data-vlpt="${h(k)}">${PT.map(([v, t]) => `<option value="${v}" ${vlPart(k) === v ? 'selected' : ''}>${t}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></div>`,
+    foot: `<button class="btn" data-vlrs>${LBL('Back to automatic', 'الرجوع للتلقائي')}</button><span class="sp"></span><button class="btn" data-vlx>${T('cancel')}</button><button class="btn pri" data-vlsv>${T('save')}</button>`,
+    onMount: (m, close) => {
+      const save = (src, el) => { const o = clone(S.db.playout || {}); if (src === 'auto') delete o.src; else o.src = src; if (Object.keys(el).length) o.elc = el; else delete o.elc; S.db.playout = stamp(o); touch('progress layout elements', `${src} · ${Object.keys(el).map(k => k + '=' + el[k]).join(', ') || 'automatic'}`); VLC.key = ''; close(); re(); };
+      m.querySelector('[data-vlx]').onclick = close;
+      m.querySelector('[data-vlrs]').onclick = () => save('auto', {});
+      m.querySelector('[data-vlsv]').onclick = () => { const el = {}; m.querySelectorAll('[data-vlpt]').forEach(x => { const k = x.dataset.vlpt, d = k === 'slab' ? 's' : (VL_EK.find(r => r[0] === k) || [])[4] ? 'v' : 'o'; if (x.value !== d) el[k] = x.value; });
+        const v = (m.querySelector('[name=vlsrc]:checked') || {}).value || 'auto'; if (!B.elA.some(k => (el[k] || vlPart(k)) !== 'x' || el[k] === undefined && vlPart(k) !== 'x') && false) return; save(v, el); };
+    } });
+}
 /* the cycle plan of the element's group: concrete (column & wall days + slab days of one floor, one plan for slabs / columns / walls & cores) or the element
    alone (its days on one floor); Recycle from the latest actual dates (same or new days), revisions */
 function rpVLplan(L, re, recyc) {
   const B = L.B, el = L.el, gk = L.gk, conc = L.conc, P = L.P, revs = (((S.db.playout || {}).revs || {})[gk] || []).slice().reverse(), d_ = LBL('d', 'ي');
-  const end = f => f.s || f.v[0], dn = f => f.s ? f.s.done : f.v.every(c => c.done), fa = f => f.s && f.s.done ? f.s.act : f.v.map(c => c.act).filter(Boolean).sort().pop();
+  const end = f => f.s || f.v[0], dn = f => f.ss.length ? f.ss.every(c => c.done) : f.v.every(c => c.done), fa = f => (f.ss.length ? f.ss : f.v).map(c => c.act).filter(Boolean).sort().pop();
   const rows = L.CH.map(ch => ({ k: ch.k, n: ch.n, code: ch.code || '', ph: ch.ph, fl: ch.fl }));
   const last = r => { const f = r.fl.filter(dn).pop(); return f ? `${vlLvTxt(f.lv)} · ${D.fmt(fa(f))}` : '—'; }, nxt = r => r.fl.find(f => !dn(f));
   const typed = P && P.t && Object.keys(P.t).length, hiV = conc && el !== 'slab', hiS = conc && el === 'slab';
@@ -11757,7 +11846,7 @@ function rpVLplan(L, re, recyc) {
       const rd = a => { const o = {}; m.querySelectorAll(`[${a}]`).forEach(i => { const v = Math.round(+i.value); if (v >= 1 && v <= 90) o[i.getAttribute(a)] = v; }); return o; };
       const cy = () => conc ? { cv: rd('data-pv'), cs: rd('data-ps') } : rd('data-pk'), tot = (d, k) => conc ? (d.cv[k] && d.cs[k] ? d.cv[k] + d.cs[k] : 0) : d[k] || 0;
       const prev = () => { const d = cy(), nb = m.querySelector('[data-pnb]').checked; rows.forEach(r => { const t = m.querySelector(`tr[data-pr="${CSS.escape(r.k)}"]`), n0 = tot(d, r.k); if (!t) return; if (conc) t.querySelector('[data-pt]').innerHTML = `<b>${n0 || '—'}</b> ${d_}`; if (!n0) return;
-          let p = fa(r.fl.filter(dn).pop() || { v: [] }) || null, n = null, e = null;
+          let p = fa(r.fl.filter(dn).pop() || { ss: [], v: [] }) || null, n = null, e = null;
           r.fl.filter(f => !dn(f)).forEach((f, i) => { let x = p ? D.add(p, n0) : (end(f).up || end(f).bl); if (nb && x && x <= B.sd) x = D.add(B.sd, 1); if (!i) n = [f, x]; e = x; p = x; });
           t.querySelector('[data-pn]').textContent = n ? `${vlLvTxt(n[0].lv)} · ${D.fmt(n[1])}` : '—'; t.querySelector('[data-pe]').textContent = e ? D.fmt(e) : '—'; }); };
       m.querySelectorAll('[data-pk],[data-pv],[data-ps]').forEach(i => i.oninput = prev); m.querySelector('[data-pnb]').onchange = prev;

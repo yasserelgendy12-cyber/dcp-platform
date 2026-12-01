@@ -1977,6 +1977,7 @@ table.v2t.nr .v2-in em{display:none}table.v2t.nr .v2-in{gap:3px}
 .pu-pf{height:30px;max-width:210px;font-size:12px}
 .ov>.md{align-self:flex-start;height:auto;flex:0 0 auto}
 .pu-kb{font-size:11px;color:#B76E00;font-weight:600;min-height:14px;margin-top:3px}.pu-kb:empty{display:none}
+.pu-x{gap:6px}.pu-x svg{width:14px;height:14px}
 
 </style>
 </head>
@@ -8140,7 +8141,7 @@ PU.screen = lg => {
   lg.innerHTML = `<div class="pt">${ptHead(sdb, `${ptLang()}<button class="pt-back" data-back>${ic('out')}${T('pt_back')}</button>`)}
     <main class="pt-um"><div class="pu">
       <div class="pu-h"><div class="pu-ht"><h2>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</h2><span>${LBL('Each person is defined once – the name (sign-in) and one PIN – and given the portals and projects here. Activation and the permissions inside each portal are set by its portal manager, per project.', 'يُعرَّف كل شخص مرة واحدة – الاسم (للدخول) ورقم سري واحد – ويُمنح البوابات والمشاريع من هنا. التفعيل والصلاحيات داخل كل بوابة يحددها مدير البوابة لكل مشروع.')}</span></div><span class="sp"></span><span data-sy>${PSYNC.chip(st.sy)}</span>
-        <button class="btn" data-imp${TIP.a(LBL('Import existing users', 'استيراد المستخدمين الحاليين'), LBL('The users already defined inside the portals of each project: merge each person into one platform account (name + PIN). Their permissions in each portal stay as they are.', 'المستخدمون المعرّفون حالياً داخل بوابات كل مشروع: ادمج كل شخص في حساب منصة واحد (الاسم + رقم سري). تبقى صلاحياته في كل بوابة كما هي.'))}>${ic('up')}${LBL('Import existing users', 'استيراد المستخدمين الحاليين')}</button><button class="btn pri" data-add>${ic('plus')}${LBL('New user', 'مستخدم جديد')}</button></div>
+        <button class="btn" data-imp${TIP.a(LBL('Import existing users', 'استيراد المستخدمين الحاليين'), LBL('The users already defined inside the portals of each project: merge each person into one platform account (name + PIN). Their permissions in each portal stay as they are.', 'المستخدمون المعرّفون حالياً داخل بوابات كل مشروع: ادمج كل شخص في حساب منصة واحد (الاسم + رقم سري). تبقى صلاحياته في كل بوابة كما هي.'))}>${ic('up')}${LBL('Import existing users', 'استيراد المستخدمين الحاليين')}</button><button class="btn pri" data-add>${ic('plus')}${LBL('New user', 'مستخدم جديد')}</button><button class="btn pu-x" data-pux${TIP.a(LBL('Close', 'إغلاق'), LBL('Close Platform users and go back to the front screen (Esc). You stay signed in.', 'إغلاق مستخدمي المنصة والعودة للواجهة (Esc). تبقى مسجّل الدخول.'))}>${ic('x')}${LBL('Close', 'إغلاق')}</button></div>
       <div class="pu-k">${k.map(([a, b, c]) => `<div class="${c}"><span>${a}</span><b dir="ltr">${fmtN(b)}</b></div>`).join('')}</div>
       ${boot ? `<div class="notice warn pu-boot">${ic('key')}<div>${LBL('First setup: create the platform manager account (yourself) – it signs in with its name and PIN from now on.', 'الإعداد الأول: أنشئ حساب مدير المنصة (حسابك) – يدخل باسمه والرقم السري من الآن.')}</div></div>` : ''}
       <div class="pu-w"><section class="pu-l"><div class="usb"><input class="in search" data-q placeholder="${h(LBL('Search name, title or email…', 'بحث بالاسم أو الصفة أو الإيميل…'))}" value="${h(st.q)}"><select class="in pu-pf" data-pf title="${h(LBL('Users of one project', 'مستخدمو مشروع واحد'))}"><option value="">${LBL('All projects', 'كل المشاريع')}</option>${P.map(x => `<option value="${h(x.id)}" ${st.pf === x.id ? 'selected' : ''}>${h(x.p.number || x.id)} · ${h(projTitle(x.p))}</option>`).join('')}</select><div class="seg">${[['active', LBL('Active', 'النشطون')], ['all', LBL('All', 'الكل')], ['off', LBL('Stopped', 'موقوف')]].map(([a, l]) => `<button class="${st.show === a ? 'on' : ''}" data-sh="${a}">${l}</button>`).join('')}</div></div>
@@ -8148,7 +8149,9 @@ PU.screen = lg => {
         <section class="pu-e" data-ed></section></div>
     </div></main><footer class="pt-f">${sigHTML(true)}</footer></div>`;
   ptCommon({ lg });
-  lg.querySelector('[data-back]').onclick = () => { S.ui.front = null; S.ui.puBoot = false; showLogin(); };
+  const shut = () => { document.removeEventListener('keydown', PU._esc); S.ui.front = null; S.ui.puBoot = false; showLogin(); };
+  lg.querySelector('[data-back]').onclick = shut; lg.querySelector('[data-pux]').onclick = shut;
+  document.removeEventListener('keydown', PU._esc); PU._esc = e => { if (e.key === 'Escape' && S.ui.front === 'users' && !document.querySelector('.ov')) { e.preventDefault(); shut(); } }; document.addEventListener('keydown', PU._esc);
   const acc = u => { if (st.pf && !u.pman) { const x = P.find(q => q.id === st.pf); return ['dc', 'rp'].filter(g => PU.grants(u, st.pf, g)).map(g => { const k = PU.state(x.db, g, u).st; return `<span class="bdg ${g === 'dc' ? 'navy' : 'info'} pu-ab">${LBL(...PUL.g[g])}</span> <span class="pu-s ${PUL.st[k][2]}">${LBL(PUL.st[k][0], PUL.st[k][1])}</span>`; }).join('<br>'); }
     if (u.pman) return `<span class="bdg warn">${ic('key')}${PUL.pm()}</span>`;
     return ['dc', 'rp'].map(g => { const ps = P.filter(x => PU.grants(u, x.id, g)); if (!ps.length) return ''; const pend = ps.filter(x => PU.state(x.db, g, u).st === 'pending').length;

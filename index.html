@@ -1974,6 +1974,7 @@ table.v2t.nr .v2-in em{display:none}table.v2t.nr .v2-in{gap:3px}
 .pf-t th:not(.n),.pf-t td:not(.n){text-align:start}
 #side .brand.pjsw-dc{cursor:pointer;border-radius:10px;transition:background .15s}#side .brand.pjsw-dc:hover{background:rgba(255,255,255,.07)}
 .pj-dch{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:700;color:#E3D49A;border:1px solid rgba(227,212,154,.45);border-radius:8px;padding:4px 8px;width:max-content}.pj-dch svg{width:14px;height:14px}.pj-dch b{background:#E3D49A;color:#12202B;border-radius:7px;padding:0 6px;font-size:10.5px}
+.pu-pf{height:30px;max-width:210px;font-size:12px}
 
 </style>
 </head>
@@ -7934,14 +7935,14 @@ function imgData(file, max, type) {
 }
 
 /* ===== PLATFORM USERS & PROJECT FILTER (01-Dec-2026, decision 133) =====
-   One account per person for the whole platform – name, email and ONE PIN – defined once on the front screen by the platform manager:
+   One account per person for the whole platform – the NAME (sign-in) and ONE PIN, email optional – defined once on the front screen by the platform manager:
    - db.pusers[] = {_id:'pu_…', name, title, email, pinHash = SHA-256('dcp-p:<id>:<pin>'), pinSetAt, active, pman (platform manager),
                     access: {<project id>: ['dc' | 'rp']}, _at, _by, (_del)} – merged per record (COLLS). A copy lives in every project database
                     the account reaches (its projects; every project for a platform manager), so a team member who links only his project can sign in.
    - Access = which portal(s) of which project(s), set on the front screen. Activation and the permissions inside a portal are set by that portal's
      manager, per project: the portal record (db.users for Data Collection, db.rusers for Reports & 4D) carries pu = <platform user id>.
      Granted but not activated = "awaiting activation". The platform manager holds everything in every portal of every project.
-   - Sign-in once per session: email + PIN on any gate; then the gates open directly and the project filter (PJ) moves between projects.
+   - Sign-in once per session: the name chosen from the list of the people who may enter that project / portal + PIN (02-Dec-2026, Yasser); then the gates open directly and the project filter (PJ) moves between projects.
    - Existing portal users are imported and linked (their permissions stay); portal-only users keep signing in until they are linked.
    - The changes reach the other project files at once (PSYNC: OneDrive link or data folder of each project), else the next time the project opens. */
 const PU = {
@@ -7984,11 +7985,13 @@ const PU = {
   /* ---------- session: once per browser tab, 12 hours ---------- */
   sess() { try { const o = JSON.parse(sessionStorage.getItem(PU.SK) || 'null'); return o && o.exp > Date.now() ? o.id : null; } catch (e) { return null; } },
   setSess(id) { PU.cur = id || null; try { if (id) sessionStorage.setItem(PU.SK, JSON.stringify({ id, exp: Date.now() + PU.HRS * 3600e3 })); else sessionStorage.removeItem(PU.SK); } catch (e) { } },
-  lastMail() { try { return localStorage.getItem(PU.EK) || ''; } catch (e) { return ''; } },
-  async signIn(email, pin) {
-    const u = PU.byEmail(email); if (!u || u.active === false || !pin || (await PU.hash(u._id, pin)) !== u.pinHash) return null;
-    PU.setSess(u._id); try { localStorage.setItem(PU.EK, PU.em(email)); } catch (e) { } return u;
+  last() { try { return localStorage.getItem(PU.EK) || ''; } catch (e) { return ''; } },
+  nm: n => String(n || '').trim().toLowerCase().replace(/\s+/g, ' '),
+  async signIn(id, pin) {   // by the account chosen from the list (the name), + PIN
+    const u = PU.get(id); if (!u || u.active === false || !pin || (await PU.hash(u._id, pin)) !== u.pinHash) return null;
+    PU.setSess(u._id); try { localStorage.setItem(PU.EK, u._id); } catch (e) { } return u;
   },
+  sel(list, cur) { return `<select class="in" data-pus>${list.length ? '' : `<option value="">—</option>`}${list.map(u => `<option value="${h(u.v || u._id)}" ${(u.v || u._id) === cur ? 'selected' : ''}>${h(u.name)}${u.title ? ' — ' + h(u.title) : ''}</option>`).join('')}</select>`; },
   by: () => S.user ? S.user.name : PU.me() ? PU.me().name : LBL('Planner (master PIN)', 'التخطيط (الرمز الرئيسي)'),
   /* write an account (or its removal) into every project database it reaches: its projects, every project of a platform manager,
      and the copies already held (so a change or a removal reaches them). more(db): further changes of the same save (links of portal records) */
@@ -8059,12 +8062,13 @@ PU.front0 = async projs => {
 };
 PU.front = ctx => {
   const { lg, seldb } = ctx, me = PU.me(), any = PU.list().length > 0, lang = lg.querySelector('.pt-h .pt-lang'); if (!lang) return;
-  const x = me ? `<div class="pu-me"><button class="pt-rl pu-mb" data-pume aria-haspopup="menu">${ic('user')}<b dir="auto">${h(me.name)}</b>${me.pman ? `<em>${PUL.pm()}</em>` : ''}<i class="pu-cv"></i></button></div>`
-    : any ? `<button class="pt-rl pu-in" data-puin>${ic('user')}${LBL('Sign in', 'تسجيل الدخول')}</button>`
-    : seldb ? `<button class="pt-rl" data-puboot${TIP.a(LBL('Platform users', 'مستخدمو المنصة'), LBL('Define every user once – email and one PIN – and give access to the portals and projects. The first account is the platform manager (master Planner PIN of the project shown).', 'عرّف كل مستخدم مرة واحدة – إيميل ورقم سري واحد – وامنحه الوصول للبوابات والمشاريع. أول حساب هو مدير المنصة (بالرمز الرئيسي للتخطيط للمشروع المعروض).'))}>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button>` : '';
+  const x = me ? `<div class="pu-me"><button class="pt-rl pu-mb" data-pume aria-haspopup="menu">${ic('user')}<b dir="auto">${h(me.name)}</b>${me.pman ? `<em>${PUL.pm()}</em>` : ''}<i class="pu-cv"></i></button></div>${me.pman ? `<button class="pt-rl pu-in" data-puusr>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button>` : ''}`
+    : any ? `<button class="pt-rl pu-in" data-puusr${TIP.a(LBL('Platform users', 'مستخدمو المنصة'), LBL('For the platform manager: every user of the platform, the projects and portals of each one, add and change users.', 'لمدير المنصة: كل مستخدمي المنصة، ومشاريع وبوابات كل منهم، وإضافة المستخدمين وتعديلهم.'))}>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button><button class="pt-rl" data-puin>${ic('user')}${LBL('Sign in', 'تسجيل الدخول')}</button>`
+    : seldb ? `<button class="pt-rl" data-puboot${TIP.a(LBL('Platform users', 'مستخدمو المنصة'), LBL('Define every user once – name and one PIN – and give access to the portals and projects. The first account is the platform manager (master Planner PIN of the project shown).', 'عرّف كل مستخدم مرة واحدة – الاسم ورقم سري واحد – وامنحه الوصول للبوابات والمشاريع. أول حساب هو مدير المنصة (بالرمز الرئيسي للتخطيط للمشروع المعروض).'))}>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button>` : '';
   lang.insertAdjacentHTML('beforebegin', x);
   const mb = lg.querySelector('[data-pume]'); if (mb) mb.onclick = () => PU.meMenu(mb);
   const ib = lg.querySelector('[data-puin]'); if (ib) ib.onclick = () => PU.signInDialog();
+  const ub = lg.querySelector('[data-puusr]'); if (ub) ub.onclick = () => { const m = PU.me(); if (m && m.pman) { S.ui.front = 'users'; return showLogin(); } PU.signInDialog(u => { if (!u.pman) { toast(LBL('Only the platform manager opens the platform users.', 'مستخدمو المنصة لمدير المنصة فقط.'), 'warn'); return showLogin(); } S.ui.front = 'users'; showLogin(); }, true); };
   const bb = lg.querySelector('[data-puboot]'); if (bb) bb.onclick = () => PU.bootDialog(seldb);
   if (me && seldb) lg.querySelectorAll('.pt-gate[data-gate]').forEach(b => { const s = PU.state(seldb, b.dataset.gate, me), f = b.querySelector('.gfor');
     if (s.st === 'none') { b.disabled = true; b.title = LBL('You have no access to this portal of this project', 'ليس لديك وصول لهذه البوابة في هذا المشروع'); }
@@ -8079,12 +8083,12 @@ PU.meMenu = anchor => {
   setTimeout(() => { PU._out = e => { if (!m.contains(e.target)) PU.closeMenu(); }; document.addEventListener('mousedown', PU._out, true); }, 0);
 };
 PU.closeMenu = () => { const m = document.getElementById('pumenu'); if (m) m.remove(); if (PU._out) document.removeEventListener('mousedown', PU._out, true); PU._out = null; };
-PU.signInDialog = then => modal({ title: LBL('Sign in to the platform', 'تسجيل الدخول للمنصة'), size: 'sm',
-  body: `<div class="small muted" style="margin-bottom:10px">${LBL('One account for every project and portal you were given. Sign in once; the portals then open without the PIN.', 'حساب واحد لكل المشاريع والبوابات الممنوحة لك. سجّل الدخول مرة واحدة؛ ثم تفتح البوابات بدون الرقم السري.')}</div><label class="f">${LBL('Email', 'البريد الإلكتروني')}<input class="in" type="email" dir="ltr" data-pem value="${h(PU.lastMail())}" autocomplete="username"></label><label class="f" style="margin-top:8px">${LBL('PIN', 'الرقم السري')}<input class="in" type="password" data-ppin autocomplete="current-password"></label>`,
+PU.signInDialog = (then, mgrOnly) => { const L = PU.list().filter(u => u.active !== false && (!mgrOnly || u.pman)).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  modal({ title: mgrOnly ? LBL('Platform users – platform manager', 'مستخدمو المنصة – مدير المنصة') : LBL('Sign in to the platform', 'تسجيل الدخول للمنصة'), size: 'sm',
+  body: `<div class="small muted" style="margin-bottom:10px">${mgrOnly ? LBL('Choose your name and enter your PIN.', 'اختر اسمك وأدخل الرقم السري.') : LBL('One account for every project and portal you were given. Sign in once; the portals then open without the PIN.', 'حساب واحد لكل المشاريع والبوابات الممنوحة لك. سجّل الدخول مرة واحدة؛ ثم تفتح البوابات بدون الرقم السري.')}</div><label class="f">${LBL('User', 'المستخدم')}${PU.sel(L, PU.last())}</label><label class="f" style="margin-top:8px">${LBL('PIN', 'الرقم السري')}<input class="in" type="password" data-ppin autocomplete="off"></label>`,
   foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-k>${ic('user')}${LBL('Sign in', 'دخول')}</button>`,
-  onMount: (el, close) => { const go = async () => { const u = await PU.signIn(el.querySelector('[data-pem]').value, el.querySelector('[data-ppin]').value); if (!u) return toast(LBL('Wrong email or PIN, or the account is stopped.', 'البريد أو الرقم السري غير صحيح، أو الحساب موقوف.'), 'bad'); close(); toast(`${LBL('Welcome', 'أهلاً')} ${u.name}`, 'ok'); if (then) then(u); else showLogin(); };
-    el.querySelector('[data-c]').onclick = close; el.querySelector('[data-k]').onclick = go; el.querySelector('[data-ppin]').onkeydown = e => { if (e.key === 'Enter') go(); };
-    const f = el.querySelector(PU.lastMail() ? '[data-ppin]' : '[data-pem]'); setTimeout(() => f.focus(), 30); } });
+  onMount: (el, close) => { const go = async () => { const u = await PU.signIn(el.querySelector('[data-pus]').value, el.querySelector('[data-ppin]').value); if (!u) return toast(LBL('Wrong PIN, or the account is stopped.', 'الرقم السري غير صحيح، أو الحساب موقوف.'), 'bad'); close(); toast(`${LBL('Welcome', 'أهلاً')} ${u.name}`, 'ok'); if (then) then(u); else showLogin(); };
+    el.querySelector('[data-c]').onclick = close; el.querySelector('[data-k]').onclick = go; el.querySelector('[data-ppin]').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => el.querySelector('[data-ppin]').focus(), 30); } }); };
 PU.bootDialog = seldb => modal({ title: LBL('Platform users – first setup', 'مستخدمو المنصة – الإعداد الأول'), size: 'sm',
   body: `<div class="notice info" style="margin-bottom:10px">${ic('key')}<div>${LBL('No platform account exists yet. Enter the master Planner PIN of the project shown to create the first account – the platform manager.', 'لا يوجد حساب منصة بعد. أدخل الرمز الرئيسي للتخطيط للمشروع المعروض لإنشاء أول حساب – مدير المنصة.')}</div></div><label class="f">${T('pin_admin')}<input class="in" type="password" data-mp></label>`,
   foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-k>${T('enter')}</button>`,
@@ -8110,21 +8114,22 @@ PU.screen = lg => {
   const k = [[LBL('Users', 'المستخدمون'), all.length, ''], [LBL('Active', 'نشط'), all.filter(PU.on).length, 'ok'], [LBL('Platform managers', 'مديرو المنصة'), all.filter(u => PU.on(u) && u.pman).length, 'warn'], [PUL.g.dc[S.lang === 'ar' ? 1 : 0], all.filter(u => PU.on(u) && !u.pman && P.some(x => PU.grants(u, x.id, 'dc'))).length, ''], [PUL.g.rp[S.lang === 'ar' ? 1 : 0], all.filter(u => PU.on(u) && !u.pman && P.some(x => PU.grants(u, x.id, 'rp'))).length, ''], [LBL('Awaiting activation', 'بانتظار التفعيل'), cells.filter(c => c === 'pending').length, cells.includes('pending') ? 'warn' : 'ok'], [LBL('Projects on this device', 'المشاريع على هذا الجهاز'), P.length, '']];
   lg.innerHTML = `<div class="pt">${ptHead(sdb, `${ptLang()}<button class="pt-back" data-back>${ic('out')}${T('pt_back')}</button>`)}
     <main class="pt-um"><div class="pu">
-      <div class="pu-h"><div class="pu-ht"><h2>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</h2><span>${LBL('Each person is defined once – name, email and one PIN – and given the portals and projects here. Activation and the permissions inside each portal are set by its portal manager, per project.', 'يُعرَّف كل شخص مرة واحدة – الاسم والإيميل ورقم سري واحد – ويُمنح البوابات والمشاريع من هنا. التفعيل والصلاحيات داخل كل بوابة يحددها مدير البوابة لكل مشروع.')}</span></div><span class="sp"></span><span data-sy>${PSYNC.chip(st.sy)}</span>
-        <button class="btn" data-imp${TIP.a(LBL('Import existing users', 'استيراد المستخدمين الحاليين'), LBL('The users already defined inside the portals of each project: merge each person into one platform account (email + PIN). Their permissions in each portal stay as they are.', 'المستخدمون المعرّفون حالياً داخل بوابات كل مشروع: ادمج كل شخص في حساب منصة واحد (إيميل + رقم سري). تبقى صلاحياته في كل بوابة كما هي.'))}>${ic('up')}${LBL('Import existing users', 'استيراد المستخدمين الحاليين')}</button><button class="btn pri" data-add>${ic('plus')}${LBL('New user', 'مستخدم جديد')}</button></div>
+      <div class="pu-h"><div class="pu-ht"><h2>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</h2><span>${LBL('Each person is defined once – the name (sign-in) and one PIN – and given the portals and projects here. Activation and the permissions inside each portal are set by its portal manager, per project.', 'يُعرَّف كل شخص مرة واحدة – الاسم (للدخول) ورقم سري واحد – ويُمنح البوابات والمشاريع من هنا. التفعيل والصلاحيات داخل كل بوابة يحددها مدير البوابة لكل مشروع.')}</span></div><span class="sp"></span><span data-sy>${PSYNC.chip(st.sy)}</span>
+        <button class="btn" data-imp${TIP.a(LBL('Import existing users', 'استيراد المستخدمين الحاليين'), LBL('The users already defined inside the portals of each project: merge each person into one platform account (name + PIN). Their permissions in each portal stay as they are.', 'المستخدمون المعرّفون حالياً داخل بوابات كل مشروع: ادمج كل شخص في حساب منصة واحد (الاسم + رقم سري). تبقى صلاحياته في كل بوابة كما هي.'))}>${ic('up')}${LBL('Import existing users', 'استيراد المستخدمين الحاليين')}</button><button class="btn pri" data-add>${ic('plus')}${LBL('New user', 'مستخدم جديد')}</button></div>
       <div class="pu-k">${k.map(([a, b, c]) => `<div class="${c}"><span>${a}</span><b dir="ltr">${fmtN(b)}</b></div>`).join('')}</div>
-      ${boot ? `<div class="notice warn pu-boot">${ic('key')}<div>${LBL('First setup: create the platform manager account (yourself) – it signs in with the email and PIN from now on.', 'الإعداد الأول: أنشئ حساب مدير المنصة (حسابك) – يدخل بالإيميل والرقم السري من الآن.')}</div></div>` : ''}
-      <div class="pu-w"><section class="pu-l"><div class="usb"><input class="in search" data-q placeholder="${h(LBL('Search name, title or email…', 'بحث بالاسم أو الصفة أو الإيميل…'))}" value="${h(st.q)}"><div class="seg">${[['active', LBL('Active', 'النشطون')], ['all', LBL('All', 'الكل')], ['off', LBL('Stopped', 'موقوف')]].map(([a, l]) => `<button class="${st.show === a ? 'on' : ''}" data-sh="${a}">${l}</button>`).join('')}</div></div>
+      ${boot ? `<div class="notice warn pu-boot">${ic('key')}<div>${LBL('First setup: create the platform manager account (yourself) – it signs in with its name and PIN from now on.', 'الإعداد الأول: أنشئ حساب مدير المنصة (حسابك) – يدخل باسمه والرقم السري من الآن.')}</div></div>` : ''}
+      <div class="pu-w"><section class="pu-l"><div class="usb"><input class="in search" data-q placeholder="${h(LBL('Search name, title or email…', 'بحث بالاسم أو الصفة أو الإيميل…'))}" value="${h(st.q)}"><select class="in pu-pf" data-pf title="${h(LBL('Users of one project', 'مستخدمو مشروع واحد'))}"><option value="">${LBL('All projects', 'كل المشاريع')}</option>${P.map(x => `<option value="${h(x.id)}" ${st.pf === x.id ? 'selected' : ''}>${h(x.p.number || x.id)} · ${h(projTitle(x.p))}</option>`).join('')}</select><div class="seg">${[['active', LBL('Active', 'النشطون')], ['all', LBL('All', 'الكل')], ['off', LBL('Stopped', 'موقوف')]].map(([a, l]) => `<button class="${st.show === a ? 'on' : ''}" data-sh="${a}">${l}</button>`).join('')}</div></div>
         <div class="tw pu-t"><table class="t"><colgroup><col><col style="width:84px"><col style="width:38%"></colgroup><thead><tr><th>${LBL('User', 'المستخدم')}</th><th>${LBL('PIN', 'الرقم السري')}</th><th>${LBL('Access', 'الوصول')}</th></tr></thead><tbody data-ub></tbody></table></div></section>
         <section class="pu-e" data-ed></section></div>
     </div></main><footer class="pt-f">${sigHTML(true)}</footer></div>`;
   ptCommon({ lg });
   lg.querySelector('[data-back]').onclick = () => { S.ui.front = null; S.ui.puBoot = false; showLogin(); };
-  const acc = u => { if (u.pman) return `<span class="bdg warn">${ic('key')}${PUL.pm()}</span>`;
+  const acc = u => { if (st.pf && !u.pman) { const x = P.find(q => q.id === st.pf); return ['dc', 'rp'].filter(g => PU.grants(u, st.pf, g)).map(g => { const k = PU.state(x.db, g, u).st; return `<span class="bdg ${g === 'dc' ? 'navy' : 'info'} pu-ab">${LBL(...PUL.g[g])}</span> <span class="pu-s ${PUL.st[k][2]}">${LBL(PUL.st[k][0], PUL.st[k][1])}</span>`; }).join('<br>'); }
+    if (u.pman) return `<span class="bdg warn">${ic('key')}${PUL.pm()}</span>`;
     return ['dc', 'rp'].map(g => { const ps = P.filter(x => PU.grants(u, x.id, g)); if (!ps.length) return ''; const pend = ps.filter(x => PU.state(x.db, g, u).st === 'pending').length;
       return `<span class="bdg ${g === 'dc' ? 'navy' : 'info'} pu-ab"${TIP.a(LBL(...PUL.g[g]), ps.map(x => `${x.p.number} · ${projTitle(x.p)} – ${LBL(...PUL.st[PU.state(x.db, g, u).st].slice(0, 2))}`).join('\n'))}>${LBL(...PUL.g[g])} <b dir="ltr">${ps.length}</b>${pend ? `<i class="pu-pd" title="${h(LBL('awaiting activation', 'بانتظار التفعيل'))}">${pend}</i>` : ''}</span>`; }).join(' ') || `<span class="muted tiny">${LBL('no access yet', 'لا وصول بعد')}</span>`; };
   const drawL = () => {
-    const q = st.q.toLowerCase(), rows = all.filter(u => (st.show === 'all' || (st.show === 'off') === (u.active === false)) && (!q || `${u.name} ${u.title || ''} ${u.email || ''}`.toLowerCase().includes(q)));
+    const q = st.q.toLowerCase(), rows = all.filter(u => (!st.pf || PU.grants(u, st.pf, 'dc') || PU.grants(u, st.pf, 'rp')) && (st.show === 'all' || (st.show === 'off') === (u.active === false)) && (!q || `${u.name} ${u.title || ''} ${u.email || ''}`.toLowerCase().includes(q)));
     lg.querySelector('[data-ub]').innerHTML = rows.map(u => { const pin = PU.pinOf(u), eye = st.eye.has(u._id), ls = PU.lastSeen(u);
       return `<tr data-id="${u._id}" class="cl ${st.sel === u._id ? 'sel' : ''} ${u.active === false ? 'off' : ''}"><td><div class="usn"><i class="usd ${ls && PRES.status({ at: ls }) === 'on' ? 'on' : ''}"></i><div><b dir="auto">${h(u.name)}</b>${me && me._id === u._id ? ` <span class="bdg ok">${T('u_you')}</span>` : ''}${u.active === false ? ` <span class="bdg">${LBL('stopped', 'موقوف')}</span>` : ''}<div class="tiny muted" dir="auto">${h(u.title || '')}</div><div class="tiny pu-em" dir="ltr">${h(u.email || '')}</div></div></div></td>
         <td class="uspin">${pin ? `<span class="mono">${eye ? h(pin) : '••••'}</span><button class="btn sm ghost" data-eye="${u._id}" title="${h(eye ? LBL('Hide', 'إخفاء') : LBL('Show PIN', 'إظهار الرقم'))}">${ic(eye ? 'eyeoff' : 'eye')}</button>` : '<span class="muted tiny">—</span>'}</td><td class="usc">${acc(u)}${ls ? `<div class="tiny muted" style="margin-top:3px">${LBL('last seen', 'آخر ظهور')} ${h(agoTxt(ls))}</div>` : ''}</td></tr>`; }).join('') || `<tr><td colspan="3" class="empty">${LBL('No platform user yet – add the first one (the platform manager) or import the users already in the portals.', 'لا يوجد مستخدمو منصة بعد – أضف أول مستخدم (مدير المنصة) أو استورد المستخدمين الموجودين في البوابات.')}</td></tr>`;
@@ -8133,6 +8138,7 @@ PU.screen = lg => {
   const drawE = () => PU.editor(lg.querySelector('[data-ed]'), st.sel === 'new' ? null : PU.get(st.sel), st, lg);
   drawL(); drawE();
   lg.querySelector('[data-q]').oninput = e => { st.q = e.target.value; drawL(); };
+  lg.querySelector('[data-pf]').onchange = e => { st.pf = e.target.value; drawL(); };
   lg.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => { st.show = b.dataset.sh; lg.querySelectorAll('[data-sh]').forEach(x => x.classList.toggle('on', x === b)); drawL(); });
   lg.querySelector('[data-add]').onclick = () => { st.sel = 'new'; drawL(); drawE(); };
   lg.querySelector('[data-imp]').onclick = () => PU.importDialog(lg);
@@ -8156,7 +8162,7 @@ PU.editor = (box, u, st, lg) => {
         <button class="btn umgr ${pm ? 'on' : ''}" data-pm${TIP.a(PUL.pm(), LBL('Every project and both portals, with every permission inside them (portal manager everywhere), and the platform users. Click again to take it back.', 'كل المشاريع والبوابتان بكل الصلاحيات داخلها (مدير بوابة في كل مكان)، ومستخدمو المنصة. اضغط مرة أخرى لسحبها.'), { warn: LBL('At least one active platform manager must remain.', 'يجب أن يبقى مدير منصة نشط واحد على الأقل.') })}>${ic('key')}${PUL.pm()}${pm ? ' ✓' : ''}</button></div>
       <div class="ueb pu-eb">
         <div class="ru2-st">${LBL('User', 'المستخدم')}</div><div class="uef pu-f"><label class="f"><span>${T('u_name')} <span class="req">*</span></span><input class="in" data-k="name" dir="auto" value="${h(r.name)}" placeholder="${h(LBL('e.g. Eng. Ahmed Ali', 'مثال: م. أحمد علي'))}"></label>
-          <label class="f"><span>${LBL('Email (sign-in)', 'البريد الإلكتروني (للدخول)')} <span class="req">*</span></span><input class="in" type="email" dir="ltr" data-k="email" value="${h(r.email || '')}" placeholder="name@company.com"></label>
+          <label class="f"><span>${LBL('Email (optional)', 'البريد الإلكتروني (اختياري)')}</span><input class="in" type="email" dir="ltr" data-k="email" value="${h(r.email || '')}" placeholder="name@company.com"></label>
           <label class="f">${LBL('Title / organisation', 'الصفة / الجهة')}<input class="in" data-k="title" dir="auto" value="${h(r.title || '')}" placeholder="${h(LBL('e.g. Site Engineer – Alkayan', 'مثال: مهندس موقع – الكيان'))}"></label>
           <label class="f">${T('status')}<select class="in" data-k="active"><option value="1" ${r.active !== false ? 'selected' : ''}>${LBL('Active', 'نشط')}</option><option value="0" ${r.active === false ? 'selected' : ''}>${LBL('Stopped', 'موقوف')}</option></select></label></div>
         <div class="ru2-st">${LBL('PIN – one for every project and portal', 'الرقم السري – واحد لكل المشاريع والبوابات')}</div><div class="uepin"><div class="uepc"><span class="tiny muted">${LBL('Current PIN', 'الرقم الحالي')}</span><b class="mono" data-cur>${isNew ? '—' : cur ? '••••' : '—'}</b>${cur ? `<button class="btn sm ghost" data-ce>${ic('eye')}</button>` : ''}</div>
@@ -8183,8 +8189,8 @@ PU.editor = (box, u, st, lg) => {
 PU.save = async (r, isNew, u, st, lg) => {
   const me = PU.me(), L = PU.list(), name = String(r.name || '').trim(), email = PU.em(r.email), pin = String(r._pin || '').trim(), active = r.active !== false;
   if (!name) return toast(T('name_req'), 'bad');
-  if (!PU.okEmail(email)) return toast(LBL('Enter a valid email – it is the sign-in name.', 'أدخل بريداً إلكترونياً صحيحاً – هو اسم الدخول.'), 'bad');
-  if (L.some(x => x._id !== r._id && PU.em(x.email) === email)) return toast(LBL('This email is already used by another user.', 'هذا البريد مستخدم لمستخدم آخر.'), 'bad');
+  if (L.some(x => x._id !== r._id && PU.nm(x.name) === PU.nm(name))) return toast(LBL('This name is already used – the name is the sign-in name, make it unique (e.g. add the company).', 'هذا الاسم مستخدم – الاسم هو اسم الدخول، اجعله مميزاً (مثلاً أضف الجهة).'), 'bad');
+  if (email && !PU.okEmail(email)) return toast(LBL('The email is not valid (or leave it empty).', 'البريد غير صحيح (أو اتركه فارغاً).'), 'bad');
   if ((isNew || pin) && pin.length < 4) return toast(T('u_pin_rule'), 'bad');
   if (!L.length && !r.pman) return toast(LBL('The first account must be the platform manager.', 'أول حساب يجب أن يكون مدير المنصة.'), 'bad');
   if (!(active && r.pman) && L.some(x => x.pman && PU.on(x)) && !L.some(x => x._id !== r._id && x.pman && PU.on(x))) return toast(LBL('At least one active platform manager must remain.', 'يجب أن يبقى مدير منصة نشط واحد على الأقل.'), 'bad');
@@ -8213,8 +8219,8 @@ PU.importDialog = lg => {
   if (!rows.length) return modal({ title: LBL('Import existing users', 'استيراد المستخدمين الحاليين'), size: 'sm', body: `<div class="notice info">${ic('info')}<div>${LBL('Every portal user of the projects on this device is already linked to a platform account.', 'كل مستخدمي البوابات في المشاريع على هذا الجهاز مرتبطون بحسابات منصة بالفعل.')}</div></div>`, foot: `<span class="sp"></span><button class="btn pri" data-x2>${T('close')}</button>`, onMount: (el, close) => { el.querySelector('[data-x2]').onclick = close; } });
   const pinOf = e => { const ps = [...new Set(e.occ.map(o => o.pin).filter(Boolean))]; return ps.length === 1 ? ps[0] : ''; };
   modal({ title: LBL('Import existing users', 'استيراد المستخدمين الحاليين'), size: 'lg pu-imd',
-    body: `<div class="small muted" style="margin-bottom:8px">${LBL('One row per person found in the portals of the projects on this device (same name = same person). Tick, give the email (the PIN is suggested from the current one when known), then Import: each becomes one platform account with access to the portals and projects where it was found, and keeps its permissions there.', 'صف لكل شخص موجود في بوابات المشاريع على هذا الجهاز (نفس الاسم = نفس الشخص). اختر، وأدخل الإيميل (الرقم السري مقترح من الحالي إن كان معروفاً)، ثم استيراد: يصبح كل منهم حساب منصة واحداً له الوصول للبوابات والمشاريع التي وُجد فيها، وتبقى صلاحياته فيها.')}</div>
-      <div class="tw pu-it"><table class="t"><colgroup><col style="width:30px"><col style="width:20%"><col><col style="width:200px"><col style="width:74px"><col style="width:180px"></colgroup><thead><tr><th><input type="checkbox" data-all checked></th><th>${LBL('Person', 'الشخص')}</th><th>${LBL('Found in (project · portals)', 'موجود في (المشروع · البوابات)')}</th><th>${LBL('Email', 'البريد الإلكتروني')}</th><th>${LBL('PIN', 'الرقم السري')}</th><th>${LBL('Platform account', 'حساب المنصة')}</th></tr></thead>
+    body: `<div class="small muted" style="margin-bottom:8px">${LBL('One row per person found in the portals of the projects on this device (same name = same person). Tick (email optional; the PIN is suggested from the current one when known), then Import: each becomes one platform account with access to the portals and projects where it was found, and keeps its permissions there.', 'صف لكل شخص موجود في بوابات المشاريع على هذا الجهاز (نفس الاسم = نفس الشخص). اختر (الإيميل اختياري؛ والرقم السري مقترح من الحالي إن كان معروفاً)، ثم استيراد: يصبح كل منهم حساب منصة واحداً له الوصول للبوابات والمشاريع التي وُجد فيها، وتبقى صلاحياته فيها.')}</div>
+      <div class="tw pu-it"><table class="t"><colgroup><col style="width:30px"><col style="width:20%"><col><col style="width:200px"><col style="width:74px"><col style="width:180px"></colgroup><thead><tr><th><input type="checkbox" data-all checked></th><th>${LBL('Person', 'الشخص')}</th><th>${LBL('Found in (project · portals)', 'موجود في (المشروع · البوابات)')}</th><th>${LBL('Email (optional)', 'البريد (اختياري)')}</th><th>${LBL('PIN', 'الرقم السري')}</th><th>${LBL('Platform account', 'حساب المنصة')}</th></tr></thead>
       <tbody>${rows.map((e, i) => { const m = PU.match(e.k, ex); return `<tr data-i="${i}"><td><input type="checkbox" data-ck checked></td><td><b dir="auto">${h(e.name)}</b><div class="tiny muted" dir="auto">${h(e.title)}</div></td>
         <td class="pu-occ">${[...new Set(e.occ.map(o => o.pid))].map(pid => { const os = e.occ.filter(o => o.pid === pid); return `<span class="pu-oc"><bdi dir="ltr">${h(os[0].num)}</bdi>${os.map(o => `<i class="${o.g}${o.active ? '' : ' off'}" title="${h(LBL(...PUL.g[o.g]) + (o.mgr ? ' · ' + LBL('portal manager', 'مدير البوابة') : '') + (o.active ? '' : ' · ' + LBL('inactive', 'غير نشط')))}">${o.g === 'dc' ? LBL('DC', 'جمع') : LBL('RP', 'تقارير')}${o.mgr ? '★' : ''}</i>`).join('')}</span>`; }).join('')}</td>
         <td><input class="in sm" type="email" dir="ltr" data-em value="${h(m ? m.email : '')}" placeholder="name@company.com" ${m ? 'disabled' : ''}></td><td><input class="in sm mono" data-pn value="${h(m ? '' : pinOf(e) || String(1000 + Math.floor(Math.random() * 9000)))}" ${m ? 'disabled placeholder="—"' : ''}></td>
@@ -8227,8 +8233,8 @@ PU.importDialog = lg => {
       el.querySelector('[data-k]').onclick = async () => {
         const pick = [...el.querySelectorAll('tr[data-i]')].filter(tr => tr.querySelector('[data-ck]').checked).map(tr => ({ e: rows[+tr.dataset.i], to: tr.querySelector('[data-to]').value, em: PU.em(tr.querySelector('[data-em]').value), pin: tr.querySelector('[data-pn]').value.trim() }));
         if (!pick.length) return toast(LBL('Tick at least one person.', 'اختر شخصاً واحداً على الأقل.'), 'bad');
-        const mails = new Set(PU.list().map(u => PU.em(u.email)));
-        for (const x of pick) { if (x.to) continue; if (!PU.okEmail(x.em)) return toast(`${x.e.name}: ${LBL('enter a valid email', 'أدخل بريداً صحيحاً')}`, 'bad'); if (mails.has(x.em)) return toast(`${x.e.name}: ${LBL('this email is already used', 'هذا البريد مستخدم')}`, 'bad'); mails.add(x.em); if (x.pin.length < 4) return toast(`${x.e.name}: ${T('u_pin_rule')}`, 'bad'); }
+        const names = new Set(PU.list().map(u => PU.nm(u.name)));
+        for (const x of pick) { if (x.to) continue; if (x.em && !PU.okEmail(x.em)) return toast(`${x.e.name}: ${LBL('the email is not valid (or leave it empty)', 'البريد غير صحيح (أو اتركه فارغاً)')}`, 'bad'); if (names.has(PU.nm(x.e.name))) return toast(`${x.e.name}: ${LBL('this name is already a platform account – choose it in the last column', 'هذا الاسم حساب منصة بالفعل – اختره في العمود الأخير')}`, 'bad'); names.add(PU.nm(x.e.name)); if (x.pin.length < 4) return toast(`${x.e.name}: ${T('u_pin_rule')}`, 'bad'); }
         await PU.load(); const all = new Set(); let n = 0;
         for (const x of pick) {
           const u = x.to ? clone(PU.get(x.to)) : { _id: 'pu_' + uid(), name: x.e.name, title: x.e.title || '', email: x.em, active: true, pman: false, access: {} };
@@ -8242,7 +8248,9 @@ PU.importDialog = lg => {
     } });
 };
 
-/* ---------- gate sign-in with the platform account ---------- */
+/* ---------- gate sign-in: the name, chosen from the people who may enter this project / portal, + PIN (02-Dec-2026, Yasser) ----------
+   The list = the platform accounts active in this portal of this project (platform managers included) + the portal-only users not linked yet.
+   A platform account signs in once: the other gates and projects then open without the PIN (session). */
 PU.gate = ctx => {
   const { lg, sel, seldb } = ctx, g = S.ui.gate, me = PU.me(), any = PU.list().length > 0;
   if (!me && (!any || S.ui.legacy)) return false;
@@ -8255,23 +8263,33 @@ PU.gate = ctx => {
       (async () => { const db = migrate(await IDB.get('projects', sel)); const u = PU.user(db, portal, me); if (!u) return showLogin(); S.ui.lproj = sel; ptEnter(db, u, 'sign in', portal); })(); return true; }
     const msg = s.st === 'pending' ? LBL('Your account has access to this portal of this project and is awaiting activation by the portal manager.', 'حسابك له وصول لهذه البوابة في هذا المشروع وهو بانتظار التفعيل من مدير البوابة.')
       : s.st === 'off' ? LBL('Your access to this portal of this project is stopped by the portal manager.', 'وصولك لهذه البوابة في هذا المشروع موقوف من مدير البوابة.') : LBL('Your account has no access to this portal of this project – ask the platform manager.', 'حسابك ليس له وصول لهذه البوابة في هذا المشروع – اطلبه من مدير المنصة.');
-    lg.innerHTML = card(`<div class="notice ${s.st === 'pending' ? 'warn' : 'bad'}">${ic(s.st === 'pending' ? 'info' : 'lock')}<div><b dir="auto">${h(me.name)}</b><br>${msg}</div></div><div class="pu-alt"><a href="#" data-pout>${LBL('Sign in with another account', 'الدخول بحساب آخر')}</a></div>`); wire();
+    lg.innerHTML = card(`<div class="notice ${s.st === 'pending' ? 'warn' : 'bad'}">${ic(s.st === 'pending' ? 'info' : 'lock')}<div><b dir="auto">${h(me.name)}</b><br>${msg}</div></div><div class="pu-alt"><a href="#" data-pout>${LBL('Sign in with another user', 'الدخول بمستخدم آخر')}</a></div>`); wire();
     lg.querySelector('[data-pout]').onclick = e => { e.preventDefault(); PU.setSess(null); showLogin(); }; return true;
   }
-  const legacy = portal === 'dc' ? (!userMode(seldb) || usersActive(seldb).some(u => !u.pu)) : live(seldb.rusers || []).some(u => u.active !== false && !u.pu);
-  lg.innerHTML = card(`<label class="f">${LBL('Email', 'البريد الإلكتروني')}<input class="in" type="email" dir="ltr" data-pem value="${h(PU.lastMail())}" autocomplete="username"></label><label class="f">${T('pin')}<input class="in" type="password" data-pin autocomplete="current-password"></label><button class="btn pri gbtn" data-go>${portal === 'rp' ? T('rp_enter') : T('enter')}</button>
-    <div class="pu-alt">${legacy ? `<a href="#" data-leg${TIP.a(LBL('Portal user', 'مستخدم البوابة'), LBL('Users defined inside this portal before the platform accounts, not linked yet.', 'مستخدمون معرّفون داخل هذه البوابة قبل حسابات المنصة ولم يُربطوا بعد.'))}>${LBL('Sign in as a portal user', 'الدخول بمستخدم البوابة')}</a>` : ''}<a href="#" data-pemg>${portal === 'rp' ? T('rp_emg') : T('u_emergency')}</a></div>`);
+  const acc = PU.list().filter(u => PU.state(seldb, portal, u).st === 'ok').map(u => ({ v: 'pu:' + u._id, name: u.name, title: u.title || (u.pman ? PUL.pm() : '') }));
+  const lgc = (portal === 'dc' ? usersActive(seldb) : live(seldb.rusers || []).filter(u => u.active !== false)).filter(u => !u.pu).map(u => ({ v: 'lg:' + u._id, name: u.name, title: u.title || '', lg: 1 }));
+  const L = [...acc, ...lgc].sort((a, b) => String(a.name).localeCompare(String(b.name))), last = PU.last(), cur = L.find(x => x.v === 'pu:' + last || x.v === 'lg:' + (S.ui.luser || '')) ? (L.find(x => x.v === 'pu:' + last) || L.find(x => x.v === 'lg:' + S.ui.luser)).v : '';
+  const rolePins = portal === 'dc' && !L.length && !userMode(seldb);
+  lg.innerHTML = card(L.length ? `<label class="f">${LBL('User', 'المستخدم')}${PU.sel(L, cur)}</label><label class="f">${T('pin')}<input class="in" type="password" data-pin autocomplete="off"></label><button class="btn pri gbtn" data-go>${portal === 'rp' ? T('rp_enter') : T('enter')}</button>
+    <div class="pu-alt"><span class="tiny muted">${fmtN(L.length)} ${LBL('people may enter this portal of this project', 'شخص لهم الدخول لهذه البوابة في هذا المشروع')}</span><a href="#" data-pemg>${portal === 'rp' ? T('rp_emg') : T('u_emergency')}</a></div>`
+    : `<div class="notice info">${ic('info')}<div>${LBL('Nobody is active in this portal of this project yet. The platform manager gives the access on the front screen › Platform users, and the portal manager activates it.', 'لا يوجد مستخدم مفعّل لهذه البوابة في هذا المشروع بعد. يمنح مدير المنصة الوصول من الواجهة › مستخدمو المنصة، ويفعّله مدير البوابة.')}</div></div><div class="pu-alt">${rolePins ? `<a href="#" data-leg>${LBL('Sign in with the role PINs', 'الدخول برموز الأدوار')}</a>` : '<span></span>'}<a href="#" data-pemg>${portal === 'rp' ? T('rp_emg') : T('u_emergency')}</a></div>`);
   wire();
-  const go = async () => { const u = await PU.signIn(lg.querySelector('[data-pem]').value, lg.querySelector('[data-pin]').value); if (!u) return toast(LBL('Wrong email or PIN, or the account is stopped.', 'البريد أو الرقم السري غير صحيح، أو الحساب موقوف.'), 'bad'); showLogin(); };
-  lg.querySelector('[data-go]').onclick = go; lg.querySelector('[data-pin]').onkeydown = e => { if (e.key === 'Enter') go(); };
+  const go = async () => {
+    const v = lg.querySelector('[data-pus]').value, pin = lg.querySelector('[data-pin]').value.trim(); if (!v) return;
+    if (v.startsWith('pu:')) { const u = await PU.signIn(v.slice(3), pin); if (!u) return toast(T('wrong_pin'), 'bad'); return showLogin(); }
+    const db = migrate(await IDB.get('projects', sel)), id = v.slice(3);   // portal-only user (not linked to a platform account yet): the PIN of the portal
+    if (portal === 'rp') { const u = live(db.rusers || []).find(x => x._id === id && x.active !== false); if (!u || (await rpinHash(u._id, pin)) !== u.pinHash) return toast(T('wrong_pin'), 'bad'); if (PINV.dec(u, db) !== pin) PINV.set(db, u._id, pin); S.ui.luser = u._id; savePrefs(); return ptEnter(db, { id: u._id, name: u.name, title: u.title || '', role: 'viewer', perms: (u.perms || []).slice(), pv: u.pv || 0 }, 'sign in', 'rp'); }
+    const u = usersActive(db).find(x => x._id === id); if (!u || (await pinHash(u._id, pin)) !== u.pinHash) return toast(T('wrong_pin'), 'bad'); if (PINV.dec(u, db) !== pin) PINV.set(db, u._id, pin); S.ui.luser = u._id; savePrefs();
+    ptEnter(db, { id: u._id, name: u.name, title: u.title || '', role: u.role || 'viewer', perms: (u.perms || []).slice() }, 'sign in', 'dc');
+  };
+  const gb = lg.querySelector('[data-go]'); if (gb) { gb.onclick = go; lg.querySelector('[data-pin]').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => { const f = lg.querySelector('[data-pin]'); if (f) f.focus(); }, 30); }
   const lb = lg.querySelector('[data-leg]'); if (lb) lb.onclick = e => { e.preventDefault(); S.ui.legacy = true; showLogin(); };
   lg.querySelector('[data-pemg]').onclick = e => { e.preventDefault(); modal({ title: portal === 'rp' ? T('rp_emg') : T('u_emergency'), size: 'sm', body: `<div class="small muted" style="margin-bottom:10px">${T('u_emergency_d')}</div><label class="f">${T('pin_admin')}<input class="in" type="password" data-mpin></label>`, foot: `<span class="sp"></span><button class="btn pri" data-k>${T('enter')}</button>`,
     onMount: (el, close) => el.querySelector('[data-k]').onclick = async () => { const db = migrate(await IDB.get('projects', sel)); if ((db.security.pins.admin || '') !== el.querySelector('[data-mpin]').value.trim()) { toast(T('wrong_pin'), 'bad'); return; } close();
       ptEnter(db, portal === 'rp' ? { name: LBL('Emergency access', 'دخول طوارئ'), role: 'admin', perms: [...RP_ALL] } : { name: LBL('Emergency access', 'دخول طوارئ'), role: 'admin', perms: [...FULL_PERMS] }, 'emergency sign in', portal); } }); };
-  setTimeout(() => { const f = lg.querySelector(PU.lastMail() ? '[data-pin]' : '[data-pem]'); if (f) f.focus(); }, 30);
   return true;
 };
-PU.legacyLink = lg => { if (!S.ui.legacy || !PU.list().length) return; const b = lg.querySelector('.gcb'); if (!b) return; b.insertAdjacentHTML('beforeend', `<div class="pu-alt"><a href="#" data-plg>${ic('user')}${LBL('Sign in with the platform account (email)', 'الدخول بحساب المنصة (الإيميل)')}</a></div>`); b.querySelector('[data-plg]').onclick = e => { e.preventDefault(); S.ui.legacy = false; showLogin(); }; };
+PU.legacyLink = lg => { if (!S.ui.legacy || !PU.list().length) return; const b = lg.querySelector('.gcb'); if (!b) return; b.insertAdjacentHTML('beforeend', `<div class="pu-alt"><a href="#" data-plg>${ic('user')}${LBL('Back to the list of users', 'العودة لقائمة المستخدمين')}</a></div>`); b.querySelector('[data-plg]').onclick = e => { e.preventDefault(); S.ui.legacy = false; showLogin(); }; };
 /* sign-out of a portal = sign-out of the platform account (the next person signs in on the gate) */
 { const so = signOut; signOut = async function () { PU.setSess(null); S.ui.pf = null; S.ui.legacy = false; return so(); }; }
 /* change my PIN: a platform account changes its one PIN */
@@ -8286,8 +8304,8 @@ PU.rows = g => {   // [{… portal record or a placeholder, _pu: account, _pend:
 };
 PU.portalUsers = (g, legacy) => [...legacy.filter(u => !u.pu), ...PU.rows(g)];   // portal users list: portal-only users + platform users granted here
 PU.chip = u => !u._pu ? '' : u._pu.pman ? `<span class="bdg warn pu-k1">${ic('key')}${PUL.pm()}</span>` : u._pend ? `<span class="bdg warn pu-k1">${LBL('Awaiting activation', 'بانتظار التفعيل')}</span>` : '';
-PU.pinCell = u => `<span class="bdg navy pu-k2"${TIP.a(LBL('Platform account', 'حساب منصة'), LBL('Signs in with the email and the one platform PIN – managed on the front screen › Platform users.', 'يدخل بالإيميل والرقم السري الموحد للمنصة – يُدار من الواجهة › مستخدمو المنصة.') + '\n' + (u._pu.email || ''))}>${ic('globe')}${LBL('Platform', 'منصة')}</span>`;
-PU.idBlock = (u, g) => `<div class="pu-id">${ic('globe')}<div><b dir="auto">${h(u._pu.name)}</b><span dir="auto">${h(u._pu.title || '')}</span><span dir="ltr">${h(u._pu.email || '')}</span></div><em>${LBL('Platform account – name, email and PIN are managed on the front screen › Platform users. Here: activation and permissions in this portal for this project.', 'حساب منصة – الاسم والإيميل والرقم السري تُدار من الواجهة › مستخدمو المنصة. هنا: التفعيل والصلاحيات في هذه البوابة لهذا المشروع.')}</em></div>`;
+PU.pinCell = u => `<span class="bdg navy pu-k2"${TIP.a(LBL('Platform account', 'حساب منصة'), LBL('Signs in with his name and the one platform PIN – managed on the front screen › Platform users.', 'يدخل باسمه والرقم السري الموحد للمنصة – يُدار من الواجهة › مستخدمو المنصة.') + '\n' + (u._pu.email || ''))}>${ic('globe')}${LBL('Platform', 'منصة')}</span>`;
+PU.idBlock = (u, g) => `<div class="pu-id">${ic('globe')}<div><b dir="auto">${h(u._pu.name)}</b><span dir="auto">${h(u._pu.title || '')}</span><span dir="ltr">${h(u._pu.email || '')}</span></div><em>${LBL('Platform account – name and PIN are managed on the front screen › Platform users. Here: activation and permissions in this portal for this project.', 'حساب منصة – الاسم والرقم السري يُداران من الواجهة › مستخدمو المنصة. هنا: التفعيل والصلاحيات في هذه البوابة لهذا المشروع.')}</em></div>`;
 
 /* ---------- project filter: move between the projects of the account without leaving the portal ---------- */
 const PJ = {

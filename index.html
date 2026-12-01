@@ -1975,6 +1975,8 @@ table.v2t.nr .v2-in em{display:none}table.v2t.nr .v2-in{gap:3px}
 #side .brand.pjsw-dc{cursor:pointer;border-radius:10px;transition:background .15s}#side .brand.pjsw-dc:hover{background:rgba(255,255,255,.07)}
 .pj-dch{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:700;color:#E3D49A;border:1px solid rgba(227,212,154,.45);border-radius:8px;padding:4px 8px;width:max-content}.pj-dch svg{width:14px;height:14px}.pj-dch b{background:#E3D49A;color:#12202B;border-radius:7px;padding:0 6px;font-size:10.5px}
 .pu-pf{height:30px;max-width:210px;font-size:12px}
+.ov>.md{align-self:flex-start;height:auto;flex:0 0 auto}
+.pu-kb{font-size:11px;color:#B76E00;font-weight:600;min-height:14px;margin-top:3px}.pu-kb:empty{display:none}
 
 </style>
 </head>
@@ -7987,8 +7989,22 @@ const PU = {
   setSess(id) { PU.cur = id || null; try { if (id) sessionStorage.setItem(PU.SK, JSON.stringify({ id, exp: Date.now() + PU.HRS * 3600e3 })); else sessionStorage.removeItem(PU.SK); } catch (e) { } },
   last() { try { return localStorage.getItem(PU.EK) || ''; } catch (e) { return ''; } },
   nm: n => String(n || '').trim().toLowerCase().replace(/\s+/g, ' '),
+  /* a PIN typed with the Arabic keyboard layout, Caps Lock on, or Arabic-Indic digits still signs in (02-Dec-2026): the same keys, read as they are printed on the keyboard */
+  AR: { 'ض': 'q', 'ص': 'w', 'ث': 'e', 'ق': 'r', 'ف': 't', 'غ': 'y', 'ع': 'u', 'ه': 'i', 'خ': 'o', 'ح': 'p', 'ج': '[', 'د': ']', 'ش': 'a', 'س': 's', 'ي': 'd', 'ب': 'f', 'ل': 'g', 'ا': 'h', 'ت': 'j', 'ن': 'k', 'م': 'l', 'ك': ';', 'ط': "'", 'ئ': 'z', 'ء': 'x', 'ؤ': 'c', 'ر': 'v', 'ى': 'n', 'ة': 'm', 'و': ',', 'ز': '.', 'ظ': '/', 'ذ': '`', 'أ': 'H', 'إ': 'Y', 'آ': 'N', 'َ': 'Q', 'ً': 'W', 'ُ': 'E', 'ٌ': 'R', 'ِ': 'A', 'ٍ': 'S', 'ْ': 'X', '،': 'K', '؛': 'P', 'ـ': 'J', '÷': 'I', '×': 'O', '‘': 'U', '’': 'M', '~': 'Z', '}': 'C', '{': 'V' },
+  variants(pin) {
+    let p = String(pin || '').trim().replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x660)).replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x6F0));
+    p = p.replace(/لا/g, 'b').replace(/لأ/g, 'G').replace(/لإ/g, 'T').replace(/لآ/g, 'B');
+    const en = [...p].map(c => PU.AR[c] || c).join(''), flip = x => [...x].map(c => c === c.toLowerCase() ? c.toUpperCase() : c.toLowerCase()).join('');
+    return [...new Set([String(pin || '').trim(), p, en, flip(p), flip(en)])].filter(Boolean);
+  },
+  async pinOk(id, pin, hash, fn = PU.hash) { for (const v of PU.variants(pin)) if ((await fn(id, v)) === hash) return true; return false; },
+  kbHint(inp) {   // a line under the PIN box: Arabic keyboard / Caps Lock
+    if (!inp || inp._kb) return; inp._kb = 1; const n = document.createElement('div'); n.className = 'pu-kb'; inp.insertAdjacentElement('afterend', n);
+    const f = e => { const ar = /[\u0600-\u06FF]/.test(inp.value), cap = e && e.getModifierState && e.getModifierState('CapsLock'); n.textContent = [ar ? LBL('The keyboard is Arabic – the PIN is read in English letters', 'لوحة المفاتيح عربية – الرقم السري يُقرأ بالحروف الإنجليزية') : '', cap ? LBL('Caps Lock is on', 'مفتاح الأحرف الكبيرة Caps Lock مفعّل') : ''].filter(Boolean).join(' · '); };
+    inp.addEventListener('keyup', f); inp.addEventListener('keydown', f); inp.addEventListener('input', () => f());
+  },
   async signIn(id, pin) {   // by the account chosen from the list (the name), + PIN
-    const u = PU.get(id); if (!u || u.active === false || !pin || (await PU.hash(u._id, pin)) !== u.pinHash) return null;
+    const u = PU.get(id); if (!u || u.active === false || !pin || !(await PU.pinOk(u._id, pin, u.pinHash))) return null;
     PU.setSess(u._id); try { localStorage.setItem(PU.EK, u._id); } catch (e) { } return u;
   },
   sel(list, cur) { return `<select class="in" data-pus>${list.length ? '' : `<option value="">—</option>`}${list.map(u => `<option value="${h(u.v || u._id)}" ${(u.v || u._id) === cur ? 'selected' : ''}>${h(u.name)}${u.title ? ' — ' + h(u.title) : ''}</option>`).join('')}</select>`; },
@@ -8085,10 +8101,19 @@ PU.meMenu = anchor => {
 PU.closeMenu = () => { const m = document.getElementById('pumenu'); if (m) m.remove(); if (PU._out) document.removeEventListener('mousedown', PU._out, true); PU._out = null; };
 PU.signInDialog = (then, mgrOnly) => { const L = PU.list().filter(u => u.active !== false && (!mgrOnly || u.pman)).sort((a, b) => String(a.name).localeCompare(String(b.name)));
   modal({ title: mgrOnly ? LBL('Platform users – platform manager', 'مستخدمو المنصة – مدير المنصة') : LBL('Sign in to the platform', 'تسجيل الدخول للمنصة'), size: 'sm',
-  body: `<div class="small muted" style="margin-bottom:10px">${mgrOnly ? LBL('Choose your name and enter your PIN.', 'اختر اسمك وأدخل الرقم السري.') : LBL('One account for every project and portal you were given. Sign in once; the portals then open without the PIN.', 'حساب واحد لكل المشاريع والبوابات الممنوحة لك. سجّل الدخول مرة واحدة؛ ثم تفتح البوابات بدون الرقم السري.')}</div><label class="f">${LBL('User', 'المستخدم')}${PU.sel(L, PU.last())}</label><label class="f" style="margin-top:8px">${LBL('PIN', 'الرقم السري')}<input class="in" type="password" data-ppin autocomplete="off"></label>`,
+  body: `<div class="small muted" style="margin-bottom:10px">${mgrOnly ? LBL('Choose your name and enter your PIN.', 'اختر اسمك وأدخل الرقم السري.') : LBL('One account for every project and portal you were given. Sign in once; the portals then open without the PIN.', 'حساب واحد لكل المشاريع والبوابات الممنوحة لك. سجّل الدخول مرة واحدة؛ ثم تفتح البوابات بدون الرقم السري.')}</div><label class="f">${LBL('User', 'المستخدم')}${PU.sel(L, PU.last())}</label><label class="f" style="margin-top:8px">${LBL('PIN', 'الرقم السري')}<input class="in" type="password" data-ppin autocomplete="off"></label>${mgrOnly ? `<div class="pu-alt" style="margin-top:8px"><span></span><a href="#" data-forgot>${LBL('Forgot the PIN? (master Planner PIN)', 'نسيت الرقم السري؟ (الرمز الرئيسي للتخطيط)')}</a></div>` : ''}`,
   foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-k>${ic('user')}${LBL('Sign in', 'دخول')}</button>`,
-  onMount: (el, close) => { const go = async () => { const u = await PU.signIn(el.querySelector('[data-pus]').value, el.querySelector('[data-ppin]').value); if (!u) return toast(LBL('Wrong PIN, or the account is stopped.', 'الرقم السري غير صحيح، أو الحساب موقوف.'), 'bad'); close(); toast(`${LBL('Welcome', 'أهلاً')} ${u.name}`, 'ok'); if (then) then(u); else showLogin(); };
-    el.querySelector('[data-c]').onclick = close; el.querySelector('[data-k]').onclick = go; el.querySelector('[data-ppin]').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => el.querySelector('[data-ppin]').focus(), 30); } }); };
+  onMount: (el, close) => { const go = async () => { const u = await PU.signIn(el.querySelector('[data-pus]').value, el.querySelector('[data-ppin]').value); if (!u) { const x = PU.get(el.querySelector('[data-pus]').value); return toast(x && x.active === false ? LBL('This account is stopped – ask the platform manager.', 'هذا الحساب موقوف – راجع مدير المنصة.') : LBL('Wrong PIN – it is case-sensitive (capital / small letters).', 'الرقم السري غير صحيح – يفرّق بين الحروف الكبيرة والصغيرة.'), 'bad'); } close(); toast(`${LBL('Welcome', 'أهلاً')} ${u.name}`, 'ok'); if (then) then(u); else showLogin(); };
+    el.querySelector('[data-c]').onclick = close; el.querySelector('[data-k]').onclick = go; el.querySelector('[data-ppin]').onkeydown = e => { if (e.key === 'Enter') go(); }; PU.kbHint(el.querySelector('[data-ppin]')); setTimeout(() => el.querySelector('[data-ppin]').focus(), 30);
+    const fg = el.querySelector('[data-forgot]'); if (fg) fg.onclick = e => { e.preventDefault(); const c = el.querySelector('[data-pus]'); const id = c ? c.value : ''; close(); PU.forgotDialog(id); }; } }); };
+/* forgotten PIN of the platform manager: the master Planner PIN of a project on this device opens Platform users, where the PIN is shown (eye) or set again */
+PU.forgotDialog = want => modal({ title: LBL('Forgotten PIN – platform manager', 'نسيت الرقم السري – مدير المنصة'), size: 'sm',
+  body: `<div class="small muted" style="margin-bottom:10px">${LBL('Enter the master Planner PIN of any project on this device. Platform users opens: show your PIN with the eye, or set a new one and Save.', 'أدخل الرمز الرئيسي للتخطيط لأي مشروع على هذا الجهاز. تفتح شاشة مستخدمي المنصة: أظهر رقمك السري بالعين، أو حدد رقماً جديداً واحفظ.')}</div><label class="f">${T('pin_admin')}<input class="in" type="password" data-mp autocomplete="off"></label>`,
+  foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-k>${T('enter')}</button>`,
+  onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; const go = async () => { await PU.load(); const v = el.querySelector('[data-mp]').value.trim(); if (!v || !PU.projs.some(x => (x.db.security && x.db.security.pins && x.db.security.pins.admin) === v)) return toast(T('wrong_pin'), 'bad');
+      const m = PU.list().filter(u => u.pman && u.active !== false), u = m.find(x => x._id === want) || m.find(x => x._id === PU.last()) || m[0]; close(); if (!u) { S.ui.puBoot = true; S.ui.front = 'users'; return showLogin(); }
+      PU.setSess(u._id); S.ui.front = 'users'; S.ui.pus = Object.assign(S.ui.pus || { q: '', show: 'active', eye: new Set(), sy: [] }, { sel: u._id }); toast(LBL('Signed in as ' + u.name + ' – show or change the PIN in the editor', 'تم الدخول باسم ' + u.name + ' – أظهر الرقم السري أو غيّره من المحرر'), 'ok'); showLogin(); };
+    el.querySelector('[data-k]').onclick = go; el.querySelector('[data-mp]').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => el.querySelector('[data-mp]').focus(), 30); } });
 PU.bootDialog = seldb => modal({ title: LBL('Platform users – first setup', 'مستخدمو المنصة – الإعداد الأول'), size: 'sm',
   body: `<div class="notice info" style="margin-bottom:10px">${ic('key')}<div>${LBL('No platform account exists yet. Enter the master Planner PIN of the project shown to create the first account – the platform manager.', 'لا يوجد حساب منصة بعد. أدخل الرمز الرئيسي للتخطيط للمشروع المعروض لإنشاء أول حساب – مدير المنصة.')}</div></div><label class="f">${T('pin_admin')}<input class="in" type="password" data-mp></label>`,
   foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-k>${T('enter')}</button>`,
@@ -8100,7 +8125,7 @@ PU.pinDialog = () => { const me = S.user && S.user.pu ? PU.get(S.user.pu) : PU.m
     foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-o>${T('save')}</button>`,
     onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; el.querySelector('[data-o]').onclick = async () => {
       const a = el.querySelector('[data-a]').value, b = el.querySelector('[data-b]').value.trim(), c = el.querySelector('[data-c2]').value.trim();
-      if ((await PU.hash(me._id, a)) !== me.pinHash) return toast(T('wrong_pin'), 'bad'); if (b.length < 4) return toast(T('u_pin_rule'), 'bad'); if (b !== c) return toast(T('u_pin_mismatch'), 'bad');
+      if (!(await PU.pinOk(me._id, a, me.pinHash))) return toast(T('wrong_pin'), 'bad'); if (b.length < 4) return toast(T('u_pin_rule'), 'bad'); if (b !== c) return toast(T('u_pin_mismatch'), 'bad');
       await PU.load(); const r = clone(PU.get(me._id) || me); r.pinHash = await PU.hash(r._id, b); r.pinSetAt = nowISO(); const ids = await PU.put(r, b); close(); toast(T('saved'), 'ok'); PSYNC.run(ids.filter(i => !S.db || i !== S.db.id), false); }; } }); };
 
 /* ---------- Platform users screen (platform manager) ---------- */
@@ -8278,11 +8303,11 @@ PU.gate = ctx => {
     const v = lg.querySelector('[data-pus]').value, pin = lg.querySelector('[data-pin]').value.trim(); if (!v) return;
     if (v.startsWith('pu:')) { const u = await PU.signIn(v.slice(3), pin); if (!u) return toast(T('wrong_pin'), 'bad'); return showLogin(); }
     const db = migrate(await IDB.get('projects', sel)), id = v.slice(3);   // portal-only user (not linked to a platform account yet): the PIN of the portal
-    if (portal === 'rp') { const u = live(db.rusers || []).find(x => x._id === id && x.active !== false); if (!u || (await rpinHash(u._id, pin)) !== u.pinHash) return toast(T('wrong_pin'), 'bad'); if (PINV.dec(u, db) !== pin) PINV.set(db, u._id, pin); S.ui.luser = u._id; savePrefs(); return ptEnter(db, { id: u._id, name: u.name, title: u.title || '', role: 'viewer', perms: (u.perms || []).slice(), pv: u.pv || 0 }, 'sign in', 'rp'); }
-    const u = usersActive(db).find(x => x._id === id); if (!u || (await pinHash(u._id, pin)) !== u.pinHash) return toast(T('wrong_pin'), 'bad'); if (PINV.dec(u, db) !== pin) PINV.set(db, u._id, pin); S.ui.luser = u._id; savePrefs();
+    if (portal === 'rp') { const u = live(db.rusers || []).find(x => x._id === id && x.active !== false); if (!u || !(await PU.pinOk(u._id, pin, u.pinHash, rpinHash))) return toast(T('wrong_pin'), 'bad'); S.ui.luser = u._id; savePrefs(); return ptEnter(db, { id: u._id, name: u.name, title: u.title || '', role: 'viewer', perms: (u.perms || []).slice(), pv: u.pv || 0 }, 'sign in', 'rp'); }
+    const u = usersActive(db).find(x => x._id === id); if (!u || !(await PU.pinOk(u._id, pin, u.pinHash, pinHash))) return toast(T('wrong_pin'), 'bad'); S.ui.luser = u._id; savePrefs();
     ptEnter(db, { id: u._id, name: u.name, title: u.title || '', role: u.role || 'viewer', perms: (u.perms || []).slice() }, 'sign in', 'dc');
   };
-  const gb = lg.querySelector('[data-go]'); if (gb) { gb.onclick = go; lg.querySelector('[data-pin]').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => { const f = lg.querySelector('[data-pin]'); if (f) f.focus(); }, 30); }
+  const gb = lg.querySelector('[data-go]'); if (gb) { PU.kbHint(lg.querySelector('[data-pin]')); gb.onclick = go; lg.querySelector('[data-pin]').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => { const f = lg.querySelector('[data-pin]'); if (f) f.focus(); }, 30); }
   const lb = lg.querySelector('[data-leg]'); if (lb) lb.onclick = e => { e.preventDefault(); S.ui.legacy = true; showLogin(); };
   lg.querySelector('[data-pemg]').onclick = e => { e.preventDefault(); modal({ title: portal === 'rp' ? T('rp_emg') : T('u_emergency'), size: 'sm', body: `<div class="small muted" style="margin-bottom:10px">${T('u_emergency_d')}</div><label class="f">${T('pin_admin')}<input class="in" type="password" data-mpin></label>`, foot: `<span class="sp"></span><button class="btn pri" data-k>${T('enter')}</button>`,
     onMount: (el, close) => el.querySelector('[data-k]').onclick = async () => { const db = migrate(await IDB.get('projects', sel)); if ((db.security.pins.admin || '') !== el.querySelector('[data-mpin]').value.trim()) { toast(T('wrong_pin'), 'bad'); return; } close();

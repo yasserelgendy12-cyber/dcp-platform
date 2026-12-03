@@ -2137,6 +2137,10 @@ html[dir=rtl] .aih{letter-spacing:0}
 .aipr textarea.aita{width:100%;min-height:460px;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;font-size:11.5px;line-height:1.5;background:#F8FAFC;color:var(--ink)}
 @media (max-width:1300px){.aitk{grid-template-columns:repeat(2,minmax(0,1fr))}.aigrid{grid-template-columns:1fr}}
 @media (max-width:700px){.aitk{grid-template-columns:1fr}.aikp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aikey{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}.aikey svg{width:13px;height:13px}
+.aipb{height:6px;border-radius:4px;background:var(--line,#e5e7eb);overflow:hidden;margin:10px 0 6px}.aipb i{display:block;height:100%;background:var(--navy,#1f3a5f);transition:width .4s}
+.aitrv{max-height:52vh;overflow:auto;border:1px solid var(--line,#e5e7eb);border-radius:8px}.aitrv table{width:100%}.aitrv td{vertical-align:top;padding:6px;width:33%}.aitrv th{position:sticky;top:0;background:var(--bg2,#f6f7f9);text-align:start;padding:6px;font-size:12px}
+.aitrv textarea.in{width:100%;min-height:58px;font-size:12.5px;resize:vertical}
 
 </style>
 </head>
@@ -14682,10 +14686,91 @@ const AIA = {
       `Building values in the register: ${(X.bv || []).join(', ') || '—'}`, `Phase values in the register: ${(X.pv || []).join(', ') || '—'}`, X.bMiss && X.bMiss.length ? `Not matched to a model building: ${X.bMiss.join(', ')}` : '', X.pMiss && X.pMiss.length ? `Not matched to a model zone: ${X.pMiss.join(', ')}` : '', '',
       ...((X.gen || []).length ? ['Drawings whose level is not read:', AIA.tbl(X.gen.slice(0, 150).map(r => [r.no, r.title, r.zone, r.phase, r.element, r.category]), ['No', 'Title', 'Building', 'Phase', 'Element', 'Category'])] : []), '',
       'Task: (1) give a corrections table (CSV): drawing number → level (FDN / Bn / GF / Ln / RF / GEN = several levels), with the reason; (2) for each building / phase value not matched, the model key it belongs to, or the alias to add to the model; (3) a numbering rule for future drawings so the level is always read. The design team applies the table on the Drawings page; no record is changed by you.'].filter(x => x !== null).join('\n'); }
-    if (k === 'tr') { const X = AIA.texts(), L = X.miss.slice(0, 120); return [`Translate and summarise the delay reasons and corrective actions of the project (entered by the site team on the platform, shown on the Delays & Recovery page of the weekly report to the consultant and the owner).`, '', ...AIA.head(), '',
-      'For each item give:', '- "en": one or two short sentences in formal English construction-contract wording (no blame words unless the text states them; keep activity, building and document references as written);', '- "ar": the same meaning in formal Arabic (فصحى مهنية), technical terms as used on Saudi sites, numbers and codes unchanged;', '- keep each summary under 200 characters; do not invent facts.', '',
-      'Return ONLY a JSON array, one object per item, in the same order: [{"k":"<key>","en":"…","ar":"…"}]', '', `Items (${L.length} of ${X.miss.length} still to translate):`, JSON.stringify(L.map(x => ({ k: x.k, type: x.type, text: x.text })), null, 0)].join('\n'); }
+    if (k === 'tr') { const X = AIA.texts(); return AIA.trPrompt(X.miss.slice(0, 120), X.miss.length, 0); }
     return '';
+  },
+  trPrompt(L, tot, api) { return [`Translate and summarise the delay reasons and corrective actions of the project (entered by the site team on the platform, shown on the Delays & Recovery page of the weekly report to the consultant and the owner).`, '', ...AIA.head(), '',
+      'For each item give:', '- "en": one or two short sentences in formal English construction-contract wording (no blame words unless the text states them; keep activity, building and document references as written);', '- "ar": the same meaning in formal Arabic (فصحى مهنية), technical terms as used on Saudi sites, numbers and codes unchanged;', '- keep each summary under 200 characters; do not invent facts.', '',
+      api ? 'Return one object per item, in the same order, with the key "k" copied exactly from the item.' : 'Return ONLY a JSON array, one object per item, in the same order: [{"k":"<key>","en":"…","ar":"…"}]', '', `Items (${L.length} of ${tot} still to translate):`, JSON.stringify(L.map(x => ({ k: x.k, type: x.type, text: x.text })), null, 0)].join('\n'); },
+  /* ---------- merge of returned summaries into db.rsums (shared by paste import and direct API) ---------- */
+  saveTr(arr, rep, how) {
+    const X = AIA.texts(), idx = new Map(X.all.map(x => [x.k, x])), all = S.db.rsums = S.db.rsums || []; let n = 0, skip = 0;
+    arr.forEach(o => { const x = o && idx.get(o.k); if (!x) { skip++; return; } const en = rsNorm(o.en).slice(0, 400), ar = rsNorm(o.ar).slice(0, 400); if (!en && !ar) { skip++; return; }
+      const i = all.findIndex(r => r._id === x.k), r0 = i >= 0 && !all[i]._del ? all[i] : null, nr = { ...(r0 || {}), _id: x.k, src: x.text.slice(0, 300), en: rep || !(r0 && r0.en) ? en || (r0 && r0.en) || '' : r0.en, ar: rep || !(r0 && r0.ar) ? ar || (r0 && r0.ar) || '' : r0.ar };
+      delete nr._del; stamp(nr); if (i >= 0) all[i] = nr; else all.push(nr); n++; });
+    if (n) touch(how || 'delay summaries imported (AI)', `${n} ${skip ? `· ${skip} skipped` : ''}`);
+    return { n, skip };
+  },
+  /* ---------- direct Claude API (key kept in this browser only – never in the project database) ---------- */
+  KEY: 'dcp-claude-key', MODEL: 'claude-opus-5-5', BATCH: 40,
+  key() { try { return localStorage.getItem(AIA.KEY) || ''; } catch (e) { return ''; } },
+  setKey(k) { try { k ? localStorage.setItem(AIA.KEY, k) : localStorage.removeItem(AIA.KEY); return true; } catch (e) { return false; } },
+  keyDlg(then) {
+    const has = !!AIA.key(), L = LBL;
+    modal({ title: L('Claude API key', 'مفتاح Claude API'), body: `<div class="notice info">${ic('info')}<div>${L('The key is saved in this browser on this device only. It is never written to the project database, never sent to other users and never exported. Requests go from this browser straight to Anthropic (api.anthropic.com) and are billed to the key\'s account.', 'يُحفظ المفتاح في متصفح هذا الجهاز فقط. لا يُكتب في قاعدة بيانات المشروع ولا يصل لأي مستخدم آخر ولا يُصدَّر. الطلبات تذهب من هذا المتصفح مباشرة إلى Anthropic (api.anthropic.com) وتُحسب تكلفتها على حساب المفتاح.')}</div></div>
+      <label class="tiny muted" style="display:block;margin:10px 0 4px">${L('API key (from platform.claude.com → API keys)', 'مفتاح API (من platform.claude.com ← API keys)')}</label>
+      <input class="in mono" style="width:100%" type="password" dir="ltr" autocomplete="off" spellcheck="false" data-k placeholder="${has ? '•••••••• ' + L('(saved – type a new one to change)', '(محفوظ – اكتب مفتاحاً جديداً للتغيير)') : 'sk-ant-…'}">`,
+      foot: `${has ? `<button class="btn" data-rm>${ic('trash')}${L('Remove from this browser', 'حذف من هذا المتصفح')}</button>` : ''}<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-ok>${L('Save', 'حفظ')}</button>`,
+      onMount: (el, close) => { const q = s => el.querySelector(s); q('[data-c]').onclick = close;
+        const rm = q('[data-rm]'); if (rm) rm.onclick = () => { AIA.setKey(''); close(); toast(L('Key removed from this browser', 'تم حذف المفتاح من هذا المتصفح'), 'ok'); render(true); };
+        q('[data-ok]').onclick = () => { const k = q('[data-k]').value.trim(); if (!k) { if (has) { close(); if (then) then(); return; } return toast(L('Enter the key', 'أدخل المفتاح'), 'bad'); }
+          if (!/^sk-ant-[\w-]{20,}$/.test(k)) return toast(L('This does not look like a Claude API key (sk-ant-…)', 'هذا لا يبدو مفتاح Claude API (sk-ant-…)'), 'bad');
+          if (!AIA.setKey(k)) return toast(L('The browser blocks local storage', 'المتصفح يمنع التخزين المحلي'), 'bad');
+          close(); toast(L('Key saved in this browser', 'تم حفظ المفتاح في هذا المتصفح'), 'ok'); if (then) then(); else render(true); };
+        setTimeout(() => q('[data-k]').focus(), 30); } });
+  },
+  async call(prompt, schema, sig) {
+    const L = LBL, err = (m, code) => Object.assign(new Error(m), { code });
+    let r; try {
+      r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: sig, headers: { 'content-type': 'application/json', 'x-api-key': AIA.key(), 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+        body: JSON.stringify({ model: AIA.MODEL, max_tokens: 16000, output_config: { format: { type: 'json_schema', schema } }, messages: [{ role: 'user', content: prompt }] }) });
+    } catch (e) { if (e.name === 'AbortError') throw err(L('Stopped', 'تم الإيقاف'), 'stop'); throw err(L('No connection to Claude (check the internet or the company firewall).', 'لا يوجد اتصال بـ Claude (تحقق من الإنترنت أو جدار حماية الشركة).'), 'net'); }
+    let j = null; try { j = await r.json(); } catch (e) { }
+    if (!r.ok) { const m = j && j.error && j.error.message ? ` (${j.error.message})` : '';
+      if (r.status === 401) throw err(L('The API key is not valid – change it.', 'مفتاح API غير صحيح – غيّره.'), 'key');
+      if (r.status === 403) throw err(L('The key has no permission for this request.', 'المفتاح لا يملك صلاحية لهذا الطلب.') + m, 'key');
+      if (r.status === 429) throw err(L('Rate limit or credit limit reached – wait a minute or check the balance of the account.', 'تم بلوغ حد الطلبات أو الرصيد – انتظر دقيقة أو راجع رصيد الحساب.') + m, 'busy');
+      if (r.status >= 500) throw err(L('Claude is busy now – try again in a few minutes.', 'Claude مشغول الآن – حاول بعد دقائق.'), 'busy');
+      throw err(L('Claude refused the request', 'رفض Claude الطلب') + ` ${r.status}${m}`, 'api'); }
+    if (j.stop_reason === 'refusal') throw err(L('Claude declined this batch.', 'اعتذر Claude عن هذه الدفعة.'), 'refusal');
+    if (j.stop_reason === 'max_tokens') throw err(L('The reply was cut (too long) – the batch is retried smaller.', 'الرد مقطوع (طويل جداً) – تُعاد الدفعة بحجم أصغر.'), 'long');
+    const txt = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
+    try { return JSON.parse(txt); } catch (e) { throw err(L('The reply is not valid JSON.', 'الرد ليس JSON صالحاً.'), 'json'); }
+  },
+  TR_SCHEMA: { type: 'object', properties: { items: { type: 'array', items: { type: 'object', properties: { k: { type: 'string' }, en: { type: 'string' }, ar: { type: 'string' } }, required: ['k', 'en', 'ar'], additionalProperties: false } } }, required: ['items'], additionalProperties: false },
+  runTr() {
+    const L = LBL; if (!AIA.can()) return toast(L('No permission', 'لا توجد صلاحية'), 'bad');
+    if (!AIA.key()) return AIA.keyDlg(() => AIA.runTr());
+    const X = AIA.texts(), todo = X.miss.slice(); if (!todo.length) return toast(L('Every text already has its summaries.', 'كل النصوص لها ملخصات بالفعل.'), 'ok');
+    const ac = new AbortController(), got = []; let el0 = null, closeF = null, running = true;
+    const prog = (i, n, msg) => { if (!el0) return; el0.querySelector('[data-pgb]').style.width = `${Math.round(i / n * 100)}%`; el0.querySelector('[data-pm]').textContent = msg; };
+    modal({ title: L('Translate with Claude', 'الترجمة بـ Claude'), size: 'lg', body: `<div class="tiny muted">${L(`${fmtN(todo.length)} texts to translate, sent in batches of ${AIA.BATCH} to ${AIA.MODEL}. Nothing is saved before you review.`, `${fmtN(todo.length)} نص للترجمة، تُرسل على دفعات من ${AIA.BATCH} إلى ${AIA.MODEL}. لا يُحفظ شيء قبل مراجعتك.`)}</div>
+      <div class="aipb"><i data-pgb style="width:0"></i></div><div class="tiny" data-pm>${L('Sending…', 'جارٍ الإرسال…')}</div><div data-rv></div>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${L('Stop', 'إيقاف')}</button><button class="btn pri" data-ok disabled>${ic('check')}${L('Save summaries', 'حفظ الملخصات')}</button>`,
+      onClose: () => { running = false; ac.abort(); },
+      onMount: (el, close) => { el0 = el; closeF = close; el.querySelector('[data-c]').onclick = () => { if (running) { running = false; ac.abort(); } else close(); }; } });
+    const review = (note, bad) => { running = false; if (!el0) return; const c = el0.querySelector('[data-c]'); c.textContent = got.length ? T('cancel') : L('Close', 'إغلاق');
+      const idx = new Map(X.all.map(x => [x.k, x]));
+      el0.querySelector('[data-pm]').innerHTML = `<span class="${bad ? 'bad' : ''}">${h(note)}</span>${bad && bad.code === 'key' ? ` <button class="lnk" data-ck>${L('Change the key', 'تغيير المفتاح')}</button>` : ''}`;
+      const ck = el0.querySelector('[data-ck]'); if (ck) ck.onclick = () => { closeF(); AIA.keyDlg(() => AIA.runTr()); };
+      if (!got.length) return;
+      el0.querySelector('[data-rv]').innerHTML = `<label class="chk" style="margin:8px 0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-rep> ${L('Replace summaries already written', 'استبدال الملخصات المكتوبة مسبقاً')}</label>
+        <div class="aitrv"><table class="ait"><thead><tr><th>${L('Text entered on site', 'النص المُدخل من الموقع')}</th><th>English</th><th>العربية</th></tr></thead><tbody>${got.map((o, i) => `<tr><td class="tiny muted" dir="auto">${h((idx.get(o.k) || {}).text || '')}</td><td><textarea class="in" dir="ltr" rows="2" data-en="${i}">${h(o.en)}</textarea></td><td><textarea class="in" dir="rtl" rows="2" data-ar="${i}">${h(o.ar)}</textarea></td></tr>`).join('')}</tbody></table></div>`;
+      const ok = el0.querySelector('[data-ok]'); ok.disabled = false;
+      ok.onclick = () => { got.forEach((o, i) => { o.en = el0.querySelector(`[data-en="${i}"]`).value; o.ar = el0.querySelector(`[data-ar="${i}"]`).value; });
+        const R = AIA.saveTr(got, el0.querySelector('[data-rep]').checked, 'delay summaries translated (Claude API)');
+        if (!R.n) return toast(L('Nothing to save.', 'لا يوجد ما يُحفظ.'), 'bad');
+        closeF(); toast(`${L('Saved', 'تم الحفظ')}: ${fmtN(R.n)}${R.skip ? ` · ${L('skipped', 'متجاهَل')} ${fmtN(R.skip)}` : ''}`, 'ok'); render(true); }; };
+    (async () => {
+      const B = []; for (let i = 0; i < todo.length; i += AIA.BATCH) B.push(todo.slice(i, i + AIA.BATCH));
+      for (let b = 0; b < B.length; b++) { if (!running) break;
+        prog(b, B.length, L(`Batch ${b + 1} of ${B.length} (${B[b].length} texts)… this can take a minute.`, `الدفعة ${b + 1} من ${B.length} (${B[b].length} نص)… قد يستغرق ذلك دقيقة.`));
+        try { let out; try { out = await AIA.call(AIA.trPrompt(B[b], todo.length, 1), AIA.TR_SCHEMA, ac.signal); }
+          catch (e) { if (e.code !== 'long' || B[b].length < 2) throw e; const hf = Math.ceil(B[b].length / 2); B.splice(b + 1, 0, B[b].slice(hf)); B[b] = B[b].slice(0, hf); b--; continue; }
+          const ks = new Set(B[b].map(x => x.k)); (out.items || []).forEach(o => { if (o && ks.has(o.k) && !got.some(g => g.k === o.k)) got.push({ k: o.k, en: rsNorm(o.en), ar: rsNorm(o.ar) }); });
+        } catch (e) { prog(b, B.length, ''); return review(`${e.message}${got.length ? ' – ' + L(`${got.length} summaries received before the stop can still be saved.`, `يمكن حفظ ${got.length} ملخص وصلت قبل التوقف.`) : ''}`, e); } }
+      prog(1, 1, ''); review(L(`${got.length} of ${todo.length} texts translated – review and edit, then save.`, `تمت ترجمة ${got.length} من ${todo.length} نص – راجع وعدّل ثم احفظ.`));
+    })();
   },
   /* ---------- import of the summaries returned by Claude ---------- */
   importTr() {
@@ -14696,12 +14781,9 @@ const AIA = {
       onMount: (el, close) => { el.querySelector('[data-c]').onclick = close;
         el.querySelector('[data-ok]').onclick = () => { let arr; const raw = el.querySelector('[data-js]').value.trim(), m = raw.match(/\[[\s\S]*\]/);
           try { arr = JSON.parse(m ? m[0] : raw); if (!Array.isArray(arr)) throw 0; } catch (e) { return toast(LBL('Not a JSON array – paste the reply as Claude gave it.', 'ليست مصفوفة JSON – ألصق الرد كما أعطاه Claude.'), 'bad'); }
-          const X = AIA.texts(), idx = new Map(X.all.map(x => [x.k, x])), rep = el.querySelector('[data-rep]').checked, all = S.db.rsums = S.db.rsums || []; let n = 0, skip = 0;
-          arr.forEach(o => { const x = o && idx.get(o.k); if (!x) { skip++; return; } const en = rsNorm(o.en).slice(0, 400), ar = rsNorm(o.ar).slice(0, 400); if (!en && !ar) { skip++; return; }
-            const i = all.findIndex(r => r._id === x.k), r0 = i >= 0 && !all[i]._del ? all[i] : null, nr = { ...(r0 || {}), _id: x.k, src: x.text.slice(0, 300), en: rep || !(r0 && r0.en) ? en || (r0 && r0.en) || '' : r0.en, ar: rep || !(r0 && r0.ar) ? ar || (r0 && r0.ar) || '' : r0.ar };
-            delete nr._del; stamp(nr); if (i >= 0) all[i] = nr; else all.push(nr); n++; });
+          const { n, skip } = AIA.saveTr(arr, el.querySelector('[data-rep]').checked);
           if (!n) return toast(LBL('No item of this project in the reply.', 'لا يوجد في الرد أي بند من نصوص هذا المشروع.'), 'bad');
-          touch('delay summaries imported (AI)', `${n} ${skip ? `· ${skip} skipped` : ''}`); close(); toast(`${LBL('Imported', 'تم الاستيراد')}: ${fmtN(n)}${skip ? ` · ${LBL('skipped', 'متجاهَل')} ${fmtN(skip)}` : ''}`, 'ok'); render(true); }; } });
+          close(); toast(`${LBL('Imported', 'تم الاستيراد')}: ${fmtN(n)}${skip ? ` · ${LBL('skipped', 'متجاهَل')} ${fmtN(skip)}` : ''}`, 'ok'); render(true); }; } });
   },
   copy(txt) { const done = () => toast(LBL('Copied – paste it in Claude', 'تم النسخ – ألصقه في Claude'), 'ok');
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(txt).then(done, () => AIA.copy2(txt, done)); AIA.copy2(txt, done); },
@@ -14724,8 +14806,9 @@ PAGES.ai = v => {
         ${srcOk ? `<div class="aibt"><button class="btn sm pri" data-src="media">${ic('up')}${L('Import the model on Sources', 'استيراد الموديل في المصادر')}</button></div>` : ''}</div>`,
     la: () => { const X = AIA.la(); return `<div class="aires">${X ? `<div class="tiny muted">${L(`Window ${D.fmt(X.dd)} → ${D.fmt(X.WE)}: ${fmtN(X.n)} execution activities, ${fmtN(X.bad.length)} without building / level.`, `الفترة ${D.fmt(X.dd)} ← ${D.fmt(X.WE)}: ${fmtN(X.n)} نشاط تنفيذي، ${fmtN(X.bad.length)} بدون مبنى / دور.`)}</div>` : ''}<div class="tiny muted">${L('The result is a corrected 4D model – import it on Sources & outputs like the 4D model task.', 'النتيجة موديل 4D مصحّح – يُستورد من المصادر والمخرجات مثل مهمة موديل 4D.')}</div>${srcOk ? `<div class="aibt"><button class="btn sm" data-src="media">${ic('up')}${L('Import on Sources', 'الاستيراد في المصادر')}</button></div>` : ''}</div>`; },
     drw: () => `<div class="aires"><div class="tiny muted">${L('The result is a corrections table (drawing → level, register value → model building). The design team applies it on the Drawings page; nothing is written automatically.', 'النتيجة جدول تصحيحات (المخطط ← الدور، قيمة السجل ← مبنى الموديل). يطبّقه فريق التصميم في صفحة المخططات؛ لا يُكتب شيء تلقائياً.')}</div>${canSee('drawings') ? `<div class="aibt"><button class="btn sm" data-pg="drawings">${ic('layers')}${T('drawings')}</button></div>` : ''}</div>`,
-    tr: () => { const X = AIA.texts(); return `<div class="aires"><div class="tiny muted">${L(`Paste Claude's JSON reply to store the English and Arabic summaries. They show on hover on the Delays & Recovery page and in every report where the text appears. ${X.miss.length > 120 ? 'Large lists go in batches of 120: import, then copy the prompt again for the next batch.' : ''}`, `ألصق رد Claude (JSON) لحفظ الملخصين الإنجليزي والعربي. يظهران عند الوقوف في صفحة التأخيرات والتعافي وفي كل تقرير يظهر فيه النص. ${X.miss.length > 120 ? 'القوائم الكبيرة على دفعات من 120: استورد ثم انسخ البرومبت مرة أخرى للدفعة التالية.' : ''}`)}</div>
-      ${AIA.can() ? `<div class="aibt"><button class="btn sm pri" data-tri ${X.all.length ? '' : 'disabled'}>${ic('up')}${L('Import Claude\'s reply', 'استيراد رد Claude')}</button></div>` : ''}</div>`; }
+    tr: () => { const X = AIA.texts(); return `<div class="aires"><div class="tiny muted">${L(`“Translate now” sends the texts straight to Claude and shows the summaries for your review before saving – or paste Claude's JSON reply. They show on hover on the Delays & Recovery page and in every report where the text appears. ${X.miss.length > 120 ? 'Large lists go in batches of 120: import, then copy the prompt again for the next batch.' : ''}`, `«ترجم الآن» يرسل النصوص مباشرة إلى Claude ويعرض الملخصات لمراجعتك قبل الحفظ – أو ألصق رد Claude (JSON). يظهر الملخصان عند الوقوف في صفحة التأخيرات والتعافي وفي كل تقرير يظهر فيه النص. ${X.miss.length > 120 ? 'القوائم الكبيرة على دفعات من 120: استورد ثم انسخ البرومبت مرة أخرى للدفعة التالية.' : ''}`)}</div>
+      ${AIA.can() ? `<div class="aibt"><button class="btn sm pri" data-trapi ${X.miss.length ? '' : 'disabled'}>${ic('ai')}${L('Translate now with Claude', 'ترجم الآن بـ Claude')}${X.miss.length ? ` (${fmtN(X.miss.length)})` : ''}</button><button class="btn sm" data-tri ${X.all.length ? '' : 'disabled'}>${ic('up')}${L('Import Claude\'s reply', 'استيراد رد Claude')}</button></div>
+      <div class="tiny muted aikey">${ic('key')}${AIA.key() ? L('Claude API key saved in this browser only.', 'مفتاح Claude API محفوظ في هذا المتصفح فقط.') : L('Direct translation needs a Claude API key (kept in this browser only).', 'الترجمة المباشرة تحتاج مفتاح Claude API (يُحفظ في هذا المتصفح فقط).')} <button class="lnk" data-key>${AIA.key() ? L('Change / remove', 'تغيير / حذف') : L('Add key', 'إضافة مفتاح')}</button></div>` : ''}</div>`; }
   };
   const pr = AIA.prompt(st.k), need4d = st.k !== 'tr';
   v.innerHTML = `<div class="aip">
@@ -14750,6 +14833,8 @@ PAGES.ai = v => {
   const uc = q('[data-ucsv]'); if (uc) uc.onclick = () => { const C2 = AIA.cov(); saveOutput(`${S.db.id}_4D_unmapped.csv`, new Blob([AIA.csv([['ID', 'Name', 'WBS', 'Zone', 'Level', 'Element', 'Reason'], ...C2.unm.map(x => [x.a.id, x.a.name, x.a.wbsName || '', x.c.z || '', x.c.lv || '', x.c.e, x.why])])], { type: 'text/csv' }), 'AI Assistant'); };
   const md = q('[data-mdl]'); if (md) md.onclick = () => { const m = { ...S.db.model4d }; delete m._at; delete m._by; saveOutput(`${S.db.id}_4D_Model.json`, new Blob([JSON.stringify(m, null, 1)], { type: 'application/json' }), 'AI Assistant'); };
   const ti = q('[data-tri]'); if (ti) ti.onclick = () => AIA.importTr();
+  const ta = q('[data-trapi]'); if (ta) ta.onclick = () => AIA.runTr();
+  const ky = q('[data-key]'); if (ky) ky.onclick = () => AIA.keyDlg();
 };
 
 /* ---------- installable app (PWA) – online copy only (https) ----------

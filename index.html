@@ -2075,6 +2075,19 @@ table.v2t.nr .v2-in em{display:none}table.v2t.nr .v2-in{gap:3px}
 @media (min-width:1700px){.dr{grid-template-columns:230px minmax(0,1fr) 420px}.dr.ro{grid-template-columns:230px minmax(0,1fr)}}
 .dre{min-width:0}.drtabs{overflow-x:auto;scrollbar-width:none}.drtabs::-webkit-scrollbar{display:none}
 @media (max-width:1500px){.dr{grid-template-columns:180px minmax(0,1fr) 350px}.dr.ro{grid-template-columns:180px minmax(0,1fr)}.drtabs .tb{padding:9px 5px;font-size:11px}.drh .btn.sm{padding:4px 7px}}
+/* daily report – photos (editor + picker) */
+.drup{cursor:pointer}.drpn{font-size:15px;color:var(--navy);padding-top:6px}
+.drrw.drph{display:grid;grid-template-columns:92px minmax(0,1fr) 30px;gap:8px;padding:7px}[dir=rtl] .drrw.drph{padding:7px}
+.drph>img{width:92px;height:92px;object-fit:cover;border-radius:6px;background:var(--line2);border:1px solid var(--line)}
+.drphb{display:flex;flex-direction:column;gap:5px;min-width:0}.drphh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.drphh b{font-size:12px;color:var(--navy)}
+.drpsrc{font-size:10px;font-weight:600;padding:1px 7px;border-radius:9px}.drpsrc.ok{background:var(--ok-l);color:var(--ok)}.drpsrc.em{background:var(--warn-l);color:var(--warn)}
+.drpha{display:flex;flex-direction:column;gap:2px;align-items:center}.dr .drpha .btn.sm{padding:3px 6px;font-size:10px;color:var(--ink3)}.dr .drpha .drx2:hover{color:var(--bad)}
+.drpk{display:flex;flex-direction:column;gap:10px}.drpkd{display:flex;align-items:center;gap:8px}.drpkd span{font-size:12px;font-weight:600;color:var(--ink2)}.drpkd select{width:auto;min-width:200px}
+.drpkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;max-height:56vh;overflow:auto;padding:2px}
+.drpki{position:relative;display:flex;flex-direction:column;border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#fff}.drpki.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri-l)}
+.drpki input{position:absolute;top:7px;inset-inline-start:7px;width:17px;height:17px;z-index:1}.drpki .im{height:112px;background:var(--line2)}.drpki img{width:100%;height:100%;object-fit:cover;display:block}
+.drpki em{font-style:normal;font-size:10.5px;color:var(--ink2);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drhint{display:block}.drhint svg{vertical-align:-2px;margin-inline-end:4px;margin-top:0}
 
 </style>
 </head>
@@ -8203,7 +8216,7 @@ const DREP = {
   SECS: [['time', 'Time & progress', 'الزمن والإنجاز'], ['mp', 'Manpower & equipment', 'العمالة والمعدات'], ['hse', 'Health, safety & environment', 'الصحة والسلامة والبيئة'],
     ['wk', 'Works executed today', 'الأعمال المنفذة اليوم'], ['og', 'Major ongoing activities', 'الأنشطة الجارية الرئيسية'], ['la', 'Look-ahead – activities planned to start', 'النظرة المستقبلية – أنشطة مخطط بدؤها'],
     ['eng', 'Engineering & document control', 'الهندسة والتحكم بالوثائق'], ['iss', 'Site issues & concerns', 'مشاكل ومعوقات الموقع'], ['mt', 'Materials delivered to site', 'المواد الموردة للموقع'],
-    ['nt', 'Visitors, quality & other', 'الزوار والجودة وأخرى'], ['sg', 'Sign-off', 'التوقيعات']],
+    ['nt', 'Visitors, quality & other', 'الزوار والجودة وأخرى'], ['ph', 'Project photos', 'صور المشروع'], ['sg', 'Sign-off', 'التوقيعات']],
   WST: [['In progress', 'جاري'], ['Started', 'بدأ'], ['Completed', 'اكتمل'], ['On hold', 'متوقف']],
   ICAT: [['Construction', 'التنفيذ'], ['Procurement', 'التوريد'], ['Engineering', 'الهندسة'], ['HSE', 'السلامة'], ['Quality', 'الجودة'], ['Environmental', 'البيئة'], ['Authorities / permits', 'الجهات / التصاريح'], ['Other', 'أخرى']],
   SEV: [['High', 'عالية'], ['Medium', 'متوسطة'], ['Low', 'منخفضة']],
@@ -8273,8 +8286,9 @@ const DREP = {
   /* ---- the report (A4 portrait): one table-based body used for the preview, the print / PDF and Word ---- */
   body(r, word) {
     const ar = S.lang === 'ar', L = LBL, e = h, p = S.db.project, o = DREP.data(r), idn = IDENT(S.db), hide = new Set(r.hide || []);
-    const proj = ar ? (p.nameAr || p.name) : p.name, co = ar ? (idn.nameAr || idn.name) : (idn.name || idn.nameAr), lg = k => !word && p.logos && p.logos[k] ? `<img src="${p.logos[k]}" alt="">` : '';
+    const proj = ar ? (p.nameAr || p.name) : p.name, co = ar ? (idn.nameAr || idn.name) : (idn.name || idn.nameAr), lg = k => p.logos && p.logos[k] ? (word ? `<img src="drep_files/logo_${k}.${DREP.ext(p.logos[k])}" height="46" alt="">` : `<img src="${p.logos[k]}" alt="">`) : '';
     const dash = '<span class="mu">—</span>', nz = v => isNum(v) && N(v) !== 0 ? fmtN(v) : dash, nz0 = v => isNum(v) ? fmtN(v) : dash, B = 'border="1" cellspacing="0" cellpadding="3" width="100%"';
+    const T_ = k => { const x = DREP.SECS.find(y => y[0] === k); return L(x[1], x[2]); };
     let no = 0; const sec = (k, title, html, note) => hide.has(k) ? '' : `<h2><span>${++no}</span>${title}${note ? `<em>${note}</em>` : ''}</h2>${html}`;
     const kv = cells => `<table class="kv" ${B}><tr>${cells.map(([l, v, c]) => `<td><span>${l}</span><b class="${c || ''}" dir="ltr">${v}</b></td>`).join('')}</tr></table>`;
     const tmx = r.wx && isNum(r.wx.max) ? r.wx.max : o.hs && isNum(o.hs.tempMax) ? o.hs.tempMax : '', tmn = r.wx && isNum(r.wx.min) ? r.wx.min : '';
@@ -8329,11 +8343,16 @@ const DREP = {
     const s10 = `<table class="g nt" ${B}><tbody>${NT.map(([l, v]) => `<tr><th>${l}</th><td dir="auto">${v ? e(v).replace(/\n/g, '<br>') : dash}</td></tr>`).join('')}</tbody></table>`;
     const SG = (r.sig || []).filter(s => s.s || s.r || s.n);
     const s11 = `<table class="g sg" ${B}><thead><tr><th>${L('Step', 'المرحلة')}</th><th>${L('Role', 'الوظيفة')}</th><th>${L('Name', 'الاسم')}</th><th style="width:26%">${L('Signature', 'التوقيع')}</th><th style="width:15%">${L('Date', 'التاريخ')}</th></tr></thead><tbody>${SG.map(s => `<tr><td><b>${e(DREP.sgL(s.s))}</b></td><td>${e(DREP.sgL(s.r))}</td><td>${e(s.n || '')}</td><td></td><td></td></tr>`).join('')}</tbody></table>`;
-    return head + sec('time', L(...DREP.SECS[0].slice(1)), s1) + sec('mp', L(...DREP.SECS[1].slice(1)), s2, M.n ? L('from Manpower & Equipment', 'من صفحة العمالة والمعدات') : '') + sec('hse', L(...DREP.SECS[2].slice(1)), s3, L('from HSE daily', 'من السلامة اليومية'))
-      + sec('wk', L(...DREP.SECS[3].slice(1)), s4) + sec('og', L(...DREP.SECS[4].slice(1)), s5, o.og.length ? `${fmtN(og.length)}${o.og.length > og.length ? ` ${L('of', 'من')} ${fmtN(o.og.length)}` : ''} · ${L('P6 + progress updates', 'P6 + تحديثات الإنجاز')}` : '')
-      + sec('la', `${L(...DREP.SECS[5].slice(1))} (${fmtN(N(r.laDays) || 14)} ${L('days', 'يوماً')})`, s6, o.la.length ? `${D.fmt(D.add(r.date, 1))} – ${D.fmt(o.laTo)} · ${fmtN(la.length)}${o.la.length > la.length ? ` ${L('of', 'من')} ${fmtN(o.la.length)}` : ''}` : '')
-      + sec('eng', L(...DREP.SECS[6].slice(1)), s7, L('from Drawings & Document Control', 'من المخططات والتحكم بالوثائق')) + sec('iss', L(...DREP.SECS[7].slice(1)), s8) + sec('mt', L(...DREP.SECS[8].slice(1)), s9) + sec('nt', L(...DREP.SECS[9].slice(1)), s10)
-      + sec('sg', L(...DREP.SECS[10].slice(1)), s11, L('approval by signature on the printed copy', 'الاعتماد بالتوقيع على النسخة المطبوعة'));
+    // 11 project photos (site team): N per row, each with its number, location and description
+    const PH = (r.photos || []), cols = N(r.phCols) === 3 ? 3 : 2, ph = [];
+    for (let i = 0; i < PH.length; i += cols) ph.push(PH.slice(i, i + cols));
+    const pcell = (x, i) => { const src = word ? `drep_files/ph${i + 1}.jpg` : DREP.psrc(x); return `<td class="phc" width="${Math.floor(100 / cols)}%">${src ? `<div class="phf">${word ? `<img src="${src}" width="${cols === 3 ? 205 : 315}" alt="">` : `<img src="${src}" alt="">`}</div>` : `<div class="phf phx">${L('Photo not available on this device', 'الصورة غير متاحة على هذا الجهاز')}</div>`}<div class="phd"><b>${L('Photo', 'صورة')} ${i + 1}</b>${x.loc ? ` <span>· ${e(x.loc)}</span>` : ''}${x.cap ? `<div dir="auto">${e(x.cap)}</div>` : ''}</div></td>`; };
+    const s12 = PH.length ? `<table class="phg c${cols}" width="100%" cellspacing="0" cellpadding="0">${ph.map((row, ri) => `<tr>${row.map((x, k) => pcell(x, ri * cols + k)).join('')}${row.length < cols ? '<td class="phc e"></td>'.repeat(cols - row.length) : ''}</tr>`).join('')}</table>` : `<p class="nd">${L('No photo added to this report.', 'لم تُضف صور لهذا التقرير.')}</p>`;
+    return head + sec('time', T_('time'), s1) + sec('mp', T_('mp'), s2, M.n ? L('from Manpower & Equipment', 'من صفحة العمالة والمعدات') : '') + sec('hse', T_('hse'), s3, L('from HSE daily', 'من السلامة اليومية'))
+      + sec('wk', T_('wk'), s4) + sec('og', T_('og'), s5, o.og.length ? `${fmtN(og.length)}${o.og.length > og.length ? ` ${L('of', 'من')} ${fmtN(o.og.length)}` : ''} · ${L('P6 + progress updates', 'P6 + تحديثات الإنجاز')}` : '')
+      + sec('la', `${T_('la')} (${fmtN(N(r.laDays) || 14)} ${L('days', 'يوماً')})`, s6, o.la.length ? `${D.fmt(D.add(r.date, 1))} – ${D.fmt(o.laTo)} · ${fmtN(la.length)}${o.la.length > la.length ? ` ${L('of', 'من')} ${fmtN(o.la.length)}` : ''}` : '')
+      + sec('eng', T_('eng'), s7, L('from Drawings & Document Control', 'من المخططات والتحكم بالوثائق')) + sec('iss', T_('iss'), s8) + sec('mt', T_('mt'), s9) + sec('nt', T_('nt'), s10)
+      + sec('ph', T_('ph'), s12, PH.length ? `${fmtN(PH.length)} ${L('photos', 'صورة')}` : '') + sec('sg', T_('sg'), s11, L('approval by signature on the printed copy', 'الاعتماد بالتوقيع على النسخة المطبوعة'));
   },
   SGL: { 'Prepared by': 'إعداد', 'Checked by': 'تدقيق', 'Reviewed by': 'مراجعة', 'Approved by': 'اعتماد', 'Planning Engineer': 'مهندس التخطيط', 'Construction Manager': 'مدير الإنشاءات', 'Project Manager – Contractor': 'مدير المشروع – المقاول', 'Project Manager – PMC': 'مدير المشروع – إدارة المشروع (PMC)', 'Project Manager – Client': 'مدير المشروع – المالك', 'Document Controller': 'مراقب الوثائق', 'Site Engineer': 'مهندس الموقع' },
   sgL: v => S.lang === 'ar' && DREP.SGL[v] ? DREP.SGL[v] : (v || ''),
@@ -8355,6 +8374,9 @@ h2 span{display:inline-block;min-width:5.2mm;height:5.2mm;line-height:5.2mm;text
 .g tfoot td{background:#EEF2F7;font-weight:700;color:#0F2A4A}.g td.bad{color:#C62828;font-weight:700}.g td.warn{color:#B76E00;font-weight:700}
 .cols{width:100%;table-layout:fixed}.cols>tbody>tr>td{vertical-align:top;padding:0;border:0}.cols>tbody>tr>td+td{padding-inline-start:2mm}
 .nt th{width:30%;background:#F1F4F9!important;color:#4A5668!important;border-color:#DCE3EC!important;font-weight:600}.sg td{height:11mm;vertical-align:middle}
+.phg{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2.2mm;margin:-2.2mm -2.2mm 0;width:calc(100% + 4.4mm)}.phg tr{break-inside:avoid}.phc{vertical-align:top;border:1px solid #DCE3EC;padding:0;background:#fff}.phc.e{border:0;background:none}
+.phf{height:78mm;background:#EEF2F7;display:flex;align-items:center;justify-content:center;overflow:hidden}.phg.c3 .phf{height:52mm}.phf img{width:100%;height:100%;object-fit:cover;display:block}.phx{color:#8C97A8;font-size:7.4pt;font-style:italic;padding:4mm;text-align:center}
+.phd{padding:1.4mm 2mm 1.8mm;font-size:7.6pt;line-height:1.35;border-top:2px solid #E8A33D}.phd b{color:#0F2A4A}.phd span{color:#7B8698}.phd div{margin-top:.5mm;color:#16202E}
 .nd{margin:0 0 1.4mm;color:#7B8698;font-style:italic}.tx{margin:.6mm 0 1.2mm}.tx b{color:#0F2A4A}.mu{color:#8C97A8;font-weight:400}`,
   html(r) {
     const ar = S.lang === 'ar', p = S.db.project, idn = IDENT(S.db), co = ar ? (idn.nameAr || idn.name) : (idn.name || idn.nameAr);
@@ -8362,8 +8384,8 @@ h2 span{display:inline-block;min-width:5.2mm;height:5.2mm;line-height:5.2mm;text
     return `<!DOCTYPE html><html lang="${S.lang}" dir="${ar ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${h(DREP.ref(r))} – ${h(LBL('Daily site report', 'التقرير اليومي'))} – ${D.fmt(r.date)}</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><style>${pg}${DREP.CSS}</style></head><body><div class="pp">${DREP.body(r)}</div></body></html>`;
   },
-  print(r) {
-    const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'; fr.dataset.drp = r._id; document.body.appendChild(fr);
+  async print(r) {
+    await DREP.resolveAll(r); const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'; fr.dataset.drp = r._id; document.body.appendChild(fr);
     const d = fr.contentWindow.document; d.open(); d.write(DREP.html(r)); d.close(); let done = false;
     const fire = () => { if (done) return; done = true; setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast(e.message, 'bad'); } setTimeout(() => fr.remove(), 60000); }, 350); };
     Promise.all(Array.from(d.images).map(i => i.complete ? 1 : new Promise(x => { i.onload = i.onerror = x; }))).then(() => d.fonts && d.fonts.ready ? d.fonts.ready : 0).then(fire); setTimeout(fire, 2500);
@@ -8376,11 +8398,23 @@ table{border-collapse:collapse}td,th{font-size:8pt;padding:2pt 4pt;vertical-alig
 h2{font-size:10.5pt;color:#0F2A4A;border-bottom:1.5pt solid #0F2A4A;margin:10pt 0 4pt}h2 span{background:#0F2A4A;color:#fff;padding:0 4pt;margin-${ar ? 'left' : 'right'}:5pt}h2 em{font-style:normal;font-weight:normal;font-size:7.5pt;color:#7B8698;margin-${ar ? 'right' : 'left'}:8pt}
 .kv td{border:1pt solid #DCE3EC}.kv span{display:block;font-size:7pt;color:#7B8698}.kv b{font-size:11pt;color:#0F2A4A}.kv b.bad{color:#C62828}.kv b.ok{color:#0E8A5F}.kv b.warn{color:#B76E00}
 .g th{background:#0F2A4A;color:#fff;border:1pt solid #0F2A4A}.g td{border:1pt solid #CFD8E3}.g .n{text-align:${al2}}.g tfoot td{background:#EEF2F7;font-weight:bold}.g td.lc{background:#F1F4F9}.nt th{background:#F1F4F9;color:#4A5668}.sg td{height:26pt}
-.cols td{border:none;padding:0 3pt 0 0}.nd{color:#7B8698;font-style:italic}.mu{color:#8C97A8}.id{font-size:7pt;color:#4A5668}`;
+.cols td{border:none;padding:0 3pt 0 0}.phg td.phc{border:1pt solid #DCE3EC;padding:3pt;vertical-align:top}.phd{font-size:8pt}.phd b{color:#0F2A4A}.phd span{color:#7B8698}.nd{color:#7B8698;font-style:italic}.mu{color:#8C97A8}.id{font-size:7pt;color:#4A5668}`;
     return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="${ar ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${h(DREP.ref(r))}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>${css}</style></head><body dir="${ar ? 'rtl' : 'ltr'}"><div class="Section1" dir="${ar ? 'rtl' : 'ltr'}">${DREP.body(r, true)}</div></body></html>`;
   },
   fname: (r, ext) => `${S.db.project.code || S.db.id}_Daily_Report_${DREP.sno(r)}_${r.date}_${S.lang === 'ar' ? 'AR' : 'EN'}.${ext}`,
-  wordFile(r) { saveOutput(DREP.fname(r, 'doc'), new Blob(['﻿' + DREP.word(r)], { type: 'application/msword' }), 'Exports'); },
+  // Word: a web archive (MHTML) saved as .doc, so the logos and the photos travel inside the file (Word opens it as a normal document)
+  async wordFile(r) {
+    await DREP.resolveAll(r); const B = '----=_NextPart_DREP_' + uid(), p = S.db.project, parts = [];
+    const b64u = u => u.slice(u.indexOf(',') + 1), mime = u => (/^data:([^;,]+)/.exec(u) || [])[1] || 'image/jpeg';
+    const enc = str => { const b = new TextEncoder().encode(str); let o = ''; for (let i = 0; i < b.length; i += 0x8000) o += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(o); };
+    for (const k of ['owner', 'consultant', 'contractor']) if (p.logos && p.logos[k]) parts.push([`logo_${k}.${DREP.ext(p.logos[k])}`, mime(p.logos[k]), b64u(p.logos[k])]);
+    const PH = r.photos || []; for (let i = 0; i < PH.length; i++) { const u = await DREP.pdata(PH[i]); if (u) parts.push([`ph${i + 1}.jpg`, mime(u), b64u(u)]); }
+    const wrap = x => x.replace(/(.{76})/g, '$1\r\n');
+    const mht = [`MIME-Version: 1.0`, `Content-Type: multipart/related; boundary="${B}"; type="text/html"`, '', `--${B}`, 'Content-Type: text/html; charset="utf-8"', 'Content-Transfer-Encoding: base64', 'Content-Location: file:///C:/drep.htm', '', wrap(enc(DREP.word(r))),
+      ...parts.flatMap(([n, m, d]) => [`--${B}`, `Content-Type: ${m}`, 'Content-Transfer-Encoding: base64', `Content-Location: file:///C:/drep_files/${n}`, '', wrap(d)]), `--${B}--`, ''].join('\r\n');
+    saveOutput(DREP.fname(r, 'doc'), new Blob([mht], { type: 'application/msword' }), 'Exports');
+  },
+  ext: u => { const m = /^data:image\/(png|gif|webp)/.exec(u || ''); return m ? m[1] : 'jpg'; },
   async xlsx(r) {
     const o = DREP.data(r), p = S.db.project, L = LBL, hide = new Set(r.hide || []), sh = [], dt = v => v ? { d: v } : null, pc = v => v === null || v === undefined ? null : { n: v, fmt: 'pct' };
     const M = o.mp, x = o.hsx;
@@ -8400,6 +8434,7 @@ h2{font-size:10.5pt;color:#0F2A4A;border-bottom:1.5pt solid #0F2A4A;margin:10pt 
     if (!hide.has('eng')) sh.push({ name: L('Engineering & DC', 'الهندسة والوثائق'), rows: [[L('Drawings', 'المخططات'), L('Register', 'السجل'), L('Submitted to date', 'المقدم حتى التاريخ'), L('Submitted today', 'قُدم اليوم'), L('Reviewed today', 'رُوجع اليوم'), L('Under review', 'تحت المراجعة'), L('Approved', 'معتمد')], ...o.eng.map(g => [g.l, g.n, g.sub, g.subT, g.revT, g.ur, g.ap]), [], [L('Doc type', 'نوع المستند'), L('Direction', 'الاتجاه'), L('Reference', 'المرجع'), L('Title / subject', 'العنوان'), L('Qty', 'العدد')], ...o.dcT.map(d => [d.docType || '', d.direction || '', d.ref || '', d.title || '', N(d.qty) || 1])], styles: { headerRows: [0, o.eng.length + 2] }, widths: [30, 12, 30, 50, 12, 12, 12] });
     if (!hide.has('iss')) sh.push({ name: L('Site issues', 'مشاكل الموقع'), rows: [[L('Category', 'الفئة'), L('Description', 'الوصف'), L('Severity', 'الأهمية'), L('Status', 'الحالة'), L('Raised', 'تاريخ الإثارة'), L('Action / owner', 'الإجراء / المسؤول')], ...(r.iss || []).filter(i => i.desc).map(i => [DREP.tr(DREP.ICAT, i.cat), i.desc, DREP.tr(DREP.SEV, i.sev), i.st === 'Closed' ? L('Closed', 'مغلق') : L('Open', 'مفتوح'), dt(i.date), i.own || ''])], styles: { headerRows: [0] }, widths: [18, 70, 12, 10, 12, 30], freeze: 'A2' });
     if (!hide.has('mt')) sh.push({ name: L('Materials', 'المواد'), rows: [[L('Material', 'المادة'), L('Unit', 'الوحدة'), L('Quantity', 'الكمية'), L('Supplier / remarks', 'المورد / ملاحظات')], ...(r.mats || []).filter(m => m.item).map(m => [m.item, m.unit || '', isNum(m.qty) ? N(m.qty) : (m.qty || ''), m.rem || ''])], styles: { headerRows: [0] }, widths: [36, 12, 12, 40] });
+    if (!hide.has('ph') && (r.photos || []).length) sh.push({ name: L('Photos', 'الصور'), rows: [['#', L('Description', 'الوصف'), L('Location', 'الموقع'), L('File', 'الملف'), L('Source', 'المصدر'), L('Link', 'الرابط')], ...r.photos.map((x, i) => [i + 1, x.cap || '', x.loc || '', x.name || '', DREP.srcL(x), (x.ref && x.ref.web) || ''])], styles: { headerRows: [0] }, widths: [5, 60, 22, 34, 22, 50], freeze: 'A2' });
     if (!hide.has('sg')) sh.push({ name: L('Sign-off', 'التوقيعات'), rows: [[L('Step', 'المرحلة'), L('Role', 'الوظيفة'), L('Name', 'الاسم'), L('Signature', 'التوقيع'), L('Date', 'التاريخ')], ...(r.sig || []).filter(s => s.s || s.r || s.n).map(s => [DREP.sgL(s.s), DREP.sgL(s.r), s.n || '', '', ''])], styles: { headerRows: [0] }, widths: [16, 34, 30, 24, 14] });
     sh.forEach(s => { s.name = s.name.slice(0, 31); s.rtl = S.lang === 'ar'; });
     saveOutput(DREP.fname(r, 'xlsx'), await XLSXW.build(sh), 'Exports');
@@ -8421,7 +8456,7 @@ PAGES.drep = v => {
       + c(o.dcT.length + o.dcR.length > 0, L('Documents', 'الوثائق'), L(`${fmtN(o.dcT.length)} documents and ${fmtN(o.dcR.length)} replies dated on this day`, `${fmtN(o.dcT.length)} مستند و ${fmtN(o.dcR.length)} رد بتاريخ هذا اليوم`))
       + c(o.eng.some(g => g.subT || g.revT), L('Drawings', 'المخططات'), L('Drawings submitted / reviewed on this day', 'مخططات قُدمت / رُوجعت في هذا اليوم')); };
   const listH = () => all.length ? all.map(r => `<button class="dri ${r._id === st.id ? 'on' : ''}" data-dri="${r._id}"><b dir="ltr">${h(DREP.sno(r))}</b><span>${D.fmt(r.date)} · ${DREP.day(r.date)}</span><em>${h((r._by || '').split(' (')[0])}${(r.prints || []).length ? ` · ${ic('print')}${fmtN(r.prints.length)}` : ''}</em></button>`).join('') : `<div class="tiny muted" style="padding:10px">${L('No daily report yet.', 'لا يوجد تقرير يومي بعد.')}</div>`;
-  const TABS = [['hd', L('Header', 'الترويسة')], ['wk', L('Works', 'الأعمال')], ['is', L('Issues', 'المشاكل')], ['mt', L('Materials', 'المواد')], ['nt', L('Notes', 'ملاحظات')], ['sg', L('Sign-off', 'التوقيعات')], ['sc', ic('gear')]];
+  const TABS = [['hd', L('Header', 'الترويسة')], ['wk', L('Works', 'الأعمال')], ['ph', L('Photos', 'الصور')], ['is', L('Issues', 'المشاكل')], ['mt', L('Materials', 'المواد')], ['nt', L('Notes', 'ملاحظات')], ['sg', L('Sign-off', 'التوقيعات')], ['sc', ic('gear')]];
   const inp = (k, val, a = '') => `<input class="in" data-k="${k}" value="${h(val ?? '')}" ${a}>`;
   const opt = (A, val) => A.map(x => `<option value="${h(x[0])}" ${x[0] === val ? 'selected' : ''}>${h(LBL(x[0], x[1]))}</option>`).join('');
   const rows = (k, cols, add) => { const A = w[k] || []; return `<div class="drrows" data-rows="${k}">${A.map((x, i) => `<div class="drrw" data-i="${i}">${cols(x, i)}<button class="btn sm ghost drx" data-rm="${k}:${i}" title="${h(L('Remove', 'إزالة'))}">${ic('trash')}</button></div>`).join('') || `<div class="tiny muted drnone">${L('No line yet.', 'لا توجد بنود.')}</div>`}</div><button class="btn sm" data-add="${k}">${ic('plus')}${add}</button>`; };
@@ -8437,6 +8472,12 @@ PAGES.drep = v => {
     if (t === 'wk') b = `<div class="drtb"><button class="btn sm" data-fill>${ic('list')}${L('Fill from activities in progress', 'تعبئة من الأنشطة الجارية')}</button><button class="btn sm" data-prev="works">${ic('copy')}${L('Copy from previous report', 'نسخ من التقرير السابق')}</button></div>`
       + rows('works', (x, i) => `<div class="drw2"><input class="in" data-r="works:${i}:loc" value="${h(x.loc || '')}" list="drloc" placeholder="${h(L('Location / building', 'الموقع / المبنى'))}"><select class="in" data-r="works:${i}:st">${opt(DREP.WST, x.st || 'In progress')}</select></div><textarea class="in" rows="2" dir="auto" data-r="works:${i}:desc" placeholder="${h(L('Description of work', 'وصف العمل'))}">${h(x.desc || '')}</textarea><input class="in" dir="auto" data-r="works:${i}:rem" value="${h(x.rem || '')}" placeholder="${h(L('Remarks', 'ملاحظات'))}">`, L('Add work', 'إضافة عمل'))
       + `<datalist id="drloc">${[...new Set([...o.og.map(a => a.b), ...(w.works || []).map(x => x.loc)].filter(Boolean))].slice(0, 80).map(x => `<option value="${h(x)}">`).join('')}</datalist>`;
+    if (t === 'ph') { const P = w.photos || [], c = SRC.cfg('photos');
+      b = `<div class="drtb"><label class="btn sm pri drup">${ic('up')}${L('Upload photos', 'رفع صور')}<input type="file" accept="image/*" multiple data-phup hidden></label><button class="btn sm" data-phdev>${ic('folder')}${L('Folder on this device', 'فولدر من الجهاز')}</button><button class="btn sm" data-phprj ${c ? '' : 'disabled'}>${ic('cloud')}${L('Project photos folder', 'فولدر صور المشروع')}</button></div>
+      <div class="tiny muted drhint">${ic('info')}${c ? L(`Project photos folder: <b>${h(c.name || '')}</b> (${c.kind === 'cloud' ? 'OneDrive' : L('device', 'الجهاز')}) – uploaded photos are saved there under ${DREP.fold(w.date)} / Daily Report.`, `فولدر صور المشروع: <b>${h(c.name || '')}</b> (${c.kind === 'cloud' ? 'OneDrive' : 'الجهاز'}) – الصور المرفوعة تُحفظ فيه تحت ${DREP.fold(w.date)} / Daily Report.`) : L('No project photos folder linked on Sources & outputs: uploaded photos are kept inside the report.', 'لا يوجد فولدر صور مشروع مرتبط في المصادر والمخرجات: الصور المرفوعة تُحفظ داخل التقرير.')}</div>
+      <div class="drg2">${f(L('Photos per row', 'عدد الصور في الصف'), `<select class="in" data-k="phCols"><option value="2" ${N(w.phCols) !== 3 ? 'selected' : ''}>2 · ${L('large', 'كبيرة')}</option><option value="3" ${N(w.phCols) === 3 ? 'selected' : ''}>3 · ${L('compact', 'مضغوطة')}</option></select>`)}<div class="drf"><span>${L('Photos', 'الصور')}</span><b class="drpn">${fmtN(P.length)} / ${DREP.PMAX}</b></div></div>
+      <div class="drrows">${P.map((x, i) => `<div class="drrw drph"><img src="${h(DREP.psrc(x))}" alt=""><div class="drphb"><div class="drphh"><b>${L('Photo', 'صورة')} ${i + 1}</b><span class="drpsrc ${x.ref ? 'ok' : 'em'}">${DREP.srcL(x)}</span></div><textarea class="in" rows="2" dir="auto" data-r="photos:${i}:cap" placeholder="${h(L('Short description of the photo', 'وصف مختصر للصورة'))}">${h(x.cap || '')}</textarea><input class="in" dir="auto" data-r="photos:${i}:loc" value="${h(x.loc || '')}" list="drloc2" placeholder="${h(L('Location (optional)', 'الموقع (اختياري)'))}"></div><div class="drpha"><button class="btn sm ghost" data-mv="${i}:-1" ${i ? '' : 'disabled'} title="${h(L('Move up', 'تحريك لأعلى'))}">▲</button><button class="btn sm ghost" data-mv="${i}:1" ${i < P.length - 1 ? '' : 'disabled'} title="${h(L('Move down', 'تحريك لأسفل'))}">▼</button><button class="btn sm ghost drx2" data-rm="photos:${i}" title="${h(L('Remove from the report', 'إزالة من التقرير'))}">${ic('trash')}</button></div></div>`).join('') || `<div class="tiny muted drnone">${L('No photo yet – upload photos or choose them from a folder.', 'لا توجد صور – ارفع صوراً أو اخترها من فولدر.')}</div>`}</div>
+      <datalist id="drloc2">${[...new Set([...o.og.map(a => a.b), ...(w.works || []).map(x => x.loc), ...P.map(x => x.loc)].filter(Boolean))].slice(0, 80).map(x => `<option value="${h(x)}">`).join('')}</datalist>`; }
     if (t === 'is') b = `<div class="tiny muted drhint">${ic('info')}${L('Open issues are carried to the next report; mark an issue Closed to drop it.', 'المشاكل المفتوحة تُرحّل للتقرير التالي؛ اجعلها مغلقة لإزالتها.')}</div>`
       + rows('iss', (x, i) => `<div class="drw3"><select class="in" data-r="iss:${i}:cat">${opt(DREP.ICAT, x.cat || 'Construction')}</select><select class="in" data-r="iss:${i}:sev">${opt(DREP.SEV, x.sev || 'Medium')}</select><select class="in" data-r="iss:${i}:st">${opt([['Open', 'مفتوح'], ['Closed', 'مغلق']], x.st || 'Open')}</select></div><textarea class="in" rows="2" dir="auto" data-r="iss:${i}:desc" placeholder="${h(L('Description', 'الوصف'))}">${h(x.desc || '')}</textarea><div class="drw2"><input class="in" type="date" data-r="iss:${i}:date" value="${h(x.date || '')}"><input class="in" dir="auto" data-r="iss:${i}:own" value="${h(x.own || '')}" placeholder="${h(L('Action / owner', 'الإجراء / المسؤول'))}"></div>`, L('Add issue', 'إضافة مشكلة'));
     if (t === 'mt') b = rows('mats', (x, i) => `<input class="in" dir="auto" data-r="mats:${i}:item" value="${h(x.item || '')}" placeholder="${h(L('Material', 'المادة'))}"><div class="drw3"><input class="in" data-r="mats:${i}:unit" value="${h(x.unit || '')}" placeholder="${h(L('Unit', 'الوحدة'))}"><input class="in" type="number" step="any" data-r="mats:${i}:qty" value="${h(x.qty ?? '')}" placeholder="${h(L('Qty', 'الكمية'))}"><input class="in" dir="auto" data-r="mats:${i}:rem" value="${h(x.rem || '')}" placeholder="${h(L('Supplier / remarks', 'المورد / ملاحظات'))}"></div>`, L('Add material', 'إضافة مادة'));
@@ -8460,6 +8501,7 @@ PAGES.drep = v => {
   const fr = v.querySelector('.drfr');
   const zoom = () => { try { const d = fr.contentDocument; if (!d || !d.body) return; const pp = d.querySelector('.pp'); if (!pp) return; const z = Math.min(1.25, (fr.clientWidth - 30) / pp.offsetWidth * (parseFloat(d.body.style.zoom) || 1)); d.body.style.zoom = String(Math.max(.4, z)); } catch (e) { } };
   const paint = full => { if (!fr || !w) return; const d = fr.contentDocument; if (full || !d || !d.querySelector('.pp')) { fr.srcdoc = DREP.html(w); fr.onload = () => { zoom(); }; return; } d.querySelector('.pp').innerHTML = DREP.body(w); };
+  if (fr && w && (w.photos || []).length) DREP.resolveAll(w).then(n => { if (n && fr.isConnected) { paint(); if (E_ && st.tab === 'ph') { E_.querySelectorAll('.drph img').forEach((im, i) => { const x = w.photos[i]; if (x) im.src = DREP.psrc(x); }); } } });
   if (fr) { paint(true); new ResizeObserver(() => { const d = fr.contentDocument; if (d && d.body) { d.body.style.zoom = '1'; zoom(); } }).observe(fr); }
   let pt = null; const later = () => { clearTimeout(pt); pt = setTimeout(() => { paint(); const sc = v.querySelector('.drsrcs'); if (sc) sc.innerHTML = srcChips(); }, 250); };
   const dirty = () => { st.dirty = true; const e = v.querySelector('[data-ed]'); if (!e) return; e.querySelector('.drdirty').hidden = false; e.querySelector('[data-save]').disabled = false; e.querySelector('[data-undo]').disabled = false; };
@@ -8469,11 +8511,16 @@ PAGES.drep = v => {
   const E_ = v.querySelector('[data-ed]');
   const wire = () => { if (!E_) return;
     E_.querySelectorAll('[data-tab]').forEach(t => t.onclick = () => { st.tab = t.dataset.tab; E_.innerHTML = editor(); wire(); });
-    E_.querySelectorAll('[data-k]').forEach(i => i.oninput = () => { const k = i.dataset.k; let val = i.value; if (['no', 'ogMax', 'laMax', 'laDays'].includes(k)) val = val === '' ? '' : N(val);
+    E_.querySelectorAll('[data-k]').forEach(i => i.oninput = () => { const k = i.dataset.k; let val = i.value; if (['no', 'ogMax', 'laMax', 'laDays', 'phCols'].includes(k)) val = val === '' ? '' : N(val);
       if (k.startsWith('wx.')) w.wx[k.slice(3)] = val; else w[k] = val; if (k === 'date' && !D.valid(val)) return; dirty(); later(); });
     E_.querySelectorAll('[data-r]').forEach(i => i.oninput = () => { const [k, ix, fk] = i.dataset.r.split(':'); w[k][+ix][fk] = i.value; dirty(); later(); });
     E_.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const [k, ix] = b.dataset.rm.split(':'); w[k].splice(+ix, 1); dirty(); E_.innerHTML = editor(); wire(); paint(); });
     E_.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { const k = b.dataset.add; w[k] = w[k] || []; w[k].push(k === 'works' ? { loc: (w.works.slice(-1)[0] || {}).loc || '', desc: '', st: 'In progress', rem: '' } : k === 'iss' ? { cat: 'Construction', desc: '', sev: 'Medium', st: 'Open', date: w.date, own: '' } : k === 'mats' ? { item: '', unit: '', qty: '', rem: '' } : { s: 'Approved by', r: '', n: '' }); dirty(); E_.innerHTML = editor(); wire(); const l = E_.querySelector(`[data-rows="${k}"] .drrw:last-child textarea, [data-rows="${k}"] .drrw:last-child input`); if (l) { l.focus(); l.scrollIntoView({ block: 'nearest' }); } });
+    const redo = () => { dirty(); E_.innerHTML = editor(); wire(); paint(); };
+    const up = E_.querySelector('[data-phup]'); if (up) up.onchange = () => DREP.fromFiles(w, up.files, redo);
+    const dv = E_.querySelector('[data-phdev]'); if (dv) dv.onclick = () => DREP.devFolder(w, redo);
+    const pj = E_.querySelector('[data-phprj]'); if (pj) pj.onclick = () => DREP.projFolder(w, redo);
+    E_.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const [i, d] = b.dataset.mv.split(':').map(Number), P = w.photos; [P[i], P[i + d]] = [P[i + d], P[i]]; redo(); });
     E_.querySelectorAll('[data-sec]').forEach(c => c.onchange = () => { const s = new Set(w.hide || []); if (c.checked) s.delete(c.dataset.sec); else s.add(c.dataset.sec); w.hide = [...s]; dirty(); paint(); });
     const fl = E_.querySelector('[data-fill]'); if (fl) fl.onclick = async () => { const add = DREP.fromActs(w); if (!add.length) return toast(L('No activity in progress on this date.', 'لا توجد أنشطة جارية في هذا التاريخ.'), 'bad'); if ((w.works || []).length && !await confirmBox(L(`Add ${add.length} activities in progress to the works list?`, `إضافة ${add.length} نشاط جارٍ إلى قائمة الأعمال؟`), L('Add', 'إضافة'))) return; w.works = [...(w.works || []), ...add]; dirty(); E_.innerHTML = editor(); wire(); paint(); };
     const pv = E_.querySelector('[data-prev]'); if (pv) pv.onclick = () => { const prev = DREP.list().find(r => r.date < w.date); if (!prev || !(prev.works || []).length) return toast(L('The previous report has no works.', 'التقرير السابق لا يحتوي على أعمال.'), 'bad'); w.works = [...(w.works || []), ...clone(prev.works)]; dirty(); E_.innerHTML = editor(); wire(); paint(); toast(L(`${prev.works.length} works copied from ${DREP.sno(prev)}`, `نُسخت ${prev.works.length} أعمال من ${DREP.sno(prev)}`), 'ok'); };
@@ -8519,6 +8566,100 @@ Object.assign(DREP, {
 // the Print button of the top bar prints the report shown
 { const _rp = RPT.print, _rb = RPT.build; RPT.print = page => { if ((page || S.page) === 'drep') { const w = S.ui.dr && S.ui.dr.w; if (w) return DREP.out(w, 'pdf'); return toast(LBL('No daily report to print', 'لا يوجد تقرير يومي للطباعة'), 'bad'); } return _rp(page); };
   RPT.build = page => (page || S.page) === 'drep' && S.ui.dr && S.ui.dr.w ? DREP.html(S.ui.dr.w) : _rb(page); }
+/* ---------- project photos of the daily report (Yasser 03-Dec-2026) ----------
+   Three ways in: upload from the device, a folder on the user's device, or the project photos folder linked on Sources & outputs (OneDrive / local).
+   Uploaded / device photos are written (1600 px JPEG) into the project photos folder under <dd-Mmm-yyyy>/Daily Report/, so the database keeps only a
+   reference and a small thumbnail; without a linked (writable) photos folder the photo is kept inside the report (1100 px). Each photo: description + location. */
+Object.assign(DREP, {
+  PMAX: 24,
+  pc: new Map(),   // photo id → { url (object URL), data (data URL) } resolved on this device
+  pfail: new Set(),
+  IMG: /\.(jpe?g|png|webp|gif|bmp)$/i,
+  fold: d => { const [y, m, dd] = d.split('-'); return `${dd}-${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m - 1]}-${y}`; },   // folder name read by the report portal (folderDate)
+  srcL: x => x.ref ? (x.ref.kind === 'cloud' ? LBL('Project photos folder (OneDrive)', 'فولدر صور المشروع (OneDrive)') : LBL('Project photos folder (device)', 'فولدر صور المشروع (الجهاز)')) : LBL('Kept in the report', 'محفوظة داخل التقرير'),
+  psrc: x => (DREP.pc.get(x.id) || {}).url || x.img || x.th || '',
+  async shrink(src, max, q) {
+    const blob = src instanceof Blob ? src : await (await fetch(src)).blob();
+    let bm; try { bm = await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch (e) { bm = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error(LBL('Not a readable image', 'ملف صورة غير مقروء'))); i.src = URL.createObjectURL(blob); }); }
+    const W = bm.width || bm.naturalWidth, H = bm.height || bm.naturalHeight, k = Math.min(1, max / Math.max(W, H)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k));
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bm, 0, 0, c.width, c.height); if (bm.close) bm.close();
+    return c.toDataURL('image/jpeg', q);
+  },
+  blob(u) { const b = atob(u.slice(u.indexOf(',') + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Blob([a], { type: (/^data:([^;,]+)/.exec(u) || [])[1] || 'image/jpeg' }); },
+  keep(id, data) { const o = DREP.pc.get(id); if (o && o.url) URL.revokeObjectURL(o.url); DREP.pc.set(id, { data, url: URL.createObjectURL(DREP.blob(data)) }); DREP.pfail.delete(id); },
+  // the full photo on this device (data URL), from the cache, the report, the OneDrive folder or the linked device folder
+  async pdata(x, interactive) {
+    if (DREP.pc.has(x.id)) return DREP.pc.get(x.id).data; if (x.img) return x.img;
+    try {
+      let blob = null;
+      if (x.ref && x.ref.kind === 'cloud') { const r = await CLOUD.g(CLOUD.itemPath(x.ref) + '?$select=id,webUrl,@microsoft.graph.downloadUrl', {}, interactive); if (!r.ok) throw await CLOUD.gerr(r); const it = await r.json(); const r2 = await fetch(it['@microsoft.graph.downloadUrl']); if (!r2.ok) throw new Error('download'); blob = await r2.blob(); }
+      else if (x.ref && x.ref.kind === 'local') { let d = await SRC.handle('photos', interactive); if (!d) throw new Error('folder'); for (const s of x.ref.path || []) d = await d.getDirectoryHandle(s); blob = await (await d.getFileHandle(x.ref.name)).getFile(); }
+      if (!blob) return x.th || ''; const u = await DREP.shrink(blob, 1600, .82); DREP.keep(x.id, u); return u;
+    } catch (e) { DREP.pfail.add(x.id); return x.th || ''; }
+  },
+  async resolveAll(r, interactive) { const L_ = (r.photos || []).filter(x => !DREP.pc.has(x.id) && !x.img && (interactive || !DREP.pfail.has(x.id))); for (let i = 0; i < L_.length; i += 4) await Promise.all(L_.slice(i, i + 4).map(x => DREP.pdata(x, interactive))); return L_.length; },
+  // a new photo from the device: written into the project photos folder when one is linked, else kept in the report
+  async addFile(w, file, n) {
+    const full = await DREP.shrink(file, 1600, .82), th = await DREP.shrink(full, 220, .6), x = { id: uid(), name: file.name || 'photo.jpg', cap: '', loc: '', th, by: S.user ? S.user.name : '', at: nowISO() };
+    const c = SRC.cfg('photos'), sub = [DREP.fold(w.date), 'Daily Report'], fn = `${DREP.sno(w)}_${String(n).padStart(2, '0')}_${String(x.name).replace(/\.[^.]+$/, '').replace(/[^\w؀-ۿ -]+/g, '_').slice(0, 40)}.jpg`;
+    try {
+      if (c && c.kind === 'cloud') { const r = await CLOUD.g(`${CLOUD.itemPath(c)}:/${sub.map(encodeURIComponent).join('/')}/${encodeURIComponent(fn)}:/content?@microsoft.graph.conflictBehavior=rename`, { method: 'PUT', headers: { 'Content-Type': 'image/jpeg' }, body: DREP.blob(full) }, true); if (!r.ok) throw await CLOUD.gerr(r); const it = await r.json(); x.ref = { kind: 'cloud', driveId: (it.parentReference || {}).driveId || c.driveId, itemId: it.id, web: it.webUrl || '' }; x.name = it.name || fn; SRC.cache.photos = null; }
+      else if (c && c.kind === 'local') { const d0 = await IDB.get('meta', SRC.key('photos')); if (!d0 || await d0.requestPermission({ mode: 'readwrite' }) !== 'granted') throw new Error('folder'); let d = d0; for (const s of sub) d = await d.getDirectoryHandle(s, { create: true }); const wr = await (await d.getFileHandle(fn, { create: true })).createWritable(); await wr.write(DREP.blob(full)); await wr.close(); x.ref = { kind: 'local', path: sub, name: fn }; x.name = fn; SRC.cache.photos = null; }
+    } catch (e) { x.warn = 1; }
+    if (!x.ref) x.img = await DREP.shrink(full, 1100, .7);
+    DREP.keep(x.id, full); return x;
+  },
+  // a photo already in the project photos folder: only its reference (and a small thumbnail) go into the report
+  async addRef(f) {
+    const x = { id: uid(), name: f.name, cap: '', loc: f.cat || '', by: S.user ? S.user.name : '', at: nowISO(), ref: f.id ? { kind: 'cloud', driveId: f.drive, itemId: f.id, web: f.web || '' } : { kind: 'local', path: f.path, name: f.name } };
+    try { const u = f.full ? f.full() : await f.url(); const blob = await (await fetch(u)).blob(); const full = await DREP.shrink(blob, 1600, .82); x.th = await DREP.shrink(full, 220, .6); DREP.keep(x.id, full); } catch (e) { try { x.th = await DREP.shrink(await f.url(), 220, .6); } catch (e2) { x.th = ''; } }
+    return x;
+  },
+  // picker of photos (grid with tick boxes): items [{ k, name, sub, url: async () => src }]
+  pick(title, items, note, onOk, dates) {
+    const L = LBL, sel = new Set(); let day = dates ? dates.cur : '';
+    const list = () => dates ? items.filter(i => i.date === day) : items;
+    modal({ title, size: 'lg', body: `<div class="drpk">${note ? `<div class="tiny muted drhint">${ic('info')}${note}</div>` : ''}${dates ? `<div class="drpkd"><span>${L('Folder date', 'تاريخ الفولدر')}</span><select class="in" data-pd>${dates.all.map(d => `<option value="${d}" ${d === day ? 'selected' : ''}>${D.fmt(d)}${d === dates.rep ? ' · ' + L('report date', 'تاريخ التقرير') : ''}</option>`).join('')}</select><button class="btn sm" data-pall>${L('Select all', 'تحديد الكل')}</button></div>` : `<div class="drpkd"><button class="btn sm" data-pall>${L('Select all', 'تحديد الكل')}</button></div>`}<div class="drpkg" data-pg></div></div>`,
+      foot: `<span class="tiny muted" data-pn></span><span class="sp"></span><button class="btn" data-x2>${T('cancel')}</button><button class="btn pri" data-pok disabled>${ic('plus')}${L('Add to the report', 'إضافة للتقرير')}</button>`,
+      onMount: (el, close) => {
+        const cnt = () => { el.querySelector('[data-pn]').textContent = `${fmtN(sel.size)} ${L('selected', 'محددة')}`; el.querySelector('[data-pok]').disabled = !sel.size; };
+        const draw = () => { const L_ = list().slice(0, 120); const g = el.querySelector('[data-pg]');
+          g.innerHTML = L_.map(i => `<label class="drpki ${sel.has(i.k) ? 'on' : ''}"><input type="checkbox" data-k="${h(i.k)}" ${sel.has(i.k) ? 'checked' : ''}><span class="im"><img alt="" loading="lazy" data-u="${h(i.k)}"></span><em dir="auto">${h(i.sub ? i.sub + ' / ' : '')}${h(i.name)}</em></label>`).join('') || `<div class="tiny muted" style="padding:14px">${L('No photo here.', 'لا توجد صور هنا.')}</div>`;
+          g.querySelectorAll('[data-k]').forEach(c => c.onchange = () => { if (c.checked) sel.add(c.dataset.k); else sel.delete(c.dataset.k); c.closest('label').classList.toggle('on', c.checked); cnt(); });
+          L_.forEach(async i => { const im = g.querySelector(`img[data-u="${CSS.escape(i.k)}"]`); try { if (im) im.src = await i.url(); } catch (e) { } }); cnt(); };
+        const pd = el.querySelector('[data-pd]'); if (pd) pd.onchange = () => { day = pd.value; draw(); };
+        el.querySelector('[data-pall]').onclick = () => { list().slice(0, 120).forEach(i => sel.add(i.k)); draw(); };
+        el.querySelector('[data-x2]').onclick = close;
+        el.querySelector('[data-pok]').onclick = async () => { const b = el.querySelector('[data-pok]'); b.disabled = true; b.innerHTML = `${ic('sync')}${L('Adding…', 'جارٍ الإضافة…')}`; try { await onOk(items.filter(i => sel.has(i.k))); close(); } catch (e) { toast(e.message || String(e), 'bad'); b.disabled = false; } };
+        draw(); } });
+  },
+  async fromFiles(w, files, done) {
+    const L = LBL, room = DREP.PMAX - (w.photos || []).length; files = [...files].filter(f => /^image\//.test(f.type) || DREP.IMG.test(f.name));
+    if (!files.length) return toast(L('No image selected', 'لم تُحدد صور'), 'bad'); if (room <= 0) return toast(L(`At most ${DREP.PMAX} photos per report`, `الحد الأقصى ${DREP.PMAX} صورة للتقرير`), 'bad');
+    const take = files.slice(0, room); toast(L(`Adding ${take.length} photos…`, `جارٍ إضافة ${take.length} صورة…`)); let warn = 0;
+    for (const f of take) { try { const x = await DREP.addFile(w, f, (w.photos || []).length + 1); w.photos = [...(w.photos || []), x]; if (x.warn || !x.ref) warn++; } catch (e) { toast(`${f.name}: ${e.message}`, 'bad'); } }
+    done(); toast(warn ? L(`${take.length} photos added – kept inside the report (no project photos folder linked / writable on Sources & outputs)`, `أضيفت ${take.length} صورة – محفوظة داخل التقرير (لا يوجد فولدر صور مشروع مرتبط / قابل للكتابة في المصادر)`) : L(`${take.length} photos added and saved in the project photos folder`, `أضيفت ${take.length} صورة وحُفظت في فولدر صور المشروع`), warn ? '' : 'ok');
+    if (files.length > room) toast(L(`Only ${room} added – at most ${DREP.PMAX} photos per report`, `أضيفت ${room} فقط – الحد الأقصى ${DREP.PMAX} صورة`), 'bad');
+  },
+  // a folder on the user's device: choose the photos, then they are added like uploads
+  devFolder(w, done) {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.multiple = true; inp.setAttribute('webkitdirectory', ''); inp.style.display = 'none'; document.body.appendChild(inp);
+    inp.onchange = () => { const fs = [...inp.files].filter(f => DREP.IMG.test(f.name)); inp.remove(); if (!fs.length) return toast(LBL('No photos in this folder', 'لا توجد صور في هذا الفولدر'), 'bad');
+      const items = fs.map((f, i) => ({ k: 'f' + i, f, name: f.name, sub: (f.webkitRelativePath || '').split('/').slice(1, -1).join(' / '), url: async () => URL.createObjectURL(f) }));
+      DREP.pick(LBL('Photos from a folder on this device', 'صور من فولدر على هذا الجهاز'), items, LBL('The photos chosen are copied into the project photos folder (Sources & outputs) under the date of the report.', 'الصور المختارة تُنسخ إلى فولدر صور المشروع (المصادر والمخرجات) تحت تاريخ التقرير.'), sel => DREP.fromFiles(w, sel.map(i => i.f), done)); };
+    inp.click();
+  },
+  // the project photos folder linked on Sources & outputs (dated sub-folders, as read by the report portal)
+  async projFolder(w, done) {
+    const L = LBL; if (!SRC.cfg('photos')) return toast(L('No project photos folder linked – link it on Sources & outputs › Photos, 4D model & images.', 'لا يوجد فولدر صور مشروع مرتبط – اربطه من المصادر والمخرجات › الصور وموديل 4D.'), 'bad');
+    let files; try { toast(L('Reading the project photos folder…', 'جارٍ قراءة فولدر صور المشروع…')); files = await SRC.files('photos', true); } catch (e) { return toast(e.message || cloudMsg(e), 'bad'); }
+    const pics = (files || []).filter(f => DREP.IMG.test(f.name)).map((f, i) => { const top = f.path[0] || ''; return Object.assign(f, { k: 'p' + i, date: folderDate(top) || folderDate(f.name) || '—', sub: f.path.slice(1).join(' / '), cat: f.path.slice(1).filter(x => !folderDate(x)).pop() || '' }); });
+    if (!pics.length) return toast(L('No photos found in the project photos folder.', 'لا توجد صور في فولدر صور المشروع.'), 'bad');
+    const all = [...new Set(pics.map(p => p.date))].sort().reverse(), cur = all.includes(w.date) ? w.date : (all.find(d => d !== '—' && d <= w.date) || all[0]);
+    DREP.pick(L('Photos from the project photos folder', 'صور من فولدر صور المشروع'), pics, `${h(SRC.cfg('photos').name || '')} · ${L('the photos stay in the folder; the report keeps their reference.', 'تبقى الصور في الفولدر؛ ويحتفظ التقرير بمرجعها فقط.')}`, async sel => { const room = DREP.PMAX - (w.photos || []).length; if (room <= 0) throw new Error(L(`At most ${DREP.PMAX} photos per report`, `الحد الأقصى ${DREP.PMAX} صورة`));
+      const add = []; for (const f of sel.slice(0, room)) add.push(await DREP.addRef(f)); w.photos = [...(w.photos || []), ...add]; done(); toast(L(`${add.length} photos added`, `أضيفت ${add.length} صورة`), 'ok'); }, { all, cur, rep: w.date });
+  }
+});
 
 /* ===== PORTAL: front screen (company identity, projects, add project, two gates) + sign-in per gate =====
    One platform for every project of the company. Each project = one database, read by two portals:
@@ -9455,7 +9596,7 @@ const SRC = {
         for (const it of items) { const rf = { driveId: (it.parentReference || {}).driveId || ref.driveId, itemId: it.id };
           if (it.folder) { if (depth < 4) await walk(rf, [...path, it.name], depth + 1); }
           else { const dl = it['@microsoft.graph.downloadUrl'], th = (it.thumbnails || [])[0] || {};
-            out.push({ path, name: it.name, size: it.size || 0, mtime: Date.parse(it.lastModifiedDateTime || '') || 0, buf: async () => { const r2 = dl ? await fetch(dl) : await CLOUD.g(CLOUD.itemPath(rf) + '/content', {}, interactive); if (!r2.ok) throw new Error('download ' + it.name); return r2.arrayBuffer(); }, url: async () => (th.large || th.medium || {}).url || dl, full: () => dl }); } } };
+            out.push({ path, name: it.name, size: it.size || 0, mtime: Date.parse(it.lastModifiedDateTime || '') || 0, id: it.id, drive: rf.driveId, web: it.webUrl || '', buf: async () => { const r2 = dl ? await fetch(dl) : await CLOUD.g(CLOUD.itemPath(rf) + '/content', {}, interactive); if (!r2.ok) throw new Error('download ' + it.name); return r2.arrayBuffer(); }, url: async () => (th.large || th.medium || {}).url || dl, full: () => dl }); } } };
       await walk(c, [], 0);
     }
     SRC.cache[kind] = { id: S.db.id, list: out }; return out;

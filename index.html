@@ -2030,6 +2030,22 @@ table.v2t.nr .v2-in em{display:none}table.v2t.nr .v2-in{gap:3px}
 /* users list: last sign-in cell */
 .usls{line-height:1.25}.usls .usl1{font-size:12px;font-weight:600;color:var(--ink)}.usls .bdg{font-size:9.5px;padding:0 6px;margin-bottom:2px}
 .usls{white-space:nowrap;overflow:hidden}.usls>div{overflow:hidden;text-overflow:ellipsis}
+/* ---- notices of delay, one mechanism for invoices / document control / drawings (03-Dec-2026) ---- */
+.ndbtn.bad{border-color:#F3C2C2;color:#8E1C1C;background:var(--bad-l)}.ndbtn.warn{border-color:#F2D9A6;color:#7A4A00;background:var(--warn-l)}.ndbtn .ndn{background:var(--bad)}.ndbtn.warn .ndn{background:var(--warn)}
+.ndfl2{display:flex;align-items:stretch;gap:4px;flex:none;margin-bottom:10px}
+.ndst{flex:1;min-width:0;display:flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);border-top:3px solid #C8D1DC;border-radius:9px;padding:6px 10px;cursor:help}
+.ndst .i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#EEF2F7;color:var(--navy);flex:none}.ndst .i svg{width:15px;height:15px}
+.ndst>div{display:flex;flex-direction:column;min-width:0}.ndst .k{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ndst b{font-size:19px;line-height:1.15;color:var(--ink);font-variant-numeric:tabular-nums}.ndst .s{font-size:10.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ndst.bad{border-top-color:var(--bad)}.ndst.bad .i{background:var(--bad-l);color:var(--bad)}.ndst.bad b{color:var(--bad)}.ndst.warn{border-top-color:var(--warn)}.ndst.warn .i{background:var(--warn-l);color:var(--warn)}.ndst.ok{border-top-color:var(--ok)}.ndst.ok .i{background:var(--ok-l);color:var(--ok)}
+.ndar{align-self:center;color:#A9B4C2;font-size:20px;font-weight:700;flex:none}
+.ndp h3 .sp{flex:1}.ndp h3 .search{height:28px;width:230px;font-size:12px;font-weight:400}.ndp h3 .btn{margin-inline-start:0}
+.ndsg{margin:8px 10px 0;align-self:flex-start;flex-wrap:wrap}.ndsg button{font-size:11.5px}.ndsg em{font-style:normal;font-weight:700;font-size:10.5px;background:var(--line2);border-radius:8px;padding:0 6px;margin-inline-start:4px}.ndsg .on em{background:#fff;color:var(--navy)}
+.nda{flex-direction:row;align-items:center;gap:10px}.nda .ndi{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.nda .btn{align-self:center;margin-top:0;flex:none}
+.nda .d{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nda .s .bad{color:var(--bad);font-weight:600}.nda .n{font-size:11.5px;font-weight:600;color:var(--warn)}.nda .n.bad{color:var(--bad)}.nda .t b{overflow-wrap:anywhere}
+.ndil{display:flex;flex-direction:column;gap:1px;font-size:11.5px}.ndil span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;direction:ltr;unicode-bidi:isolate}
+.ndfl h4{display:flex;align-items:center;gap:8px}.ndfl h4 .sp{flex:1}.ndfl h4 .in.sm{height:26px;font-size:11.5px;font-weight:400}.ndfl h4 .lnk{font-size:11.5px;font-weight:600}
+.ndcd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ndb .ndg{grid-template-columns:minmax(340px,1.2fr) 1.8fr}.nda .btn.sm{height:28px;min-height:0;padding:0 10px;align-self:center}.nda .t b{font-size:12px}.nda .s,.nda .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 </style>
 </head>
@@ -4573,7 +4589,10 @@ function homeAlerts(ctx) {
   const IV = live(S.db.invoices);
   add('warn', T('invoices'), INU, L('Invoices without submittal date', 'مستخلصات بدون تاريخ تقديم'), L('The payment due date cannot be calculated.', 'لا يمكن حساب تاريخ استحقاق الدفع.'), IV.filter(r => N(r.amount) > 0 && !r.submittal).length, 'invoices');
   { const NA = NOD.alerts(); add('bad', T('invoices'), INU, L('Overdue payments without a notice of delay', 'دفعات متأخرة بدون إخطار تأخير'), L('Prepare the notice of delay and record its submission (Invoices › Notices of delay).', 'أعد إخطار التأخير وسجّل تقديمه (المستخلصات › إخطارات التأخير).'), NA.filter(a => a.x.k === 'none' && a.x.l.open).length, 'invoices');
-    add('warn', T('invoices'), INU, L('Notices of delay without submission evidence', 'إخطارات تأخير بدون إثبات تقديم'), L('Record the date, method and receipt reference or the stamped copy.', 'سجّل التاريخ والطريقة ورقم الاستلام أو النسخة المختومة.'), NOD.pending().length, 'invoices'); }
+    add('warn', T('invoices'), INU, L('Notices of delay without submission evidence', 'إخطارات تأخير بدون إثبات تقديم'), L('Record the date, method and receipt reference or the stamped copy.', 'سجّل التاريخ والطريقة ورقم الاستلام أو النسخة المختومة.'), NOD.pending().length, 'invoices');
+    [['dc', DCU, L('Consultant replies overdue without a notice of delay', 'ردود الاستشاري المتأخرة بدون إخطار تأخير'), L('Prepare the notice of delay and record its submission (Document control › Notices of delay).', 'أعد إخطار التأخير وسجّل تقديمه (التحكم بالوثائق › إخطارات التأخير).')], ['drw', DWU, L('Drawing reviews overdue without a notice of delay', 'مراجعات مخططات متأخرة بدون إخطار تأخير'), L('Prepare the notice of delay and record its submission (Drawings › Notices of delay).', 'أعد إخطار التأخير وسجّل تقديمه (المخططات › إخطارات التأخير).')]].forEach(([d, who, t, dt]) => {
+      add('warn', T(NOD.D[d].page), who, t, dt, NOD.alerts(d).filter(a => a.x.k === 'none' && a.x.l.open).length, NOD.D[d].page);
+      add('warn', T(NOD.D[d].page), who, L('Notices of delay without submission evidence', 'إخطارات تأخير بدون إثبات تقديم'), L('Record the date, method and receipt reference or the stamped copy.', 'سجّل التاريخ والطريقة ورقم الاستلام أو النسخة المختومة.'), NOD.pending(d).length, NOD.D[d].page); }); }
   add('info', T('invoices'), INU, L('Overdue payments', 'دفعات متأخرة'), L('Payment due date passed – follow up with the client.', 'تجاوز تاريخ استحقاق الدفع – للمتابعة مع المالك.'), IV.filter(r => MOD.invoices.F.status.calc(r) === 'Overdue').length, 'invoices');
   const ord = { bad: 0, warn: 1, info: 2 };
   return out.sort((a, b) => ord[a.sev] - ord[b.sev]);
@@ -5080,6 +5099,7 @@ function dcCards(s) {
 const rgCards = (cs, pg) => `<div class="mpk hsk">${cs.map(([k, val, sub, cls], i) => kpi(k, val, sub ? `<span>${sub}</span>` : '', cls, CTIP(pg, i))).join('')}</div>`;
 const rgReply = (d, code, ref, link) => d || code ? `<div class="rp">${d ? `<b>${D.fmt(d)}</b>` : ''}${code ? ` ${bdg(code)}` : ''}${ref || link ? `<div class="tiny muted">${ref ? h(ref) : ''} ${linkA(link)}</div>` : ''}</div>` : '';
 PAGES.dc = v => {
+  if (S.ui.dcTab === 'nod') return NODV.page(v, 'dc');   // Document Control › Notices of delay (03-Dec-2026)
   const tab = S.ui.dcTab = S.ui.dcTab || 'reg'; const ed = can('dc'), mgr = canRM('dc'), cdv = can('cdocs') || mgr;
   if (!mgr) S.ui.dcAdm = false; const adm = !!S.ui.dcAdm;
   const rows = RG.rows(DC_CFG); const s = dcStats2(rows);
@@ -5088,7 +5108,7 @@ PAGES.dc = v => {
   v.innerHTML = RG.head('dc', T('dc'), LBL('Document-control register: every document issued or received, a link to its copy, the reply due date, the last reply (date, code, reference, copy) and the status.', 'سجل التحكم بالوثائق: كل مستند صادر أو وارد مع رابط نسخته، تاريخ استحقاق الرد، آخر رد (التاريخ، الكود، المرجع، النسخة) والحالة.'), ed, mgr, adm, LBL('Add document', 'إضافة مستند')) +
     RG.bar(DC_CFG) + rgCards(dcCards(s), 'dc') +
     `<div class="tabs">${tabs.map(([k, l, n]) => `<div class="tb ${t === k ? 'on' : ''}" data-t="${k}">${l}${n !== undefined ? ` <span class="tcnt">${fmtN(n)}</span>` : ''}</div>`).join('')}</div><div data-tc></div>`;
-  RG.wire(DC_CFG, v, RG.go); RG.wireHead(v, 'dc', 'dcAdm');
+  RG.wire(DC_CFG, v, RG.go); RG.wireHead(v, 'dc', 'dcAdm'); ndWire(v, 'dc');
   v.querySelectorAll('[data-t]').forEach(x => x.onclick = () => { S.ui.dcTab = x.dataset.t; render(true); });
   const c = v.querySelector('[data-tc]');
   if (t === 'sum') return dcSum(c, rows);
@@ -5110,7 +5130,7 @@ PAGES.dc = v => {
       { k: 'copy', h: LBL('Copy', 'النسخة'), w: 62, s: r => safeUrl(r.docLink) ? 1 : 0, v: r => safeUrl(r.docLink) ? linkA(r.docLink, LBL('Open', 'فتح')) : (canAct0 && (adm || !OB(r)) ? `<button class="lnk need" data-act="link" title="${h(LBL('Add the link of the document copy', 'إضافة رابط نسخة المستند'))}">＋ ${LBL('Link', 'رابط')}</button>` : '—'), cls: 'cp' }
     ],
     foot: (rows, cols) => `<td colspan="7">${T('total')} (${fmtN(rows.length)} ${T('rows')})</td><td class="n">${fmtN(sum(rows, DCQ))}</td><td colspan="4"></td>`
-  }), rows, { adm, act: (a, r) => RG.upd('dc', r, a === 'link' ? ['docLink'] : ['replyDate', 'reviewCode', 'replyRef', 'replyLink', 'docLink'], a === 'link' ? LBL('Document copy link', 'رابط نسخة المستند') : LBL('Record the reply', 'تسجيل الرد')) });
+  }), rows, { adm, tbar: NODV.strip('dc'), act: (a, r) => RG.upd('dc', r, a === 'link' ? ['docLink'] : ['replyDate', 'reviewCode', 'replyRef', 'replyLink', 'docLink'], a === 'link' ? LBL('Document copy link', 'رابط نسخة المستند') : LBL('Record the reply', 'تسجيل الرد')) });
 };
 const DCSUM_TIP = { tot: ['Documents of the type (quantity).', 'مستندات النوع (بالكمية).'], out: ['Sent by us.', 'أرسلناها.'], inc: ['Received.', 'استلمناها.'], l7: ['Issued or received in the last 7 days.', 'صادرة أو واردة خلال آخر 7 أيام.'], aw: ['Need a reply and have none.', 'تحتاج رداً ولا يوجد رد.'], od: ['Awaiting reply, past the due date.', 'بانتظار الرد وتجاوزت الاستحقاق.'],
   rep: ['With a reply date.', 'لها تاريخ رد.'], avgRep: ['Average of reply date − issue date.', 'متوسط (تاريخ الرد − تاريخ الإصدار).'], A: ['Returned with code A.', 'عادت بكود A.'], B: ['Returned with code B.', 'عادت بكود B.'], C: ['Returned with code C.', 'عادت بكود C.'], Dd: ['Returned with code D.', 'عادت بكود D.'], link: ['Records with a link to their copy.', 'سجلات لها رابط نسختها.'] };
@@ -5132,6 +5152,10 @@ function cdocsPage(c) {   // 03-Dec-2026: view only – the links are added on S
     ${n ? '' : `<div class="empty" style="padding:18px">${LBL('No contract document linked yet.', 'لا توجد مستندات تعاقدية مرتبطة بعد.')}</div>`}<div class="pdg">${linkCards('contract', false)}</div>`;
   const b = c.querySelector('[data-gosrc]'); if (b) b.onclick = () => { S.ui.io = Object.assign(S.ui.io || {}, { grp: 'contract' }); go('sources'); };
 }
+// the Notices of delay button of a register page and the alarm strip of its register (03-Dec-2026)
+function ndWire(v, d) { const a = v.querySelector('.page-h .act'); if (a) a.insertAdjacentHTML('beforeend', NODV.tabBtn(d)); const K = NOD.D[d];
+  v.querySelectorAll('[data-ndtab]').forEach(b => b.onclick = () => { S.ui[K.tab] = 'nod'; render(true); });
+  v.addEventListener('click', e => { if (e.target.closest('[data-ndgo]')) { S.ui[K.tab] = 'nod'; render(true); } }); }
 /* --- Drawings --- */
 const DW_ST = r => MOD.drawings.F.status.calc(r);
 const DW_DATE = r => r.actualSub || r.plannedSub || '';
@@ -5185,13 +5209,14 @@ function dwCards(s) {
   ];
 }
 PAGES.drawings = v => {
+  if (S.ui.drwTab === 'nod') return NODV.page(v, 'drw');   // Drawings › Notices of delay (03-Dec-2026)
   const tab = S.ui.drwTab = ['reg', 'sum'].includes(S.ui.drwTab) ? S.ui.drwTab : 'reg'; const ed = can('drawings'), mgr = canRM('drawings');
   if (!mgr) S.ui.dwAdm = false; const adm = !!S.ui.dwAdm;
   const rows = RG.rows(DW_CFG); const s = dwStats(rows);
   v.innerHTML = RG.head('drawings', T('drawings'), LBL('Design, shop and as-built drawings: planned / actual submission, a link to the submitted copy, the last review (date, code, reference, copy), status and progress credit.', 'المخططات التصميمية والتنفيذية وكما نُفّذت: التقديم المخطط / الفعلي، رابط النسخة المقدَّمة، آخر مراجعة (التاريخ، الكود، المرجع، النسخة)، الحالة ونسبة الإنجاز المحتسبة.'), ed, mgr, adm, LBL('Add drawing', 'إضافة مخطط')) +
     RG.bar(DW_CFG) + rgCards(dwCards(s), 'dw') +
     `<div class="tabs">${[['reg', LBL('Drawings register', 'سجل المخططات'), rows.length], ['sum', LBL('Targets & progress by phase / building / element', 'المستهدف والإنجاز حسب المرحلة / المبنى / العنصر'), live(S.db.targets).length]].map(([k, l, n]) => `<div class="tb ${tab === k ? 'on' : ''}" data-t="${k}">${l} <span class="tcnt">${fmtN(n)}</span></div>`).join('')}</div><div data-tc></div>`;
-  RG.wire(DW_CFG, v, RG.go); RG.wireHead(v, 'drawings', 'dwAdm');
+  RG.wire(DW_CFG, v, RG.go); RG.wireHead(v, 'drawings', 'dwAdm'); ndWire(v, 'drw');
   v.querySelectorAll('[data-t]').forEach(x => x.onclick = () => { S.ui.drwTab = x.dataset.t; render(true); });
   const c = v.querySelector('[data-tc]');
   if (tab === 'sum') return logPage(c, 'targets', { embedded: true, fit: true });
@@ -5212,7 +5237,7 @@ PAGES.drawings = v => {
       { k: 'copy', h: LBL('Copy', 'النسخة'), w: 62, s: r => safeUrl(r.docLink) ? 1 : 0, v: r => safeUrl(r.docLink) ? linkA(r.docLink, LBL('Open', 'فتح')) : (canAct && r.actualSub ? `<button class="lnk need" data-act="link" title="${h(LBL('Add the link of the submitted copy', 'إضافة رابط النسخة المقدَّمة'))}">＋ ${LBL('Link', 'رابط')}</button>` : '—'), cls: 'cp' }
     ],
     foot: (rows) => `<td colspan="7">${T('total')} (${fmtN(rows.length)} ${T('rows')}) · ${LBL('submitted', 'مقدَّم')} ${fmtN(rows.filter(r => r.actualSub).length)}</td><td colspan="5"></td>`
-  }), rows, { adm, act: (a, r) => RG.upd('drawings', r, a === 'link' ? ['docLink'] : a === 'sub' ? ['actualSub', 'rev', 'resub', 'transmittal', 'docLink'] : ['reviewDate', 'reviewCode', 'replyRef', 'replyLink'], a === 'link' ? LBL('Submitted copy link', 'رابط النسخة المقدَّمة') : a === 'sub' ? LBL('Record the submission', 'تسجيل التقديم') : LBL('Record the review', 'تسجيل المراجعة')) });
+  }), rows, { adm, tbar: NODV.strip('drw'), act: (a, r) => RG.upd('drawings', r, a === 'link' ? ['docLink'] : a === 'sub' ? ['actualSub', 'rev', 'resub', 'transmittal', 'docLink'] : ['reviewDate', 'reviewCode', 'replyRef', 'replyLink'], a === 'link' ? LBL('Submitted copy link', 'رابط النسخة المقدَّمة') : a === 'sub' ? LBL('Record the submission', 'تسجيل التقديم') : LBL('Record the review', 'تسجيل المراجعة')) });
 };
 
 /* ---------- HSE DAILY ---------- */
@@ -6339,15 +6364,15 @@ function ivCols(o) {
 // the eight cards can be hidden on this browser (more register rows while recording)
 const ivCardsOn = () => { try { const x = localStorage.getItem('dcp.ivCards'); if (x !== null) return x !== '0'; } catch (e) { } return S.ui.ivCards !== false; };
 PAGES.invoices = v => {
-  if (S.ui.ivTab === 'nod') return NODV.page(v);   // Invoices › Notices of delay (decision 119)
+  if (S.ui.ivTab === 'nod') return NODV.page(v, 'inv');   // Invoices › Notices of delay (decision 119)
   const ed = can('invoices'), mgr = canRM('invoices');
   if (!mgr) S.ui.ivAdm = false; const adm = !!S.ui.ivAdm;
   const rows = RG.rows(IV_CFG), o = INV.fin(), gaps = INV.gaps();
   v.innerHTML = RG.head('invoices', T('invoices'), LBL('Invoices & payments: every invoice with its deductions, the approval chain (submission → consultant → owner → payment) and the financial position of the project against the earned value.', 'المستخلصات والمدفوعات: كل مستخلص باستقطاعاته ومراحل اعتماده (تقديم ← استشاري ← مالك ← صرف) والموقف المالي للمشروع مقارنة بالقيمة المكتسبة.'), ed, mgr, adm, LBL('New invoice', 'مستخلص جديد')) +
     RG.bar(IV_CFG, `<button class="btn sm ${ivCardsOn() ? '' : 'on'}" data-ivc${TIP.a(LBL('Financial cards', 'البطاقات المالية'), LBL('Hide the eight cards to give the register more rows while recording; the financial bar stays.', 'إخفاء البطاقات الثماني لإظهار صفوف أكثر في السجل أثناء التسجيل؛ ويبقى شريط الموقف المالي.'))}>${ic(ivCardsOn() ? 'eyeoff' : 'eye')}${ivCardsOn() ? LBL('Hide cards', 'إخفاء البطاقات') : LBL('Show cards', 'عرض البطاقات')}</button>`) + (!ivCardsOn() ? '' : `<div class="mpk ivk">${ivCards(o).map(([k, val, sub, cls, tip, x]) => { const c = kpi(k, val, sub ? `<span>${sub}</span>` : '', cls, [...tip, { src: LBL('Whole project – not affected by the filters', 'المشروع بالكامل – لا تتأثر بالفلاتر') }]);
       return x === 'wd' ? c.replace('<div class="k"', `<button class="ivwd" data-wd${TIP.a(LBL('Working days per week', 'أيام العمل في الأسبوع'), `${fmtN(o.wd)} · ${LBL('off', 'إجازة')}: ${INV.offDays(o.wd).map(ivDay).join('، ') || '—'}`, mgr ? { how: LBL('Click to change (1–7).', 'اضغط للتغيير (1–7).') } : { warn: LBL('Changed by the record manager.', 'يغيّرها مدير السجلات.') })} aria-label="${h(LBL('Working days per week', 'أيام العمل في الأسبوع'))}">${ic('gear')}</button><div class="k"`).replace('class="kpi ', 'class="kpi ivdk ') : c; }).join('')}</div>`) + ivBar(o) + `<div data-tc></div>`;
-  const nA = NOD.now(), nb = nA.some(a => a.x.sev === 'bad');
-  v.querySelector('.page-h .act').insertAdjacentHTML('beforeend', `<button class="btn ndbtn" data-ndtab${TIP.a(LBL('Notices of delay', 'إخطارات التأخير'), LBL('Formal notices to the consultant / owner of delays in invoice payments: alarm, letter, print and submission evidence.', 'إخطارات رسمية للاستشاري / المالك بالتأخر في صرف المستخلصات: التنبيه، الخطاب، الطباعة وإثبات التقديم.'), nA.length ? { warn: LBL(`${nA.length} invoice(s) need action.`, `${nA.length} مستخلص يحتاج إجراء.`) } : '')}>${ic('doc')}${LBL('Notices of delay', 'إخطارات التأخير')}${nA.length ? `<span class="ndn ${nb ? 'bad' : 'warn'}">${nA.length}</span>` : ''}</button>`);
+  
+  v.querySelector('.page-h .act').insertAdjacentHTML('beforeend', NODV.tabBtn('inv'));
   v.querySelectorAll('[data-ndtab]').forEach(b => b.onclick = () => { S.ui.ivTab = 'nod'; render(true); });
   const vc = v.querySelector('[data-ivc]'); if (vc) vc.onclick = () => { try { localStorage.setItem('dcp.ivCards', ivCardsOn() ? '0' : '1'); } catch (e) { S.ui.ivCards = !ivCardsOn(); } render(true); };
   RG.wire(IV_CFG, v, RG.go);
@@ -6485,47 +6510,45 @@ const INVF = {
    - Permission 'nod' (prepare, print, record submission); record manager of Invoices: edit a recorded submission, cancel a
      letter, notice / follow-up periods. */
 const NOD = {
-  all: () => live(S.db.nods || []),
+  D: {},   // the kinds of notice (03-Dec-2026): inv = invoice payments, dc = consultant replies to submittals, drw = consultant review of drawings – filled below
+  all: (d = 'inv') => live(S.db.nods || []).filter(n => (n.dom || 'inv') === d),
   can: () => hasPerm('users') || hasPerm('nod'),
-  days: () => { const n = Math.round(N(S.db.project.nodDays)); return n > 0 ? n : 28; },       // contract notice period from the due date
-  follow: () => { const n = Math.round(N(S.db.project.nodFollow)); return n > 0 ? n : 30; },   // follow-up notice while the delay continues
-  // delay of an invoice at a date: from the payment due date to the payment date (paid before that date) or to that date
-  late(r, at) {
-    const F = MOD.invoices.F, due = F.dueDate.calc(r); if (!due || !r.submittal || !isNum(r.amount)) return null;
-    at = at || todayISO(); const paid = r.releaseDate && r.releaseDate <= at ? r.releaseDate : '', end = paid || at;
-    if (end <= due) return null; return { due, end, paid, open: !paid, cal: D.diff(end, due), work: INV.workBetween(due, end) };
-  },
-  delayed: at => live(S.db.invoices).filter(r => NOD.late(r, at)).sort((a, b) => N(a.no) - N(b.no)),
-  of: id => NOD.all().filter(n => n.status !== 'void' && (n.inv || []).some(x => x.id === id)).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.seq || 0) - (b.seq || 0)),
-  // what an invoice needs → {k: none | evid | follow | ok, sev, l, n}
-  need(r) {
-    const l = NOD.late(r); if (!l) return null; const ns = NOD.of(r._id);
-    if (!ns.length) return { k: 'none', l, sev: l.open ? 'bad' : 'warn', dl: D.add(l.due, NOD.days()) };
+  // notice period from the due date and follow-up period while the delay continues (per kind; invoices keep nodDays / nodFollow)
+  days: (d = 'inv') => { const p = S.db.project, x = d === 'inv' ? p.nodDays : ((p.nodP || {})[d] || {}).d, n = Math.round(N(x)); return n > 0 ? n : NOD.D[d].dDays; },
+  follow: (d = 'inv') => { const p = S.db.project, x = d === 'inv' ? p.nodFollow : ((p.nodP || {})[d] || {}).f, n = Math.round(N(x)); return n > 0 ? n : NOD.D[d].dFollow; },
+  // delay of a record at a date: from its due date to the date it was done (paid / replied / reviewed, before that date) or to that date
+  late: (r, at, d = 'inv') => NOD.D[d].late(r, at || todayISO()),
+  delayed: (at, d = 'inv') => NOD.D[d].rows().filter(r => NOD.late(r, at, d)).sort(NOD.D[d].sort),
+  of: (id, d = 'inv') => NOD.all(d).filter(n => n.status !== 'void' && (n.inv || []).some(x => x.id === id)).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.seq || 0) - (b.seq || 0)),
+  // what a delayed record needs → {k: none | evid | follow | ok, sev, l, n}
+  need(r, d = 'inv') {
+    const l = NOD.late(r, null, d); if (!l) return null; const ns = NOD.of(r._id, d);
+    if (!ns.length) return { k: 'none', l, sev: l.open ? 'bad' : 'warn', dl: D.add(l.due, NOD.days(d)) };
     const pend = ns.filter(n => n.status !== 'submitted'); if (pend.length) return { k: 'evid', l, sev: 'warn', n: pend[pend.length - 1] };
     const last = ns[ns.length - 1], ago = D.diff(todayISO(), last.sub && last.sub.date || last.date);
-    if (l.open && ago >= NOD.follow()) return { k: 'follow', l, sev: 'warn', n: last, ago };
+    if (l.open && ago >= NOD.follow(d)) return { k: 'follow', l, sev: 'warn', n: last, ago };
     return { k: 'ok', l, sev: 'ok', n: last };
   },
-  now: () => NOD.alerts().filter(a => !(a.x.k === 'none' && !a.x.l.open)),
-  alerts: () => NOD.delayed().map(r => ({ r, x: NOD.need(r) })).filter(a => a.x && a.x.k !== 'ok').sort((a, b) => (a.x.sev === 'bad' ? 0 : 1) - (b.x.sev === 'bad' ? 0 : 1) || N(a.r.no) - N(b.r.no)),
-  // letters awaiting their submission evidence
-  pending: () => NOD.all().filter(n => n.status === 'issued'),
-  nextSeq: () => Math.max(0, ...(S.db.nods || []).map(n => N(n.seq))) + 1,
-  ref(seq) { const p = S.db.project; return `${[p.number, p.code].filter(Boolean).join('-') || 'PRJ'}-NOD-${String(seq).padStart(3, '0')}`; },
+  now: (d = 'inv') => NOD.alerts(d).filter(a => !(a.x.k === 'none' && !a.x.l.open)),
+  alerts: (d = 'inv') => NOD.delayed(null, d).map(r => ({ r, x: NOD.need(r, d) })).filter(a => a.x && a.x.k !== 'ok').sort((a, b) => (a.x.sev === 'bad' ? 0 : 1) - (b.x.sev === 'bad' ? 0 : 1) || NOD.D[d].sort(a.r, b.r)),
+  pending: (d = 'inv') => NOD.all(d).filter(n => n.status === 'issued'),
+  nextSeq: (d = 'inv') => Math.max(0, ...(S.db.nods || []).filter(n => (n.dom || 'inv') === d).map(n => N(n.seq))) + 1,
+  ref(seq, d = 'inv') { const p = S.db.project, c = NOD.D[d].code; return `${[p.number, p.code].filter(Boolean).join('-') || 'PRJ'}-NOD${c ? '-' + c : ''}-${String(seq).padStart(3, '0')}`; },
   // the last letter's settings are the defaults of the next one (addressee, attention, contract reference, clause, signatories)
-  defaults() { const l = NOD.all().slice().sort((a, b) => (b._at || '').localeCompare(a._at || ''))[0] || {}; const p = S.db.project;
-    return { to: l.to || 'cons', attn: l.attn || '', cref: l.cref || '', clause: l.clause || '', pm: l.pm || '', pe: l.pe || p.preparedBy || '', encl: l.encl || '' }; },
-  snap(r, at) { const F = MOD.invoices.F, l = NOD.late(r, at);
-    return { id: r._id, no: r.no, type: r.type, name: r.name || '', amount: N(r.amount), net: F.net.calc(r), sub: r.submittal || '', cons: r.consApproval || '', own: r.clientApproval || '', tax: r.taxDate || '', due: l.due, paid: l.paid, cal: l.cal, work: l.work, basis: F.basis.calc(r), days: N(F.payDays.calc(r)) }; },
-  // earlier letters (not cancelled) on any of these invoices, before this letter
-  prior(ids, date, self) { const s = new Set(ids); return NOD.all().filter(n => n.status !== 'void' && n._id !== self && (n.date || '') <= date && (n.inv || []).some(x => s.has(x.id))).sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(n => ({ ref: n.ref, date: n.date })); },
+  defaults(d = 'inv') { const A = live(S.db.nods || []).slice().sort((a, b) => (b._at || '').localeCompare(a._at || '')), l = A.find(n => (n.dom || 'inv') === d) || A[0] || {}, p = S.db.project;
+    return { to: l.to || 'cons', attn: l.attn || '', cref: l.cref || '', clause: (l.dom || 'inv') === d ? l.clause || '' : '', pm: l.pm || '', pe: l.pe || p.preparedBy || '', encl: (l.dom || 'inv') === d ? l.encl || '' : '' }; },
+  snap: (r, at, d = 'inv') => NOD.D[d].snap(r, at),
+  // earlier letters (not cancelled) on any of these records, before this letter
+  prior(ids, date, self, d = 'inv') { const s = new Set(ids); return NOD.all(d).filter(n => n.status !== 'void' && n._id !== self && (n.date || '') <= date && (n.inv || []).some(x => s.has(x.id))).sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(n => ({ ref: n.ref, date: n.date })); },
   stLbl: n => n.status === 'submitted' ? [LBL('Submitted', 'تم التقديم'), 'ok'] : n.status === 'void' ? [LBL('Cancelled', 'ملغى'), ''] : [LBL('Awaiting submission evidence', 'بانتظار إثبات التقديم'), 'warn'],
   METHODS: { hand: ['Hand delivery – stamped copy', 'تسليم باليد – نسخة مختومة'], email: ['Official e-mail', 'بريد إلكتروني رسمي'], portal: ['Document control system / portal', 'نظام التحكم بالوثائق / البوابة'], courier: ['Courier / registered mail', 'بريد مسجل / شركة شحن'] },
   party: (k, p = S.db.project) => k === 'own' ? (p.owner || LBL('The Owner', 'المالك')) : (p.consultant || LBL('The Consultant', 'الاستشاري')),
   role: k => k === 'own' ? LBL('The Owner', 'المالك') : LBL('The Consultant', 'الاستشاري'),
 
   /* ---- the letter (A4 portrait) in the platform language, from the snapshot ---- */
-  html(n) {
+  html: n => NOD.frame(n, NOD.D[n.dom || 'inv'].letter(n)),
+  // invoice payments: subject, paragraphs, invoices table and footnote (decision 119)
+  invLetter(n) {
     const p = S.db.project, ar = S.lang === 'ar', L = LBL, e = h, idn = IDENT(S.db), co = ar ? (idn.nameAr || idn.name) : (idn.name || idn.nameAr), co2 = ar ? (idn.nameAr && idn.name !== idn.nameAr ? idn.name : '') : (idn.nameAr || '');
     const proj = ar ? (p.nameAr || p.name) : p.name, I = n.inv || [], one = I.length === 1, M = x => fmtN(x, 2), dd = x => x ? D.fmt(x) : '—';
     const open = I.filter(x => !x.paid), paid = I.filter(x => x.paid), cc = n.to === 'own' ? 'cons' : 'own';
@@ -6557,6 +6580,13 @@ const NOD = {
     const rows = I.map((x, i) => `<tr><td class="c">${i + 1}</td><td><b>${e(lab(x))}</b>${x.name ? `<div class="sm">${e(x.name)}</div>` : ''}</td><td class="c">${dd(x.sub)}</td><td class="c">${dd(x.cons)}</td><td class="c">${dd(x.own)}</td><td class="c">${dd(x.tax)}</td><td class="c"><b>${dd(x.due)}</b><div class="sm">${e(bas(x))}</div></td><td class="c">${x.paid ? dd(x.paid) : `<span class="un">${L('Not paid', 'لم يُصرف')}</span>`}</td><td class="n">${M(x.net)}</td><td class="c"><b>${fmtN(x.cal)}</b> / ${fmtN(x.work)}</td></tr>`).join('');
     const tOpen = sum(open, x => x.net), tPaid = sum(paid, x => x.net);
     const foot = `<tr><td colspan="8">${open.length ? `${L('Outstanding – not paid', 'المستحق غير المصروف')} (${fmtN(open.length)})` : ''}${open.length && paid.length ? '<br>' : ''}${paid.length ? `${L('Paid late', 'صُرف متأخراً')} (${fmtN(paid.length)})` : ''}</td><td class="n">${open.length ? M(tOpen) : ''}${open.length && paid.length ? '<br>' : ''}${paid.length ? M(tPaid) : ''}</td><td class="c"></td></tr>`;
+    const TBL = `<table class="iv"><colgroup><col style="width:3.6%"><col style="width:20.4%"><col style="width:8.6%"><col style="width:8.6%"><col style="width:8.6%"><col style="width:8.6%"><col style="width:9.6%"><col style="width:8.6%"><col style="width:12.8%"><col style="width:10.2%"></colgroup><thead><tr><th>#</th><th>${L('Invoice', 'المستخلص')}</th><th>${L('Submitted', 'التقديم')}</th><th>${L('Consultant approval', 'اعتماد الاستشاري')}</th><th>${L('Owner approval', 'اعتماد المالك')}</th><th>${L('Tax invoice', 'الفاتورة الضريبية')}</th><th>${L('Payment due', 'استحقاق الدفع')}</th><th>${L('Paid on', 'تاريخ الصرف')}</th><th>${L('Net amount (SAR)', 'صافي المستخلص (ريال)')}</th><th>${L('Delay (days) cal. / work.', 'التأخير (يوم) تقويمي / عمل')}</th></tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table>`;
+    return { subj, p1: p1 + (p1b ? ' ' + p1b : ''), TBL, fn, p2, p3, p4 };
+  },
+  // the letter frame (A4 portrait): letterhead, addressee, subject, paragraphs, table, signatures, receipt (shared by every kind of notice)
+  frame(n, P) {
+    const p = S.db.project, ar = S.lang === 'ar', L = LBL, e = h, idn = IDENT(S.db), co = ar ? (idn.nameAr || idn.name) : (idn.name || idn.nameAr), co2 = ar ? (idn.nameAr && idn.name !== idn.nameAr ? idn.name : '') : (idn.nameAr || '');
+    const proj = ar ? (p.nameAr || p.name) : p.name, cc = n.to === 'own' ? 'cons' : 'own', fu = (n.prior || []).length > 0;
     const toN = NOD.party(n.to), ccN = NOD.party(cc), sig = (t, r, nm) => `<div class="sb"><div class="st">${t}</div><div class="sr">${r}</div><div class="sl"><span>${L('Name', 'الاسم')}</span><b>${e(nm || '')}</b></div><div class="sl"><span>${L('Signature', 'التوقيع')}</span><b></b></div><div class="sl"><span>${L('Date', 'التاريخ')}</span><b></b></div></div>`;
     const logo = idn.logo ? `<img src="${idn.logo}" alt="">` : '';
     const css = `@page{size:A4 portrait;margin:12mm 16mm 14mm 16mm;@bottom-left{content:${JSON.stringify(`${co} · ${n.ref}`)};font:7pt Arial;color:#7B8698}@bottom-right{content:${JSON.stringify(L('Page ', 'صفحة '))} counter(page) " / " counter(pages);font:7.5pt Arial;color:#7B8698}}
@@ -6594,12 +6624,12 @@ p{margin:0 0 2.6mm;text-align:justify}
 <div class="rule"></div><div class="rule2"></div>
 <table class="ad"><tr><th>${L('To', 'إلى')}</th><td><b>${e(toN)}</b> <span class="r">— ${NOD.role(n.to)}</span></td></tr>${n.attn ? `<tr><th>${L('Attention', 'عناية')}</th><td>${e(n.attn)}</td></tr>` : ''}<tr><th>${L('Copy', 'نسخة إلى')}</th><td>${e(ccN)} <span class="r">— ${NOD.role(cc)}</span></td></tr>
 <tr><th>${L('Project', 'المشروع')}</th><td><b>${e(proj)}</b>${p.number || p.code ? ` <span class="r">(${e([p.number, p.code].filter(Boolean).join(' – '))})</span>` : ''}</td></tr>${n.cref ? `<tr><th>${L('Contract', 'العقد')}</th><td>${e(n.cref)}</td></tr>` : ''}</table>
-<div class="sj"><span>${L('Subject:', 'الموضوع:')}</span>${e(subj)}</div>
+<div class="sj"><span>${L('Subject:', 'الموضوع:')}</span>${e(P.subj)}</div>
 <p>${ar ? `السادة / ${e(toN)} المحترمين،<br>تحية طيبة وبعد،` : 'Dear Sir,'}</p>
-<p>${p1}${p1b ? ' ' + p1b : ''}</p>
-<table class="iv"><colgroup><col style="width:3.6%"><col style="width:20.4%"><col style="width:8.6%"><col style="width:8.6%"><col style="width:8.6%"><col style="width:8.6%"><col style="width:9.6%"><col style="width:8.6%"><col style="width:12.8%"><col style="width:10.2%"></colgroup><thead><tr><th>#</th><th>${L('Invoice', 'المستخلص')}</th><th>${L('Submitted', 'التقديم')}</th><th>${L('Consultant approval', 'اعتماد الاستشاري')}</th><th>${L('Owner approval', 'اعتماد المالك')}</th><th>${L('Tax invoice', 'الفاتورة الضريبية')}</th><th>${L('Payment due', 'استحقاق الدفع')}</th><th>${L('Paid on', 'تاريخ الصرف')}</th><th>${L('Net amount (SAR)', 'صافي المستخلص (ريال)')}</th><th>${L('Delay (days) cal. / work.', 'التأخير (يوم) تقويمي / عمل')}</th></tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table>
-<div class="fn">${fn}</div>
-<p>${p2}</p><p>${p3}</p><p>${p4}</p>
+<p>${P.p1}</p>
+${P.TBL}
+<div class="fn">${P.fn}</div>
+<p>${P.p2}</p><p>${P.p3}</p><p>${P.p4}</p>
 <div class="cl">${L('Yours faithfully,', 'وتفضلوا بقبول فائق الاحترام والتقدير،')}</div><div class="cb">${L('For and on behalf of', 'عن')} ${e(co)}</div>
 <div class="sg">${sig(L('Prepared by', 'إعداد'), L('Planning Engineer', 'مهندس التخطيط'), n.pe)}${sig(L('Approved by', 'اعتماد'), L('Project Manager', 'مدير المشروع'), n.pm)}</div>
 ${n.encl ? `<div class="en"><b>${L('Enclosures:', 'المرفقات:')}</b> ${e(n.encl)}</div>` : ''}
@@ -6609,7 +6639,7 @@ ${n.encl ? `<div class="en"><b>${L('Enclosures:', 'المرفقات:')}</b> ${e(
   // print (or reprint) in the platform language; every print is logged on the letter and in the activity log
   print(n, logIt = true) {
     if (logIt) { const i = S.db.nods.findIndex(x => x._id === n._id); const r = clone(S.db.nods[i]); r.prints = [...(r.prints || []), { at: nowISO(), by: S.user ? S.user.name : '', lang: S.lang }]; S.db.nods[i] = stamp(r); n = r;
-      touch('notice of delay printed', `invoices: ${n.ref} · ${S.lang === 'ar' ? 'AR' : 'EN'}`); }
+      touch('notice of delay printed', `${NOD.D[n.dom || 'inv'].page}: ${n.ref} · ${S.lang === 'ar' ? 'AR' : 'EN'}`); }
     const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'; fr.dataset.nodp = n.ref;
     document.body.appendChild(fr); const d = fr.contentWindow.document; d.open(); d.write(NOD.html(n)); d.close();
     const go = () => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast(e.message, 'bad'); } setTimeout(() => fr.remove(), 60000); };
@@ -6621,111 +6651,10 @@ ${n.encl ? `<div class="en"><b>${L('Enclosures:', 'المرفقات:')}</b> ${e(
 
 /* ---------- page view: Invoices › Notices of delay ---------- */
 const NODV = {
-  ndays: (a, en, ar) => `${fmtN(a)} ${LBL(en, ar)}`,
-  // the alarm strip on the invoices register
-  strip() {
-    const A = NOD.alerts(); if (!A.length) return '';
-    const nb = A.filter(a => a.x.k === 'none' && a.x.sev === 'bad').length, ne = A.filter(a => a.x.k === 'evid').length, nf = A.filter(a => a.x.k === 'follow').length, nw = A.filter(a => a.x.k === 'none' && a.x.sev !== 'bad').length;
-    const parts = [nb ? LBL(`${nb} overdue ${nb > 1 ? 'invoices have' : 'invoice has'} no notice of delay`, `${nb} ${nb > 1 ? 'مستخلصات متأخرة الصرف بدون إخطار تأخير' : 'مستخلص متأخر الصرف بدون إخطار تأخير'}`) : '', nw ? LBL(`${nw} paid late without a notice`, `${nw} صُرف متأخراً بدون إخطار`) : '', ne ? LBL(`${ne} notice${ne > 1 ? 's' : ''} printed – submission not recorded`, `${ne} إخطار مطبوع لم يُسجَّل تقديمه`) : '', nf ? LBL(`${nf} follow-up notice${nf > 1 ? 's' : ''} due`, `${nf} إخطار لاحق مستحق`) : ''].filter(Boolean);
-    return `<button class="ndal ${nb ? 'bad' : 'warn'}" data-ndgo${TIP.a(LBL('Notices of delay', 'إخطارات التأخير'), ...A.slice(0, 8).map(a => [INV.label(a.r), NODV.need(a.x)]), { how: LBL('Open “Notices of delay” to prepare, print and record the submission of the letter.', 'افتح «إخطارات التأخير» لإعداد الخطاب وطباعته وتسجيل تقديمه.') })}>${ic('warn')}<b>${LBL('Notice of delay required', 'مطلوب إخطار تأخير')}</b><span>${parts.join(' · ')}</span> ›</button>`;
-  },
-  need(x) { return x.k === 'none' ? (x.l.open ? LBL(`No notice yet · ${fmtN(x.l.cal)} d late · notify by ${D.fmt(x.dl)}`, `لا يوجد إخطار · ${fmtN(x.l.cal)} يوم تأخير · الإخطار قبل ${D.fmt(x.dl)}`) : LBL(`Paid ${fmtN(x.l.cal)} d late – no notice`, `صُرف متأخراً ${fmtN(x.l.cal)} يوم – بدون إخطار`))
-      : x.k === 'evid' ? LBL(`${x.n.ref} printed – record its submission`, `${x.n.ref} مطبوع – سجّل تقديمه`) : x.k === 'follow' ? LBL(`Delay continuing – last notice ${fmtN(x.ago)} d ago`, `التأخير مستمر – آخر إخطار منذ ${fmtN(x.ago)} يوم`) : ''; },
-  page(v) {
-    const can = NOD.can(), mgr = canRM('invoices'), A = NOD.alerts(), L_ = NOD.all().slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.seq || 0) - (a.seq || 0)), DL = NOD.delayed();
-    const cur = A.filter(a => !(a.x.k === 'none' && !a.x.l.open)), past = A.filter(a => a.x.k === 'none' && !a.x.l.open);
-    const sub = L_.filter(n => n.status === 'submitted').length, pend = L_.filter(n => n.status === 'issued').length, none = A.filter(a => a.x.k === 'none').length;
-    const cards = [
-      [LBL('Delayed invoices', 'مستخلصات متأخرة الصرف'), fmtN(DL.length), `${fmtN(DL.filter(r => NOD.late(r).open).length)} ${LBL('unpaid', 'غير مصروف')} · ${fmtN(DL.filter(r => !NOD.late(r).open).length)} ${LBL('paid late', 'صُرف متأخراً')}`, DL.length ? 'warn' : 'ok', [LBL('Invoices whose payment due date has passed: unpaid (as at today), or paid after the due date.', 'المستخلصات التي تجاوزت تاريخ استحقاق الدفع: غير مصروفة (حتى اليوم)، أو صُرفت بعد الاستحقاق.')]],
-      [LBL('Without notice', 'بدون إخطار'), fmtN(none), `${fmtN(none - past.length)} ${LBL('unpaid', 'غير مصروف')} · ${fmtN(past.length)} ${LBL('paid late', 'صُرف متأخراً')}`, none ? 'bad' : 'ok', [LBL('Delayed invoices that are in no notice of delay (cancelled letters do not count).', 'مستخلصات متأخرة لا يشملها أي إخطار تأخير (الخطابات الملغاة لا تُحسب).'), [LBL('Notice within', 'الإخطار خلال'), `${fmtN(NOD.days())} ${LBL('days of the due date', 'يوم من الاستحقاق')}`], { how: LBL('Notice period: ⚙ (record manager of Invoices).', 'مدة الإخطار: ⚙ (مدير سجلات المستخلصات).') }]],
-      [LBL('Notices issued', 'الإخطارات الصادرة'), fmtN(L_.filter(n => n.status !== 'void').length), `${LBL('printed', 'طُبعت')} ${fmtN(sum(L_, n => (n.prints || []).length))}×${L_.some(n => n.status === 'void') ? ` · ${fmtN(L_.filter(n => n.status === 'void').length)} ${LBL('cancelled', 'ملغى')}` : ''}`, '', [LBL('Letters issued from the platform; every print and reprint is logged.', 'الخطابات الصادرة من المنصة؛ وكل طباعة وإعادة طباعة مسجلة.')]],
-      [LBL('Submitted – with evidence', 'مقدَّمة – بإثبات'), fmtN(sub), LBL('date · method · receipt ref / copy', 'التاريخ · الطريقة · رقم الاستلام / النسخة'), sub ? 'ok' : '', [LBL('A letter counts as notified only when its submission to the consultant / owner is recorded with evidence.', 'لا يُعتبر الخطاب إخطاراً إلا بعد تسجيل تقديمه للاستشاري / المالك مع الإثبات.')]],
-      [LBL('Awaiting evidence', 'بانتظار الإثبات'), fmtN(pend), LBL('printed – submission not recorded', 'مطبوع – لم يُسجَّل تقديمه'), pend ? 'warn' : 'ok', [LBL('Record the submission (date, method, receipt reference or link to the stamped copy).', 'سجّل التقديم (التاريخ، الطريقة، رقم الاستلام أو رابط النسخة المختومة).')]]
-    ];
-    const item = a => { const r = a.r, x = a.x, l = x.l, btn = x.k === 'evid' ? (can ? `<button class="btn sm ok" data-ndsub="${h(x.n._id)}">${ic('check')}${LBL('Record submission', 'تسجيل التقديم')}</button>` : '') : can ? `<button class="btn sm pri" data-ndnew="${h(r._id)}">${ic('doc')}${x.k === 'follow' ? LBL('Follow-up notice', 'إخطار لاحق') : LBL('Prepare notice', 'إعداد إخطار')}</button>` : '';
-      return `<div class="nda ${x.sev}" data-nda="${h(r._id)}"><div class="t"><b>${h(INV.label(r))}</b>${bdg(INV.status(r))}</div><div class="s">${LBL('Due', 'الاستحقاق')} <b>${D.fmt(l.due)}</b> · ${l.open ? LBL('unpaid', 'غير مصروف') : `${LBL('paid', 'صُرف')} ${D.fmt(l.paid)}`} · <b>${fmtN(l.cal)}</b> / ${fmtN(l.work)} ${LBL('d late', 'يوم تأخير')} · ${fmtN(MOD.invoices.F.net.calc(r), 2)}</div><div class="w">${h(NODV.need(x))}</div>${btn}</div>`; };
-    const al = cur.map(item).join('') + (past.length ? `<div class="ndph"${TIP.a(LBL('Paid late – no notice', 'صُرفت متأخرة – بدون إخطار'), LBL('These invoices were paid after their due date and no notice was recorded. A notice still documents the delay for a later claim.', 'هذه المستخلصات صُرفت بعد تاريخ استحقاقها ولم يُسجَّل لها إخطار. والإخطار ما زال يوثّق التأخير لمطالبة لاحقة.'))}>${LBL('Paid late – no notice recorded', 'صُرفت متأخرة – بدون إخطار مسجل')} <span class="chip">${fmtN(past.length)}</span></div>` + past.map(item).join('') : '');
-    const subTxt = n => { const s = n.sub; if (!s) return '<span class="muted">—</span>'; const m = NOD.METHODS[s.method];
-      return `<span class="nw"><b>${D.fmt(s.date)}</b></span><div class="ivsub">${h(m ? LBL(m[0], m[1]) : s.method || '')}${s.ref ? ` · ${h(s.ref)}` : ''}</div>${s.link ? `<div>${linkA(s.link, LBL('Received copy', 'النسخة المستلمة'))}</div>` : ''}`; };
-    const rowsH = L_.map(n => { const I = n.inv || [], [sl, sc] = NOD.stLbl(n), o = I.filter(x => !x.paid), pr = n.prints || [], lp = pr[pr.length - 1];
-      const acts = [n.status !== 'void' && can ? `<button class="lnk" data-ndpr="${h(n._id)}"${TIP.a(LBL('Print', 'طباعة'), LBL('Prints the letter in the platform language (now: English). Every print is logged.', 'يطبع الخطاب بلغة المنصة الحالية (الآن: العربية). كل طباعة مسجلة.'))}>${ic('print')}${LBL('Print', 'طباعة')}</button>` : '',
-        n.status === 'issued' && can ? `<button class="lnk" data-ndsub="${h(n._id)}">${ic('check')}${LBL('Record submission', 'تسجيل التقديم')}</button>` : '',
-        n.status === 'submitted' && mgr ? `<button class="lnk" data-ndsub="${h(n._id)}">${ic('pen')}${LBL('Edit submission', 'تعديل التقديم')}</button>` : '',
-        n.status !== 'void' && mgr ? `<button class="lnk bad" data-ndvoid="${h(n._id)}">${ic('x')}${LBL('Cancel', 'إلغاء')}</button>` : '',
-        canUsers() ? `<button class="lnk bad" data-nddel="${h(n._id)}"${TIP.a(LBL('Delete permanently', 'حذف نهائي'), LBL('Portal manager only: removes the letter from the register (e.g. a letter issued as a test or a preview). Its invoices need a notice again. Kept in the activity log.', 'لمدير البوابة فقط: يحذف الخطاب من السجل (مثل خطاب صدر للمعاينة أو التجربة). وتعود مستخلصاته لتحتاج إخطاراً. ويبقى الحذف في سجل النشاط.'))}>${ic('trash')}${LBL('Delete', 'حذف')}</button>` : ''].filter(Boolean).join('');
-      return `<tr class="${n.status === 'void' ? 'ndv' : ''}" data-ndr="${h(n._id)}"><td><b class="mono">${h(n.ref)}</b><div class="ivsub">${D.fmt(n.date)}${(n.prior || []).length ? ` · ${LBL('follow-up', 'لاحق')}` : ''}</div></td><td>${h(NOD.role(n.to))}<div class="ivsub">${h(NOD.party(n.to))}</div></td><td>${I.map(x => `<div class="ndi">${h(INV.label({ type: x.type, no: x.no }))}</div>`).join('')}</td>
-        <td class="mn"><b>${fmtN(sum(o.length ? o : I, x => x.net), 2)}</b><div class="ivsub">${o.length ? LBL('outstanding', 'غير مصروف') : LBL('paid late', 'صُرف متأخراً')} · ${fmtN(Math.max(...I.map(x => x.cal)))} ${LBL('d', 'يوم')}</div></td>
-        <td>${fmtN(pr.length)}× ${[...new Set(pr.map(x => (x.lang || 'en').toUpperCase()))].map(x => `<span class="bdg">${x}</span>`).join(' ')}${lp ? `<div class="ivsub">${h(TS(lp.at, 16))} · ${h(lp.by || '')}</div>` : ''}</td>
-        <td>${subTxt(n)}</td><td><span class="bdg ${sc}">${h(sl)}</span>${n.status === 'void' && n.voidR ? `<div class="ivsub">${h(n.voidR)}</div>` : ''}<div class="ndac">${acts}</div></td></tr>`; }).join('');
-    v.innerHTML = `<div class="ndb">` + pageHead(`${T('invoices')} · ${LBL('Notices of delay', 'إخطارات التأخير')}`, LBL('Formal notices to the consultant and the owner of delays in the payment of invoices – prepared from the register, printed in the platform language, and kept with the evidence of their submission to support time and cost claims.', 'إخطارات رسمية للاستشاري والمالك بالتأخر في صرف المستخلصات – تُعد من سجل المستخلصات، وتُطبع بلغة المنصة، وتُحفظ مع إثبات تقديمها لدعم المطالبات الزمنية والمالية.'),
-      `<button class="btn" data-ndback>${ic('cash')}${LBL('Invoices register', 'سجل المستخلصات')}</button><button class="btn" data-ndset${TIP.a(LBL('Notice periods', 'مدد الإخطار'), [LBL('Notice within', 'الإخطار خلال'), `${fmtN(NOD.days())} ${LBL('days of the due date', 'يوم من الاستحقاق')}`], [LBL('Follow-up notice every', 'إخطار لاحق كل'), `${fmtN(NOD.follow())} ${LBL('days while unpaid', 'يوم ما دام غير مصروف')}`], mgr ? { how: LBL('Click to change (record manager).', 'اضغط للتغيير (مدير السجلات).') } : { warn: LBL('Changed by the record manager of Invoices.', 'يغيّرها مدير سجلات المستخلصات.') })}>${ic('gear')}${LBL('Notice periods', 'مدد الإخطار')}</button>${can ? `<button class="btn pri" data-ndnew>${ic('plus')}${LBL('New notice of delay', 'إخطار تأخير جديد')}</button>` : ''}`) +
-      (can ? '' : `<div class="notice info">${ic('lock')}<div>${LBL('View only – preparing, printing and recording notices of delay needs the permission “Notices of delay”.', 'للاطلاع فقط – إعداد إخطارات التأخير وطباعتها وتسجيل تقديمها يحتاج صلاحية «إخطارات التأخير».')}</div></div>`) +
-      `<div class="mpk ndk">${cards.map(([k, val, s, cls, tip]) => kpi(k, val, `<span>${s}</span>`, cls, tip)).join('')}</div>
-      <div class="ndg"><section class="ndp"><h3>${ic('warn')}${LBL('Action required', 'إجراء مطلوب')} <span class="chip ${cur.length ? (cur.some(a => a.x.sev === 'bad') ? 'bad' : 'warn') : 'ok'}">${fmtN(cur.length)}</span>${can && cur.filter(a => a.x.k !== 'evid').length > 1 ? `<button class="btn sm" data-ndall>${LBL('One notice for all', 'إخطار واحد للكل')}</button>` : ''}</h3><div class="ndl">${(al) || `<div class="empty">${ic('ok')} ${LBL('No delayed invoice needs a notice.', 'لا يوجد مستخلص متأخر يحتاج إخطاراً.')}</div>`}</div></section>
-      <section class="ndp"><h3>${ic('doc')}${LBL('Notices register', 'سجل الإخطارات')} <span class="chip">${fmtN(L_.length)}</span></h3><div class="tw ndw"><table class="t ndt"><colgroup><col style="width:16%"><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:11%"><col style="width:15%"><col style="width:19%"></colgroup><thead><tr>${[[LBL('Ref. · date', 'المرجع · التاريخ'), LBL('Letter reference and date (follow-up = after an earlier notice on the same invoice).', 'مرجع الخطاب وتاريخه (لاحق = بعد إخطار سابق على نفس المستخلص).')], [LBL('Addressed to', 'موجه إلى'), LBL('The other party receives a copy.', 'ويتلقى الطرف الآخر نسخة.')], [LBL('Invoices', 'المستخلصات'), LBL('Invoices in the letter (figures kept as at the letter date).', 'المستخلصات في الخطاب (بأرقامها في تاريخ الخطاب).')], [LBL('Amount · delay', 'المبلغ · التأخير'), LBL('Net amount outstanding at the letter date (or paid late) and the longest delay in calendar days.', 'صافي المبلغ غير المصروف في تاريخ الخطاب (أو المصروف متأخراً) وأطول تأخير بالأيام التقويمية.')], [LBL('Printed', 'الطباعة'), LBL('Number of prints, languages and the last print.', 'عدد مرات الطباعة واللغات وآخر طباعة.')], [LBL('Submission', 'التقديم'), LBL('Date, method, receipt reference and the link to the received copy.', 'التاريخ والطريقة ورقم الاستلام ورابط النسخة المستلمة.')], [T('status'), LBL('Awaiting submission evidence · Submitted · Cancelled.', 'بانتظار إثبات التقديم · تم التقديم · ملغى.')]].map(([t, d]) => `<th${TIP.a(t, d)}>${t}</th>`).join('')}</tr></thead><tbody>${rowsH || `<tr><td colspan="7" class="empty">${LBL('No notice issued yet.', 'لم يصدر أي إخطار بعد.')}</td></tr>`}</tbody></table></div></section></div></div>`;
-    fitBox(v.querySelector('.ndb'), 420);
-    v.querySelector('[data-ndback]').onclick = () => { S.ui.ivTab = 'reg'; render(true); };
-    v.querySelector('[data-ndset]').onclick = () => NODV.periods(mgr);
-    v.querySelectorAll('[data-ndnew]').forEach(b => b.onclick = () => NODV.open(b.dataset.ndnew ? [b.dataset.ndnew] : null));
-    const all = v.querySelector('[data-ndall]'); if (all) all.onclick = () => NODV.open(cur.filter(a => a.x.k !== 'evid').map(a => a.r._id));
-    v.querySelectorAll('[data-ndpr]').forEach(b => b.onclick = () => { const n = NOD.all().find(x => x._id === b.dataset.ndpr); NOD.print(n); render(true); });
-    v.querySelectorAll('[data-ndsub]').forEach(b => b.onclick = () => NODV.submit(NOD.all().find(x => x._id === b.dataset.ndsub)));
-    v.querySelectorAll('[data-ndvoid]').forEach(b => b.onclick = () => NODV.cancel(NOD.all().find(x => x._id === b.dataset.ndvoid)));
-    v.querySelectorAll('[data-nddel]').forEach(b => b.onclick = () => NODV.del(NOD.all().find(x => x._id === b.dataset.nddel)));
-  },
-  // notice period and follow-up period (record manager of Invoices)
-  periods(mgr) {
-    modal({ title: LBL('Notice periods', 'مدد الإخطار'), size: 'sm',
-      body: `<div class="tiny muted" style="margin-bottom:10px">${LBL('Set them to the notice terms of the contract. The alarm tells the user to notify within the notice period from the payment due date, and to send a follow-up notice while the delay continues.', 'اضبطها حسب شروط الإخطار في العقد. ينبّه النظام المستخدم للإخطار خلال مدة الإخطار من تاريخ استحقاق الدفع، ولإرسال إخطار لاحق ما دام التأخير مستمراً.')}</div>
-        <div class="fgrid"><label class="f"><span class="fll">${LBL('Notice within (days of the due date)', 'الإخطار خلال (يوم من الاستحقاق)')}</span><input class="in num" type="number" min="1" max="365" data-k="nodDays" value="${NOD.days()}" ${mgr ? '' : 'disabled'}></label>
-        <label class="f"><span class="fll">${LBL('Follow-up notice every (days)', 'إخطار لاحق كل (يوم)')}</span><input class="in num" type="number" min="1" max="365" data-k="nodFollow" value="${NOD.follow()}" ${mgr ? '' : 'disabled'}></label></div>${mgr ? '' : `<div class="notice info" style="margin-top:10px">${ic('lock')}<div>${LBL('Changed by the record manager of Invoices.', 'يغيّرها مدير سجلات المستخلصات.')}</div></div>`}`,
-      foot: `<span class="sp"></span><button class="btn" data-c>${T(mgr ? 'cancel' : 'close')}</button>${mgr ? `<button class="btn pri" data-sv>${T('save')}</button>` : ''}`,
-      onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; const sv = el.querySelector('[data-sv]');
-        if (sv) sv.onclick = () => { const a = Math.round(N(el.querySelector('[data-k=nodDays]').value)), b = Math.round(N(el.querySelector('[data-k=nodFollow]').value)); if (!(a >= 1 && a <= 365 && b >= 1 && b <= 365)) return toast(LBL('Enter 1–365 days.', 'أدخل من 1 إلى 365 يوماً.'), 'bad');
-          S.db.project = stamp(Object.assign(clone(S.db.project), { nodDays: a, nodFollow: b })); touch('notice period', `invoices: ${a} / ${b}`); toast(T('saved'), 'ok'); close(); render(true); }; } });
-  },
-  // new notice: invoices, addressee, letter data; live preview of the letter; Issue & print
-  open(pre) {
-    if (!NOD.can()) return; const d0 = NOD.defaults(), today = todayISO(), seq = NOD.nextSeq();
-    const st = Object.assign({ date: today, ref: NOD.ref(seq) }, d0); let sel = new Set(pre || NOD.now().filter(a => a.x.k !== 'evid').map(a => a.r._id));
-    const fld = (k, en, ar, ph, tip) => `<label class="f"><span class="fll"${TIP.a(LBL(en, ar), tip)}>${LBL(en, ar)}</span><input class="in" data-k="${k}" value="${h(st[k] || '')}" placeholder="${h(ph || '')}"></label>`;
-    const body = `<div class="ndf"><div class="ndfl">
-      <h4>${LBL('Invoices in the letter', 'المستخلصات في الخطاب')}</h4><div class="ndck" data-ck></div>
-      <h4>${LBL('Letter', 'الخطاب')}</h4>
-      <div class="fgrid"><label class="f"><span class="fll">${LBL('Addressed to', 'موجه إلى')}</span><select class="in" data-k="to"><option value="cons">${h(NOD.party('cons'))} — ${LBL('Consultant', 'الاستشاري')}</option><option value="own">${h(NOD.party('own'))} — ${LBL('Owner', 'المالك')}</option></select></label>
-        <label class="f"><span class="fll">${LBL('Letter date', 'تاريخ الخطاب')}</span><input class="in" type="date" data-k="date" value="${st.date}" max="${today}"></label>
-        ${fld('ref', 'Reference no.', 'رقم المرجع', '', LBL('Next number of the project; change it to the document-control number if the project uses one.', 'الرقم التالي للمشروع؛ يمكن تغييره لرقم التحكم بالوثائق إن وُجد.'))}${fld('attn', 'Attention (optional)', 'عناية (اختياري)', LBL('e.g. Resident Engineer', 'مثال: المهندس المقيم'))}
-        ${fld('cref', 'Contract reference (optional)', 'مرجع العقد (اختياري)', LBL('e.g. Contract No. …', 'مثال: عقد رقم …'))}${fld('clause', 'Contract clause (optional)', 'بند العقد (اختياري)', LBL('e.g. Sub-Clause 14.8', 'مثال: البند 14.8'), LBL('Payment / notice clause of the contract – quoted in the letter.', 'بند الدفع / الإخطار في العقد – يُذكر في الخطاب.'))}
-        ${fld('pe', 'Planning Engineer', 'مهندس التخطيط', '')}${fld('pm', 'Project Manager', 'مدير المشروع', '')}
-        <label class="f" style="grid-column:1/-1"><span class="fll">${LBL('Enclosures (optional)', 'المرفقات (اختياري)')}</span><input class="in" data-k="encl" value="${h(st.encl || '')}" placeholder="${h(LBL('e.g. Copies of the approved invoices', 'مثال: صور المستخلصات المعتمدة'))}"></label></div>
-      <div class="notice info ndlang">${ic('globe')}<div>${LBL('Letter language: <b>English</b> – the platform language at the time of printing. To print it in Arabic, switch the platform language and print it again from the register.', 'لغة الخطاب: <b>العربية</b> – لغة المنصة وقت الطباعة. لطباعته بالإنجليزية غيّر لغة المنصة ثم أعد طباعته من السجل.')}</div></div>
-      </div><div class="ndfr"><div class="ndpv"><iframe data-pv title="preview"></iframe></div></div></div>`;
-    modal({ title: LBL('New notice of delay – invoice payments', 'إخطار تأخير جديد – صرف المستخلصات'), size: 'lg ndm', body,
-      foot: `<span class="tiny muted" data-msg></span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-go>${ic('print')}${LBL('Issue & print', 'إصدار وطباعة')}</button>`,
-      onMount: (el, close) => {
-        const ck = el.querySelector('[data-ck]'), pv = el.querySelector('[data-pv]'); el.querySelector('[data-k=to]').value = st.to;
-        const cands = () => NOD.delayed(st.date).sort((a, b) => (NOD.late(a, st.date).open ? 0 : 1) - (NOD.late(b, st.date).open ? 0 : 1) || N(b.no) - N(a.no));
-        const drawCk = () => { const C = cands(); sel = new Set([...sel].filter(id => C.some(r => r._id === id)));
-          ck.innerHTML = C.map(r => { const l = NOD.late(r, st.date), pr = NOD.of(r._id).filter(n => n.date <= st.date);
-            return `<label class="ndc ${sel.has(r._id) ? 'on' : ''}"><input type="checkbox" data-iv="${h(r._id)}" ${sel.has(r._id) ? 'checked' : ''}><span class="a"><b>${h(INV.label(r))}</b><span class="tiny muted">${LBL('due', 'الاستحقاق')} ${D.fmt(l.due)} · ${l.open ? `<span class="bad">${LBL('unpaid', 'غير مصروف')}</span>` : `${LBL('paid', 'صُرف')} ${D.fmt(l.paid)}`}</span></span><span class="b"><span><b>${fmtN(l.cal)}</b> / ${fmtN(l.work)} ${LBL('d', 'يوم')}</span>${pr.length ? `<span class="tiny muted">${LBL('notified', 'أُخطر')} ${fmtN(pr.length)}×</span>` : ''}</span></label>`; }).join('') || `<div class="empty">${LBL('No invoice was delayed at this date.', 'لا يوجد مستخلص متأخر في هذا التاريخ.')}</div>`;
-          ck.querySelectorAll('[data-iv]').forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.iv) : sel.delete(c.dataset.iv); c.closest('.ndc').classList.toggle('on', c.checked); prev(); }); };
-        const rec = () => { const C = cands().filter(r => sel.has(r._id)); return Object.assign({}, st, { _id: 'preview', seq, inv: C.map(r => NOD.snap(r, st.date)), prior: NOD.prior(C.map(r => r._id), st.date), wd: INV.wdays(), status: 'issued' }); };
-        const errs = () => { const e = []; if (!sel.size) e.push(LBL('Tick at least one invoice.', 'حدد مستخلصاً واحداً على الأقل.')); if (!st.date || st.date > today) e.push(LBL('The letter date cannot be after today.', 'لا يمكن أن يكون تاريخ الخطاب بعد اليوم.'));
-          if (!String(st.ref || '').trim()) e.push(LBL('Enter the reference no.', 'أدخل رقم المرجع.')); else if (NOD.all().some(n => n.ref.trim().toLowerCase() === st.ref.trim().toLowerCase())) e.push(LBL(`Reference ${st.ref} is already used.`, `المرجع ${st.ref} مستخدم من قبل.`)); return e; };
-        const prev = () => { const e = errs(); el.querySelector('[data-msg]').textContent = e[0] || ''; el.querySelector('[data-go]').disabled = !!e.length; const r = rec(); if (!r.inv.length) r.inv = []; pv.onload = () => { try { pv.style.height = pv.contentDocument.documentElement.scrollHeight + 'px'; } catch (x) { } }; pv.srcdoc = NOD.html(r); };
-        el.querySelectorAll('[data-k]').forEach(i => { const f = () => { st[i.dataset.k] = i.value.trim ? i.value : i.value; if (i.dataset.k === 'date') drawCk(); prev(); }; i.oninput = f; i.onchange = f; });
-        drawCk(); prev();
-        el.querySelector('[data-c]').onclick = close;
-        el.querySelector('[data-go]').onclick = () => {
-          const e = errs(); if (e.length) return toast(e[0], 'bad'); const r = rec(); ['ref', 'attn', 'cref', 'clause', 'pm', 'pe', 'encl'].forEach(k => r[k] = String(r[k] || '').trim());
-          r._id = 'nd_' + uid(); r.status = 'issued'; r.prints = []; S.db.nods = S.db.nods || []; S.db.nods.push(stamp(r));
-          touch('notice of delay issued', `invoices: ${r.ref} · ${r.inv.map(x => x.no).join(', ')}`); close(); NOD.print(r); toast(LBL(`${r.ref} issued – record its submission when it is delivered.`, `صدر ${r.ref} – سجّل تقديمه عند تسليمه.`), 'ok'); S.ui.ivTab = 'nod'; render(true);
-        };
-      } });
-  },
+  // page, alarm strip, notice periods and new notice: src/nodk.js (03-Dec-2026, one mechanism for invoices, document control and drawings)
   // submission with evidence: date, to whom, method, receipt reference and / or the link to the received copy
   submit(n) {
-    if (!n) return; const mgr = canRM('invoices'); if (!(n.status === 'issued' ? NOD.can() : mgr)) return; const s = Object.assign({ date: '', to: [n.to], method: 'hand', ref: '', rby: '', link: '', note: '' }, clone(n.sub || {})), today = todayISO();
+    if (!n) return; const K = NOD.D[n.dom || 'inv'], mgr = canRM(K.page); if (!(n.status === 'issued' ? NOD.can() : mgr)) return; const s = Object.assign({ date: '', to: [n.to], method: 'hand', ref: '', rby: '', link: '', note: '' }, clone(n.sub || {})), today = todayISO();
     modal({ title: `${LBL('Record submission', 'تسجيل التقديم')} — ${h(n.ref)}`, size: 'md',
       body: `<div class="tiny muted" style="margin-bottom:8px">${LBL('The notice counts only with the evidence of its delivery: the date, the method, and the receipt reference (incoming / transmittal no.) or a link to the stamped / received copy.', 'لا يُعتد بالإخطار إلا بإثبات تسليمه: التاريخ، والطريقة، ورقم الاستلام (الوارد / الإحالة) أو رابط النسخة المختومة / المستلمة.')}</div>
         <div class="fgrid"><label class="f"><span class="fll">${LBL('Submission date', 'تاريخ التقديم')} <span class="req">*</span></span><input class="in" type="date" data-k="date" value="${h(s.date)}" min="${n.date}" max="${today}"><div class="ive" data-e="date"></div></label>
@@ -6745,26 +6674,257 @@ const NODV = {
           if (!s.ref && !s.link) e.push(LBL('Evidence needed: the receipt reference or the link to the received copy.', 'الإثبات مطلوب: رقم الاستلام أو رابط النسخة المستلمة.'));
           el.querySelector('[data-msg]').textContent = e[0] || ''; if (e.length) return toast(e[0], 'bad');
           const i = S.db.nods.findIndex(x => x._id === n._id), r = clone(S.db.nods[i]), was = r.status === 'submitted'; r.sub = Object.assign(s, { at: nowISO(), by: S.user ? S.user.name : '' }); r.status = 'submitted'; S.db.nods[i] = stamp(r);
-          touch(was ? 'notice of delay submission edited' : 'notice of delay submitted', `invoices: ${r.ref} · ${D.fmt(s.date)} · ${s.ref || s.link}`); toast(T('saved'), 'ok'); close(); render(true);
+          touch(was ? 'notice of delay submission edited' : 'notice of delay submitted', `${NOD.D[n.dom || 'inv'].page}: ${r.ref} · ${D.fmt(s.date)} · ${s.ref || s.link}`); toast(T('saved'), 'ok'); close(); render(true);
         };
       } });
   },
   // delete a letter permanently (portal manager only): a synced tombstone, audited; its invoices need a notice again
   async del(n) {
     if (!n || !canUsers()) return;
-    const ok = await confirmBox(`${LBL('Delete this notice permanently from the register?', 'حذف هذا الإخطار نهائياً من السجل؟')}<div style="margin-top:8px"><b class="mono">${h(n.ref)}</b> · ${D.fmt(n.date)} · ${h((n.inv || []).map(x => INV.label({ type: x.type, no: x.no })).join('، '))}</div><div class="tiny muted" style="margin-top:6px">${LBL('This cannot be undone. Use Cancel instead for a letter that was delivered – a cancelled letter stays in the register.', 'لا يمكن التراجع. لخطاب تم تسليمه استخدم «إلغاء» بدلاً من ذلك – الخطاب الملغى يبقى في السجل.')}</div>`, LBL('Delete permanently', 'حذف نهائي'), true);
+    const ok = await confirmBox(`${LBL('Delete this notice permanently from the register?', 'حذف هذا الإخطار نهائياً من السجل؟')}<div style="margin-top:8px"><b class="mono">${h(n.ref)}</b> · ${D.fmt(n.date)} · ${h((n.inv || []).map(NOD.D[n.dom || 'inv'].ilab).join('، '))}</div><div class="tiny muted" style="margin-top:6px">${LBL('This cannot be undone. Use Cancel instead for a letter that was delivered – a cancelled letter stays in the register.', 'لا يمكن التراجع. لخطاب تم تسليمه استخدم «إلغاء» بدلاً من ذلك – الخطاب الملغى يبقى في السجل.')}</div>`, LBL('Delete permanently', 'حذف نهائي'), true);
     if (!ok) return; const i = S.db.nods.findIndex(x => x._id === n._id); if (i < 0) return;
-    S.db.nods[i] = stamp({ _id: n._id, _del: true }); touch('notice of delay deleted', `invoices: ${n.ref} · ${(n.inv || []).map(x => x.no).join(', ')}`); toast(`${T('deleted')}: ${n.ref}`, 'ok'); render(true);
+    S.db.nods[i] = stamp({ _id: n._id, _del: true }); touch('notice of delay deleted', `${NOD.D[n.dom || 'inv'].page}: ${n.ref} · ${(n.inv || []).map(x => x.no || x.ref).join(', ')}`); toast(`${T('deleted')}: ${n.ref}`, 'ok'); render(true);
   },
   // cancel a letter (record manager): it stays in the register with the reason; its invoices need a notice again
   async cancel(n) {
-    if (!n || !canRM('invoices')) return;
+    if (!n || !canRM(NOD.D[n.dom || 'inv'].page)) return;
     modal({ title: `${LBL('Cancel notice', 'إلغاء الإخطار')} — ${h(n.ref)}`, size: 'sm', body: `<div class="tiny muted" style="margin-bottom:8px">${LBL('The letter stays in the register as cancelled with the reason; it no longer covers its invoices.', 'يبقى الخطاب في السجل كملغى مع السبب؛ ولا يُحسب إخطاراً لمستخلصاته.')}</div><label class="f"><span class="fll">${LBL('Reason', 'السبب')} <span class="req">*</span></span><input class="in" data-k="r"></label>`,
       foot: `<span class="sp"></span><button class="btn" data-c>${T('close')}</button><button class="btn danger" data-sv>${LBL('Cancel notice', 'إلغاء الإخطار')}</button>`,
       onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; el.querySelector('[data-sv]').onclick = () => { const why = el.querySelector('[data-k=r]').value.trim(); if (!why) return toast(LBL('Enter the reason.', 'أدخل السبب.'), 'bad');
-        const i = S.db.nods.findIndex(x => x._id === n._id), r = clone(S.db.nods[i]); r.status = 'void'; r.voidR = why; r.voidAt = nowISO(); S.db.nods[i] = stamp(r); touch('notice of delay cancelled', `invoices: ${r.ref} · ${why}`); toast(T('saved'), 'ok'); close(); render(true); }; } });
+        const i = S.db.nods.findIndex(x => x._id === n._id), r = clone(S.db.nods[i]); r.status = 'void'; r.voidR = why; r.voidAt = nowISO(); S.db.nods[i] = stamp(r); touch('notice of delay cancelled', `${NOD.D[n.dom || 'inv'].page}: ${r.ref} · ${why}`); toast(T('saved'), 'ok'); close(); render(true); }; } });
   }
 };
+
+/* ---------- NOTICES OF DELAY – one mechanism for three pages (03-Dec-2026, phase 3 of the Data Collection expansion) ----------
+   Invoices (payment of invoices), Document Control (the consultant's reply to the contractor's submittals – outgoing documents whose
+   document type needs a reply, past their reply period) and Drawings (the consultant's review of the submitted drawings, past the review
+   period of Lists › Parameters). Every page has the same tab: the alarm (action required), the letter (prepared from the register,
+   printed in the platform language from its snapshot), the submission evidence, the register, and the export of all its letters to
+   Word (.doc) and PDF (print → Save as PDF). One letter frame (NOD.frame) for the three kinds; db.nods[].dom = inv | dc | drw. */
+const NOD_TXT = (n, o) => {   // the paragraphs of a review delay (document control / drawings)
+  const L = LBL, e = h, ar = S.lang === 'ar', I = n.inv || [], one = I.length === 1, open = I.filter(x => !x.paid), done = I.filter(x => x.paid), st = open.length && done.length ? 'mix' : open.length ? 'open' : 'done';
+  const fu = (n.prior || []).length > 0, pr = (n.prior || []).map(x => `${x.ref} (${D.fmt(x.date)})`), pjoin = pr.join(ar ? '، ' : ', '), cl = (n.clause || '').trim();
+  const what = one ? `${I[0].ref}${I[0].rev ? ` (${I[0].rev})` : ''}` : L(`${fmtN(I.length)} ${o.many[0]}`, `${fmtN(I.length)} ${o.many[1]}`);
+  const subj = fu ? L(`Follow-up Notice of Continuing Delay in ${o.subj[0]} – ${what}`, `إخطار لاحق باستمرار التأخر في ${o.subj[1]} – ${what}`) : L(`Notice of Delay in ${o.subj[0]} – ${what}`, `إخطار بالتأخر في ${o.subj[1]} – ${what}`);
+  const p1 = L(`We refer to the above-mentioned Contract and to the ${one ? o.one[0] : o.many[0]} listed below, ${one ? 'which was' : 'which were'} submitted to the Consultant for ${o.act[0]} in accordance with the Contract and the approved project procedures. The ${o.per[0]} of ${one ? 'this ' + o.one[0] : 'each ' + o.one[0]} has elapsed and ${st === 'open' ? `no ${o.reply[0]} has been received as at the date of this letter` : st === 'done' ? `the ${o.reply[0]} was received after the due date` : `some ${o.reply[0]}s have not been received as at the date of this letter, while others were received after the due date, as shown`}.`,
+    `بالإشارة إلى العقد المذكور أعلاه، وإلى ${one ? o.one[1] : o.many[1]} ${one ? 'الموضح' : 'الموضحة'} في الجدول أدناه ${one ? 'والمقدَّم' : 'والمقدَّمة'} إلى الاستشاري ${o.act[1]} وفقاً لأحكام العقد وإجراءات المشروع المعتمدة، نفيدكم بأن ${o.per[1]} قد انقضت ${st === 'open' ? `دون ورود ${o.reply[1]} حتى تاريخ هذا الخطاب` : st === 'done' ? `وقد ورد ${o.reply[1]} بعد تاريخ الاستحقاق` : `ولم يرد ${o.reply[1]} على بعضها حتى تاريخ هذا الخطاب، فيما ورد على البعض الآخر بعد تاريخ الاستحقاق، وذلك كما هو مبيّن`}.`)
+    + (fu ? ' ' + L(`This notice follows our ${pr.length > 1 ? 'letters' : 'letter'} Ref. ${pjoin}; the delay is continuing.`, `ويأتي هذا الإخطار إلحاقاً ${pr.length > 1 ? 'بخطاباتنا' : 'بخطابنا'} رقم ${pjoin}، حيث لا يزال التأخير مستمراً.`) : '');
+  const p2 = L(`Accordingly, ${cl ? `and pursuant to ${e(cl)} of the Conditions of Contract` : 'and in accordance with the Conditions of Contract'}, we hereby give formal notice of the delay in ${o.subj[0].toLowerCase()}. This delay is not attributable to the Contractor; ${o.eff[0]}`,
+    `وعليه، ${cl ? `وعملاً بما ورد في ${e(cl)} من شروط العقد` : 'ووفقاً لأحكام شروط العقد'}، نُخطركم رسمياً بالتأخر في ${o.subj[1]}، وهو تأخير لا يُعزى إلى المقاول، ${o.eff[1]}`);
+  const p3 = L('The Contractor reserves all its rights under the Contract and the applicable law in respect of this delay, including its entitlement to an extension of the Time for Completion and to any additional cost incurred as a result, and will submit the detailed particulars and supporting documents of its claim once the full effect of the delay can be assessed. This notice is issued without prejudice to any other notice or right of the Contractor.',
+    'ويحتفظ المقاول بكامل حقوقه وفقاً للعقد والأنظمة المعمول بها فيما يخص هذا التأخير، بما في ذلك حقه في تمديد مدة إنجاز الأعمال وفي أي تكاليف إضافية تترتب على ذلك، وسيقدّم المقاول التفاصيل والمستندات المؤيدة لمطالبته متى أمكن تقدير الأثر الكامل للتأخير. ويصدر هذا الإخطار دون الإخلال بأي إخطار أو حق آخر للمقاول.');
+  const p4 = open.length ? L(`We therefore request ${o.req[0]} without further delay, and kindly ask you to record this notice and acknowledge its receipt.`, `لذا نأمل التكرم ${o.req[1]} دون مزيد من التأخير، وتسجيل هذا الإخطار والإفادة باستلامه.`)
+    : L('We kindly ask you to record this notice and acknowledge its receipt.', 'نأمل التكرم بتسجيل هذا الإخطار والإفادة باستلامه.');
+  const off = INV.offDays(n.wd || INV.wdays()).map(d => (ar ? ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'] : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])[d]).join(ar ? ' و' : ' and ');
+  const fn = L(`${o.fn[0]} The delay is counted from the due date to the date of the ${o.reply[0]}, or to the date of this letter where none has been received; working days exclude the weekly days off${off ? ` (${off})` : ''}.`,
+    `${o.fn[1]} ويُحسب التأخير من تاريخ الاستحقاق حتى تاريخ ${o.reply[1]}، أو حتى تاريخ هذا الخطاب في حال عدم وروده؛ وأيام العمل لا تشمل أيام الإجازة الأسبوعية${off ? ` (${off})` : ''}.`);
+  const dd = x => x ? D.fmt(x) : '—';
+  const rows = I.map((x, i) => `<tr><td class="c">${i + 1}</td><td><b dir="ltr">${e(x.ref)}</b>${x.rev ? ` <span class="sm">${e(x.rev)}</span>` : ''}${x.title ? `<div class="sm">${e(x.title)}</div>` : ''}</td><td>${e(x.type || '')}</td><td class="c">${dd(x.sub)}${x.tr ? `<div class="sm" dir="ltr">${e(x.tr)}</div>` : ''}</td><td class="c">${fmtN(x.days)}</td><td class="c"><b>${dd(x.due)}</b></td><td class="c">${x.paid ? `${dd(x.paid)}${x.code ? `<div class="sm">${e(x.code)}</div>` : ''}` : `<span class="un">${L(o.none[0], o.none[1])}</span>`}</td><td class="c"><b>${fmtN(x.cal)}</b> / ${fmtN(x.work)}</td></tr>`).join('');
+  const foot = `<tr><td colspan="8">${open.length ? `${L(o.none[0], o.none[1])}: ${fmtN(open.length)}` : ''}${open.length && done.length ? ' · ' : ''}${done.length ? `${L(o.lateDone[0], o.lateDone[1])}: ${fmtN(done.length)}` : ''} · ${L('longest delay', 'أطول تأخير')} ${fmtN(Math.max(...I.map(x => x.cal)))} ${L('days', 'يوم')}</td></tr>`;
+  const TBL = `<table class="iv"><colgroup><col style="width:4%"><col style="width:30%"><col style="width:13%"><col style="width:10.5%"><col style="width:7.5%"><col style="width:10.5%"><col style="width:11%"><col style="width:13.5%"></colgroup><thead><tr><th>#</th><th>${L(o.col[0], o.col[1])}</th><th>${L(o.tcol[0], o.tcol[1])}</th><th>${L('Submitted', 'التقديم')}</th><th>${L(o.pcol[0], o.pcol[1])}</th><th>${L(o.dcol[0], o.dcol[1])}</th><th>${L(o.rcol[0], o.rcol[1])}</th><th>${L('Delay (days) cal. / work.', 'التأخير (يوم) تقويمي / عمل')}</th></tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table>`;
+  return { subj, p1, TBL, fn, p2, p3, p4 };
+};
+const NOD_REV = (r, due, doneDate, at) => { if (!due) return null; const paid = doneDate && doneDate <= at ? doneDate : '', end = paid || at; if (end <= due) return null; return { due, end, paid, open: !paid, cal: D.diff(end, due), work: INV.workBetween(due, end) }; };
+Object.assign(NOD.D, {
+  inv: { page: 'invoices', tab: 'ivTab', code: '', dDays: 28, dFollow: 30, icon: 'cash', t: ['Invoice payments', 'صرف المستخلصات'], item: ['Invoices', 'المستخلصات'], one: ['invoice', 'مستخلص'],
+    rows: () => live(S.db.invoices), sort: (a, b) => N(a.no) - N(b.no),
+    late(r, at) { const F = MOD.invoices.F, due = F.dueDate.calc(r); if (!due || !r.submittal || !isNum(r.amount)) return null;
+      const paid = r.releaseDate && r.releaseDate <= at ? r.releaseDate : '', end = paid || at; if (end <= due) return null; return { due, end, paid, open: !paid, cal: D.diff(end, due), work: INV.workBetween(due, end) }; },
+    snap(r, at) { const F = MOD.invoices.F, l = NOD.late(r, at, 'inv');
+      return { id: r._id, no: r.no, type: r.type, name: r.name || '', amount: N(r.amount), net: F.net.calc(r), sub: r.submittal || '', cons: r.consApproval || '', own: r.clientApproval || '', tax: r.taxDate || '', due: l.due, paid: l.paid, cal: l.cal, work: l.work, basis: F.basis.calc(r), days: N(F.payDays.calc(r)) }; },
+    label: r => INV.label(r), desc: r => r.name || '', ilab: x => INV.label({ type: x.type, no: x.no }),
+    st: [['Unpaid', 'غير مصروف'], ['Paid late', 'صُرف متأخراً'], ['paid', 'صُرف']],
+    letter: n => NOD.invLetter(n) },
+  dc: { page: 'dc', tab: 'dcTab', code: 'DC', dDays: 7, dFollow: 14, icon: 'doc', t: ['Consultant replies to submittals', 'ردود الاستشاري على المستندات المقدَّمة'], item: ['Submittals', 'المستندات'], one: ['submittal', 'مستند'],
+    rows: () => live(S.db.dc).filter(r => r.direction !== 'Incoming' && r.recordType !== 'Opening Balance' && r.issueDate),
+    sort: (a, b) => (MOD.dc.F.replyDue.calc(a) || '').localeCompare(MOD.dc.F.replyDue.calc(b) || '') || String(a.ref || '').localeCompare(String(b.ref || '')),
+    late: (r, at) => NOD_REV(r, MOD.dc.F.replyDue.calc(r), r.replyDate, at),
+    snap(r, at) { const l = NOD.late(r, at, 'dc'), d = L_.doc(r.docType); return { id: r._id, ref: r.ref || '', rev: r.rev || '', title: r.title || '', type: listVal('docTypes', r.docType), tr: r.transmittal && r.transmittal !== 'N/A' ? r.transmittal : '', sub: r.issueDate, days: d ? N(d.days) : '', due: l.due, paid: l.paid, code: l.paid ? r.reviewCode || '' : '', cal: l.cal, work: l.work }; },
+    label: r => `${r.ref || '—'}${r.rev ? ` · ${r.rev}` : ''}`, desc: r => [listVal('docTypes', r.docType), r.title].filter(Boolean).join(' – '), ilab: x => `${x.ref}${x.rev ? ` (${x.rev})` : ''}`,
+    st: [['No reply', 'بدون رد'], ['Replied late', 'رُدّ متأخراً'], ['replied', 'الرد']],
+    letter: n => NOD_TXT(n, { subj: ["the Consultant's Reply to the Contractor's Submittals", 'رد الاستشاري على مستندات المقاول المقدَّمة'], one: ['submittal', 'المستند'], many: ['submittals', 'المستندات'], act: ['review and reply', 'للمراجعة والرد'],
+      per: ['reply period', 'مدة الرد المحددة لكل مستند حسب نوعه'], reply: ['reply', 'الرد'], eff: ["it holds the approvals on which procurement, shop drawings and the site activities depend, and affects the progress of the Works in accordance with the approved programme.", 'ويؤخر الاعتمادات التي تتوقف عليها أعمال التوريد والمخططات التنفيذية وأنشطة الموقع، ويؤثر على سير الأعمال وفق البرنامج الزمني المعتمد.'],
+      req: ['your reply on the outstanding submittals', 'بالرد على المستندات المعلّقة'], fn: ['Reply due date = the submission date + the reply period of the document type (project document-control list).', 'تاريخ استحقاق الرد = تاريخ التقديم + مدة الرد لنوع المستند (قائمة التحكم بالوثائق للمشروع).'],
+      none: ['No reply', 'لم يرد الرد'], lateDone: ['Replied late', 'رُدّ متأخراً'], col: ['Document ref. / rev. / subject', 'الرقم المرجعي / المراجعة / الموضوع'], tcol: ['Document type', 'نوع المستند'], pcol: ['Reply period (d)', 'مدة الرد (يوم)'], dcol: ['Reply due', 'استحقاق الرد'], rcol: ['Replied on / code', 'تاريخ الرد / الكود'] }) },
+  drw: { page: 'drawings', tab: 'drwTab', code: 'DWG', dDays: 7, dFollow: 14, icon: 'layers', t: ['Consultant review of drawings', 'مراجعة الاستشاري للمخططات'], item: ['Drawings', 'المخططات'], one: ['drawing', 'مخطط'],
+    rows: () => live(S.db.drawings).filter(r => r.no && r.actualSub),
+    sort: (a, b) => (a.actualSub || '').localeCompare(b.actualSub || '') || String(a.no).localeCompare(String(b.no)),
+    late: (r, at) => NOD_REV(r, MOD.drawings.F.reviewDue.calc(r), r.reviewDate, at),
+    snap(r, at) { const l = NOD.late(r, at, 'drw'); return { id: r._id, ref: r.no, rev: r.rev || '', title: r.title || '', type: E(r.category || ''), tr: r.transmittal || '', sub: r.actualSub, days: N(S.db.params.drwReviewDays), due: l.due, paid: l.paid, code: l.paid ? r.reviewCode || '' : '', cal: l.cal, work: l.work }; },
+    label: r => `${r.no}${r.rev ? ` · ${r.rev}` : ''}`, desc: r => [E(r.category || ''), r.title].filter(Boolean).join(' – '), ilab: x => `${x.ref}${x.rev ? ` (${x.rev})` : ''}`,
+    st: [['Not reviewed', 'لم يُراجع'], ['Reviewed late', 'رُوجع متأخراً'], ['reviewed', 'المراجعة']],
+    letter: n => NOD_TXT(n, { subj: ["the Consultant's Review of the Contractor's Drawings", 'مراجعة الاستشاري لمخططات المقاول المقدَّمة'], one: ['drawing', 'المخطط'], many: ['drawings', 'المخططات'], act: ['review and approval', 'للمراجعة والاعتماد'],
+      per: ['review period', 'مدة المراجعة المحددة'], reply: ['review', 'المراجعة'], eff: ['it holds the approvals on which procurement, fabrication and the site activities depend, and affects the progress of the Works in accordance with the approved programme.', 'ويؤخر الاعتمادات التي تتوقف عليها أعمال التوريد والتصنيع وأنشطة الموقع، ويؤثر على سير الأعمال وفق البرنامج الزمني المعتمد.'],
+      req: ['the review and return of the outstanding drawings', 'بمراجعة المخططات المعلّقة وإعادتها'], fn: [`Review due date = the actual submission date + the review period of the project (${fmtN(N(S.db.params.drwReviewDays))} days, Lists › Parameters).`, `تاريخ استحقاق المراجعة = تاريخ التقديم الفعلي + مدة المراجعة في المشروع (${fmtN(N(S.db.params.drwReviewDays))} يوماً، القوائم › المعاملات).`],
+      none: ['Not reviewed', 'لم يُراجع'], lateDone: ['Reviewed late', 'رُوجع متأخراً'], col: ['Drawing no. / rev. / title', 'رقم المخطط / المراجعة / العنوان'], tcol: ['Category', 'الفئة'], pcol: ['Review period (d)', 'مدة المراجعة (يوم)'], dcol: ['Review due', 'استحقاق المراجعة'], rcol: ['Reviewed on / code', 'تاريخ المراجعة / الكود'] }) }
+});
+/* ---- Word (.doc) and PDF of the letters ---- */
+Object.assign(NOD, {
+  // Word: the same letter in a Word-friendly layout (tables instead of flex / grid; no logo image)
+  word(list) {
+    const ar = S.lang === 'ar', L = LBL, e = h, idn = IDENT(S.db), co = ar ? (idn.nameAr || idn.name) : (idn.name || idn.nameAr), co2 = ar ? (idn.nameAr && idn.name !== idn.nameAr ? idn.name : '') : (idn.nameAr || ''), p = S.db.project, proj = ar ? (p.nameAr || p.name) : p.name, al = ar ? 'right' : 'left', al2 = ar ? 'left' : 'right';
+    const one = n => { const P = NOD.D[n.dom || 'inv'].letter(n), cc = n.to === 'own' ? 'cons' : 'own', fu = (n.prior || []).length > 0, toN = NOD.party(n.to), ccN = NOD.party(cc);
+      const tbl = P.TBL.replace(/<colgroup>.*?<\/colgroup>/, '').replace(/<div class="sm"/g, '<div style="font-size:7pt;color:#5A6675"').replace(/<span class="sm"/g, '<span style="font-size:7pt;color:#5A6675"').replace(/<span class="un">/g, '<span style="color:#C62828;font-weight:bold">').replace('<table class="iv">', `<table class="iv" border="1" cellspacing="0" cellpadding="4" width="100%" dir="${ar ? 'rtl' : 'ltr'}">`);
+      const sig = (t, r, nm) => `<td width="50%" valign="top" style="border-top:2pt solid #0F2A4A;padding-top:4pt"><b style="color:#0F2A4A">${t}</b><br><span style="color:#7B8698;font-size:8pt">${r}</span><br><br>${L('Name', 'الاسم')}: <b>${e(nm || '')}</b><br><br>${L('Signature', 'التوقيع')}: ......................................<br><br>${L('Date', 'التاريخ')}: ......................................</td>`;
+      return `<table width="100%" cellspacing="0" cellpadding="0" dir="${ar ? 'rtl' : 'ltr'}"><tr><td valign="bottom" align="${al}"><b style="font-size:14pt;color:#0F2A4A">${e(co)}</b>${co2 ? `<br><span style="color:#4A5668">${e(co2)}</span>` : ''}</td><td valign="bottom" align="${al2}"><b style="color:#B76E00;letter-spacing:1pt">${fu ? L('FOLLOW-UP NOTICE OF DELAY', 'إخطار تأخير لاحق') : L('NOTICE OF DELAY', 'إخطار تأخير')}</b><br>${L('Ref.', 'المرجع')}: <b dir="ltr">${e(n.ref)}</b><br>${L('Date', 'التاريخ')}: <b>${D.fmt(n.date)}</b></td></tr></table>
+<p style="border-bottom:2.4pt solid #0F2A4A;margin:4pt 0 0"></p><p style="border-bottom:1pt solid #E8A33D;margin:1pt 0 8pt"></p>
+<table cellspacing="0" cellpadding="2" dir="${ar ? 'rtl' : 'ltr'}"><tr><td width="90" style="color:#4A5668">${L('To', 'إلى')}</td><td><b>${e(toN)}</b> — ${NOD.role(n.to)}</td></tr>${n.attn ? `<tr><td style="color:#4A5668">${L('Attention', 'عناية')}</td><td>${e(n.attn)}</td></tr>` : ''}<tr><td style="color:#4A5668">${L('Copy', 'نسخة إلى')}</td><td>${e(ccN)} — ${NOD.role(cc)}</td></tr><tr><td style="color:#4A5668">${L('Project', 'المشروع')}</td><td><b>${e(proj)}</b>${p.number || p.code ? ` (${e([p.number, p.code].filter(Boolean).join(' – '))})` : ''}</td></tr>${n.cref ? `<tr><td style="color:#4A5668">${L('Contract', 'العقد')}</td><td>${e(n.cref)}</td></tr>` : ''}</table>
+<p style="background:#FBF6EC;border-${ar ? 'right' : 'left'}:3pt solid #E8A33D;padding:5pt 8pt;font-weight:bold;color:#0F2A4A;font-size:11pt"><span style="color:#B76E00">${L('Subject:', 'الموضوع:')}</span> ${e(P.subj)}</p>
+<p>${ar ? `السادة / ${e(toN)} المحترمين،<br>تحية طيبة وبعد،` : 'Dear Sir,'}</p><p style="text-align:justify">${P.p1}</p>${tbl}<p style="font-size:7.5pt;color:#4A5668">${P.fn}</p>
+<p style="text-align:justify">${P.p2}</p><p style="text-align:justify">${P.p3}</p><p style="text-align:justify">${P.p4}</p><p>${L('Yours faithfully,', 'وتفضلوا بقبول فائق الاحترام والتقدير،')}<br><b style="color:#0F2A4A">${L('For and on behalf of', 'عن')} ${e(co)}</b></p>
+<table width="100%" cellspacing="12" cellpadding="0" dir="${ar ? 'rtl' : 'ltr'}"><tr>${sig(L('Prepared by', 'إعداد'), L('Planning Engineer', 'مهندس التخطيط'), n.pe)}${sig(L('Approved by', 'اعتماد'), L('Project Manager', 'مدير المشروع'), n.pm)}</tr></table>
+${n.encl ? `<p style="font-size:8.5pt"><b>${L('Enclosures:', 'المرفقات:')}</b> ${e(n.encl)}</p>` : ''}<table width="100%" cellspacing="0" cellpadding="6" style="border:1pt dashed #8C97A8;margin-top:10pt" dir="${ar ? 'rtl' : 'ltr'}"><tr><td colspan="4"><b style="color:#0F2A4A">${L('Acknowledgement of receipt', 'إقرار استلام')}</b> <span style="font-size:7.5pt;color:#7B8698">${L(`Received on behalf of ${toN} (${NOD.role(n.to)}).`, `تم الاستلام نيابة عن ${toN} (${NOD.role(n.to)}).`)}</span></td></tr><tr><td>${L('Name', 'الاسم')}: ..............</td><td>${L('Signature', 'التوقيع')}: ..............</td><td>${L('Date', 'التاريخ')}: ..............</td><td>${L('Stamp', 'الختم')}</td></tr></table>`; };
+    const css = `@page Section1{size:595.3pt 841.9pt;margin:40pt 46pt 40pt 46pt}div.Section1{page:Section1}body{font-family:${ar ? '"Arial","Tahoma"' : '"Calibri","Arial"'};font-size:${ar ? 10.5 : 10}pt;color:#16202E}p{margin:0 0 6pt}
+table.iv{border-collapse:collapse;font-size:8pt;margin:4pt 0}table.iv th{background:#0F2A4A;color:#fff;border:1pt solid #0F2A4A;padding:3pt}table.iv td{border:1pt solid #CFD8E3;padding:3pt;vertical-align:top}table.iv td.c{text-align:center}table.iv td.n{text-align:${al2}}table.iv tfoot td{background:#EEF2F7;font-weight:bold}`;
+    return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="${ar ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${e(LBL('Notices of delay', 'إخطارات التأخير'))}</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]--><style>${css}</style></head><body dir="${ar ? 'rtl' : 'ltr'}"><div class="Section1" dir="${ar ? 'rtl' : 'ltr'}">${list.map(one).join('<br clear="all" style="page-break-before:always">')}</div></body></html>`;
+  },
+  wordFile(list, name) { saveOutput(name, new Blob(['﻿' + NOD.word(list)], { type: 'application/msword' }), 'Exports'); },
+  // PDF: every letter of the list on its own A4 pages in one print (choose “Save as PDF”)
+  printMany(list) {
+    if (!list.length) return; const H = list.map(n => NOD.html(n)), css = H[0].match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@bottom-left\{[^}]*\}/, ''), head = H[0].slice(0, H[0].indexOf('<style>'));
+    const body = H.map(x => x.slice(x.indexOf('<div class="pp">'), x.lastIndexOf('</body>'))).join('');
+    const doc = `${head.replace(/<title>[^<]*<\/title>/, `<title>${h(`${S.db.project.code || S.db.id} – ${LBL('Notices of delay', 'إخطارات التأخير')}`)}</title>`)}<style>${css}\n.pp{break-after:page}.pp:last-child{break-after:auto}</style></head><body>${body}</body></html>`;
+    const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'; fr.dataset.nodp = 'all'; document.body.appendChild(fr);
+    const d = fr.contentWindow.document; d.open(); d.write(doc); d.close(); let done = false;
+    const fire = () => { if (done) return; done = true; setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast(e.message, 'bad'); } setTimeout(() => fr.remove(), 60000); }, 350); };
+    Promise.all(Array.from(d.images).map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => d.fonts && d.fonts.ready ? d.fonts.ready : 0).then(fire); setTimeout(fire, 3000);
+  }
+});
+/* ---- the page: <register page> › Notices of delay ---- */
+Object.assign(NODV, {
+  ndays: (a, en, ar) => `${fmtN(a)} ${LBL(en, ar)}`,
+  need(x, d = 'inv') { const K = NOD.D[d], s0 = LBL(...K.st[0]);
+    return x.k === 'none' ? (x.l.open ? LBL(`No notice yet · ${fmtN(x.l.cal)} d late · notify by ${D.fmt(x.dl)}`, `لا يوجد إخطار · ${fmtN(x.l.cal)} يوم تأخير · الإخطار قبل ${D.fmt(x.dl)}`) : LBL(`${K.st[1][0]} ${fmtN(x.l.cal)} d – no notice`, `${K.st[1][1]} ${fmtN(x.l.cal)} يوم – بدون إخطار`))
+      : x.k === 'evid' ? LBL(`${x.n.ref} printed – record its submission`, `${x.n.ref} مطبوع – سجّل تقديمه`) : x.k === 'follow' ? LBL(`Delay continuing – last notice ${fmtN(x.ago)} d ago`, `التأخير مستمر – آخر إخطار منذ ${fmtN(x.ago)} يوم`) : s0; },
+  // the alarm button on a register page
+  strip(d = 'inv') {
+    const A = NOD.alerts(d); if (!A.length) return ''; const K = NOD.D[d];
+    const nb = A.filter(a => a.x.k === 'none' && a.x.sev === 'bad').length, ne = A.filter(a => a.x.k === 'evid').length, nf = A.filter(a => a.x.k === 'follow').length, nw = A.filter(a => a.x.k === 'none' && a.x.sev !== 'bad').length;
+    const parts = [nb ? LBL(`${fmtN(nb)} delayed without a notice`, `${fmtN(nb)} متأخر بدون إخطار`) : '', nw ? LBL(`${fmtN(nw)} ${K.st[1][0].toLowerCase()} without a notice`, `${fmtN(nw)} ${K.st[1][1]} بدون إخطار`) : '', ne ? LBL(`${fmtN(ne)} awaiting submission evidence`, `${fmtN(ne)} بانتظار إثبات التقديم`) : '', nf ? LBL(`${fmtN(nf)} follow-up due`, `${fmtN(nf)} إخطار لاحق مستحق`) : ''].filter(Boolean);
+    return `<button class="ndal ${nb ? 'bad' : 'warn'}" data-ndgo${TIP.a(LBL('Notices of delay', 'إخطارات التأخير'), ...A.slice(0, 8).map(a => [K.label(a.r), NODV.need(a.x, d)]), { how: LBL('Open “Notices of delay” to prepare, print and record the submission of the letter.', 'افتح «إخطارات التأخير» لإعداد الخطاب وطباعته وتسجيل تقديمه.') })}>${ic('warn')}<span>${parts.join(' · ')}</span></button>`;
+  },
+  // the tab button of a register page (count of the alerts)
+  tabBtn(d) { const A = NOD.now(d), nb = A.some(a => a.x.sev === 'bad'); return `<button class="btn ndbtn ${A.length ? (nb ? 'bad' : 'warn') : ''}" data-ndtab="${d}"${TIP.a(LBL('Notices of delay', 'إخطارات التأخير'), LBL(`Formal notices to the consultant / owner of delays in ${NOD.D[d].t[0].toLowerCase()}: alarm, letter, print, submission evidence, Word / PDF.`, `إخطارات رسمية للاستشاري / المالك بالتأخر في ${NOD.D[d].t[1]}: التنبيه، الخطاب، الطباعة، إثبات التقديم، Word / PDF.`))}>${ic('warn')}${LBL('Notices of delay', 'إخطارات التأخير')}${A.length ? ` <b class="ndn">${fmtN(A.length)}</b>` : ''}</button>`; },
+  page(v, d = 'inv') {
+    const K = NOD.D[d], can = NOD.can(), mgr = canRM(K.page), st = S.ui.nd = Object.assign({ f: 'all', r: 'all', q: '' }, S.ui.nd || {}); if (st.d !== d) Object.assign(st, { d, f: 'all', r: 'all', q: '' });
+    const A = NOD.alerts(d), Lall = NOD.all(d).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.seq || 0) - (a.seq || 0)), DL = NOD.delayed(null, d);
+    const cur = A.filter(a => !(a.x.k === 'none' && !a.x.l.open)), past = A.filter(a => a.x.k === 'none' && !a.x.l.open);
+    const nOpen = DL.filter(r => NOD.late(r, null, d).open).length, none = A.filter(a => a.x.k === 'none'), pend = Lall.filter(n => n.status === 'issued'), sub = Lall.filter(n => n.status === 'submitted'), live_ = Lall.filter(n => n.status !== 'void');
+    const covered = DL.length - none.length;
+    // the flow: delayed → notified → submitted with evidence
+    const flow = [[ic('warn'), LBL(`Delayed ${K.item[0].toLowerCase()}`, `${K.item[1]} المتأخرة`), fmtN(DL.length), `${fmtN(nOpen)} ${LBL(...K.st[0]).toLowerCase()} · ${fmtN(DL.length - nOpen)} ${LBL(...K.st[1]).toLowerCase()}`, DL.length ? 'warn' : 'ok', LBL(`Past the due date (${K.page === 'invoices' ? 'payment due date' : 'reply / review due date'}) on the date of today.`, `تجاوزت تاريخ الاستحقاق حتى تاريخ اليوم.`)],
+      [ic('x'), LBL('Without notice', 'بدون إخطار'), fmtN(none.length), `${fmtN(none.length - past.length)} ${LBL('still delayed', 'لا يزال متأخراً')} · ${fmtN(past.length)} ${LBL('done late', 'أُنجز متأخراً')}`, none.length ? 'bad' : 'ok', LBL('Delayed records that are in no notice (cancelled letters do not count).', 'سجلات متأخرة غير مشمولة بأي إخطار (الخطابات الملغاة لا تُحتسب).')],
+      [ic('doc'), LBL('Notices issued', 'الإخطارات الصادرة'), fmtN(live_.length), `${LBL('cover', 'تغطي')} ${fmtN(covered)} · ${LBL('printed', 'طُبعت')} ${fmtN(sum(Lall, n => (n.prints || []).length))}×`, live_.length ? '' : '', LBL('Letters issued (cancelled not counted) and the delayed records they cover.', 'الخطابات الصادرة (عدا الملغاة) والسجلات المتأخرة التي تغطيها.')],
+      [ic('info'), LBL('Awaiting evidence', 'بانتظار الإثبات'), fmtN(pend.length), LBL('printed – submission not recorded', 'مطبوع – لم يُسجَّل تقديمه'), pend.length ? 'warn' : 'ok', LBL('Record the submission: date, method, receipt reference or link to the stamped copy.', 'سجّل التقديم: التاريخ، الطريقة، رقم الاستلام أو رابط النسخة المختومة.')],
+      [ic('check'), LBL('Submitted – with evidence', 'مقدَّمة – بإثبات'), fmtN(sub.length), LBL('the delay is notified', 'تم الإخطار بالتأخير'), sub.length ? 'ok' : '', LBL('A letter counts as notified only when its submission is recorded with evidence.', 'لا يُعتد بالخطاب إلا بعد تسجيل تقديمه بإثبات.')]];
+    const F = [['all', LBL('All', 'الكل'), A.length], ['none', LBL('No notice', 'بدون إخطار'), none.length], ['evid', LBL('Record submission', 'تسجيل التقديم'), A.filter(a => a.x.k === 'evid').length], ['follow', LBL('Follow-up due', 'إخطار لاحق'), A.filter(a => a.x.k === 'follow').length]];
+    const shown = [...cur, ...past].filter(a => st.f === 'all' || a.x.k === st.f);   // still delayed first, then the ones done late
+    const item = a => { const r = a.r, x = a.x, l = x.l, ds = K.desc(r);
+      const btn = x.k === 'evid' ? (can ? `<button class="btn sm ok" data-ndsub="${h(x.n._id)}">${ic('check')}${LBL('Record submission', 'تسجيل التقديم')}</button>` : '') : can ? `<button class="btn sm pri" data-ndnew="${h(r._id)}">${ic('doc')}${x.k === 'follow' ? LBL('Follow-up notice', 'إخطار لاحق') : LBL('Prepare notice', 'إعداد إخطار')}</button>` : '';
+      return `<div class="nda ${x.sev}"><div class="ndi"><div class="t"><b dir="auto">${h(K.label(r))}</b>${d === 'inv' ? bdg(INV.status(r)) : ''}</div>${ds ? `<div class="d" dir="auto">${h(ds)}</div>` : ''}<div class="s">${LBL('Due', 'الاستحقاق')} <b>${D.fmt(l.due)}</b> · ${l.open ? `<span class="bad">${LBL(...K.st[0])}</span>` : `${LBL(...K.st[2])} ${D.fmt(l.paid)}`} · <b>${fmtN(l.cal)}</b> ${LBL('d', 'يوم')} / ${fmtN(l.work)} ${LBL('work d', 'يوم عمل')}</div><div class="n ${x.sev}">${h(NODV.need(x, d))}</div></div>${btn}</div>`; };
+    const subTxt = n => { const s = n.sub; if (!s) return '<span class="muted">—</span>'; const m = NOD.METHODS[s.method];
+      return `<span class="nw"><b>${D.fmt(s.date)}</b></span><div class="ivsub">${h(m ? LBL(m[0], m[1]) : s.method || '')}${s.ref ? ` · ${h(s.ref)}` : ''}</div>${s.link ? `<div>${linkA(s.link, LBL('Received copy', 'النسخة المستلمة'))}</div>` : ''}`; };
+    const R = [['all', LBL('All', 'الكل'), Lall.length], ['issued', LBL('Awaiting evidence', 'بانتظار الإثبات'), pend.length], ['submitted', LBL('Submitted', 'مقدَّمة'), sub.length], ['void', LBL('Cancelled', 'ملغاة'), Lall.length - live_.length]];
+    const q = st.q.trim().toLowerCase(), regRows = Lall.filter(n => (st.r === 'all' || n.status === st.r) && (!q || `${n.ref} ${(n.inv || []).map(x => `${K.ilab(x)} ${x.title || x.name || ''}`).join(' ')} ${(n.sub || {}).ref || ''}`.toLowerCase().includes(q)));
+    const rowsH = regRows.map(n => { const I = n.inv || [], [sl, sc] = NOD.stLbl(n), o = I.filter(x => !x.paid), pr = n.prints || [], lp = pr[pr.length - 1];
+      const acts = [n.status !== 'void' && can ? `<button class="lnk" data-ndpr="${h(n._id)}"${TIP.a(LBL('Print / PDF', 'طباعة / PDF'), LBL('Prints the letter in the platform language (now: English); choose “Save as PDF” to keep a PDF. Every print is logged.', 'يطبع الخطاب بلغة المنصة الحالية (الآن: العربية)؛ اختر «حفظ كـ PDF» للحصول على ملف PDF. كل طباعة مسجلة.'))}>${ic('print')}${LBL('Print', 'طباعة')}</button>` : '',
+        n.status !== 'void' ? `<button class="lnk" data-ndw="${h(n._id)}" title="${h(LBL('Word file of the letter', 'ملف Word للخطاب'))}">${ic('dl')}Word</button>` : '',
+        n.status === 'issued' && can ? `<button class="lnk" data-ndsub="${h(n._id)}">${ic('check')}${LBL('Record submission', 'تسجيل التقديم')}</button>` : '',
+        n.status === 'submitted' && mgr ? `<button class="lnk" data-ndsub="${h(n._id)}">${ic('pen')}${LBL('Edit submission', 'تعديل التقديم')}</button>` : '',
+        n.status !== 'void' && mgr ? `<button class="lnk bad" data-ndvoid="${h(n._id)}">${ic('x')}${LBL('Cancel', 'إلغاء')}</button>` : '',
+        canUsers() ? `<button class="lnk bad" data-nddel="${h(n._id)}"${TIP.a(LBL('Delete permanently', 'حذف نهائي'), LBL('Portal manager only: removes the letter from the register (e.g. a test letter). Its records need a notice again. Kept in the activity log.', 'لمدير البوابة فقط: يحذف الخطاب من السجل (مثل خطاب تجريبي). وتحتاج سجلاته إلى إخطار من جديد. يبقى في سجل النشاط.'))}>${ic('trash')}</button>` : ''].filter(Boolean).join('');
+      const labs = I.map(K.ilab), more = labs.length > 3 ? ` <span class="bdg">+${fmtN(labs.length - 3)}</span>` : '';
+      return `<tr class="${n.status === 'void' ? 'ndv' : ''}"><td><b class="mono">${h(n.ref)}</b><div class="ivsub">${D.fmt(n.date)}${(n.prior || []).length ? ` · ${LBL('follow-up', 'لاحق')}` : ''}</div></td><td>${h(NOD.role(n.to))}<div class="ivsub">${h(NOD.party(n.to))}</div></td>
+        <td><div class="ndil" dir="auto"${labs.length > 3 ? TIP.a(LBL(...K.item), labs.join('\n')) : ''}>${labs.slice(0, 3).map(x => `<span>${h(x)}</span>`).join('')}${more}</div></td>
+        <td class="mn">${d === 'inv' ? `<b>${fmtN(sum(o.length ? o : I, x => x.net), 2)}</b><div class="ivsub">${o.length ? LBL('outstanding', 'غير مصروف') : LBL('paid late', 'صُرف متأخراً')} · ${fmtN(Math.max(...I.map(x => x.cal)))} ${LBL('d', 'يوم')}</div>` : `<b>${fmtN(Math.max(...I.map(x => x.cal)))}</b> ${LBL('d', 'يوم')}<div class="ivsub">${fmtN(o.length)} ${LBL(...K.st[0]).toLowerCase()} / ${fmtN(I.length)}</div>`}</td>
+        <td>${fmtN(pr.length)}× ${[...new Set(pr.map(x => (x.lang || 'en').toUpperCase()))].map(x => `<span class="bdg">${x}</span>`).join(' ')}${lp ? `<div class="ivsub">${h(TS(lp.at, 16))} · ${h(lp.by || '')}</div>` : ''}</td>
+        <td>${subTxt(n)}</td><td><span class="bdg ${sc}">${h(sl)}</span>${n.status === 'void' && n.voidR ? `<div class="ivsub">${h(n.voidR)}</div>` : ''}<div class="ndac">${acts}</div></td></tr>`; }).join('');
+    const pageT = { inv: T('invoices'), dc: T('dc'), drw: T('drawings') }[d];
+    v.innerHTML = `<div class="ndb">` + pageHead(`${pageT} · ${LBL('Notices of delay', 'إخطارات التأخير')}`, LBL(`Formal notices to the consultant and the owner of delays in ${K.t[0].toLowerCase()} – prepared from the register, printed in the platform language, exported to Word / PDF, and kept with the evidence of their submission.`, `إخطارات رسمية للاستشاري والمالك بالتأخر في ${K.t[1]} – تُعدّ من السجل، وتُطبع بلغة المنصة، وتُصدَّر Word / PDF، وتُحفظ مع إثبات تقديمها.`),
+      `<button class="btn" data-ndback>${ic(K.icon)}${LBL('Back to the register', 'العودة إلى السجل')}</button><button class="btn" data-ndset${TIP.a(LBL('Notice periods', 'مدد الإخطار'), [LBL('Notice within', 'الإخطار خلال'), `${fmtN(NOD.days(d))} ${LBL('days of the due date', 'يوم من الاستحقاق')}`], [LBL('Follow-up every', 'إخطار لاحق كل'), `${fmtN(NOD.follow(d))} ${LBL('days', 'يوم')}`])}>${ic('gear')}${fmtN(NOD.days(d))} / ${fmtN(NOD.follow(d))} ${LBL('d', 'يوم')}</button>
+       <button class="btn" data-ndxw ${live_.length ? '' : 'disabled'}${TIP.a(LBL('Export all – Word', 'تصدير الكل – Word'), LBL('One Word file with every letter of this page (cancelled letters excluded), each on its own page, in the platform language.', 'ملف Word واحد بكل خطابات هذه الصفحة (عدا الملغاة)، كل خطاب في صفحة مستقلة، بلغة المنصة.'))}>${ic('dl')}${LBL('All – Word', 'الكل – Word')}</button><button class="btn" data-ndxp ${live_.length ? '' : 'disabled'}${TIP.a(LBL('Export all – PDF', 'تصدير الكل – PDF'), LBL('Prints every letter of this page in one go; choose “Save as PDF” in the print window.', 'يطبع كل خطابات هذه الصفحة دفعة واحدة؛ اختر «حفظ كـ PDF» في نافذة الطباعة.'))}>${ic('print')}${LBL('All – PDF', 'الكل – PDF')}</button>`) +
+      (can ? '' : `<div class="notice info">${ic('lock')}<div>${LBL('View only – preparing, printing and recording notices of delay needs the permission “Notices of delay”.', 'للاطلاع فقط – إعداد إخطارات التأخير وطباعتها وتسجيل تقديمها يحتاج صلاحية «إخطارات التأخير».')}</div></div>`) +
+      `<div class="ndfl2">${flow.map(([i, k, val, s, cls, tip], j) => `${j ? `<span class="ndar">${S.lang === 'ar' ? '‹' : '›'}</span>` : ''}<div class="ndst ${cls}"${TIP.a(k, tip)}><span class="i">${i}</span><div><span class="k">${k}</span><b>${val}</b><span class="s">${s}</span></div></div>`).join('')}</div>
+      <div class="ndg"><section class="ndp"><h3>${ic('warn')}${LBL('Action required', 'إجراء مطلوب')}<span class="sp"></span>${can && cur.filter(a => a.x.k !== 'evid').length > 1 ? `<button class="btn sm pri" data-ndall${TIP.a(LBL('One notice for all', 'إخطار واحد للكل'), LBL('Prepares one letter with every delayed record that has no notice or needs a follow-up; untick what is not wanted.', 'يُعدّ خطاباً واحداً بكل السجلات المتأخرة التي ليس لها إخطار أو تحتاج إخطاراً لاحقاً؛ ألغِ تحديد ما لا تريده.'))}>${ic('doc')}${LBL('One notice for all', 'إخطار واحد للكل')}</button>` : ''}</h3>
+        <div class="seg ndsg">${F.map(([k, l, n]) => `<button class="${st.f === k ? 'on' : ''}" data-ndf="${k}">${l} <em>${fmtN(n)}</em></button>`).join('')}</div>
+        <div class="ndl">${shown.map(item).join('') || `<div class="empty">${ic('check')} ${A.length ? LBL('Nothing in this filter.', 'لا شيء في هذا الفلتر.') : LBL('No delay needs a notice now.', 'لا يوجد تأخير يحتاج إلى إخطار الآن.')}</div>`}</div></section>
+      <section class="ndp"><h3>${ic('doc')}${LBL('Notices register', 'سجل الإخطارات')}<span class="sp"></span><input class="in search sm" data-ndq placeholder="${h(LBL('Search ref., record, receipt…', 'بحث بالمرجع أو السجل أو رقم الاستلام…'))}" value="${h(st.q)}"></h3>
+        <div class="seg ndsg">${R.map(([k, l, n]) => `<button class="${st.r === k ? 'on' : ''}" data-ndr="${k}">${l} <em>${fmtN(n)}</em></button>`).join('')}</div>
+        <div class="tw ndw"><table class="t ndt"><colgroup><col style="width:14%"><col style="width:13%"><col style="width:19%"><col style="width:11%"><col style="width:11%"><col style="width:14%"><col></colgroup><thead><tr><th>${LBL('Ref. / date', 'المرجع / التاريخ')}</th><th>${LBL('Addressed to', 'موجه إلى')}</th><th>${LBL(...K.item)}</th><th>${d === 'inv' ? LBL('Amount / delay', 'المبلغ / التأخير') : LBL('Longest delay', 'أطول تأخير')}</th><th>${LBL('Prints', 'الطباعة')}</th><th>${LBL('Submission', 'التقديم')}</th><th>${T('status')}</th></tr></thead><tbody>${rowsH || `<tr><td colspan="7" class="empty">${LBL('No notice yet.', 'لا توجد إخطارات بعد.')}</td></tr>`}</tbody></table></div></section></div></div>`;
+    fitBox(v.querySelector('.ndb'), 420);
+    v.querySelector('[data-ndback]').onclick = () => { S.ui[K.tab] = 'reg'; render(true); };
+    v.querySelector('[data-ndset]').onclick = () => NODV.periods(mgr, d);
+    v.querySelectorAll('[data-ndf]').forEach(b => b.onclick = () => { st.f = b.dataset.ndf; render(true); });
+    v.querySelectorAll('[data-ndr]').forEach(b => b.onclick = () => { st.r = b.dataset.ndr; render(true); });
+    const sq = v.querySelector('[data-ndq]'); sq.oninput = () => { st.q = sq.value; clearTimeout(NODV._t); NODV._t = setTimeout(() => { render(true); const s2 = document.querySelector('[data-ndq]'); if (s2) { s2.focus(); s2.setSelectionRange(s2.value.length, s2.value.length); } }, 250); };
+    v.querySelectorAll('[data-ndnew]').forEach(b => b.onclick = () => NODV.open([b.dataset.ndnew], d));
+    const all = v.querySelector('[data-ndall]'); if (all) all.onclick = () => NODV.open(cur.filter(a => a.x.k !== 'evid').map(a => a.r._id), d);
+    const byId = id => NOD.all(d).find(x => x._id === id);
+    v.querySelectorAll('[data-ndpr]').forEach(b => b.onclick = () => { NOD.print(byId(b.dataset.ndpr)); render(true); });
+    v.querySelectorAll('[data-ndw]').forEach(b => b.onclick = () => { const n = byId(b.dataset.ndw); NOD.wordFile([n], `${n.ref}_${S.lang === 'ar' ? 'AR' : 'EN'}.doc`); touch('notice of delay exported', `${K.page}: ${n.ref} · Word`); });
+    const xw = v.querySelector('[data-ndxw]'); if (xw) xw.onclick = () => { const L_ = live_.slice().reverse(); NOD.wordFile(L_, `${S.db.project.code || S.db.id}_Notices_of_Delay_${d.toUpperCase()}_${todayISO()}_${S.lang === 'ar' ? 'AR' : 'EN'}.doc`); touch('notice of delay exported', `${K.page}: ${fmtN(L_.length)} · Word`); };
+    const xp = v.querySelector('[data-ndxp]'); if (xp) xp.onclick = () => { const L_ = live_.slice().reverse(); NOD.printMany(L_); touch('notice of delay exported', `${K.page}: ${fmtN(L_.length)} · PDF`); };
+    v.querySelectorAll('[data-ndsub]').forEach(b => b.onclick = () => NODV.submit(byId(b.dataset.ndsub)));
+    v.querySelectorAll('[data-ndvoid]').forEach(b => b.onclick = () => NODV.cancel(byId(b.dataset.ndvoid)));
+    v.querySelectorAll('[data-nddel]').forEach(b => b.onclick = () => NODV.del(byId(b.dataset.nddel)));
+  },
+  // notice period and follow-up period (record manager of the page)
+  periods(mgr, d = 'inv') {
+    const K = NOD.D[d];
+    modal({ title: `${LBL('Notice periods', 'مدد الإخطار')} – ${LBL(...K.t)}`, size: 'sm',
+      body: `<div class="tiny muted" style="margin-bottom:10px">${LBL('Set them to the notice terms of the contract. The alarm tells the user to notify within the notice period from the due date, and to send a follow-up notice while the delay continues.', 'اضبطها حسب شروط الإخطار في العقد. ينبّه النظام المستخدم للإخطار خلال مدة الإخطار من تاريخ الاستحقاق، ولإرسال إخطار لاحق ما دام التأخير مستمراً.')}</div>
+        <div class="fgrid"><label class="f"><span class="fll">${LBL('Notice within (days of the due date)', 'الإخطار خلال (يوم من الاستحقاق)')}</span><input class="in num" type="number" min="1" max="365" data-k="d" value="${NOD.days(d)}" ${mgr ? '' : 'disabled'}></label>
+        <label class="f"><span class="fll">${LBL('Follow-up notice every (days)', 'إخطار لاحق كل (يوم)')}</span><input class="in num" type="number" min="1" max="365" data-k="f" value="${NOD.follow(d)}" ${mgr ? '' : 'disabled'}></label></div>${mgr ? '' : `<div class="notice info" style="margin-top:10px">${ic('lock')}<div>${LBL('Changed by the record manager of the page.', 'يغيّرها مدير سجلات الصفحة.')}</div></div>`}`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T(mgr ? 'cancel' : 'close')}</button>${mgr ? `<button class="btn pri" data-sv>${T('save')}</button>` : ''}`,
+      onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; const sv = el.querySelector('[data-sv]');
+        if (sv) sv.onclick = () => { const a = Math.round(N(el.querySelector('[data-k=d]').value)), b = Math.round(N(el.querySelector('[data-k=f]').value)); if (!(a >= 1 && a <= 365 && b >= 1 && b <= 365)) return toast(LBL('Enter 1–365 days.', 'أدخل من 1 إلى 365 يوماً.'), 'bad');
+          const p = clone(S.db.project); if (d === 'inv') Object.assign(p, { nodDays: a, nodFollow: b }); else p.nodP = Object.assign({}, p.nodP || {}, { [d]: { d: a, f: b } });
+          S.db.project = stamp(p); touch('notice period', `${K.page}: ${a} / ${b}`); toast(T('saved'), 'ok'); close(); render(true); }; } });
+  },
+  // new notice: records, addressee, letter data; live preview of the letter; Issue & print
+  open(pre, d = 'inv') {
+    if (!NOD.can()) return; const K = NOD.D[d], d0 = NOD.defaults(d), today = todayISO(), seq = NOD.nextSeq(d);
+    const st = Object.assign({ date: today, ref: NOD.ref(seq, d), q: '' }, d0); let sel = new Set(pre || NOD.now(d).filter(a => a.x.k !== 'evid').map(a => a.r._id));
+    const fld = (k, en, ar, ph, tip) => `<label class="f"><span class="fll"${tip ? TIP.a(LBL(en, ar), tip) : ''}>${LBL(en, ar)}</span><input class="in" data-k="${k}" value="${h(st[k] || '')}" placeholder="${h(ph || '')}"></label>`;
+    const body = `<div class="ndf"><div class="ndfl">
+      <h4>${LBL(`${K.item[0]} in the letter`, `${K.item[1]} في الخطاب`)} <span class="tiny muted" data-cnt></span><span class="sp"></span><input class="in sm" data-cq placeholder="${h(LBL('Filter…', 'تصفية…'))}" style="width:130px"><button class="lnk" data-ca>${LBL('All', 'الكل')}</button><button class="lnk" data-cn>${LBL('None', 'لا شيء')}</button></h4><div class="ndck" data-ck></div>
+      <h4>${LBL('Letter', 'الخطاب')}</h4>
+      <div class="fgrid"><label class="f"><span class="fll">${LBL('Addressed to', 'موجه إلى')}</span><select class="in" data-k="to"><option value="cons">${h(NOD.party('cons'))} — ${LBL('Consultant', 'الاستشاري')}</option><option value="own">${h(NOD.party('own'))} — ${LBL('Owner', 'المالك')}</option></select></label>
+        <label class="f"><span class="fll">${LBL('Letter date', 'تاريخ الخطاب')}</span><input class="in" type="date" data-k="date" value="${st.date}" max="${today}"></label>
+        ${fld('ref', 'Reference no.', 'رقم المرجع', '', LBL('Next number of this kind of notice; change it to the document-control number if the project uses one.', 'الرقم التالي لهذا النوع من الإخطارات؛ يمكن تغييره لرقم التحكم بالوثائق إن وُجد.'))}${fld('attn', 'Attention (optional)', 'عناية (اختياري)', '')}
+        ${fld('cref', 'Contract reference (optional)', 'مرجع العقد (اختياري)', LBL('e.g. Contract No. …', 'مثال: عقد رقم …'))}${fld('clause', 'Contract clause (optional)', 'بند العقد (اختياري)', LBL('e.g. Sub-Clause 8.4', 'مثال: البند 8.4'), LBL('The notice / delay clause of the Conditions of Contract quoted in the letter.', 'بند الإخطار / التأخير في شروط العقد المذكور في الخطاب.'))}
+        ${fld('pe', 'Planning Engineer', 'مهندس التخطيط', '')}${fld('pm', 'Project Manager', 'مدير المشروع', '')}
+        <label class="f" style="grid-column:1/-1"><span class="fll">${LBL('Enclosures (optional)', 'المرفقات (اختياري)')}</span><input class="in" data-k="encl" value="${h(st.encl || '')}" placeholder="${h(LBL('e.g. Copies of the transmittals', 'مثال: صور خطابات الإرسال'))}"></label></div>
+      <div class="notice info ndlang">${ic('globe')}<div>${LBL('Letter language: <b>English</b> – the platform language at the time of printing. To print it in Arabic, switch the platform language and print it again from the register (or export it to Word).', 'لغة الخطاب: <b>العربية</b> – لغة المنصة وقت الطباعة. لطباعته بالإنجليزية غيّر لغة المنصة واطبعه من السجل (أو صدّره إلى Word).')}</div></div>
+      </div><div class="ndfr"><div class="ndpv"><iframe data-pv title="preview"></iframe></div></div></div>`;
+    modal({ title: `${LBL('New notice of delay', 'إخطار تأخير جديد')} – ${LBL(...K.t)}`, size: 'lg ndm', body,
+      foot: `<span class="tiny muted" data-msg></span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-go>${ic('print')}${LBL('Issue & print', 'إصدار وطباعة')}</button>`,
+      onMount: (el, close) => {
+        const ck = el.querySelector('[data-ck]'), pv = el.querySelector('[data-pv]'); el.querySelector('[data-k=to]').value = st.to;
+        const cands = () => NOD.delayed(st.date, d).sort((a, b) => (NOD.late(a, st.date, d).open ? 0 : 1) - (NOD.late(b, st.date, d).open ? 0 : 1) || K.sort(a, b));
+        const drawCk = () => { const C = cands(); sel = new Set([...sel].filter(id => C.some(r => r._id === id))); const q = st.q.toLowerCase();
+          ck.innerHTML = C.filter(r => !q || `${K.label(r)} ${K.desc(r)}`.toLowerCase().includes(q)).map(r => { const l = NOD.late(r, st.date, d), pr = NOD.of(r._id, d).filter(n => n.date <= st.date);
+            return `<label class="ndc ${sel.has(r._id) ? 'on' : ''}"><input type="checkbox" data-iv="${h(r._id)}" ${sel.has(r._id) ? 'checked' : ''}><span class="a"><b dir="auto">${h(K.label(r))}</b><span class="tiny muted">${LBL('due', 'الاستحقاق')} ${D.fmt(l.due)} · ${l.open ? `<span class="bad">${LBL(...K.st[0])}</span>` : `${LBL(...K.st[2])} ${D.fmt(l.paid)}`} · ${fmtN(l.cal)} ${LBL('d', 'يوم')}${pr.length ? ` · ${LBL('notified', 'أُخطر')} ${pr.map(n => n.ref).join(', ')}` : ''}</span>${K.desc(r) ? `<span class="tiny muted ndcd" dir="auto">${h(K.desc(r))}</span>` : ''}</span></label>`; }).join('') || `<div class="empty">${LBL('Nothing delayed on this date.', 'لا يوجد تأخير في هذا التاريخ.')}</div>`;
+          el.querySelector('[data-cnt]').textContent = `${fmtN(sel.size)} / ${fmtN(C.length)}`;
+          ck.querySelectorAll('[data-iv]').forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.iv) : sel.delete(c.dataset.iv); c.closest('.ndc').classList.toggle('on', c.checked); el.querySelector('[data-cnt]').textContent = `${fmtN(sel.size)} / ${fmtN(C.length)}`; prev(); }); };
+        const rec = () => { const C = cands().filter(r => sel.has(r._id)); return Object.assign({}, st, { _id: 'preview', dom: d, seq, inv: C.map(r => NOD.snap(r, st.date, d)), prior: NOD.prior(C.map(r => r._id), st.date, null, d), wd: INV.wdays(), status: 'issued' }); };
+        const errs = () => { const e = []; if (!sel.size) e.push(LBL('Tick at least one record.', 'حدد سجلاً واحداً على الأقل.')); if (!st.date || st.date > today) e.push(LBL('The letter date cannot be after today.', 'لا يمكن أن يكون تاريخ الخطاب بعد اليوم.'));
+          if (!String(st.ref || '').trim()) e.push(LBL('Enter the reference no.', 'أدخل رقم المرجع.')); else if (live(S.db.nods || []).some(n => n.ref.trim().toLowerCase() === st.ref.trim().toLowerCase())) e.push(LBL(`Reference ${st.ref} is already used.`, `المرجع ${st.ref} مستخدم من قبل.`)); return e; };
+        const prev = () => { const e = errs(); el.querySelector('[data-msg]').textContent = e[0] || ''; el.querySelector('[data-go]').disabled = !!e.length; const r = rec(); pv.onload = () => { try { pv.style.height = pv.contentDocument.documentElement.scrollHeight + 'px'; } catch (x) { } }; pv.srcdoc = r.inv.length ? NOD.html(r) : `<p style="font:13px sans-serif;color:#7B8698;padding:30px;text-align:center">${LBL('Tick the records to see the letter.', 'حدد السجلات لعرض الخطاب.')}</p>`; };
+        el.querySelectorAll('[data-k]').forEach(i => { const f = () => { st[i.dataset.k] = i.value; if (i.dataset.k === 'date') drawCk(); prev(); }; i.oninput = f; i.onchange = f; });
+        el.querySelector('[data-cq]').oninput = e => { st.q = e.target.value; drawCk(); };
+        el.querySelector('[data-ca]').onclick = () => { cands().filter(r => !st.q || `${K.label(r)} ${K.desc(r)}`.toLowerCase().includes(st.q.toLowerCase())).forEach(r => sel.add(r._id)); drawCk(); prev(); };
+        el.querySelector('[data-cn]').onclick = () => { sel.clear(); drawCk(); prev(); };
+        drawCk(); prev();
+        el.querySelector('[data-c]').onclick = close;
+        el.querySelector('[data-go]').onclick = () => {
+          const e = errs(); if (e.length) return toast(e[0], 'bad'); const r = rec(); delete r.q; ['ref', 'attn', 'cref', 'clause', 'pm', 'pe', 'encl'].forEach(k => r[k] = String(r[k] || '').trim());
+          r._id = 'nd_' + uid(); r.status = 'issued'; r.prints = []; S.db.nods = S.db.nods || []; S.db.nods.push(stamp(r));
+          touch('notice of delay issued', `${K.page}: ${r.ref} · ${r.inv.map(x => x.no || x.ref).slice(0, 12).join(', ')}${r.inv.length > 12 ? ' …' : ''}`); close(); NOD.print(r); toast(LBL(`${r.ref} issued – record its submission when it is delivered.`, `صدر ${r.ref} – سجّل تقديمه عند تسليمه.`), 'ok'); S.ui[K.tab] = 'nod'; render(true);
+        };
+      } });
+  }
+});
 
 /* ---------- LISTS & SETTINGS (rebuilt 18-Nov-2026, decision 93) ----------
    Side navigation by group (lists of the pages · P6 schedule · settings) with counts; every list row used by the records of the
@@ -7076,7 +7236,7 @@ const PERM_AREAS = [
   { k: 'dc', en: 'Document control – add documents, record replies and copy links', ar: 'التحكم بالوثائق – إضافة المستندات وتسجيل الردود وروابط النسخ', g: 2 },
   { k: 'drawings', en: 'Drawings – register, submissions, reviews and targets', ar: 'المخططات – السجل والتقديمات والمراجعات والمستهدفات', g: 2 },
   { k: 'invoices', en: 'Invoices – new invoices and their approval / payment steps', ar: 'المستخلصات – المستخلصات الجديدة وخطوات اعتمادها وصرفها', g: 2 },
-  { k: 'nod', en: 'Notices of delay – prepare, print and record the submission of notices of delay in invoice payments to the consultant / owner', ar: 'إخطارات التأخير – إعداد وطباعة وتسجيل تقديم إخطارات التأخر في صرف المستخلصات للاستشاري / المالك', g: 2 },
+  { k: 'nod', en: 'Notices of delay – prepare, print, export and record the submission of notices of delay to the consultant / owner (invoice payments, replies to submittals, drawing reviews)', ar: 'إخطارات التأخير – إعداد وطباعة وتصدير وتسجيل تقديم إخطارات التأخير للاستشاري / المالك (صرف المستخلصات، الرد على المستندات، مراجعة المخططات)', g: 2 },
   { k: 'cdocs', en: 'Contract documents – view the contract, BOQ and the other contract documents (links) on Document Control', ar: 'المستندات التعاقدية – الاطلاع على العقد والمقايسة وباقي المستندات التعاقدية (روابط) في التحكم بالوثائق', g: 2 },
   { k: 'rm_progress', en: 'Manage records – Progress Updates: change the actual dates carried from earlier cut-offs (✎)', ar: 'إدارة السجلات – تحديث نسب الإنجاز: تعديل التواريخ الفعلية المرحّلة من قطوعات سابقة (✎)', g: 4 },
   { k: 'rm_manpower', en: 'Manage records – Manpower & Equipment: edit / delete any record or date, work hours / day', ar: 'إدارة السجلات – العمالة والمعدات: تعديل / حذف أي سجل أو تاريخ، ساعات العمل / اليوم', g: 4 },
@@ -7284,7 +7444,7 @@ function rolePinsDialog() {
 }
 
 /* ---------- Activity log (platform manager only): the last 50 changes, who made them, and a Go button to the place ---------- */
-const AL_ACT = { 'notice of delay issued': ['Notice of delay issued', 'إصدار إخطار تأخير'], 'notice of delay printed': ['Notice of delay printed', 'طباعة إخطار تأخير'], 'notice of delay submitted': ['Notice of delay submitted', 'تسجيل تقديم إخطار تأخير'], 'notice of delay submission edited': ['Notice submission edited', 'تعديل تقديم إخطار'], 'notice of delay cancelled': ['Notice of delay cancelled', 'إلغاء إخطار تأخير'], 'notice of delay deleted': ['Notice of delay deleted', 'حذف إخطار تأخير'], 'notice period': ['Notice periods', 'مدد الإخطار'],
+const AL_ACT = { 'notice of delay exported': ['Notices of delay exported', 'تصدير إخطارات التأخير'], 'notice of delay issued': ['Notice of delay issued', 'إصدار إخطار تأخير'], 'notice of delay printed': ['Notice of delay printed', 'طباعة إخطار تأخير'], 'notice of delay submitted': ['Notice of delay submitted', 'تسجيل تقديم إخطار تأخير'], 'notice of delay submission edited': ['Notice submission edited', 'تعديل تقديم إخطار'], 'notice of delay cancelled': ['Notice of delay cancelled', 'إلغاء إخطار تأخير'], 'notice of delay deleted': ['Notice of delay deleted', 'حذف إخطار تأخير'], 'notice period': ['Notice periods', 'مدد الإخطار'],
   'user added': ['User added', 'إضافة مستخدم'], 'user edited': ['User edited', 'تعديل مستخدم'], 'user deleted': ['User deleted', 'حذف مستخدم'], 'PIN changed': ['PIN changed', 'تغيير الرمز'], 'PINs changed': ['Access PINs changed', 'تغيير رموز الدخول'],
   'open cut-off': ['Cut-off opened', 'فتح تاريخ قطع'], 'close cut-off': ['Cut-off closed', 'إغلاق تاريخ قطع'], 'edit cut-off': ['Cut-off edited', 'تعديل تاريخ القطع'], 'reopen cut-off': ['Cut-off reopened', 'إعادة فتح تاريخ القطع'], 'import XER': ['Update XER loaded', 'تحميل XER التحديث'], 'import baseline XER': ['Baseline XER loaded', 'تحميل XER الأساسي'], 'P6 export': ['P6 file generated', 'إنشاء ملف P6'],
   'update history scanned': ['XER folder read', 'قراءة فولدر XER'], 'report source': ['Report source linked', 'ربط مصدر التقرير'], '4D model imported': ['4D model imported', 'استيراد موديل 4D'], '4D model removed': ['4D model removed', 'إزالة موديل 4D'], 'opening image': ['Cover image', 'صورة الغلاف'], 'opening image removed': ['Cover image removed', 'إزالة صورة الغلاف'],
@@ -7849,6 +8009,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
   const rgView = (cfg, rows) => { const st = S.ui[cfg.key + 'L'] || {}; const byId = new Map(rows.map(r => [r._id, r])); return st.view ? st.view.map(id => byId.get(id)).filter(Boolean) : rows.slice().sort((a, b) => String(cfg.date(b)).localeCompare(String(cfg.date(a)))); };
   const rgReplyTxt = (d, code, ref, link) => [D.fmt(d), code ? listVal('reviewCodes', code) : '', ref || '', safeUrl(link) ? `<a href="${esc(safeUrl(link))}">${LBL('copy', 'نسخة')}</a>` : ''].filter(Boolean).join(' · ');
   R.dc = () => {
+    if (S.ui.dcTab === 'nod') return R.nods('dc');
     const rows = RG.rows(DC_CFG), s = dcStats2(rows), L = rgView(DC_CFG, rows);
     const types = [...new Set(rows.map(r => r.docType).filter(Boolean))].map(t => ({ t, s: dcStats2(rows.filter(r => r.docType === t)) })).sort((a, b) => b.s.tot - a.s.tot);
     const K = [['tot', LBL('Total', 'الإجمالي')], ['out', LBL('Out', 'صادر')], ['inc', LBL('In', 'وارد')], ['l7', LBL('Last 7 days', 'آخر 7 أيام')], ['aw', LBL('Awaiting', 'بانتظار الرد')], ['od', LBL('Overdue', 'متأخر')], ['rep', LBL('Replied', 'تم الرد')], ['avgRep', LBL('Avg. days', 'متوسط الأيام')], ['A', 'A'], ['B', 'B'], ['C', 'C'], ['Dd', 'D'], ['link', LBL('Linked', 'مربوط')]];
@@ -7857,7 +8018,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
     return doc(T('dc'), LBL('Document control status', 'موقف التحكم بالوثائق'), rgNote(DC_CFG) + rgKp(dcCards(s)) + sec(LBL('Status by document type', 'الموقف حسب نوع المستند'), sumT, types.length) + sec(LBL('Document register', 'سجل المستندات'), reg, L.length), 'landscape');
   };
   R.invoices = () => {   // follows the page filters; cards = the financial status of the whole project (as on the page)
-    if (S.ui.ivTab === 'nod') return R.nods();
+    if (S.ui.ivTab === 'nod') return R.nods('inv');
     const o = INV.fin(), rows = RG.rows(IV_CFG), L = (() => { const st = S.ui.ivFL || {}; const byId = new Map(rows.map(r => [r._id, r])); return st.view ? st.view.map(id => byId.get(id)).filter(Boolean) : rows.slice().sort((a, b) => N(a.no) - N(b.no)); })();
     const F = MOD.invoices.F, m = x => fmtN(x, 2), dd = x => x ? D.fmt(x) : '—';
     const cards = `<div class="kp" style="grid-template-columns:repeat(5,1fr)">${ivCards(o).map(([k, v, sub, c]) => `<div><span>${esc(k)}</span><b class="${c === 'iv-ev' ? '' : c || ''}">${v}</b>${sub ? `<i>${esc(sub)}</i>` : ''}</div>`).join('')}</div>`;
@@ -7871,6 +8032,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
     return doc(T('invoices'), LBL('Invoices & payments status', 'موقف المستخلصات والمدفوعات'), rgNote(IV_CFG) + cards + pos + sec(LBL('Invoices register', 'سجل المستخلصات'), reg, L.length), 'landscape');
   };
   R.drawings = () => {
+    if (S.ui.drwTab === 'nod') return R.nods('drw');
     const rows = RG.rows(DW_CFG), s = dwStats(rows), L = rgView(DW_CFG, rows);
     const grp = {}; rows.forEach(r => { const k = `${r.category}|${r.zone}`; const o = grp[k] = grp[k] || { cat: r.category, zone: r.zone, rows: [] }; o.rows.push(r); });
     const G = Object.values(grp).map(o => Object.assign(o, { s: dwStats(o.rows) })).sort((a, b) => String(a.cat).localeCompare(String(b.cat)) || String(listVal('zones', a.zone)).localeCompare(String(listVal('zones', b.zone))));
@@ -7979,13 +8141,14 @@ tfoot td{background:#E8EEF6;font-weight:700}
   R.users = () => { const us = usersLive().sort((a, b) => a.name.localeCompare(b.name));
     return doc(T('users'), LBL('Permissions of every user', 'صلاحيات كل مستخدم'), table([{ h: T('u_name'), v: u => `<b>${esc(u.name)}</b><br><span class="note">${esc(u.title || '')}</span>` }, { h: T('status'), v: u => u.active === false ? esc(T('u_inactive')) : esc(T('u_active')) }, ...PERM_GROUPS().map(([g, gl]) => ({ h: esc(gl), cls: 'w', v: u => esc(PERM_AREAS.filter(p => p.g === g && (u.perms || []).includes(p.k)).map(p => LBL(...PERM_SHORT[p.k])).join(' · ')) }))], us), 'landscape'); };
   R.database = R.sources;
-  R.nods = () => {   // Invoices › Notices of delay: action required + the notices register
-    const A = NOD.alerts(), L = NOD.all().slice().sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.seq || 0) - (b.seq || 0));
-    const al = table([{ h: LBL('Invoice', 'المستخلص'), cls: 'w', v: a => esc(INV.label(a.r)) }, { h: LBL('Payment due', 'استحقاق الدفع'), cls: 'nw', v: a => D.fmt(a.x.l.due) }, { h: LBL('Paid on', 'تاريخ الصرف'), cls: 'nw', v: a => a.x.l.paid ? D.fmt(a.x.l.paid) : esc(LBL('Not paid', 'لم يُصرف')) }, { h: LBL('Delay (cal. / work. d)', 'التأخير (تقويمي / عمل)'), n: 1, v: a => `${fmtN(a.x.l.cal)} / ${fmtN(a.x.l.work)}` }, { h: LBL('Net amount', 'صافي المستخلص'), n: 1, v: a => fmtN(MOD.invoices.F.net.calc(a.r), 2) }, { h: LBL('Action required', 'الإجراء المطلوب'), cls: 'w', v: a => `<span class="bdg ${a.x.sev}">${esc(NODV.need(a.x))}</span>` }], A);
-    const reg = table([{ h: LBL('Ref.', 'المرجع'), cls: 'nw', v: n => `<b>${esc(n.ref)}</b>` }, { h: T('date'), cls: 'nw', v: n => D.fmt(n.date) }, { h: LBL('Addressed to', 'موجه إلى'), v: n => esc(NOD.party(n.to)) }, { h: LBL('Invoices', 'المستخلصات'), cls: 'w', v: n => (n.inv || []).map(x => esc(INV.label({ type: x.type, no: x.no }))).join('<br>') },
-      { h: LBL('Net amount', 'صافي المبلغ'), n: 1, v: n => fmtN(sum(n.inv || [], x => x.net), 2) }, { h: LBL('Max delay (d)', 'أطول تأخير (يوم)'), n: 1, v: n => fmtN(Math.max(0, ...(n.inv || []).map(x => x.cal))) }, { h: LBL('Printed', 'الطباعة'), v: n => `${fmtN((n.prints || []).length)}× ${esc([...new Set((n.prints || []).map(x => (x.lang || 'en').toUpperCase()))].join(' / '))}` },
+  R.nods = (d = 'inv') => {   // <page> › Notices of delay: action required + the notices register (invoices / document control / drawings)
+    const K = NOD.D[d], A = NOD.alerts(d), L = NOD.all(d).slice().sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.seq || 0) - (b.seq || 0));
+    const al = table([{ h: LBL(...K.item), cls: 'w', v: a => `<b>${esc(K.label(a.r))}</b>${K.desc(a.r) && d !== 'inv' ? `<br><small>${esc(K.desc(a.r))}</small>` : ''}` }, { h: LBL('Due', 'الاستحقاق'), cls: 'nw', v: a => D.fmt(a.x.l.due) }, { h: LBL(...K.st[2]), cls: 'nw', v: a => a.x.l.paid ? D.fmt(a.x.l.paid) : esc(LBL(...K.st[0])) }, { h: LBL('Delay (cal. / work. d)', 'التأخير (تقويمي / عمل)'), n: 1, v: a => `${fmtN(a.x.l.cal)} / ${fmtN(a.x.l.work)}` },
+      ...(d === 'inv' ? [{ h: LBL('Net amount', 'صافي المستخلص'), n: 1, v: a => fmtN(MOD.invoices.F.net.calc(a.r), 2) }] : []), { h: LBL('Action required', 'الإجراء المطلوب'), cls: 'w', v: a => `<span class="bdg ${a.x.sev}">${esc(NODV.need(a.x, d))}</span>` }], A);
+    const reg = table([{ h: LBL('Ref.', 'المرجع'), cls: 'nw', v: n => `<b>${esc(n.ref)}</b>` }, { h: T('date'), cls: 'nw', v: n => D.fmt(n.date) }, { h: LBL('Addressed to', 'موجه إلى'), v: n => esc(NOD.party(n.to)) }, { h: LBL(...K.item), cls: 'w', v: n => { const I = (n.inv || []).map(K.ilab); return esc(I.slice(0, 8).join(' · ')) + (I.length > 8 ? ` … (+${fmtN(I.length - 8)})` : ''); } },
+      ...(d === 'inv' ? [{ h: LBL('Net amount', 'صافي المبلغ'), n: 1, v: n => fmtN(sum(n.inv || [], x => x.net), 2) }] : []), { h: LBL('Max delay (d)', 'أطول تأخير (يوم)'), n: 1, v: n => fmtN(Math.max(0, ...(n.inv || []).map(x => x.cal))) }, { h: LBL('Printed', 'الطباعة'), v: n => `${fmtN((n.prints || []).length)}× ${esc([...new Set((n.prints || []).map(x => (x.lang || 'en').toUpperCase()))].join(' / '))}` },
       { h: LBL('Submission', 'التقديم'), cls: 'w', v: n => n.sub ? `${D.fmt(n.sub.date)} · ${esc(NOD.METHODS[n.sub.method] ? LBL(...NOD.METHODS[n.sub.method]) : n.sub.method || '')}${n.sub.ref ? ` · ${esc(n.sub.ref)}` : ''}${n.sub.link ? `<br><span class="mono">${esc(n.sub.link)}</span>` : ''}` : '—' }, { h: T('status'), v: n => { const [l, c] = NOD.stLbl(n); return `<span class="bdg ${c}">${esc(l)}</span>${n.voidR ? `<br><small>${esc(n.voidR)}</small>` : ''}`; } }], L);
-    return doc(LBL('Notices of delay – invoice payments', 'إخطارات التأخير – صرف المستخلصات'), `${LBL('Notice within', 'الإخطار خلال')} ${NOD.days()} ${LBL('d of the due date · follow-up every', 'يوم من الاستحقاق · إخطار لاحق كل')} ${NOD.follow()} ${LBL('d', 'يوم')}`, sec(LBL('Action required', 'إجراء مطلوب'), al, A.length) + sec(LBL('Notices register', 'سجل الإخطارات'), reg, L.length), 'landscape');
+    return doc(`${LBL('Notices of delay', 'إخطارات التأخير')} – ${LBL(...K.t)}`, `${LBL('Notice within', 'الإخطار خلال')} ${NOD.days(d)} ${LBL('d of the due date · follow-up every', 'يوم من الاستحقاق · إخطار لاحق كل')} ${NOD.follow(d)} ${LBL('d', 'يوم')}`, sec(LBL('Action required', 'إجراء مطلوب'), al, A.length) + sec(LBL('Notices register', 'سجل الإخطارات'), reg, L.length), 'landscape');
   };
   function build(page) { page = PAGE_ALIAS[page] || page; return (R[page] || R.home)(); }
   function print(page) {

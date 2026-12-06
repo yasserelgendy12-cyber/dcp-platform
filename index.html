@@ -1949,6 +1949,19 @@ table.v2t.nl .v2-lt{display:none}
 .v2-gr{display:grid;grid-template-columns:30px 1fr;align-items:stretch;gap:3px}.v2-gr>span{font-size:9.5px;font-weight:700;color:#5B6B7A;display:flex;align-items:center;justify-content:center;background:#F6F8FA;border-radius:3px}
 .v2-gr.sub>span{background:#F3EEE3;color:#6B5420}
 .v2-gc{border-radius:4px;min-height:20px;font-size:11px}.v2-gc .v2-in{gap:6px;padding:0 4px}.v2-gc .v2-in em{display:none}
+/* compact bars (review 06-Dec): more height for the dates */
+.xs.v2{gap:3px;padding-top:3px}
+.v2-ctl{padding:2px 6px;border-radius:7px}.v2-ctl .v2-cr{gap:8px;row-gap:3px}
+.v2-ctl .v2-gl{font-size:7.6px}.v2-ctl .v2-e{padding:1px 6px;font-size:9.6px}.v2-ctl .v2-e b{font-size:10px}
+.v2-ctl .v2-pd{padding:2px 3px 2px 8px;gap:6px}html[dir=rtl] .v2-ctl .v2-pd{padding:2px 8px 2px 3px}.v2-ctl .v2-pd .v2-gl{font-size:8.4px}.v2-ctl .v2-pd .v2-seg>button{font-size:10.2px;padding:2px 9px}
+.v2-ctl .v2-seg>button{font-size:9.4px;padding:1px 6px}.v2-ctl .v2-sw{font-size:8.8px;padding:1px 6px 1px 3px}.v2-ctl .v2-to{font-size:8.6px}.v2-ctl .v2-to input{font-size:9.4px;padding:0}
+.v2-ctl .v2-btn{font-size:9.4px;padding:1px 7px}.v2-ctl .v2-btn svg{width:11px;height:11px}
+.v2-top{gap:6px}.v2-inf{gap:4px}.v2-inf>div{padding:1px 8px;border-radius:6px;gap:5px}.v2-inf span{font-size:8.6px}.v2-inf b{font-size:11.5px}.v2-inf em{font-size:8.6px}
+.v2-lg{gap:4px}.v2-sb{padding:1px 8px;border-radius:6px;gap:5px}.v2-sb span{font-size:9px}.v2-sb b{font-size:12px}.v2-sb b small{font-size:9px}.v2-sb em{font-size:8.6px}.v2-sb i{width:9px;height:9px;flex-basis:9px}
+.v2-cc{padding:3px 5px}
+.v2-clr{border-color:#C9D3DA;color:#2F3D4A}.v2-clr:not(:disabled){border-color:#E8A33D;background:#FFF6E8;color:#8A5A00}
+table.v2t th.v2-b{padding:4px 3px 5px;vertical-align:middle}
+.v2-gh{padding:6px 8px}
 .rpp .v2-grid{gap:6px}.rpp .v2-gcs{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:5px}.rpp .v2-gc{min-height:14px;font-size:9px}
 
 /* ===== platform users & project filter (01-Dec-2026, decision 133) ===== */
@@ -13998,7 +14011,8 @@ RP.P.playout = (el, pg) => {
       cfg ? mi('data-vlec', 'list', LBL('Elements & source', 'العناصر ومصدر المخطط'), LBL('P6 activity codes / WBS, cycle part of each element', 'أكواد أنشطة P6 / WBS، وجزء كل عنصر من الدورة')) : '',
       !fsx && rpCan('rprint') ? '<hr>' + mi('data-vlpa', 'plus', LBL('Add this view to the print set', 'إضافة هذا العرض إلى مجموعة الطباعة'), LBL('Filters, element, dates, look-ahead', 'الفلاتر، العنصر، التواريخ، الأعمال القادمة')) + mi('data-vlps', 'print', `${LBL('Print set', 'طباعة المجموعة')} (${nSet})`, LBL('One A4 sheet per view, in one PDF', 'ورقة A4 لكل عرض، في ملف PDF واحد'), false, !nSet) : ''].join('');
     return `<div class="v2-tm"><button class="v2-btn v2-tmb" data-vltm aria-haspopup="menu" aria-expanded="false">${ic('gear')}<span>${LBL('Tools', 'أدوات')}</span>${nSet && !fsx ? `<b class="v2-tmn" dir="ltr">${nSet}</b>` : ''}</button><div class="v2-tmp" role="menu" hidden>${it}</div></div>`; };
-  const ctl = prt ? '' : `<div class="v2-ctl"><div class="v2-cr">${elC}${bsC}${laC}<span class="sp"></span>${tmH(false)}<button class="v2-btn v2-fsb" data-vlfs title="${LBL('Full screen – the layout and its filters on the whole screen (Esc to leave)', 'ملء الشاشة – المخطط وفلاتره على كامل الشاشة (Esc للخروج)')}">${FSI}<span>${LBL('Full screen', 'ملء الشاشة')}</span></button></div></div>`;
+  const hasSel = !!ui.foc || (ui.fx && ui.fx !== 'all') || lao, clrB = `<button class="v2-btn v2-clr" data-vlclr ${hasSel ? '' : 'disabled'} title="${LBL('Clear the selection: building / phase in focus, colour shown alone, look-ahead dates only', 'إلغاء التحديد: المبنى / المرحلة المحددة، اللون المعروض وحده، تواريخ القادمة فقط')}">${ic('x')}<span>${LBL('Clear selection', 'إلغاء التحديد')}</span></button>`;
+  const ctl = prt ? '' : `<div class="v2-ctl"><div class="v2-cr">${elC}${bsC}${laC}<span class="sp"></span>${clrB}${tmH(false)}<button class="v2-btn v2-fsb" data-vlfs title="${LBL('Full screen – the layout and its filters on the whole screen (Esc to leave)', 'ملء الشاشة – المخطط وفلاتره على كامل الشاشة (Esc للخروج)')}">${FSI}<span>${LBL('Full screen', 'ملء الشاشة')}</span></button></div></div>`;
   /* status strip (decision 152): the legend IS the key figures – four tiles with their counts (click = show only these floors); data date and last floor beside */
   const stT = (k, v, sub) => `<button class="v2-sb s-${k}${ui.fx === k ? ' on' : ''}" data-vlfx="${k}" title="${LBL('Show only these floors (click again: all)', 'عرض هذه الأدوار فقط (اضغط مرة أخرى: الكل)')}"><i></i><span>${stN[k]}</span><b dir="ltr">${v}</b>${sub ? `<em>${sub}</em>` : ''}</button>`;
   const lg = `<div class="v2-lg" data-v="lg" data-vl="${h(LBL('Legend', 'مفتاح الألوان'))}">${[stT('done', `${fmtN(nDone)}<small>/${fmtN(all.length)}</small>`, fmtPct(all.length ? nDone / all.length : 0, 1)), ...(laOn ? [stT('la', fmtN(nLa), `→ <bdi dir="ltr">${D_fmt(we)}</bdi>`)] : []), stT('od', fmtN(nOd), nOd ? `${LBL('up to', 'حتى')} ${fmtN(maxLate)} ${d_}` : LBL('none', 'لا يوجد')), stT('fu', fmtN(nFu), '')].join('')}</div>`;
@@ -14016,7 +14030,7 @@ RP.P.playout = (el, pg) => {
   const pI = p => L.PH.indexOf(p), hA = (ci, zi) => `${ci != null && ci >= 0 ? ` data-c="${ci}"` : ''}${zi != null ? ` data-z="${zi}"` : ''}`;   // column / phase of a cell (hover shading)
   const lvT = c => c.lv === 'UR' ? LBL('Upper roof', 'سطح علوي') : c.rf ? LBL('Roof', 'السطح') : /^L/.test(c.lv) ? 'L' + vlLvTxt(c.lv) : vlLvTxt(c.lv);
   const cCls = c => `v2-c s-${c.s}${c.rf ? ' rf' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}`;
-  const cIn = c => `<div class="v2-in"><em>${lvT(c)}</em><span dir="ltr">${lao && (c.s === 'fu' || c.s === 'od') ? '' : c.d ? D.fmt(c.d) : '—'}</span>${c.s === 'od' && c.late ? `<b class="v2-lt" dir="ltr">+${fmtN(c.late)}${d_}</b>` : ''}${!c.done && c.started && cols.length <= 8 ? `<small dir="ltr">${fmtN(c.pct, 0)}%</small>` : ''}</div>${!c.done && c.started ? `<i class="v2-pg" style="width:${Math.max(4, Math.min(100, c.pct)).toFixed(0)}%"></i>` : ''}`;   // delayed floors show their days late (decision 152)
+  const cIn = c => `<div class="v2-in"><em>${lvT(c)}</em><span dir="ltr">${lao && (c.s === 'fu' || c.s === 'od') ? '' : c.d ? D.fmt(c.d) : '—'}</span>${c.s === 'od' && c.late ? `<b class="v2-lt" dir="ltr">+${fmtN(c.late)}${d_}</b>` : ''}</div>`;   // delayed floors show their days late; the progress % of a started floor is in its bookmark only (decision 152)
   const td = (c, x, span, ci, zi) => { if (!c) return `<td class="v2-x${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)}></td>`;
     return `<td class="${cCls(c)}${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)} data-vlq="${h(c.k)}" data-tp="${tip(c)}">${cIn(c)}</td>`; };
   const cols = L.cols, zE = (x, i) => i > 0 && cols[i - 1].p !== x.p ? ' zs' : '';
@@ -14029,7 +14043,7 @@ RP.P.playout = (el, pg) => {
     const p = t ? d / t : 0; return { d, t, p, cur, top, fl: x.b ? top : LBL('below GF', 'تحت الأرض'), txt: `${cur}${top ? ' / ' + top : ''} · ${Math.round(p * 100)}%` }; };
   const bTip = (x, m, k) => rpTip(x.b ? `${x.b.name} · ${x.p.name}` : x.p.name, [[LBL('Floors', 'الأدوار'), m.fl], [LBL('Current floor (done)', 'الدور الحالي (منفذ)'), m.cur], [`${vlElName(L.el)} ${LBL('done', 'منفذة')}`, `${m.d} / ${m.t} · ${Math.round(m.p * 100)}%`], [LBL('Days per floor', 'أيام الدور'), L.days[k] ? `${L.days[k]} ${d_}` : '—'], [LBL('Click', 'اضغط'), LBL('focus on it / back to all', 'التركيز عليه / رجوع للكل')]]);
   const head2 = cols.map((x, i) => { const m = bSum(x), nm = x.b ? x.b.name : x.p.name, k = x.b ? x.b.k : x.p.z;   // full names of the Global activity codes (decision 152)
-    return `<th class="v2-b${fc(x)}${zE(x, i)}${foc === k ? ' on' : ''}"${hA(i, pI(x.p))} style="--pc:${x.p.col}" data-vlf="${h(k)}" data-tp="${bTip(x, m, k)}"><b>${h(nm)}</b><span dir="ltr">${h(m.txt)}</span><i class="v2-bp"><i style="width:${(m.p * 100).toFixed(0)}%"></i></i></th>`; }).join('');
+    return `<th class="v2-b${fc(x)}${zE(x, i)}${foc === k ? ' on' : ''}"${hA(i, pI(x.p))} style="--pc:${x.p.col}" data-vlf="${h(k)}" data-tp="${bTip(x, m, k)}"><b>${h(nm)}</b></th>`; }).join('');   // the name only – floors, current floor and % in the bookmark
   const two = prt, lvH = (t, cls) => cls && !two ? '' : `<th class="v2-l${cls || ''}" scope="row">${t}</th>`;   // decision 152: the level column on one side on screen, both sides on the print sheet
   const spc = cols.length <= 6, sp = (th) => spc ? (th ? '<th class="v2-spc"></th>' : '<td class="v2-spc"></td>') : '';   // few buildings: the level columns stay at the edges, the buildings keep a readable width in the middle
   let body = '';
@@ -14043,7 +14057,7 @@ RP.P.playout = (el, pg) => {
   /* cards view (decision 152): one card per building with its floors (top → ground → basements), grouped by phase; the floors shared by a phase below
      ground in a card of their own – for projects of many low-rise buildings (villas, compounds) where the table would be too wide */
   const gCell = c => `<div class="${cCls(c)} v2-gc" data-vlq="${h(c.k)}" data-tp="${tip(c)}">${cIn(c)}</div>`;
-  const gCard = (fl, nm, m, k, cl, x) => `<div class="v2-gk${cl}" style="--pc:${x.p.col}"><div class="v2-gh${foc === k ? ' on' : ''}" data-vlf="${h(k)}" data-tp="${bTip(x, m, k)}"><b>${h(nm)}</b><span dir="ltr">${h(m.txt)}</span><i class="v2-bp"><i style="width:${(m.p * 100).toFixed(0)}%"></i></i></div><div class="v2-gf">${fl.map(c => `<div class="v2-gr${vlBelow(c.lv) ? ' sub' : ''}"><span>${lvT(c)}</span>${gCell(c)}</div>`).join('')}</div></div>`;
+  const gCard = (fl, nm, m, k, cl, x) => `<div class="v2-gk${cl}" style="--pc:${x.p.col}"><div class="v2-gh${foc === k ? ' on' : ''}" data-vlf="${h(k)}" data-tp="${bTip(x, m, k)}"><b>${h(nm)}</b></div><div class="v2-gf">${fl.map(c => `<div class="v2-gr${vlBelow(c.lv) ? ' sub' : ''}"><span>${lvT(c)}</span>${gCell(c)}</div>`).join('')}</div></div>`;
   const gridH = () => L.PH.map(p => { const bx = cols.filter(x => x.p === p), zf = L.sub.map(lv => p.zs[lv]).filter(Boolean), zx = { p }, ff = foc && p.z !== foc && !p.bs.some(b => b.k === foc) ? ' fdm' : '';
     const cards = [...(p.bs.length && zf.length ? [gCard(zf, `${p.name} – ${LBL('below ground', 'تحت الأرض')}`, bSum(zx), p.z, ff + ' zc', zx)] : []),
       ...bx.map(x => gCard(x.b ? [...x.b.cs].sort((a, b) => b.row - a.row).concat(L.sub.filter(lv => x.b.sub[lv]).map(lv => x.b.sub[lv])) : zf, x.b ? x.b.name : x.p.name, bSum(x), x.b ? x.b.k : p.z, fc(x), x))].join('');
@@ -14057,7 +14071,7 @@ RP.P.playout = (el, pg) => {
   let ov = null;
   if (fs && app) { ov = document.createElement('div'); ov.id = 'vlfs'; ov.className = 'vlfs'; ov.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
     ov.innerHTML = `<div class="vlfs-bar"><div class="vlfs-t"><span>${h(projTitle(S.db.project))}</span><b>${rpLbl(pg)}</b></div>${RPF.html('playout')}<button class="pb-rs" data-rs title="${LBL('Clear the filters on every page', 'مسح الفلاتر في كل الصفحات')}">${LBL('Reset', 'مسح الفلاتر')}</button><button class="vlfs-x" data-vlfsx title="${LBL('Leave full screen (Esc)', 'الخروج من ملء الشاشة (Esc)')}">${ic('x')}<span>${LBL('Exit', 'خروج')}</span></button></div>
-      <div class="vlfs-bar2"><div class="vlfs-r">${elC}${bsC}${laC}<span class="sp"></span>${tmH(true)}</div><div class="vlfs-r">${lg}<span class="sp"></span>${kp}</div></div><div class="vlfs-main"><div class="v2-w${grid ? ' v2-gw' : ''}">${lay}</div></div>`;
+      <div class="vlfs-bar2"><div class="vlfs-r">${elC}${bsC}${laC}<span class="sp"></span>${clrB}${tmH(true)}</div><div class="vlfs-r">${lg}<span class="sp"></span>${kp}</div></div><div class="vlfs-main"><div class="v2-w${grid ? ' v2-gw' : ''}">${lay}</div></div>`;
     app.appendChild(ov); }
   /* rows fill the height of the visual (font follows) */
   /* sizes (decision 152): the phase / building rows stay at the top of the visual; the floors fill the height below them (rows up to a large, readable
@@ -14090,6 +14104,7 @@ RP.P.playout = (el, pg) => {
     const cy = root.querySelector('[data-vlcy]'); if (cy) cy.onclick = () => rpVLplan(L, re, false);
     const rc = root.querySelector('[data-vlrc]'); if (rc) rc.onclick = () => rpVLplan(L, re, true);
     root.querySelectorAll('[data-vlq]').forEach(c => c.onclick = () => { if (S.ui.rvEdit) return; rpVLcell(L, c.dataset.vlq, re); });
+    root.querySelectorAll('[data-vlclr]').forEach(b => b.onclick = () => { ui.foc = null; ui.fx = 'all'; ui.lao = false; re(); });
     root.querySelectorAll('[data-vlvw]').forEach(b => b.onclick = () => { ui.vw = grid ? 't' : 'g'; re(); });
     root.querySelectorAll('[data-vltm]').forEach(b => b.onclick = e => { e.stopPropagation(); const m = b.nextElementSibling, op = m.hidden; document.querySelectorAll('.v2-tmp').forEach(x => { x.hidden = true; x.previousElementSibling.setAttribute('aria-expanded', 'false'); }); m.hidden = !op; b.setAttribute('aria-expanded', String(op)); });
   });

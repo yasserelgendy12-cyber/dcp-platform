@@ -2321,6 +2321,21 @@ html[dir=rtl] .aih{letter-spacing:0}
 .drmode button+button{border-inline-start:1px solid var(--line)}.drmode button.on{background:var(--navy);color:#fff}.drmode svg{width:14px;height:14px}
 .dr2 .drdirty{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--warn,#B76E00)}.dr2 .drdirty[hidden]{display:none}.dr2 .drdirty svg{width:14px;height:14px}.drsep{width:1px;height:20px;background:var(--line);margin:0 2px}
 .drtip{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--ink3);margin-inline-start:auto}.drtip svg{width:13px;height:13px}
+/* cut-off management (decision 150): top-bar picker, view / correction banner, picker list, history actions */
+.chip.cvc,.rh-c.cvc{cursor:pointer;border:0;font:inherit}.chip.cvc:hover{filter:brightness(.96)}
+.chip.co.vw{background:#FDF0D5;color:#8A5A00}.chip.co.vw b{color:#5C3B00}
+.rh-c.cvc{font-size:11px}.rh-c.cvc.vw{background:#F6C453;border-color:#F6C453;color:#4A3305}.rh-c.cvx{cursor:pointer;font:inherit;font-size:11px;color:#fff;background:#B4472F;border-color:#B4472F}
+.cvbar{display:flex;align-items:center;gap:10px;padding:8px 20px;font-size:12.5px;line-height:1.5;border-bottom:1px solid var(--line)}
+.cvbar>div{flex:1}.cvbar svg{flex:0 0 auto;width:18px;height:18px}
+.cvbar.vw{background:#FDF0D5;color:#5C3B00}.cvbar.cr{background:#FCE8E4;color:#7A2B1C}
+.cvpl{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.cvp{display:grid;grid-template-columns:92px 64px 1fr auto;grid-template-rows:auto auto;align-items:center;gap:2px 10px;text-align:start;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.cvp:hover{border-color:var(--pri)}.cvp.on{border-color:var(--pri);background:var(--pri-l)}
+.cvp>.tiny{grid-column:1/4}.cvp>em{font-style:normal;color:var(--pri);font-weight:700;grid-column:4}
+.cvul{margin:0 0 12px;padding-inline-start:18px;font-size:13px;line-height:1.6}.cvul li{margin-bottom:4px}
+.cvck{display:flex;gap:8px;align-items:flex-start;line-height:1.5;margin-top:4px}
+.cvacts{display:flex;gap:4px;justify-content:flex-end;flex-wrap:nowrap}
+.cvnote{margin-top:8px}
 
 </style>
 </head>
@@ -3168,8 +3183,12 @@ const PRES = {
 const coreSig = db => { const p = db.presence, v = db.rvisits; db.presence = undefined; db.rvisits = undefined; const s = JSON.stringify(db); db.presence = p; db.rvisits = v; return s; }; // database content without the presence stamps and the report visit log
 const DEFAULT_LISTS = {"resources": [{"v": "Project Manager", "cat": "Labor", "type": "Indirect", "ar": "مدير المشروع"}, {"v": "Construction Manager", "cat": "Labor", "type": "Indirect", "ar": "مدير الإنشاءات"}, {"v": "HSE Manager", "cat": "Labor", "type": "Indirect", "ar": "مدير السلامة والصحة المهنية"}, {"v": "Managers (Other)", "cat": "Labor", "type": "Indirect", "ar": "مديرون (أخرى)"}, {"v": "Engineers", "cat": "Labor", "type": "Indirect", "ar": "مهندسون"}, {"v": "QA/QC Engineers / Inspectors", "cat": "Labor", "type": "Indirect", "ar": "مهندسو / مفتشو الجودة"}, {"v": "Planning Engineer", "cat": "Labor", "type": "Indirect", "ar": "مهندس تخطيط"}, {"v": "Quantity Surveyor / Commercial", "cat": "Labor", "type": "Indirect", "ar": "مهندس كميات / تجاري"}, {"v": "Surveyor", "cat": "Labor", "type": "Indirect", "ar": "مسّاح"}, {"v": "Safety", "cat": "Labor", "type": "Indirect", "ar": "مسؤول سلامة"}, {"v": "Time Keeper", "cat": "Labor", "type": "Indirect", "ar": "مراقب دوام"}, {"v": "Storekeeper", "cat": "Labor", "type": "Indirect", "ar": "أمين مخزن"}, {"v": "Commercial / Coordinator", "cat": "Labor", "type": "Indirect", "ar": "تجاري / منسّق"}, {"v": "DC / Admin / Draftsman", "cat": "Labor", "type": "Indirect", "ar": "مراقب وثائق / إداري / رسّام"}, {"v": "Foremen / Supervisors / Engineers", "cat": "Labor", "type": "Indirect", "ar": "ملاحظون / مشرفون / مهندسون"}, {"v": "Safety Helper", "cat": "Labor", "type": "Direct", "ar": "مساعد سلامة"}, {"v": "Surveyor Helper", "cat": "Labor", "type": "Direct", "ar": "مساعد مسّاح"}, {"v": "Mason", "cat": "Labor", "type": "Direct", "ar": "بنّاء"}, {"v": "Carpenter", "cat": "Labor", "type": "Direct", "ar": "نجّار مسلح"}, {"v": "Steel Fixer", "cat": "Labor", "type": "Direct", "ar": "حدّاد مسلح"}, {"v": "Post Tension Worker", "cat": "Labor", "type": "Direct", "ar": "عامل شدّ لاحق"}, {"v": "Waterproofing Membrane", "cat": "Labor", "type": "Direct", "ar": "عامل عزل مائي"}, {"v": "Riggers", "cat": "Labor", "type": "Direct", "ar": "عامل ربط أحمال (Rigger)"}, {"v": "Scaffolder", "cat": "Labor", "type": "Direct", "ar": "عامل سقالات"}, {"v": "Concrete Crew / Finisher", "cat": "Labor", "type": "Direct", "ar": "طاقم خرسانة / تشطيب خرسانة"}, {"v": "Equipment Operator", "cat": "Labor", "type": "Direct", "ar": "مشغّل معدات"}, {"v": "Crane Operator", "cat": "Labor", "type": "Direct", "ar": "مشغّل رافعة"}, {"v": "Bus / Pick-up Driver", "cat": "Labor", "type": "Direct", "ar": "سائق حافلة / بيك أب"}, {"v": "Trailer Driver", "cat": "Labor", "type": "Direct", "ar": "سائق تريلا"}, {"v": "Technician / Labor / Cleaner", "cat": "Labor", "type": "Direct", "ar": "فني / عامل / عامل نظافة"}, {"v": "Security Guard", "cat": "Labor", "type": "Direct", "ar": "حارس أمن"}, {"v": "Plumber", "cat": "Labor", "type": "Direct", "ar": "سبّاك"}, {"v": "Electrician", "cat": "Labor", "type": "Direct", "ar": "كهربائي"}, {"v": "HVAC Technician", "cat": "Labor", "type": "Direct", "ar": "فني تكييف"}, {"v": "Fire Fighting Technician", "cat": "Labor", "type": "Direct", "ar": "فني مكافحة حريق"}, {"v": "Welder", "cat": "Labor", "type": "Direct", "ar": "لحّام"}, {"v": "Painter", "cat": "Labor", "type": "Direct", "ar": "دهّان"}, {"v": "Plasterer", "cat": "Labor", "type": "Direct", "ar": "ليّاس"}, {"v": "Tiler", "cat": "Labor", "type": "Direct", "ar": "مبلّط"}, {"v": "Gypsum / Ceiling Installer", "cat": "Labor", "type": "Direct", "ar": "مركّب جبس / أسقف"}, {"v": "Aluminium & Glazing Installer", "cat": "Labor", "type": "Direct", "ar": "مركّب ألمنيوم وزجاج"}, {"v": "Insulation Installer", "cat": "Labor", "type": "Direct", "ar": "مركّب عزل"}, {"v": "Asphalt / Road Crew", "cat": "Labor", "type": "Direct", "ar": "طاقم أسفلت / طرق"}, {"v": "Other Direct Labor", "cat": "Labor", "type": "Direct", "ar": "عمالة مباشرة أخرى"}, {"v": "Dump Truck", "cat": "Equipment", "type": "Equipment", "ar": "قلّاب"}, {"v": "Excavator Liebherr (100 Tons)", "cat": "Equipment", "type": "Equipment", "ar": "حفّار ليبهر (100 طن)"}, {"v": "Excavator with Bucket (40 Tons)", "cat": "Equipment", "type": "Equipment", "ar": "حفّار بجردل (40 طن)"}, {"v": "Excavator with Jack Hammer (40 Tons)", "cat": "Equipment", "type": "Equipment", "ar": "حفّار بمطرقة هيدروليكية (40 طن)"}, {"v": "Excavator with Bucket (20 Tons)", "cat": "Equipment", "type": "Equipment", "ar": "حفّار بجردل (20 طن)"}, {"v": "Excavator with Jack Hammer (20 Tons)", "cat": "Equipment", "type": "Equipment", "ar": "حفّار بمطرقة هيدروليكية (20 طن)"}, {"v": "Wheel Loader", "cat": "Equipment", "type": "Equipment", "ar": "لودر بعجلات"}, {"v": "Bulldozer (D11)", "cat": "Equipment", "type": "Equipment", "ar": "بلدوزر (D11)"}, {"v": "Bulldozer (D375)", "cat": "Equipment", "type": "Equipment", "ar": "بلدوزر (D375)"}, {"v": "Bulldozer (D8)", "cat": "Equipment", "type": "Equipment", "ar": "بلدوزر (D8)"}, {"v": "Water Tanker", "cat": "Equipment", "type": "Equipment", "ar": "صهريج مياه"}, {"v": "Diesel Tanker", "cat": "Equipment", "type": "Equipment", "ar": "صهريج ديزل"}, {"v": "Grader", "cat": "Equipment", "type": "Equipment", "ar": "ممهّدة (جريدر)"}, {"v": "Bobcat", "cat": "Equipment", "type": "Equipment", "ar": "بوبكات"}, {"v": "Bobcat Sweeper", "cat": "Equipment", "type": "Equipment", "ar": "بوبكات كنّاسة"}, {"v": "Man Lift / Scissor Lift / Spider Lift", "cat": "Equipment", "type": "Equipment", "ar": "رافعة أفراد / مقصّية / عنكبوتية"}, {"v": "Fork Lift", "cat": "Equipment", "type": "Equipment", "ar": "رافعة شوكية"}, {"v": "Mobile Crane", "cat": "Equipment", "type": "Equipment", "ar": "رافعة متحركة"}, {"v": "Single Mast Aerial (12 m)", "cat": "Equipment", "type": "Equipment", "ar": "رافعة صاري مفرد (12 م)"}, {"v": "Drum Roller / Flat Compactor", "cat": "Equipment", "type": "Equipment", "ar": "هرّاس أسطواني / دكّاك"}, {"v": "Ambulance", "cat": "Equipment", "type": "Equipment", "ar": "سيارة إسعاف"}, {"v": "Concrete Pump / Stationary Pump & Mixers", "cat": "Equipment", "type": "Equipment", "ar": "مضخة خرسانة / مضخة ثابتة وخلاطات"}, {"v": "Boom Truck", "cat": "Equipment", "type": "Equipment", "ar": "شاحنة بذراع (Boom Truck)"}, {"v": "Pick-up", "cat": "Equipment", "type": "Equipment", "ar": "بيك أب"}, {"v": "Generator", "cat": "Equipment", "type": "Equipment", "ar": "مولّد كهربائي"}, {"v": "Road Sweeper", "cat": "Equipment", "type": "Equipment", "ar": "كنّاسة طرق"}, {"v": "Cutter Machine", "cat": "Equipment", "type": "Equipment", "ar": "ماكينة قص"}, {"v": "Bar Bending Machine", "cat": "Equipment", "type": "Equipment", "ar": "ماكينة ثني حديد"}, {"v": "Compressor", "cat": "Equipment", "type": "Equipment", "ar": "ضاغط هواء"}, {"v": "Trailer", "cat": "Equipment", "type": "Equipment", "ar": "تريلا"}, {"v": "Dyna Truck", "cat": "Equipment", "type": "Equipment", "ar": "دينّا"}, {"v": "Telehandler", "cat": "Equipment", "type": "Equipment", "ar": "رافعة تلسكوبية (Telehandler)"}, {"v": "Monorail with Hoist", "cat": "Equipment", "type": "Equipment", "ar": "مونوريل مع ونش"}, {"v": "Cranes (Tower / Fixed)", "cat": "Equipment", "type": "Equipment", "ar": "رافعات (برجية / ثابتة)"}, {"v": "Transit Mixer", "cat": "Equipment", "type": "Equipment", "ar": "خلاطة خرسانة متنقلة"}, {"v": "Concrete Vibrator Set", "cat": "Equipment", "type": "Equipment", "ar": "طقم هزّاز خرسانة"}, {"v": "Welding Machine", "cat": "Equipment", "type": "Equipment", "ar": "ماكينة لحام"}, {"v": "Core Cutting Machine", "cat": "Equipment", "type": "Equipment", "ar": "ماكينة أخذ عينات (Core)"}, {"v": "Light Tower", "cat": "Equipment", "type": "Equipment", "ar": "برج إنارة"}, {"v": "Other Equipment", "cat": "Equipment", "type": "Equipment", "ar": "معدات أخرى"}, {"v": "Historical Summary - Direct Labor", "cat": "Labor", "type": "Direct", "ar": "ملخص تاريخي - عمالة مباشرة"}, {"v": "Historical Summary - Indirect Labor", "cat": "Labor", "type": "Indirect", "ar": "ملخص تاريخي - عمالة غير مباشرة"}, {"v": "Historical Summary - Equipment", "cat": "Equipment", "type": "Equipment", "ar": "ملخص تاريخي - معدات"}], "docTypes": [{"v": "Material Submittal (MAS)", "code": "MAS", "resp": "Yes", "days": 14, "ar": "اعتماد مواد (MAS)"}, {"v": "Request For Information (RFI)", "code": "RFI", "resp": "Yes", "days": 7, "ar": "طلب استيضاح (RFI)"}, {"v": "Material Inspection Request (MIR)", "code": "MIR", "resp": "Yes", "days": 2, "ar": "طلب فحص مواد (MIR)"}, {"v": "Work Inspection Request (WIR)", "code": "WIR", "resp": "Yes", "days": 2, "ar": "طلب فحص أعمال (WIR)"}, {"v": "Non-Conformance Report (NCR)", "code": "NCR", "resp": "Yes", "days": 7, "ar": "تقرير عدم مطابقة (NCR)"}, {"v": "NCR - Safety", "code": "NCR-S", "resp": "Yes", "days": 7, "ar": "عدم مطابقة - سلامة (NCR-S)"}, {"v": "Site Observation Report (SOR)", "code": "SOR", "resp": "Yes", "days": 7, "ar": "تقرير ملاحظة موقع (SOR)"}, {"v": "Method Statement (MST)", "code": "MST", "resp": "Yes", "days": 14, "ar": "طريقة تنفيذ (MST)"}, {"v": "Pre-Qualification (PRQ)", "code": "PRQ", "resp": "Yes", "days": 21, "ar": "تأهيل مسبق (PRQ)"}, {"v": "Inspection & Test Plan (ITP)", "code": "ITP", "resp": "Yes", "days": 14, "ar": "خطة الفحص والاختبار (ITP)"}, {"v": "Technical Query (TQ)", "code": "TQ", "resp": "Yes", "days": 7, "ar": "استفسار فني (TQ)"}, {"v": "Variation / Change Request (VOR)", "code": "VOR", "resp": "Yes", "days": 21, "ar": "طلب تغيير / أمر تغييري (VOR)"}, {"v": "Notice / Claim (EOT)", "code": "NOT", "resp": "Yes", "days": 14, "ar": "إشعار / مطالبة (تمديد مدة) (NOT)"}, {"v": "Programme / Schedule Submission (SCH)", "code": "SCH", "resp": "Yes", "days": 14, "ar": "تقديم برنامج زمني (SCH)"}, {"v": "Test / Commissioning Report (TST)", "code": "TST", "resp": "Yes", "days": 7, "ar": "تقرير اختبار / تشغيل (TST)"}, {"v": "Sample Submission (SMP)", "code": "SMP", "resp": "Yes", "days": 7, "ar": "تقديم عينات (SMP)"}, {"v": "O&M Manual / Handover Document (OAM)", "code": "OAM", "resp": "Yes", "days": 21, "ar": "كتيبات التشغيل والصيانة / وثائق التسليم (OAM)"}, {"v": "Insurance / Bond / Guarantee (INS)", "code": "INS", "resp": "Yes", "days": 14, "ar": "تأمين / ضمان / كفالة (INS)"}, {"v": "Letter / Correspondence (LTR)", "code": "LTR", "resp": "Yes", "days": 7, "ar": "خطاب / مراسلة (LTR)"}, {"v": "Minutes of Meeting (MOM)", "code": "MOM", "resp": "No", "ar": "محضر اجتماع (MOM)"}, {"v": "Progress / Status Report (RPT)", "code": "RPT", "resp": "No", "ar": "تقرير تقدم / حالة (RPT)"}, {"v": "Transmittal / Other (OTH)", "code": "OTH", "resp": "No", "ar": "خطاب إرسال / أخرى (OTH)"}], "invTypes": [{"v": "Advance Payment", "ret": "No", "adv": "No", "basis": "Submittal Date", "days": 14, "ar": "دفعة مقدمة"}, {"v": "Interim Monthly Payment", "ret": "Yes", "adv": "Yes", "basis": "Tax Invoice Date", "days": 14, "ar": "مستخلص شهري جاري"}, {"v": "Variation Order Invoice", "ret": "Yes", "adv": "Yes", "basis": "Tax Invoice Date", "days": 14, "ar": "مستخلص أمر تغييري"}, {"v": "Retention Release", "ret": "No", "adv": "No", "basis": "Client Approval Date", "days": 14, "ar": "الإفراج عن المحتجزات"}, {"v": "Final Account", "ret": "Yes", "adv": "Yes", "basis": "Client Approval Date", "days": 14, "ar": "المستخلص الختامي"}], "reviewCodes": [{"v": "Code A", "status": "Approved", "shop": 1, "design": 1, "statusAr": "معتمد"}, {"v": "Code B", "status": "Approved as Noted", "shop": 0.7, "design": 1, "statusAr": "معتمد مع ملاحظات"}, {"v": "Code C", "status": "Revise & Resubmit", "shop": 0.3, "design": 1, "statusAr": "يُعدَّل ويُعاد تقديمه"}, {"v": "Code D", "status": "Rejected", "shop": 0, "design": 0, "statusAr": "مرفوض"}, {"v": "Closed / Info", "status": "Closed", "shop": 1, "design": 1, "statusAr": "مغلق"}], "disciplines": [{"v": "Civil / Structural", "ar": "مدني / إنشائي"}, {"v": "Architectural", "ar": "معماري"}, {"v": "Mechanical (HVAC)", "ar": "ميكانيكا (تكييف)"}, {"v": "Electrical", "ar": "كهرباء"}, {"v": "Plumbing & Drainage", "ar": "صحي وصرف"}, {"v": "Fire Fighting & Fire Alarm", "ar": "مكافحة وإنذار حريق"}, {"v": "ELV / Low Current", "ar": "تيار خفيف"}, {"v": "Infrastructure & Roads", "ar": "بنية تحتية وطرق"}, {"v": "Landscape", "ar": "تنسيق مواقع"}, {"v": "Facade", "ar": "واجهات"}, {"v": "Elevators", "ar": "مصاعد"}, {"v": "Interior / Fit-out", "ar": "تشطيبات داخلية"}, {"v": "QA/QC", "ar": "ضبط الجودة"}, {"v": "HSE", "ar": "السلامة"}, {"v": "Planning", "ar": "التخطيط"}, {"v": "Commercial / Contracts", "ar": "تجاري / عقود"}, {"v": "General", "ar": "عام"}], "contractors": [{"v": "Main Contractor", "ar": "المقاول الرئيسي"}, {"v": "Subcontractor A", "ar": "مقاول باطن A"}, {"v": "Subcontractor B", "ar": "مقاول باطن B"}, {"v": "Subcontractor C", "ar": "مقاول باطن C"}], "elements": [{"v": "General Drawings", "ar": "مخططات عامة"}, {"v": "Temporary Drawings", "ar": "مخططات أعمال مؤقتة"}, {"v": "Foundation", "ar": "أساسات"}, {"v": "Slabs", "ar": "بلاطات"}, {"v": "Columns", "ar": "أعمدة"}, {"v": "Shear Walls & Cores", "ar": "جدران قص وأنوية"}, {"v": "Beams", "ar": "كمرات"}, {"v": "Walls", "ar": "جدران"}, {"v": "Stairs", "ar": "سلالم"}, {"v": "Roof", "ar": "سطح"}, {"v": "Facade / Cladding", "ar": "واجهات / تكسيات"}, {"v": "Waterproofing", "ar": "عزل مائي"}, {"v": "Finishes", "ar": "تشطيبات"}, {"v": "Doors & Windows", "ar": "أبواب ونوافذ"}, {"v": "Ceilings", "ar": "أسقف"}, {"v": "Flooring", "ar": "أرضيات"}, {"v": "Electrical", "ar": "كهرباء"}, {"v": "HVAC", "ar": "تكييف"}, {"v": "Plumbing", "ar": "أعمال صحية"}, {"v": "Fire Fighting", "ar": "مكافحة حريق"}, {"v": "ELV / Low Current", "ar": "تيار خفيف"}, {"v": "Elevators", "ar": "مصاعد"}, {"v": "Landscape", "ar": "تنسيق مواقع"}, {"v": "Infrastructure", "ar": "بنية تحتية"}, {"v": "Fit-out", "ar": "تشطيبات داخلية"}], "phases": [{"v": "ALL", "ar": "الكل"}], "zones": [{"v": "ALL", "ar": "الكل"}], "_at": ""};
 
-function activeCutoff(db = S.db) { return live(db.cutoffs).filter(c => c.status === 'open').sort((a, b) => b.date.localeCompare(a.date))[0] || null; }
-function lastCutoff(db = S.db) { return live(db.cutoffs).sort((a, b) => b.date.localeCompare(a.date))[0] || null; }
+// openCutoff / newestCutoff: the real state of the cut-offs. activeCutoff / lastCutoff: what the pages show – while a user views another cut-off
+// (top bar, src/cutm.js) there is no active cut-off for him (entries off) and the last one is the viewed one (decision 150)
+function openCutoff(db = S.db) { return live(db.cutoffs).filter(c => c.status === 'open').sort((a, b) => b.date.localeCompare(a.date))[0] || null; }
+function newestCutoff(db = S.db) { return live(db.cutoffs).sort((a, b) => b.date.localeCompare(a.date))[0] || null; }
+function activeCutoff(db = S.db) { return CUTM.view(db) ? null : openCutoff(db); }
+function lastCutoff(db = S.db) { return CUTM.view(db) || newestCutoff(db); }
 function reportDate(db = S.db) { const c = activeCutoff(db) || lastCutoff(db); return c ? c.date : todayISO(); }
 function reportNo(db = S.db) { const c = activeCutoff(db) || lastCutoff(db); return c ? c.reportNo : ''; }
 function reportCode(db = S.db) { const n = reportNo(db); return (n ? repPrefix(db).replace(/000$/, '') : repPrefix(db)) + (n ? String(n).padStart(3, '0') : ''); }   // a 000 placeholder of the prefix gives way to the number (as on the report cover)
@@ -4058,8 +4077,8 @@ const PROG = {
   },
   rows(cid) {
     const cut = (S.db.cutoffs.find(c => c._id === cid) || {}).date || reportDate();
-    const U = PROG.upd(cid);
-    return PROG.acts().map(a => { const uo = U[a.id], u = PROG.um(cid, a.id); const e = PROG.eff(a, u); const pl = PROG.planned(a, cut); return { a, u, uo, e, pl, behind: pl !== null && e.status !== 'Completed' && pl > e.pct + 0.5, iss: PROG.issues(a, u, e, cut) }; });
+    const U = PROG.upd(cid), fz = CUTM.frozen(cid);   // a viewed closed cut-off: the values of its snapshot (decision 150)
+    return PROG.acts().map(a => { const uo = U[a.id], u = PROG.um(cid, a.id), s = fz && fz.get(a.id); const e = s ? CUTM.effS(a, s, u) : PROG.eff(a, u); const pl = s && isNum(s[6]) ? N(s[6]) : PROG.planned(a, cut); return { a, u, uo, e, pl, behind: pl !== null && e.status !== 'Completed' && pl > e.pct + 0.5, iss: PROG.issues(a, u, e, cut) }; });
   },
   weights() { const acts = PROG.acts(); const tc = sum(acts, a => a.cost); return { tc, w: a => tc > 0 ? N(a.cost) / tc : (N(a.od) / (sum(acts, x => x.od) || 1)) }; },
   summary(cid) {
@@ -4129,7 +4148,7 @@ function runChecks() {
   const db = S.db, rd = reportDate(), out = [];
   const add = (area, en, ar, fn, fixEn, fixAr, page) => { let v; try { v = fn(); } catch (e) { v = 'n/a'; } out.push({ area, en, ar, v, ok: v === 0, fixEn, fixAr, page }); };
   const H = hseLive(), DC = live(db.dc), MP = live(db.manpower), DR = live(db.drawings), TG = live(db.targets), IV = live(db.invoices), P = db.project;
-  const cut = activeCutoff();
+  const cut = openCutoff();
   add('Setup', 'Open cut-off exists', 'يوجد تاريخ قطع مفتوح', () => cut ? 0 : 1, 'Open a cut-off in Sources & outputs.', 'افتح تاريخ قطع من صفحة المصادر والمخرجات.', 'p6');
   add('Setup', 'Report date between commencement and completion', 'تاريخ التقرير بين تاريخ البدء والانتهاء', () => (P.commencement && P.completion && rd >= P.commencement && rd <= P.completion) ? 0 : 1, 'Check the cut-off date and the contract dates in Project Setup.', 'راجع تاريخ القطع وتواريخ العقد في إعداد المشروع.', 'project');
   add('Setup', 'Commencement earlier than completion', 'تاريخ البدء قبل تاريخ الانتهاء', () => (P.commencement && P.completion && P.commencement < P.completion) ? 0 : 1, 'Check the contract dates in Project Setup.', 'راجع تواريخ العقد في إعداد المشروع.', 'project');
@@ -4312,13 +4331,14 @@ function renderShell() {
     <div class="foot"><div class="who">${h(S.user.name)}</div><div class="x2" style="color:#8FA6C4">${h(userLabel())}</div>
       <div style="display:flex;gap:6px;margin-top:8px"><button class="btn sm ghost" style="color:#C9D6E8" data-reload title="${PWA.tip()}">${ic('reload')}</button><button class="btn sm ghost" style="color:#C9D6E8" data-lang>${ic('globe')}${T('switch_lang')}</button>${S.user.id ? `<button class="btn sm ghost" style="color:#C9D6E8" data-mypin title="${T('u_change_mine')}">${ic('key')}</button>` : ''}<button class="btn sm ghost" style="color:#C9D6E8" data-out>${ic('out')}</button></div></div></aside>
   <main id="main"><header id="top"><div class="ttl">${T(S.page)}</div><span class="sp"></span>
-    ${cut ? `<span class="chip co">${T('cutoff')}: <b>${D.fmt(cut.date)}</b></span><span class="chip">${T('report_no')} <b>${h(cut.reportNo || '')}</b></span>` : `<span class="chip sync-err">${T('no_cutoff')}</span>`}
+    ${CUTM.chip()}
     ${SCH() ? `<span class="chip">${T('data_date')}: <b>${D.fmt(SCH().dataDate)}</b></span>` : ''}
     <button class="btn sm" data-print title="${T('print_rpt')}">${ic('print')}${T('print_rpt')}</button>${canUsers() ? `<span class="chip" id="presChip" style="cursor:pointer" title="${T('pr_title')}"></span>` : ''}<span class="chip" id="syncChip"></span><div class="logos">${['owner', 'consultant', 'contractor'].map(k => p.logos && p.logos[k] ? `<img src="${p.logos[k]}" alt="${k}">` : '').join('')}</div></header>
-  <section id="view"></section><footer id="sig">${sigHTML(false)}</footer></main>`;
+  ${CUTM.bar()}<section id="view"></section><footer id="sig">${sigHTML(false)}</footer></main>`;
   document.querySelectorAll('[data-nav]').forEach(a => a.onclick = () => { if (a.dataset.nav === 'progress' && S.ui.prog) { S.ui.prog.focus = 'all'; S.ui.prog.page = 0; } go(a.dataset.nav); });
   document.querySelector('[data-lang]').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; savePrefs(); render(); };
   document.querySelector('[data-print]').onclick = () => RPT.print(S.page);
+  CUTM.wire(document.getElementById('main'));
   const mp_ = document.querySelector('[data-mypin]'); if (mp_) mp_.onclick = changeMyPin;
   document.querySelector('[data-out]').onclick = signOut;
   setSync(S.sync.state, S.sync.msg); presRefresh();
@@ -4327,7 +4347,7 @@ async function signOut() { // record the sign-out for the presence register, pus
   const b = document.querySelector('[data-out]'); if (b) b.disabled = true;
   try { PRES.stamp('out'); audit('sign out', S.user.name); clearTimeout(saveTimer); clearTimeout(syncTimer); await IDB.put('projects', S.db.id, S.db); S.ui.cloudDirty = true;
     await Promise.race([S.cloud ? syncCloud(false) : S.dir ? syncFolder(false) : 0, new Promise(r => setTimeout(r, 6000))]); } catch (e) { }
-  S.user = null; S.db = null; S.dir = null; S.cloud = null; S.portal = null; S.ui.pendingDir = null; showLogin();   // back to the sign-in of the same gate
+  S.user = null; S.db = null; S.dir = null; S.cloud = null; S.portal = null; S.ui.vcut = null; S.ui.pendingDir = null; showLogin();   // back to the sign-in of the same gate
 }
 function go(page) { const ag = { p6: 'p6', database: 'db' }[page]; if (ag) S.ui.io = Object.assign(S.ui.io || { tab: '' }, { grp: ag }); page = PAGE_ALIAS[page] || page;   // old links p6 / database open their group of Sources & outputs
   if (!canSee(page)) page = 'home'; fitBox._f = null; S.page = page; const pe = S.db && (S.db.presence || {})[PRES.key()]; if (pe) pe.page = page; render(); document.getElementById('view').scrollTop = 0; }
@@ -4840,7 +4860,7 @@ function homeAlerts(ctx) {
   const add = (sev, area, who, title, detail, n, page, fix) => { if (n) out.push({ sev, area, who, title, detail, n, page, fix }); };
   const PL = L('Planning', 'التخطيط'), CT = L('Contractor', 'المقاول'), CO = L('Consultant', 'الاستشاري'), HSE_ = L('HSE', 'السلامة'), DCU = L('Document control', 'التحكم بالوثائق'), DWU = L('Drawings', 'المخططات'), MPU = L('Manpower', 'العمالة'), INU = L('Invoices', 'المستخلصات');
   // planning: cut-off, schedule files, P6 file
-  add('bad', T('p6'), PL, L('No open cut-off', 'لا يوجد تاريخ قطع مفتوح'), L('Open the weekly cut-off before the team enters progress.', 'افتح تاريخ القطع الأسبوعي قبل إدخال الإنجاز.'), cut ? 0 : 1, 'p6');
+  add('bad', T('p6'), PL, L('No open cut-off', 'لا يوجد تاريخ قطع مفتوح'), L('Open the weekly cut-off before the team enters progress.', 'افتح تاريخ القطع الأسبوعي قبل إدخال الإنجاز.'), cut || openCutoff() ? 0 : 1, 'p6');
   add('bad', T('p6'), PL, L('Baseline XER not loaded', 'ملف الجدول الأساسي XER غير محمّل'), L('Upload the approved baseline on Sources & outputs.', 'ارفع الجدول الأساسي المعتمد من المصادر والمخرجات.'), S.db.baseline ? 0 : 1, 'p6');
   const lc = cut && lastClosedBefore(cut);
   add('warn', T('p6'), PL, L('Update XER of this cut-off not loaded', 'ملف التحديث XER لهذا القطع غير محمّل'), sch && sch.upd ? `${sch.upd.fileName || ''} · ${D.fmt(sch.dataDate)}` : T('no_schedule'), !S.db.schedule || (lc && S.db.schedule.dataDate < lc.date) ? 1 : 0, 'p6');
@@ -5014,7 +5034,7 @@ PAGES.progress = v => {
     updO: [T('r_own_s'), LBL('Activities the owner assessed in this cut-off.', 'أنشطة قيّمها المالك في هذا القطع.')]
   };
   v.innerHTML = pageHead(T('progress'), '', `${cut && (canC || canCo || canO) ? `<button class="btn" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn" data-xl>${ic('dl')}${T('export_xlsx')}</button>`) +
-    (!cut ? `<div class="notice warn">${ic('warn')}<div>${T('no_open_cutoff')}</div></div>` : '') +
+    (!cut && !CUTM.view() ? `<div class="notice warn">${ic('warn')}<div>${T('no_open_cutoff')}</div></div>` : '') +   // viewing another cut-off: the top banner says it (decision 150)
     (!sch.upd ? `<div class="notice info">${ic('info')}<div>${T('xer_upd_none')}</div></div>` : '') +
     (cut && !(canC || canCo || canO) ? roNotice('ctr') : '') +
     `<div class="pk" data-k></div>
@@ -6086,8 +6106,8 @@ const ioTip = (title, what, why, uses, how) => TIP.a(title, what, [LBL('Why', '�
 const ioItem = (o) => `<div class="ioi ${o.st || ''}" ${o.attr || ''}><div class="ioh">${ic(o.i)}<b>${o.t}</b><span class="iob ${o.st || ''}">${o.sl || ''}</span><span class="ioq"${o.tip}>${ic('info')}</span></div>${o.body ? `<div class="iod">${o.body}</div>` : ''}${o.act ? `<div class="ioa">${o.act}</div>` : ''}</div>`;
 /* PAGES.sources moved to src/hub.js (03-Dec-2026: Sources & inputs regrouped – the one place for every file and link of the platform) */
 function openCutoffDialog() {
-  if (activeCutoff()) { toast(T('must_close_first'), 'bad'); return; }
-  const last = lastCutoff(); const d0 = last ? D.add(last.date, 7) : todayISO(); const n0 = last ? N(last.reportNo) + 1 : 1;
+  if (openCutoff()) { toast(T('must_close_first'), 'bad'); return; }
+  const last = newestCutoff(); const d0 = last ? D.add(last.date, 7) : todayISO(); const n0 = last ? N(last.reportNo) + 1 : 1;
   modal({ title: T('open_cutoff'), size: 'sm', body: `<div class="fgrid"><label class="f">${T('cut_date')}<input class="in" type="date" value="${d0}" data-d></label><label class="f">${T('report_no')}<input class="in" type="number" value="${n0}" data-n></label></div><div class="tiny muted" style="margin-top:10px">${T('cut_new_hint')}</div>`,
     foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-o>${T('open_cutoff')}</button>`,
     onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; el.querySelector('[data-o]').onclick = () => {
@@ -6104,7 +6124,7 @@ function editCutoffDialog(cid) {
       const d = el.querySelector('[data-d]').value, no = N(el.querySelector('[data-n]').value);
       if (!D.valid(d)) { toast(T('required'), 'bad'); return; }
       if (live(S.db.cutoffs).some(x => x.date === d && x._id !== cid)) { toast(`${D.fmt(d)} – ${T('cut_exists')}`, 'bad'); return; }
-      const prevClosed = live(S.db.cutoffs).filter(x => x._id !== cid && x.status === 'closed' && x.date > d);
+      const prevClosed = live(S.db.cutoffs).filter(x => x._id !== cid && (x.status === 'closed' || x.status === 'hold') && x.date > d);
       if (prevClosed.length) { toast(`${T('cut_before_closed')} ${D.fmt(prevClosed.map(x => x.date).sort().pop())}`, 'bad'); return; }
       const old = `${c.date} #${c.reportNo}`; c.date = d; c.reportNo = no; stamp(c);
       touch('edit cut-off', `${old} → ${d} #${no}`); toast(T('saved'), 'ok'); close(); render();
@@ -6125,7 +6145,7 @@ async function importXER(file, kind) { // kind: 'baseline' (approved baseline sc
     const old = isBl ? S.db.baseline : S.db.schedule;
     sch.history = [...((old && (old.history || [ent(old)])) || []), ent(sch)].slice(-60);   // register of the files loaded so far
     if (isBl) S.db.baseline = sch;
-    else { S.db.schedule = sch; const cut = activeCutoff(); if (cut) { const c = S.db.cutoffs.find(x => x._id === cut._id); c.dataDate = sch.dataDate; c.xer = sch.fileName; stamp(c); } }
+    else { S.db.schedule = sch; const cut = openCutoff(); if (cut) { const c = S.db.cutoffs.find(x => x._id === cut._id); c.dataDate = sch.dataDate; c.xer = sch.fileName; stamp(c); } }
     // 03-Dec-2026: Project setup follows the XER (name, dates, contract value = budgeted total cost, hours / day) – typed values are kept (PXER, src/hub.js)
     PXER.sync();
     touch(isBl ? 'import baseline XER' : 'import XER', `${file.name} (${sch.activities.length})`); toast(`${T(isBl ? 'xer_bl_loaded' : 'xer_loaded')}: ${sch.activities.length} ${T('activities')} · ${D.fmt(sch.dataDate)}`, 'ok'); render(true);
@@ -6345,7 +6365,7 @@ const imgOf = (p, k) => k.startsWith('logo:') ? ((p.logos || {})[k.slice(5)] || 
 
 /* --- the page --- */
 const HUB = {
-  ctx() { const db = S.db, cut = activeCutoff(), sch = SCH(); return { db, cut, sch, xi: xerInfo(), upd: db.schedule, bl: db.baseline, H: (db.xhist || {}).updates || [], M: M4(), rc: db.rcover && !db.rcover.removed ? db.rcover : null, sx: SRC.cfg('xer'), sp: SRC.cfg('photos'), P: live(db.pdocs || []), linked: !!(S.dir || S.cloud), cP6: hasPerm('p6'), cDB: hasPerm('database'), mgr: canLinks() }; },
+  ctx() { const db = S.db, cut = openCutoff(), sch = SCH(); return { db, cut, sch, xi: xerInfo(), upd: db.schedule, bl: db.baseline, H: (db.xhist || {}).updates || [], M: M4(), rc: db.rcover && !db.rcover.removed ? db.rcover : null, sx: SRC.cfg('xer'), sp: SRC.cfg('photos'), P: live(db.pdocs || []), linked: !!(S.dir || S.cloud), cP6: hasPerm('p6'), cDB: hasPerm('database'), mgr: canLinks() }; },
   GROUPS: () => [['map', 'chart', LBL('Source map', 'خريطة المصادر')], ['p6', 'p6', LBL('Primavera P6 files', 'ملفات بريمافيرا P6')], ['contract', 'doc', LBL('Contract documents', 'المستندات التعاقدية')], ['design', 'layers', LBL('Drawings & project layout', 'المخططات والـ Layout')], ['media', 'globe', LBL('Photos, 4D model & images', 'الصور وموديل 4D والشعارات')], ['db', 'db', LBL('Database & cut-off', 'قاعدة البيانات وتاريخ القطع')], ['out', 'dl', LBL('Outputs', 'المخرجات')]],
   // every source of the platform: group, title, state (ok / warn / bad / opt), detail, used by
   list(c) {
@@ -6418,8 +6438,8 @@ PAGES.sources = v => {
     ${item({ i: 'db', t: LBL('Project database', 'قاعدة بيانات المشروع'), st: linked ? 'ok' : 'warn', sl: linked ? T('connected') : T('not_connected'), tip: ioTip(LBL('Project database', 'قاعدة بيانات المشروع'), LBL(`One file per project: ${FS.dbName(db.id)} – every record of both portals.`, `ملف واحد لكل مشروع: ⁦${FS.dbName(db.id)}⁩ – كل سجلات البوابتين.`), LBL('Linked by a OneDrive link (any device) or a folder, it is shared by the whole team: every change is saved here and merged with the others (newest wins per record).', 'بربطها برابط OneDrive (أي جهاز) أو مجلد تصبح مشتركة لكل الفريق: كل تعديل يُحفظ فيها ويُدمج مع تعديلات الآخرين (الأحدث لكل سجل).'), LBL('Both portals, every page.', 'البوابتان، كل الصفحات.'), LBL('OneDrive: share the project Database folder (Can edit) and paste its link here.', 'OneDrive: شارك مجلد Database للمشروع (يمكن التعديل) والصق رابطه هنا.')),
       body: (S.cloud ? cloudCardHTML() : kv([[T('pf_kind'), dbLink], [T('db_file'), `<span class="mono small" dir="ltr">${S.dir ? h(FS.dbName(db.id)) : '—'}</span>`], [T('shared_folder'), S.dir ? h(S.dir.name) : '—'], [T('last_sync'), h(TS(S.sync.at)) || '—']]) + (!linked ? `<div class="iowarn"${TIP.a(LBL('How to link', 'طريقة الربط'), T(WEB() ? 'cl_login_hint' : 'pf_login_hint'))}>${ic('warn')}${LBL('Not linked – the data is in this browser only. Hover for how to link.', 'غير مرتبطة – البيانات في هذا المتصفح فقط. قف هنا لطريقة الربط.')}</div>` : '')) + `<div class="iorec">${[[T('progress'), Object.values(db.updates).reduce((a, u) => a + Object.keys(u).length, 0)], [T('manpower'), live(db.manpower).length], [T('hse'), live(db.hse).length], [T('dc'), live(db.dc).length], [T('drawings'), live(db.drawings).length + live(db.targets).length], [T('invoices'), live(db.invoices).length]].map(([k, n]) => `<span><b>${fmtN(n)}</b>${k}</span>`).join('')}<span><b>${(size / 1048576).toFixed(1)}</b>MB</span></div>`,
       act: cDB && !S.cloud ? `${!WEB() && FS.supported() ? `<button class="btn sm pri" data-con>${ic('folder')}${S.dir ? T('pf_change') : (S.ui.pendingDir ? T('reconnect') + ' · ' + h(S.ui.pendingDir.name) : T('pf_connect'))}</button>` : ''}${S.dir ? `<button class="btn sm" data-sync>${ic('sync')}${T('sync_now')}</button>` : ''}<button class="btn sm${WEB() ? ' pri' : ''}" data-cll>${ic('cloud')}${T('cl_link')}</button>` : '' })}
-    ${item({ i: 'p6', t: T('active_cutoff'), st: cut ? 'ok' : 'bad', sl: cut ? bdg('open') : T('no_cutoff'), tip: ioTip(T('active_cutoff'), LBL('The weekly cut-off: its date and report number. One cut-off is open at a time.', 'تاريخ القطع الأسبوعي: تاريخه ورقم التقرير. تاريخ قطع واحد مفتوح في كل مرة.'), LBL('Every entry of the week is saved under it; closing it keeps a snapshot of all activities, and the dates entered are carried (locked) into the next cut-off.', 'كل إدخالات الأسبوع تُحفظ تحته؛ إغلاقه يحفظ لقطة لكل الأنشطة، والتواريخ المُدخلة تُرحَّل (مغلقة) للقطع التالي.'), LBL('All data pages, the P6 file name, report numbering.', 'كل صفحات البيانات، اسم ملف P6، ترقيم التقارير.'), LBL('Weekly cycle: open → load the update XER → team entries → data quality → P6 file → close.', 'الدورة الأسبوعية: فتح ← تحميل XER التحديث ← إدخالات الفريق ← جودة البيانات ← ملف P6 ← إغلاق.')),
-      body: cut ? kv([[T('cut_date'), `<b>${D.fmt(cut.date)}</b> (${D.dow(cut.date)})`], [T('report_no'), `${h(cut.reportNo)} · <span dir="ltr">${h(reportCode())}</span>`], [T('data_date'), D.fmt(sch ? sch.dataDate : cut.dataDate)], [T('entries'), fmtN(Object.keys(db.updates[cut._id] || {}).length)], [T('opened'), `${h((cut.openedAt || '').slice(0, 10))} · ${h(cut.openedBy || '')}`]]) : `<span class="muted small">${T('cut_new_hint')}</span>`,
+    ${item({ i: 'p6', t: T('active_cutoff'), st: cut ? (CUTM.held() ? 'warn' : 'ok') : 'bad', sl: cut ? (CUTM.held() ? LBL('Re-opened for corrections', 'مُعاد فتحه للتعديل') : T('open')) : T('no_cutoff'), tip: ioTip(T('active_cutoff'), LBL('The weekly cut-off: its date and report number. One cut-off is open at a time.', 'تاريخ القطع الأسبوعي: تاريخه ورقم التقرير. تاريخ قطع واحد مفتوح في كل مرة.'), LBL('Every entry of the week is saved under it; closing it keeps a snapshot of all activities, and the dates entered are carried (locked) into the next cut-off.', 'كل إدخالات الأسبوع تُحفظ تحته؛ إغلاقه يحفظ لقطة لكل الأنشطة، والتواريخ المُدخلة تُرحَّل (مغلقة) للقطع التالي.'), LBL('All data pages, the P6 file name, report numbering.', 'كل صفحات البيانات، اسم ملف P6، ترقيم التقارير.'), LBL('Weekly cycle: open → load the update XER → team entries → data quality → P6 file → close.', 'الدورة الأسبوعية: فتح ← تحميل XER التحديث ← إدخالات الفريق ← جودة البيانات ← ملف P6 ← إغلاق.')),
+      body: cut ? kv([[T('cut_date'), `<b>${D.fmt(cut.date)}</b> (${D.dow(cut.date)})`], [T('report_no'), `${h(cut.reportNo)} · <span dir="ltr">${h(reportCode())}</span>`], [T('data_date'), D.fmt(sch ? sch.dataDate : cut.dataDate)], [T('entries'), fmtN(Object.keys(db.updates[cut._id] || {}).length)], [T('opened'), `${h((cut.openedAt || '').slice(0, 10))} · ${h(cut.openedBy || '')}`]]) + CUTM.cardNote(cut) : `<span class="muted small">${T('cut_new_hint')}</span>`,
       act: cP6 ? (cut ? `<button class="btn sm" data-edc>${ic('pen')}${T('edit_cutoff')}</button><button class="btn sm danger" data-close>${T('close_cutoff')}</button>` : `<button class="btn sm pri" data-open>${ic('plus')}${T('open_cutoff')}</button>`) : '' })}</div>
     <div class="iot"><div class="iotb"><div class="seg">${[['cut', T('cutoff_hist'), cuts.length], ['xer', T('xer_hist'), 0], ['exp', LBL('P6 files generated', 'ملفات P6 المُنشأة'), sum(cuts, x => (x.exports || []).length)], ...(cDB ? [['dz', T('danger'), 0]] : [])].map(([k, l, n]) => `<button class="${st.tab === k ? 'on' : ''}" data-iot="${k}">${l}${n ? ` <em>${fmtN(n)}</em>` : ''}</button>`).join('')}</div><span class="tiny muted">${LBL('Registers – click to open / close', 'السجلات – اضغط للفتح / الإغلاق')}</span></div><div class="tw iotw" data-iotb ${st.tab ? '' : 'hidden'}></div></div>`;
   P.out = () => `<div class="hbc c3">
@@ -6443,8 +6463,8 @@ PAGES.sources = v => {
     else if (st.tab === 'exp') { const ex = cuts.flatMap(x => (x.exports || []).map(y => Object.assign({ c: x }, y))).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
       tb.innerHTML = `<table class="t"><thead><tr><th>${T('date')}</th><th>${T('cut_date')}</th><th>${T('report_no')}</th><th>${LBL('File', 'الملف')}</th><th class="n">${T('rows')}</th><th class="n">Δ</th><th>${LBL('Saved to', 'حُفظ في')}</th><th>${T('by')}</th></tr></thead><tbody>${ex.map(x => `<tr><td class="small"><bdi>${h(TS(x.at, 16))}</bdi></td><td>${D.fmt(x.c.date)}</td><td>${h(x.c.reportNo)}</td><td class="mono tiny" dir="ltr">${h(x.file || 'Last Updates TO P6 From Platform.xlsx')}</td><td class="n">${fmtN(x.rows)}</td><td class="n">${fmtN(x.changed)}</td><td class="small">${h(x.where === 'folder' ? LBL('Project folder', 'مجلد المشروع') : LBL('Downloaded', 'تنزيل'))}</td><td class="small">${h(x.by)}</td></tr>`).join('') || `<tr><td colspan="8" class="empty">—</td></tr>`}</tbody></table>`; }
     else if (st.tab === 'dz') tb.innerHTML = `<div class="iodz">${ic('warn')}<div><b>${T('pd_title')}</b><div class="small muted">${LBL('Removes the project from this browser, or for everyone (the database file is moved to Database/Deleted). Needs the master Planner PIN.', 'يحذف المشروع من هذا المتصفح، أو للجميع (يُنقل ملف القاعدة إلى Database/Deleted). يحتاج الرمز الرئيسي للتخطيط.')}</div></div><button class="btn danger" data-rm>${ic('trash')}${T('pd_title')}</button></div>`;
-    else tb.innerHTML = `<table class="t"><thead><tr><th>${T('cut_date')}</th><th>${T('report_no')}</th><th>${T('status')}</th><th>${T('data_date')}</th><th>${T('xer_file')}</th><th class="n">${T('entries')}</th><th class="n">${T('exports')}</th><th class="n">${T('snapshot')}</th><th>${T('by')}</th><th></th></tr></thead><tbody>${cuts.map(x => `<tr><td><b>${D.fmt(x.date)}</b></td><td>${h(x.reportNo || '')}</td><td>${bdg(x.status)}</td><td>${D.fmt(x.dataDate)}</td><td class="mono">${h(x.xer || '')}</td><td class="n">${Object.keys(db.updates[x._id] || {}).length}</td><td class="n">${(x.exports || []).length}</td><td class="n">${(x.snapshot || []).length || ''}</td><td class="small muted">${h(x.closedBy || x.openedBy || '')}</td><td>${cP6 && x.status === 'closed' && !cut ? `<button class="btn sm" data-reo="${x._id}">${T('reopen')}</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="10" class="empty">—</td></tr>`}</tbody></table>`;
-    tb.querySelectorAll('[data-reo]').forEach(b => b.onclick = () => { const x = db.cutoffs.find(y => y._id === b.dataset.reo); x.status = 'open'; stamp(x); touch('reopen cut-off', x.date); render(); });
+    else tb.innerHTML = `<table class="t"><thead><tr><th>${T('cut_date')}</th><th>${T('report_no')}</th><th>${T('status')}</th><th>${T('data_date')}</th><th>${T('xer_file')}</th><th class="n">${T('entries')}</th><th class="n">${T('exports')}</th><th class="n">${T('snapshot')}</th><th>${T('by')}</th><th></th></tr></thead><tbody>${cuts.map(x => `<tr><td><b>${D.fmt(x.date)}</b></td><td>${h(x.reportNo || '')}</td><td>${CUTM.stBdg(x.status)}</td><td>${D.fmt(x.dataDate)}</td><td class="mono">${h(x.xer || '')}</td><td class="n">${Object.keys(db.updates[x._id] || {}).length}</td><td class="n">${(x.exports || []).length}</td><td class="n">${(x.snapshot || []).length || ''}</td><td class="small muted">${h(x.closedBy || x.openedBy || '')}</td><td>${CUTM.acts(x, cP6)}</td></tr>`).join('') || `<tr><td colspan="10" class="empty">—</td></tr>`}</tbody></table>`;
+    CUTM.wireRows(tb);
     const rm = tb.querySelector('[data-rm]'); if (rm) rm.onclick = () => deleteProjectDialog(db.id);
   };
   drawT();
@@ -6481,12 +6501,7 @@ PAGES.sources = v => {
   pane.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
   const op = pane.querySelector('[data-open]'); if (op) op.onclick = openCutoffDialog;
   const ed = pane.querySelector('[data-edc]'); if (ed) ed.onclick = () => editCutoffDialog(cut._id);
-  const cl = pane.querySelector('[data-close]'); if (cl) cl.onclick = async () => {
-    if (!(await confirmBox(`${T('confirm_close')}<br><br><b>${D.fmt(cut.date)}</b>`, T('close_cutoff'), true))) return;
-    const x = db.cutoffs.find(y => y._id === cut._id);
-    if (SCH()) x.snapshot = PROG.rows(x._id).map(r => [r.a.id, r.e.status, r.e.pctR, r.e.as, r.e.af, r.e.rd, r.pl]);
-    x.status = 'closed'; x.closedAt = nowISO(); x.closedBy = S.user.name; stamp(x); touch('close cut-off', x.date); render();
-  };
+  const cl = pane.querySelector('[data-close]'); if (cl) cl.onclick = () => CUTM.close(cut._id);   // normal close, or close after a correction (src/cutm.js)
   // outputs
   const fx = pane.querySelector('[data-fix]'); if (fx) fx.onclick = () => { S.ui.prog = S.ui.prog || { q: '', codes: {}, page: 0, sel: new Set(), la: 14 }; S.ui.prog.focus = 'issues'; go('progress'); };
   const gb = pane.querySelector('[data-gen]'); if (gb) gb.onclick = async () => {
@@ -6503,6 +6518,156 @@ PAGES.sources = v => {
   const jf = pane.querySelector('[data-jf]'), ij = pane.querySelector('[data-ij]'); if (ij) ij.onclick = () => jf.click();
   if (jf) jf.onchange = async () => { try { const d = JSON.parse(await jf.files[0].text()); if (d.id !== S.db.id && !(await confirmBox(`${d.id} ≠ ${S.db.id}`, 'OK', true))) return; S.db = mergeDB(S.db, d); touch('merge database', jf.files[0].name); toast(T('merged'), 'ok'); render(); } catch (e) { toast(e.message, 'bad'); } };
   const lx = pane.querySelector('[data-lxx]'); if (lx) lx.onclick = () => LSX.export(); const li = pane.querySelector('[data-lxi]'); if (li) li.onclick = () => LSX.import();
+};
+
+/* ===== cut-off management (06-Dec-2026, decision 150) =====
+   1. View: any user picks a cut-off on the top bar (both portals) – every page then shows the data of that cut-off, read only, for this user and
+      this session only (S.ui.vcut). A closed cut-off is shown from its snapshot (the values frozen when it was closed), not re-computed on the latest XER.
+   2. Re-open for edit: a closed cut-off can be re-opened while another one is open – the open one is put on hold (status 'hold') and comes back
+      open by itself when the re-opened one is closed again. On that close the snapshot keeps every activity not touched during the correction;
+      the corrected activities are re-computed, and the later closed cut-offs can take the carried corrections (actual dates, delay fields).
+   3. Delete: the latest cut-off, or any cut-off without entries (the carry of the later cut-offs stays whole). A backup of the database is written
+      to Database/Backups first; the record is kept with _del (hidden everywhere, merged to the whole team, back with a backup). */
+const CUTM = {
+  all: (db = S.db) => live(db.cutoffs).sort((a, b) => b.date.localeCompare(a.date)),
+  held: (db = S.db) => live(db.cutoffs).find(c => c.status === 'hold') || null,
+  ents: cid => Object.keys((S.db.updates || {})[cid] || {}).length,
+  // --- 1. view ---
+  view(db = S.db) { const v = S.ui && S.ui.vcut; if (!v || !db || v.db !== db.id) return null; const c = live(db.cutoffs).find(x => x._id === v.c); return c && c.status !== 'open' ? c : null; },
+  setView(cid) {
+    const o = openCutoff(), c = cid && live(S.db.cutoffs).find(x => x._id === cid);
+    S.ui.vcut = c && c.status !== 'open' ? { db: S.db.id, c: c._id } : null;
+    _dbVer++; _tgtCache = null; RPX.key = ''; CUTM._fz = null;
+    if (S.ui.vcut) audit('view cut-off', `${c.date} #${c.reportNo || ''}`);
+    toast(S.ui.vcut ? LBL(`Showing cut-off ${D.fmt(c.date)} – read only`, `عرض تاريخ القطع ${D.fmt(c.date)} – للقراءة فقط`) : LBL(`Back to the current cut-off${o ? ' ' + D.fmt(o.date) : ''}`, `العودة لتاريخ القطع الحالي${o ? ' ' + D.fmt(o.date) : ''}`), 'ok');
+    render(true);
+  },
+  stLbl: s => s === 'open' ? T('open') : s === 'hold' ? LBL('On hold', 'معلّق') : s === 'closed' ? T('closed') : h(s || ''),
+  stBdg: s => `<span class="bdg ${s === 'open' ? 'info' : s === 'hold' ? 'warn' : s === 'closed' ? 'ok' : ''}">${CUTM.stLbl(s)}</span>`,
+  // the snapshot of the viewed closed cut-off: Map activity → [id, status, pct, as, af, rd, planned]
+  _fz: null,
+  frozen(cid) {
+    const v = CUTM.view(); if (!v || v._id !== cid || !(v.snapshot || []).length) return null;
+    const k = `${cid}|${v._at}|${v.snapshot.length}`; if (CUTM._fz && CUTM._fz.k === k) return CUTM._fz.m;
+    CUTM._fz = { k, m: new Map(v.snapshot.map(s => [s[0], s])) }; return CUTM._fz.m;
+  },
+  effS(a, s, u) { // effective values of an activity read from a snapshot row
+    const e = { pct: N(s[2]), pctR: Math.round(N(s[2])), status: s[1] || 'Not Started', as: s[3] || '', af: s[4] || '', rd: N(s[5]), hasIn: !!u && isNum(u.ctr) };
+    const p6 = PROG.p6(a); e.changed = p6.status !== e.status || p6.pct !== e.pctR || p6.as !== e.as || p6.af !== e.af || p6.rd !== e.rd; return e;
+  },
+  // the top-bar chip (Data collection portal) and the read-only / correction banner
+  chip() {
+    const v = CUTM.view(), o = openCutoff(), c = v || o;
+    if (!c) return `<button class="chip sync-err cvc" data-vcut title="${h(LBL('Choose a cut-off to view', 'اختر تاريخ قطع للعرض'))}">${T('no_cutoff')} ▾</button>`;
+    return `<button class="chip co cvc${v ? ' vw' : ''}" data-vcut title="${h(LBL('Choose the cut-off whose data is shown', 'اختر تاريخ القطع الذي تُعرض بياناته'))}">${v ? LBL('Viewing', 'عرض') : T('cutoff')}: <b>${D.fmt(c.date)}</b> ▾</button><span class="chip">${T('report_no')} <b>${h(c.reportNo || '')}</b></span>`;
+  },
+  bar() {
+    const v = CUTM.view(), o = openCutoff(), hd = CUTM.held();
+    if (v) return `<div class="cvbar vw">${ic('eye')}<div>${LBL(`You are viewing the data of cut-off <b dir="ltr">${D.fmt(v.date)}</b> · report ${h(v.reportNo || '')} (${CUTM.stLbl(v.status)}) – read only, for you only. Progress entries, imports and the P6 file are off; the daily registers are not tied to a cut-off and stay as they are.`, `تعرض الآن بيانات تاريخ القطع <b dir="ltr">${D.fmt(v.date)}</b> · تقرير ${h(v.reportNo || '')} (${CUTM.stLbl(v.status)}) – للقراءة فقط ولك وحدك. إدخال الإنجاز والاستيراد وملف P6 مُعطّلة؛ السجلات اليومية غير مرتبطة بتاريخ القطع وتبقى كما هي.`)}</div><button class="btn sm" data-vback>${ic('reload')}${o ? LBL(`Back to ${D.fmt(o.date)}`, `العودة إلى ${D.fmt(o.date)}`) : LBL('Back to the current cut-off', 'العودة للقطع الحالي')}</button></div>`;
+    if (hd && o) return `<div class="cvbar cr">${ic('warn')}<div>${LBL(`Cut-off <b dir="ltr">${D.fmt(o.date)}</b> is re-opened for corrections; <b dir="ltr">${D.fmt(hd.date)}</b> is on hold and opens again by itself when <b dir="ltr">${D.fmt(o.date)}</b> is closed (Sources &amp; outputs › Database &amp; cut-off).`, `تاريخ القطع <b dir="ltr">${D.fmt(o.date)}</b> مُعاد فتحه للتعديل؛ و<b dir="ltr">${D.fmt(hd.date)}</b> معلّق ويُفتح تلقائياً عند إغلاق <b dir="ltr">${D.fmt(o.date)}</b> (المصادر والمخرجات › قاعدة البيانات وتاريخ القطع).`)}</div>${hasPerm('p6') && S.page !== 'sources' ? `<button class="btn sm" data-go-src>${LBL('Open', 'فتح')} ›</button>` : ''}</div>`;
+    return '';
+  },
+  wire(root) {
+    root.querySelectorAll('[data-vcut]').forEach(b => b.onclick = e => { e.stopPropagation(); CUTM.pick(); });
+    root.querySelectorAll('[data-vback]').forEach(b => b.onclick = () => CUTM.setView(null));
+    root.querySelectorAll('[data-go-src]').forEach(b => b.onclick = () => go('database'));
+  },
+  pick() { // the list of cut-offs: choose the one to view
+    const cs = CUTM.all(), v = CUTM.view(), o = openCutoff(), cur = v || o;
+    if (!cs.length) { toast(T('no_cutoff'), 'bad'); return; }
+    const row = c => `<button class="cvp ${cur && cur._id === c._id ? 'on' : ''}" data-cv="${c._id}"><b dir="ltr">${D.fmt(c.date)}</b><span class="muted small">${D.dow(c.date)}</span><span>${T('report_no')} <b>${h(c.reportNo || '')}</b></span>${CUTM.stBdg(c.status)}<span class="tiny muted">${fmtN(CUTM.ents(c._id))} ${T('entries')}${c.status !== 'open' ? ` · ${(c.snapshot || []).length ? LBL('snapshot', 'لقطة') : LBL('no snapshot', 'بدون لقطة')}` : ''}</span>${c.status === 'open' ? `<em class="tiny">${LBL('current', 'الحالي')}</em>` : ''}</button>`;
+    modal({ title: LBL('View the data of a cut-off', 'عرض البيانات حسب تاريخ قطع'), size: 'sm', body: `<div class="tiny muted" style="margin-bottom:8px">${LBL('The pages and the report show the chosen cut-off, read only, for you only. Choose the current (open) one to go back to normal work.', 'تعرض الصفحات والتقرير تاريخ القطع المختار للقراءة فقط ولك وحدك. اختر الحالي (المفتوح) للعودة للعمل العادي.')}</div><div class="cvpl">${cs.map(row).join('')}</div>`,
+      foot: `<span class="sp"></span>${v ? `<button class="btn" data-back>${LBL('Back to the current cut-off', 'العودة للقطع الحالي')}</button>` : ''}<button class="btn" data-c>${T('cancel')}</button>`,
+      onMount: (el, close) => {
+        el.querySelector('[data-c]').onclick = close; const bk = el.querySelector('[data-back]'); if (bk) bk.onclick = () => { close(); CUTM.setView(null); };
+        el.querySelectorAll('[data-cv]').forEach(b => b.onclick = () => { close(); const c = cs.find(x => x._id === b.dataset.cv); if (!c) return; if ((cur && cur._id === c._id)) return; CUTM.setView(c.status === 'open' ? null : c._id); });
+      } });
+  },
+  // --- snapshots ---
+  snap: cid => SCH() ? PROG.rows(cid).map(r => [r.a.id, r.e.status, r.e.pctR, r.e.as, r.e.af, r.e.rd, r.pl]) : [],
+  touched(cid, since) { const out = new Set(); if (!since) return out; Object.entries((S.db.updates || {})[cid] || {}).forEach(([id, u]) => { if (u && Object.values(u._t || {}).some(t => t >= since)) out.add(id); }); return out; },
+  // a snapshot row re-computed from the frozen row: P6 values of that time stay (keepPct: the % of the frozen row stays the floor)
+  reRow(cid, a, s, keepPct) {
+    const u = PROG.um(cid, a.id), a2 = Object.assign({}, a, { status: s[1], pct: keepPct ? N(s[2]) : 0, as: s[3] || '', af: s[4] || '', rd: N(s[5]) });
+    const e = PROG.eff(a2, u); return [a.id, e.status, e.pctR, e.as, e.af, e.rd, s[6]];
+  },
+  // --- 2. re-open for edit ---
+  reopen(cid) {
+    const db = S.db, x = live(db.cutoffs).find(c => c._id === cid); if (!x || x.status !== 'closed') return;
+    if (!hasPerm('p6')) { toast(T('readonly'), 'bad'); return; }
+    if (CUTM.held()) { toast(LBL('Close the cut-off re-opened for corrections first.', 'أغلق أولاً تاريخ القطع المُعاد فتحه للتعديل.'), 'bad'); return; }
+    const o = openCutoff(), later = live(db.cutoffs).filter(c => c.status === 'closed' && c.date > x.date);
+    modal({ title: LBL('Re-open the cut-off for corrections', 'إعادة فتح تاريخ القطع للتعديل'), size: 'sm', body: `<div style="font-size:14px;margin-bottom:10px"><b dir="ltr">${D.fmt(x.date)}</b> · ${T('report_no')} ${h(x.reportNo || '')}</div>
+      <ul class="cvul">${o ? `<li>${LBL(`The open cut-off <b dir="ltr">${D.fmt(o.date)}</b> is put on hold (its entries stay) and opens again by itself when <b dir="ltr">${D.fmt(x.date)}</b> is closed.`, `تاريخ القطع المفتوح <b dir="ltr">${D.fmt(o.date)}</b> يُعلّق (إدخالاته محفوظة) ويُفتح تلقائياً عند إغلاق <b dir="ltr">${D.fmt(x.date)}</b>.`)}</li>` : ''}
+      <li>${LBL('While it is open, the entries of the team go to this cut-off and the report shows it.', 'أثناء فتحه تُسجَّل إدخالات الفريق على هذا التاريخ ويعرضه التقرير.')}</li>
+      <li>${LBL('On close, its snapshot keeps every activity that was not corrected.', 'عند إغلاقه تبقى لقطته كما هي لكل نشاط لم يُعدَّل.')}${later.length ? ' ' + LBL(`The ${later.length} later closed cut-off(s) can take the corrected actual dates.`, `ويمكن ترحيل التواريخ الفعلية المعدّلة إلى ${later.length} تاريخ قطع مغلق لاحق.`) : ''}</li></ul>
+      <label class="f">${LBL('Reason (optional)', 'السبب (اختياري)')}<input class="in" data-r maxlength="200" dir="auto"></label>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-o>${LBL('Re-open for corrections', 'إعادة فتح للتعديل')}</button>`,
+      onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; el.querySelector('[data-o]').onclick = () => {
+        const note = el.querySelector('[data-r]').value.trim(), at = nowISO();
+        if (o) { const y = db.cutoffs.find(c => c._id === o._id); y.status = 'hold'; y.heldAt = at; y.heldBy = S.user.name; y.heldFor = x._id; stamp(y); }
+        const c = db.cutoffs.find(y => y._id === x._id); c.status = 'open'; c.reopenedAt = at; c.reopenedBy = S.user.name; c.reopenHeld = o ? o._id : '';
+        c.reopens = [...(c.reopens || []), { at, by: S.user.name, note, held: o ? o.date : '' }]; stamp(c);
+        S.ui.vcut = null; touch('reopen cut-off', `${x.date}${o ? ` · ${o.date} ${LBL('on hold', 'معلّق')}` : ''}${note ? ` · ${note}` : ''}`); close(); toast(T('saved'), 'ok'); render(true);
+      }; } });
+  },
+  // --- close (normal, or after a correction) ---
+  async close(cid) {
+    const db = S.db, x = db.cutoffs.find(c => c._id === cid); if (!x) return;
+    const hd = CUTM.held(), later = live(db.cutoffs).filter(c => c.status === 'closed' && c.date > x.date).sort((a, b) => a.date.localeCompare(b.date));
+    const corr = !!(x.reopenedAt && (x.snapshot || []).length), T0 = CUTM.touched(x._id, x.reopenedAt);
+    let carry = false;
+    if (!corr && !hd) { if (!(await confirmBox(`${T('confirm_close')}<br><br><b>${D.fmt(x.date)}</b>`, T('close_cutoff'), true))) return; }
+    else {
+      const ok = await new Promise(res => modal({ title: LBL('Close the corrected cut-off', 'إغلاق تاريخ القطع بعد التعديل'), size: 'sm', body: `<div style="font-size:14px;margin-bottom:10px"><b dir="ltr">${D.fmt(x.date)}</b> · ${T('report_no')} ${h(x.reportNo || '')}</div>
+        <ul class="cvul"><li>${corr ? LBL(`${fmtN(T0.size)} activity(ies) corrected since it was re-opened: their snapshot rows are re-computed; all the others keep the values of the first close.`, `${fmtN(T0.size)} نشاط عُدِّل منذ إعادة الفتح: تُعاد حساب لقطتها، وباقي الأنشطة تبقى بقيم الإغلاق الأول.`) : LBL('A snapshot of all activities is kept.', 'تُحفظ لقطة لكل الأنشطة.')}</li>
+        ${hd ? `<li>${LBL(`<b dir="ltr">${D.fmt(hd.date)}</b> opens again (it was on hold).`, `يُعاد فتح <b dir="ltr">${D.fmt(hd.date)}</b> (كان معلّقاً).`)}</li>` : ''}</ul>
+        ${later.length && T0.size ? `<label class="small cvck"><input type="checkbox" data-k checked> ${LBL(`Carry the corrected actual dates and delay fields into the snapshots of the ${later.length} later closed cut-off(s) (${later.map(c => D.fmt(c.date)).join(', ')}). Their % stays as closed.`, `ترحيل التواريخ الفعلية وحقول التأخير المعدّلة إلى لقطات ${later.length} تاريخ قطع مغلق لاحق (${later.map(c => D.fmt(c.date)).join('، ')}). نسبها تبقى كما أُغلقت.`)}</label>` : ''}`,
+        foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn danger" data-o>${T('close_cutoff')}</button>`,
+        onMount: (el, close) => { el.querySelector('[data-c]').onclick = () => { res(false); close(); }; el.querySelector('[data-o]').onclick = () => { const k = el.querySelector('[data-k]'); carry = !!(k && k.checked); res(true); close(); }; }, onClose: () => res(false) }));
+      if (!ok) return;
+    }
+    if (SCH()) {
+      if (corr) { const old = new Map(x.snapshot.map(s => [s[0], s])); x.snapshot = PROG.rows(x._id).map(r => { const s = old.get(r.a.id); if (!s) return [r.a.id, r.e.status, r.e.pctR, r.e.as, r.e.af, r.e.rd, r.pl]; if (!T0.has(r.a.id)) return s; const ctrT = (((r.uo || {})._t) || {}).ctr; return CUTM.reRow(x._id, r.a, s, !(ctrT && ctrT >= x.reopenedAt)); }); }
+      else x.snapshot = CUTM.snap(x._id);
+    }
+    x.status = 'closed'; x.closedAt = nowISO(); x.closedBy = S.user.name; if (corr) { x.correctedAt = x.closedAt; x.corrected = T0.size; } delete x.reopenHeld; delete x.reopenedAt; stamp(x);
+    if (carry && SCH()) { _dbVer++; const byId = new Map(PROG.acts().map(a => [a.id, a])); later.forEach(c => { const y = db.cutoffs.find(z => z._id === c._id); if (!(y.snapshot || []).length) return;
+      y.snapshot = y.snapshot.map(s => T0.has(s[0]) && byId.has(s[0]) ? CUTM.reRow(y._id, byId.get(s[0]), s, true) : s); y.snapAt = nowISO(); stamp(y); }); }
+    touch('close cut-off', `${x.date}${corr ? ` · ${LBL('corrected', 'بعد التعديل')} ${T0.size}` : ''}${carry ? ` · ${LBL('carried to', 'رُحّل إلى')} ${later.map(c => c.date).join(', ')}` : ''}`);
+    if (hd) { const y = db.cutoffs.find(c => c._id === hd._id); y.status = 'open'; y.resumedAt = nowISO(); delete y.heldFor; stamp(y); touch('resume cut-off', y.date); }
+    render(true);
+  },
+  // --- 3. delete ---
+  canDel(c) { const cs = CUTM.all(); return !CUTM.held() && (cs[0] && cs[0]._id === c._id || CUTM.ents(c._id) === 0); },
+  async del(cid) {
+    const db = S.db, x = live(db.cutoffs).find(c => c._id === cid); if (!x) return;
+    if (!hasPerm('p6')) { toast(T('readonly'), 'bad'); return; }
+    if (!CUTM.canDel(x)) { toast(CUTM.held() ? LBL('Close the cut-off re-opened for corrections first.', 'أغلق أولاً تاريخ القطع المُعاد فتحه للتعديل.') : LBL('Only the latest cut-off, or a cut-off without entries, can be deleted (the later cut-offs carry its entries).', 'يمكن حذف آخر تاريخ قطع فقط، أو تاريخ قطع بدون إدخالات (التواريخ اللاحقة ترحّل إدخالاته).'), 'bad'); return; }
+    const n = CUTM.ents(x._id), ex = (x.exports || []).length;
+    if (!(await confirmBox(`${LBL('Delete the cut-off', 'حذف تاريخ القطع')} <b dir="ltr">${D.fmt(x.date)}</b> · ${T('report_no')} ${h(x.reportNo || '')} (${CUTM.stLbl(x.status)})${LBL('?', '؟')}<ul class="cvul" style="margin-top:10px"><li>${LBL(`${fmtN(n)} progress entries and ${fmtN(ex)} P6 file record(s) go with it.`, `تُحذف معه ${fmtN(n)} إدخال إنجاز و${fmtN(ex)} سجل ملف P6.`)}</li><li>${LBL('A backup of the database is written first to Database/Backups (downloaded when no folder is linked).', 'تُحفظ أولاً نسخة احتياطية من القاعدة في Database/Backups (أو تُنزَّل إذا لم يكن هناك مجلد مرتبط).')}</li><li>${LBL('Removed for the whole team at the next sync; the activity log keeps it.', 'يُحذف لكل الفريق مع المزامنة التالية؛ ويبقى في سجل النشاط.')}</li></ul>`, LBL('Delete', 'حذف'), true))) return;
+    try { await saveOutput(`${db.id}_Platform_DB_${todayISO()}_before_delete_cutoff_${x.date}.json`, new Blob([JSON.stringify(db)], { type: 'application/json' }), 'Database/Backups'); }
+    catch (e) { if (!(await confirmBox(LBL('The backup could not be written. Delete anyway?', 'تعذّر حفظ النسخة الاحتياطية. الحذف على أي حال؟'), LBL('Delete', 'حذف'), true))) return; }
+    const c = db.cutoffs.find(y => y._id === x._id); c._del = true; c.deletedAt = nowISO(); c.deletedBy = S.user.name; stamp(c);
+    if (S.ui.vcut && S.ui.vcut.c === x._id) S.ui.vcut = null;
+    touch('delete cut-off', `${x.date} #${x.reportNo || ''} (${x.status}) · ${n} ${LBL('entries', 'إدخال')}`); toast(LBL('Cut-off deleted', 'تم حذف تاريخ القطع'), 'ok'); render(true);
+  },
+  // the action buttons of a row of the cut-off history (Sources & outputs)
+  acts(x, cP6) {
+    const v = CUTM.view(), b = [];
+    if (x.status !== 'open') b.push(v && v._id === x._id ? `<button class="btn sm" data-vback>${ic('reload')}${LBL('Back', 'عودة')}</button>` : `<button class="btn sm ghost" data-cvw="${x._id}" title="${h(LBL('View the data of this cut-off (read only)', 'عرض بيانات هذا التاريخ (قراءة فقط)'))}">${ic('eye')}${LBL('View', 'عرض')}</button>`);
+    if (cP6 && x.status === 'closed' && !CUTM.held()) b.push(`<button class="btn sm" data-reo="${x._id}" title="${h(LBL('Re-open for corrections', 'إعادة فتح للتعديل'))}">${ic('pen')}${T('reopen')}</button>`);
+    if (cP6 && CUTM.canDel(x)) b.push(`<button class="btn sm ghost danger" data-cdel="${x._id}" title="${h(LBL('Delete this cut-off', 'حذف تاريخ القطع'))}">${ic('trash')}</button>`);
+    return `<div class="cvacts">${b.join('')}</div>`;
+  },
+  wireRows(root) {
+    root.querySelectorAll('[data-reo]').forEach(b => b.onclick = () => CUTM.reopen(b.dataset.reo));
+    root.querySelectorAll('[data-cdel]').forEach(b => b.onclick = () => CUTM.del(b.dataset.cdel));
+    root.querySelectorAll('[data-cvw]').forEach(b => b.onclick = () => CUTM.setView(b.dataset.cvw));
+    root.querySelectorAll('[data-vback]').forEach(b => b.onclick = () => CUTM.setView(null));
+  },
+  // a note on the card of the open cut-off while it is re-opened for corrections
+  cardNote(cut) { const hd = CUTM.held(); return cut && hd ? `<div class="iowarn cvnote">${ic('warn')}${LBL(`Re-opened for corrections · ${D.fmt(hd.date)} on hold until this one is closed`, `مُعاد فتحه للتعديل · ${D.fmt(hd.date)} معلّق حتى إغلاق هذا التاريخ`)}</div>` : ''; }
 };
 
 /* ---------- INVOICES page (rebuilt 18-Nov-2026, decision 89) ----------
@@ -7729,7 +7894,7 @@ function rolePinsDialog() {
 /* ---------- Activity log (platform manager only): the last 50 changes, who made them, and a Go button to the place ---------- */
 const AL_ACT = { 'notice of delay exported': ['Notices of delay exported', 'تصدير إخطارات التأخير'], 'notice of delay issued': ['Notice of delay issued', 'إصدار إخطار تأخير'], 'notice of delay printed': ['Notice of delay printed', 'طباعة إخطار تأخير'], 'notice of delay submitted': ['Notice of delay submitted', 'تسجيل تقديم إخطار تأخير'], 'notice of delay submission edited': ['Notice submission edited', 'تعديل تقديم إخطار'], 'notice of delay cancelled': ['Notice of delay cancelled', 'إلغاء إخطار تأخير'], 'notice of delay deleted': ['Notice of delay deleted', 'حذف إخطار تأخير'], 'notice period': ['Notice periods', 'مدد الإخطار'],
   'user added': ['User added', 'إضافة مستخدم'], 'user edited': ['User edited', 'تعديل مستخدم'], 'user deleted': ['User deleted', 'حذف مستخدم'], 'PIN changed': ['PIN changed', 'تغيير الرمز'], 'PINs changed': ['Access PINs changed', 'تغيير رموز الدخول'],
-  'open cut-off': ['Cut-off opened', 'فتح تاريخ قطع'], 'close cut-off': ['Cut-off closed', 'إغلاق تاريخ قطع'], 'edit cut-off': ['Cut-off edited', 'تعديل تاريخ القطع'], 'reopen cut-off': ['Cut-off reopened', 'إعادة فتح تاريخ القطع'], 'import XER': ['Update XER loaded', 'تحميل XER التحديث'], 'import baseline XER': ['Baseline XER loaded', 'تحميل XER الأساسي'], 'P6 export': ['P6 file generated', 'إنشاء ملف P6'],
+  'open cut-off': ['Cut-off opened', 'فتح تاريخ قطع'], 'close cut-off': ['Cut-off closed', 'إغلاق تاريخ قطع'], 'edit cut-off': ['Cut-off edited', 'تعديل تاريخ القطع'], 'reopen cut-off': ['Cut-off reopened', 'إعادة فتح تاريخ القطع'], 'delete cut-off': ['Cut-off deleted', 'حذف تاريخ القطع'], 'resume cut-off': ['Cut-off opened again (was on hold)', 'إعادة فتح تاريخ القطع المعلّق'], 'view cut-off': ['Cut-off viewed', 'عرض تاريخ قطع'], 'import XER': ['Update XER loaded', 'تحميل XER التحديث'], 'import baseline XER': ['Baseline XER loaded', 'تحميل XER الأساسي'], 'P6 export': ['P6 file generated', 'إنشاء ملف P6'],
   'update history scanned': ['XER folder read', 'قراءة فولدر XER'], 'report source': ['Report source linked', 'ربط مصدر التقرير'], '4D model imported': ['4D model imported', 'استيراد موديل 4D'], '4D model removed': ['4D model removed', 'إزالة موديل 4D'], 'opening image': ['Cover image', 'صورة الغلاف'], 'opening image removed': ['Cover image removed', 'إزالة صورة الغلاف'],
   'OneDrive link': ['Database linked (OneDrive)', 'ربط القاعدة (OneDrive)'], 'OneDrive unlink': ['Database unlinked', 'فك ربط القاعدة'], 'project folder': ['Data folder linked', 'ربط مجلد البيانات'], 'merge database': ['Database merged', 'دمج قاعدة بيانات'],
   'project setup': ['Project setup saved', 'حفظ إعداد المشروع'], 'project setup from XER': ['Project setup from XER', 'إعداد المشروع من XER'], lists: ['List saved', 'حفظ قائمة'], parameters: ['Parameters saved', 'حفظ المعايير'], 'P6 activity codes': ['P6 codes saved', 'حفظ أكواد P6'], 'replace code values': ['Code values replaced', 'استبدال قيم الأكواد'],
@@ -9851,7 +10016,7 @@ const RP = {
     /* top bar (28-Nov-2026, decision 123): identity · report chips · actions (Hide, Present, Print) · portal tools (icons) · user · utilities – one row, nothing wraps or scrolls */
     document.getElementById('app').innerHTML = `<div class="rpo rpo3 ${edit ? 'rv-ed' : ''}">
       <header class="rp-h rh">${id.logo ? `<span class="rp-logo"><img src="${id.logo}" alt=""></span>` : ''}${typeof PJ !== 'undefined' ? PJ.rpHead(p) : `<div class="rp-pt"><b dir="auto" title="${h(projTitle(p))}">${h(projTitle(p))}</b><span><bdi>${h(p.number)} · ${h(p.code)}</bdi> · ${LBL('Reports & 4D', 'التقارير و4D')}</span></div>`}
-        <div class="rh-meta">${cut ? `<span class="rh-c co" title="${T('report_no')}">${LBL('Report', 'تقرير')} <b dir="ltr">${h(cut.reportNo || '')}</b></span><span class="rh-c" title="${T('cutoff')}">${LBL('Cut-off', 'القطع')} <b dir="ltr">${D.fmt(cut.date)}</b></span>` : ''}${sch ? `<span class="rh-c dd" title="${T('data_date')}">${LBL('Data date', 'تاريخ البيانات')} <b dir="ltr">${D.fmt(sch.dataDate)}</b></span>` : ''}<span class="chip rh-sy" id="syncChip"></span></div><span class="sp"></span>
+        <div class="rh-meta">${cut ? `<span class="rh-c co" title="${T('report_no')}">${LBL('Report', 'تقرير')} <b dir="ltr">${h(cut.reportNo || '')}</b></span><button class="rh-c cvc${CUTM.view() ? ' vw' : ''}" data-vcut title="${h(LBL('Choose the cut-off whose data the report shows', 'اختر تاريخ القطع الذي يعرضه التقرير'))}">${CUTM.view() ? LBL('Viewing', 'عرض') : LBL('Cut-off', 'القطع')} <b dir="ltr">${D.fmt(cut.date)}</b> ▾</button>${CUTM.view() ? `<button class="rh-c cvx" data-vback title="${h(LBL('Back to the current cut-off', 'العودة للقطع الحالي'))}">✕</button>` : ''}` : ''}${sch ? `<span class="rh-c dd" title="${T('data_date')}">${LBL('Data date', 'تاريخ البيانات')} <b dir="ltr">${D.fmt(sch.dataDate)}</b></span>` : ''}<span class="chip rh-sy" id="syncChip"></span></div><span class="sp"></span>
         <div class="rh-g rh-act">${cfg ? tb('data-rvedit', 'eyeoff', 'Hide mode', 'وضع الإخفاء', LBL('Hide mode – hide any information of the report (cards, items, table columns and rows, chart series) from the view, presentation and print; nothing is deleted', 'وضع الإخفاء – إخفاء أي معلومة في التقرير (كروت، عناصر، أعمدة وصفوف الجداول، سلاسل الرسوم) من العرض والتقديم والطباعة؛ لا يُحذف شيء'), edit ? 'on' : '') : ''}${tb('data-rppres', 'play', 'Present', 'عرض تقديمي', LBL('Presentation mode – choose the pages to show', 'وضع العرض – اختر الصفحات التي تُعرض'), 'pres')}${prn ? tb('data-rpprint', 'print', 'Print', 'طباعة', LBL('Print / PDF – this page as it is set now (the whole report: button “Print report” on the cover)', 'طباعة / PDF – هذه الصفحة بحالتها الحالية (التقرير كاملاً: زر "طباعة التقرير" في الغلاف)')) : ''}</div>
         ${tools.length ? `<div class="rh-g rh-tools" role="group" aria-label="${LBL('Portal tools', 'أدوات البوابة')}">${tools.map(x => `<button class="rh-i ${x.k === S.ui.rpPage ? 'on' : ''}" data-rp="${x.k}" data-tool="${x.k}" title="${rpLbl(x)}" aria-label="${rpLbl(x)}">${ic(x.i || 'folder')}</button>`).join('')}</div>` : ''}
         ${S.user.id ? `<button class="rh-u" data-mypin title="${h(T('u_change_mine'))}">${ic('user')}<b dir="auto">${h(S.user.name)}</b>${ic('key', 'k')}</button>` : `<span class="rh-u" title="${h(S.user.name)}">${ic('user')}<b dir="auto">${h(S.user.name)}</b></span>`}
@@ -9862,7 +10027,7 @@ const RP = {
       <footer class="rp-f" dir="ltr">${h(sigLine())}</footer></div>`;
     const app = document.getElementById('app');
     app.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => { if (b.dataset.rp === S.ui.rpPage && !b.closest('.pb-band')) return; RP.go(b.dataset.rp); });   // the open page: no redraw (a double-click renames it)
-    RPG.wire(app);
+    RPG.wire(app); CUTM.wire(app);
     app.querySelector('[data-prev]').onclick = () => RP.step(-1); app.querySelector('[data-next]').onclick = () => RP.step(1);
     app.querySelector('[data-lang]').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; savePrefs(); RP.render(); };
     const mp = app.querySelector('[data-mypin]'); if (mp) mp.onclick = RP.changeMyPin;

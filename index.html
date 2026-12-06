@@ -2321,6 +2321,29 @@ html[dir=rtl] .aih{letter-spacing:0}
 .drmode button+button{border-inline-start:1px solid var(--line)}.drmode button.on{background:var(--navy);color:#fff}.drmode svg{width:14px;height:14px}
 .dr2 .drdirty{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:var(--warn,#B76E00)}.dr2 .drdirty[hidden]{display:none}.dr2 .drdirty svg{width:14px;height:14px}.drsep{width:1px;height:20px;background:var(--line);margin:0 2px}
 .drtip{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--ink3);margin-inline-start:auto}.drtip svg{width:13px;height:13px}
+/* decision 149 – translation bookmarks on user entries (src/trb.js) */
+.trw{display:flex;align-items:flex-start;gap:4px;min-width:0}.trw>:not(.trb){flex:1 1 auto;min-width:0}
+.trb{flex:none;display:inline-flex;align-items:center;justify-content:center;width:17px;height:19px;padding:0;margin:0;border:0;border-radius:4px;background:transparent;cursor:pointer;color:#B78A2B;vertical-align:top;line-height:1}
+.trb svg{width:13px;height:15px;stroke-width:1.9}.trb.ok svg{fill:#E8B54D;stroke:#A87B1F}.trb.no{color:#A9B6C1;opacity:.75}.trb.no svg{fill:none;stroke-dasharray:2.4 1.8}
+.trb:hover,.trb:focus-visible{background:#F6EBD2;opacity:1;outline:none}.trb.no:hover{background:#E9EEF2;color:#5B6B7A}
+#xtrb{position:fixed;z-index:10060;display:none;width:min(440px,calc(100vw - 16px));background:#fff;border:1px solid #D9E1E7;border-top:3px solid #C99A2E;border-radius:10px;box-shadow:0 14px 34px rgba(18,32,43,.22);font-family:Inter,'IBM Plex Sans Arabic',system-ui,sans-serif;color:#12202B;overflow:hidden}
+#xtrb .trb-h{display:flex;align-items:center;gap:7px;padding:8px 12px;background:#0E4A55;color:#fff}#xtrb .trb-h svg{width:14px;height:14px;fill:#E8B54D;stroke:#E8B54D}#xtrb .trb-h b{font-size:12px;font-weight:600;flex:1}#xtrb .trb-h b span{opacity:.7;font-weight:500}
+#xtrb .trb-st{font-size:10px;font-weight:600;border-radius:10px;padding:2px 8px;white-space:nowrap}#xtrb .trb-st.ok{background:#DDF3E6;color:#14653A}#xtrb .trb-st.br{background:#FFF1D6;color:#8A5A00}#xtrb .trb-st.no{background:#ECEFF2;color:#5B6B7A}
+#xtrb .trb-g{display:grid;grid-template-columns:1fr 1fr}#xtrb .trb-c{padding:9px 12px 10px;min-width:0}#xtrb .trb-c+.trb-c{border-inline-start:1px solid #EEF2F5}
+#xtrb .trb-c h5{margin:0 0 4px;font-size:10px;font-weight:700;color:#7B8C99;letter-spacing:.02em;display:flex;gap:6px;align-items:center}#xtrb .trb-c h5 em{font-style:normal;font-weight:600;color:#A87B1F;background:#FBF3E1;border-radius:8px;padding:0 6px}
+#xtrb .trb-c p{margin:0;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto}#xtrb .trb-c[dir=rtl] p{font-family:'IBM Plex Sans Arabic',Inter,sans-serif;font-size:13px;line-height:1.7}
+#xtrb .trb-s{font-size:10px;color:#7B8C99;padding:0 12px 8px}
+#xtrb .trb-f{display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid #EEF2F5;background:#F8FAFB}#xtrb .trb-f .sp{flex:1}
+#xtrb .trb-f button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:11.5px;border:1px solid #D9E1E7;background:#fff;color:#12202B;border-radius:7px;padding:4px 9px;cursor:pointer}#xtrb .trb-f button svg{width:13px;height:13px}
+#xtrb .trb-f button.pri{background:#0E4A55;border-color:#0E4A55;color:#fff}#xtrb .trb-f button.lnk{border:0;background:none;color:#1D6FA5;padding:4px 2px}#xtrb .trb-f button:disabled{opacity:.5}
+.pgx .trw textarea.in,.trw>textarea.in{width:100%}
+.t.dlt .trw{gap:3px}.t.dlt .trw .trb{margin-top:-1px}
+.rq-cr b .trw,.rq-li .trw{display:flex}
+.aitr-src td{font-size:12px}.aitr-src .aipb{height:5px;margin:4px 0 0;max-width:180px}
+@media print{.trb,#xtrb{display:none!important}}
+.t.rq-t .rq-ttl .trw>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t.rq-t .rq-ttl.wr .trw>span{white-space:normal}
+.rq-ch .trw{flex:1;min-width:0}.rq-lg2 .trw .trb{margin-top:3px}
+.aibm{width:13px;height:13px;vertical-align:-2px;fill:#E8B54D;stroke:#A87B1F}
 
 </style>
 </head>
@@ -4573,7 +4596,7 @@ const TIP = {
     if (TIP.on) return; TIP.on = 1;
     const SEL = '[data-tip],[data-tipk],[data-tipf]';
     document.addEventListener('mouseover', e => {
-      const el = e.target.closest && !e.target.closest('.trb,#xtrb') && e.target.closest(SEL);   // decision 148: the translation bookmark has its own card
+      const el = e.target.closest && !e.target.closest('.trb,#xtrb') && e.target.closest(SEL);   // decision 149: the translation bookmark has its own card
       if (el === TIP.el) return; clearTimeout(TIP.tm); TIP.el = el;
       if (!el) { if (TIP.cur) TIP.hide(); return; }
       if (TIP.cur) { TIP.hide(); TIP.el = el; }
@@ -5085,7 +5108,7 @@ PAGES.progress = v => {
     if (cf && PROG.LOCK.includes(f)) { const l = lk(r.a, u, f);   // carried date: locked box with a padlock; ✎ for the record manager
       return `<div class="cfw ${l ? 'lkd' : 'unl'}"><input class="in ${cls} ${ec}" type="date" max="${cdate}" data-u="${f}" value="${h(val)}" ${en && !l ? '' : 'disabled'}>${l ? (mgr ? `<button type="button" class="cfe" data-unl="${f}" aria-label="${h(LBL('Edit the date (record manager)', 'تعديل التاريخ (مدير السجلات)'))}">${ic('pen')}</button>` : `<i class="cfl" aria-hidden="true">${ic('lock')}</i>`) : ''}</div>`; }
     if (type === 'sel') return `<select class="in ${ec}" data-u="${f}" ${en ? '' : 'disabled'}><option value=""></option>${CB.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${E(o)}</option>`).join('')}</select>`;
-    if (type === 'area') return TRB.wrap(`<textarea class="in tx ${ec}" rows="2" data-u="${f}" ${en ? '' : 'disabled'}>${h(val)}</textarea>`, val, f === 'reason' ? 'reason' : 'action');   // decision 148: translation bookmark
+    if (type === 'area') return TRB.wrap(`<textarea class="in tx ${ec}" rows="2" data-u="${f}" ${en ? '' : 'disabled'}>${h(val)}</textarea>`, val, f === 'reason' ? 'reason' : 'action');   // decision 149: translation bookmark
     const pc = ['ctr', 'cons', 'own'].includes(f);
     return `<input class="in ${cls} ${ec}" type="${type}" ${type === 'number' ? `min="0" ${pc ? 'max="100"' : ''} step="any"` : ''} ${type === 'date' ? `max="${cdate}"` : ''} data-u="${f}" value="${h(val)}" ${en ? '' : 'disabled'} ${f === 'rd' && r.e.status === 'In Progress' && !isNum(u.rd) ? `placeholder="${r.e.rd}"` : ''} ${pc && !isNum(val) ? `placeholder="${f === 'ctr' ? Math.round(r.a.pct) : ''}"` : ''}>`; };
   const NA = '<span class="na" aria-hidden="true">—</span>';   // milestones: one date only (start milestone → actual start, finish milestone → actual finish), no remaining duration
@@ -15445,7 +15468,7 @@ const laCyS = (c, ref, we) => c.d < ref ? 'od' : c.d <= we ? 'la' : '';
 /* the basis switch (P6 update XER | site cycle) – same markup on both pages */
 const laBasisHTML = (cls) => `<div class="${cls || 'la-bs'}" role="group" aria-label="${LBL('Look-ahead basis', 'أساس الأعمال القادمة')}"><button class="${laBasis() === 'xer' ? 'on' : ''}" data-lab="xer" title="${LBL('Dates of the latest P6 update (XER)', 'تواريخ آخر تحديث P6 (XER)')}">${LBL('P6 update (XER)', 'تحديث P6 (XER)')}</button><button class="${laBasis() === 'cy' ? 'on' : ''}" data-lab="cy" ${laCyOk() ? '' : 'disabled'} title="${LBL('Actual site progress + the cycle of the Vertical Progress Layout page (floor works)', 'التنفيذ الفعلي بالموقع + الدورة المسجلة في صفحة التقدم الرأسي (أعمال الأدوار)')}">${LBL('Site cycle', 'دورة الموقع')}</button></div>`;
 
-/* ===== TRANSLATION BOOKMARKS (06-Dec-2026, decision 148 – Yasser's item 1) =====
+/* ===== TRANSLATION BOOKMARKS (06-Dec-2026, decision 149 – Yasser's item 1) =====
    Free text that users type on the Data Collection pages gets a small bookmark beside it: hover it for the Arabic and the English
    side by side, click it to pin the card (copy · edit · translate in this browser). The same bookmark shows wherever the text
    appears in the Reports portal (Delays & Recovery, Quality & Safety, Documents and the record card).
@@ -15595,7 +15618,7 @@ const AI_MD = {"p4d": "# Unified 4D Prompt – Projects Control Platform\n\n**Ve
    Data Collection › Sources & outputs (the only place where files and links enter the platform), and builds the prompt ready to copy with the
    project's own data and links. The result comes back through Sources & outputs (the 4D model) or through this page (the EN / AR translations
    of the texts typed by the users – delay reasons / actions, HSE summaries, document and drawing titles, remarks – stored in the translation
-   memory db.rsums and shown as bookmarks, src/trb.js, decision 148).
+   memory db.rsums and shown as bookmarks, src/trb.js, decision 149).
    Tasks: 4D model (4D Simulation, Vertical Progress Layout) · Look-Ahead 3D · Drawings 3D layout · Translation of delay reasons / actions.
    The full method of the 4D work is the Unified 4D Prompt v3 (src/ai/p4d.md, embedded as AI_MD.p4d), downloadable from here.
    Claude is not called from the platform: the user copies the prompt into Claude and brings the result back (a direct link comes later). */
@@ -15660,7 +15683,7 @@ const AIA = {
     return { n: R.length, t: T_.length, gen, bv, pv, bMiss, pMiss, lvCode: !!CODE.role('level'), fix: (M && M.drawings) ? Object.keys(M.drawings.levels || {}).length + (M.drawings.levelRules || []).length : 0 };
   },
   /* ---------- delay reasons and corrective actions (Progress Updates → Delays & Recovery) ---------- */
-  texts() { return TRX.texts(); },   // decision 148: every translatable text of the project (src/trb.js)
+  texts() { return TRX.texts(); },   // decision 149: every translatable text of the project (src/trb.js)
   /* ---------- the requirements of each task: { t, st ok / warn / bad / opt, d, grp (Sources & outputs group to open) } ---------- */
   req(k) {
     const p = AIA.P(), B = S.db.baseline, U = S.db.schedule, sx = SRC.cfg('xer'), sp = SRC.cfg('photos'), M = M4(), H = (S.db.xhist || {}).updates || [], L = LBL;
@@ -15786,7 +15809,7 @@ const AIA = {
     try { return JSON.parse(txt); } catch (e) { throw err(L('The reply is not valid JSON.', 'الرد ليس JSON صالحاً.'), 'json'); }
   },
   TR_SCHEMA: { type: 'object', properties: { items: { type: 'array', items: { type: 'object', properties: { k: { type: 'string' }, en: { type: 'string' }, ar: { type: 'string' } }, required: ['k', 'en', 'ar'], additionalProperties: false } } }, required: ['items'], additionalProperties: false },
-  runTr(eng) {   // eng 'api' (Claude API, default) | 'br' (the browser's own translator – free, on the device; decision 148)
+  runTr(eng) {   // eng 'api' (Claude API, default) | 'br' (the browser's own translator – free, on the device; decision 149)
     const L = LBL, br = eng === 'br'; if (!AIA.can()) return toast(L('No permission', 'لا توجد صلاحية'), 'bad');
     if (!br && !AIA.key()) return AIA.keyDlg(() => AIA.runTr());
     const X = AIA.texts(), todo = X.miss.slice(); if (!todo.length) return toast(L('Every text is already translated.', 'كل النصوص مترجمة بالفعل.'), 'ok');
@@ -15816,7 +15839,7 @@ const AIA = {
       prog(1, 1, ''); review(L(`${got.length} of ${todo.length} texts translated – review and edit, then save.`, `تمت ترجمة ${got.length} من ${todo.length} نص – راجع وعدّل ثم احفظ.`));
     })();
     (async () => {
-      // decision 148: batches by size (titles are short, notes long) and 4 requests at a time; a reply cut for length is split and retried
+      // decision 149: batches by size (titles are short, notes long) and 4 requests at a time; a reply cut for length is split and retried
       const Q = []; for (let r = todo.slice(); r.length;) { const b = AIA.trBatch(r, AIA.BATCH, 6000); Q.push(b); r = r.slice(b.length); }
       let tot = Q.length, done = 0, fail = null; const pg2 = () => prog(done, tot, L(`${fmtN(got.length)} of ${fmtN(todo.length)} texts translated · batch ${done} of ${tot}… keep this window open.`, `تمت ترجمة ${fmtN(got.length)} من ${fmtN(todo.length)} نص · الدفعة ${done} من ${tot}… أبقِ هذه النافذة مفتوحة.`));
       const worker = async () => { while (running && !fail && Q.length) { const bt = Q.shift();

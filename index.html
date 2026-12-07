@@ -2446,6 +2446,11 @@ html[dir=rtl] .aih{letter-spacing:0}
 .rq-ch .trw{flex:1;min-width:0}.rq-lg2 .trw .trb{margin-top:3px}
 .aibm{width:13px;height:13px;vertical-align:-2px;fill:#E8B54D;stroke:#A87B1F}
 
+/* ===== decision 153 (07-Dec-2026): photos folder not shared with this account – notice + Retry ===== */
+.ph2-ld.e .btn svg{width:14px;height:14px;color:inherit}
+.ph2-wn{display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;border:1px solid #F0D9A8;background:#FFF8E8;border-radius:10px;color:#6B5320;font-size:12.5px;line-height:1.5}
+.ph2-wn>svg{width:16px;height:16px;flex:none;color:#C98A12}.ph2-wn span{flex:1}.ph2-wn .btn{flex:none}.ph2-wn .btn svg{width:13px;height:13px}
+
 </style>
 </head>
 <body>
@@ -6509,7 +6514,8 @@ PAGES.sources = v => {
   const size = new Blob([JSON.stringify(db)]).size;
   const drop = (kind, txt) => cP6 ? `<label class="drop iodr" data-drop="${kind}">${ic('up')}<span>${txt}</span><input type="file" accept=".xer" hidden></label>` : '';
   const kv = rows => `<dl class="iokv">${rows.filter(Boolean).map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join('')}</dl>`;
-  const srcBody = s => s ? kv([[LBL('Folder', 'المجلد'), `<b dir="auto">${h(s.name)}</b>`], [LBL('Link', 'الربط'), s.kind === 'cloud' ? LBL('OneDrive folder link – any device', 'رابط مجلد OneDrive – أي جهاز') : LBL(`This device of ${s.by || '—'}`, `جهاز ${s.by || '—'}`)]]) : `<span class="muted small">${LBL('Not linked', 'غير مرتبط')}</span>`;
+  const srcBody = s => s ? kv([[LBL('Folder', 'المجلد'), `<b dir="auto">${h(s.name)}</b>`], [LBL('Link', 'الربط'), s.kind === 'cloud' ? LBL('OneDrive folder link – any device', 'رابط مجلد OneDrive – أي جهاز') : LBL(`This device of ${s.by || '—'}`, `جهاز ${s.by || '—'}`)],
+    s.kind === 'cloud' ? [LBL('Other users', 'المستخدمون الآخرون'), `<span class="small muted">${LBL('See it only if this folder is shared with their Microsoft account in OneDrive, or the link is “Anyone with the link can view”.', 'يرونه فقط إذا كان هذا الفولدر مُشاركاً مع حساب Microsoft الخاص بهم في OneDrive، أو كان الرابط «أي شخص لديه الرابط يمكنه العرض».')}</span>`] : null]) : `<span class="muted small">${LBL('Not linked', 'غير مرتبط')}</span>`;
   const srcAct = kind => cDB ? `<button class="btn sm" data-cl="${kind}">${ic('link')}${LBL('OneDrive link', 'رابط OneDrive')}</button>${window.showDirectoryPicker && !WEB() ? `<button class="btn sm" data-lc="${kind}">${ic('folder')}${LBL('Device folder', 'مجلد الجهاز')}</button>` : ''}${SRC.cfg(kind) ? `<button class="btn sm ghost danger" data-rms="${kind}" title="${h(LBL('Remove', 'إزالة'))}">${ic('x')}</button>` : ''}${kind === 'xer' && SRC.cfg(kind) ? `<button class="btn sm" data-scan>${ic('sync')}${LBL('Read new updates', 'قراءة التحديثات')}</button>` : ''}` : '';
   const dbLink = S.cloud ? LBL('OneDrive link', 'رابط OneDrive') : S.dir ? (FKIND.get(S.dir) === 'db' ? T('pf_kind_db') : T('pf_kind_full')) : LBL('This browser only', 'هذا المتصفح فقط');
   const p6n = cut ? p6FileName(cut) : '';
@@ -10374,9 +10380,14 @@ const SRC = {
   async pickLocal(kind) { if (!window.showDirectoryPicker) return toast(LBL('This browser cannot open folders – use Edge or Chrome, or a OneDrive link.', 'هذا المتصفح لا يفتح المجلدات – استخدم Edge أو Chrome، أو رابط OneDrive.'), 'bad'); let d; try { d = await showDirectoryPicker({ id: 'rsrc-' + kind, mode: 'read' }); } catch (e) { return; } await IDB.put('meta', SRC.key(kind), d); await SRC.set(kind, { kind: 'local', name: d.name, by: S.user.name }); SRC.cache[kind] = null; return d; },
   async linkCloud(kind, link) { const ref = await CLOUD.resolve(link, true); if (!ref.folder) throw new Error(LBL('Paste the link of a folder, not a file.', 'ألصق رابط مجلد وليس ملفاً.')); await SRC.set(kind, { kind: 'cloud', name: ref.name, link: ref.link, driveId: ref.driveId, itemId: ref.itemId, webUrl: ref.webUrl }); SRC.cache[kind] = null; },
   cache: {},
+  // the Microsoft account signed in here cannot open the linked folder (not shared with it): a clear message instead of Graph's "The resource could not be found."
+  noAccess(kind, c, e) { const a = (CLOUD.account() || {}).username || '', nm = c.name || '', K = { photos: LBL('project photos', 'صور المشروع'), xer: LBL('P6 updates (XER)', 'تحديثات P6 (XER)') }[kind] || kind;
+    return Object.assign(new Error(LBL(`The ${K} folder “${nm}” is not shared with this Microsoft account${a ? ` (${a})` : ''}. The project owner should share this folder (View is enough) with this account in OneDrive – or link it on Sources & outputs with a folder link “Anyone with the link can view” – then press Retry.`,
+      `فولدر ${K} «${nm}» غير مُشارك مع حساب Microsoft هذا${a ? ` (${a})` : ''}. على مالك المشروع مشاركة هذا الفولدر مع هذا الحساب من OneDrive (صلاحية عرض View تكفي) – أو ربطه من صفحة المصادر والمخرجات برابط فولدر «أي شخص لديه الرابط يمكنه العرض» – ثم اضغط إعادة المحاولة.`)), { code: 'srcaccess', kind, cause: e });
+  },
   // every file in the folder (recursive): { path: [sub folders], name, size, mtime, buf(), url() }
   async files(kind, interactive) {
-    const c = SRC.cfg(kind); if (!c) return null;
+    let c = SRC.cfg(kind); if (!c) return null;
     if (SRC.cache[kind] && SRC.cache[kind].id === S.db.id) return SRC.cache[kind].list;
     const out = [];
     if (c.kind === 'local') {
@@ -10384,7 +10395,15 @@ const SRC = {
       const walk = async (dir, path, depth) => { for await (const [name, h_] of dir.entries()) { if (h_.kind === 'directory') { if (depth < 4) await walk(h_, [...path, name], depth + 1); } else { const f = await h_.getFile(); out.push({ path, name, size: f.size, mtime: f.lastModified, buf: () => f.arrayBuffer(), url: () => URL.createObjectURL(f) }); } } };
       await walk(d, [], 0);
     } else {
-      const walk = async (ref, path, depth) => { const r = await CLOUD.g(CLOUD.itemPath(ref) + '/children?$top=999' + (kind === 'photos' ? '&$expand=thumbnails' : ''), {}, interactive); if (!r.ok) throw await CLOUD.gerr(r); const items = (await r.json()).value || [];
+      /* decision 153 (07-Dec-2026): the folder lives in the OneDrive of the user who linked it. Another user's account reaches it only through the
+         sharing link: redeem the link first (it adds the folder to that account, as when the link is opened in OneDrive), then read through the link
+         when the drive path is refused. No access at all → SRC.noAccess explains what the project owner has to share. */
+      const sid = c.link ? CLOUD.shareId(c.link) : '', q = '/children?$top=999' + (kind === 'photos' ? '&$expand=thumbnails' : '');
+      if (sid) { try { const ref = await CLOUD.resolve(c.link, interactive); if (ref && ref.driveId && ref.itemId) c = { ...c, driveId: ref.driveId, itemId: ref.itemId }; } catch (e) { if (['notfound', 'denied', 'notfile'].includes(e.code)) throw SRC.noAccess(kind, c, e); if (e.code !== 'graph') throw e; } }
+      const list = async (ref, root) => { let r = await CLOUD.g(CLOUD.itemPath(ref) + q, {}, interactive);
+        if ((r.status === 403 || r.status === 404) && sid) r = await CLOUD.g(`/shares/${sid}/` + (root ? 'driveItem' : `items/${encodeURIComponent(ref.itemId)}`) + q, {}, interactive);
+        if (!r.ok) { const e = await CLOUD.gerr(r); throw ['notfound', 'denied'].includes(e.code) ? SRC.noAccess(kind, c, e) : e; } return (await r.json()).value || []; };
+      const walk = async (ref, path, depth) => { const items = await list(ref, !depth);
         for (const it of items) { const rf = { driveId: (it.parentReference || {}).driveId || ref.driveId, itemId: it.id };
           if (it.folder) { if (depth < 4) await walk(rf, [...path, it.name], depth + 1); }
           else { const dl = it['@microsoft.graph.downloadUrl'], th = (it.thumbnails || [])[0] || {};
@@ -15752,6 +15771,8 @@ const RPH = {
 };
 const rphCap = p => RPH.cap(p.k) || p.dcap || '';
 const rphRep = d => { const C = (S.db.cutoffs || []).filter(c => !c._del && c.date && c.date >= d).sort((a, b) => a.date.localeCompare(b.date))[0]; return C ? C : null; };
+const rphRetryH = () => `<button class="btn sm" data-phr>${ic('sync')}${LBL('Retry', 'إعادة المحاولة')}</button>`;
+const rphRetryW = el => { const b = el.querySelector('[data-phr]'); if (b) b.onclick = async () => { b.disabled = true; try { SRC.cache.photos = null; RPH.data = null; await SRC.files('photos', true); } catch (x) { toast(x.message || cloudMsg(x), 'bad'); } RPH.data = null; RP.render(); }; };
 RP.P.photos = async (el, pg) => {
   const st = RPH.st(), prt = !!el.closest('.rpp'), can = RPH.can() && !prt;
   el.classList.add('rq-pg');
@@ -15766,8 +15787,8 @@ RP.P.photos = async (el, pg) => {
     RBF.wire(bf, defs, (k, v) => { st[k] = v; st.i = 0; RP.render(); }, () => { S.ui.ph2 = { d: st.d }; RP.render(); }); RBM.wire(bf, 'photos'); const e = bf.querySelector('[data-rp]'); if (e) e.onclick = () => RP.go('end'); }
   if (!ALL.length) { const msg = !SRC.cfg('photos') ? LBL('Link the project photos folder on Data Collection › Sources & outputs (sub-folders named by date, e.g. 02-Dec-2026), or add photos to the Daily Reports.', 'اربط فولدر صور المشروع من بوابة جمع البيانات › المصادر والمخرجات (مجلدات فرعية باسم التاريخ مثل 02-Dec-2026)، أو أضف صوراً للتقارير اليومية.')
       : X.err ? (X.err.message || cloudMsg(X.err)) : LBL('No photo found in dated folders (e.g. 02-Dec-2026).', 'لا توجد صور داخل مجلدات بتاريخ (مثال 02-Dec-2026).');
-    el.innerHTML = `<div class="ph2"><div class="ph2-ld e">${ic('cam')}<span>${h(msg)}</span>${X.err ? `<button class="btn sm" data-phr>${LBL('Open folder access', 'فتح صلاحية المجلد')}</button>` : ''}</div></div>`;
-    const b = el.querySelector('[data-phr]'); if (b) b.onclick = async () => { try { SRC.cache.photos = null; RPH.data = null; await SRC.files('photos', true); RP.render(); } catch (x) { toast(x.message || cloudMsg(x), 'bad'); } }; return; }
+    el.innerHTML = `<div class="ph2"><div class="ph2-ld e">${ic('cam')}<span>${h(msg)}</span>${X.err ? rphRetryH() : ''}</div></div>`;
+    rphRetryW(el); return; }
   const P = ALL.filter(p => (!st.cat.length || st.cat.includes(p.cat || '')) && (!st.src.length || st.src.includes(p.src)));
   const dates = [...new Set(P.map(p => p.d))].sort(); if (!dates.length) { el.innerHTML = `<div class="ph2"><div class="ph2-ld e">${ic('info')}<span>${LBL('No photo in this selection.', 'لا توجد صور في هذا الاختيار.')}</span></div></div>`; return; }
   if (!dates.includes(st.d)) { st.d = dates[dates.length - 1]; st.i = 0; }
@@ -15792,7 +15813,10 @@ RP.P.photos = async (el, pg) => {
       <button class="ph2-fs" data-pfs title="${h(LBL('Full screen (arrow keys, Esc)', 'ملء الشاشة (الأسهم، Esc)'))}">${ic('expand')}</button><span class="ph2-ct"><bdi dir="ltr">${st.i + 1} / ${day.length}</bdi></span>
       <div class="ph2-cp"><b dir="auto">${h(capOf(cur) || cur.loc || cur.cat || LBL('Project photo', 'صورة المشروع'))}</b><span>${fmtD(cur.d)}${capOf(cur) && (cur.loc || cur.cat) ? ` · <bdi dir="auto">${h(cur.loc || cur.cat)}</bdi>` : ''}${cur.dr ? ` · ${h(cur.dr)}` : ''}</span></div></div>
       <div class="ph2-fm" data-v="strip" data-vl="${h(LBL('Photos of the date', 'صور التاريخ'))}">${day.map((p, i) => `<button class="${i === st.i ? 'on' : ''}" data-pt="${i}" title="${h(capOf(p) || p.name)}"><img alt="" data-tu="${i}" loading="lazy"></button>`).join('')}</div>`;
-  el.innerHTML = `<div class="ph2 ${prt ? 'prt' : ''}">${tl}<div class="ph2-m"><div class="ph2-c">${stage}</div>${side}</div></div>`;
+  /* decision 153: the photos folder could not be read on this account, only the daily-report photos are shown – say so, with Retry */
+  const wn = X.err && !prt ? `<div class="ph2-wn">${ic('info')}<span>${h(X.err.message || cloudMsg(X.err))}</span>${rphRetryH()}</div>` : '';
+  el.innerHTML = `<div class="ph2 ${prt ? 'prt' : ''}">${wn}${tl}<div class="ph2-m"><div class="ph2-c">${stage}</div>${side}</div></div>`;
+  if (wn) rphRetryW(el);
   /* images */
   if (prt) { await Promise.all(day.slice(0, per).map(async (p, i) => { try { const im = el.querySelector(`[data-pu="${i}"]`); if (im) im.src = await p.url(); } catch (e) { } })); }
   else { const im = el.querySelector('[data-phm]'), ld = el.querySelector('.ph2-ld.s'); (async () => { try { const u = await cur.url(); if (im && u) { im.onload = () => { if (ld) ld.remove(); }; im.src = u; } } catch (e) { if (ld) ld.classList.add('e'); } })();

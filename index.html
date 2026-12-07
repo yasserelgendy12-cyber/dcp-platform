@@ -2451,6 +2451,22 @@ html[dir=rtl] .aih{letter-spacing:0}
 .ph2-wn{display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;border:1px solid #F0D9A8;background:#FFF8E8;border-radius:10px;color:#6B5320;font-size:12.5px;line-height:1.5}
 .ph2-wn>svg{width:16px;height:16px;flex:none;color:#C98A12}.ph2-wn span{flex:1}.ph2-wn .btn{flex:none}.ph2-wn .btn svg{width:13px;height:13px}
 
+/* ===== decision 155 (07-Dec-2026): daily report ⇄ Excel – Excel menu, import dialog ===== */
+.drxa{font-size:10px;margin-inline-start:4px;opacity:.7}
+.drxm{position:absolute;z-index:1200;min-width:270px;background:#fff;border:1px solid var(--line,#DCE3EC);border-radius:10px;box-shadow:0 12px 36px rgba(15,42,74,.18);padding:5px;display:flex;flex-direction:column}
+.drxm button{display:flex;align-items:flex-start;gap:9px;text-align:start;border:0;background:none;padding:8px 10px;border-radius:7px;cursor:pointer;font:inherit;color:inherit}
+.drxm button:hover{background:var(--pri-l,#EAF1FB)}.drxm svg{width:17px;height:17px;flex:0 0 auto;margin-top:1px;color:var(--navy,#0F2A4A)}
+.drxm span{display:flex;flex-direction:column;gap:1px}.drxm b{font-size:12.5px}.drxm em{font-style:normal;font-size:11px;color:var(--muted,#6B7787)}
+.md.drxmd{width:min(1080px,100%)}
+.drxd{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px;border:2px dashed var(--line,#CBD5E1);border-radius:12px;cursor:pointer;color:var(--navy,#0F2A4A);background:#F8FAFC}
+.drxd:hover,.drxd.ov2{border-color:var(--pri);background:var(--pri-l)}.drxd svg{width:22px;height:22px}.drxd span{color:var(--muted,#6B7787);font-size:12px}
+.drxh{margin:8px 0 12px}.drxo{display:flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;cursor:pointer}
+.drxk{margin:4px 0 8px}.drxe,.drxc{max-height:340px;overflow:auto;margin-bottom:10px}
+.drxc td.o{color:#8E1C1C;text-decoration:line-through;text-decoration-color:rgba(142,28,28,.35)}.drxc td.n{color:#0E6B4A;font-weight:600}.drxc tr.cn td{border-top-color:transparent}
+.drxc table,.drxe table{table-layout:fixed;width:100%}.drxc td,.drxe td{white-space:normal!important;overflow-wrap:anywhere;vertical-align:top}
+.drxc th:nth-child(1){width:15%}.drxc th:nth-child(2){width:22%}.drxc th:nth-child(3){width:9%}.drxc th:nth-child(4){width:14%}.drxc th:nth-child(5),.drxc th:nth-child(6){width:20%}
+.drxe th:nth-child(1){width:24%}.drxe th:nth-child(2){width:8%}.drxe th:nth-child(3){width:20%}
+
 </style>
 </head>
 <body>
@@ -2984,17 +3000,21 @@ const XLSXW = (() => {
     return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }
   // style ids: 0 normal,1 header(bold navy fill white),2 date,3 yellow row (P6 field codes),4 pct,5 money,6 header2 (bold grey)
+  // 07-Dec-2026 (decision 155, daily report update template): 7 input (cream, wrap), 8 read-only (grey), 9 input date, 10 title, 11 note (italic grey), 12 read-only date, 13 wrapped text
+  // cell {v, s:'in'|'ro'|'ttl'|'note'} = a styled cell (v: string | number | {d}); an empty 'in' cell is still written so the input boxes show
   const STYLES = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
 <numFmts count="3"><numFmt numFmtId="164" formatCode="dd-mmm-yy"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0.00"/></numFmts>
-<fonts count="3"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font></fonts>
-<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
+<fonts count="6"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><sz val="10"/><color rgb="FF5A6475"/><name val="Arial"/></font><font><b/><sz val="13"/><color rgb="FF0F2A4A"/><name val="Arial"/></font><font><i/><sz val="9"/><color rgb="FF5A6475"/><name val="Arial"/></font></fonts>
+<fills count="7"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>
 <fill><patternFill patternType="solid"><fgColor rgb="FF0F2A4A"/><bgColor indexed="64"/></patternFill></fill>
 <fill><patternFill patternType="solid"><fgColor rgb="FFFFFF00"/><bgColor indexed="64"/></patternFill></fill>
-<fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/><bgColor indexed="64"/></patternFill></fill></fills>
+<fill><patternFill patternType="solid"><fgColor rgb="FFD9D9D9"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFFFF8DC"/><bgColor indexed="64"/></patternFill></fill>
+<fill><patternFill patternType="solid"><fgColor rgb="FFF1F3F6"/><bgColor indexed="64"/></patternFill></fill></fills>
 <borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"><color rgb="FFBFBFBF"/></left><right style="thin"><color rgb="FFBFBFBF"/></right><top style="thin"><color rgb="FFBFBFBF"/></top><bottom style="thin"><color rgb="FFBFBFBF"/></bottom><diagonal/></border></borders>
 <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
-<cellXfs count="7">
+<cellXfs count="14">
 <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
 <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf>
 <xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
@@ -3002,6 +3022,13 @@ const XLSXW = (() => {
 <xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
 <xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>
 <xf numFmtId="0" fontId="2" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>
+<xf numFmtId="0" fontId="3" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>
+<xf numFmtId="164" fontId="0" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>
+<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1"/>
+<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top"/></xf>
+<xf numFmtId="164" fontId="3" fillId="6" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>
 </cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
 
   async function build(sheets) {
@@ -3012,27 +3039,33 @@ const XLSXW = (() => {
       const rowsXml = sh.rows.map((row, ri) => {
         const rs = (st.yellowRow === ri) ? 3 : ((st.headerRows || []).includes(ri) ? (st.headerStyle || 1) : 0);
         const cells = row.map((v, ci) => {
-          if (v === null || v === undefined || v === '') return '';
           const ref = colName(ci) + (ri + 1);
+          if (v && typeof v === 'object' && 's' in v) { const x = v.v, dd = x && typeof x === 'object' && x.d, S_ = { in: dd ? 9 : 7, ro: dd ? 12 : 8, ttl: 10, note: 11, wr: 13 }[v.s] || 0;
+            if (x === null || x === undefined || x === '' || (x && typeof x === 'object' && !x.d)) return v.s === 'in' || v.s === 'ro' ? `<c r="${ref}" s="${S_}"/>` : '';
+            if (dd) return `<c r="${ref}" s="${S_}"><v>${serial(x.d)}</v></c>`;
+            if (typeof x === 'number' && isFinite(x)) return `<c r="${ref}" s="${S_}"><v>${x}</v></c>`;
+            return `<c r="${ref}" t="s" s="${S_}"><v>${si(x)}</v></c>`; }
+          if (v === null || v === undefined || v === '') return '';
           if (typeof v === 'object' && v.d) return v.d ? `<c r="${ref}" s="2"><v>${serial(v.d)}</v></c>` : '';
           if (typeof v === 'object' && 'n' in v) { if (v.n === null || v.n === '' || !isFinite(v.n)) return ''; return `<c r="${ref}" s="${v.fmt === 'pct' ? 4 : v.fmt === 'money' ? 5 : 0}"><v>${v.n}</v></c>`; }
           if (typeof v === 'number' && isFinite(v)) return `<c r="${ref}"${rs ? ` s="${rs}"` : ''}><v>${v}</v></c>`;
           return `<c r="${ref}" t="s"${rs ? ` s="${rs}"` : ''}><v>${si(v)}</v></c>`;
         }).join('');
-        return `<row r="${ri + 1}">${cells}</row>`;
+        return `<row r="${ri + 1}"${sh.heights && sh.heights[ri] ? ` ht="${sh.heights[ri]}" customHeight="1"` : ''}>${cells}</row>`;
       }).join('');
       const cols = (sh.widths || []).length ? `<cols>${sh.widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('')}</cols>` : '';
       let pane = '';
       if (sh.freeze) { const m = sh.freeze.match(/^([A-Z]+)(\d+)$/); const ySplit = +m[2] - 1; pane = `<sheetViews><sheetView workbookViewId="0"${sh.rtl ? ' rightToLeft="1"' : ''}><pane ySplit="${ySplit}" topLeftCell="${sh.freeze}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`; }
+      else if (sh.rtlView) pane = `<sheetViews><sheetView workbookViewId="0" rightToLeft="1"/></sheetViews>`;
       const af = sh.autoFilter && sh.rows.length ? `<autoFilter ref="A${sh.autoFilter}:${colName(Math.max(1, sh.rows[sh.autoFilter - 1].length) - 1)}${sh.rows.length}"/>` : '';
-      const dvs = (sh.validations || []).length ? `<dataValidations count="${sh.validations.length}">${sh.validations.map(v => `<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="${v.sqref}"><formula1>${esc(v.ref)}</formula1></dataValidation>`).join('')}</dataValidations>` : '';
+      const dvs = (sh.validations || []).length ? `<dataValidations count="${sh.validations.length}">${sh.validations.map(v => `<dataValidation type="list" allowBlank="1" showErrorMessage="${v.strict ? 1 : 0}" sqref="${v.sqref}"><formula1>${esc(v.ref)}</formula1></dataValidation>`).join('')}</dataValidations>` : '';
       return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">${pane}${cols}<sheetData>${rowsXml}</sheetData>${af}${dvs}</worksheet>`;
     });
     const files = [];
     const add = (name, str) => files.push({ name, data: enc.encode(str) });
     add('[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/></Types>`);
     add('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`);
-    add('xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${esc(s.name.slice(0, 31))}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`);
+    add('xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s, i) => `<sheet name="${esc(s.name.slice(0, 31))}" sheetId="${i + 1}"${s.hidden ? ' state="hidden"' : ''} r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`);
     add('xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId${sheets.length + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/></Relationships>`);
     add('xl/styles.xml', STYLES);
     sheetXml.forEach((x, i) => add(`xl/worksheets/sheet${i + 1}.xml`, x));
@@ -8937,7 +8970,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
      - 5 Look-ahead of the next 2 / 3 / 7 / 14 days from the P6 update XER or from the site cycle of the Vertical Progress Layout (r.laSrc).
      - 7–10 site issues, materials, visitors, quality: numbered lines added on the page; 13 sign-off: small boxes, add / remove / rename.
      - any section can be hidden; the sections are renumbered.
-   Approval = signatures on the printed copy (decision 03-Dec-2026). Exports: Print / PDF, Word (.doc), Excel. Stored in db.dreps. */
+   Approval = signatures on the printed copy (decision 03-Dec-2026). Exports: Print / PDF, Word (.doc), Excel; Excel update template + import (decision 155, drepx.js). Stored in db.dreps. */
 const DREP = {
   SECS: [['time', 'Time & progress', 'الزمن والإنجاز'], ['mp', 'Manpower & equipment', 'العمالة والمعدات'], ['hse', 'Health, safety & environment', 'الصحة والسلامة والبيئة'],
     ['act', 'Activities executed & in progress', 'الأنشطة المنفذة والجارية'], ['la', 'Look-ahead', 'النظرة المستقبلية'],
@@ -9328,7 +9361,7 @@ PAGES.drep = v => {
     <div class="drc">${w ? `<div class="drh"><div class="drt"><b dir="ltr">${h(DREP.sno(w))}</b><span>${D.fmt(w.date)} · ${DREP.day(w.date)}</span></div>
       ${ed ? `<div class="drmode" role="group"><button class="${mode() === 'ed' ? 'on' : ''}" data-md="ed">${ic('pen')}${L('Edit', 'تعديل')}</button><button class="${mode() === 'vw' ? 'on' : ''}" data-md="vw">${ic('eye')}${L('Preview', 'معاينة')}</button></div>` : ''}<span class="sp"></span>
       ${ed ? `<span class="drdirty" ${st.dirty ? '' : 'hidden'}>${ic('warn')}${L('Unsaved changes', 'تعديلات غير محفوظة')}</span><button class="btn sm" data-undo ${st.dirty ? '' : 'disabled'}>${L('Discard', 'تجاهل')}</button><button class="btn sm pri" data-save ${st.dirty ? '' : 'disabled'}>${ic('ok')}${L('Save', 'حفظ')}</button><span class="drsep"></span>` : ''}
-      <button class="btn sm" data-drp>${ic('print')}${L('Print / PDF', 'طباعة / PDF')}</button><button class="btn sm" data-drw>${ic('file')}Word</button><button class="btn sm" data-drx>${ic('dl')}Excel</button>${DREP.canDel(cur) ? `<button class="btn sm ghost" data-drd title="${h(L('Delete report', 'حذف التقرير'))}">${ic('trash')}</button>` : ''}</div>
+      <button class="btn sm" data-drp>${ic('print')}${L('Print / PDF', 'طباعة / PDF')}</button><button class="btn sm" data-drw>${ic('file')}Word</button><button class="btn sm" data-drx aria-haspopup="menu">${ic('dl')}Excel<span class="drxa">▾</span></button>${DREP.canDel(cur) ? `<button class="btn sm ghost" data-drd title="${h(L('Delete report', 'حذف التقرير'))}">${ic('trash')}</button>` : ''}</div>
       <div class="drsrcs">${srcChips()}${mode() === 'ed' ? `<span class="drtip">${ic('info')}${L('Edit on the report itself: + adds, × deletes, the eye hides a section (the sections are renumbered).', 'عدّل على التقرير نفسه: + للإضافة، × للحذف، والعين لإخفاء القسم (يُعاد ترقيم الأقسام).')}</span>` : ''}</div>
       <div class="drpv"><iframe class="drfr" title="preview"></iframe></div>`
       : `<div class="card empty drempty">${ic('file')}<h3>${L('Daily site report', 'التقرير اليومي للموقع')}</h3><p>${L('The daily report collects the data recorded on the platform for a date – progress, manpower & equipment, HSE, activities in progress, look-ahead, drawings and documents – and the site team adds the site issues, materials, visitors, quality, remarks and photos directly on the report. Approval is by signature on the printed copy.', 'يجمع التقرير اليومي بيانات المنصة لتاريخ معين – الإنجاز، العمالة والمعدات، السلامة، الأنشطة الجارية، النظرة المستقبلية، المخططات والوثائق – ويضيف فريق الموقع المشاكل والمواد والزوار والجودة والملاحظات والصور مباشرة على التقرير. الاعتماد بالتوقيع على النسخة المطبوعة.')}</p>${ed ? `<button class="btn pri" data-new>${ic('plus')}${L('Create the first daily report', 'إنشاء أول تقرير يومي')}</button>` : ''}</div>`}
@@ -9391,7 +9424,7 @@ PAGES.drep = v => {
   const un = v.querySelector('[data-undo]'); if (un) un.onclick = () => { st.w = null; st.dirty = false; render(true); };
   const P_ = v.querySelector('[data-drp]'); if (P_) P_.onclick = () => DREP.out(w, 'pdf');
   const W_ = v.querySelector('[data-drw]'); if (W_) W_.onclick = () => DREP.out(w, 'word');
-  const X_ = v.querySelector('[data-drx]'); if (X_) X_.onclick = () => DREP.out(w, 'xlsx');
+  const X_ = v.querySelector('[data-drx]'); if (X_) X_.onclick = () => DRX.menu(X_, w);   // decision 155: report data · update template · import
   const Dl = v.querySelector('[data-drd]'); if (Dl) Dl.onclick = async () => { if (!await confirmBox(L(`Delete the daily report ${DREP.sno(cur)} of ${D.fmt(cur.date)}?`, `حذف التقرير اليومي ${DREP.sno(cur)} بتاريخ ${D.fmt(cur.date)}؟`), L('Delete', 'حذف'), true)) return;
     const i = DREP.col().findIndex(x => x._id === cur._id); S.db.dreps[i] = stamp(Object.assign(clone(S.db.dreps[i]), { _del: 1 })); touch('daily report deleted', `${DREP.sno(cur)} · ${D.fmt(cur.date)}`); st.id = ''; st.w = null; st.dirty = false; toast(L('Report deleted', 'تم حذف التقرير'), 'ok'); render(true); };
 };
@@ -9522,6 +9555,312 @@ Object.assign(DREP, {
       const add = []; for (const f of sel.slice(0, room)) add.push(await DREP.addRef(f)); w.photos = [...(w.photos || []), ...add]; done(); toast(L(`${add.length} photos added`, `أضيفت ${add.length} صورة`), 'ok'); }, { all, cur, rep: w.date });
   }
 });
+
+/* ===== DAILY REPORT ⇄ EXCEL (07-Dec-2026, decision 155) =====
+   Yasser 07-Dec-2026: the site team can update the daily report in Excel and import it back to the report on the portal.
+   - Export "Update template": one workbook per report, one sheet per editable section, bilingual headers (English / عربي), cream cells = editable,
+     grey cells = from the platform (read-only), drop-down lists for every fixed choice, a hidden _meta sheet that ties the file to the project + report.
+     Named by decision 154: <No>-<Code>-Daily Report Update DR-001-<date>.xlsx, saved where the user chooses.
+   - Import: the file is read and checked (project, report, dates, numbers, choices, required fields); a preview lists every change
+     (added / changed / removed line, field: before → after) and every error by sheet · row · column. Errors block the import.
+     "Apply" writes the changes to the report on the screen (not to the database): the user reviews them on the A4 page and presses Save (or Discard).
+   - What Excel can change: report no., submitted to, weather, working hours, look-ahead source / days, general remarks, sections shown,
+     activities (report %, forecast finish, include / remove, added activities), site issues, materials, visitors, quality, photo location /
+     description, sign-off. Platform data (time, manpower, HSE, look-ahead lines, engineering & documents) stay read from their pages.
+   - Lines of the list sheets are matched by the "#" column (the line number on export): edit a line in place, delete a row to delete the line,
+     type new lines in the empty rows (no "#"). */
+const DRX = {
+  VER: 'DCP-DREP-XL-1',
+  YN: [['Yes', 'Yes', 'نعم'], ['No', 'No', 'لا']],
+  LAS: [['xer', 'P6 update (XER)', 'تحديث P6 (XER)'], ['cy', 'Site cycle', 'دورة الموقع']],
+  // [code, English, Arabic] choices of the report (DREP lists are [English = code, Arabic])
+  opt: A => A.map(x => [x[0], x[0], x[1]]),
+  TO: () => { const c = NOD.party('cons'), o = NOD.party('own'); return [['cons', c, c], ['own', o, o], ['both', `${c} / ${o}`, `${c} / ${o}`]]; },
+  lbl: (A, v) => { const x = A.find(a => a[0] === v); return x ? LBL(x[1], x[2]) : (v || ''); },
+  nrm: s => String(s == null ? '' : s).replace(/[‎‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(),
+  // a choice typed / picked in Excel → its code ('' = empty, undefined = not a valid choice); English, Arabic, code or "English / Arabic" are accepted
+  pick(A, v, extra) { const t = DRX.nrm(v); if (!t) return ''; for (const x of A) if ([x[0], x[1], x[2], `${x[1]} / ${x[2]}`].some(y => DRX.nrm(y) === t)) return x[0];
+    if (extra) for (const [k, c] of extra) if (DRX.nrm(k) === t) return c; return undefined; },
+  TO_X: [['consultant', 'cons'], ['الاستشاري', 'cons'], ['client', 'own'], ['owner', 'own'], ['المالك', 'own'], ['both', 'both'], ['كلاهما', 'both'], ['الاثنين', 'both']],
+  H: (en, ar) => `${en} / ${ar}`,   // bilingual header (the file is shared between Arabic and English users)
+  SH: { rd: ['Read me', 'اقرأ أولاً'], gen: ['General', 'عام'], sec: ['Sections', 'الأقسام'], act: ['Activities', 'الأنشطة'], iss: ['Site Issues', 'مشاكل الموقع'], mats: ['Materials', 'المواد'], vl: ['Visitors', 'الزوار'], ql: ['Quality', 'الجودة'], ph: ['Photos', 'الصور'], sig: ['Sign-off', 'التوقيعات'], lists: ['Lists', 'القوائم'] },
+  shName: k => `${DRX.SH[k][0]} - ${DRX.SH[k][1]}`.slice(0, 31),
+  // the numbered lists of the report: [key, sheet, section, key fields, columns [field, EN, AR, kind, choices, width]]
+  LISTS: () => [
+    ['iss', 'iss', 'iss', ['desc'], [['cat', 'Category', 'الفئة', 'sel', DRX.opt(DREP.ICAT), 20], ['desc', 'Description', 'الوصف', 'txt', null, 60], ['sev', 'Severity', 'الأهمية', 'sel', DRX.opt(DREP.SEV), 13], ['st', 'Status', 'الحالة', 'sel', DRX.opt(DREP.IST), 12], ['date', 'Raised', 'تاريخ الإثارة', 'date', null, 14], ['own', 'Action / owner', 'الإجراء / المسؤول', 'txt', null, 34]]],
+    ['mats', 'mats', 'mt', ['item'], [['item', 'Material', 'المادة', 'txt', null, 44], ['unit', 'Unit', 'الوحدة', 'txt', null, 12], ['qty', 'Quantity', 'الكمية', 'num', null, 12], ['rem', 'Supplier / remarks', 'المورد / ملاحظات', 'txt', null, 44]]],
+    ['vl', 'vl', 'vis', ['nm', 'org'], [['nm', 'Visitor', 'الزائر', 'txt', null, 30], ['org', 'Organisation', 'الجهة', 'txt', null, 30], ['pur', 'Purpose of visit', 'الغرض من الزيارة', 'txt', null, 50], ['tm', 'Time', 'الوقت', 'time', null, 12]]],
+    ['ql', 'ql', 'qa', ['desc'], [['t', 'Type', 'النوع', 'sel', DRX.opt(DREP.QT), 26], ['desc', 'Description / reference', 'الوصف / المرجع', 'txt', null, 60], ['loc', 'Location', 'الموقع', 'txt', null, 26], ['res', 'Result', 'النتيجة', 'sel', DRX.opt(DREP.QR), 22]]],
+    ['sig', 'sig', 'sg', ['s', 'r', 'n'], [['s', 'Step', 'المرحلة', 'sig', null, 22], ['r', 'Role', 'الوظيفة', 'sig', null, 40], ['n', 'Name', 'الاسم', 'txt', null, 34]]]],
+  NEW: { iss: d => ({ cat: 'Construction', desc: '', sev: 'Medium', st: 'Open', date: d, own: '' }), mats: () => ({ item: '', unit: '', qty: '', rem: '' }), vl: () => ({ nm: '', org: '', pur: '', tm: '' }), ql: () => ({ t: DREP.QT[0][0], desc: '', loc: '', res: '' }), sig: () => ({ s: '', r: '', n: '' }) },
+  // a sign-off step / role typed in Arabic → its English key (the report keeps the English text and shows it in the user's language)
+  sgKey: v => { const t = DRX.nrm(v); for (const [k, a] of Object.entries(DREP.SGL)) if (DRX.nrm(a) === t || DRX.nrm(k) === t) return k; return String(v == null ? '' : v).trim(); },
+  // the general fields: [key, EN, AR, kind, editable]
+  GEN: [['ref', 'Report reference', 'مرجع التقرير', 'txt', 0], ['no', 'Report no.', 'رقم التقرير', 'int', 1], ['date', 'Report date', 'تاريخ التقرير', 'date', 0], ['day', 'Day', 'اليوم', 'txt', 0],
+    ['to', 'Submitted to', 'مقدم إلى', 'to', 1], ['wxc', 'Weather', 'الطقس', 'txt', 1], ['wxmax', 'Max temperature (°C)', 'درجة الحرارة العظمى (°م)', 'num', 1], ['wxmin', 'Min temperature (°C)', 'درجة الحرارة الصغرى (°م)', 'num', 1],
+    ['hrs', 'Working hours', 'ساعات العمل', 'txt', 1], ['laSrc', 'Look-ahead source', 'مصدر النظرة المستقبلية', 'las', 1], ['laDays', 'Look-ahead days', 'أيام النظرة المستقبلية', 'lad', 1], ['rem', 'General remarks', 'ملاحظات عامة', 'txt', 1]],
+  genGet(r, k) { return k === 'ref' ? DREP.ref(r) : k === 'day' ? DREP.day(r.date) : k === 'wxc' ? (r.wx || {}).c || '' : k === 'wxmax' ? (r.wx || {}).max : k === 'wxmin' ? (r.wx || {}).min : r[k]; },
+  SECX: () => [...DREP.SECS, ['sum', 'Day summary strip', 'ملخص اليوم']],
+
+  /* ---------- export: the update template ---------- */
+  async template(w) {
+    const r = DREP.norm(clone(w)), o = DREP.data(r), p = S.db.project, L = LBL, ar = S.lang === 'ar', H = DRX.H, sh = [], hide = new Set(r.hide || []);
+    const I = v => ({ v: v == null ? '' : v, s: 'in' }), R = v => ({ v: v == null ? '' : v, s: 'ro' }), T = v => ({ v, s: 'ttl' }), NT = v => ({ v, s: 'note' }), dt = v => v ? { d: v } : '';
+    const title = k => T(`${DRX.SH[k][0]} – ${DRX.SH[k][1]} · ${DREP.sno(r)} · ${D.fmt(r.date)}`);
+    // the drop-down lists (hidden sheet): one column per list
+    const LS = [['sel_to', DRX.TO()], ['sel_las', DRX.LAS], ['sel_lad', DREP.LAD.map(n => [n, n, n])], ['sel_yn', DRX.YN], ['sel_cat', DRX.opt(DREP.ICAT)], ['sel_sev', DRX.opt(DREP.SEV)], ['sel_st', DRX.opt(DREP.IST)], ['sel_qt', DRX.opt(DREP.QT)], ['sel_qr', DRX.opt(DREP.QR)],
+      ['sel_sgs', ['Prepared by', 'Checked by', 'Reviewed by', 'Approved by'].map(k => [k, k, DREP.SGL[k]])], ['sel_sgr', Object.keys(DREP.SGL).filter(k => !/ by$/.test(k)).map(k => [k, k, DREP.SGL[k]])],
+      ['sel_wx', (MOD.hse.F.weather.opts || []).filter(Boolean).map(x => [x, x, E(x)])]];
+    const LI = new Map(LS.map(([k, A], i) => [k, { col: XLSXW.colName(i), n: A.length }])), lref = k => { const x = LI.get(k); return `Lists!$${x.col}$2:$${x.col}$${Math.max(2, x.n + 1)}`; };
+    const lab = x => ar ? x[2] : x[1];
+    const VAL = (col, r0, k, strict = true) => ({ sqref: `${col}${r0}:${col}${r0 + 600}`, ref: lref(k), strict });
+    const SELK = { cat: 'sel_cat', sev: 'sel_sev', st: 'sel_st', t: 'sel_qt', res: 'sel_qr' };
+    // 1 read me
+    const rm = [[T(L('Daily report – Excel update template', 'التقرير اليومي – نموذج التحديث عبر Excel'))], [R(`${p.number || ''} · ${p.code || ''} · ${ar ? p.nameAr || p.name : p.name}`)], [R(`${DREP.ref(r)} · ${D.fmt(r.date)} · ${DREP.day(r.date)}`)], [''],
+      [{ v: 'How to use', s: 'ttl' }, { v: 'طريقة الاستخدام', s: 'ttl' }],
+      ['1. Update the cream cells only. Grey cells come from the platform and are not imported.', '١. حدّث الخانات الكريمية فقط. الخانات الرمادية من المنصة ولا يتم استيرادها.'],
+      ['2. Lists (issues, materials, visitors, quality, sign-off): edit a line in place; delete the row to delete the line; type new lines in the empty rows (leave "#" empty).', '٢. القوائم (المشاكل، المواد، الزوار، الجودة، التوقيعات): عدّل السطر مكانه؛ احذف الصف لحذف السطر؛ أضف الأسطر الجديدة في الصفوف الفارغة (اترك "#" فارغاً).'],
+      ['3. Activities: change "Report %", "Forecast finish" or "Include" (No = removed from this report). Add activities in the empty rows without an Activity ID.', '٣. الأنشطة: غيّر "نسبة التقرير" أو "الانتهاء المتوقع" أو "إدراج" (لا = حذف من هذا التقرير). أضف الأنشطة في الصفوف الفارغة بدون رقم نشاط.'],
+      ['4. Use the drop-down lists. Dates as dates (e.g. 07-Dec-2026), percentages 0–100.', '٤. استخدم القوائم المنسدلة. التواريخ بصيغة تاريخ (مثل 07-Dec-2026)، والنسب من 0 إلى 100.'],
+      ['5. Do not rename the sheets or the headers. Keep the file as .xlsx.', '٥. لا تغيّر أسماء الأوراق أو العناوين. احفظ الملف بصيغة xlsx.'],
+      ['6. On the portal: Daily report › Excel › Import from Excel › check the preview › Apply › review the report › Save.', '٦. على البوابة: التقرير اليومي › Excel › استيراد من Excel › راجع المعاينة › تطبيق › راجع التقرير › حفظ.'],
+      [''], [{ v: 'Editable', s: 'in' }, { v: 'قابل للتعديل', s: 'in' }], [{ v: 'From the platform (read-only)', s: 'ro' }, { v: 'من المنصة (للقراءة فقط)', s: 'ro' }], [''],
+      [NT(`${L('Exported', 'تاريخ التصدير')}: ${D.fmt(todayISO())} · ${S.user ? S.user.name : ''}`)]];
+    rm.forEach((row, i) => { if (i >= 5 && i <= 10) rm[i] = row.map(v => ({ v, s: 'wr' })); });
+    sh.push({ name: DRX.shName('rd'), rows: rm, widths: [80, 80], heights: rm.map((_, i) => i >= 5 && i <= 10 ? 44 : null), rtlView: ar });
+    // 2 general
+    const gr = [[title('gen')], [NT(L('Report header and settings. Platform figures (progress, manpower, HSE, documents) are read from their pages on the portal.', 'بيانات رأس التقرير وإعداداته. أرقام المنصة (الإنجاز، العمالة، السلامة، الوثائق) تُقرأ من صفحاتها على البوابة.'))], [H('Field', 'البند'), H('Value', 'القيمة'), H('Note', 'ملاحظة')]], gv = [];
+    const hrs0 = [N(p.stdHours) ? `${fmtN(p.stdHours)} h` : '', N(p.nightHours) ? `${fmtN(p.nightHours)} h` : ''].filter(Boolean).join(' + ');
+    DRX.GEN.forEach(([k, en, a, kind, edit]) => { const v = DRX.genGet(r, k), rn = gr.length + 1;
+      const val = kind === 'date' ? dt(v) : kind === 'to' ? DRX.lbl(DRX.TO(), v || 'cons') : kind === 'las' ? DRX.lbl(DRX.LAS, v) : kind === 'lad' ? N(v) || 3 : kind === 'num' || kind === 'int' ? (isNum(v) ? N(v) : '') : (v || '');
+      const note = k === 'date' ? L('Cannot be changed by Excel', 'لا يمكن تغييره من Excel') : k === 'wxc' ? (o.hs && o.hs.weather ? `${L('HSE daily', 'السلامة اليومية')}: ${E(o.hs.weather)}` : '') : k === 'wxmax' ? (o.hs && isNum(o.hs.tempMax) ? `${L('HSE daily', 'السلامة اليومية')}: ${o.hs.tempMax}` : '') : k === 'hrs' ? (hrs0 ? `${L('Empty = project hours', 'فارغ = ساعات المشروع')} (${hrs0})` : '') : k === 'laSrc' && !laCyOk() ? L('Site cycle not available', 'دورة الموقع غير متاحة') : '';
+      gr.push([R(H(en, a)), edit ? I(val) : R(val), NT(note)]);
+      const one = (lk, strict = true) => gv.push({ sqref: `B${rn}`, ref: lref(lk), strict });
+      if (kind === 'to') one('sel_to', false); if (kind === 'las') one('sel_las'); if (kind === 'lad') one('sel_lad'); if (k === 'wxc') one('sel_wx', false); });
+    const gh = []; gh[gr.length - 1] = 60;
+    sh.push({ name: DRX.shName('gen'), rows: gr, styles: { headerRows: [2] }, widths: [36, 60, 40], heights: gh, validations: gv, freeze: 'A4', rtl: ar, rtlView: ar });
+    // 3 sections shown
+    const sr = [[title('sec')], [NT(L('No = the section is hidden from the report (the sections are renumbered).', 'لا = القسم مخفي من التقرير (يُعاد ترقيم الأقسام).'))], [H('Code', 'الرمز'), H('Section', 'القسم'), H('Show in the report', 'يظهر في التقرير')],
+      ...DRX.SECX().map(([k, en, a]) => [R(k), R(H(en, a)), I(DRX.lbl(DRX.YN, hide.has(k) ? 'No' : 'Yes'))])];
+    sh.push({ name: DRX.shName('sec'), rows: sr, styles: { headerRows: [2] }, widths: [10, 52, 22], validations: [VAL('C', 4, 'sel_yn')], freeze: 'A4', rtl: ar, rtlView: ar });
+    // 4 activities in progress (cut-off) + activities added in the report + activities removed (Include = No)
+    const ar_ = [], C = o.cut ? `${D.fmt(o.cut.date)}` : '';
+    DREP.tree(o).forEach(P_ => P_.kids.forEach(B => B.kids.forEach(Lv => Lv.a.forEach(a => ar_.push(a)))));
+    const actRow = (a, inc) => a.man ? [R(''), I(a.ph), I(a.b), I(a.l), I(a.nm), R(''), I(isNum(a.pct) ? N(a.pct) : ''), I(dt(a.ff)), I(DRX.lbl(DRX.YN, 'Yes')), R(L('added in the report', 'مضاف في التقرير')), R('m:' + a.k)]
+      : [R(a.id), R(a.ph), R(a.b), R(a.l), R(a.nm), R(N(a.p0)), I(N(a.pct)), I(dt(a.ff)), I(DRX.lbl(DRX.YN, inc ? 'Yes' : 'No')), R(!inc ? L('removed from the report', 'محذوف من التقرير') : a.chg ? L('edited in the report', 'معدّل في التقرير') : ''), R('')];
+    const blank = n => Array.from({ length: n }, () => [R(''), I(''), I(''), I(''), I(''), R(''), I(''), I(''), I(''), R(''), R('')]);
+    const acts = [[title('act')], [NT(`${o.cut ? `${L('Activities in progress at the cut-off', 'الأنشطة الجارية بتاريخ القطع')} ${C}` : L('No cut-off / P6 schedule on the platform', 'لا يوجد تاريخ قطع / برنامج P6 على المنصة')} · ${L('Report % and forecast finish change this report only (not the Progress page).', 'نسبة التقرير والانتهاء المتوقع تخص هذا التقرير فقط (وليس صفحة الإنجاز).')}`)],
+      [H('Activity ID', 'رقم النشاط'), H('Phase', 'المرحلة'), H('Building', 'المبنى'), H('Level', 'المستوى'), H('Activity', 'النشاط'), H('Cut-off %', 'نسبة القطع'), H('Report %', 'نسبة التقرير'), H('Forecast finish', 'الانتهاء المتوقع'), H('Include', 'إدراج'), H('Note', 'ملاحظة'), H('Ref', 'مرجع')],
+      ...ar_.map(a => actRow(a, true)), ...o.actDel.map(a => actRow(a, false)), ...blank(20)];
+    sh.push({ name: DRX.shName('act'), rows: acts, styles: { headerRows: [2] }, widths: [24, 16, 16, 16, 56, 11, 11, 15, 10, 22, 10], validations: [VAL('I', 4, 'sel_yn')], freeze: 'A4', autoFilter: 3, rtl: ar, rtlView: ar });
+    // 5–8 + sign-off: the numbered lists
+    DRX.LISTS().forEach(([k, shk, sec, key, cols]) => { const A = (r[k] || []).filter(it => key.some(f => String(it[f] || '').trim()));
+      const cell = (c, it) => { const v = it[c[0]]; return c[3] === 'sel' ? I(DRX.lbl(c[4], v)) : c[3] === 'date' ? I(dt(v)) : c[3] === 'num' ? I(isNum(v) ? N(v) : (v || '')) : c[3] === 'sig' ? I(DREP.sgL(v)) : I(v || ''); };
+      const rows = [[title(shk)], [NT(`${hide.has(sec) ? `${L('Hidden from the report', 'مخفي من التقرير')} · ` : ''}${L('Edit lines in place · delete a row to delete the line · type new lines in the empty rows (leave "#" empty).', 'عدّل الأسطر مكانها · احذف الصف لحذف السطر · أضف الأسطر الجديدة في الصفوف الفارغة (اترك "#" فارغاً).')}`)],
+        ['#', ...cols.map(c => H(c[1], c[2]))], ...A.map(it => [R((r[k] || []).indexOf(it) + 1), ...cols.map(c => cell(c, it))]), ...Array.from({ length: 15 }, () => [R(''), ...cols.map(() => I(''))])];
+      const val = cols.map((c, i) => c[3] === 'sel' ? VAL(XLSXW.colName(i + 1), 4, SELK[c[0]]) : c[3] === 'sig' ? VAL(XLSXW.colName(i + 1), 4, c[0] === 's' ? 'sel_sgs' : 'sel_sgr', false) : null).filter(Boolean);
+      sh.push({ name: DRX.shName(shk), rows, styles: { headerRows: [2] }, widths: [6, ...cols.map(c => c[5])], validations: val, freeze: 'A4', rtl: ar, rtlView: ar }); });
+    // photos: location and description of the photos of the report (photos are added on the portal)
+    const PH = r.photos || [];
+    sh.splice(sh.length - 1, 0, { name: DRX.shName('ph'), rows: [[title('ph')], [NT(L('Photos are added on the portal; here you can update the location and the description of each photo.', 'تُضاف الصور من البوابة؛ هنا يمكن تحديث الموقع والوصف لكل صورة.'))], ['#', H('Photo file', 'ملف الصورة'), H('Location', 'الموقع'), H('Description', 'الوصف')],
+      ...PH.map((x, i) => [R(i + 1), R(x.name || ''), I(x.loc || ''), I(x.cap || '')])], styles: { headerRows: [2] }, widths: [6, 36, 30, 70], freeze: 'A4', rtl: ar, rtlView: ar });
+    // drop-down lists and the identity of the file (hidden)
+    const maxL = Math.max(...LS.map(([, A]) => A.length));
+    sh.push({ name: 'Lists', hidden: 1, rows: [LS.map(([k]) => k), ...Array.from({ length: maxL }, (_, i) => LS.map(([, A]) => A[i] ? lab(A[i]) : null))], widths: LS.map(() => 28) });
+    sh.push({ name: '_meta', hidden: 1, rows: [['key', 'value'], ['ver', DRX.VER], ['project', S.db.id || ''], ['code', FN.pfx()], ['report', r._id], ['no', N(r.no)], ['date', r.date], ['saved', w._at || r._at || ''], ['exported', nowISO()], ['by', S.user ? S.user.name : ''], ['lang', S.lang]], widths: [14, 40] });
+    sh.forEach(s => { s.name = s.name.slice(0, 31); });
+    return XLSXW.build(sh);
+  },
+  async exportTpl(w) {
+    const blob = await DRX.template(w), r0 = await saveOutput(FN.name('drepUpd', 'xlsx', DREP.sno(w)), blob, 'Exports');
+    if (r0) touch('daily report exported', `${DREP.sno(w)} · ${D.fmt(w.date)} · ${LBL('Excel update template', 'نموذج تحديث Excel')} · ${S.lang === 'ar' ? 'AR' : 'EN'}`);
+  },
+
+  /* ---------- import: read → check → changes (preview) → apply to the report on the screen ---------- */
+  // a sheet of the workbook by its English or Arabic name ("Site Issues - مشاكل الموقع", "Site Issues", "مشاكل الموقع")
+  sheet(book, k) { const [en, a] = DRX.SH[k], t = [DRX.nrm(`${en} - ${a}`), DRX.nrm(en), DRX.nrm(a)];
+    return book.sheets.find(s => t.includes(DRX.nrm(s.name))) || book.sheets.find(s => DRX.nrm(s.name).split(' - ').some(p => t.includes(p))) || null; },
+  // the header row (first 8 rows) and the column of each field; a header matches by its English or Arabic part
+  cols(s, defs) { for (let ri = 0; ri < Math.min(8, s.rows.length); ri++) { const row = s.rows[ri] || [], m = {};
+      row.forEach((c, ci) => { const t = DRX.nrm(c); if (!t) return; const parts = [t, ...t.split(' / ').map(x => x.trim())]; defs.forEach(([k, en, a]) => { if (m[k] === undefined && [DRX.nrm(en), DRX.nrm(a), DRX.nrm(`${en} / ${a}`)].some(x => parts.includes(x))) m[k] = ci; }); });
+      if (Object.keys(m).length >= Math.min(2, defs.length)) return { hr: ri, m }; }
+    return null; },
+  str: v => v === null || v === undefined ? '' : typeof v === 'number' ? String(+v.toFixed(10)) : String(v).trim(),
+  date(v, d1904) { if (typeof v === 'number' && d1904) v += 1462; const x = IMP.toDate(v); return x.e ? undefined : x.v; },
+  num(v) { const x = IMP.toNum(v); return x.e ? undefined : x.v; },
+
+  analyse(book, w) {
+    const L = LBL, cur = DREP.norm(clone(w)), nx = DREP.norm(clone(w)), o = DREP.data(cur), err = [], warn = [], ch = [], d1904 = !!book.date1904;
+    const E_ = (sh, row, col, msg) => err.push({ sh, row, col, msg }), C_ = (sec, line, kind, f = []) => ch.push({ sec, line, kind, f });
+    const secL = k => { const x = DRX.SECX().find(s => s[0] === k); return x ? L(x[1], x[2]) : k; }, shL = k => DRX.shName(k);
+    const fmtV = (kind, v, A) => v === '' || v === undefined || v === null ? '—' : kind === 'date' ? D.fmt(v) : kind === 'sel' || kind === 'to' || kind === 'las' || kind === 'yn' ? DRX.lbl(A, v) : kind === 'sig' ? DREP.sgL(v) : String(v);
+    // identity of the file
+    const meta = {}, ms = book.sheets.find(s => s.name === '_meta'); if (ms) ms.rows.forEach(rw => { if (rw && rw[0]) meta[String(rw[0])] = rw[1]; });
+    if (!ms || meta.ver !== DRX.VER) { E_('', '', '', L('This file is not a daily report update template of the platform. Export the template from the report (Excel › Update template) and fill it in.', 'هذا الملف ليس نموذج تحديث تقرير يومي من المنصة. صدّر النموذج من التقرير (Excel › نموذج التحديث) ثم املأه.')); return { err, warn, ch, meta, next: nx }; }
+    if (meta.project && S.db.id && meta.project !== S.db.id) { E_('', '', '', L(`This file belongs to another project (${meta.code || meta.project}).`, `هذا الملف يخص مشروعاً آخر (${meta.code || meta.project}).`)); return { err, warn, ch, meta, next: nx }; }
+    const other = meta.report !== w._id, fr = other ? DREP.list().find(x => x._id === meta.report) : null;
+    if (other) warn.push({ k: 'other', msg: L(`The file was exported from ${fr ? `${DREP.sno(fr)} of ${D.fmt(fr.date)}` : `DR-${String(N(meta.no)).padStart(3, '0')} of ${D.fmt(DRX.date(meta.date) || '')}`}, not from the report open (${DREP.sno(w)} of ${D.fmt(w.date)}).`, `تم تصدير الملف من ${fr ? `${DREP.sno(fr)} بتاريخ ${D.fmt(fr.date)}` : `DR-${String(N(meta.no)).padStart(3, '0')} بتاريخ ${D.fmt(DRX.date(meta.date) || '')}`} وليس من التقرير المفتوح (${DREP.sno(w)} بتاريخ ${D.fmt(w.date)}).`) });
+    const saved = (DREP.col().find(x => x._id === w._id) || {})._at || '';
+    if (!other && meta.saved && saved && saved > String(meta.saved)) warn.push({ k: 'stale', msg: L(`The report was saved on the portal after this file was exported (${D.fmt(saved.slice(0, 10))} ${saved.slice(11, 16)}). The file replaces what it lists – check the changes below.`, `تم حفظ التقرير على البوابة بعد تصدير هذا الملف (${D.fmt(saved.slice(0, 10))} ${saved.slice(11, 16)}). الملف يستبدل ما يحتويه – راجع التغييرات أدناه.`) });
+    const miss = [];
+    // general
+    const gs = DRX.sheet(book, 'gen');
+    if (!gs) miss.push(shL('gen')); else {
+      const g = {}; gs.rows.forEach((rw, ri) => { const t = DRX.nrm(rw && rw[0]); if (!t) return; const f = DRX.GEN.find(([, en, a]) => [DRX.nrm(DRX.H(en, a)), DRX.nrm(en), DRX.nrm(a)].includes(t)); if (f && g[f[0]] === undefined) g[f[0]] = { v: rw[1], ri }; });
+      const set = (k, lbl, kind, oldV, newV, A, apply) => { if (String(oldV ?? '') === String(newV ?? '')) return; apply(newV); C_('gen', lbl, 'chg', [[lbl, fmtV(kind, oldV, A), fmtV(kind, newV, A)]]); };
+      DRX.GEN.forEach(([k, en, a, kind, edit]) => { const x = g[k], lbl = L(en, a); if (!edit) { if (k === 'date' && x && x.v !== null && x.v !== undefined && x.v !== '' && DRX.date(x.v, d1904) !== cur.date) warn.push({ k: 'date', msg: L('The report date cannot be changed by Excel – the date in the file is ignored.', 'لا يمكن تغيير تاريخ التقرير من Excel – تم تجاهل التاريخ في الملف.') }); return; }
+        if (!x) return; const v = x.v, row = x.ri + 1;
+        if (k === 'no') { const n = DRX.num(v); if (n === undefined || !(n >= 1) || n % 1) return E_(shL('gen'), row, lbl, L('Enter a whole number (1 or more).', 'أدخل رقماً صحيحاً (1 أو أكثر).'));
+          if (DREP.list().some(q => q._id !== w._id && N(q.no) === n)) E_(shL('gen'), row, lbl, L(`Report no. ${n} is already used by another report.`, `رقم التقرير ${n} مستخدم في تقرير آخر.`));
+          return set(k, lbl, 'num', N(cur.no), n, null, y => { nx.no = y; }); }
+        if (k === 'to') { const c = DRX.pick(DRX.TO(), v, DRX.TO_X); if (c === undefined) return E_(shL('gen'), row, lbl, L('Choose a value from the list.', 'اختر قيمة من القائمة.')); return set(k, lbl, 'to', cur.to || 'cons', c || 'cons', DRX.TO(), y => { nx.to = y; }); }
+        if (k === 'laSrc') { const c = DRX.pick(DRX.LAS, v); if (c === undefined) return E_(shL('gen'), row, lbl, L('Choose a value from the list.', 'اختر قيمة من القائمة.')); return set(k, lbl, 'las', cur.laSrc, c || 'xer', DRX.LAS, y => { nx.laSrc = y; }); }
+        if (k === 'laDays') { const n = DRX.num(v); if (v !== null && v !== '' && !DREP.LAD.includes(n)) return E_(shL('gen'), row, lbl, L(`Choose ${DREP.LAD.join(' / ')} days.`, `اختر ${DREP.LAD.join(' / ')} أيام.`)); return set(k, lbl, 'num', N(cur.laDays), n || 3, null, y => { nx.laDays = y; }); }
+        if (k === 'wxmax' || k === 'wxmin') { const s = DRX.str(v), n = s === '' ? '' : DRX.num(v); if (n === undefined) return E_(shL('gen'), row, lbl, L('Enter a number.', 'أدخل رقماً.')); const f = k === 'wxmax' ? 'max' : 'min'; return set(k, lbl, 'num', (cur.wx || {})[f] ?? '', n, null, y => { nx.wx[f] = y; }); }
+        if (k === 'wxc') return set(k, lbl, 'txt', (cur.wx || {}).c || '', DRX.str(v), null, y => { nx.wx.c = y; });
+        set(k, lbl, 'txt', cur[k] || '', DRX.str(v), null, y => { nx[k] = y; }); });
+    }
+    // sections shown
+    const ss = DRX.sheet(book, 'sec');
+    if (!ss) miss.push(shL('sec')); else { const cm = DRX.cols(ss, [['code', 'Code', 'الرمز'], ['sec', 'Section', 'القسم'], ['show', 'Show in the report', 'يظهر في التقرير']]);
+      if (!cm || cm.m.show === undefined) E_(shL('sec'), '', '', L('The header row was not found – do not rename the headers.', 'لم يتم العثور على صف العناوين – لا تغيّر العناوين.'));
+      else { const hide = new Set(nx.hide || []); for (let ri = cm.hr + 1; ri < ss.rows.length; ri++) { const rw = ss.rows[ri] || [], code = DRX.str(rw[cm.m.code]), x = DRX.SECX().find(s => s[0] === code); if (!x) continue;
+          const yn = DRX.pick(DRX.YN, rw[cm.m.show]); if (yn === undefined) { E_(shL('sec'), ri + 1, L('Show in the report', 'يظهر في التقرير'), L('Choose Yes or No.', 'اختر نعم أو لا.')); continue; } if (yn === '') continue;
+          const was = !hide.has(code), now = yn === 'Yes'; if (was === now) continue; if (now) hide.delete(code); else hide.add(code);
+          C_('sec', L(x[1], x[2]), 'chg', [[L('Shown', 'ظاهر'), DRX.lbl(DRX.YN, was ? 'Yes' : 'No'), DRX.lbl(DRX.YN, now ? 'Yes' : 'No')]]); }
+        nx.hide = [...hide]; } }
+    // activities
+    const as = DRX.sheet(book, 'act');
+    if (!as) miss.push(shL('act')); else {
+      const AD = [['id', 'Activity ID', 'رقم النشاط'], ['ph', 'Phase', 'المرحلة'], ['b', 'Building', 'المبنى'], ['l', 'Level', 'المستوى'], ['nm', 'Activity', 'النشاط'], ['p0', 'Cut-off %', 'نسبة القطع'], ['pct', 'Report %', 'نسبة التقرير'], ['ff', 'Forecast finish', 'الانتهاء المتوقع'], ['inc', 'Include', 'إدراج'], ['note', 'Note', 'ملاحظة'], ['ref', 'Ref', 'مرجع']];
+      const cm = DRX.cols(as, AD);
+      if (!cm || cm.m.id === undefined || cm.m.pct === undefined) E_(shL('act'), '', '', L('The header row was not found – do not rename the headers.', 'لم يتم العثور على صف العناوين – لا تغيّر العناوين.'));
+      else { const P6 = new Map([...o.items.filter(a => !a.man), ...o.actDel].map(a => [a.id, a])), del = new Set(nx.acts.del || []), ov = nx.acts.ov, ADD0 = new Map((cur.acts.add || []).map(a => [a.k, a])), add = [], seen = new Set(), unk = [];
+        const g = (rw, k) => cm.m[k] === undefined ? null : rw[cm.m[k]], hn = k => { const x = AD.find(y => y[0] === k); return L(x[1], x[2]); };
+        for (let ri = cm.hr + 1; ri < as.rows.length; ri++) { const rw = as.rows[ri] || [], id = DRX.str(g(rw, 'id')), row = ri + 1;
+          const inc = DRX.pick(DRX.YN, g(rw, 'inc')); if (inc === undefined) { E_(shL('act'), row, hn('inc'), L('Choose Yes or No.', 'اختر نعم أو لا.')); continue; }
+          const ps = DRX.str(g(rw, 'pct')), pct = ps === '' ? '' : DRX.num(g(rw, 'pct')); if (pct === undefined || (pct !== '' && (pct < 0 || pct > 100))) { E_(shL('act'), row, hn('pct'), L('Enter a percentage from 0 to 100.', 'أدخل نسبة من 0 إلى 100.')); continue; }
+          const fs = DRX.str(g(rw, 'ff')), ff = fs === '' ? '' : DRX.date(g(rw, 'ff'), d1904); if (ff === undefined) { E_(shL('act'), row, hn('ff'), L('Not a valid date.', 'تاريخ غير صالح.')); continue; }
+          if (id) { const a = P6.get(id); if (!a) { unk.push(id); continue; } if (seen.has(id)) { E_(shL('act'), row, hn('id'), L(`Activity ${id} is listed twice.`, `النشاط ${id} مكرر.`)); continue; } seen.add(id);
+            const f = [], wasIn = !del.has(id), nowIn = inc !== 'No', o0 = cur.acts.ov[id] || {}, n0 = {};
+            if (wasIn !== nowIn) { f.push([hn('inc'), DRX.lbl(DRX.YN, wasIn ? 'Yes' : 'No'), DRX.lbl(DRX.YN, nowIn ? 'Yes' : 'No')]); if (nowIn) del.delete(id); else del.add(id); }
+            if (nowIn) { if (pct !== '' && pct !== N(a.p0)) n0.pct = pct; if (ff && ff !== a.ff0) n0.ff = ff;
+              const p0v = isNum(o0.pct) ? N(o0.pct) : N(a.p0), p1v = isNum(n0.pct) ? n0.pct : N(a.p0); if (p0v !== p1v) f.push([hn('pct'), `${fmtN(p0v)}%`, `${fmtN(p1v)}%`]);
+              const f0 = o0.ff || a.ff0 || '', f1 = n0.ff || a.ff0 || ''; if (f0 !== f1) f.push([hn('ff'), fmtV('date', f0), fmtV('date', f1)]);
+              if (Object.keys(n0).length) ov[id] = n0; else delete ov[id]; } else delete ov[id];
+            if (f.length) C_('act', `${id} · ${a.nm}`, nowIn && wasIn ? 'chg' : nowIn ? 'add' : 'del', f); continue; }
+          // an activity added in the report (no Activity ID)
+          const nm = DRX.str(g(rw, 'nm')), ph = DRX.str(g(rw, 'ph')), b = DRX.str(g(rw, 'b')), l = DRX.str(g(rw, 'l')), ref = DRX.str(g(rw, 'ref'));
+          let k0 = ref.startsWith('m:') && ADD0.has(ref.slice(2)) ? ref.slice(2) : '';   // no reference (typed in Excel): the same activity added earlier, if any
+          if (!k0 && nm) for (const [kk, y] of ADD0) if (DRX.nrm(y.nm) === DRX.nrm(nm) && DRX.nrm(y.ph) === DRX.nrm(ph) && DRX.nrm(y.b) === DRX.nrm(b) && DRX.nrm(y.l) === DRX.nrm(l)) { k0 = kk; break; }
+          const ex = k0 && ADD0.get(k0);
+          if (!nm && !ph && !b && !l && ps === '' && !fs) continue;
+          if (inc === 'No') continue;
+          if (!nm) { E_(shL('act'), row, hn('nm'), L('Enter the activity description (or clear the row).', 'أدخل وصف النشاط (أو امسح الصف).')); continue; }
+          const m = ex ? Object.assign(clone(ex), { nm, ph, b, l, pct, ff }) : { k: uid(), nm, ph, b, l, pct, ff }; if (!ex) { if (ph || b || l) m.g = 1; } else ADD0.delete(k0);
+          add.push(m); const lineN = `${L('added', 'مضاف')} · ${nm}`;
+          if (!ex) C_('act', lineN, 'add', [[hn('nm'), '—', nm], ...(pct !== '' ? [[hn('pct'), '—', `${fmtN(pct)}%`]] : []), ...(ff ? [[hn('ff'), '—', D.fmt(ff)]] : [])]);
+          else { const f = [['nm', 'nm'], ['ph', 'ph'], ['b', 'b'], ['l', 'l']].filter(([q]) => String(ex[q] || '') !== String(m[q] || '')).map(([q]) => [hn(q), ex[q] || '—', m[q] || '—']);
+            if (String(ex.pct ?? '') !== String(pct)) f.push([hn('pct'), isNum(ex.pct) ? `${fmtN(ex.pct)}%` : '—', pct !== '' ? `${fmtN(pct)}%` : '—']); if ((ex.ff || '') !== ff) f.push([hn('ff'), fmtV('date', ex.ff), fmtV('date', ff)]);
+            if (f.length) C_('act', lineN, 'chg', f); } }
+        // P6 activities of the report missing from the sheet stay as they are; added activities missing from the sheet are removed
+        ADD0.forEach(a => { if (String(a.nm || '').trim()) C_('act', `${L('added', 'مضاف')} · ${a.nm}`, 'del', []); });
+        if (unk.length) warn.push({ k: 'unk', msg: L(`${unk.length} Activity ID(s) are not in progress on this report and were ignored: ${unk.slice(0, 8).join(', ')}${unk.length > 8 ? '…' : ''}`, `${unk.length} رقم نشاط غير جارٍ في هذا التقرير وتم تجاهله: ${unk.slice(0, 8).join('، ')}${unk.length > 8 ? '…' : ''}`) });
+        nx.acts.del = [...del]; nx.acts.add = add; } }
+    // the numbered lists
+    DRX.LISTS().forEach(([k, shk, sec, key, cols]) => { const s = DRX.sheet(book, shk); if (!s) return miss.push(shL(shk));
+      const cm = DRX.cols(s, [['no', '#', '#'], ...cols.map(c => [c[0], c[1], c[2]])]);
+      if (!cm || cols.some(c => key.includes(c[0]) && cm.m[c[0]] === undefined)) return E_(shL(shk), '', '', L('The header row was not found – do not rename the headers.', 'لم يتم العثور على صف العناوين – لا تغيّر العناوين.'));
+      const A0 = cur[k] || [], used = new Set(), out = [], rs = [], has = it => key.some(f => String(it[f] || '').trim()), lineL = it => (k === 'sig' ? [DREP.sgL(it.s), DREP.sgL(it.r), it.n].filter(Boolean).join(' · ') : String(it[key[0]] || it[key[1]] || '')).split('\n')[0].slice(0, 60);
+      for (let ri = cm.hr + 1; ri < s.rows.length; ri++) { const rw = s.rows[ri] || [], row = ri + 1, it = {}; let bad = false, any = false;
+        cols.forEach(c => { const ci = cm.m[c[0]]; const raw = ci === undefined ? null : rw[ci], t = DRX.str(raw); if (t) any = true; const hd = L(c[1], c[2]);
+          if (c[3] === 'sel') { const v = DRX.pick(c[4], raw); if (v === undefined) { E_(shL(shk), row, hd, L('Choose a value from the list.', 'اختر قيمة من القائمة.')); bad = true; } else it[c[0]] = v; }
+          else if (c[3] === 'date') { const v = t === '' ? '' : DRX.date(raw, d1904); if (v === undefined) { E_(shL(shk), row, hd, L('Not a valid date.', 'تاريخ غير صالح.')); bad = true; } else it[c[0]] = v; }
+          else if (c[3] === 'num') { const v = t === '' ? '' : DRX.num(raw); if (v === undefined) { E_(shL(shk), row, hd, L('Enter a number.', 'أدخل رقماً.')); bad = true; } else it[c[0]] = v; }
+          else if (c[3] === 'sig') it[c[0]] = DRX.sgKey(t);
+          else if (c[3] === 'time' && typeof raw === 'number' && raw >= 0 && raw < 1) { const mi = Math.round(raw * 1440); it[c[0]] = `${String(Math.floor(mi / 60)).padStart(2, '0')}:${String(mi % 60).padStart(2, '0')}`; }   // 10:30 typed in Excel = a fraction of a day
+          else it[c[0]] = typeof raw === 'string' ? raw.replace(/\r\n?/g, '\n').trim() : t; });
+        if (!any) continue; if (bad) continue;
+        if (!has(it)) { const kc = cols.find(c => c[0] === key[0]); E_(shL(shk), row, L(kc[1], kc[2]), L('Required – fill it in or clear the row.', 'مطلوب – املأه أو امسح الصف.')); continue; }
+        const n = DRX.num(cm.m.no === undefined ? null : rw[cm.m.no]), bi = n && !used.has(n) && A0[n - 1] ? n : 0; if (bi) used.add(bi); rs.push({ it, bi }); }
+      // a line without "#" that equals a line of the report not listed by its number is that line (the same file imported twice, rows re-ordered)
+      const same = (a, b) => cols.every(c => String(a[c[0]] ?? '') === String(b[c[0]] ?? '') || (c[3] === 'sel' && a[c[0]] === ''));
+      rs.forEach(x => { if (x.bi) return; const j = A0.findIndex((y, i) => !used.has(i + 1) && has(y) && same(x.it, y)); if (j >= 0) { x.bi = j + 1; used.add(j + 1); } });
+      rs.forEach(({ it, bi }) => { const base = bi ? A0[bi - 1] : null;
+        if (base) { const m = Object.assign(clone(base), it); cols.forEach(c => { if (c[3] === 'sel' && m[c[0]] === '' && !(k === 'ql' && c[0] === 'res')) m[c[0]] = base[c[0]] || DRX.NEW[k](cur.date)[c[0]]; }); out.push(m);
+          const f = cols.filter(c => String(base[c[0]] ?? '') !== String(m[c[0]] ?? '')).map(c => [L(c[1], c[2]), fmtV(c[3], base[c[0]], c[4]), fmtV(c[3], m[c[0]], c[4])]);
+          if (f.length) C_(sec, `#${bi} · ${lineL(m)}`, 'chg', f); }
+        else { const m = Object.assign(DRX.NEW[k](cur.date), Object.fromEntries(Object.entries(it).filter(([, v]) => v !== ''))); out.push(m);
+          C_(sec, lineL(m), 'add', cols.filter(c => String(m[c[0]] ?? '') !== '').map(c => [L(c[1], c[2]), '—', fmtV(c[3], m[c[0]], c[4])])); } });
+      A0.forEach((it, i) => { if (!used.has(i + 1) && has(it)) C_(sec, `#${i + 1} · ${lineL(it)}`, 'del', []); });
+      nx[k] = out; });
+    // photos: location and description
+    const ps = DRX.sheet(book, 'ph');
+    if (ps && (cur.photos || []).length) { const cm = DRX.cols(ps, [['no', '#', '#'], ['loc', 'Location', 'الموقع'], ['cap', 'Description', 'الوصف']]);
+      if (cm) { const ext = []; for (let ri = cm.hr + 1; ri < ps.rows.length; ri++) { const rw = ps.rows[ri] || [], n = DRX.num(rw[cm.m.no]); const loc = cm.m.loc === undefined ? null : DRX.str(rw[cm.m.loc]), cap = cm.m.cap === undefined ? null : (typeof rw[cm.m.cap] === 'string' ? rw[cm.m.cap].replace(/\r\n?/g, '\n').trim() : DRX.str(rw[cm.m.cap]));
+          const x = n && nx.photos[n - 1]; if (!x) { if (loc || cap) ext.push(ri + 1); continue; } const f = [];
+          if (loc !== null && loc !== (x.loc || '')) { f.push([L('Location', 'الموقع'), x.loc || '—', loc || '—']); x.loc = loc; } if (cap !== null && cap !== (x.cap || '')) { f.push([L('Description', 'الوصف'), x.cap || '—', cap || '—']); x.cap = cap; }
+          if (f.length) C_('ph', `${L('Photo', 'صورة')} ${n}`, 'chg', f); }
+        if (ext.length) warn.push({ k: 'ph', msg: L(`Photos can only be added on the portal – rows ${ext.join(', ')} of the Photos sheet were ignored.`, `تُضاف الصور من البوابة فقط – تم تجاهل الصفوف ${ext.join('، ')} من ورقة الصور.`) }); } }
+    if (miss.length) warn.push({ k: 'miss', msg: L(`Sheets not found (left unchanged): ${miss.join(', ')}`, `أوراق غير موجودة (بقيت دون تغيير): ${miss.join('، ')}`) });
+    ch.forEach(c => { c.secL = c.sec === 'gen' ? L('General', 'عام') : c.sec === 'sec' ? L('Sections', 'الأقسام') : secL(c.sec); });
+    return { err, warn, ch, meta, other, next: nx };
+  },
+
+  // the import dialog: choose the file → preview of the changes and the errors → apply to the report on the screen
+  open(w) {
+    const L = LBL, KL = { add: [L('Added', 'إضافة'), 'ok'], chg: [L('Changed', 'تعديل'), 'info'], del: [L('Removed', 'حذف'), 'bad'] };
+    let res = null, fileName = '';
+    modal({ title: `${L('Import the daily report from Excel', 'استيراد التقرير اليومي من Excel')} · ${h(DREP.sno(w))}`, size: 'drxmd',
+      body: `<div class="drxi"><div class="drxd" data-drop tabindex="0">${ic('up')}<b>${L('Choose the Excel update template (.xlsx)', 'اختر نموذج التحديث (xlsx)')}</b><span>${L('or drop it here', 'أو اسحبه هنا')}</span><input type="file" accept=".xlsx" data-file hidden></div>
+        <div class="tiny muted drxh">${L('Use the file exported by Excel › Update template of this report. Nothing is saved until you review the report and press Save.', 'استخدم الملف المُصدّر من Excel › نموذج التحديث لهذا التقرير. لا يُحفظ شيء حتى تراجع التقرير وتضغط حفظ.')}</div><div data-prev></div></div>`,
+      foot: `<span class="sp"></span><button class="btn" data-x2>${T('cancel')}</button><button class="btn pri" data-run disabled>${ic('ok')}${L('Apply to the report', 'تطبيق على التقرير')}</button>`,
+      onMount: (el, close) => { const prev = el.querySelector('[data-prev]'), run = el.querySelector('[data-run]'), fi = el.querySelector('[data-file]'), drop = el.querySelector('[data-drop]');
+        el.querySelector('[data-x2]').onclick = close;
+        const ready = () => { const ok = res && !res.err.length && res.ch.length && (!res.other || (el.querySelector('[data-oth]') || {}).checked); run.disabled = !ok; run.innerHTML = `${ic('ok')}${L('Apply to the report', 'تطبيق على التقرير')}${res && res.ch.length ? ` (${fmtN(res.ch.length)})` : ''}`; };
+        const show = () => { const r = res, cnt = k => r.ch.filter(c => c.kind === k).length, secs = [...new Set(r.ch.map(c => c.secL))];
+          const rows = r.ch.slice(0, 400).flatMap(c => (c.f.length ? c.f : [['', '', '']]).map((f, i) => `<tr class="${i ? 'cn' : ''}">${i ? '<td></td><td></td><td></td>' : `<td>${h(c.secL)}</td><td class="wrap">${h(c.line)}</td><td><span class="bdg ${KL[c.kind][1]}">${KL[c.kind][0]}</span></td>`}<td>${h(f[0])}</td><td class="wrap o">${h(f[1])}</td><td class="wrap n">${h(f[2])}</td></tr>`));
+          prev.innerHTML = `<div class="notice info">${ic('info')}<div><b>${h(fileName)}</b>${r.meta && r.meta.ver === DRX.VER ? ` · ${L('exported', 'تاريخ التصدير')} ${h(D.fmt(String(r.meta.exported || '').slice(0, 10)))}${r.meta.by ? ` · ${h(r.meta.by)}` : ''}` : ''}</div></div>
+            ${r.warn.map(x => `<div class="notice warn">${ic('warn')}<div>${h(x.msg)}${x.k === 'other' ? `<label class="drxo"><input type="checkbox" data-oth> ${L('Apply it to the report open anyway', 'تطبيقه على التقرير المفتوح على أي حال')}</label>` : ''}</div></div>`).join('')}
+            ${r.err.length ? `<div class="notice bad">${ic('warn')}<div><b>${L(`${r.err.length} error(s) – correct the file and import it again`, `${r.err.length} خطأ – صحّح الملف ثم استورده مرة أخرى`)}</b></div></div><div class="tw drxe"><table class="t"><thead><tr><th>${L('Sheet', 'الورقة')}</th><th>${L('Row', 'الصف')}</th><th>${L('Column', 'العمود')}</th><th>${L('Problem', 'المشكلة')}</th></tr></thead><tbody>${r.err.slice(0, 200).map(x => `<tr><td>${h(x.sh)}</td><td class="mono">${h(x.row)}</td><td>${h(x.col)}</td><td class="wrap">${h(x.msg)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+            ${r.meta && r.meta.ver === DRX.VER ? `<div class="grid g4 drxk">${kpi(L('Changes', 'التغييرات'), fmtN(r.ch.length))}${kpi(L('Added', 'إضافة'), fmtN(cnt('add')), '', 'ok')}${kpi(L('Changed', 'تعديل'), fmtN(cnt('chg')))}${kpi(L('Removed', 'حذف'), fmtN(cnt('del')), '', cnt('del') ? 'warn' : '')}</div>
+            ${r.ch.length ? `<div class="tiny muted">${L('Sections changed', 'الأقسام المعدلة')}: ${secs.map(h).join(' · ')}</div><div class="tw drxc"><table class="t"><thead><tr><th>${L('Section', 'القسم')}</th><th>${L('Line', 'السطر')}</th><th>${L('Change', 'التغيير')}</th><th>${L('Field', 'الحقل')}</th><th>${L('Before', 'قبل')}</th><th>${L('After', 'بعد')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`
+              : r.err.length ? '' : `<div class="notice ok">${ic('ok')}<div>${L('No change: the file matches the report.', 'لا يوجد تغيير: الملف مطابق للتقرير.')}</div></div>`}` : ''}`;
+          const oc = prev.querySelector('[data-oth]'); if (oc) oc.onchange = ready; ready(); };
+        const load = async f => { if (!f) return; fileName = f.name; prev.innerHTML = `<div class="muted">${L('Reading the file…', 'جارٍ قراءة الملف…')}</div>`; run.disabled = true;
+          try { if (!/\.xlsx$/i.test(f.name)) throw new Error(L('Choose an .xlsx file.', 'اختر ملفاً بصيغة xlsx.')); res = DRX.analyse(await XLSXR.read(f), w); show(); }
+          catch (e) { res = null; prev.innerHTML = `<div class="notice bad">${ic('warn')}<div>${h(e.message || String(e))}</div></div>`; } };
+        drop.onclick = () => fi.click(); drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } }; fi.onchange = () => load(fi.files[0]);
+        drop.ondragover = e => { e.preventDefault(); drop.classList.add('ov2'); }; drop.ondragleave = () => drop.classList.remove('ov2');
+        drop.ondrop = e => { e.preventDefault(); drop.classList.remove('ov2'); load(e.dataTransfer.files[0]); };
+        run.onclick = () => { if (run.disabled || !res) return; DRX.apply(w, res, fileName); close(); }; } });
+  },
+  // the changes go to the report on the screen (unsaved): the user reviews them on the page and presses Save (or Discard)
+  apply(w, res, fileName) {
+    const st = S.ui.dr; if (!st || !st.w || st.w._id !== w._id) return;
+    const keep = { _id: w._id, date: w.date, prints: w.prints, cby: w.cby, cat: w.cat, _at: w._at, _by: w._by };
+    st.w = Object.assign(res.next, keep); st.dirty = true; st.mode = 'ed'; DREP._c = null;
+    audit('daily report imported', `${DREP.sno(w)} · ${D.fmt(w.date)} · ${fileName} · ${res.ch.length}`);
+    render(true); toast(LBL(`${res.ch.length} change(s) imported – review the report and press Save`, `تم استيراد ${res.ch.length} تغيير – راجع التقرير ثم اضغط حفظ`), 'ok');
+  },
+  // the Excel button of the report: report data (read-only export) · update template · import (editors)
+  menu(btn, w) {
+    const L = LBL, old = document.querySelector('.drxm'); if (old) { old.remove(); if (old._b === btn) return; }
+    const m = document.createElement('div'); m.className = 'drxm'; m._b = btn; const ed = DREP.can();
+    m.innerHTML = `<button data-k="rep">${ic('dl')}<span><b>${L('Report data', 'بيانات التقرير')}</b><em>${L('The report as tables (read-only)', 'التقرير كجداول (للاطلاع)')}</em></span></button>
+      <button data-k="tpl">${ic('file')}<span><b>${L('Update template', 'نموذج التحديث')}</b><em>${L('Fill in Excel and import back', 'املأه في Excel ثم استورده')}</em></span></button>
+      ${ed ? `<button data-k="imp">${ic('up')}<span><b>${L('Import from Excel', 'استيراد من Excel')}</b><em>${L('Preview the changes before applying', 'معاينة التغييرات قبل التطبيق')}</em></span></button>` : ''}`;
+    document.body.appendChild(m); const b = btn.getBoundingClientRect(), mw = m.offsetWidth, rtl = document.documentElement.dir === 'rtl';
+    m.style.top = `${b.bottom + 4 + window.scrollY}px`; m.style.left = `${Math.max(8, Math.min(window.innerWidth - mw - 8, rtl ? b.left : b.right - mw))}px`;
+    const off = e => { if (!m.contains(e.target) && e.target !== btn && !btn.contains(e.target)) { m.remove(); document.removeEventListener('mousedown', off, true); } };
+    setTimeout(() => document.addEventListener('mousedown', off, true), 0);
+    m.onclick = e => { const x = e.target.closest('[data-k]'); if (!x) return; m.remove(); document.removeEventListener('mousedown', off, true);
+      const cur = S.ui.dr && S.ui.dr.w && S.ui.dr.w._id === w._id ? S.ui.dr.w : w;
+      if (x.dataset.k === 'rep') DREP.out(cur, 'xlsx'); else if (x.dataset.k === 'tpl') DRX.exportTpl(cur); else DRX.open(cur); };
+  }
+};
+FN.N.drepUpd = 'Daily Report Update';
+Object.assign(AL_ACT, { 'daily report imported': ['Daily report imported from Excel', 'استيراد تقرير يومي من Excel'] });
 
 /* ===== PORTAL: front screen (company identity, projects, add project, two gates) + sign-in per gate =====
    One platform for every project of the company. Each project = one database, read by two portals:

@@ -11653,9 +11653,28 @@ O4D.sub = (n, e) => { // stage inside an element (each stage is a real activity 
   if (e === 'pt') return /Tendon/i.test(n) ? 'tendon' : 'stress';
   return '';
 };
+/* decision 161: ONE source for building and level on every page – the Global activity codes (roles building / zone / level of Lists & settings ›
+   P6 activity codes), the same codes the Vertical Progress Layout, the Look-Ahead of the cycle and the Level slicer read. The ID / WBS rules of the
+   model (map) stay as the fallback when an activity has no such code, or its code value names no building of the model. Hand placements (model.acts),
+   project rules (cls: drawings, cranes, milestones …), the raft / excavation prefixes and the platform-built models (auto) are kept as they are. */
+O4D._cc = { k: null, m: null, z: new WeakMap() };
+O4D.codeOf = id => { const sch = typeof SCH === 'function' ? SCH() : null; if (!sch) return null; const k = sch.activities;
+  if (O4D._cc.k !== k) { O4D._cc.k = k; O4D._cc.m = new Map(k.map(a => [a.id, a.codes || {}])); } return O4D._cc.m.get(id) || null; };
+O4D.zKeys = M => { let o = O4D._cc.z.get(M); if (o) return o; const nk = v => String(v || '').toUpperCase().replace(/[\s_]+/g, ' ').replace(/\b0+(\d)/g, '$1').trim(); o = new Map();
+  [...Object.entries(M.zones || {}), ...Object.entries(M.buildings || {})].forEach(([k, b]) => { [k, b && b.name, b && b.nameAr].forEach(n => { if (n) o.set(nk(n), k); }); });
+  o.nk = nk; O4D._cc.z.set(M, o); return o; };
+O4D.byCodes = (M, a) => {   // {k, lv} from the Global codes ('' = the code gives nothing)
+  if (typeof CODE === 'undefined' || typeof vlLvW !== 'function') return null; const c = O4D.codeOf(a.id); if (!c) return null;
+  const kL = CODE.role('level'), kZ = CODE.role('zone'), kB = CODE.role('building', kZ), Z = O4D.zKeys(M);
+  let lv = kL ? vlLvW(c[kL]) : ''; if (lv === 'RAFT') lv = ''; if (/^L\d+$/.test(lv)) lv = 'L' + String(+lv.slice(1)).padStart(2, '0');
+  const kv = (r, v) => { const t = String(v || '').trim(); return t ? (Z.get(Z.nk(t)) || Z.get(Z.nk(CODE.val(r, t))) || '') : ''; };
+  const k = (kB && kv(kB, c[kB])) || (kZ && kv(kZ, c[kZ])) || ''; return { k, lv }; };
 O4D.classify = (M, a) => { // activity → {z: zone / building / group, lv, e: element, s: stage, g: group}
+  const r = O4D.classify0(M, a); if (!r || r.g === 'site' || r.g === 'eng' || r.g === 'ms' || r.e === 'raft' || r.e === 'exc' || r._h) { if (r) delete r._h; return r; }
+  const c = O4D.byCodes(M, a); if (!c) return r; if (c.k) r.z = c.k; if (c.lv && (r.lv || c.k)) r.lv = c.lv; return r; };
+O4D.classify0 = (M, a) => {
   const mp = M.map || {}, ids = a.id || '', nm = a.name || '';
-  const ov = M.acts && M.acts[ids]; if (ov) { const e = ov.e || 'misc'; return { z: ov.z || 'ALL', lv: ov.lv || null, e, s: O4D.sub(nm, e), g: O4D.grp(e) }; }   // assigned by hand on the 4D model builder (03-Dec-2026)
+  const ov = M.acts && M.acts[ids]; if (ov) { const e = ov.e || 'misc'; return { z: ov.z || 'ALL', lv: ov.lv || null, e, s: O4D.sub(nm, e), g: O4D.grp(e), _h: 1 }; }   // assigned by hand on the 4D model builder (03-Dec-2026)
   const byMap = () => { const g = new RegExp(mp.id || '^$').exec(ids); if (!g) return null; const [, pre, ph, b, l] = g; const zone = (mp.phase || {})[ph] || ph;
     let k = (mp.building || {})[b] || b; if (k === '@phase') k = zone; if (!(M.buildings || {})[k] && !(M.zones || {})[k]) k = (M.zones || {})[zone] ? zone : null;
     let lv = (mp.prefixLevel || {})[pre] || null; if (!lv) for (const [re, to] of (mp.level || [])) { const m = new RegExp(re).exec(l); if (m) { lv = to.replace(/\$(\d)/g, (_, i) => m[+i]); break; } }
@@ -11665,9 +11684,9 @@ O4D.classify = (M, a) => { // activity → {z: zone / building / group, lv, e: e
     let z = r.z || null, lv = r.lv ? r.lv.replace(/\$(\d)/g, (_, i) => String(m[+i] || '').padStart(2, '0')) : null;
     if (z === '@alias' || z === '@alias|ALL') { const f = O4D.alias(M).find(([x]) => x.test(nm)); z = f ? f[1] : (z === '@alias|ALL' ? 'ALL' : ((byMap() || {}).k || 'ALL')); }
     else if (z === '@map') z = (byMap() || {}).k || 'ALL';
-    return { z, lv, e: r.e, s: '', g: r.g || 'site' };
+    return { z, lv, e: r.e, s: '', g: r.g || 'site', _h: 1 };
   }
-  if (M.auto && typeof M4B !== 'undefined') { const c = M4B.cls(M, a); if (c) return c; }   // model built on the platform: P6 codes / WBS / names (src/m4b.js)
+  if (M.auto && typeof M4B !== 'undefined') { const c = M4B.cls(M, a); if (c) return Object.assign({}, c, { _h: 1 }); }   // model built on the platform: P6 codes / WBS / names (src/m4b.js)
   const bm = byMap(); let e = 'misc'; for (const [re, to] of (mp.element || [])) if (new RegExp(re, 'i').test(nm)) { e = to; break; }
   if (e === 'misc') e = O4D.fin(nm) || 'misc';   // decision 156
   if (!bm) return { z: 'ALL', lv: null, e, s: O4D.sub(nm, e), g: O4D.grp(e) };
@@ -16738,7 +16757,7 @@ const laBasisHTML = (cls) => `<div class="${cls || 'la-bs'}" role="group" aria-l
    The level most of them give (at least two) is the expected level.
      kind 'code': the code differs from the expected level → the layout shows the activity on the wrong floor (gap = the expected level has no other
                   activity of that building: the floor is blank on the layout);
-     kind 'hint': the code is right, only the ID / name / WBS differs → the layout is right; the 4D model (which may read the ID) can differ.
+     kind 'hint': the code is right, only the ID differs → right on every page (decision 161: the 4D model reads the codes too); tidy the ID in P6.
    Shown: after an XER import (dialog, when anything differs) and on the layout page (warning tile + Tools › Level check), with a CSV export.
    Nothing is changed: the fix is in P6 (name + level code), then the next XER import. */
 const LVCHK = {
@@ -16776,10 +16795,10 @@ const LVCHK = {
   rk: g => g.kind === 'hint' ? 3 : g.gap ? 0 : g.exp === 'RF' || g.exp === 'UR' ? 2 : 1,   // blank floors first, then wrong floors, roofs, ID only
   lv: l => typeof vlLvTxt === 'function' ? vlLvTxt(l, true) : l,
   effect(g) {
-    if (g.kind === 'hint') return LBL(`The layout is right (${LVCHK.lv(g.code)}). Only the ${g.what} differs – the 4D model, when it reads the ID, can show it on another level.`, `المخطط صحيح (${LVCHK.lv(g.code)}). يختلف فقط: ${g.what} – موديل 4D إذا كان يقرأ رقم النشاط قد يضعه على دور آخر.`);
-    if (g.exp === 'RF' || g.exp === 'UR') return LBL(`The roof is shown as ${LVCHK.lv(g.code)} on the layout and the look-ahead of the cycle.`, `السطح يظهر كـ ${LVCHK.lv(g.code)} في المخطط الرأسي والأعمال القادمة للدورة.`);
-    return g.gap ? LBL(`${LVCHK.lv(g.exp)} is BLANK on the layout: its activities are merged into ${LVCHK.lv(g.code)} (layout, look-ahead of the cycle, cycle plan, Level filter).`, `${LVCHK.lv(g.exp)} فارغ في المخطط الرأسي: أنشطته مدموجة مع ${LVCHK.lv(g.code)} (المخطط، الأعمال القادمة للدورة، خطة الدورة، فلتر الدور).`)
-      : LBL(`Shown on ${LVCHK.lv(g.code)} instead of ${LVCHK.lv(g.exp)} on the layout and the look-ahead of the cycle.`, `يظهر على ${LVCHK.lv(g.code)} بدلاً من ${LVCHK.lv(g.exp)} في المخطط الرأسي والأعمال القادمة للدورة.`);
+    if (g.kind === 'hint') return LBL(`Right on every page (${LVCHK.lv(g.code)}: all pages read the code). Only the ${g.what} differs – tidy it in P6.`, `صحيح في كل الصفحات (${LVCHK.lv(g.code)}: كل الصفحات تقرأ الكود). يختلف فقط: ${g.what} – يُرتّب في P6.`);
+    if (g.exp === 'RF' || g.exp === 'UR') return LBL(`The roof is shown as ${LVCHK.lv(g.code)} on every page (layout, 4D, look-ahead).`, `السطح يظهر كـ ${LVCHK.lv(g.code)} في كل الصفحات (المخطط، 4D، الأعمال القادمة).`);
+    return g.gap ? LBL(`${LVCHK.lv(g.exp)} is BLANK on every page: its activities are merged into ${LVCHK.lv(g.code)} (layout, 4D model, look-ahead, cycle plan, Level filter).`, `${LVCHK.lv(g.exp)} فارغ في كل الصفحات: أنشطته مدموجة مع ${LVCHK.lv(g.code)} (المخطط الرأسي، موديل 4D، الأعمال القادمة، خطة الدورة، فلتر الدور).`)
+      : LBL(`Shown on ${LVCHK.lv(g.code)} instead of ${LVCHK.lv(g.exp)} on every page.`, `يظهر على ${LVCHK.lv(g.code)} بدلاً من ${LVCHK.lv(g.exp)} في كل الصفحات.`);
   },
   csv() { const R = LVCHK.run(); if (!R) return; const lv = l => l || '';
     const rows = [['Kind', 'Building', 'Phase', 'Activity ID', 'Activity name', 'WBS', R.kL + ' (P6 code)', 'Level of the code', 'Level of the WBS', ...R.kF.map(k => 'Level of ' + k), 'Level of the ID', 'Level of the name', 'Expected level', 'Differs'],
@@ -16794,7 +16813,7 @@ const LVCHK = {
     const row = g => { const r = g.acts.map(a => R.rows.find(x => x.a === a))[0];
       return `<tr class="${g.kind === 'code' ? (g.gap ? 'lvc-gap' : 'lvc-code') : 'lvc-hint'}"><td><b>${h(g.bn)}</b>${g.zn && g.zn !== g.bn ? `<br><small class="muted">${h(g.zn)}</small>` : ''}</td><td class="n">${fmtN(g.acts.length)}</td><td dir="ltr" class="small"><span class="mono lvc-id">${ids(g.acts)}</span><br><small class="muted" dir="auto">${h(g.acts[0].name)}</small></td>
         <td dir="ltr">${h(r.cv)}</td><td>${lv(r.H.wbs)}</td>${R.kF.map((k, i) => `<td>${lv(r.H['f' + i])}</td>`).join('')}<td>${lv(r.H.id)}</td><td>${lv(r.H.name)}</td><td>${lv(g.exp)}</td><td class="small lvc-ef">${LVCHK.effect(g)}</td></tr>`; };
-    const sum = R.groups.length ? `<div class="notice ${R.nCode ? 'bad' : 'warn'}">${ic('warn')}<div>${R.nCode ? LBL(`<b>${fmtN(R.nCode)}</b> floor activities carry a <b><bdi dir="ltr">${h(R.kL)}</bdi></b> code that differs from their WBS / ID / name${R.nGap ? ` – <b>${fmtN(R.nGap)}</b> floor(s) are blank on the Vertical Progress Layout` : ''}.`, `<b>${fmtN(R.nCode)}</b> نشاط دور كود <b><bdi dir="ltr">${h(R.kL)}</bdi></b> فيها يختلف عن WBS / رقم النشاط / الاسم${R.nGap ? ` – <b>${fmtN(R.nGap)}</b> دور فارغ في مخطط التقدم الرأسي` : ''}.`) : ''}${R.nHint ? `${R.nCode ? '<br>' : ''}${LBL(`${fmtN(R.nHint)} activities: the code is right, only the ID / name differs.`, `${fmtN(R.nHint)} نشاط: الكود صحيح ويختلف فقط رقم النشاط / الاسم.`)}` : ''}
+    const sum = R.groups.length ? `<div class="notice ${R.nCode ? 'bad' : 'warn'}">${ic('warn')}<div>${R.nCode ? LBL(`<b>${fmtN(R.nCode)}</b> floor activities carry a <b><bdi dir="ltr">${h(R.kL)}</bdi></b> code that differs from their WBS / ID / name${R.nGap ? ` – <b>${fmtN(R.nGap)}</b> floor(s) are blank on every page (layout, 4D, look-ahead)` : ''}.`, `<b>${fmtN(R.nCode)}</b> نشاط دور كود <b><bdi dir="ltr">${h(R.kL)}</bdi></b> فيها يختلف عن WBS / رقم النشاط / الاسم${R.nGap ? ` – <b>${fmtN(R.nGap)}</b> دور فارغ في كل الصفحات (المخطط الرأسي، 4D، الأعمال القادمة)` : ''}.`) : ''}${R.nHint ? `${R.nCode ? '<br>' : ''}${LBL(`${fmtN(R.nHint)} activities: the code is right, only the ID / name differs.`, `${fmtN(R.nHint)} نشاط: الكود صحيح ويختلف فقط رقم النشاط / الاسم.`)}` : ''}
         <div class="small" style="margin-top:4px">${LBL(`Fix in P6: set the ${h(R.kL)} code (and the name) to the expected level, then import the next update XER. After the fix, set the cycle plan again (Recycle) so the missing floor gets its date.`, `التصحيح في P6: اضبط كود <bdi dir="ltr">${h(R.kL)}</bdi> (والاسم) على الدور المتوقع، ثم استورد ملف التحديث القادم. بعد التصحيح أعد خطة الدورة (إعادة الدورة) ليأخذ الدور الناقص تاريخه.`)}</div></div></div>`
       : `<div class="notice ok">${ic('check')}<div>${LBL(`Every floor activity: the ${h(R.kL)} code agrees with its WBS / ID / name.`, `كل أنشطة الأدوار: كود <bdi dir="ltr">${h(R.kL)}</bdi> يتفق مع WBS / رقم النشاط / الاسم.`)}</div></div>`;
     const tbl = R.groups.length ? `<div class="lvc-tw"><table class="t lvc"><thead><tr><th>${CODE.lab('building', 'Building', 'المبنى')}</th><th class="n">${LBL('Acts', 'أنشطة')}</th><th>${LBL('Activities', 'الأنشطة')}</th><th dir="ltr">${h(R.kL)}</th><th>WBS</th>${R.kF.map(k => `<th dir="ltr">${h(k)}</th>`).join('')}<th>${LBL('ID', 'الرقم')}</th><th>${LBL('Name', 'الاسم')}</th><th>${LBL('Expected', 'المتوقع')}</th><th>${LBL('Effect', 'الأثر')}</th></tr></thead><tbody>${R.groups.map(row).join('')}</tbody></table></div>` : '';

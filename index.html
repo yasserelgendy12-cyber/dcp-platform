@@ -2525,6 +2525,9 @@ table.t.aifxt td:nth-child(2),table.t.aifxt td.tiny{white-space:nowrap}
 .aibulk select.in{min-width:150px}.aibulk input.m4b-lvi{width:90px}
 .aimsg{font-family:inherit}
 
+/* decision 158: baseline read without the P6 calendars */
+.xcalw{display:inline-flex;align-items:center;gap:4px;margin-inline-start:8px;padding:2px 8px;border-radius:999px;background:#FDF1E7;color:#B4531A;font-size:10.5px;font-weight:600;white-space:nowrap}.xcalw svg{width:12px;height:12px}
+
 </style>
 </head>
 <body>
@@ -2874,6 +2877,19 @@ const XER = (() => {
   const num = s => { const v = parseFloat(s); return isFinite(v) ? v : 0; };
   const r2 = v => Math.round(v * 100) / 100;
   const STATUS = { TK_NotStart: 'Not Started', TK_Active: 'In Progress', TK_Complete: 'Completed' };
+  /* decision 158: P6 calendar (clndr_data) → { n, h, w: [Sun … Sat: [[start, finish minute]]], x: {ISO date: [[start, finish]] | [] (day off)} } */
+  const hm = t => { const [a, b] = t.split(':'); return (+a) * 60 + (+b || 0); };
+  function calParse(rec) {
+    const data = String(rec.clndr_data || ''), i = data.indexOf('Exceptions'), wk = i >= 0 ? data.slice(0, i) : data, ex = i >= 0 ? data.slice(i) : '';
+    const sh = (s, f) => { let a = hm(s), b = hm(f); if (b <= a) b += 1440; return [a, Math.min(b, 1440)]; };
+    const w = [[], [], [], [], [], [], []]; let cur = -1, m; const re = /\(0\|\|([1-7])\(\)|\(s\|(\d{1,2}:\d\d)\|f\|(\d{1,2}:\d\d)\)/g;
+    while ((m = re.exec(wk))) { if (m[1]) cur = +m[1] - 1; else if (cur >= 0) w[cur].push(sh(m[2], m[3])); }   // P6 day 1 = Sunday
+    const x = {}; let cd = ''; const rx = /\(0\|\|\d+\(d\|(\d+)\)|\(s\|(\d{1,2}:\d\d)\|f\|(\d{1,2}:\d\d)\)/g;
+    while ((m = rx.exec(ex))) { if (m[1]) { cd = new Date(Date.UTC(1899, 11, 30) + (+m[1]) * 864e5).toISOString().slice(0, 10); x[cd] = []; } else if (cd) x[cd].push(sh(m[2], m[3])); }
+    if (!w.some(d => d.length)) return null;   // no work pattern in the file (calendar not exported) → the activity keeps the calendar-day rule
+    return { n: String(rec.clndr_name || '').trim(), h: num(rec.day_hr_cnt) || 8, w, x };
+  }
+  const tmin = s => { const t = (s || '').split(' ')[1]; return t ? hm(t) : null; };
 
   function parse(text, fileName) {
     const T = tables(text);
@@ -2884,7 +2900,7 @@ const XER = (() => {
     const cnt = {}; tasksAll.forEach(t => cnt[t.proj_id] = (cnt[t.proj_id] || 0) + 1);
     const projId = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
     const proj = projects.find(p => p.proj_id === projId) || projects[0] || {};
-    const cal = {}; recs(T, 'CALENDAR').forEach(c => cal[c.clndr_id] = num(c.day_hr_cnt) || 8);
+    const calR = recs(T, 'CALENDAR'), cal = {}, calP = {}; calR.forEach(c => { cal[c.clndr_id] = num(c.day_hr_cnt) || 8; const pc = calParse(c); if (pc) calP[c.clndr_id] = pc; });
     const defHr = cal[proj.clndr_id] || 8;
     const wbs = {}; recs(T, 'PROJWBS').forEach(w => wbs[w.wbs_id] = w);
     const pathCache = {};
@@ -2924,7 +2940,8 @@ const XER = (() => {
     const cost = {}; let labUnits = 0;
     // resources (labour + equipment) per activity, for the resource histograms of the report: rsrc[] = {n: name, t: 'L' | 'E'}, activity.rr = [[resource index, planned units]]
     const RS = {}; recs(T, 'RSRC').forEach(r => RS[r.rsrc_id] = r); const rsrc = [], rsi = {}, rr = {}, lu = {}, acost = {};   // acost: actual cost of the activity (TASKRSRC act_reg_cost + act_ot_cost)
-    recs(T, 'TASKRSRC').forEach(r => { if (r.proj_id && r.proj_id !== projId) return; cost[r.task_id] = (cost[r.task_id] || 0) + num(r.target_cost); const ac_ = num(r.act_reg_cost) + num(r.act_ot_cost); if (ac_) acost[r.task_id] = (acost[r.task_id] || 0) + ac_;
+    const asg = {};   // decision 158: resource assignment dates (P6 spreads each assignment on its own dates)
+    recs(T, 'TASKRSRC').forEach(r => { if (r.proj_id && r.proj_id !== projId) return; cost[r.task_id] = (cost[r.task_id] || 0) + num(r.target_cost); { const ty0 = r.rsrc_type || (RS[r.rsrc_id] || {}).rsrc_type || ''; (asg[r.task_id] = asg[r.task_id] || []).push([r.target_start_date || '', r.target_end_date || '', num(r.target_cost), ty0 === 'RT_Labor' ? num(r.target_qty) : 0]); } const ac_ = num(r.act_reg_cost) + num(r.act_ot_cost); if (ac_) acost[r.task_id] = (acost[r.task_id] || 0) + ac_;
       const ty = r.rsrc_type || (RS[r.rsrc_id] || {}).rsrc_type || ''; if (ty === 'RT_Labor') { labUnits += num(r.target_qty); lu[r.task_id] = (lu[r.task_id] || 0) + num(r.target_qty); }
       if ((ty === 'RT_Labor' || ty === 'RT_Equip') && num(r.target_qty) > 0) { let i = rsi[r.rsrc_id]; if (i === undefined) { i = rsi[r.rsrc_id] = rsrc.length; const R0 = RS[r.rsrc_id] || {}; rsrc.push({ n: String(R0.rsrc_name || R0.rsrc_short_name || r.rsrc_id || 'Resource').trim(), t: ty === 'RT_Labor' ? 'L' : 'E' }); } (rr[r.task_id] = rr[r.task_id] || []).push([i, r2(num(r.target_qty))]); } });
     // logic summary (relationships of this project), for the programme-health page
@@ -2937,7 +2954,10 @@ const XER = (() => {
     const calRec = recs(T, 'CALENDAR').find(c => c.clndr_id === proj.clndr_id) || {};
     const hdr = (text.split(/\r?\n/, 1)[0] || '').split('\t').map(x => x.trim());   // ERMHDR: version, export date, …, base currency (last field)
 
-    const acts = [];
+    const acts = [], usedCal = new Set();
+    // spans of the assignments when any of them runs on other dates than the activity: [start, start minute, finish, finish minute, cost, labour units]
+    const spans = t => { const L = asg[t.task_id]; if (!L || !L.some(x => x[0] && x[1] && (x[0] !== t.target_start_date || x[1] !== t.target_end_date))) return null;
+      return L.filter(x => x[0] && x[1] && (x[2] || x[3])).map(x => [d10(x[0]), tmin(x[0]) ?? 0, d10(x[1]), tmin(x[1]) ?? 1440, r2(x[2]), r2(x[3])]); };
     for (const t of tasksAll) {
       if (t.proj_id !== projId) continue;
       if (t.task_type === 'TT_LOE' || t.task_type === 'TT_WBS') continue;
@@ -2982,7 +3002,9 @@ const XER = (() => {
         ...(t.cstr_type ? { cs: t.cstr_type, cd: d10(t.cstr_date) } : {}),
         ...(lu[t.task_id] ? { lu: r2(lu[t.task_id]) } : {}), ...(acost[t.task_id] ? { ac: r2(acost[t.task_id]) } : {}),
         ...(rr[t.task_id] ? { rr: rr[t.task_id] } : {}),
-        ...(hasP.has(t.task_id) ? {} : { np: 1 }), ...(hasS.has(t.task_id) ? {} : { ns: 1 })
+        ...(hasP.has(t.task_id) ? {} : { np: 1 }), ...(hasS.has(t.task_id) ? {} : { ns: 1 }),
+        ...(t.clndr_id && calP[t.clndr_id] ? (usedCal.add(t.clndr_id), { cl: t.clndr_id, pt: [tmin(t.target_start_date) ?? 0, tmin(t.target_end_date) ?? 1440] }) : {}),
+        ...((sp => sp ? { sp } : {})(spans(t)))
       });
     }
     const codeTypes = Array.from(new Set(Object.values(types))).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
@@ -2993,7 +3015,7 @@ const XER = (() => {
       fileName: fileName || '',
       projShort: proj.proj_short_name || '',
       projName: (root.wbs_name || '').trim(), pinfo,
-      calName: (calRec.clndr_name || '').trim(),
+      calName: (calRec.clndr_name || '').trim(), projCal: proj.clndr_id || '',
       dayHr: defHr,
       wbsCount: Object.values(wbs).filter(w => w.proj_id === projId).length,
       wbsT: (() => { const o = {}; Object.values(wbs).forEach(w => { if (w.proj_id === projId && w.proj_node_flag !== 'Y') o[wbsPath(w.wbs_id)] = [(w.wbs_name || '').trim(), num(w.seq_num)]; }); return o; })(),   // 29-Nov-2026: WBS names and P6 order by path (Vertical Progress Layout reads phases, buildings and levels from the WBS)
@@ -3008,6 +3030,7 @@ const XER = (() => {
       exportDate: (text.slice(0, 200).split('\t')[2] || '').trim(),
       codeTypes,
       rsrc, logic, sched,
+      cals: (() => { const o = {}; for (const id in calP) if (usedCal.has(id) || id === proj.clndr_id) o[id] = calP[id]; return o; })(),   // decision 158: the P6 calendars of the activities
       activities: acts
     };
   }
@@ -4252,6 +4275,51 @@ const INV = {
   gaps() { const ns = new Set(live(S.db.invoices).map(r => N(r.no))); const mx = Math.max(-1, ...ns); const g = []; for (let i = ns.has(0) ? 0 : 1; i <= mx; i++) if (!ns.has(i)) g.push(i); return g; }
 };
 
+/* ===== WORKING TIME (decision 158, 08-Dec-2026): the P6 calendars of the schedule =====
+   P6 spreads the budgeted cost and units of an activity evenly over the WORKING hours of its calendar (work days, holidays, Ramadan hours), from the planned
+   start (date + time) to the planned finish – the platform spread them before over every calendar day of the activity, so the monthly cash flow and manpower,
+   the planned % and the S-curves differed from P6. XER.parse keeps sch.cals (the calendars used by the activities) and on each activity cl (calendar id),
+   pt [start, finish minute of the day] and, when a resource assignment runs on other dates than the activity, sp (the assignment spans).
+   WT.frac(a, d) = share of the work planned by the END of day d (ISO), exactly as P6; a schedule read before this decision (no calendar) keeps the
+   former calendar-day rule until its XER is imported again (WT.ok tells). */
+const WT = (() => {
+  let REG = null, RK = '';
+  const B0 = '2000-01-01', MS0 = Date.UTC(2000, 0, 1);
+  const di = iso => Math.round((Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - MS0) / 864e5);   // day index from 2000-01-01
+  const reg = () => {
+    const db = S.db || {}, B = db.baseline, U = db.schedule, k = [db.id, B && (B.importedAt || B.fileName), U && (U.importedAt || U.fileName)].join('|');
+    if (REG && RK === k) return REG; RK = k; REG = {};
+    [U, B].forEach(s => { if (s && s.cals) for (const id in s.cals) REG[id] = { c: s.cals[id], cum: null, lo: 0, hi: -1 }; });   // the baseline wins on the same id
+    return REG; };
+  const dayMin = (c, i) => { const iso = new Date(MS0 + i * 864e5).toISOString().slice(0, 10), x = c.x && c.x[iso], sh = x || c.w[new Date(MS0 + i * 864e5).getUTCDay()] || [];
+    let m = 0; for (const [s, f] of sh) m += Math.max(0, f - s); return m; };
+  const shifts = (c, i) => { const iso = new Date(MS0 + i * 864e5).toISOString().slice(0, 10), x = c.x && c.x[iso]; return x || c.w[new Date(MS0 + i * 864e5).getUTCDay()] || []; };
+  // cumulative working minutes before day i (index table, widened on demand)
+  const cumAt = (R, i) => { if (!R.cum || i < R.lo || i > R.hi + 1) { const lo = Math.min(i, R.cum ? R.lo : i) - 400, hi = Math.max(i, R.cum ? R.hi : i) + 800, cum = new Float64Array(hi - lo + 2); for (let j = lo, s = 0; j <= hi + 1; j++) { cum[j - lo] = s; s += dayMin(R.c, j); } R.cum = cum; R.lo = lo; R.hi = hi; }
+    return R.cum[i - R.lo]; };
+  // working minutes from the calendar origin to (day i, minute m of that day)
+  const at = (R, i, m) => { let s = cumAt(R, i); if (m > 0) for (const [a, b] of shifts(R.c, i)) s += Math.max(0, Math.min(b, m) - a); return s; };
+  const cal = a => { if (!a || a.cl == null) return null; const r = reg(); return r[a.cl] || null; };
+  // share (0–1) of the span [s + sm minutes, f + fm minutes] worked by the end of day d on calendar R
+  const span = (R, s, sm, f, fm, d) => { if (d < s) return 0; const t0 = at(R, di(s), sm), t1 = at(R, di(f), fm); if (t1 <= t0) return d >= f ? 1 : 0; if (d >= f) return 1; return Math.max(0, Math.min(1, (at(R, di(d) + 1, 0) - t0) / (t1 - t0))); };
+  const old = (s, f, d) => !s || !f || !d ? 0 : d < s ? 0 : d >= f ? 1 : (D.diff(d, s) + 1) / (D.diff(f, s) + 1);
+  const W = {
+    ok: a => !!cal(a),
+    has: () => { const s = (S.db || {}).baseline || (S.db || {}).schedule; return !!(s && s.cals && Object.keys(s.cals).length); },
+    // planned share of activity a by the end of day d on dates s / f (default: its planned dates); k = 'c' cost or 'l' labour picks the assignment spans when they differ
+    frac(a, d, s, f, k) {
+      s = s || (a && a.ps); f = f || (a && a.pf); if (!s || !f || !d) return 0; const R = cal(a); if (!R) return old(s, f, d);
+      if (k && a.sp && s === a.ps && f === a.pf) { const i = k === 'l' ? 5 : 4; let w = 0, v = 0; a.sp.forEach(x => { w += x[i]; v += x[i] * span(R, x[0], x[1], x[2], x[3], d); }); if (w > 0) return v / w; }
+      const pt = (s === a.ps && f === a.pf && a.pt) || [0, 1440]; return span(R, s, pt[0], f, pt[1], d); },
+    // working minutes of day d for activity a (0 on a day off) – daily spreads (manpower per day)
+    dayMin: (a, d) => { const R = cal(a); return R ? dayMin(R.c, di(d)) : 480; },
+    // working days of calendar id between two dates (both included) – durations in P6 days
+    wdays(id, s, f) { const R = reg()[id]; if (!R || !s || !f) return null; const h = (R.c.h || 8) * 60; return (at(R, di(f) + 1, 0) - at(R, di(s), 0)) / h; },
+    _reset: () => { REG = null; RK = ''; }
+  };
+  return W;
+})();
+
 /* ===== PROGRESS ENGINE ===== */
 const PROG = {
   acts: () => { const m = SCH(); return m ? m.activities : []; },
@@ -4291,11 +4359,13 @@ const PROG = {
   planBasis: () => (S.db.params.planBasis === 'upd' ? 'upd' : 'bl'),
   planDates(a) { const b = PROG.planBasis() === 'bl' ? PROG.blDates(a) : null; return (b && b.s && b.f) ? b : { s: a.ps, f: a.pf }; },
   // planned fraction (0–1) at the end of a day, counted like P6 "Schedule % Complete": days elapsed incl. that day / duration in days
+  // decision 158: counted on the working time of the activity's P6 calendar (WT) – the calendar-day rule only for a schedule read before
   planRaw(a, date) {
     const { s, f } = PROG.planDates(a);
     if (!s || !f || !date) return null;
     if (date < s) return 0; if (date >= f) return 1;
-    return (D.diff(date, s) + 1) / (D.diff(f, s) + 1);
+    const o = PROG.planBasis() === 'bl' && a.bl && (a.bl.ps || a.bl.es) === s ? a.bl : a;
+    return WT.frac(o, date, s, f);
   },
   planned(a, date) { const x = PROG.planRaw(a, date); return x === null ? null : Math.round(x * 1000) / 10; },
   // who updated an activity in a cut-off: contractor fields / consultant review / owner review
@@ -5169,7 +5239,7 @@ function homeAlerts(ctx) {
 }
 PAGES.home = v => {
   const p = S.db.project, cut = activeCutoff(), rd = reportDate(), L = LBL;
-  const el = Math.max(0, D.diff(rd, p.commencement)), tot = D.diff(p.completion, p.commencement), rem = D.diff(p.completion, rd);
+  const tot = D.diff(p.completion, p.commencement) + 1, el = Math.max(0, Math.min(tot, D.diff(rd, p.commencement) + 1)), rem = D.diff(p.completion, rd);   // decision 158: both dates counted (451 d as P6 and Project setup), elapsed incl. the report date → elapsed + remaining = total
   const bac = N(p.contractValue) + N(p.totalVO), inv = invStats(), hs = hseStats(), mp = mpDaily(), dc = dcStats(), dr = drwStats();
   const lastMp = [...mp].reverse().find(d => d.direct + d.indirect > 0) || {};
   const last7 = mp.filter(d => d.date > D.add(lastMp.date || rd, -7) && d.direct > 0);
@@ -6534,6 +6604,9 @@ window.addEventListener('beforeunload', e => { if (S.sync.state === 'pending') {
 document.addEventListener('DOMContentLoaded', boot);
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { S.ui.lastInput = Date.now(); }, true));   // real user input drives the presence heartbeat
 
+/* decision 158: a schedule read before the P6 calendars were kept spreads cost / labour / plan % on calendar days – it asks to be imported again */
+const XCAL_RE = () => LBL('Import again – P6 calendars missing', 'أعد الاستيراد – تقويمات P6 غير مقروءة');
+const xcalRow = s => [LBL('P6 calendars', 'تقويمات P6'), s.cals ? (Object.keys(s.cals).length ? h(Object.values(s.cals).map(c => c.n).join(' · ')) : `<span class="muted">${LBL('none in this XER – calendar days used', 'لا توجد في ملف XER هذا – تُستخدم الأيام التقويمية')}</span>`) : `<span class="bdg warn" title="${h(LBL('The monthly cash flow, manpower and planned % are spread on calendar days until this XER is imported again.', 'التدفق النقدي والعمالة الشهرية والنسبة المخططة موزعة على الأيام التقويمية حتى يُعاد استيراد ملف XER هذا.'))}">${LBL('Not read – import again', 'غير مقروءة – أعد الاستيراد')}</span>`];
 /* ===== SOURCES & INPUTS (03-Dec-2026, phase 1 of the Data Collection expansion) =====
    The one place where a file or a link comes into the platform: Primavera P6 files, contract documents, project drawings & layout, photos / 4D model /
    images, the project database and its cut-off, and the outputs. A rail of groups on the side, the group's sources in the pane; "Source map" lists every
@@ -6685,10 +6758,10 @@ PAGES.sources = v => {
     const tiles = G.filter(g => !['map', 'out'].includes(g[0])).map(([k, i, t]) => { const s = HUB.groupState(L, k); return `<button class="hbk ${s.bad ? 'bad' : s.miss ? 'warn' : 'ok'}" data-hg="${k}"${TIP.a(t, HUB.GTIP[k]())}>${ic(i)}<b>${fmtN(s.ok)}<small>/${fmtN(s.n)}</small></b><span>${t}</span>${s.miss ? `<em>${fmtN(s.miss)} ${LBL('missing', 'ناقص')}</em>` : `<em>${LBL('complete', 'مكتمل')}</em>`}</button>`; }).join('');
     return `<div class="hbks">${tiles}</div><div class="tw hbtw"><table class="t hbm"><thead><tr><th>${LBL('Group', 'المجموعة')}</th><th>${LBL('Source', 'المصدر')}</th><th>${T('status')}</th><th>${LBL('Linked file / detail', 'الملف المرتبط / التفاصيل')}</th><th>${LBL('Used by', 'يستخدمه')}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`; };
   P.p6 = () => `<div class="hbc c3">
-    ${item({ i: 'layers', t: T('xer_bl'), st: bl ? 'ok' : 'bad', sl: bl ? T('xer_bl_loaded') : T('not_loaded'), attr: 'data-xc="baseline"', tip: ioTip(T('xer_bl'), LBL('The approved baseline programme exported from Primavera P6 (.xer), loaded once.', 'البرنامج الأساسي المعتمد مُصدَّراً من بريمافيرا P6 (.xer)، يُحمّل مرة واحدة.'), LBL('Plan % is measured on its dates (like P6 Schedule % Complete); the project data of Project setup (name, dates, contract value = budgeted total cost) is read from it.', 'تُقاس النسبة المخططة على تواريخه (مثل Schedule % Complete في P6)؛ وتُقرأ منه بيانات إعداد المشروع (الاسم، التواريخ، قيمة العقد = Budgeted Total Cost).'), LBL('Progress Updates, Project setup, Dashboard, P6 activity codes, every report page, 4D and Look-Ahead.', 'تحديث نسب الإنجاز، إعداد المشروع، لوحة المعلومات، أكواد أنشطة P6، كل صفحات التقرير، 4D و Look-Ahead.'), LBL('Drop the .xer file on the box or click it.', 'اسحب ملف .xer على الخانة أو اضغطها.')),
-      body: bl ? kv([[T('xer_file'), `<span class="mono" dir="ltr">${h(bl.fileName)}</span>`], [T('data_date'), D.fmt(bl.dataDate)], [T('activities'), fmtN(bl.activities.length)]]) : '', act: drop('baseline', T('xer_bl_drop')) })}
-    ${item({ i: 'up', t: T('xer_upd'), st: upd ? (cut && upd.dataDate < (lastClosedBefore(cut) || {}).date ? 'warn' : 'ok') : 'bad', sl: upd ? T('xer_loaded') : T('not_loaded'), attr: 'data-xc="update"', tip: ioTip(T('xer_upd'), LBL('The latest weekly update of the programme (.xer) after the P6 update and re-schedule.', 'آخر تحديث أسبوعي للبرنامج (.xer) بعد تحديث P6 وإعادة الجدولة.'), LBL('Gives the P6 status, %, actual dates, float and forecast dates of every activity; the team enters progress on top of it and the P6 file goes back to Primavera from it.', 'يعطي حالة P6 والنسبة والتواريخ الفعلية والفائض والتواريخ المتوقعة لكل نشاط؛ يدخل الفريق الإنجاز عليه ويعود ملف P6 إلى بريمافيرا منه.'), LBL('Progress Updates, P6 file, Dashboard, Data quality, report pages 4–7 and 4D.', 'تحديث نسب الإنجاز، ملف P6، لوحة المعلومات، جودة البيانات، صفحات التقرير 4–7 و 4D.'), LBL('Load it every week after the P6 update, before the team enters progress.', 'حمّله كل أسبوع بعد تحديث P6 وقبل إدخال الفريق للإنجاز.')),
-      body: upd ? kv([[T('xer_file'), `<span class="mono" dir="ltr">${h(upd.fileName)}</span>`], [T('data_date'), D.fmt(upd.dataDate)], [T('activities'), fmtN(upd.activities.length)]]) : '', act: drop('update', T('xer_drop')) })}
+    ${item({ i: 'layers', t: T('xer_bl'), st: bl ? (bl.cals ? 'ok' : 'warn') : 'bad', sl: bl ? (bl.cals ? T('xer_bl_loaded') : XCAL_RE()) : T('not_loaded'), attr: 'data-xc="baseline"', tip: ioTip(T('xer_bl'), LBL('The approved baseline programme exported from Primavera P6 (.xer), loaded once.', 'البرنامج الأساسي المعتمد مُصدَّراً من بريمافيرا P6 (.xer)، يُحمّل مرة واحدة.'), LBL('Plan % is measured on its dates (like P6 Schedule % Complete); the project data of Project setup (name, dates, contract value = budgeted total cost) is read from it.', 'تُقاس النسبة المخططة على تواريخه (مثل Schedule % Complete في P6)؛ وتُقرأ منه بيانات إعداد المشروع (الاسم، التواريخ، قيمة العقد = Budgeted Total Cost).'), LBL('Progress Updates, Project setup, Dashboard, P6 activity codes, every report page, 4D and Look-Ahead.', 'تحديث نسب الإنجاز، إعداد المشروع، لوحة المعلومات، أكواد أنشطة P6، كل صفحات التقرير، 4D و Look-Ahead.'), LBL('Drop the .xer file on the box or click it.', 'اسحب ملف .xer على الخانة أو اضغطها.')),
+      body: bl ? kv([[T('xer_file'), `<span class="mono" dir="ltr">${h(bl.fileName)}</span>`], [T('data_date'), D.fmt(bl.dataDate)], [T('activities'), fmtN(bl.activities.length)], xcalRow(bl)]) : '', act: drop('baseline', T('xer_bl_drop')) })}
+    ${item({ i: 'up', t: T('xer_upd'), st: upd && !upd.cals ? 'warn' : upd ? (cut && upd.dataDate < (lastClosedBefore(cut) || {}).date ? 'warn' : 'ok') : 'bad', sl: upd ? (upd.cals ? T('xer_loaded') : XCAL_RE()) : T('not_loaded'), attr: 'data-xc="update"', tip: ioTip(T('xer_upd'), LBL('The latest weekly update of the programme (.xer) after the P6 update and re-schedule.', 'آخر تحديث أسبوعي للبرنامج (.xer) بعد تحديث P6 وإعادة الجدولة.'), LBL('Gives the P6 status, %, actual dates, float and forecast dates of every activity; the team enters progress on top of it and the P6 file goes back to Primavera from it.', 'يعطي حالة P6 والنسبة والتواريخ الفعلية والفائض والتواريخ المتوقعة لكل نشاط؛ يدخل الفريق الإنجاز عليه ويعود ملف P6 إلى بريمافيرا منه.'), LBL('Progress Updates, P6 file, Dashboard, Data quality, report pages 4–7 and 4D.', 'تحديث نسب الإنجاز، ملف P6، لوحة المعلومات، جودة البيانات، صفحات التقرير 4–7 و 4D.'), LBL('Load it every week after the P6 update, before the team enters progress.', 'حمّله كل أسبوع بعد تحديث P6 وقبل إدخال الفريق للإنجاز.')),
+      body: upd ? kv([[T('xer_file'), `<span class="mono" dir="ltr">${h(upd.fileName)}</span>`], [T('data_date'), D.fmt(upd.dataDate)], [T('activities'), fmtN(upd.activities.length)], xcalRow(upd)]) : '', act: drop('update', T('xer_drop')) })}
     ${item({ i: 'folder', t: LBL('P6 update history – XER folder', 'سجل تحديثات P6 – فولدر XER'), st: sx ? 'ok' : 'warn', sl: sx ? `${fmtN(H.length)} ${LBL('updates', 'تحديث')}` : LBL('Not linked', 'غير مرتبط'), tip: ioTip(LBL('XER folder', 'فولدر XER'), LBL('The folder that holds every weekly update XER of the project (e.g. “03 XER Updates”).', 'المجلد الذي يحفظ كل ملفات XER للتحديثات الأسبوعية (مثل "03 XER Updates").'), LBL('Each update is read once and kept as a short summary, so the report shows the trend of all updates (planned / earned, SPI, delays) without storing the files.', 'كل تحديث يُقرأ مرة ويُحفظ كملخص قصير، فيعرض التقرير اتجاه كل التحديثات (المخطط / المكتسب، SPI، التأخير) دون تخزين الملفات.'), LBL('Report pages Updates, Critical, Delays, Resources, Financial; Dashboard trend.', 'صفحات التقرير: التحديثات، الحرج، التأخيرات، الموارد، الموقف المالي؛ منحنى لوحة المعلومات.'), LBL('OneDrive: right-click the folder → Share → Copy link.', 'OneDrive: زر الفأرة الأيمن على المجلد ← مشاركة ← نسخ الرابط.')), body: srcBody(sx) + `<span class="tiny muted" data-xprog></span>`, act: srcAct('xer') })}
     ${xi ? `<div class="hbw">${item({ i: 'info', t: T('xer_info'), st: '', sl: `${fmtN(xi.n)} ${T('activities')}`, tip: ioTip(T('xer_info'), LBL('What the platform reads from the XER files (the update wins where both hold a value).', 'ما تقرؤه المنصة من ملفات XER (التحديث يُعتمد عند وجود القيمة في الملفين).'), LBL('Project dates, activity status counts, budget, structure and the activity codes used by every page. Project setup follows these values automatically.', 'تواريخ المشروع، أعداد الأنشطة حسب الحالة، الميزانية، الهيكل وأكواد الأنشطة التي تستخدمها كل الصفحات. إعداد المشروع يتبع هذه القيم تلقائياً.'), LBL('Project setup, P6 activity codes, report.', 'إعداد المشروع، أكواد أنشطة P6، التقرير.')),
       body: kv([[T('xer_proj'), `${h(xi.projShort)}${xi.projName ? ' — ' + h(xi.projName) : ''}`], [T('xer_dates'), `${D.fmt(xi.planStart) || '—'} → ${D.fmt(xi.mustFinish || xi.planEnd) || '—'}`], [T('status'), `${T('completed')} ${fmtN(xi.comp)} · ${T('in_progress')} ${fmtN(xi.inprog)} · ${T('not_started')} ${fmtN(xi.ns)}`], [LBL('Budgeted total cost', 'التكلفة الإجمالية (Budgeted)'), `<span dir="ltr">${fmtN(xi.b ? xi.blCost : xi.cost)} ${h(xi.currency)}</span>`], xi.b && xi.u && xi.blFinish && xi.curFinish ? [T('xer_fin'), `${D.fmt(xi.blFinish)} → ${D.fmt(xi.curFinish)} <span class="bdg ${D.diff(xi.curFinish, xi.blFinish) > 0 ? 'bad' : 'ok'}" dir="ltr">${D.diff(xi.curFinish, xi.blFinish) > 0 ? '+' : ''}${fmtN(D.diff(xi.curFinish, xi.blFinish))}d</span>`] : null, [LBL('Activity codes', 'أكواد الأنشطة'), `${fmtN(sch.codeTypes.length)} · ${LBL('filters', 'فلاتر')} ${fmtN(sch.filterKeys.length)}`]]),
@@ -8933,7 +9006,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
   };
   R.home = () => {
     const p = P(), rd = reportDate(), cut = activeCutoff() || lastCutoff();
-    const el = Math.max(0, D.diff(rd, p.commencement)), tot = D.diff(p.completion, p.commencement), rem = D.diff(p.completion, rd);
+    const tot = D.diff(p.completion, p.commencement) + 1, el = Math.max(0, Math.min(tot, D.diff(rd, p.commencement) + 1)), rem = D.diff(p.completion, rd);   // decision 158: both dates counted (451 d as P6 and Project setup), elapsed incl. the report date → elapsed + remaining = total
     const bac = N(p.contractValue) + N(p.totalVO), inv = invStats(), hs = hseStats(), mp = mpDaily(), dc = dcStats(), dr = drwStats();
     const lastMp = [...mp].reverse().find(d => d.direct + d.indirect > 0) || {};
     const sch = SCH(); const sm = (cut && sch) ? PROG.summary(cut._id) : null;
@@ -10875,12 +10948,12 @@ const SRC = {
   }
 };
 /* summary of one update XER: planned % (baseline dates, like P6 Schedule % Complete) and earned % (P6 % complete) at its own data date */
-const planFrac = (s, f, d) => !s || !f ? 0 : d < s ? 0 : d >= f ? 1 : (D.diff(d, s) + 1) / (D.diff(f, s) + 1);
+const planFrac = (s, f, d, a, k) => a ? WT.frac(a, d, s, f, k) : !s || !f ? 0 : d < s ? 0 : d >= f ? 1 : (D.diff(d, s) + 1) / (D.diff(f, s) + 1);   // decision 158: with the activity → working time of its P6 calendar (WT)
 function xerSummary(sch, file) {
   const bl = new Map(((S.db.baseline || {}).activities || []).map(a => [a.id, a]));
   const dd = sch.asOf || sch.dataDate; let W = 0, pv = 0, ev = 0; const acts = sch.activities; const useCost = acts.some(a => N(a.cost) > 0);
   let lu = 0, pvl = 0, evl = 0;   // labour units (man-hours of the labour resources): planned on the baseline dates, earned at the P6 % complete
-  acts.forEach(a => { const b = bl.get(a.id) || a, l = N(b.lu !== undefined ? b.lu : a.lu); if (l) { lu += l; pvl += l * planFrac(b.ps, b.pf, dd); evl += l * N(a.pct) / 100; } const w = useCost ? N(a.cost) : N(a.od); if (!w) return; W += w; pv += w * planFrac(b.ps, b.pf, dd); ev += w * N(a.pct) / 100; });
+  acts.forEach(a => { const b = bl.get(a.id) || a, l = N(b.lu !== undefined ? b.lu : a.lu); if (l) { lu += l; pvl += l * planFrac(b.ps, b.pf, dd, b, 'l'); evl += l * N(a.pct) / 100; } const w = useCost ? N(a.cost) : N(a.od); if (!w) return; W += w; pv += w * planFrac(b.ps, b.pf, dd, b, useCost ? 'c' : ''); ev += w * N(a.pct) / 100; });
   const st = s => acts.filter(a => a.status === s).length;
   return { f: file.name, size: file.size, dd, ddp: sch.dataDate || dd, fin: sch.planEnd || '', mf: sch.mustFinish || '', n: acts.length, ns: st('Not Started'), ip: st('In Progress'), cp: st('Completed'), pv: W ? pv / W : 0, ev: W ? ev / W : 0, w: useCost ? 'cost' : 'dur',
     lu: Math.round(lu), pvl: Math.round(pvl), evl: Math.round(evl), ac: Math.round(sum(acts, a => N(a.ac))), bac: Math.round(sum(acts, a => N(a.cost))), lp: acts.filter(a => a.dp && a.status !== 'Completed').length, neg: acts.filter(a => a.status !== 'Completed' && isNum(a.tf) && a.tf < 0).length, ...xerDetail(acts, bl, dd), ...xerGroups(sch, acts, bl, dd, useCost) };
@@ -10897,8 +10970,8 @@ function xerGroups(sch, acts, bl, dd, useCost) {
   acts.forEach(a => { const c = a.codes && Object.keys(a.codes).length ? a.codes : actCodes(sch, a);
     const ix = gk.map((k, j) => { const v = c[k] || ''; let i = gi[j].get(v); if (i == null) { i = gv[j].length; gv[j].push(v); gi[j].set(v, i); } return i; });
     const key = ix.join(','); let r = rows.get(key); if (!r) rows.set(key, r = [...ix, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1e6, 0, 1e6]);
-    const b = bl.get(a.id) || a, fr = planFrac(b.ps, b.pf, dd), w = useCost ? N(a.cost) : N(a.od), l = N(b.lu !== undefined ? b.lu : a.lu), p = N(a.pct) / 100;
-    r[o] += w; r[o + 1] += w * fr; r[o + 2] += w * p; r[o + 3] += l; r[o + 4] += l * fr; r[o + 5] += l * p;
+    const b = bl.get(a.id) || a, fr = planFrac(b.ps, b.pf, dd, b, useCost ? 'c' : ''), frL = planFrac(b.ps, b.pf, dd, b, 'l'), w = useCost ? N(a.cost) : N(a.od), l = N(b.lu !== undefined ? b.lu : a.lu), p = N(a.pct) / 100;
+    r[o] += w; r[o + 1] += w * fr; r[o + 2] += w * p; r[o + 3] += l; r[o + 4] += l * frL; r[o + 5] += l * p;
     r[o + (a.status === 'Completed' ? 6 : a.status === 'In Progress' ? 7 : 8)]++; if (a.dp && a.status !== 'Completed') r[o + 9]++;
     if (crit(a)) { r[o + 10] += w; r[o + 11] += w * fr; r[o + 12] += w * p; r[o + 14]++; }
     if (a.status !== 'Completed' && isNum(a.tf)) r[o + 15] = Math.min(r[o + 15], a.tf);
@@ -10916,26 +10989,26 @@ function xerDetail(acts, bl, dd) {
   const W = acts.map(a => ({ a, b: bl.get(a.id) })).filter(o => o.b);
   const ms = W.filter(o => isMs(o.b)).map(({ a }) => [a.id, fc(a), a.status === 'Completed' ? 2 : a.status === 'In Progress' ? 1 : 0]);
   const lpa = acts.filter(a => a.dp && a.status !== 'Completed').sort((x, y) => (x.es || x.ps || '').localeCompare(y.es || y.ps || '')).slice(0, 15).map(a => [a.id, a.es || a.ps || '', a.ef || a.pf || '']);
-  const beh = W.filter(o => !isMs(o.b)).map(({ a, b }) => [a.id, r1(planFrac(b.ps, b.pf, dd) * 100), r1(N(a.pct)), isNum(a.tf) ? a.tf : null, fc(a)]).filter(x => x[1] > x[2] + 0.5).sort((x, y) => (y[1] - y[2]) - (x[1] - x[2])).slice(0, 250);
+  const beh = W.filter(o => !isMs(o.b)).map(({ a, b }) => [a.id, r1(planFrac(b.ps, b.pf, dd, b) * 100), r1(N(a.pct)), isNum(a.tf) ? a.tf : null, fc(a)]).filter(x => x[1] > x[2] + 0.5).sort((x, y) => (y[1] - y[2]) - (x[1] - x[2])).slice(0, 250);
   const tops = W.filter(o => !isMs(o.b) && fc(o.a) && bf(o.b)).map(({ a, b }) => [a.id, D.diff(fc(a), bf(b))]).sort((x, y) => y[1] - x[1]).slice(0, 10);
   const nm = W.filter(o => !isMs(o.b));
-  return { v: 4, ms, lpa, beh, tops, sl: nm.filter(({ a, b }) => a.as && bs(b) && D.diff(a.as, bs(b)) >= 1).length, fl: nm.filter(({ a, b }) => a.status === 'Completed' && a.af && bf(b) && D.diff(a.af, bf(b)) >= 1).length, sh: nm.filter(({ a, b }) => a.status === 'Not Started' && bs(b) && bs(b) < dd).length };
+  return { v: WT.has() ? 5 : 4, ms, lpa, beh, tops, sl: nm.filter(({ a, b }) => a.as && bs(b) && D.diff(a.as, bs(b)) >= 1).length, fl: nm.filter(({ a, b }) => a.status === 'Completed' && a.af && bf(b) && D.diff(a.af, bf(b)) >= 1).length, sh: nm.filter(({ a, b }) => a.status === 'Not Started' && bs(b) && bs(b) < dd).length };
 }
 async function scanXER(interactive, verbose) {
   if (SRC.busy) return; const files = await SRC.files('xer', interactive).catch(e => { if (verbose) toast(e.message || cloudMsg(e), 'bad'); return null; }); if (!files) return;
   const xs = files.filter(f => /\.xer$/i.test(f.name)); const H = clone(S.db.xhist || { updates: [] }); const known = new Map(H.updates.map(u => [u.f, u]));
-  const gk = codeTypes().slice(0, 7).join('|'), todo = xs.filter(f => { const k = known.get(f.name); return !k || k.size !== f.size || (k.v || 1) < 4 || (k.gk || []).join('|') !== gk; });   // summaries of an older reader, or of other slicer codes, are read again
+  const gk = codeTypes().slice(0, 7).join('|'), todo = xs.filter(f => { const k = known.get(f.name); return !k || k.size !== f.size || (k.v || 1) < (WT.has() ? 5 : 4) || (k.gk || []).join('|') !== gk; });   // summaries of an older reader, or of other slicer codes, are read again
   const gone = H.updates.filter(u => !xs.some(f => f.name === u.f));
   const lastOf = us => [...us].filter(u => u.dd).sort((a, b) => (a.dd || '').localeCompare(b.dd || '')).pop(), wl0 = lastOf(H.updates.filter(u => !gone.includes(u)));
   const wNeed = !todo.length && wl0 && xs.some(f => f.name === wl0.f) && !(H.wbs && H.wbs.f === wl0.f && H.wbs.t);   // 29-Nov-2026: the WBS names of the latest update (Vertical Progress Layout) – read once for a history scanned before
   if (!todo.length && !gone.length && !wNeed) { if (verbose) toast(LBL('Update history is up to date', 'سجل التحديثات محدّث'), 'ok'); return; }
-  SRC.busy = true; const WT = {};
+  SRC.busy = true; const WBT = {};
   try {
     let i = 0; toast(LBL(`Reading ${todo.length} update file(s)…`, `قراءة ${todo.length} ملف تحديث…`)); for (const f of todo) { i++; const pe = document.querySelector('[data-xprog]'); if (pe) pe.textContent = `${LBL('Reading', 'قراءة')} ${f.name} (${i}/${todo.length})…`;
-      const sch = XER.parse(XER.decode(await f.buf()), f.name); if (!sch.activities.length) continue; known.set(f.name, xerSummary(sch, f)); WT[f.name] = sch.wbsT; await new Promise(r => setTimeout(r, 0)); }
+      const sch = XER.parse(XER.decode(await f.buf()), f.name); if (!sch.activities.length) continue; known.set(f.name, xerSummary(sch, f)); WBT[f.name] = sch.wbsT; await new Promise(r => setTimeout(r, 0)); }
     gone.forEach(u => known.delete(u.f));
     H.updates = [...known.values()].sort((a, b) => (a.dd || '').localeCompare(b.dd || '')); H.scannedAt = nowISO();
-    const wl = lastOf(H.updates); if (wl && !(H.wbs && H.wbs.f === wl.f && H.wbs.t)) { let t = WT[wl.f]; const f = xs.find(x => x.name === wl.f);   // WBS names of the latest update file: phases / buildings / levels of the Vertical Progress Layout
+    const wl = lastOf(H.updates); if (wl && !(H.wbs && H.wbs.f === wl.f && H.wbs.t)) { let t = WBT[wl.f]; const f = xs.find(x => x.name === wl.f);   // WBS names of the latest update file: phases / buildings / levels of the Vertical Progress Layout
       if (!t && f) t = XER.parse(XER.decode(await f.buf()), f.name).wbsT; if (t) H.wbs = { f: wl.f, t }; }
     S.db.xhist = stamp(H); touch('update history scanned', `${todo.length} read · ${H.updates.length} updates`); toast(LBL(`Update history: ${H.updates.length} updates`, `سجل التحديثات: ${H.updates.length} تحديث`), 'ok');
   } catch (e) { toast((e && e.message) || cloudMsg(e), 'bad'); }
@@ -10958,7 +11031,7 @@ const blCurve = () => { // baseline planned % per week (cost weights of the base
   const acts = ((S.db.baseline || S.db.schedule || {}).activities) || []; if (!acts.length) return [];
   const useCost = acts.some(a => N(a.cost) > 0); const ws = acts.map(a => useCost ? N(a.cost) : N(a.od)); const W = ws.reduce((x, y) => x + y, 0) || 1;
   const s0 = acts.map(a => a.ps).filter(Boolean).sort()[0], f0 = acts.map(a => a.pf).filter(Boolean).sort().pop(); if (!s0 || !f0) return [];
-  const pts = []; for (let d = s0; d <= D.add(f0, 7); d = D.add(d, 7)) { let v = 0; acts.forEach((a, i) => { if (ws[i]) v += ws[i] * planFrac(a.ps, a.pf, d); }); pts.push([d, v / W]); }
+  const pts = []; for (let d = s0; d <= D.add(f0, 7); d = D.add(d, 7)) { let v = 0; acts.forEach((a, i) => { if (ws[i]) v += ws[i] * planFrac(a.ps, a.pf, d, a, useCost ? 'c' : ''); }); pts.push([d, v / W]); }
   return pts;
 };
 
@@ -11210,8 +11283,10 @@ function blSeries(filter = true) {
   const useCost = acts.some(a => N(a.cost) > 0), W = sum(acts, a => useCost ? N(a.cost) : N(a.od)) || 1, LU = sum(acts, a => N(a.lu));
   const s0 = acts.map(a => a.ps).filter(Boolean).sort()[0], f0 = acts.map(a => a.pf).filter(Boolean).sort().pop(); if (!s0 || !f0) return null;
   const wk = []; for (let d = weekKey(s0); d <= D.add(f0, 7); d = D.add(d, 7)) wk.push(d);
-  const cum = wk.map(d => { const e = D.add(d, 6); let v = 0, l = 0; acts.forEach(a => { const f = planFrac(a.ps, a.pf, e); v += (useCost ? N(a.cost) : N(a.od)) * f; l += N(a.lu) * f; }); return [v / W, l]; });
-  return { acts, useCost, W, LU, s0, f0, wk, cum: cum.map(x => x[0]), cumL: cum.map(x => x[1]), wkV: cum.map((x, i) => x[0] - (i ? cum[i - 1][0] : 0)), wkL: cum.map((x, i) => x[1] - (i ? cum[i - 1][1] : 0)) };
+  // decision 158: each activity spread like P6 – evenly over the working time of its calendar, on its assignment dates (WT.frac); at(e) = cumulative [share of W, labour units] by the end of day e
+  const at = e => { let v = 0, l = 0; acts.forEach(a => { const w = useCost ? N(a.cost) : N(a.od), u = N(a.lu); if (w) v += w * WT.frac(a, e, a.ps, a.pf, useCost ? 'c' : ''); if (u) l += u * WT.frac(a, e, a.ps, a.pf, 'l'); }); return [v / W, l]; };
+  const cum = wk.map(d => at(D.add(d, 6)));
+  return { acts, useCost, W, LU, s0, f0, wk, at, cal: !!B.cals, cum: cum.map(x => x[0]), cumL: cum.map(x => x[1]), wkV: cum.map((x, i) => x[0] - (i ? cum[i - 1][0] : 0)), wkL: cum.map((x, i) => x[1] - (i ? cum[i - 1][1] : 0)) };
 }
 
 /* ---------- INTRO (cover): Power BI intro with the page navigator tiles ---------- */
@@ -11298,8 +11373,8 @@ function rpManCalc(filter = true) { // planned labour (baseline resources) vs ac
   const typeOf = r => { try { return f.type ? f.type.calc(r) : ''; } catch (e) { return ''; } };
   const acts = B ? B.activities.filter(a => !filter || RPF.pass(a)) : [], R = (B && B.rsrc) || [];
   if (!B && !MP.length) return null;
-  // planned headcount per week by craft: labour hours ÷ 8 ÷ working days of the activity (baseline dates)
-  const cr = {}; let wk0 = null, wk1 = null; acts.forEach(a => (a.rr || []).forEach(([i, q]) => { const x = R[i]; if (!x || x.t !== 'L' || !a.ps || !a.pf) return; const days = D.diff(a.pf, a.ps) + 1, per = q / 8 / days; for (let d = a.ps; d <= a.pf; d = D.add(d, 1)) { const k = weekKey(d); (cr[x.n] = cr[x.n] || {})[k] = (cr[x.n][k] || 0) + per / 7; if (!wk0 || k < wk0) wk0 = k; if (!wk1 || k > wk1) wk1 = k; } }));
+  // planned headcount per week by craft: labour hours ÷ 8 spread on the working time of the activity's P6 calendar (baseline dates), average per calendar day of the week
+  const cr = {}; let wk0 = null, wk1 = null; acts.forEach(a => (a.rr || []).forEach(([i, q]) => { const x = R[i]; if (!x || x.t !== 'L' || !a.ps || !a.pf) return; for (let k = weekKey(a.ps); k <= a.pf; k = D.add(k, 7)) { const sh = WT.frac(a, D.add(k, 6), a.ps, a.pf, 'l') - WT.frac(a, D.add(k, -1), a.ps, a.pf, 'l'); if (!(sh > 0)) continue; (cr[x.n] = cr[x.n] || {})[k] = (cr[x.n][k] || 0) + q / 8 * sh / 7; if (!wk0 || k < wk0) wk0 = k; if (!wk1 || k > wk1) wk1 = k; } }));   // decision 158: share of each week on the P6 calendar (WT)
   const am = {}; MP.forEach(r => { if (!r.date) return; const t = typeOf(r); if (!/Direct|Indirect|Equipment/.test(t)) return; const k = weekKey(r.date); const o = am[k] = am[k] || { Direct: 0, Indirect: 0, Equipment: 0, days: new Set() }; o[t] += N(r.day) + N(r.night); o.days.add(r.date); if (!wk0 || k < wk0) wk0 = k; if (!wk1 || k > wk1) wk1 = k; });
   const wks = []; if (wk0) for (let d = wk0; d <= wk1; d = D.add(d, 7)) wks.push(d);
   const crafts = Object.keys(cr).sort((a, b) => sum(Object.values(cr[b]), x => x) - sum(Object.values(cr[a]), x => x));
@@ -11457,13 +11532,16 @@ O4D.data = () => {
   const added = U ? U.activities.filter(a => !bm.has(a.id)).map(a => a.id) : [], deleted = U ? B.activities.filter(a => !um.has(a.id)).map(a => a.id) : [];
   // manpower histogram (labour resources): average daily headcount per week = hours ÷ 8 ÷ activity days
   const mp = (sch, upd) => { const R = (sch.rsrc || []), H = {}; R.forEach(x => { if (x.t === 'L') H[x.n] = H[x.n] || new Float64Array(ndays); });
-    const spread = (nm, q, a, b) => { if (!(q > 0) || a == null || b == null || !H[nm]) return; a = Math.max(0, a); b = Math.min(ndays, b); if (b <= a) b = a + 1; const d0 = Math.floor(a), d1 = Math.max(d0 + 1, Math.ceil(b)); const per = q / 8 / (d1 - d0); for (let d = d0; d < d1 && d < ndays; d++) if (d >= 0) H[nm][d] += per; };
+    const spread = (nm, q, a, b, ac) => { if (!(q > 0) || a == null || b == null || !H[nm]) return; a = Math.max(0, a); b = Math.min(ndays, b); if (b <= a) b = a + 1; const d0 = Math.floor(a), d1 = Math.max(d0 + 1, Math.ceil(b)); const per = q / 8 / (d1 - d0);
+      if (ac && WT.ok(ac)) { const wd = []; let tw = 0; for (let d = d0; d < d1; d++) { const m = WT.dayMin(ac, new Date(T0 + d * 864e5).toISOString().slice(0, 10)); wd.push(m); tw += m; }   // decision 158: working days of the P6 calendar only
+        if (tw > 0) { for (let d = d0; d < d1 && d < ndays; d++) if (d >= 0) H[nm][d] += q / 8 * wd[d - d0] / tw; return; } }
+      for (let d = d0; d < d1 && d < ndays; d++) if (d >= 0) H[nm][d] += per; };
     sch.activities.forEach(a => { (a.rr || []).forEach(([i, q]) => { const R0 = R[i]; if (!R0 || R0.t !== 'L') return; const nm = R0.n;
-      if (!upd) return spread(nm, q, o(a.es || a.ps), o(a.ef || a.pf, 1));
+      if (!upd) return spread(nm, q, o(a.es || a.ps), o(a.ef || a.pf, 1), a);
       const x = eff.get(a.id), e = x ? x.e : { pct: N(a.pct), status: a.status, as: a.as, af: a.af }, p = N(e.pct) / 100;
-      if (e.status === 'Completed') spread(nm, q, o(e.as || a.as || e.af), o(e.af || a.af, 1));
-      else if (e.status === 'In Progress') { spread(nm, q * p, o(e.as || a.as), DDu); spread(nm, q * (1 - p), DDu, o(a.ef || a.pf, 1)); }
-      else spread(nm, q, o(a.es || a.ps), o(a.ef || a.pf, 1)); }); });
+      if (e.status === 'Completed') spread(nm, q, o(e.as || a.as || e.af), o(e.af || a.af, 1), a);
+      else if (e.status === 'In Progress') { spread(nm, q * p, o(e.as || a.as), DDu, a); spread(nm, q * (1 - p), DDu, o(a.ef || a.pf, 1), a); }
+      else spread(nm, q, o(a.es || a.ps), o(a.ef || a.pf, 1), a); }); });
     const wk = {}; Object.entries(H).forEach(([n, arr]) => { const w = []; for (let i = 0; i < ndays; i += 7) { let s = 0; for (let d = i; d < i + 7 && d < ndays; d++) s += arr[d]; w.push(Math.round(s / 7 * 10) / 10); } if (w.some(v => v > 0)) wk[n] = w; }); return wk; };
   const an = O4D.analytics({ acts, r, cls, DDu, TOT, blFin: o(B.planEnd, F16), upFin: o(Us.planEnd, F16) });
   const H = ((S.db.xhist || {}).updates || []).filter(h => h.dd), hi = H.findIndex(h => h.f === Us.fileName || h.dd === (Us.asOf || Us.dataDate)), lab = () => 'UPD-' + String((hi >= 0 ? hi : H.length) + 1).padStart(2, '0');
@@ -13239,12 +13317,20 @@ const lg = items => `<span class="xlg">${items.map(([c, t, k]) => `<span><i clas
 const RP_GANTT = 2;   // Gantt style of the baseline programme: 1 P6 classic · 2 modern minimal (chosen by Yasser, 14-Nov-2026) · 3 brackets & blocks
 const rpAx = kind => x => kind === 'cost' ? (x >= 1e7 ? `${Math.round(x / 1e6)}M` : x >= 1e6 ? `${(x / 1e6).toFixed(1)}M` : x >= 1e3 ? `${Math.round(x / 1e3)}k` : fmtN(x)) : (x >= 1e4 ? `${Math.round(x / 1e3)}k` : x >= 1e3 ? `${(x / 1e3).toFixed(1)}k` : fmtN(x));
 const RP_PER = [['W', 'Weekly', 'أسبوعي'], ['M', 'Monthly', 'شهري'], ['Q', 'Quarterly', 'ربع سنوي']];
+/* decision 158: planned value / man-days per period of the baseline series Q – months and quarters cut at their last day (P6 splits a week that runs
+   across two months), weeks as before; val(i) = value of week i, cv([cost share, labour units]) = value of a cumulative point */
+function rpPlanG(Q, per, key, val, cv) {
+  const g = new Map(); if (per === 'W' || !Q.at) { Q.wk.forEach((d, i) => { const k = key(d); g.set(k, (g.get(k) || 0) + val(i)); }); return g; }
+  const nx = m => monthKey(D.add(m + '-28', 7)), pk = m => per === 'M' ? m : `${m.slice(0, 4)}-Q${Math.ceil(+m.slice(5, 7) / 3)}`, ends = new Map();
+  for (let m = monthKey(Q.s0); m <= monthKey(Q.f0); m = nx(m)) ends.set(pk(m), D.add(nx(m) + '-01', -1));
+  let p = 0; ends.forEach((e, k) => { const y = cv(Q.at(e)); g.set(k, y - p); p = y; }); return g;
+}
 /* baseline weekly series → week / month / quarter: bars with values on top, cumulative line with boxed % (like the BL PV chart of the portfolio report) */
 function rpPerChart(Q, kind, per, w, hh) {
   const val = i => kind === 'cost' ? Q.wkV[i] * Q.W : Q.wkL[i] / 8, tot = kind === 'cost' ? Q.W : Q.LU / 8;
   const key = d => per === 'W' ? d : per === 'M' ? monthKey(D.add(d, 3)) : (m => `${m.slice(0, 4)}-Q${Math.ceil(+m.slice(5, 7) / 3)}`)(monthKey(D.add(d, 3)));
   const lab = k => per === 'W' ? D.dm(k) : per === 'M' ? monthLbl(k) : `${k.slice(5)}-${k.slice(2, 4)}`;
-  const g = new Map(); Q.wk.forEach((d, i) => { const k = key(d); g.set(k, (g.get(k) || 0) + val(i)); });
+  const g = rpPlanG(Q, per, key, val, x => kind === 'cost' ? x[0] * Q.W : x[1] / 8);
   const ks = [...g.keys()], v = ks.map(k => g.get(k)); let c = 0; const cum = v.map(x => (c += x));
   const n = ks.length, every = Math.max(1, Math.ceil(n / (w / 46))), fm = x => kind === 'cost' ? (x >= 1e7 ? `${Math.round(x / 1e6)}M` : x >= 1e5 ? `${(x / 1e6).toFixed(1)}M` : x ? `${(x / 1e6).toFixed(2)}M` : '') : (x >= 1e4 ? `${Math.round(x / 1000)}k` : x >= 1000 ? `${(x / 1000).toFixed(1)}k` : x ? fmtN(x) : '');
   const bars = [{ v, c: kind === 'cost' ? RCOL.pv : RCOL.plab, n: kind === 'cost' ? LBL('Planned value', 'القيمة المخططة') : LBL('Planned man-days', 'يوم-عامل مخطط'), lbl: (i, x) => i % every === 0 ? fm(x) : '', fs: n > 30 ? 8 : 9.5 }]; bars.gw = 34;
@@ -13253,6 +13339,7 @@ function rpPerChart(Q, kind, per, w, hh) {
   const tips = ks.map((k, i) => rpTip(lab(k), [[LBL('Planned in period', 'المخطط في الفترة'), fv(v[i])], [LBL('Planned cumulative', 'المخطط التراكمي'), `${fv(cum[i])} · ${fmtPct(cum[i] / (tot || 1), 1)}`]]));
   return svgCombo({ w, h: hh, cats: ks.map(lab), tips, bars, lines: [{ v: cum, c: RCOL.p, box: 1, lbl: (i, x) => ((n - 1 - i) % every === 0 && x / (tot || 1) < 0.9995) || i === f100 ? `${Math.round(x / (tot || 1) * 100)}%` : '' }], tot, fmtL: rpAx(kind) });
 }
+const rpCalWarn = () => `<span class="xcalw" data-tp="${rpTip(LBL('P6 calendars not read', 'تقويمات P6 غير مقروءة'), [[LBL('Why', 'السبب'), LBL('This baseline XER was imported before the platform read the P6 calendars – the values are spread on calendar days and differ from P6.', 'ملف XER الأساسي استُورد قبل أن تقرأ المنصة تقويمات P6 – القيم موزعة على الأيام التقويمية وتختلف عن P6.')], [LBL('Fix', 'الحل'), LBL('Data Collection › Sources & outputs › import the baseline XER again.', 'جمع البيانات › المصادر والمخرجات › أعد استيراد ملف XER الأساسي.')]])}">${ic('warn')}${LBL('Calendar days – re-import BL XER', 'أيام تقويمية – أعد استيراد XER الأساسي')}</span>`;
 RP.P.baseline = (el, pg) => {
   const B = S.db.baseline || S.db.schedule; if (!B) return rpNeed(el, pg, needSch()); const Q = blSeries(); if (!Q) return rpNeed(el, pg, LBL('No baseline activity matches the filters.', 'لا توجد أنشطة في البرنامج الأساسي تطابق الفلاتر.'));
   const acts = Q.acts, cost = sum(acts, a => a.cost), s0 = Q.s0, f0 = RPF.on() ? Q.f0 : [B.mustFinish, B.planEnd, Q.f0].filter(Boolean).sort().pop(), H = rpHier();
@@ -13266,11 +13353,11 @@ RP.P.baseline = (el, pg) => {
   const DZ = [...gz.entries()].sort((a, b) => b[1] - a[1]);
   const td = (rpCut() || {}).date || todayISO(), dur = D.diff(f0, s0) + 1, el_ = td <= s0 ? 0 : td >= f0 ? dur : D.diff(td, s0) + 1;
   const pc = S.ui.blPerC || 'M', pl = S.ui.blPerL || 'M', perBtn = (k, p) => `<button class="xper" data-per="${k}" title="${LBL('Weekly → monthly → quarterly', 'أسبوعي ← شهري ← ربع سنوي')}">${ic('sync')}${LBL(...RP_PER.find(x => x[0] === p).slice(1))}</button>`;
-  el.innerHTML = `<div class="xs"><div class="xs-r xs-k xk-c">${xk('k1', LBL('BL start', 'بداية الأساسي'), D.fmt(s0))}${xk('k2', LBL('BL finish', 'نهاية الأساسي'), D.fmt(f0))}${xk('k3', LBL('Duration', 'المدة'), `${fmtN(dur)} ${LBL('d', 'يوم')}`, `${LBL('week', 'الأسبوع')} ${Math.ceil(el_ / 7)} ${LBL('of', 'من')} ${Math.ceil(dur / 7)}`)}${xk('k4', LBL('Budget (BAC)', 'الميزانية'), rpM(cost), B.currency || 'SAR')}${xk('k5', LBL('Labour units', 'وحدات العمالة'), Q.LU ? fmtN(Q.LU / 8) : '—', `${LBL('man-days', 'يوم-عامل')}${NL ? ` · ${LBL('non-labour', 'غير العمالة')} ${fmtN(NL / 8)}` : ''}`)}${xk('k6', T('activities'), fmtN(acts.length), `${fmtN(acts.filter(isMs).length)} ${LBL('milestones', 'معلم')}`)}</div>
+  el.innerHTML = `<div class="xs"><div class="xs-r xs-k xk-c">${xk('k1', LBL('BL start', 'بداية الأساسي'), D.fmt(s0))}${xk('k2', LBL('BL finish', 'نهاية الأساسي'), D.fmt(f0))}${xk('k3', LBL('Duration', 'المدة'), `${fmtN(dur)} ${LBL('cal. d', 'يوم تقويمي')}`, `${LBL('week', 'الأسبوع')} ${Math.ceil(el_ / 7)} ${LBL('of', 'من')} ${Math.ceil(dur / 7)}${(w => w != null ? ` · ${fmtN(Math.round(w))} ${LBL('working d (P6)', 'يوم عمل (P6)')}` : '')(B.projCal ? WT.wdays(B.projCal, s0, f0) : null)}`)}${xk('k4', LBL('Budget (BAC)', 'الميزانية'), rpM(cost), B.currency || 'SAR')}${xk('k5', LBL('Labour units', 'وحدات العمالة'), Q.LU ? fmtN(Q.LU / 8) : '—', `${LBL('man-days', 'يوم-عامل')}${NL ? ` · ${LBL('non-labour', 'غير العمالة')} ${fmtN(NL / 8)}` : ''}`)}${xk('k6', T('activities'), fmtN(acts.length), `${fmtN(acts.filter(isMs).length)} ${LBL('milestones', 'معلم')}`)}</div>
     <div class="xs-r xs-m"><div class="xc" data-v="gantt" style="flex:8.2">${tree}</div>
       <div class="xc" data-v="cost" style="flex:1.75"><div class="xc-t">${LBL('Budget by zone', 'الميزانية حسب المنطقة')}</div><div class="dn1">${donutSVG(DZ.map((x, i) => [x[1], PAL[i % PAL.length]]), rpM(cost), B.currency || 'SAR', 112)}<div class="dn-l">${DZ.map((x, i) => `<span><i style="background:${PAL[i % PAL.length]}"></i><em dir="auto">${h(x[0])}</em><b dir="ltr">${fmtPct(x[1] / (cost || 1), 1)}</b></span>`).join('')}</div></div></div></div>
-    <div class="xs-r xs-m" style="flex:1.15"><div class="xc xg" data-v="cash" style="flex:1"><div class="xc-t">${LBL('Cash flow – planned value and cumulative %', 'التدفق النقدي – القيمة المخططة والتراكمي %')}${perBtn('C', pc)}</div>${rpPerChart(Q, 'cost', pc, 620, 250)}</div>
-      <div class="xc xg" data-v="lab" style="flex:1"><div class="xc-t">${LBL('Manpower – planned man-days and cumulative %', 'العمالة – أيام العمل المخططة والتراكمي %')}${perBtn('L', pl)}</div>${Q.LU ? rpPerChart(Q, 'lab', pl, 620, 250) : `<div class="empty">${LBL('No labour resources in the baseline XER.', 'لا توجد موارد عمالة في ملف XER الأساسي.')}</div>`}</div></div></div>`;
+    <div class="xs-r xs-m" style="flex:1.15"><div class="xc xg" data-v="cash" style="flex:1"><div class="xc-t">${LBL('Cash flow – planned value and cumulative %', 'التدفق النقدي – القيمة المخططة والتراكمي %')}${Q.cal ? '' : rpCalWarn()}${perBtn('C', pc)}</div>${rpPerChart(Q, 'cost', pc, 620, 250)}</div>
+      <div class="xc xg" data-v="lab" style="flex:1"><div class="xc-t">${LBL('Manpower – planned man-days and cumulative %', 'العمالة – أيام العمل المخططة والتراكمي %')}${Q.cal ? '' : rpCalWarn()}${perBtn('L', pl)}</div>${Q.LU ? rpPerChart(Q, 'lab', pl, 620, 250) : `<div class="empty">${LBL('No labour resources in the baseline XER.', 'لا توجد موارد عمالة في ملف XER الأساسي.')}</div>`}</div></div></div>`;
   el.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { const k = 'blPer' + b.dataset.per, cur = S.ui[k] || 'M', i = RP_PER.findIndex(x => x[0] === cur); S.ui[k] = RP_PER[(i + 1) % 3][0]; RP.render(); });
   rpTreeMount(el);
 };
@@ -13311,7 +13398,7 @@ function rpUpPer(Q, kind, per, upto, u, bac, w, hh) {   // planned (baseline, sl
   const cur = (S.db.baseline || S.db.schedule || {}).currency || 'SAR', qk = m => `${m.slice(0, 4)}-Q${Math.ceil(+m.slice(5, 7) / 3)}`;
   const kP = d => per === 'W' ? d : per === 'M' ? monthKey(D.add(d, 3)) : qk(monthKey(D.add(d, 3))), kA = d => per === 'W' ? weekKey(d) : per === 'M' ? monthKey(d) : qk(monthKey(d));
   const lab = k => per === 'W' ? D.dm(k) : per === 'M' ? monthLbl(k) : `${k.slice(5)}-${k.slice(2, 4)}`;
-  const tot = kind === 'cost' ? bac : Q.LU / 8, g = new Map(); Q.wk.forEach((d, i) => { const k = kP(d); g.set(k, (g.get(k) || 0) + (kind === 'cost' ? Q.wkV[i] * bac : Q.wkL[i] / 8)); });
+  const tot = kind === 'cost' ? bac : Q.LU / 8, g = rpPlanG(Q, per, kP, i => kind === 'cost' ? Q.wkV[i] * bac : Q.wkL[i] / 8, x => kind === 'cost' ? x[0] * bac : x[1] / 8);
   const ks = [...g.keys()], ix = new Map(ks.map((k, i) => [k, i])), n = ks.length, P = ks.map(k => g.get(k)); let c = 0; const cumP = P.map(x => (c += x));
   const cumA = ks.map(() => null), upd = ks.map(() => null);
   const pAt = ks.map(() => null), ev = x => { const A = rpUA(x); return kind === 'cost' ? A.ev * bac : N(A.lu) ? A.evl / 8 : null; };
@@ -13679,7 +13766,7 @@ function rpLaData() {   // the latest update XER loaded in the platform, classif
 function rpLaRows(X, wk, to) {   // activities of the window: not completed, start before the end of the window (overdue starts included); planned % at the end of the window from the update's forecast dates
   const dd = X.dd, WE = to && to > dd ? to : D.add(dd, wk * 7), lin = (a, b, t) => !a || !b ? 0 : t <= a ? 0 : t >= b ? 1 : D.diff(t, a) / Math.max(1, D.diff(b, a));
   return { WE, rows: X.acts.filter(x => x.st < 2 && x.s0 && x.s0 <= WE).map(x => {
-    const f = x.f0 || x.s0, pe = x.ms ? (f <= WE ? 100 : x.pct) : x.st === 1 ? x.pct + (100 - x.pct) * lin(dd, f, WE) : 100 * lin(D.add(x.s0, -1), f, WE);
+    const f = x.f0 || x.s0, pe = x.ms ? (f <= WE ? 100 : x.pct) : WT.ok(x.a) ? (x.st === 1 ? x.pct + (100 - x.pct) * (f > dd ? WT.frac(x.a, WE, D.add(dd, 1), f) : 1) : 100 * WT.frac(x.a, WE, x.s0, f)) : x.st === 1 ? x.pct + (100 - x.pct) * lin(dd, f, WE) : 100 * lin(D.add(x.s0, -1), f, WE);   // decision 158: working time of the P6 calendar
     const due = f <= WE, k = x.st === 0 ? (due ? 'both' : 'start') : due ? 'finish' : 'cont';
     return { ...x, pe: Math.max(x.pct, Math.min(100, pe)), k, due }; }) };
 }
@@ -14379,10 +14466,10 @@ function vlFromCodes(sch, wOrd) {
 /* structure of the project from the WBS (cached until the database changes) */
 function rpVLbase() {
   const sch = SCH(); if (!sch) return null;
-  const X = rpRows(), xh = S.db.xhist || {}, WT = (S.db.schedule || {}).wbsT || (xh.wbs || {}).t || (S.db.baseline || {}).wbsT || null;
-  const key = [S.db.id, S.db._at, X ? X.cut._id : '', S.lang, WT ? Object.keys(WT).length : 0, JSON.stringify(S.db.codeCfg || {}).length, JSON.stringify((S.db.playout || {}).elc || {}), (S.db.playout || {}).src || '', todayISO()].join('|'); if (VLC.key === key) return VLC.d;
+  const X = rpRows(), xh = S.db.xhist || {}, WBT = (S.db.schedule || {}).wbsT || (xh.wbs || {}).t || (S.db.baseline || {}).wbsT || null;
+  const key = [S.db.id, S.db._at, X ? X.cut._id : '', S.lang, WBT ? Object.keys(WBT).length : 0, JSON.stringify(S.db.codeCfg || {}).length, JSON.stringify((S.db.playout || {}).elc || {}), (S.db.playout || {}).src || '', todayISO()].join('|'); if (VLC.key === key) return VLC.d;
   const acts = sch.activities, leaf = {}; acts.forEach(a => { if (a.wbs && a.wbsName) leaf[a.wbs] = a.wbsName; });
-  const nmOf = p => (WT && WT[p] && WT[p][0]) || leaf[p] || '', sqOf = p => WT && WT[p] ? N(WT[p][1]) : null;
+  const nmOf = p => (WBT && WBT[p] && WBT[p][0]) || leaf[p] || '', sqOf = p => WBT && WBT[p] ? N(WBT[p][1]) : null;
   const ordOf = p => { const ps = p.split('.'), o = []; for (let i = 1; i < ps.length; i++) { const q = ps.slice(0, i + 1).join('.'), s = sqOf(q); o.push(String(s != null ? s : 0).padStart(6, '0') + ':' + ps[i]); } return o.join('|'); };
   const roleK = { building: CODE.role('building'), zone: CODE.role('zone') }, codeN = (ids, r) => { const k = roleK[r]; if (!k) return ''; const c = {}; ids.forEach(a => { const v = a.codes[k]; if (v) c[v] = (c[v] || 0) + 1; }); const v = Object.keys(c).sort((x, y) => c[y] - c[x])[0]; return v ? CODE.val(k, v) : ''; };
   /* source (decision 130): the P6 codes; Auto falls back to the WBS (or the activity names) when the codes are incomplete (more than 2 % of the
@@ -14420,7 +14507,7 @@ function rpVLbase() {
   const asOf = sch.asOf || sch.dataDate, hasEnt = !!(X && X.rows.some(r => r.e.changed)), sd = hasEnt && X.cut.date > asOf ? X.cut.date : asOf;
   const H = (xh.updates || []).filter(u => u.dd), hi = H.findIndex(u => u.f === sch.fileName || u.dd === asOf), lbl = 'UPD-' + String((hi >= 0 ? hi : H.length) + 1).padStart(2, '0');
   const eff = new Map(); if (X) X.rows.forEach(r => eff.set(r.a.id, r.e));
-  return (VLC.key = key, VLC.d = { zones, Z, els, elK, sd, cutDd: hasEnt && X.cut.date > asOf, lbl, eff, ref: todayISO() > sd ? todayISO() : sd, srcM: sm, cBad: C0 ? C0.bad : null, cN: C0 ? C0.E.length : 0, wbs: C ? 'p6' : WT ? (S.db.schedule || {}).wbsT ? 'schedule' : (xh.wbs || {}).t ? 'scan' : 'baseline' : 'codes', src: C ? C.src : null, elA, elN, elD: C ? C.elD : {}, elC: C ? C.elC : (() => { const o = {}; F.forEach(e => o[e.ek] = (o[e.ek] || 0) + 1); return o; })(), nAct: F.length });
+  return (VLC.key = key, VLC.d = { zones, Z, els, elK, sd, ddp: hasEnt && X.cut.date > asOf ? sd : (sch.dataDate || sd), cutDd: hasEnt && X.cut.date > asOf, lbl, eff, ref: todayISO() > sd ? todayISO() : sd, srcM: sm, cBad: C0 ? C0.bad : null, cN: C0 ? C0.E.length : 0, wbs: C ? 'p6' : WBT ? (S.db.schedule || {}).wbsT ? 'schedule' : (xh.wbs || {}).t ? 'scan' : 'baseline' : 'codes', src: C ? C.src : null, elA, elN, elD: C ? C.elD : {}, elC: C ? C.elC : (() => { const o = {}; F.forEach(e => o[e.ek] = (o[e.ek] || 0) + 1); return o; })(), nAct: F.length });
 }
 /* slicer values of this page = the values of the activities on the floors of the element shown (a value with no floor, e.g. General, is not listed) */
 const vlScope = () => { const B = rpVLbase(); if (!B) return null; const ui = S.ui.vl || {}, el = B.elK.includes(ui.el) ? ui.el : B.elK[0], M = (B.els || {})[el] || {}, o = new Set(); Object.values(M).forEach(c => c.acts.forEach(a => o.add(a.id))); return o; };
@@ -14566,7 +14653,7 @@ RP.P.playout = (el, pg) => {
   /* status strip (decision 152): the legend IS the key figures – four tiles with their counts (click = show only these floors); data date and last floor beside */
   const stT = (k, v, sub) => `<button class="v2-sb s-${k}${ui.fx === k ? ' on' : ''}" data-vlfx="${k}" title="${LBL('Show only these floors (click again: all)', 'عرض هذه الأدوار فقط (اضغط مرة أخرى: الكل)')}"><i></i><span>${stN[k]}</span><b dir="ltr">${v}</b>${sub ? `<em>${sub}</em>` : ''}</button>`;
   const lg = `<div class="v2-lg" data-v="lg" data-vl="${h(LBL('Legend', 'مفتاح الألوان'))}">${[stT('done', `${fmtN(nDone)}<small>/${fmtN(all.length)}</small>`, fmtPct(all.length ? nDone / all.length : 0, 1)), ...(laOn ? [stT('la', fmtN(nLa), `→ <bdi dir="ltr">${D_fmt(we)}</bdi>`)] : []), stT('od', fmtN(nOd), nOd ? `${LBL('up to', 'حتى')} ${fmtN(maxLate)} ${d_}` : LBL('none', 'لا يوجد')), stT('fu', fmtN(nFu), '')].join('')}</div>`;
-  const kp = `<div class="v2-inf" data-v="kp" data-vl="${h(LBL('Key figures', 'المؤشرات'))}"><div><span>${sdT}</span><b dir="ltr">${D_fmt(B.sd)}</b></div><div class="${dFin > 0 ? 'od' : ''}"><span>${LBL('Last floor', 'آخر دور')} · ${h(vlElName(L.el))}</span><b dir="ltr">${D_fmt(fin)}</b>${dFin != null ? `<em>${dFin > 0 ? '+' : ''}${fmtN(dFin)} ${d_} ${LBL('vs baseline', 'عن الأساسي')}</em>` : ''}</div><div class="v2-bas"><span>${LBL('Planned dates', 'التواريخ المخططة')}</span><b>${ui.basis === 'cy' ? (P ? `${LBL('Cycle plan', 'خطة الدورة')} · Rev ${P.rev || 1}` : LBL('Cycle (draft)', 'الدورة (مؤقتة)')) : `${LBL('Latest update', 'آخر تحديث')} · <bdi dir="ltr">${h(B.lbl)}</bdi>`}</b></div></div>`;
+  const kp = `<div class="v2-inf" data-v="kp" data-vl="${h(LBL('Key figures', 'المؤشرات'))}"><div><span>${sdT}</span><b dir="ltr">${D_fmt(B.ddp || B.sd)}</b></div><div class="${dFin > 0 ? 'od' : ''}"><span>${LBL('Last floor', 'آخر دور')} · ${h(vlElName(L.el))}</span><b dir="ltr">${D_fmt(fin)}</b>${dFin != null ? `<em>${dFin > 0 ? '+' : ''}${fmtN(dFin)} ${d_} ${LBL('vs baseline', 'عن الأساسي')}</em>` : ''}</div><div class="v2-bas"><span>${LBL('Planned dates', 'التواريخ المخططة')}</span><b>${ui.basis === 'cy' ? (P ? `${LBL('Cycle plan', 'خطة الدورة')} · Rev ${P.rev || 1}` : LBL('Cycle (draft)', 'الدورة (مؤقتة)')) : `${LBL('Latest update', 'آخر تحديث')} · <bdi dir="ltr">${h(B.lbl)}</bdi>`}</b></div></div>`;
   /* the layout */
   const fx = ui.fx, dimS = c => fx !== 'all' && c.s !== fx;
   const foc = ui.foc && L.cols.some(x => (x.b ? x.b.k : x.p.z) === ui.foc || x.p.z === ui.foc) ? ui.foc : null;
@@ -14985,7 +15072,7 @@ function rpFN() {
     .map(([k, l, c, f]) => { const L = sub.filter(f); return { k, l, c, v: sum(L, x => x.net), n: L.length, nos: L.map(x => x.no) }; });
   /* cumulative by month / quarter: planned (baseline dates × BAC), earned (update summaries; before the first update estimated from the actual dates of the schedule – rpPre), invoiced and paid (gross of the work invoices) */
   const B = S.db.baseline || S.db.schedule, H = ((S.db.xhist || {}).updates || []).filter(u => N(u.ev) > 0).sort((a, b) => (a.ddp || a.dd).localeCompare(b.ddp || b.dd)), u1 = H[0];
-  const pvDay = (() => { if (!B || !o.bac) return null; const acts = B.activities.filter(a => a.ps && a.pf && N(a.cost)), tc = sum(acts, a => N(a.cost)) || 1; return d => sum(acts, a => N(a.cost) * Math.max(0, Math.min(1, (D.diff(d, a.ps) + 1) / (D.diff(a.pf, a.ps) + 1)))) / tc * o.bac; })();
+  const pvDay = (() => { if (!B || !o.bac) return null; const acts = B.activities.filter(a => a.ps && a.pf && N(a.cost)), tc = sum(acts, a => N(a.cost)) || 1; return d => sum(acts, a => N(a.cost) * WT.frac(a, d, a.ps, a.pf, 'c')) / tc * o.bac; })();   // decision 158: P6 calendar spread (WT)
   let pre = null; try { pre = u1 ? rpPre('cost', u1) : null; } catch (e) { pre = null; }
   const d1 = u1 ? (u1.ddp || u1.dd) : null;
   const evAt = d => { if (d >= o.cut && o.ev != null) return [o.ev, 0]; const u = [...H].reverse().find(x => (x.ddp || x.dd) <= d); if (u) return [N(u.ev) * o.bac, 0]; if (u1 && pre) return [N(u1.ev) * o.bac * pre.at(d), 1]; return [null, 0]; };

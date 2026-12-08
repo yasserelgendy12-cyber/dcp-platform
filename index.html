@@ -2638,6 +2638,18 @@ table.d3t{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:
 .rpp .d3-tl{bottom:34px}.rpp .d3-tw{overflow:hidden}
 .d3-side .d3an{flex:1 1 auto}.d3t td.d3-dd{font-size:8.8px;letter-spacing:-.2px;padding-inline:2px}.d3t td.d3-n b,.d3t td.d3-n span{overflow:hidden;text-overflow:ellipsis}
 .rpp .d3-a{visibility:hidden}
+/* decision 160 – level check of the P6 activity codes (src/lvchk.js) */
+.v2-lw{display:inline-flex;align-items:baseline;gap:6px;border:1px solid #F3C2B0;background:#FFF4EF;color:#9A3412;border-radius:8px;padding:3px 10px;cursor:pointer;white-space:nowrap;font:inherit}
+.v2-lw svg{width:13px;height:13px;align-self:center}.v2-lw span{font-size:9.5px;font-weight:700}.v2-lw b{font-size:13px;font-variant-numeric:tabular-nums}.v2-lw em{font-style:normal;font-size:9.5px;font-weight:700;background:#C2410C;color:#fff;border-radius:6px;padding:0 5px}
+.v2-lw:hover{background:#FFE9DF}
+.lvc-b{display:flex;flex-direction:column;gap:10px}.lvc-tw{max-height:56vh;overflow:auto;border:1px solid #E6ECF0;border-radius:8px}
+table.lvc{width:100%;font-size:12px}table.lvc th{position:sticky;top:0;background:#0E4A55;color:#fff;font-size:11px;white-space:nowrap;z-index:1}
+table.lvc td{vertical-align:top}table.lvc tr.lvc-gap td:first-child{box-shadow:inset 4px 0 0 #C2410C}table.lvc tr.lvc-code td:first-child{box-shadow:inset 4px 0 0 #D97706}table.lvc tr.lvc-hint td:first-child{box-shadow:inset 4px 0 0 #94A3B8}
+[dir=rtl] table.lvc tr.lvc-gap td:first-child{box-shadow:inset -4px 0 0 #C2410C}[dir=rtl] table.lvc tr.lvc-code td:first-child{box-shadow:inset -4px 0 0 #D97706}[dir=rtl] table.lvc tr.lvc-hint td:first-child{box-shadow:inset -4px 0 0 #94A3B8}
+table.lvc tr.lvc-gap{background:#FFF7F3}
+table.lvc td{white-space:normal}table.lvc td.lvc-ef{min-width:240px;max-width:340px;line-height:1.45}table.lvc td:nth-child(n+4):not(.lvc-ef){white-space:nowrap}
+table.lvc td:first-child,table.lvc .lvc-id{white-space:nowrap}
+table.lvc td:nth-child(3){max-width:230px}table.lvc td.lvc-ef{min-width:230px}
 
 </style>
 </head>
@@ -3716,7 +3728,7 @@ const FN = {
     home: 'Dashboard', checks: 'Information Check', project: 'Project Setup', sources: 'Sources and Outputs', users: 'Users', actlog: 'Activity Log',
     aiPrompt: 'AI Prompt', p4d: 'Unified 4D Prompt', unmapped: '4D Unmapped Activities', model4d: '4D Model', pkg4d: '4D Package', skill4d: '4D Model Skill', rules4d: '4D Platform Rules',
     wpr: 'Weekly Progress Report', mpr: 'Monthly Progress Report', report: 'Progress Report', laSheets: 'Look-Ahead Sheets', visits: 'Report Visits',
-    vid4d: '4D Simulation Video', pr4d: '4D Simulation Print', mtg4d: '4D Meeting Sheet', img4d: '4D Simulation Image'
+    vid4d: '4D Simulation Video', pr4d: '4D Simulation Print', mtg4d: '4D Meeting Sheet', img4d: '4D Simulation Image', lvchk: 'Level Check'
   },
   pfx(db) { db = db || S.db || {}; const p = db.project || {}; return [p.number, p.code].map(x => FN.clean(x)).filter(Boolean).join('-') || FN.clean(db.id) || 'PRJ'; },
   clean: s => String(s == null ? '' : s).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim(),
@@ -6599,6 +6611,7 @@ async function importXER(file, kind) { // kind: 'baseline' (approved baseline sc
     // 03-Dec-2026: Project setup follows the XER (name, dates, contract value = budgeted total cost, hours / day) – typed values are kept (PXER, src/hub.js)
     PXER.sync();
     touch(isBl ? 'import baseline XER' : 'import XER', `${file.name} (${sch.activities.length})`); toast(`${T(isBl ? 'xer_bl_loaded' : 'xer_loaded')}: ${sch.activities.length} ${T('activities')} · ${D.fmt(sch.dataDate)}`, 'ok'); render(true);
+    setTimeout(() => LVCHK.afterImport(file.name), 300);   // decision 160: level codes that differ from the WBS / ID / name (a floor blank on the layout)
   } catch (e) { toast('XER: ' + e.message, 'bad'); }
 }
 
@@ -14838,6 +14851,7 @@ RP.P.playout = (el, pg) => {
       cfg && P ? mi('data-vlrc', 'sync', LBL('Recycle', 'إعادة الدورة'), LBL('Rebuild the dates of the floors not done from the latest actual dates', 'إعادة بناء تواريخ الأدوار غير المنفذة من آخر التواريخ الفعلية')) : '',
       mi('data-vllo', 'eye', LBL('Look-ahead dates only', 'تواريخ الأعمال القادمة فقط'), LBL('Hide the other planned dates (colours stay, the date is in the bookmark)', 'إخفاء باقي التواريخ المخططة (الألوان تبقى والتاريخ في البطاقة)'), lao, !laOn),
       mi('data-vlvw', 'layers', grid ? LBL('Table view', 'عرض الجدول') : LBL('Cards view', 'عرض البطاقات'), grid ? LBL('Buildings side by side, one row per level', 'المباني متجاورة، صف لكل دور') : LBL('One card per building – for many low-rise buildings', 'بطاقة لكل مبنى – للمشاريع كثيرة المباني منخفضة الارتفاع')),
+      mi('data-vllc', 'warn', LBL('Level check', 'فحص الأدوار'), LBL('P6 level codes vs WBS / activity ID / name', 'كود الدور في P6 مقابل WBS / رقم النشاط / الاسم')),
       cfg ? mi('data-vlec', 'list', LBL('Elements & source', 'العناصر ومصدر المخطط'), LBL('P6 activity codes / WBS, cycle part of each element', 'أكواد أنشطة P6 / WBS، وجزء كل عنصر من الدورة')) : '',
       !fsx && rpCan('rprint') ? '<hr>' + mi('data-vlpa', 'plus', LBL('Add this view to the print set', 'إضافة هذا العرض إلى مجموعة الطباعة'), LBL('Filters, element, dates, look-ahead', 'الفلاتر، العنصر، التواريخ، الأعمال القادمة')) + mi('data-vlps', 'print', `${LBL('Print set', 'طباعة المجموعة')} (${nSet})`, LBL('One A4 sheet per view, in one PDF', 'ورقة A4 لكل عرض، في ملف PDF واحد'), false, !nSet) : ''].join('');
     return `<div class="v2-tm"><button class="v2-btn v2-tmb" data-vltm aria-haspopup="menu" aria-expanded="false">${ic('gear')}<span>${LBL('Tools', 'أدوات')}</span>${nSet && !fsx ? `<b class="v2-tmn" dir="ltr">${nSet}</b>` : ''}</button><div class="v2-tmp" role="menu" hidden>${it}</div></div>`; };
@@ -14894,7 +14908,7 @@ RP.P.playout = (el, pg) => {
     return `<section class="v2-gp" style="--pc:${p.col}"><h4 data-vlf="${h(p.z)}">${h(p.name)}<small>${fmtN(p.bs.length)} ${LBL('buildings', 'مبانٍ')}</small></h4><div class="v2-gcs">${cards}</div></section>`; }).join('');
   const lay = grid && cols.length ? `<div class="v2-grid">${gridH()}</div>` : tbl;
   const note = B.wbs === 'codes' ? `<span class="v2-nt" title="${LBL('The WBS names are read with the next update XER (Data Collection › Sources & outputs › Read new updates); until then the names come from the P6 activity codes.', 'تُقرأ أسماء WBS مع ملف التحديث القادم (بوابة جمع البيانات › المصادر والمخرجات › قراءة التحديثات الجديدة)؛ وحتى ذلك تُؤخذ الأسماء من أكواد أنشطة P6.')}">${ic('info')}${LBL('names from the activity codes', 'الأسماء من أكواد الأنشطة')}</span>` : '';
-  el.innerHTML = `<div class="xs v2">${ctl}<div class="v2-top">${kp}${note}<span class="sp"></span>${lg}</div>
+  el.innerHTML = `<div class="xs v2">${ctl}<div class="v2-top">${kp}${note}${prt ? '' : LVCHK.tile()}<span class="sp"></span>${lg}</div>
     <div class="xc v2-cc" data-v="vl" data-vl="${h(LBL('Vertical progress', 'التقدم الرأسي'))}"><div class="v2-w${grid ? ' v2-gw' : ''}">${lay}</div></div></div>`;
   /* full screen (29-Nov-2026): the layout on the whole screen with a slim see-through bar – slicers, element, planned dates, look-ahead, legend, key figures */
   const app = document.getElementById('app'), old = prt ? null : document.getElementById('vlfs'); if (old) old.remove();
@@ -14924,6 +14938,7 @@ RP.P.playout = (el, pg) => {
     root.querySelectorAll('[data-vle]').forEach(b => b.onclick = () => { ui.el = b.dataset.vle; re(); });
     root.querySelectorAll('[data-vles]').forEach(x => x.onchange = () => { if (x.value) { ui.el = x.value; re(); } });
     root.querySelectorAll('[data-vlec]').forEach(b => b.onclick = () => vlElDialog(B, re));
+    root.querySelectorAll('[data-vllc],[data-vllw]').forEach(b => b.onclick = () => LVCHK.dialog());
     root.querySelectorAll('[data-vlb]').forEach(b => b.onclick = () => { vlLaSet({ basis: b.dataset.vlb }); re(); });
     root.querySelectorAll('[data-vlw]').forEach(b => b.onclick = () => { vlLaSet({ w: +b.dataset.vlw }); re(); });
     root.querySelectorAll('[data-vllo]').forEach(b => b.onclick = () => { ui.lao = !ui.lao; re(); });
@@ -16710,6 +16725,86 @@ function laCyCells() {
 const laCyS = (c, ref, we) => c.d < ref ? 'od' : c.d <= we ? 'la' : '';
 /* the basis switch (P6 update XER | site cycle) – same markup on both pages */
 const laBasisHTML = (cls) => `<div class="${cls || 'la-bs'}" role="group" aria-label="${LBL('Look-ahead basis', 'أساس الأعمال القادمة')}"><button class="${laBasis() === 'xer' ? 'on' : ''}" data-lab="xer" title="${LBL('Dates of the latest P6 update (XER)', 'تواريخ آخر تحديث P6 (XER)')}">${LBL('P6 update (XER)', 'تحديث P6 (XER)')}</button><button class="${laBasis() === 'cy' ? 'on' : ''}" data-lab="cy" ${laCyOk() ? '' : 'disabled'} title="${LBL('Actual site progress + the cycle of the Vertical Progress Layout page (floor works)', 'التنفيذ الفعلي بالموقع + الدورة المسجلة في صفحة التقدم الرأسي (أعمال الأدوار)')}">${LBL('Site cycle', 'دورة الموقع')}</button></div>`;
+
+/* ===== LEVEL CHECK OF THE P6 ACTIVITY CODES (decision 160, 08-Dec-2026) =====
+   The Vertical Progress Layout (and the look-ahead of the site cycle that reads it) places every floor activity on the level of its Global code
+   "Level" (role 'level'). When that code is wrong in P6 the floor is silently merged into another one – KSQ: the 11 activities of Residential 01
+   level 4 (ID …-L04-…, WBS "Floor 04", STR-FLOOR LEVEL 04) carry "07 Level = Level 05" and the name "…-5F-", so level 4 was blank on the layout.
+   The check compares, for every activity with a level code, the level of the code with the other places P6 writes the level:
+     - the WBS (nearest node named like a level: "Floor 04 - Slab", "Roof", "Basement 2"),
+     - any other code type named Level / Floor (STR-FLOOR …),
+     - the activity ID (a part like L04 / LRF / GF),
+     - the activity name ("…-4F-", "Level 4", "Roof").
+   The level most of them give (at least two) is the expected level.
+     kind 'code': the code differs from the expected level → the layout shows the activity on the wrong floor (gap = the expected level has no other
+                  activity of that building: the floor is blank on the layout);
+     kind 'hint': the code is right, only the ID / name / WBS differs → the layout is right; the 4D model (which may read the ID) can differ.
+   Shown: after an XER import (dialog, when anything differs) and on the layout page (warning tile + Tools › Level check), with a CSV export.
+   Nothing is changed: the fix is in P6 (name + level code), then the next XER import. */
+const LVCHK = {
+  _k: '', _d: null,
+  /* level from the ID: a part L04 / L4 / LRF / RF / LGF / GF (never the first part, never a bare B1 – that can be a building) */
+  idLv(id) { const P = String(id || '').toUpperCase().split(/[-_.\s]+/).slice(1); for (const p of P) { let m = /^L0*(\d{1,3})$/.exec(p); if (m) return 'L' + (+m[1]); if (/^L?RF$/.test(p)) return 'RF'; if (/^L?GF$/.test(p)) return 'GF'; m = /^LB0*(\d)$/.exec(p); if (m) return 'B' + m[1]; } return ''; },
+  run() {
+    const sch = SCH(); if (!sch || typeof vlLvW !== 'function') return null;
+    const kL = CODE.role('level'); if (!kL) return null;
+    const key = [S.db.id, (S.db.schedule || {}).importedAt || '', (S.db.baseline || {}).importedAt || '', JSON.stringify(S.db.codeCfg || {}).length, S.lang].join('|'); if (LVCHK._k === key) return LVCHK._d;
+    const kZ = CODE.role('zone'), kB = CODE.role('building', kZ), kW = CODE.role('work'), kF = (sch.codeTypes || CODE.types()).filter(k => k !== kL && /level|floor|storey/i.test(k));
+    const WBT = (S.db.schedule || {}).wbsT || (S.db.baseline || {}).wbsT || {};
+    const wbsLv = a => { const ps = String(a.wbs || '').split('.'); for (let i = ps.length; i > 1; i--) { const p = ps.slice(0, i).join('.'), n = (WBT[p] && WBT[p][0]) || (i === ps.length ? a.wbsName : ''); const l = n ? vlLvW(n) : ''; if (l) return l; } return ''; };
+    const rows = [], have = new Map();   // building | work type → levels of its codes (a floor is blank on the layout when its element has no activity there)
+    sch.activities.forEach(a => {
+      if (a.type === 'TT_Mile' || a.type === 'TT_FinMile' || a.type === 'TT_LOE' || a.type === 'TT_WBS') return;
+      const c = a.codes || {}, cv = String(c[kL] || '').trim(), code = vlLvW(cv); if (!code) return;
+      const z = kZ ? String(c[kZ] || '').trim() : '', b = kB ? String(c[kB] || '').trim() : '', bk = z + '|' + b, wk = bk + '|' + (kW ? String(c[kW] || '').trim() : '');
+      const hm = have.get(wk) || have.set(wk, new Map()).get(wk); hm.set(code, (hm.get(code) || 0) + 1);
+      const H = { wbs: wbsLv(a), id: LVCHK.idLv(a.id), name: vlLvA(a.name) }; kF.forEach((k, i) => { const v = vlLvW(c[k]); if (v) H['f' + i] = v; });
+      const vs = Object.values(H).filter(Boolean); if (vs.length < 2) return;
+      const n = {}; vs.forEach(v => n[v] = (n[v] || 0) + 1); const pri = [H.wbs, ...kF.map((k, i) => H['f' + i]), H.id, H.name];
+      const top = Math.max(...Object.values(n)), exp = Object.keys(n).filter(v => n[v] === top).sort((x, y) => pri.indexOf(x) - pri.indexOf(y))[0];
+      const diff = Object.keys(H).filter(k => H[k] && H[k] !== (top >= 2 ? exp : code));
+      if (top >= 2 && exp !== code) rows.push({ a, z, b, bk, wk, cv, code, exp, H, kind: 'code', diff: ['code', ...diff] });
+      else if (diff.includes('id')) rows.push({ a, z, b, bk, wk, cv, code, exp: code, H, kind: 'hint', diff });   // the code is right: only an ID that names another level is listed (a 4D model can read it) – a WBS of its own numbering (floating floors) is not
+    });
+    const fN = i => kF[i] || '', hN = k => k === 'wbs' ? 'WBS' : k === 'id' ? LBL('Activity ID', 'رقم النشاط') : k === 'name' ? LBL('Activity name', 'اسم النشاط') : k === 'code' ? kL : fN(+k.slice(1));
+    const G = new Map(); rows.forEach(r => { const g = [r.bk, r.kind, r.code, r.exp, r.diff.join(',')].join('#'); let o = G.get(g); if (!o) G.set(g, o = { ...r, acts: [] }); o.acts.push(r.a); });
+    const wOf = new Map(rows.map(r => [r.a, r.wk])), groups = [...G.values()].map(o => {
+      o.gap = o.kind === 'code' && o.exp !== 'RF' && o.exp !== 'UR' && o.acts.some(a => !((have.get(wOf.get(a)) || new Map()).get(o.exp))); o.bn = (kB && o.b ? CODE.val(kB, o.b) : '') || (kZ && o.z ? CODE.val(kZ, o.z) : '') || '—'; o.zn = kZ && o.z ? CODE.val(kZ, o.z) : '';
+      o.what = o.diff.map(hN).join(' · '); return o; }).sort((x, y) => LVCHK.rk(x) - LVCHK.rk(y) || x.bn.localeCompare(y.bn));
+    return (LVCHK._k = key, LVCHK._d = { kL, kF, rows, groups, nCode: rows.filter(r => r.kind === 'code').length, nHint: rows.filter(r => r.kind === 'hint').length, nGap: groups.filter(g => g.gap).length, hN });
+  },
+  rk: g => g.kind === 'hint' ? 3 : g.gap ? 0 : g.exp === 'RF' || g.exp === 'UR' ? 2 : 1,   // blank floors first, then wrong floors, roofs, ID only
+  lv: l => typeof vlLvTxt === 'function' ? vlLvTxt(l, true) : l,
+  effect(g) {
+    if (g.kind === 'hint') return LBL(`The layout is right (${LVCHK.lv(g.code)}). Only the ${g.what} differs – the 4D model, when it reads the ID, can show it on another level.`, `المخطط صحيح (${LVCHK.lv(g.code)}). يختلف فقط: ${g.what} – موديل 4D إذا كان يقرأ رقم النشاط قد يضعه على دور آخر.`);
+    if (g.exp === 'RF' || g.exp === 'UR') return LBL(`The roof is shown as ${LVCHK.lv(g.code)} on the layout and the look-ahead of the cycle.`, `السطح يظهر كـ ${LVCHK.lv(g.code)} في المخطط الرأسي والأعمال القادمة للدورة.`);
+    return g.gap ? LBL(`${LVCHK.lv(g.exp)} is BLANK on the layout: its activities are merged into ${LVCHK.lv(g.code)} (layout, look-ahead of the cycle, cycle plan, Level filter).`, `${LVCHK.lv(g.exp)} فارغ في المخطط الرأسي: أنشطته مدموجة مع ${LVCHK.lv(g.code)} (المخطط، الأعمال القادمة للدورة، خطة الدورة، فلتر الدور).`)
+      : LBL(`Shown on ${LVCHK.lv(g.code)} instead of ${LVCHK.lv(g.exp)} on the layout and the look-ahead of the cycle.`, `يظهر على ${LVCHK.lv(g.code)} بدلاً من ${LVCHK.lv(g.exp)} في المخطط الرأسي والأعمال القادمة للدورة.`);
+  },
+  csv() { const R = LVCHK.run(); if (!R) return; const lv = l => l || '';
+    const rows = [['Kind', 'Building', 'Phase', 'Activity ID', 'Activity name', 'WBS', R.kL + ' (P6 code)', 'Level of the code', 'Level of the WBS', ...R.kF.map(k => 'Level of ' + k), 'Level of the ID', 'Level of the name', 'Expected level', 'Differs'],
+      ...R.groups.flatMap(g => g.acts.map(a => { const r = R.rows.find(x => x.a === a); return [g.kind === 'code' ? (g.gap ? 'Code – level blank on layout' : 'Code') : 'ID / name only', g.bn, g.zn, a.id, a.name, a.wbsName || a.wbs || '', r.cv, lv(r.code), lv(r.H.wbs), ...R.kF.map((k, i) => lv(r.H['f' + i])), lv(r.H.id), lv(r.H.name), lv(r.exp), g.what]; }))];
+    saveOutput(FN.name('lvchk', 'csv'), new Blob([AIA.csv(rows)], { type: 'text/csv' }), 'Data Collection'); },
+  /* warning tile of the layout page (only the code differences change that page) */
+  tile() { let R; try { R = LVCHK.run(); } catch (e) { return ''; } if (!R || !R.nCode) return '';
+    return `<button class="v2-lw" data-vllw title="${h(LBL('Some floor activities carry a Level code that differs from their WBS / ID / name in P6 – click for the list', 'بعض أنشطة الأدوار كود الدور فيها يختلف عن WBS / رقم النشاط / الاسم في P6 – اضغط للقائمة'))}">${ic('warn')}<span>${LBL('Level codes', 'أكواد الأدوار')}</span><b dir="ltr">${fmtN(R.nCode)}</b>${R.nGap ? `<em>${fmtN(R.nGap)} ${LBL('blank', 'فارغ')}</em>` : ''}</button>`; },
+  dialog(from) {
+    let R; try { R = LVCHK.run(); } catch (e) { R = null; } if (!R) { toast(LBL('No Level code role is set (Lists & settings › P6 activity codes).', 'لم يُحدد كود الدور (القوائم والإعدادات › أكواد أنشطة P6).'), 'bad'); return; }
+    const lv = l => l ? `<b dir="ltr">${h(LVCHK.lv(l))}</b>` : '<span class="muted">—</span>', ids = as => { const s = as.map(a => a.id).sort(); return s.length > 2 ? `${h(s[0])}<br>… ${h(s[s.length - 1])}` : s.map(h).join('<br>'); };
+    const row = g => { const r = g.acts.map(a => R.rows.find(x => x.a === a))[0];
+      return `<tr class="${g.kind === 'code' ? (g.gap ? 'lvc-gap' : 'lvc-code') : 'lvc-hint'}"><td><b>${h(g.bn)}</b>${g.zn && g.zn !== g.bn ? `<br><small class="muted">${h(g.zn)}</small>` : ''}</td><td class="n">${fmtN(g.acts.length)}</td><td dir="ltr" class="small"><span class="mono lvc-id">${ids(g.acts)}</span><br><small class="muted" dir="auto">${h(g.acts[0].name)}</small></td>
+        <td dir="ltr">${h(r.cv)}</td><td>${lv(r.H.wbs)}</td>${R.kF.map((k, i) => `<td>${lv(r.H['f' + i])}</td>`).join('')}<td>${lv(r.H.id)}</td><td>${lv(r.H.name)}</td><td>${lv(g.exp)}</td><td class="small lvc-ef">${LVCHK.effect(g)}</td></tr>`; };
+    const sum = R.groups.length ? `<div class="notice ${R.nCode ? 'bad' : 'warn'}">${ic('warn')}<div>${R.nCode ? LBL(`<b>${fmtN(R.nCode)}</b> floor activities carry a <b><bdi dir="ltr">${h(R.kL)}</bdi></b> code that differs from their WBS / ID / name${R.nGap ? ` – <b>${fmtN(R.nGap)}</b> floor(s) are blank on the Vertical Progress Layout` : ''}.`, `<b>${fmtN(R.nCode)}</b> نشاط دور كود <b><bdi dir="ltr">${h(R.kL)}</bdi></b> فيها يختلف عن WBS / رقم النشاط / الاسم${R.nGap ? ` – <b>${fmtN(R.nGap)}</b> دور فارغ في مخطط التقدم الرأسي` : ''}.`) : ''}${R.nHint ? `${R.nCode ? '<br>' : ''}${LBL(`${fmtN(R.nHint)} activities: the code is right, only the ID / name differs.`, `${fmtN(R.nHint)} نشاط: الكود صحيح ويختلف فقط رقم النشاط / الاسم.`)}` : ''}
+        <div class="small" style="margin-top:4px">${LBL(`Fix in P6: set the ${h(R.kL)} code (and the name) to the expected level, then import the next update XER. After the fix, set the cycle plan again (Recycle) so the missing floor gets its date.`, `التصحيح في P6: اضبط كود <bdi dir="ltr">${h(R.kL)}</bdi> (والاسم) على الدور المتوقع، ثم استورد ملف التحديث القادم. بعد التصحيح أعد خطة الدورة (إعادة الدورة) ليأخذ الدور الناقص تاريخه.`)}</div></div></div>`
+      : `<div class="notice ok">${ic('check')}<div>${LBL(`Every floor activity: the ${h(R.kL)} code agrees with its WBS / ID / name.`, `كل أنشطة الأدوار: كود <bdi dir="ltr">${h(R.kL)}</bdi> يتفق مع WBS / رقم النشاط / الاسم.`)}</div></div>`;
+    const tbl = R.groups.length ? `<div class="lvc-tw"><table class="t lvc"><thead><tr><th>${CODE.lab('building', 'Building', 'المبنى')}</th><th class="n">${LBL('Acts', 'أنشطة')}</th><th>${LBL('Activities', 'الأنشطة')}</th><th dir="ltr">${h(R.kL)}</th><th>WBS</th>${R.kF.map(k => `<th dir="ltr">${h(k)}</th>`).join('')}<th>${LBL('ID', 'الرقم')}</th><th>${LBL('Name', 'الاسم')}</th><th>${LBL('Expected', 'المتوقع')}</th><th>${LBL('Effect', 'الأثر')}</th></tr></thead><tbody>${R.groups.map(row).join('')}</tbody></table></div>` : '';
+    modal({ title: `${LBL('Level check – P6 activity codes', 'فحص الأدوار – أكواد أنشطة P6')}${from ? ` <small class="muted">${h(from)}</small>` : ''}`, size: 'lg', body: `<div class="lvc-b">${sum}${tbl}</div>`,
+      foot: `${R.groups.length ? `<button class="btn" data-lvcsv>${ic('dl')}${LBL('Export list (CSV)', 'تصدير القائمة (CSV)')}</button>` : ''}<span class="sp"></span><button class="btn pri" data-lvx>${LBL('Close', 'إغلاق')}</button>`,
+      onMount: (m, close) => { m.querySelector('[data-lvx]').onclick = close; const c = m.querySelector('[data-lvcsv]'); if (c) c.onclick = () => LVCHK.csv(); } });
+  },
+  /* after an XER import: the dialog when anything differs (the import itself is never stopped) */
+  afterImport(fileName) { try { LVCHK._k = ''; const R = LVCHK.run(); if (R && R.groups.length) LVCHK.dialog(fileName); } catch (e) { } }
+};
 
 /* ===== TRANSLATION BOOKMARKS (06-Dec-2026, decision 149 – Yasser's item 1) =====
    Free text that users type on the Data Collection pages gets a small bookmark beside it: hover it for the Arabic and the English

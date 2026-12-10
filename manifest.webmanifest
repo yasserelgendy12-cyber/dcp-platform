@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Projects Control Platform – منصة التحكم بالمشاريع",
-  "short_name": "Projects Control",
+  "name": "Projects & Operations Control Platform – منصة التحكم بالمشاريع والعمليات",
+  "short_name": "Projects & Operations",
   "description": "Data Collection, Reports & 4D – جمع البيانات والتقارير و4D",
   "start_url": "./",
   "scope": "./",

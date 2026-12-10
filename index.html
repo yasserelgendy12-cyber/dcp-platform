@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projects Control Platform – منصة التحكم بالمشاريع</title>
+<title>Projects &amp; Operations Control Platform – منصة التحكم بالمشاريع والعمليات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -10205,7 +10205,7 @@ Object.assign(AL_ACT, { 'daily report imported': ['Daily report imported from Ex
    - Reports & 4D ('rp'):    users = db.rusers (separate list, separate PINs, page permissions)
    The company name / logo come from the selected project's database (Project setup), so the tool itself carries no company branding. */
 Object.assign(I18N.en, {
-  pt_title: 'Projects Control Platform', pt_title_alt: 'منصة التحكم بالمشاريع', pt_shown: 'Project shown', pt_add: 'Add project', pt_none: 'No project linked on this device yet – link one with the buttons beside.',
+  pt_title: 'Projects & Operations Control Platform', pt_title_alt: 'منصة التحكم بالمشاريع والعمليات', pt_shown: 'Project shown', pt_add: 'Add project', pt_none: 'No project linked on this device yet – link one with the buttons beside.',
   pt_gate_dc: 'Data Collection', pt_gate_dc_alt: 'بوابة جمع البيانات', pt_gate_rp: 'Reports & 4D Simulation', pt_gate_rp_alt: 'بوابة التقارير ومحاكاة 4D',
   pt_dc_d: 'For site and office teams: weekly project data entry, review and the P6 update file.', pt_rp_d: 'For management, the owner and the consultant: the project report page by page, from the platform database and the P6 update history.',
   pt_dc_i: 'P6 activity progress|HSE|Document control|Manpower & equipment|Drawings|Invoices', pt_rp_i: 'Executive summary|Progress & delays|Cost & invoices|HSE & documents|Photos|4D simulation',
@@ -10215,7 +10215,7 @@ Object.assign(I18N.en, {
   rp_user: 'User', rp_user_ph: 'Select your name', rp_enter: 'Enter the report', rp_nousers: 'No report users yet. Sign in with the master Planner PIN to create them (Report users page).', rp_emg: 'Emergency access (master Planner PIN)'
 });
 Object.assign(I18N.ar, {
-  pt_title: 'منصة التحكم بالمشاريع', pt_title_alt: 'Projects Control Platform', pt_shown: 'المشروع المعروض', pt_add: 'إضافة مشروع', pt_none: 'لا يوجد مشروع مرتبط على هذا الجهاز بعد – اربط مشروعاً من الأزرار المجاورة.',
+  pt_title: 'منصة التحكم بالمشاريع والعمليات', pt_title_alt: 'Projects & Operations Control Platform', pt_shown: 'المشروع المعروض', pt_add: 'إضافة مشروع', pt_none: 'لا يوجد مشروع مرتبط على هذا الجهاز بعد – اربط مشروعاً من الأزرار المجاورة.',
   pt_gate_dc: 'بوابة جمع البيانات', pt_gate_dc_alt: 'Data Collection', pt_gate_rp: 'بوابة التقارير ومحاكاة 4D', pt_gate_rp_alt: 'Reports & 4D Simulation',
   pt_dc_d: 'لفرق الموقع والمكتب الفني: إدخال بيانات المشروع أسبوعياً، ومراجعتها، وإصدار ملف تحديث P6.', pt_rp_d: 'للإدارة والمالك والاستشاري: تقرير المشروع صفحة بصفحة من قاعدة بيانات المنصة وسجل تحديثات P6.',
   pt_dc_i: 'تقدّم أنشطة P6|السلامة|ضبط المستندات|العمالة والمعدات|المخططات|المستخلصات', pt_rp_i: 'الملخص التنفيذي|التقدّم والتأخيرات|التكلفة والمستخلصات|السلامة والمستندات|الصور|محاكاة 4D',
@@ -17123,7 +17123,7 @@ RP.P.end = (el, pg, comb) => {
     <div class="en2-c">
       <div class="en2-k"><i></i><span>${LBL('End of report', 'نهاية التقرير')}</span></div>
       <h1>${LBL('Thank you', 'شكراً لكم')}</h1><div class="en2-ty"><bdi dir="${ar ? 'ltr' : 'rtl'}">${ar ? 'Thank you' : 'شكراً لكم'}</bdi></div>
-      <p class="en2-msg">${LBL('This report was prepared from the project data recorded on the Projects Control Platform up to the cut-off date.', 'أُعد هذا التقرير من بيانات المشروع المسجلة على منصة التحكم بالمشاريع حتى تاريخ القطع.')}</p>
+      <p class="en2-msg">${LBL('This report was prepared from the project data recorded on the Projects & Operations Control Platform up to the cut-off date.', 'أُعد هذا التقرير من بيانات المشروع المسجلة على منصة التحكم بالمشاريع والعمليات حتى تاريخ القطع.')}</p>
       ${comb ? `<div class="en2-pl">${PL.map(x => `<span><bdi dir="ltr">${h(x.p.number || '')}</bdi> · <bdi>${h(projTitle(x.p))}</bdi></span>`).join('')}</div>`
         : `<div class="en2-pj"><b><bdi>${h(projTitle(p))}</bdi></b>${alt ? `<span><bdi>${h(alt)}</bdi></span>` : ''}<em><bdi dir="ltr">${h(p.number || '')} · ${h(p.code || '')}</bdi>${p.location ? ` · <bdi dir="auto">${h(p.location)}</bdi>` : ''}</em></div>`}
       <div class="en2-m" data-v="meta" data-vl="${h(LBL('Report identity', 'هوية التقرير'))}">
@@ -18690,7 +18690,7 @@ const PWA = {
   },
   bar() { // title strip of the installed app when its title bar is hidden (window controls overlay) – shown by CSS only in that mode
     if (document.getElementById('wcoBar')) return; const b = document.createElement('div'); b.id = 'wcoBar'; b.setAttribute('dir', 'ltr');
-    b.innerHTML = '<img src="icons/icon-192.png" alt=""><span>Projects Control Platform<i>منصة التحكم بالمشاريع</i></span>'; document.body.prepend(b);
+    b.innerHTML = '<img src="icons/icon-192.png" alt=""><span>Projects &amp; Operations Control Platform<i>منصة التحكم بالمشاريع والعمليات</i></span>'; document.body.prepend(b);
   },
   async install() {
     if (PWA.ev) { const e = PWA.ev; PWA.ev = null; try { e.prompt(); await e.userChoice; } catch (x) { } PWA.refresh(); return; }

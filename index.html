@@ -2660,7 +2660,6 @@ html[lang=en] .lgx{font-family:"Inter","IBM Plex Sans Arabic","Segoe UI",system-
 .lgx-lang button{border:0;background:transparent;padding:6px 14px;font:600 12.5px/1 inherit;cursor:pointer;color:#4A5260;min-height:32px}.lgx-lang button.on{background:#1E232B;color:#fff}
 .lgx-card{width:min(420px,100%);box-sizing:border-box;background:#fff;border-radius:16px;padding:30px 30px 16px;display:flex;flex-direction:column;gap:18px}
 .lgx-logo{display:flex;justify-content:center}.lgx-logo img{height:60px;max-width:300px;object-fit:contain;display:block}
-.lgx-ct{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}.lgx-ct b{font-size:15.5px}.lgx-ct span{font-size:12.5px;color:#7A8290}
 .lgx-ht h1{margin:0 0 4px;font-size:26px;font-weight:700}.lgx-ht span{font-size:13.5px;color:#7A8290}
 .lgx-form{display:flex;flex-direction:column;gap:14px}
 .lgx-f{display:flex;flex-direction:column;gap:6px}.lgx-f>span{font-size:12.5px;font-weight:600;color:#5A6270}
@@ -2676,10 +2675,7 @@ html[lang=en] .lgx{font-family:"Inter","IBM Plex Sans Arabic","Segoe UI",system-
 .lgx-empty{display:flex;gap:10px;background:#FFF7E8;border:1px solid #F2DDB0;border-radius:10px;padding:12px;font-size:13px;line-height:1.6}.lgx-empty svg{width:18px;height:18px;color:#B7791F;flex:0 0 18px;margin-top:2px}.lgx-empty b{display:block}.lgx-empty span{color:#6B5A35}
 .lgx-ft{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center}.lgx-ft .sigbar{justify-content:center;margin:0}
 .lgx-ld{display:flex;flex-direction:column;gap:8px}.lgx-ld .btn{justify-content:flex-start}
-/* A – corporate card on a light background */
-.lgx-a{background:#F3F4F6 radial-gradient(circle at 50% 38%,#fff 0,rgba(255,255,255,0) 60%)}
-.lgx-a .lgx-card{box-shadow:0 22px 54px rgba(20,25,35,.12);border-top:4px solid #D71920}
-/* B – brand panel + form */
+/* sign-in: company panel + form (design B, chosen 10-Dec-2026) */
 .lgx-b{display:grid;grid-template-columns:minmax(440px,46%) 1fr}
 .lgx-br{background:linear-gradient(160deg,#252A32 0%,#1A1D23 70%);color:#fff;border-top:5px solid #D71920;padding:42px 48px 96px;display:flex;flex-direction:column;justify-content:center;gap:30px;position:relative;overflow:hidden}
 .lgx-br::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
@@ -2694,14 +2690,6 @@ html[lang=en] .lgx{font-family:"Inter","IBM Plex Sans Arabic","Segoe UI",system-
 .lgx-brf{position:absolute;bottom:26px;left:48px;right:48px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;z-index:1;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}.lgx-brf b{font-size:14px}.lgx-brf span{font-size:12px;color:#A9B0BB}
 .lgx-b .lgx-fm{background:#F6F7F9}.lgx-b .lgx-card{background:transparent;padding:0 0 14px;width:min(400px,100%)}
 .lgx-b .lgx-in{background:#fff}
-/* C – dark, in the look of the portals screen */
-.lgx-c{background:#1D2026;background-image:radial-gradient(circle at 50% 30%,rgba(215,25,32,.10),rgba(0,0,0,0) 45%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:auto,34px 34px,34px 34px;color:#fff}
-.lgx-c .lgx-card{background:rgba(40,44,52,.94);border:1px solid rgba(255,255,255,.08);border-top:3px solid #D71920;box-shadow:0 26px 60px rgba(0,0,0,.45)}
-.lgx-c .lgx-logo img{background:#fff;border-radius:12px;padding:10px 16px}
-.lgx-c .lgx-ct span,.lgx-c .lgx-f>span,.lgx-c .lgx-lk a,.lgx-c .lgx-cf a{color:#AEB5BF}.lgx-c .lgx-cf{border-color:rgba(255,255,255,.08);color:#7F8792}
-.lgx-c .lgx-in{background:#2E333B;border-color:#3D434D}.lgx-c .lgx-in:focus-within{background:#30363F}.lgx-c .lgx-in select option{color:#1E232B}
-.lgx-c .lgx-lang{background:transparent;border-color:rgba(255,255,255,.3)}.lgx-c .lgx-lang button{color:#fff}.lgx-c .lgx-lang button.on{background:#fff;color:#1D2026}
-.lgx-strip{display:flex;gap:10px;margin-top:22px}.lgx-strip span{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.12);display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.03)}.lgx-strip svg{width:19px;height:19px;color:var(--c)}
 @media(max-width:900px){.lgx-b{grid-template-columns:1fr}.lgx-br{padding:26px 20px;gap:16px}.lgx-pn b{font-size:22px}.lgx-gr{grid-template-columns:repeat(4,minmax(0,1fr))}.lgx-brf{display:none}}
 /* portals screen: section titles + company portals */
 .pt-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pt-sh b{font-size:14px}.pt-sh>span{font-size:12px;color:#A9B0BB}.pt-sh .sp{flex:1}.pt-sh .pt-rl{margin:0}
@@ -11008,8 +10996,6 @@ const CO_CONCEPT = {
 };
 
 const ENT = {
-  VK: 'dcp-lgd',
-  v() { let x = ''; try { x = localStorage.getItem(ENT.VK) || ''; } catch (e) { } return /^[abc]$/.test(x) ? x : 'b'; },   // sign-in design (review of decision 163)
   need: () => !PU.me() && !S.ui.classic && !S.ui.puBoot,
   co: k => CO_PORTALS.find(p => p.k === k),
   nm: p => LBL(p.en, p.ar), alt: p => S.lang === 'ar' ? p.en : p.ar,
@@ -11029,11 +11015,10 @@ const ENT = {
   },
   /* ---------- the sign-in screen ---------- */
   login(lg) {
-    const v = ENT.v(), db = ENT.identDb(), id = IDENT(db), ar = S.lang === 'ar', L = ENT.people(), last = PU.last(), web = WEB();
+    const db = ENT.identDb(), id = IDENT(db), ar = S.lang === 'ar', L = ENT.people(), last = PU.last(), web = WEB();
     const coN = ar ? (id.nameAr || id.name) : (id.name || id.nameAr), coA = ar ? (id.nameAr && id.name ? id.name : '') : (id.name && id.nameAr ? id.nameAr : '');
     const cur = L.find(x => x.v === 'pu:' + last) ? 'pu:' + last : '';
     const gates = [{ k: 'dc', n: 1, en: 'Data Collection', ar: 'جمع البيانات' }, { k: 'rp', n: 2, en: 'Reports & 4D', ar: 'التقارير و4D' }, ...CO_PORTALS];
-    const logo = id.logo ? `<div class="lgx-logo"><img src="${id.logo}" alt=""></div>` : '';
     const lang = `<div class="lgx-lang"><button class="${ar ? 'on' : ''}" data-l="ar">عربي</button><button class="${ar ? '' : 'on'}" data-l="en">EN</button></div>`;
     const form = L.length ? `
         <label class="lgx-f"><span>${LBL('User name', 'اسم المستخدم')}</span><div class="lgx-in">${ic('user')}<select data-enu><option value="" ${cur ? '' : 'selected'} disabled>${LBL('Select your name', 'اختر اسمك')}</option>${L.map(u => `<option value="${h(u.v)}" ${u.v === cur ? 'selected' : ''}>${h(u.name)}${u.title ? ' — ' + h(u.title) : ''}</option>`).join('')}</select></div></label>
@@ -11046,13 +11031,11 @@ const ENT = {
         <p>${LBL('One sign-in for every department of the company – projects, procurement, stores, finance, pricing, tenders and people.', 'دخول واحد لكل أقسام الشركة – المشاريع والمشتريات والمخازن والمالية والتسعير والعطاءات والموارد البشرية.')}</p></div>
         <div class="lgx-gr">${gates.map(g => `<div class="lgx-gi" style="--c:${g.c || (g.k === 'dc' ? '#1D5FA8' : '#E8A33D')}"><span>${gateIc(g.k)}</span><b>${LBL(g.en, g.ar)}</b></div>`).join('')}</div>
         <div class="lgx-brf">${coN ? `<b dir="auto">${h(coN)}</b>` : ''}${coA ? `<span dir="auto">${h(coA)}</span>` : ''}</div></aside>`;
-    const head = v === 'b' ? `<div class="lgx-ht"><h1>${LBL('Sign in', 'تسجيل الدخول')}</h1><span>${LBL('Choose your name and enter your password', 'اختر اسمك واكتب كلمة المرور')}</span></div>`
-      : `${logo}<div class="lgx-ct">${coN ? `<b dir="auto">${h(coN)}</b>` : ''}<span>${T('pt_title')} · <bdi>${T('pt_title_alt')}</bdi></span></div>`;
-    const strip = v === 'c' ? `<div class="lgx-strip">${gates.map(g => `<span title="${h(LBL(g.en, g.ar))}" style="--c:${g.c || (g.k === 'dc' ? '#1D5FA8' : '#E8A33D')}">${gateIc(g.k)}</span>`).join('')}</div>` : '';
+    const head = `<div class="lgx-ht"><h1>${LBL('Sign in', 'تسجيل الدخول')}</h1><span>${LBL('Choose your name and enter your password', 'اختر اسمك واكتب كلمة المرور')}</span></div>`;
     lg.className = 'ptm lgx-m';
-    lg.innerHTML = `<div class="lgx lgx-${v}">${v === 'b' ? brand : ''}<main class="lgx-fm"><div class="lgx-top">${lang}</div><div class="lgx-card">${head}<div class="lgx-form">${form}</div>
-        <div class="lgx-cf"><span>${v === 'b' ? '' : LBL('Projects · Procurement · Stores · Finance · Pricing · Tenders · HR', 'المشاريع · المشتريات · المخازن · المالية · التسعير · العطاءات · الموارد البشرية')}</span>${web ? '' : `<input type="file" accept=".json" hidden data-of>`}<a href="#" data-cls>${LBL('Other sign-in options', 'خيارات دخول أخرى')}</a></div></div>${strip}
-        <footer class="lgx-ft">${sigHTML(v === 'c')}</footer></main></div>`;
+    lg.innerHTML = `<div class="lgx lgx-b">${brand}<main class="lgx-fm"><div class="lgx-top">${lang}</div><div class="lgx-card">${head}<div class="lgx-form">${form}</div>
+        <div class="lgx-cf"><span></span>${web ? '' : `<input type="file" accept=".json" hidden data-of>`}<a href="#" data-cls>${LBL('Other sign-in options', 'خيارات دخول أخرى')}</a></div></div>
+        <footer class="lgx-ft">${sigHTML(false)}</footer></main></div>`;
     lg.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.lang = b.dataset.l; savePrefs(); showLogin(); });
     const sel = lg.querySelector('[data-enu]'), pin = lg.querySelector('[data-enp]'), go = lg.querySelector('[data-ego]');
     if (pin) { PU.kbHint(pin); pin.onkeydown = e => { if (e.key === 'Enter') ENT.go(lg); }; setTimeout(() => (sel && !sel.value ? sel : pin).focus(), 40); }

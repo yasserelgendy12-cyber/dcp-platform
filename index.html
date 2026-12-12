@@ -2676,21 +2676,40 @@ html[lang=en] .lgx{font-family:"Inter","IBM Plex Sans Arabic","Segoe UI",system-
 .lgx-ft{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center}.lgx-ft .sigbar{justify-content:center;margin:0}
 .lgx-ld{display:flex;flex-direction:column;gap:8px}.lgx-ld .btn{justify-content:flex-start}
 /* sign-in: company panel + form (design B, chosen 10-Dec-2026) */
-.lgx-b{display:grid;grid-template-columns:minmax(440px,46%) 1fr}
-.lgx-br{background:linear-gradient(160deg,#252A32 0%,#1A1D23 70%);color:#fff;border-top:5px solid #D71920;padding:42px 48px 96px;display:flex;flex-direction:column;justify-content:center;gap:30px;position:relative;overflow:hidden}
-.lgx-br::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;pointer-events:none}
-.lgx-brt{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1}
-.lgx-logo.w{justify-content:flex-start}.lgx-logo.w img{background:#fff;border-radius:12px;padding:10px 18px;height:74px;max-width:340px}
-.lgx-pn{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.lgx-pn b{font-size:30px;line-height:1.25}.lgx-pn span{font-size:15px;color:#A9B0BB}
-.lgx-brt p{margin:0;font-size:14.5px;line-height:1.75;color:#C9CED6;max-width:470px}
-.lgx-gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative;z-index:1}
-.lgx-gi{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 6px}
-.lgx-gi span{width:38px;height:38px;border-radius:10px;background:var(--c);display:inline-flex;align-items:center;justify-content:center}.lgx-gi svg{width:20px;height:20px;color:#fff}
-.lgx-gi b{font-size:12px;font-weight:600;color:#DDE1E7;line-height:1.35}
-.lgx-brf{position:absolute;bottom:26px;left:48px;right:48px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;z-index:1;border-top:1px solid rgba(255,255,255,.1);padding-top:14px}.lgx-brf b{font-size:14px}.lgx-brf span{font-size:12px;color:#A9B0BB}
-.lgx-b .lgx-fm{background:#F6F7F9}.lgx-b .lgx-card{background:transparent;padding:0 0 14px;width:min(400px,100%)}
-.lgx-b .lgx-in{background:#fff}
-@media(max-width:900px){.lgx-b{grid-template-columns:1fr}.lgx-br{padding:26px 20px;gap:16px}.lgx-pn b{font-size:22px}.lgx-gr{grid-template-columns:repeat(4,minmax(0,1fr))}.lgx-brf{display:none}}
+/* design "Horizon" (12-Dec-2026): night skyline + one white card; --brand = company colour (from the logo) */
+#login.lgx-mh{background:#0B1220}
+.lgx-h{position:relative;overflow:hidden;flex-direction:column;background:linear-gradient(180deg,#0B1220 0%,#121B2C 55%,#1A2335 100%);color:#fff;--brand:#D71920}
+.lgx-hglow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--brand) 30%,transparent) 0%,transparent 60%);top:-380px;inset-inline-start:-200px;filter:blur(10px);animation:lgxDrift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes lgxDrift{to{transform:translate(120px,60px)}}
+.lgx-h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:96px;background:linear-gradient(rgba(8,12,22,0),rgba(8,12,22,.88));z-index:1;pointer-events:none}
+.lgx-sky{position:absolute;bottom:0;left:0;width:100%;height:46%;pointer-events:none}
+.lgx-win{fill:#FFD27A;opacity:.15;animation:lgxTw 4s infinite}@keyframes lgxTw{0%,100%{opacity:.15}50%{opacity:.85}}
+.lgx-bl{animation:lgxBl 1.6s infinite}@keyframes lgxBl{50%{opacity:.2}}
+.lgx-htop{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 34px 0}
+.lgx-hpm{display:flex;align-items:center;gap:10px;font-size:13px;color:#C9D1DC;min-width:0}.lgx-hpm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lgx-mk{width:28px;height:28px;flex:0 0 28px}
+.lgx-h .lgx-lang{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}.lgx-h .lgx-lang button{color:#C9D1DC}.lgx-h .lgx-lang button.on{background:#fff;color:#111}
+.lgx-hw{position:relative;z-index:2;flex:1;display:flex;align-items:center;justify-content:center;padding:28px 16px 84px}
+.lgx-hc{width:min(452px,100%);padding:0;gap:0;border-radius:22px;overflow:hidden;color:#1E232B;box-shadow:0 40px 90px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.12);animation:lgxRise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lgxRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.lgx-hhd{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 32px 20px;border-bottom:1px solid #EEF0F3;text-align:center}
+.lgx-hlogo{height:60px;max-width:320px;object-fit:contain;display:block;margin-bottom:8px}
+.lgx-hco{display:inline-flex;align-items:center;gap:12px;margin-bottom:8px}.lgx-hco b{font-size:17px;line-height:1.3}
+.lgx-mono{width:48px;height:48px;border-radius:12px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 17px/1 Inter,sans-serif;letter-spacing:.02em;flex:0 0 48px}
+.lgx-hhd>b{font-size:15.5px;font-weight:700}.lgx-hsub{font-size:12px;color:#7A8290}
+.lgx-hbd{padding:24px 34px 16px;display:flex;flex-direction:column;gap:18px}
+.lgx-hc .lgx-ht h1{font-size:21px}.lgx-hc .lgx-ht span{font-size:13px}
+.lgx-h .lgx-in{background:#fff}
+.lgx-h .lgx-in:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
+.lgx-h .lgx-go{font-weight:700;font-size:15.5px;background:var(--brand);box-shadow:0 10px 24px -10px color-mix(in srgb,var(--brand) 70%,transparent);transition:filter .15s,transform .15s}
+.lgx-h .lgx-go:hover{background:var(--brand);filter:brightness(1.08);transform:translateY(-1px)}
+.lgx-h .lgx-lk a:hover,.lgx-h .lgx-cf a:hover{color:var(--brand)}
+.lgx-h .lgx-cf{justify-content:center}.lgx-h .lgx-cf>span{display:none}
+.lgx-hft{position:absolute;z-index:2;bottom:12px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.lgx-hcn{font-size:12px;color:#AEB7C4}.lgx-hcn i{font-style:normal;color:#7F8A9B}
+.lgx-h .sigbar{margin:0}.lgx-h .sigbar.dk .sigc{border-color:rgba(255,255,255,.16);color:#C9D1DC;background:rgba(11,18,32,.55)}.lgx-h .sigbar.dk .sigc.nm{border-color:rgba(255,255,255,.3);color:#fff}.lgx-h .sigbar.dk a.sigc.ln{color:#C9D1DC}.lgx-h .sigbar.dk .sigcp{color:#8E99AA}
+@media(max-width:700px){.lgx-htop{padding:16px 16px 0}.lgx-hpm span{display:none}.lgx-hhd{padding:20px 20px 16px}.lgx-hbd{padding:20px 20px 14px}.lgx-hlogo{height:48px;max-width:260px}.lgx-hw{padding:18px 12px 16px}.lgx-hft{position:relative;left:auto;right:auto;bottom:auto;padding:0 16px 14px;justify-content:center}.lgx-sky{height:30%}}
+@media(prefers-reduced-motion:reduce){.lgx-hglow,.lgx-win,.lgx-bl,.lgx-hc{animation:none}}
 /* portals screen: section titles + company portals */
 .pt-sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pt-sh b{font-size:14px}.pt-sh>span{font-size:12px;color:#A9B0BB}.pt-sh .sp{flex:1}.pt-sh .pt-rl{margin:0}
 .pt-m.co{gap:10px}.pt-m.co .pt-gates{min-height:190px}.pt-m.co .pt-hint{display:none}
@@ -11268,12 +11287,46 @@ const ENT = {
     });
     return L.sort((a, b) => String(a.name).localeCompare(String(b.name)));
   },
+  /* ---------- identity helpers of the sign-in screen ---------- */
+  ini: n => (String(n || '').match(/[A-Za-z\u0600-\u06FF]+/g) || ['P']).filter(w => !/^(co|ltd|llc|the|company|est|شركة|مؤسسة)$/i.test(w.replace(/\./g, ''))).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'P',
+  _bc: (() => { try { return JSON.parse(localStorage.getItem('dcp-brand') || '{}'); } catch (e) { return {}; } })(),
+  BRAND0: '#D71920',
+  brand(logo) { return (logo && ENT._bc[logo.length + logo.slice(-48)]) || ENT.BRAND0; },
+  /* the company colour = the strongest saturated hue of the logo (kept per logo on this device); none found → the platform red */
+  brandScan(logo, done) {
+    const key = logo.length + logo.slice(-48), im = new Image();
+    im.onload = () => { let c = ENT.BRAND0; try {
+      const n = 64, cv = document.createElement('canvas'); cv.width = cv.height = n; const x = cv.getContext('2d'); x.drawImage(im, 0, 0, n, n);
+      const d = x.getImageData(0, 0, n, n).data, B = Array.from({ length: 24 }, () => ({ w: 0, r: 0, g: 0, b: 0 })); let op = 0;
+      for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 128) continue; const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dl = mx - mn;
+        if (mx > .96 && mn > .9) continue; op++; if (!dl) continue; const sa = dl / (1 - Math.abs(2 * l - 1)); if (sa < .45 || l < .18 || l > .72) continue;
+        let hu = mx === r ? ((g - b) / dl) % 6 : mx === g ? (b - r) / dl + 2 : (r - g) / dl + 4; hu = (hu * 60 + 360) % 360; const k = B[Math.floor(hu / 15) % 24]; k.w += sa; k.r += d[i] * sa; k.g += d[i + 1] * sa; k.b += d[i + 2] * sa; }
+      const t = B.reduce((a, k) => k.w > a.w ? k : a, B[0]);
+      if (op && t.w > op * .015) { let [r, g, b] = [t.r / t.w, t.g / t.w, t.b / t.w]; const L = (.2126 * r + .7152 * g + .0722 * b) / 255; if (L > .42) { const f = .42 / L; r *= f; g *= f; b *= f; }
+        c = '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+    } catch (e) { /* tainted or broken image: keep the platform colour */ }
+      ENT._bc[key] = c; const ks = Object.keys(ENT._bc); if (ks.length > 8) delete ENT._bc[ks[0]]; try { localStorage.setItem('dcp-brand', JSON.stringify(ENT._bc)); } catch (e) { /* storage full */ }
+      done(c); };
+    im.onerror = () => done(null); im.src = logo;
+  },
+  /* the platform's own mark: three rising bars on a progress baseline */
+  mark: () => `<svg class="lgx-mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="rgba(255,255,255,.1)"/><rect x="11" y="21" width="7" height="13" rx="1.6" fill="#fff" opacity=".55"/><rect x="20.5" y="13" width="7" height="21" rx="1.6" fill="#fff"/><rect x="30" y="17" width="7" height="17" rx="1.6" fill="var(--brand)"/><rect x="11" y="37" width="26" height="2.4" rx="1.2" fill="#fff" opacity=".25"/><rect x="11" y="37" width="17" height="2.4" rx="1.2" fill="#E8A33D"/></svg>`,
+  /* night skyline with lit windows and a tower crane (drawn once, same every time) */
+  sky() {
+    let s = '<svg class="lgx-sky" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="lgxg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2638"/><stop offset="1" stop-color="#0E1522"/></linearGradient><linearGradient id="lgxg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26324A"/><stop offset="1" stop-color="#121A29"/></linearGradient></defs>';
+    let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+    [[0, 210, 90], [80, 150, 70], [150, 240, 110], [260, 170, 80], [340, 120, 60], [400, 260, 120], [520, 190, 90], [610, 140, 70], [680, 300, 100], [780, 200, 120], [900, 160, 70], [970, 250, 110], [1080, 180, 90], [1170, 280, 100], [1270, 200, 80], [1350, 150, 90]]
+      .forEach(([x, hh, w]) => { s += `<rect x="${x}" y="${420 - hh}" width="${w}" height="${hh}" fill="url(#lgxg2)" opacity=".55"/>`; });
+    [[20, 130, 120], [150, 190, 90], [250, 110, 140], [400, 220, 80], [490, 160, 130], [630, 120, 100], [740, 250, 90], [840, 140, 150], [1000, 200, 100], [1110, 130, 120], [1240, 180, 90], [1340, 120, 100]]
+      .forEach(([x, hh, w]) => { s += `<rect x="${x}" y="${420 - hh}" width="${w}" height="${hh}" fill="url(#lgxg1)"/>`;
+        for (let y = 420 - hh + 14; y < 410; y += 16) for (let xx = x + 10; xx < x + w - 10; xx += 14) if (rnd() < .22) s += `<rect class="lgx-win" x="${xx}" y="${y}" width="5" height="7" style="animation-delay:${(rnd() * 4).toFixed(2)}s"/>`; });
+    return s + '<path d="M760 170V20M760 20H880M760 20L700 34M880 20V60" stroke="#3A4A66" stroke-width="2" fill="none"/><circle class="lgx-bl" cx="880" cy="66" r="3" fill="var(--brand)"/></svg>';
+  },
   /* ---------- the sign-in screen ---------- */
   login(lg) {
     const db = ENT.identDb(), id = IDENT(db), ar = S.lang === 'ar', L = ENT.people(), last = PU.last(), web = WEB();
     const coN = ar ? (id.nameAr || id.name) : (id.name || id.nameAr), coA = ar ? (id.nameAr && id.name ? id.name : '') : (id.name && id.nameAr ? id.nameAr : '');
     const cur = L.find(x => x.v === 'pu:' + last) ? 'pu:' + last : '';
-    const gates = [{ k: 'dc', n: 1, en: 'Data Collection', ar: 'جمع البيانات' }, { k: 'rp', n: 2, en: 'Reports & 4D', ar: 'التقارير و4D' }, ...CO_PORTALS];
     const lang = `<div class="lgx-lang"><button class="${ar ? 'on' : ''}" data-l="ar">عربي</button><button class="${ar ? '' : 'on'}" data-l="en">EN</button></div>`;
     const form = L.length ? `
         <label class="lgx-f"><span>${LBL('User name', 'اسم المستخدم')}</span><div class="lgx-in">${ic('user')}<select data-enu><option value="" ${cur ? '' : 'selected'} disabled>${LBL('Select your name', 'اختر اسمك')}</option>${L.map(u => `<option value="${h(u.v)}" ${u.v === cur ? 'selected' : ''}>${h(u.name)}${u.title ? ' — ' + h(u.title) : ''}</option>`).join('')}</select></div></label>
@@ -11282,15 +11335,17 @@ const ENT = {
         <div class="lgx-lk"><a href="#" data-fgt>${LBL('Forgot your password?', 'نسيت كلمة المرور؟')}</a><a href="#" data-elink>${LBL('Link a project to this device', 'ربط مشروع بهذا الجهاز')}</a></div>`
       : `<div class="lgx-empty">${ic('info')}<div><b>${LBL('No user on this device yet', 'لا يوجد مستخدمون على هذا الجهاز بعد')}</b><span>${LBL('Link your project once (OneDrive link from the planning team); the users of the platform then appear here.', 'اربط مشروعك مرة واحدة (رابط OneDrive من فريق التخطيط)؛ ثم يظهر مستخدمو المنصة هنا.')}</span></div></div>
         <button class="lgx-go" data-elink>${ic('link')}${LBL('Link a project', 'ربط مشروع')}</button>`;
-    const brand = `<aside class="lgx-br"><div class="lgx-brt">${id.logo ? `<div class="lgx-logo w"><img src="${id.logo}" alt=""></div>` : ''}<div class="lgx-pn"><b>${T('pt_title')}</b><span dir="auto">${T('pt_title_alt')}</span></div>
-        <p>${LBL('One sign-in for every department of the company – projects, procurement, stores, finance, pricing, tenders and people.', 'دخول واحد لكل أقسام الشركة – المشاريع والمشتريات والمخازن والمالية والتسعير والعطاءات والموارد البشرية.')}</p></div>
-        <div class="lgx-gr">${gates.map(g => `<div class="lgx-gi" style="--c:${g.c || (g.k === 'dc' ? '#1D5FA8' : '#E8A33D')}"><span>${gateIc(g.k)}</span><b>${LBL(g.en, g.ar)}</b></div>`).join('')}</div>
-        <div class="lgx-brf">${coN ? `<b dir="auto">${h(coN)}</b>` : ''}${coA ? `<span dir="auto">${h(coA)}</span>` : ''}</div></aside>`;
+    /* design "Horizon" (12-Dec-2026): night skyline, one white card; company name, logo and colour come from the settings (colour read from the logo) */
+    const coLogo = id.logo ? `<img class="lgx-hlogo" src="${id.logo}" alt="">` : (coN ? `<span class="lgx-hco"><span class="lgx-mono">${h(ENT.ini(id.name || id.nameAr))}</span><b dir="auto">${h(coN)}</b></span>` : '');
     const head = `<div class="lgx-ht"><h1>${LBL('Sign in', 'تسجيل الدخول')}</h1><span>${LBL('Choose your name and enter your password', 'اختر اسمك واكتب كلمة المرور')}</span></div>`;
-    lg.className = 'ptm lgx-m';
-    lg.innerHTML = `<div class="lgx lgx-b">${brand}<main class="lgx-fm"><div class="lgx-top">${lang}</div><div class="lgx-card">${head}<div class="lgx-form">${form}</div>
-        <div class="lgx-cf"><span></span>${web ? '' : `<input type="file" accept=".json" hidden data-of>`}<a href="#" data-cls>${LBL('Other sign-in options', 'خيارات دخول أخرى')}</a></div></div>
-        <footer class="lgx-ft">${sigHTML(false)}</footer></main></div>`;
+    lg.className = 'ptm lgx-m lgx-mh';
+    lg.innerHTML = `<div class="lgx lgx-h" style="--brand:${ENT.brand(id.logo)}"><div class="lgx-hglow"></div>${ENT.sky()}
+        <div class="lgx-htop"><div class="lgx-hpm">${ENT.mark()}<span>${T('pt_title')}</span></div>${lang}</div>
+        <main class="lgx-hw"><div class="lgx-card lgx-hc"><div class="lgx-hhd">${coLogo}<b>${T('pt_title')}</b><span class="lgx-hsub" dir="auto">${T('pt_title_alt')}</span></div>
+        <div class="lgx-hbd">${head}<div class="lgx-form">${form}</div>
+        <div class="lgx-cf"><span></span>${web ? '' : `<input type="file" accept=".json" hidden data-of>`}<a href="#" data-cls>${LBL('Other sign-in options', 'خيارات دخول أخرى')}</a></div></div></div></main>
+        <footer class="lgx-hft">${coN ? `<span class="lgx-hcn" dir="auto">${h(coN)}${coA ? ` · <i dir="auto">${h(coA)}</i>` : ''}</span>` : '<span></span>'}${sigHTML(true)}</footer></div>`;
+    if (id.logo && !ENT._bc[id.logo.length + id.logo.slice(-48)]) ENT.brandScan(id.logo, c => { const r = lg.querySelector('.lgx-h'); if (r && c) r.style.setProperty('--brand', c); });
     lg.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { S.lang = b.dataset.l; savePrefs(); showLogin(); });
     const sel = lg.querySelector('[data-enu]'), pin = lg.querySelector('[data-enp]'), go = lg.querySelector('[data-ego]');
     if (pin) { PU.kbHint(pin); pin.onkeydown = e => { if (e.key === 'Enter') ENT.go(lg); }; setTimeout(() => (sel && !sel.value ? sel : pin).focus(), 40); }

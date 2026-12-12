@@ -1492,7 +1492,7 @@ dl.iokv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:0;font-s
 .usk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;flex:0 0 auto}
 .usk1{background:var(--card);border:1px solid var(--line);border-top:3px solid #C8D1DC;border-radius:9px;padding:4px 10px;display:flex;flex-direction:column}.usk1 span{font-size:10.5px;color:var(--ink3)}.usk1 b{font-size:15px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .usk1.ok{border-top-color:var(--ok)}.usk1.warn{border-top-color:#D9A21B}
-.usw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;flex:1;min-height:0}
+.usw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:10px;flex:1;min-height:0}
 .usl{display:flex;flex-direction:column;gap:6px;min-height:0}.usb{display:flex;gap:8px;align-items:center}.usb .search{flex:1;height:30px}
 .ust{flex:1;min-height:0;max-height:none!important}.ust table{table-layout:fixed}.ust tr.sel td{background:var(--pri-l)}.ust tr.off td{opacity:.6}
 .usn{display:flex;gap:8px;align-items:flex-start}.usn b{font-size:12.5px}.usd{width:8px;height:8px;border-radius:50%;background:#C8D1DC;margin-top:5px;flex:0 0 8px}.usd.on{background:var(--ok)}.usd.idle{background:#D9A21B}
@@ -2739,6 +2739,34 @@ html[lang=en] .lgx{font-family:"Inter","IBM Plex Sans Arabic","Segoe UI",system-
 .drpk-f button+button{border-inline-start:1px solid var(--line)}.drpk-f button.on{background:var(--navy);color:#fff}.drpk-h{margin:8px 0}.drpk-l{max-height:min(56vh,560px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .drpk-tb td{white-space:normal!important}.drpk-tb td.mono{white-space:nowrap!important;font-size:11.5px}.drpk-tb tr[data-id]{cursor:pointer}.drpk-tb tr.on td{background:#EEF5FF}.drpk-n{font-weight:600;color:var(--navy)}
 .drmp td{white-space:normal!important}.drmp select{width:100%}
+/* decision 165 – users & permissions: steps, matrix of the data pages, summary, permission matrix of all users */
+.us .usmode button{display:inline-flex;align-items:center;gap:5px}.us .usmode svg{width:14px;height:14px}
+.usb .usrf{height:30px;width:auto;max-width:170px;font-size:12px;padding:2px 6px}
+.ust .usc .bdg{display:inline-flex;align-items:center;gap:3px;margin:1px 2px 1px 0}.ust .usc .bdg svg{width:11px;height:11px}
+.pmstep{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--navy);margin-top:2px}.pmstep i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--navy);color:#fff;font-size:10.5px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px}.pmstep .tiny{font-weight:400}
+.pmw{border:1px solid var(--line);border-radius:8px;overflow:auto}
+.pmt{width:100%;border-collapse:collapse;font-size:11.5px}
+.pmt th,.pmt td{border-bottom:1px solid var(--line2);padding:3px 6px;text-align:center;vertical-align:middle}
+.pmt thead th{background:#F7F9FC;position:sticky;top:0;z-index:1;font-size:11px;white-space:nowrap}.pmt thead th .lnk{font-weight:700;color:var(--navy);font-size:11px}
+.pmt tbody th{text-align:start;white-space:nowrap;width:1%}.pmt tbody th .lnk{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:11.5px}.pmt tbody th svg{width:14px;height:14px;color:var(--navy)}
+.pmt tbody tr:hover td,.pmt tbody tr:hover th{background:#FAFCFE}.pmt tr.off th .lnk{color:var(--ink3)}.pmt tr.off td{background:#FBFBFC}
+.pmt td.pmxc{text-align:start}.pmt tr:last-child th,.pmt tr:last-child td{border-bottom:0}
+.pmc{display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:2px 4px;background:#fff;user-select:none;min-width:22px}
+.pmc.lb{border-radius:12px;padding:1px 8px 1px 5px;margin:1px 2px;font-size:11px;white-space:nowrap}
+.pmc.on{background:var(--pri-l);border-color:#A9C6EA;color:var(--navy);font-weight:600}.pmc input{margin:0}
+.pmna{color:#C8D1DC}
+.pms{border:1px solid #D7E3F1;background:#F6F9FD;border-radius:8px;padding:6px 9px;display:flex;flex-direction:column;gap:3px;font-size:11.5px}
+.pmsh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--navy)}.pmsh svg{width:14px;height:14px}
+.pmchg{display:inline-flex;flex-wrap:wrap;gap:3px;font-size:10.5px;color:var(--ink2);margin-inline-start:auto}.pmchg em{font-style:normal;border-radius:8px;padding:0 6px}.pmchg em.ad{background:#E3F4EA;color:#17663A}.pmchg em.rm{background:#FDECEC;color:#A32020}
+.pms1{display:grid;grid-template-columns:118px 1fr;gap:6px}.pms1 b{color:var(--ink2);font-weight:600}.pms1 span{color:var(--ink)}
+.usw.usmx{grid-template-columns:minmax(0,1fr)}.usw.usmx .use{display:none}
+.pmxw{display:flex;flex-direction:column}.pmxbar{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:1px solid var(--line2);position:sticky;inset-inline-start:0}
+.pmxt{table-layout:auto!important;font-size:11px}.pmxt th,.pmxt td{padding:3px 5px}
+.pmxt thead th{background:#EEF3F9;color:var(--navy);border-bottom:1px solid var(--line)}.pmxt thead th.pmxg{text-align:center;font-size:11px;border-inline-start:1px solid #fff}
+.pmxt thead th.pmxk{height:118px;vertical-align:bottom;padding:4px 2px;min-width:24px}.pmxt thead th.pmxk span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:10.5px;font-weight:600}
+.pmxt td.pmxc{text-align:center;color:var(--navy);font-weight:700;min-width:24px}
+.pmxt .g-v{background:#F4F8FD}.pmxt .g-e,.pmxt .g-x{background:#F3FAF5}.pmxt .g-i{background:#FDFAF2}.pmxt .g-r{background:#F8F3FC}.pmxt .g-a{background:#F5F6F8}.pmxt .g-p{background:#FFF7E8}
+.pmxt td.pmxn{position:sticky;inset-inline-start:0;background:#fff;z-index:2;white-space:nowrap;text-align:start}.pmxt th.pmxn{position:sticky;inset-inline-start:0;z-index:3;text-align:start}.pmxt tr.off td{opacity:.6}
 
 </style>
 </head>
@@ -2773,11 +2801,12 @@ en: {
   r_site: 'Site Engineer', r_site_d: 'Contractor progress & manpower',
   r_hse: 'HSE Officer', r_hse_d: 'HSE daily log',
   r_dc: 'Document Controller', r_dc_d: 'Document control log',
-  r_design: 'Design Coordinator', r_design_d: 'Drawings log & targets',
-  r_qs: 'QS / Accounts', r_qs_d: 'Invoices log',
+  r_design: 'Technical Office / Design', r_design_d: 'Drawings log & targets',
+  r_qs: 'Quantity Surveyor / Cost', r_qs_d: 'Invoices log',
   r_consultant: 'Consultant', r_consultant_d: 'Consultant progress review',
   r_owner: 'Owner / Client', r_owner_d: 'Owner progress review',
   r_viewer: 'Viewer', r_viewer_d: 'Read-only',
+  r_pm: 'Project Manager', r_pm_d: 'Daily report, invoice approvals, notices of delay', r_super: 'Site Supervisor / Foreman', r_super_d: 'Manpower and daily report', r_qa: 'QA/QC Engineer', r_qa_d: 'Daily report (quality)', r_exec: 'Senior Management', r_exec_d: 'View, activity log, who is online', r_custom: 'Custom', r_custom_d: 'Permissions set by hand',
   wrong_pin: 'Incorrect PIN for this role', name_req: 'Enter your name',
   signout: 'Sign out', switch_lang: 'العربية',
   cutoff: 'Cut-off', data_date: 'P6 data date', report_no: 'Report No.', report_date: 'Report date', no_cutoff: 'No open cut-off',
@@ -2922,11 +2951,12 @@ en: {
   r_site: 'مهندس الموقع', r_site_d: 'إنجاز المقاول والعمالة',
   r_hse: 'مسؤول السلامة', r_hse_d: 'سجل السلامة اليومي',
   r_dc: 'مراقب الوثائق', r_dc_d: 'سجل التحكم بالوثائق',
-  r_design: 'منسق التصميم', r_design_d: 'سجل المخططات والمستهدفات',
-  r_qs: 'الكميات / الحسابات', r_qs_d: 'سجل المستخلصات',
+  r_design: 'المكتب الفني / التصميم', r_design_d: 'سجل المخططات والمستهدفات',
+  r_qs: 'مهندس كميات / تكاليف', r_qs_d: 'سجل المستخلصات',
   r_consultant: 'الاستشاري', r_consultant_d: 'مراجعة الاستشاري للإنجاز',
   r_owner: 'المالك', r_owner_d: 'مراجعة المالك للإنجاز',
   r_viewer: 'مُطّلع', r_viewer_d: 'قراءة فقط',
+  r_pm: 'مدير المشروع', r_pm_d: 'التقرير اليومي، اعتماد المستخلصات، إخطارات التأخير', r_super: 'مشرف / مراقب موقع', r_super_d: 'العمالة والتقرير اليومي', r_qa: 'مهندس جودة QA/QC', r_qa_d: 'التقرير اليومي (الجودة)', r_exec: 'الإدارة العليا', r_exec_d: 'عرض، سجل النشاط، المتواجدون الآن', r_custom: 'مخصص', r_custom_d: 'صلاحيات محددة يدوياً',
   wrong_pin: 'رمز الدخول غير صحيح لهذا الدور', name_req: 'أدخل اسمك',
   signout: 'تسجيل الخروج', switch_lang: 'English',
   cutoff: 'تاريخ القطع', data_date: 'تاريخ بيانات P6', report_no: 'رقم التقرير', report_date: 'تاريخ التقرير', no_cutoff: 'لا يوجد تاريخ قطع مفتوح',
@@ -3814,7 +3844,7 @@ const FN = {
     alog: 'Activity Log', dbTables: 'Database Tables', dbBackup: 'Database Backup', dbBackupDel: 'Database Backup before deleting Cut-off',
     hse: 'HSE Daily', dc: 'Document Control', manpower: 'Manpower and Equipment', drawings: 'Drawings', targets: 'Targets', invoices: 'Invoices',
     tpl: 'Import Template', list: 'List', drep: 'Daily Report', nod: 'Notice of Delay', nods: 'Notices of Delay',
-    home: 'Dashboard', checks: 'Information Check', project: 'Project Setup', sources: 'Sources and Outputs', users: 'Users', actlog: 'Activity Log',
+    home: 'Dashboard', checks: 'Information Check', project: 'Project Setup', sources: 'Sources and Outputs', users: 'Users', permx: 'Permission Matrix', actlog: 'Activity Log',
     aiPrompt: 'AI Prompt', p4d: 'Unified 4D Prompt', unmapped: '4D Unmapped Activities', model4d: '4D Model', pkg4d: '4D Package', skill4d: '4D Model Skill', rules4d: '4D Platform Rules',
     wpr: 'Weekly Progress Report', mpr: 'Monthly Progress Report', report: 'Progress Report', laSheets: 'Look-Ahead Sheets', visits: 'Report Visits',
     vid4d: '4D Simulation Video', pr4d: '4D Simulation Print', mtg4d: '4D Meeting Sheet', img4d: '4D Simulation Image', lvchk: 'Level Check'
@@ -4788,29 +4818,57 @@ const ROLES = {
   dc: { pin: 'contractor', edit: ['dc'] }, design: { pin: 'contractor', edit: ['drawings'] }, qs: { pin: 'contractor', edit: ['invoices'] },
   consultant: { pin: 'consultant', edit: ['cons'] }, owner: { pin: 'owner', edit: ['own'] }, viewer: { pin: null, edit: [] }
 };
-// administration pages: each is a separate permission (not implied by 'admin'); the page is hidden from everyone else
-const PAGE_PERMS = ['p6', 'database', 'project', 'lists', 'ai'];
-// record management per data page (decision 94a, 26-Nov-2026): edit / delete any saved record of that page – given per page; the platform manager ('users') holds all
-const RM_PAGES = ['progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices'];
+// permissions (decision 165, 12-Dec-2026): finer keys page by page – view / enter-edit / import / manage records / page-specific;
+// the administration pages are split (cut-off, P6 files, database, report sources, 4D model, project, lists, P6 codes, AI); 'admin' (all data) became the Planner template
+const PAGE_PERMS = ['cut', 'p6', 'database', 'rsrc', 'm4d', 'project', 'lists', 'codes', 'ai'];
+// record management per data page (decision 94a, 26-Nov-2026): edit / delete any saved record of that page – given per page; the portal manager ('users') holds all
+const RM_PAGES = ['progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'drep'];
 const RM_PERMS = RM_PAGES.map(p => 'rm_' + p);
-const DATA_PERMS = ['ctr', 'cons', 'own', 'hse', 'dc', 'manpower', 'drawings', 'invoices', 'cdocs', 'nod', 'drep'];
-const FULL_PERMS = ['admin', 'users', ...PAGE_PERMS, ...RM_PERMS];
-const ALL_PERMS = ['admin', 'users', ...PAGE_PERMS, ...DATA_PERMS, ...RM_PERMS];   // "Platform manager" button: everything
-const userPerms = () => !S.user ? [] : (S.user.perms || (ROLES[S.user.role].edit.includes('*') ? FULL_PERMS : ROLES[S.user.role].edit));
+const DATA_PERMS = ['ctr', 'cons', 'own', 'hse', 'dc', 'manpower', 'drawings', 'invoices', 'inv_step', 'cdocs', 'nod', 'drep'];
+const IMP_PAGES = ['drep', 'progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices'];   // Excel import of a page
+const IMP_PERMS = IMP_PAGES.map(p => 'imp_' + p);
+const VIEW_PAGES = ['drep', 'progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'checks'];   // the page shows in the menu (Dashboard: always)
+const VIEW_PERMS = VIEW_PAGES.map(p => 'v_' + p);
+const PORTAL_PERMS = ['users', 'ulog', 'upres'];
+const ALL_PERMS = [...PORTAL_PERMS, ...PAGE_PERMS, ...DATA_PERMS, ...IMP_PERMS, ...RM_PERMS, ...VIEW_PERMS];   // portal manager / platform manager: everything
+const PV = 'pv2';   // marks a permission list in the decision-165 keys (a list without it is migrated: PERMX.up)
+const PERMX = {
+  // old keys (before decision 165) → the new keys that give exactly the same rights; every existing user keeps seeing every page
+  up(ps) {
+    ps = ps || []; if (ps.includes(PV)) return ps;
+    const s = new Set(ps.filter(k => ALL_PERMS.includes(k))), add = (...k) => k.forEach(x => s.add(x)), has = k => ps.includes(k);
+    VIEW_PERMS.forEach(k => s.add(k));
+    if (has('users')) ALL_PERMS.forEach(k => s.add(k));
+    if (has('admin')) add('ctr', 'cons', 'own', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'inv_step', 'cdocs', 'drep', ...IMP_PERMS);
+    if (has('p6')) add('cut');
+    if (has('database')) add('rsrc', 'm4d');
+    if (has('lists')) add('codes');
+    if (has('ctr') || has('cons') || has('own')) add('imp_progress');
+    ['manpower', 'hse', 'dc', 'drawings', 'drep'].forEach(k => { if (has(k)) add('imp_' + k); });
+    if (has('invoices')) add('inv_step', 'imp_invoices');
+    return [...ALL_PERMS.filter(k => s.has(k)), PV];
+  },
+  _c: null, _k: null,
+  norm(ps) { if (PERMX._k === ps) return PERMX._c; PERMX._k = ps; return (PERMX._c = PERMX.up(ps)); }
+};
+const FULL_PERMS = [...ALL_PERMS, PV];
+const userPerms = () => !S.user ? [] : PERMX.norm(S.user.perms || (ROLES[S.user.role].edit.includes('*') ? FULL_PERMS : ROLES[S.user.role].edit));
 const hasPerm = k => userPerms().includes(k);
 const canRM = pg => hasPerm('users') || hasPerm('rm_' + pg);   // "Manage records" button of a data page
+const canImp = pg => hasPerm('users') || hasPerm('imp_' + pg);   // "Import Excel" of a data page (decision 165)
+const canView = pg => !VIEW_PAGES.includes(pg) || hasPerm('users') || hasPerm('v_' + pg);   // the page in the menu (decision 165)
 // p6 + database became one page "Sources & outputs" (26-Nov-2026); old links (checks, alerts, tests) still work
 const PAGE_ALIAS = { p6: 'sources', database: 'sources' };
-const PAGE_GUARD = { users: ['users'], actlog: ['users'], sources: ['p6', 'database'], project: ['project'], lists: ['lists'], codes: ['lists'], ai: ['ai', 'database', 'users'] };
-const canSee = pg => { pg = PAGE_ALIAS[pg] || pg; return !PAGE_GUARD[pg] || PAGE_GUARD[pg].some(hasPerm); };
-const can = area => { const p = userPerms(); return p.includes('admin') || p.includes(area); };
+const PAGE_GUARD = { users: ['users'], actlog: ['users', 'ulog'], sources: ['cut', 'p6', 'database', 'rsrc', 'm4d'], project: ['project'], lists: ['lists'], codes: ['codes'], ai: ['ai', 'm4d', 'database', 'users'] };
+const canSee = pg => { pg = PAGE_ALIAS[pg] || pg; return canView(pg) && (!PAGE_GUARD[pg] || PAGE_GUARD[pg].some(hasPerm)); };
+const can = area => { const p = userPerms(); return p.includes('users') || p.includes(area); };
 const NAV = [
-  { g: 'nav_g_main', items: [{ k: 'home', i: 'home' }, { k: 'drep', i: 'file' }] },
-  { g: 'nav_g_input', items: [{ k: 'progress', i: 'chart', a: ['ctr', 'cons', 'own'] }, { k: 'manpower', i: 'users', a: ['manpower'] }, { k: 'hse', i: 'shield', a: ['hse'] }, { k: 'dc', i: 'doc', a: ['dc'] }, { k: 'drawings', i: 'layers', a: ['drawings'] }, { k: 'invoices', i: 'cash', a: ['invoices'] }] },
-  { g: 'nav_g_quality', items: [{ k: 'checks', i: 'check' }] },
-  { g: 'nav_g_hub', items: [{ k: 'sources', i: 'link', a: ['p6', 'database'], hide: true }, { k: 'project', i: 'building', a: ['project'], hide: true }, { k: 'ai', i: 'ai', a: ['ai', 'database', 'users'], hide: true }] },
-  { g: 'nav_g_lists', items: [{ k: 'lists', i: 'list', a: ['lists'], hide: true }, { k: 'codes', i: 'p6', a: ['lists'], hide: true }] },
-  { g: 'nav_g_admin', items: [{ k: 'users', i: 'user', a: ['users'], hide: true }, { k: 'actlog', i: 'sync', a: ['users'], hide: true }] }
+  { g: 'nav_g_main', items: [{ k: 'home', i: 'home' }, { k: 'drep', i: 'file', v: 1 }] },
+  { g: 'nav_g_input', items: [{ k: 'progress', i: 'chart', v: 1, a: ['ctr', 'cons', 'own'] }, { k: 'manpower', i: 'users', v: 1, a: ['manpower'] }, { k: 'hse', i: 'shield', v: 1, a: ['hse'] }, { k: 'dc', i: 'doc', v: 1, a: ['dc'] }, { k: 'drawings', i: 'layers', v: 1, a: ['drawings'] }, { k: 'invoices', i: 'cash', v: 1, a: ['invoices'] }] },
+  { g: 'nav_g_quality', items: [{ k: 'checks', i: 'check', v: 1 }] },
+  { g: 'nav_g_hub', items: [{ k: 'sources', i: 'link', a: ['cut', 'p6', 'database', 'rsrc', 'm4d'], hide: true }, { k: 'project', i: 'building', a: ['project'], hide: true }, { k: 'ai', i: 'ai', a: ['ai', 'm4d', 'database', 'users'], hide: true }] },
+  { g: 'nav_g_lists', items: [{ k: 'lists', i: 'list', a: ['lists'], hide: true }, { k: 'codes', i: 'p6', a: ['codes'], hide: true }] },
+  { g: 'nav_g_admin', items: [{ k: 'users', i: 'user', a: ['users'], hide: true }, { k: 'actlog', i: 'sync', a: ['users', 'ulog'], hide: true }] }
 ];
 /* one-screen pages: the box takes the free height of the view (no page scroll); its parts scroll inside when needed */
 function fitBox(box, min) {
@@ -4871,7 +4929,7 @@ const sigHTML = dark => `<div class="sigbar${dark ? ' dk' : ''}" data-sig><span 
 function renderShell() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
   const p = S.db.project, cut = activeCutoff();
-  const nav = NAV.map(g => { const its = g.items.filter(it => !it.hide || userPerms().some(p => it.a.includes(p))); return !its.length ? '' : `<div class="grp">${T(g.g)}</div>` + its.map(it => {
+  const nav = NAV.map(g => { const its = g.items.filter(it => (!it.v || canView(it.k)) && (!it.hide || userPerms().some(p => it.a.includes(p)))); return !its.length ? '' : `<div class="grp">${T(g.g)}</div>` + its.map(it => {
     const locked = it.a && !it.a.some(a => can(a));
     const cnt = it.k === 'checks' ? (S.ui.checkCount || 0) : 0;
     return `<a class="nv ${S.page === it.k ? 'on' : ''}" data-nav="${it.k}">${ic(it.i)}<span>${T(it.k)}</span>${cnt ? `<em class="cnt">${cnt}</em>` : ''}${locked ? ic('lock', 'lock') : ''}</a>`;
@@ -4884,7 +4942,7 @@ function renderShell() {
   <main id="main"><header id="top"><div class="ttl">${T(S.page)}</div><span class="sp"></span>
     ${CUTM.chip()}
     ${SCH() ? `<span class="chip">${T('data_date')}: <b>${D.fmt(SCH().dataDate)}</b></span>` : ''}
-    <button class="btn sm" data-print title="${T('print_rpt')}">${ic('print')}${T('print_rpt')}</button>${canUsers() ? `<span class="chip" id="presChip" style="cursor:pointer" title="${T('pr_title')}"></span>` : ''}<span class="chip" id="syncChip"></span><div class="logos">${['owner', 'consultant', 'contractor'].map(k => p.logos && p.logos[k] ? `<img src="${p.logos[k]}" alt="${k}">` : '').join('')}</div></header>
+    <button class="btn sm" data-print title="${T('print_rpt')}">${ic('print')}${T('print_rpt')}</button>${canPres() ? `<span class="chip" id="presChip" style="cursor:pointer" title="${T('pr_title')}"></span>` : ''}<span class="chip" id="syncChip"></span><div class="logos">${['owner', 'consultant', 'contractor'].map(k => p.logos && p.logos[k] ? `<img src="${p.logos[k]}" alt="${k}">` : '').join('')}</div></header>
   ${CUTM.bar()}<section id="view"></section><footer id="sig">${sigHTML(false)}</footer></main>`;
   document.querySelectorAll('[data-nav]').forEach(a => a.onclick = () => { if (a.dataset.nav === 'progress' && S.ui.prog) { S.ui.prog.focus = 'all'; S.ui.prog.page = 0; } go(a.dataset.nav); });
   document.querySelector('[data-lang]').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; savePrefs(); render(); };
@@ -4923,13 +4981,13 @@ const roNotice = area => can(area) ? '' : `<div class="notice info">${ic('lock')
 function logPage(v, mk, opts = {}) {
   const m = MOD[mk]; const st = S.ui[mk] = S.ui[mk] || { q: '', f: {}, sort: { k: m.sortKey, dir: -1 }, page: 0 };
   const editable = can(m.edit);
-  if (!opts.embedded) v.innerHTML = pageHead(T(mk), m.desc ? m.desc[S.lang] : '', (editable ? `<button class="btn pri" data-add>${ic('plus')}${T('add_rec')}</button><button class="btn" data-imp>${ic('up')}${T('imp_btn')}</button>` : '') + `<button class="btn" data-xl>${ic('dl')}${T('export_xlsx')}</button>`) + roNotice(m.edit) + (opts.kpis ? `<div class="grid g6" style="margin-bottom:14px">${opts.kpis()}</div>` : '') + `<div data-lp></div>`;
+  if (!opts.embedded) v.innerHTML = pageHead(T(mk), m.desc ? m.desc[S.lang] : '', (editable ? `<button class="btn pri" data-add>${ic('plus')}${T('add_rec')}</button>` : '') + (canImp(mk) ? `<button class="btn" data-imp>${ic('up')}${T('imp_btn')}</button>` : '') + `<button class="btn" data-xl>${ic('dl')}${T('export_xlsx')}</button>`) + roNotice(m.edit) + (opts.kpis ? `<div class="grid g6" style="margin-bottom:14px">${opts.kpis()}</div>` : '') + `<div data-lp></div>`;
   const host = opts.embedded ? v : v.querySelector('[data-lp]');
   if (opts.embedded) host.innerHTML = '';
   const rowsAll = live(S.db[mk]);
   host.innerHTML = `<div class="tbar"><input class="in search" placeholder="${T('search')}" value="${h(st.q)}" data-q>
     ${m.filters.map(k => `<span class="fslot" data-fh="${k}"></span>`).join('')}${m.filters.length ? `<button class="btn sm" data-fclr>${ic('x')}${LBL('Clear filters', 'مسح الفلاتر')}</button>` : ''}
-    ${opts.embedded ? `<span style="flex:1"></span>${editable ? `<button class="btn pri sm" data-add>${ic('plus')}${T('add_rec')}</button><button class="btn sm" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn sm" data-xl>${ic('dl')}${T('export_xlsx')}</button>` : ''}</div><div data-tb></div>`;
+    ${opts.embedded ? `<span style="flex:1"></span>${editable ? `<button class="btn pri sm" data-add>${ic('plus')}${T('add_rec')}</button>` : ''}${canImp(mk) ? `<button class="btn sm" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn sm" data-xl>${ic('dl')}${T('export_xlsx')}</button>` : ''}</div><div data-tb></div>`;
   const draw = () => {
     _tgtCache = null;
     const cols = m.fields.filter(f => f.tbl);
@@ -5584,7 +5642,7 @@ PAGES.progress = v => {
     updCo: [T('r_cons_s'), LBL('Activities the consultant reviewed in this cut-off.', 'أنشطة راجعها الاستشاري في هذا القطع.')],
     updO: [T('r_own_s'), LBL('Activities the owner assessed in this cut-off.', 'أنشطة قيّمها المالك في هذا القطع.')]
   };
-  v.innerHTML = pageHead(T('progress'), '', `${cut && (canC || canCo || canO) ? `<button class="btn" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn" data-xl>${ic('dl')}${T('export_xlsx')}</button>`) +
+  v.innerHTML = pageHead(T('progress'), '', `${cut && (canC || canCo || canO) && canImp('progress') ? `<button class="btn" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn" data-xl>${ic('dl')}${T('export_xlsx')}</button>`) +
     (!cut && !CUTM.view() ? `<div class="notice warn">${ic('warn')}<div>${T('no_open_cutoff')}</div></div>` : '') +   // viewing another cut-off: the top banner says it (decision 150)
     (!sch.upd ? `<div class="notice info">${ic('info')}<div>${T('xer_upd_none')}</div></div>` : '') +
     (cut && !(canC || canCo || canO) ? roNotice('ctr') : '') +
@@ -5829,7 +5887,7 @@ const RG = {
   },
   go: fn => { fn(); render(true); },
   head(mk, title, desc, ed, mgr, adm, addLbl) {
-    return pageHead(title, desc, `${ed ? `<button class="btn pri" data-radd>${ic('plus')}${addLbl}</button><button class="btn" data-rimp>${ic('up')}${T('imp_btn')}</button>` : ''}${mgr ? `<button class="btn ${adm ? 'adm' : ''}" data-radm title="${h(LBL('Edit or delete any saved record (record manager)', 'تعديل أو حذف أي سجل محفوظ (مدير السجلات)'))}">${ic(adm ? 'x' : 'pen')}${adm ? LBL('Close record management', 'إنهاء إدارة السجلات') : LBL('Manage records', 'إدارة السجلات')}</button>` : ''}`) + roNotice(mk) +
+    return pageHead(title, desc, `${ed ? `<button class="btn pri" data-radd>${ic('plus')}${addLbl}</button>` : ''}${canImp(mk) ? `<button class="btn" data-rimp>${ic('up')}${T('imp_btn')}</button>` : ''}${mgr ? `<button class="btn ${adm ? 'adm' : ''}" data-radm title="${h(LBL('Edit or delete any saved record (record manager)', 'تعديل أو حذف أي سجل محفوظ (مدير السجلات)'))}">${ic(adm ? 'x' : 'pen')}${adm ? LBL('Close record management', 'إنهاء إدارة السجلات') : LBL('Manage records', 'إدارة السجلات')}</button>` : ''}`) + roNotice(mk) +
       (adm ? `<div class="notice warn">${ic('warn')}<div><b>${LBL('Record management is on.', 'وضع إدارة السجلات مفعّل.')}</b> ${LBL('Edit (✎) or delete (🗑) any record, or tick several records and delete them together. Every change is kept in the activity log.', 'تعديل (✎) أو حذف (🗑) أي سجل، أو تحديد عدة سجلات وحذفها معاً. كل تغيير يُحفظ في سجل النشاط.')}</div></div>` : '');
   },
   wireHead(v, mk, admKey) {
@@ -6234,7 +6292,7 @@ function hsLog(c, rowsIn, adm, ed, mgr) {
   const sumCell = r => { const t = String(r.obsSummary || '').trim(); const need = HS_OR(r) > 0 && !t; return `${t ? TRB.wrap(`<div class="clamp"${TIP.t(t)}>${h(t)}</div>`, t, 'hobs') : ''}${canSum && (t || HS_OR(r) > 0 || adm) ? `<button class="lnk ${need ? 'need' : ''}" data-os title="${h(LBL('Write the summary of the observations of this day', 'اكتب ملخص ملاحظات السلامة لهذا اليوم'))}">${t ? '✎' : '＋ ' + LBL('Add summary', 'إضافة ملخص')}</button>` : (need ? `<span class="tiny muted">${LBL('no summary', 'بدون ملخص')}</span>` : '')}`; };
   c.innerHTML = `<div class="tbar"><input class="in search" style="min-width:300px" placeholder="${h(LBL('Search date, status, summary, remarks…', 'بحث في التاريخ، الحالة، الملخص، الملاحظات…'))}" value="${h(st.q)}" data-q>
     ${adm ? `<button class="btn sm danger" data-dsel disabled>${ic('trash')}${LBL('Delete selected', 'حذف المحدد')} <span data-nsel>(0)</span></button>` : ''}
-    <span style="flex:1"></span>${ed ? `<button class="btn sm" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn sm" data-xl title="${h(LBL('Exports the days shown (current filters)', 'يصدّر الأيام المعروضة (حسب الفلاتر الحالية)'))}">${ic('dl')}${T('export_xlsx')}</button></div><div data-tb></div>`;
+    <span style="flex:1"></span>${canImp('hse') ? `<button class="btn sm" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn sm" data-xl title="${h(LBL('Exports the days shown (current filters)', 'يصدّر الأيام المعروضة (حسب الفلاتر الحالية)'))}">${ic('dl')}${T('export_xlsx')}</button></div><div data-tb></div>`;
   const draw = () => {
     const q = st.q.trim().toLowerCase();
     let rows = !q ? rowsIn.slice() : rowsIn.filter(r => [D.fmt(r.date), r.date, E(r.dayStatus), r.obsSummary, r.incSummary, r.remarks, r._by].some(x => String(x || '').toLowerCase().includes(q)));
@@ -6474,7 +6532,7 @@ function mpLog(c, rowsIn, adm, ed) {
   const cols = MP_LOGC(); const C = Object.fromEntries(cols.map(x => [x.k, x]));
   c.innerHTML = `<div class="tbar"><input class="in search" style="min-width:300px" placeholder="${h(LBL('Search resource, contractor, remarks…', 'بحث في المورد، المقاول، الملاحظات…'))}" value="${h(st.q)}" data-q>
     ${adm ? `<button class="btn sm danger" data-dsel disabled>${ic('trash')}${LBL('Delete selected', 'حذف المحدد')} <span data-nsel>(0)</span></button>` : ''}
-    <span style="flex:1"></span>${ed ? `<button class="btn pri sm" data-add>${ic('plus')}${T('add_rec')}</button><button class="btn sm" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn sm" data-xl title="${h(LBL('Exports the records shown (current filters)', 'يصدّر السجلات المعروضة (حسب الفلاتر الحالية)'))}">${ic('dl')}${T('export_xlsx')}</button></div><div data-tb></div>`;
+    <span style="flex:1"></span>${ed ? `<button class="btn pri sm" data-add>${ic('plus')}${T('add_rec')}</button>` : ''}${canImp('manpower') ? `<button class="btn sm" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn sm" data-xl title="${h(LBL('Exports the records shown (current filters)', 'يصدّر السجلات المعروضة (حسب الفلاتر الحالية)'))}">${ic('dl')}${T('export_xlsx')}</button></div><div data-tb></div>`;
   const draw = () => {
     const q = st.q.trim().toLowerCase();
     let rows = !q ? rowsIn.slice() : rowsIn.filter(r => [D.fmt(r.date), r.date, r.resource, listVal('resources', r.resource), MPF.label('ctr', MPF.get(r, 'ctr')), E(MPF.get(r, 'type')), r.remarks, r._by].some(x => String(x || '').toLowerCase().includes(q)));
@@ -6527,7 +6585,7 @@ function mpEntry(c, ed) {
   const gCnt = g => res.filter(r => r.type === g).length;
   c.innerHTML = `<div class="tbar mpe"><label class="small mpl"><b>${T('date')}</b><input class="in" type="date" value="${date}" data-md></label><span class="chip">${D.dow(date)}</span>
      <label class="small mpl"><b>${T('contractor')}</b><select class="in" data-mc>${ctrList.map(x => `<option value="${h(x.v)}" ${x.v === ctr ? 'selected' : ''}>${h(LV(x))}</option>`).join('')}</select></label>
-     ${ed ? `<button class="btn" data-cp>${ic('copy')}${T('copy_prev')}</button><button class="btn" data-mimp>${ic('up')}${T('imp_btn')}</button>` : ''}<span style="flex:1"></span>${ed ? `<button class="btn pri" data-sd>${T('save_day')}</button>` : ''}</div>
+     ${ed ? `<button class="btn" data-cp>${ic('copy')}${T('copy_prev')}</button>` : ''}${canImp('manpower') ? `<button class="btn" data-mimp>${ic('up')}${T('imp_btn')}</button>` : ''}<span style="flex:1"></span>${ed ? `<button class="btn pri" data-sd>${T('save_day')}</button>` : ''}</div>
    <div class="tbar mpe2"><input class="in search" data-eq placeholder="${h(LBL('Find a position or equipment…', 'ابحث عن وظيفة أو معدة…'))}" value="${h(ef.q)}">
      <div class="mpseg" role="group" aria-label="${h(LBL('Type', 'النوع'))}">${[['', LBL('All', 'الكل'), res.length], ...groups.map(([g, gl]) => [g, gl, gCnt(g)])].map(([g, gl, n]) => `<button data-eg="${g}" class="${ef.g === g ? 'on' : ''}">${gl}<i>${fmtN(n)}</i></button>`).join('')}</div>
      <label class="small mpl ck2"><input type="checkbox" data-eo ${ef.only ? 'checked' : ''}>${LBL('Entered only', 'المُدخل فقط')}</label>
@@ -6889,7 +6947,7 @@ const LINK_TIP = {
   mep: () => LBL('MEP layouts and risers (optional for 4D).', 'مخططات وصواعد الكهروميكانيك (اختياري لـ 4D).'),
   dsn: () => LBL('Any other design file: BIM / IFC model, renders, landscape.', 'أي ملف تصميم آخر: موديل BIM / IFC، ريندر، لاندسكيب.')
 };
-const canLinks = () => hasPerm('database') || canUsers();
+const canLinks = () => hasPerm('rsrc') || canUsers();   // decision 165: links, images and report sources = “Report sources & files”
 function linkDialog(rec, kind, grp) {
   const r = rec ? clone(rec) : { kind }, KS = LINK_KINDS()[grp || (LINK_KINDS().design.some(x => x[0] === r.kind) ? 'design' : 'contract')];
   modal({ title: rec ? LBL('Document link', 'رابط مستند') : LBL('Add document link', 'إضافة رابط مستند'), size: 'md',
@@ -6920,7 +6978,7 @@ const imgOf = (p, k) => k.startsWith('logo:') ? ((p.logos || {})[k.slice(5)] || 
 
 /* --- the page --- */
 const HUB = {
-  ctx() { const db = S.db, cut = openCutoff(), sch = SCH(); return { db, cut, sch, xi: xerInfo(), upd: db.schedule, bl: db.baseline, H: (db.xhist || {}).updates || [], M: M4(), rc: db.rcover && !db.rcover.removed ? db.rcover : null, sx: SRC.cfg('xer'), sp: SRC.cfg('photos'), P: live(db.pdocs || []), linked: !!(S.dir || S.cloud), cP6: hasPerm('p6'), cDB: hasPerm('database'), mgr: canLinks() }; },
+  ctx() { const db = S.db, cut = openCutoff(), sch = SCH(); return { db, cut, sch, xi: xerInfo(), upd: db.schedule, bl: db.baseline, H: (db.xhist || {}).updates || [], M: M4(), rc: db.rcover && !db.rcover.removed ? db.rcover : null, sx: SRC.cfg('xer'), sp: SRC.cfg('photos'), P: live(db.pdocs || []), linked: !!(S.dir || S.cloud), cP6: hasPerm('p6'), cCut: hasPerm('cut'), cDB: hasPerm('database'), cSrc: hasPerm('rsrc'), cM4: hasPerm('m4d'), mgr: canLinks() }; },
   GROUPS: () => [['map', 'chart', LBL('Source map', 'خريطة المصادر')], ['p6', 'p6', LBL('Primavera P6 files', 'ملفات بريمافيرا P6')], ['contract', 'doc', LBL('Contract documents', 'المستندات التعاقدية')], ['design', 'layers', LBL('Drawings & project layout', 'المخططات والـ Layout')], ['media', 'globe', LBL('Photos, 4D model & images', 'الصور وموديل 4D والشعارات')], ['db', 'db', LBL('Database & cut-off', 'قاعدة البيانات وتاريخ القطع')], ['out', 'dl', LBL('Outputs', 'المخرجات')]],
   // every source of the platform: group, title, state (ok / warn / bad / opt), detail, used by
   list(c) {
@@ -6945,7 +7003,7 @@ const HUB = {
 const HUB_ST = st => ({ ok: ['ok', LBL('Linked', 'مرتبط')], warn: ['warn', LBL('Missing', 'غير مرتبط')], bad: ['bad', LBL('Required', 'مطلوب')], opt: ['', LBL('Optional', 'اختياري')] }[st]);
 
 PAGES.sources = v => {
-  const c = HUB.ctx(), { db, cut, sch, xi, upd, bl, H, M, rc, sx, sp, cP6, cDB, linked } = c;
+  const c = HUB.ctx(), { db, cut, sch, xi, upd, bl, H, M, rc, sx, sp, cP6, cCut, cDB, cSrc, cM4, linked } = c;
   const st = S.ui.io = S.ui.io || { tab: '' }; const G = HUB.GROUPS(); if (!G.some(g => g[0] === st.grp)) st.grp = 'map';
   const L = HUB.list(c), inputs = L.filter(x => x.g !== 'db'), okIn = inputs.filter(x => x.st === 'ok').length, needIn = inputs.filter(x => x.st !== 'opt'), missIn = needIn.filter(x => x.st !== 'ok').length;
   const sm = cut && sch ? PROG.summary(cut._id) : null, blockers = sm ? sm.rows.filter(r => r.iss.some(i => i.sev === 'bad')) : [];
@@ -6955,7 +7013,7 @@ PAGES.sources = v => {
   const kv = rows => `<dl class="iokv">${rows.filter(Boolean).map(([k, x]) => `<dt>${k}</dt><dd>${x}</dd>`).join('')}</dl>`;
   const srcBody = s => s ? kv([[LBL('Folder', 'المجلد'), `<b dir="auto">${h(s.name)}</b>`], [LBL('Link', 'الربط'), s.kind === 'cloud' ? LBL('OneDrive folder link – any device', 'رابط مجلد OneDrive – أي جهاز') : LBL(`This device of ${s.by || '—'}`, `جهاز ${s.by || '—'}`)],
     s.kind === 'cloud' ? [LBL('Other users', 'المستخدمون الآخرون'), `<span class="small muted">${LBL('See it only if this folder is shared with their Microsoft account in OneDrive, or the link is “Anyone with the link can view”.', 'يرونه فقط إذا كان هذا الفولدر مُشاركاً مع حساب Microsoft الخاص بهم في OneDrive، أو كان الرابط «أي شخص لديه الرابط يمكنه العرض».')}</span>`] : null]) : `<span class="muted small">${LBL('Not linked', 'غير مرتبط')}</span>`;
-  const srcAct = kind => cDB ? `<button class="btn sm" data-cl="${kind}">${ic('link')}${LBL('OneDrive link', 'رابط OneDrive')}</button>${window.showDirectoryPicker && !WEB() ? `<button class="btn sm" data-lc="${kind}">${ic('folder')}${LBL('Device folder', 'مجلد الجهاز')}</button>` : ''}${SRC.cfg(kind) ? `<button class="btn sm ghost danger" data-rms="${kind}" title="${h(LBL('Remove', 'إزالة'))}">${ic('x')}</button>` : ''}${kind === 'xer' && SRC.cfg(kind) ? `<button class="btn sm" data-scan>${ic('sync')}${LBL('Read new updates', 'قراءة التحديثات')}</button>` : ''}` : '';
+  const srcAct = kind => cSrc ? `<button class="btn sm" data-cl="${kind}">${ic('link')}${LBL('OneDrive link', 'رابط OneDrive')}</button>${window.showDirectoryPicker && !WEB() ? `<button class="btn sm" data-lc="${kind}">${ic('folder')}${LBL('Device folder', 'مجلد الجهاز')}</button>` : ''}${SRC.cfg(kind) ? `<button class="btn sm ghost danger" data-rms="${kind}" title="${h(LBL('Remove', 'إزالة'))}">${ic('x')}</button>` : ''}${kind === 'xer' && SRC.cfg(kind) ? `<button class="btn sm" data-scan>${ic('sync')}${LBL('Read new updates', 'قراءة التحديثات')}</button>` : ''}` : '';
   const dbLink = S.cloud ? LBL('OneDrive link', 'رابط OneDrive') : S.dir ? (FKIND.get(S.dir) === 'db' ? T('pf_kind_db') : T('pf_kind_full')) : LBL('This browser only', 'هذا المتصفح فقط');
   const p6n = cut ? p6FileName(cut) : '';
   const rail = G.map(([k, i, t]) => { const s = k === 'map' ? null : k === 'out' ? null : HUB.groupState(L, k);
@@ -6985,18 +7043,18 @@ PAGES.sources = v => {
   P.media = () => `<div class="hbc c3">
     ${item({ i: 'folder', t: LBL('Site photos folder', 'فولدر صور الموقع'), st: sp ? 'ok' : 'warn', sl: sp ? LBL('Linked', 'مرتبط') : LBL('Not linked', 'غير مرتبط'), tip: ioTip(LBL('Site photos', 'صور الموقع'), LBL('The project photos folder: one sub-folder per date (e.g. 11-Nov-2026), optionally per phase inside.', 'مجلد صور المشروع: مجلد لكل تاريخ (مثل 11-Nov-2026)، وبداخله مجلدات المراحل إن وجدت.'), LBL('The report shows the photos of the cut-off week and puts them on the 4D timeline; the photos stay in their folder.', 'يعرض التقرير صور أسبوع القطع ويضعها على الخط الزمني لـ 4D؛ الصور تبقى في مجلدها.'), LBL('Report page Project Photos, 4D simulation.', 'صفحة صور المشروع في التقرير، محاكاة 4D.')), body: srcBody(sp), act: srcAct('photos') })}
     ${item({ i: 'cube', t: LBL('4D model of the project (.json)', 'موديل 4D للمشروع (.json)'), st: M ? 'ok' : 'warn', sl: M ? LBL('Imported', 'مستورد') : LBL('Not imported', 'غير مستورد'), tip: ioTip(LBL('4D model', 'موديل 4D'), LBL('Site, zones, buildings, storeys and the rules that link each activity to building · level · element – prepared once per project (AI assistant).', 'الموقع والمناطق والمباني والأدوار وقواعد ربط كل نشاط بالمبنى · الدور · العنصر – يُعد مرة واحدة لكل مشروع (مساعد AI).'), LBL('The 3D views are drawn from it and follow the database every week; a new project needs only its model and its XER files.', 'تُرسم منه المشاهد ثلاثية الأبعاد وتتبع قاعدة البيانات كل أسبوع؛ المشروع الجديد يحتاج موديله وملفات XER فقط.'), LBL('4D simulation, Vertical progress layout, Look-Ahead 3D, Drawings 3D, Project layout.', 'محاكاة 4D، مخطط التقدم الرأسي، Look-Ahead ثلاثي الأبعاد، مخطط المخططات 3D، مخطط المشروع.')),
-      body: M ? kv([[LBL('Model', 'الموديل'), `${h(M.project || '')} · ${Object.keys(M.buildings || {}).length} ${LBL('buildings', 'مبنى')} · ${Object.keys(M.zones || {}).length} ${LBL('zones', 'منطقة')}`], [LBL('Prepared', 'الإعداد'), h([M.preparedBy, M.preparedAt].filter(Boolean).join(' · ') || '—')]]) : '', act: cDB ? `<button class="btn sm" data-m4i>${ic('up')}${LBL('Import', 'استيراد')}</button><input type="file" accept=".json" hidden data-m4f>${M ? `<button class="btn sm" data-m4x>${ic('dl')}${LBL('Download', 'تنزيل')}</button><button class="btn sm ghost danger" data-m4r title="${h(LBL('Remove', 'إزالة'))}">${ic('x')}</button>` : ''}` : '' })}
+      body: M ? kv([[LBL('Model', 'الموديل'), `${h(M.project || '')} · ${Object.keys(M.buildings || {}).length} ${LBL('buildings', 'مبنى')} · ${Object.keys(M.zones || {}).length} ${LBL('zones', 'منطقة')}`], [LBL('Prepared', 'الإعداد'), h([M.preparedBy, M.preparedAt].filter(Boolean).join(' · ') || '—')]]) : '', act: cM4 ? `<button class="btn sm" data-m4i>${ic('up')}${LBL('Import', 'استيراد')}</button><input type="file" accept=".json" hidden data-m4f>${M ? `<button class="btn sm" data-m4x>${ic('dl')}${LBL('Download', 'تنزيل')}</button><button class="btn sm ghost danger" data-m4r title="${h(LBL('Remove', 'إزالة'))}">${ic('x')}</button>` : ''}` : '' })}
     ${item({ i: 'globe', t: LBL('Report cover image (render)', 'صورة غلاف التقرير (ريندر)'), st: rc ? 'ok' : '', sl: rc ? (rc.src === 'cloud' ? 'OneDrive' : LBL('Saved', 'محفوظة')) : LBL('Optional', 'اختياري'), tip: ioTip(LBL('Cover image', 'صورة الغلاف'), LBL('A render of the project (JPEG, PNG or TIFF) from this device or a OneDrive link.', 'ريندر للمشروع (JPEG أو PNG أو TIFF) من هذا الجهاز أو رابط OneDrive.'), LBL('Opens the weekly report; reduced to 1600 px and kept in the database so every report user sees it.', 'تفتتح التقرير الأسبوعي؛ تُصغّر إلى 1600 بكسل وتُحفظ في القاعدة ليراها كل مستخدمي التقرير.'), LBL('Report cover page.', 'صفحة الغلاف في التقرير.')),
-      body: rc ? `<div class="iocv"><img src="${rc.img}" alt=""><span class="tiny muted" dir="auto">${h(rc.name || '')}</span></div>` : '', act: cDB ? `<button class="btn sm" data-cved>${ic('up')}${LBL('Choose image', 'اختيار صورة')}</button>` : '' })}
+      body: rc ? `<div class="iocv"><img src="${rc.img}" alt=""><span class="tiny muted" dir="auto">${h(rc.name || '')}</span></div>` : '', act: cSrc ? `<button class="btn sm" data-cved>${ic('up')}${LBL('Choose image', 'اختيار صورة')}</button>` : '' })}
     <div class="hbw">${item({ i: 'building', t: LBL('Logos & project picture', 'الشعارات وصورة المشروع'), st: imgOf(db.project, 'companyLogo') ? 'ok' : '', sl: `${fmtN(IMG_KINDS().filter(([k]) => imgOf(db.project, k)).length)} / ${fmtN(IMG_KINDS().length)}`, tip: ioTip(LBL('Logos & project picture', 'الشعارات وصورة المشروع'), LBL('The company logo, the logos of the contractor, consultant and owner, and a picture of the project.', 'شعار الشركة وشعارات المقاول والاستشاري والمالك وصورة للمشروع.'), LBL('Shown on the front screen, the top bar, the report, the daily report, the letters and every print. Project setup shows them.', 'تظهر في الواجهة والشريط العلوي والتقرير والتقرير اليومي والخطابات وكل المطبوعات. ويعرضها إعداد المشروع.'), LBL('Every page and print.', 'كل الصفحات والمطبوعات.')),
-      body: `<div class="hbim">${IMG_KINDS().map(([k, l]) => { const src = imgOf(db.project, k); return `<div class="hbi"><span class="tiny muted">${l}</span><div class="psimb">${src ? `<img src="${src}" alt="">` : `<i class="muted tiny">—</i>`}</div>${cDB ? `<div class="psima"><button class="btn sm ghost" data-pick="${k}" title="${h(LBL('Choose image', 'اختيار صورة'))}">${ic('up')}</button>${src ? `<button class="btn sm ghost" data-imx="${k}" title="${h(T('del'))}">${ic('x')}</button>` : ''}</div>` : ''}</div>`; }).join('')}</div><input type="file" accept="image/*" hidden data-imf>` })}</div></div>`;
+      body: `<div class="hbim">${IMG_KINDS().map(([k, l]) => { const src = imgOf(db.project, k); return `<div class="hbi"><span class="tiny muted">${l}</span><div class="psimb">${src ? `<img src="${src}" alt="">` : `<i class="muted tiny">—</i>`}</div>${cSrc ? `<div class="psima"><button class="btn sm ghost" data-pick="${k}" title="${h(LBL('Choose image', 'اختيار صورة'))}">${ic('up')}</button>${src ? `<button class="btn sm ghost" data-imx="${k}" title="${h(T('del'))}">${ic('x')}</button>` : ''}</div>` : ''}</div>`; }).join('')}</div><input type="file" accept="image/*" hidden data-imf>` })}</div></div>`;
   P.db = () => `<div class="hbc c2">
     ${item({ i: 'db', t: LBL('Project database', 'قاعدة بيانات المشروع'), st: linked ? 'ok' : 'warn', sl: linked ? T('connected') : T('not_connected'), tip: ioTip(LBL('Project database', 'قاعدة بيانات المشروع'), LBL(`One file per project: ${FS.dbName(db.id)} – every record of both portals.`, `ملف واحد لكل مشروع: ⁦${FS.dbName(db.id)}⁩ – كل سجلات البوابتين.`), LBL('Linked by a OneDrive link (any device) or a folder, it is shared by the whole team: every change is saved here and merged with the others (newest wins per record).', 'بربطها برابط OneDrive (أي جهاز) أو مجلد تصبح مشتركة لكل الفريق: كل تعديل يُحفظ فيها ويُدمج مع تعديلات الآخرين (الأحدث لكل سجل).'), LBL('Both portals, every page.', 'البوابتان، كل الصفحات.'), LBL('OneDrive: share the project Database folder (Can edit) and paste its link here.', 'OneDrive: شارك مجلد Database للمشروع (يمكن التعديل) والصق رابطه هنا.')),
       body: (S.cloud ? cloudCardHTML() : kv([[T('pf_kind'), dbLink], [T('db_file'), `<span class="mono small" dir="ltr">${S.dir ? h(FS.dbName(db.id)) : '—'}</span>`], [T('shared_folder'), S.dir ? h(S.dir.name) : '—'], [T('last_sync'), h(TS(S.sync.at)) || '—']]) + (!linked ? `<div class="iowarn"${TIP.a(LBL('How to link', 'طريقة الربط'), T(WEB() ? 'cl_login_hint' : 'pf_login_hint'))}>${ic('warn')}${LBL('Not linked – the data is in this browser only. Hover for how to link.', 'غير مرتبطة – البيانات في هذا المتصفح فقط. قف هنا لطريقة الربط.')}</div>` : '')) + `<div class="iorec">${[[T('progress'), Object.values(db.updates).reduce((a, u) => a + Object.keys(u).length, 0)], [T('manpower'), live(db.manpower).length], [T('hse'), live(db.hse).length], [T('dc'), live(db.dc).length], [T('drawings'), live(db.drawings).length + live(db.targets).length], [T('invoices'), live(db.invoices).length]].map(([k, n]) => `<span><b>${fmtN(n)}</b>${k}</span>`).join('')}<span><b>${(size / 1048576).toFixed(1)}</b>MB</span></div>`,
       act: cDB && !S.cloud ? `${!WEB() && FS.supported() ? `<button class="btn sm pri" data-con>${ic('folder')}${S.dir ? T('pf_change') : (S.ui.pendingDir ? T('reconnect') + ' · ' + h(S.ui.pendingDir.name) : T('pf_connect'))}</button>` : ''}${S.dir ? `<button class="btn sm" data-sync>${ic('sync')}${T('sync_now')}</button>` : ''}<button class="btn sm${WEB() ? ' pri' : ''}" data-cll>${ic('cloud')}${T('cl_link')}</button>` : '' })}
     ${item({ i: 'p6', t: T('active_cutoff'), st: cut ? (CUTM.held() ? 'warn' : 'ok') : 'bad', sl: cut ? (CUTM.held() ? LBL('Re-opened for corrections', 'مُعاد فتحه للتعديل') : T('open')) : T('no_cutoff'), tip: ioTip(T('active_cutoff'), LBL('The weekly cut-off: its date and report number. One cut-off is open at a time.', 'تاريخ القطع الأسبوعي: تاريخه ورقم التقرير. تاريخ قطع واحد مفتوح في كل مرة.'), LBL('Every entry of the week is saved under it; closing it keeps a snapshot of all activities, and the dates entered are carried (locked) into the next cut-off.', 'كل إدخالات الأسبوع تُحفظ تحته؛ إغلاقه يحفظ لقطة لكل الأنشطة، والتواريخ المُدخلة تُرحَّل (مغلقة) للقطع التالي.'), LBL('All data pages, the P6 file name, report numbering.', 'كل صفحات البيانات، اسم ملف P6، ترقيم التقارير.'), LBL('Weekly cycle: open → load the update XER → team entries → data quality → P6 file → close.', 'الدورة الأسبوعية: فتح ← تحميل XER التحديث ← إدخالات الفريق ← جودة البيانات ← ملف P6 ← إغلاق.')),
       body: cut ? kv([[T('cut_date'), `<b>${D.fmt(cut.date)}</b> (${D.dow(cut.date)})`], [T('report_no'), `${h(cut.reportNo)} · <span dir="ltr">${h(reportCode())}</span>`], [T('data_date'), D.fmt(sch ? sch.dataDate : cut.dataDate)], [T('entries'), fmtN(Object.keys(db.updates[cut._id] || {}).length)], [T('opened'), `${h((cut.openedAt || '').slice(0, 10))} · ${h(cut.openedBy || '')}`]]) + CUTM.cardNote(cut) : `<span class="muted small">${T('cut_new_hint')}</span>`,
-      act: cP6 ? (cut ? `<button class="btn sm" data-edc>${ic('pen')}${T('edit_cutoff')}</button><button class="btn sm danger" data-close>${T('close_cutoff')}</button>` : `<button class="btn sm pri" data-open>${ic('plus')}${T('open_cutoff')}</button>`) : '' })}</div>
+      act: cCut ? (cut ? `<button class="btn sm" data-edc>${ic('pen')}${T('edit_cutoff')}</button><button class="btn sm danger" data-close>${T('close_cutoff')}</button>` : `<button class="btn sm pri" data-open>${ic('plus')}${T('open_cutoff')}</button>`) : '' })}</div>
     <div class="iot"><div class="iotb"><div class="seg">${[['cut', T('cutoff_hist'), cuts.length], ['xer', T('xer_hist'), 0], ['exp', LBL('P6 files generated', 'ملفات P6 المُنشأة'), sum(cuts, x => (x.exports || []).length)], ...(cDB ? [['dz', T('danger'), 0]] : [])].map(([k, l, n]) => `<button class="${st.tab === k ? 'on' : ''}" data-iot="${k}">${l}${n ? ` <em>${fmtN(n)}</em>` : ''}</button>`).join('')}</div><span class="tiny muted">${LBL('Registers – click to open / close', 'السجلات – اضغط للفتح / الإغلاق')}</span></div><div class="tw iotw" data-iotb ${st.tab ? '' : 'hidden'}></div></div>`;
   P.out = () => `<div class="hbc c3">
     ${item({ i: 'dl', t: LBL('P6 progress file', 'ملف تحديث P6'), st: sm ? (blockers.length ? 'bad' : 'ok') : 'warn', sl: sm ? `${fmtN(sm.changed)} Δ` : (!sch ? T('no_schedule') : T('no_open_cutoff')), tip: ioTip(LBL('P6 progress file', 'ملف تحديث P6'), LBL('Excel file in the Primavera import format (TASK sheet): status, %, actual start / finish and remaining duration of each activity.', 'ملف Excel بصيغة استيراد بريمافيرا (شيت TASK): الحالة والنسبة والبدء / الانتهاء الفعلي والمدة المتبقية لكل نشاط.'), LBL('Brings the team’s progress of the cut-off back into P6. It is named with the cut-off date and report number, so every update keeps its own file.', 'يعيد إنجاز الفريق لتاريخ القطع إلى P6. يُسمّى بتاريخ القطع ورقم التقرير فيبقى لكل تحديث ملفه.'), LBL('Primavera P6 → Import → Spreadsheet (XLSX) → TASK.', 'بريمافيرا P6 ← استيراد ← Spreadsheet (XLSX) ← TASK.'), LBL('Errors (red) stop an activity: fix them on Progress Updates first.', 'الأخطاء (أحمر) توقف النشاط: أصلحها في تحديث نسب الإنجاز أولاً.')),
@@ -7006,7 +7064,7 @@ PAGES.sources = v => {
     ${item({ i: 'db', t: LBL('Backup & restore (.json)', 'النسخ الاحتياطي والاسترجاع (.json)'), st: '', sl: LBL('Database', 'القاعدة'), tip: ioTip(LBL('Backup & restore', 'النسخ الاحتياطي والاسترجاع'), LBL('A full copy of the project database, or merging a copy back into it.', 'نسخة كاملة من قاعدة بيانات المشروع، أو دمج نسخة فيها.'), LBL('Backups go to Database/Backups; merging adds what the copy holds without losing newer records (newest wins per record).', 'النسخ تُحفظ في Database/Backups؛ الدمج يضيف ما في النسخة دون فقد السجلات الأحدث (الأحدث لكل سجل).'), LBL('Recovery, moving a project to another device.', 'الاسترجاع، نقل مشروع إلى جهاز آخر.')), act: cDB ? `<button class="btn sm" data-ej>${ic('dl')}${LBL('Backup', 'نسخة احتياطية')}</button><button class="btn sm" data-ij>${ic('up')}${LBL('Merge a copy', 'دمج نسخة')}</button><input type="file" accept=".json" hidden data-jf>` : '' })}
     ${item({ i: 'cube', t: LBL('Reports & 4D portal', 'بوابة التقارير و 4D'), st: 'ok', sl: LBL('Reads this database', 'تقرأ هذه القاعدة'), tip: ioTip(LBL('Reports & 4D portal', 'بوابة التقارير و 4D'), LBL('The weekly report (15 pages + the 4D group) – the second gate of the platform, with its own users.', 'التقرير الأسبوعي (15 صفحة + مجموعة 4D) – البوابة الثانية للمنصة بمستخدميها.'), LBL('It reads this database and the sources above – nothing to export.', 'تقرأ هذه القاعدة والمصادر أعلاه – لا يلزم أي تصدير.'), LBL('Owner, consultant, management.', 'المالك، الاستشاري، الإدارة.')),
       body: kv([[LBL('Update summaries', 'ملخصات التحديثات'), fmtN(H.length)], [LBL('Report users', 'مستخدمو التقرير'), fmtN(live(db.rusers || []).length)], [LBL('Link', 'الرابط'), `<span class="mono tiny" dir="ltr">…/dcp-platform/#report</span>`]]) })}
-    ${cDB || cP6 ? item({ i: 'list', t: LBL('Lists & codes workbook (.xlsx)', 'ملف القوائم والأكواد (.xlsx)'), st: '', sl: LBL('Export / import', 'تصدير / استيراد'), tip: ioTip(LBL('Lists & codes workbook', 'ملف القوائم والأكواد'), LBL('All lists, parameters and the P6 code names / roles / filters in one workbook.', 'كل القوائم والمعايير وأسماء / أدوار / فلاتر أكواد P6 في ملف واحد.'), LBL('Edit offline or copy to another project, then import back with a preview.', 'للتعديل دون اتصال أو النقل لمشروع آخر، ثم الاستيراد بمعاينة.'), LBL('General lists, P6 activity codes.', 'القوائم العامة، أكواد أنشطة P6.')), act: canSee('lists') ? `<button class="btn sm" data-lxx>${ic('dl')}${LBL('Export', 'تصدير')}</button><button class="btn sm" data-lxi>${ic('up')}${LBL('Import', 'استيراد')}</button>` : '' }) : ''}</div>`;
+    ${cDB || cP6 || hasPerm('lists') || hasPerm('codes') ? item({ i: 'list', t: LBL('Lists & codes workbook (.xlsx)', 'ملف القوائم والأكواد (.xlsx)'), st: '', sl: LBL('Export / import', 'تصدير / استيراد'), tip: ioTip(LBL('Lists & codes workbook', 'ملف القوائم والأكواد'), LBL('All lists, parameters and the P6 code names / roles / filters in one workbook.', 'كل القوائم والمعايير وأسماء / أدوار / فلاتر أكواد P6 في ملف واحد.'), LBL('Edit offline or copy to another project, then import back with a preview.', 'للتعديل دون اتصال أو النقل لمشروع آخر، ثم الاستيراد بمعاينة.'), LBL('General lists, P6 activity codes.', 'القوائم العامة، أكواد أنشطة P6.')), act: canSee('lists') ? `<button class="btn sm" data-lxx>${ic('dl')}${LBL('Export', 'تصدير')}</button><button class="btn sm" data-lxi>${ic('up')}${LBL('Import', 'استيراد')}</button>` : '' }) : ''}</div>`;
   pane.innerHTML = `<div class="hbph"><h3>${ic((G.find(g => g[0] === st.grp) || [])[1])}${(G.find(g => g[0] === st.grp) || [])[2]}</h3></div>` + P[st.grp]();
   v.querySelectorAll('[data-hg]').forEach(b => b.onclick = () => { st.grp = b.dataset.hg; PAGES.sources(v); });
   linkWire(pane);
@@ -7019,7 +7077,7 @@ PAGES.sources = v => {
     else if (st.tab === 'exp') { const ex = cuts.flatMap(x => (x.exports || []).map(y => Object.assign({ c: x }, y))).sort((a, b) => (b.at || '').localeCompare(a.at || ''));
       tb.innerHTML = `<table class="t"><thead><tr><th>${T('date')}</th><th>${T('cut_date')}</th><th>${T('report_no')}</th><th>${LBL('File', 'الملف')}</th><th class="n">${T('rows')}</th><th class="n">Δ</th><th>${LBL('Saved to', 'حُفظ في')}</th><th>${T('by')}</th></tr></thead><tbody>${ex.map(x => `<tr><td class="small"><bdi>${h(TS(x.at, 16))}</bdi></td><td>${D.fmt(x.c.date)}</td><td>${h(x.c.reportNo)}</td><td class="mono tiny" dir="ltr">${h(x.file || 'Last Updates TO P6 From Platform.xlsx')}</td><td class="n">${fmtN(x.rows)}</td><td class="n">${fmtN(x.changed)}</td><td class="small">${h(x.where === 'folder' ? LBL('Project folder', 'مجلد المشروع') : where === 'saved' ? LBL('Saved on the device', 'حُفظ على الجهاز') : LBL('Downloaded', 'تنزيل'))}</td><td class="small">${h(x.by)}</td></tr>`).join('') || `<tr><td colspan="8" class="empty">—</td></tr>`}</tbody></table>`; }
     else if (st.tab === 'dz') tb.innerHTML = `<div class="iodz">${ic('warn')}<div><b>${T('pd_title')}</b><div class="small muted">${LBL('Removes the project from this browser, or for everyone (the database file is moved to Database/Deleted). Needs the master Planner PIN.', 'يحذف المشروع من هذا المتصفح، أو للجميع (يُنقل ملف القاعدة إلى Database/Deleted). يحتاج الرمز الرئيسي للتخطيط.')}</div></div><button class="btn danger" data-rm>${ic('trash')}${T('pd_title')}</button></div>`;
-    else tb.innerHTML = `<table class="t"><thead><tr><th>${T('cut_date')}</th><th>${T('report_no')}</th><th>${T('status')}</th><th>${T('data_date')}</th><th>${T('xer_file')}</th><th class="n">${T('entries')}</th><th class="n">${T('exports')}</th><th class="n">${T('snapshot')}</th><th>${T('by')}</th><th></th></tr></thead><tbody>${cuts.map(x => `<tr><td><b>${D.fmt(x.date)}</b></td><td>${h(x.reportNo || '')}</td><td>${CUTM.stBdg(x.status)}</td><td>${D.fmt(x.dataDate)}</td><td class="mono">${h(x.xer || '')}</td><td class="n">${Object.keys(db.updates[x._id] || {}).length}</td><td class="n">${(x.exports || []).length}</td><td class="n">${(x.snapshot || []).length || ''}</td><td class="small muted">${h(x.closedBy || x.openedBy || '')}</td><td>${CUTM.acts(x, cP6)}</td></tr>`).join('') || `<tr><td colspan="10" class="empty">—</td></tr>`}</tbody></table>`;
+    else tb.innerHTML = `<table class="t"><thead><tr><th>${T('cut_date')}</th><th>${T('report_no')}</th><th>${T('status')}</th><th>${T('data_date')}</th><th>${T('xer_file')}</th><th class="n">${T('entries')}</th><th class="n">${T('exports')}</th><th class="n">${T('snapshot')}</th><th>${T('by')}</th><th></th></tr></thead><tbody>${cuts.map(x => `<tr><td><b>${D.fmt(x.date)}</b></td><td>${h(x.reportNo || '')}</td><td>${CUTM.stBdg(x.status)}</td><td>${D.fmt(x.dataDate)}</td><td class="mono">${h(x.xer || '')}</td><td class="n">${Object.keys(db.updates[x._id] || {}).length}</td><td class="n">${(x.exports || []).length}</td><td class="n">${(x.snapshot || []).length || ''}</td><td class="small muted">${h(x.closedBy || x.openedBy || '')}</td><td>${CUTM.acts(x, cCut)}</td></tr>`).join('') || `<tr><td colspan="10" class="empty">—</td></tr>`}</tbody></table>`;
     CUTM.wireRows(tb);
     const rm = tb.querySelector('[data-rm]'); if (rm) rm.onclick = () => deleteProjectDialog(db.id);
   };
@@ -7150,7 +7208,7 @@ const CUTM = {
   // --- 2. re-open for edit ---
   reopen(cid) {
     const db = S.db, x = live(db.cutoffs).find(c => c._id === cid); if (!x || x.status !== 'closed') return;
-    if (!hasPerm('p6')) { toast(T('readonly'), 'bad'); return; }
+    if (!hasPerm('cut')) { toast(T('readonly'), 'bad'); return; }
     if (CUTM.held()) { toast(LBL('Close the cut-off re-opened for corrections first.', 'أغلق أولاً تاريخ القطع المُعاد فتحه للتعديل.'), 'bad'); return; }
     const o = openCutoff(), later = live(db.cutoffs).filter(c => c.status === 'closed' && c.date > x.date);
     modal({ title: LBL('Re-open the cut-off for corrections', 'إعادة فتح تاريخ القطع للتعديل'), size: 'sm', body: `<div style="font-size:14px;margin-bottom:10px"><b dir="ltr">${D.fmt(x.date)}</b> · ${T('report_no')} ${h(x.reportNo || '')}</div>
@@ -7198,7 +7256,7 @@ const CUTM = {
   canDel(c) { const cs = CUTM.all(); return !CUTM.held() && (cs[0] && cs[0]._id === c._id || CUTM.ents(c._id) === 0); },
   async del(cid) {
     const db = S.db, x = live(db.cutoffs).find(c => c._id === cid); if (!x) return;
-    if (!hasPerm('p6')) { toast(T('readonly'), 'bad'); return; }
+    if (!hasPerm('cut')) { toast(T('readonly'), 'bad'); return; }
     if (!CUTM.canDel(x)) { toast(CUTM.held() ? LBL('Close the cut-off re-opened for corrections first.', 'أغلق أولاً تاريخ القطع المُعاد فتحه للتعديل.') : LBL('Only the latest cut-off, or a cut-off without entries, can be deleted (the later cut-offs carry its entries).', 'يمكن حذف آخر تاريخ قطع فقط، أو تاريخ قطع بدون إدخالات (التواريخ اللاحقة ترحّل إدخالاته).'), 'bad'); return; }
     const n = CUTM.ents(x._id), ex = (x.exports || []).length;
     if (!(await confirmBox(`${LBL('Delete the cut-off', 'حذف تاريخ القطع')} <b dir="ltr">${D.fmt(x.date)}</b> · ${T('report_no')} ${h(x.reportNo || '')} (${CUTM.stLbl(x.status)})${LBL('?', '؟')}<ul class="cvul" style="margin-top:10px"><li>${LBL(`${fmtN(n)} progress entries and ${fmtN(ex)} P6 file record(s) go with it.`, `تُحذف معه ${fmtN(n)} إدخال إنجاز و${fmtN(ex)} سجل ملف P6.`)}</li><li>${LBL('A backup of the database is written first to Database/Backups (downloaded when no folder is linked).', 'تُحفظ أولاً نسخة احتياطية من القاعدة في Database/Backups (أو تُنزَّل إذا لم يكن هناك مجلد مرتبط).')}</li><li>${LBL('Removed for the whole team at the next sync; the activity log keeps it.', 'يُحذف لكل الفريق مع المزامنة التالية؛ ويبقى في سجل النشاط.')}</li></ul>`, LBL('Delete', 'حذف'), true))) return;
@@ -7385,7 +7443,7 @@ PAGES.invoices = v => {
   const gp = gaps.length ? `<span class="chip warn ivgap"${TIP.a(LBL('Invoice numbers missing', 'أرقام مستخلصات ناقصة'), LBL('These numbers are missing between 0 and the highest invoice number. Record the missing invoice or check the numbering.', 'هذه الأرقام ناقصة بين 0 وأعلى رقم مستخلص. سجّل المستخلص الناقص أو راجع الترقيم.'))}>${ic('warn')}${LBL('Missing no.', 'رقم ناقص')}: ${gaps.slice(0, 6).join(', ')}${gaps.length > 6 ? '…' : ''}</span>` : '';
   const F = MOD.invoices.F;
   RG.log(v.querySelector('[data-tc]'), Object.assign({}, IV_CFG, {
-    cols: () => ivCols({ act: (ed || mgr) }), twc: 'ivw', tc: 'ivt',
+    cols: () => ivCols({ act: (can('inv_step') || mgr) }), twc: 'ivw', tc: 'ivt',
     colTip: x => { const d = IV_COLTIP[x.k]; return d ? TIP.a(x.h === '#' ? LBL('Invoice no', 'رقم المستخلص') : x.h, S.lang === 'ar' ? d[1] : d[0]) : ''; },
     rowCls: r => INV.status(r) === 'Overdue' ? 'ivod' : '',
     open: (r, adm2) => INVF.open(r, { edit: adm2 }),
@@ -7417,7 +7475,7 @@ const INVF = {
           <div class="f">${fl('dueDate')}<div class="calcv" data-cv="due"></div></div></div>
         <label class="f">${fl('remarks')}<textarea class="in" rows="2" data-k="remarks" ${dis}>${h(r.remarks || '')}</textarea></label>
       </div><div class="ivf-r" data-sm></div></div>`;
-    const nxt = !isNew && ro && (can('invoices') || canRM('invoices')) ? INV.next(rec) : null;
+    const nxt = !isNew && ro && (can('inv_step') || canRM('invoices')) ? INV.next(rec) : null;   // decision 165: approval / payment steps = their own permission
     const meta = rec && rec._at ? `<span class="tiny muted">${T('created_by')}: ${h(rec._by || '')} · ${h(TS(rec._at, 16))}</span>` : '';
     modal({ title: `${T('invoices')} — ${isNew ? LBL('New invoice', 'مستخلص جديد') : `${h(INV.label(rec))}${o.edit ? ' · ' + T('edit') : ''}`}`, body,
       foot: `${meta}<span class="sp"></span>${o.edit ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}${nxt ? `<button class="btn ok" data-nx>＋ ${ivStep(nxt)}</button>` : ''}<button class="btn" data-c>${T('close')}</button>${ro ? '' : `<button class="btn pri" data-sv>${T('save')}</button>`}`,
@@ -8204,7 +8262,7 @@ const PCX = {
     return { M, other: types.filter(t => !used.has(t)) }; }
 };
 PAGES.codes = v => {
-  const ed = hasPerm('lists'), s = SCH(), dis = ed ? '' : 'disabled';
+  const ed = hasPerm('codes'), s = SCH(), dis = ed ? '' : 'disabled';
   if (!s) { v.innerHTML = pageHead(T('codes'), '') + `<div class="notice warn">${ic('warn')}<div>${LBL('Load the baseline or the update XER on Sources & outputs: the code values come from the XER files.', 'حمّل ملف XER الأساسي أو التحديث من صفحة المصادر والمخرجات: قيم الأكواد تُقرأ من ملفات XER.')} ${canSee('sources') ? `<button class="btn sm" data-go="sources">${T('go')} ›</button>` : ''}</div></div>`; const g = v.querySelector('[data-go]'); if (g) g.onclick = () => go('sources'); return; }
   const cfg = clone(S.db.codeCfg || {}); cfg.names = cfg.names || {}; cfg.vals = cfg.vals || {}; cfg.roles = cfg.roles || {};
   let filt = Array.isArray(cfg.filters) ? cfg.filters.slice() : s.filterKeys.slice();
@@ -8355,36 +8413,85 @@ const LSX = {
 };
 
 /* ===== USERS & PERMISSIONS ===== */
+/* decision 165 (12-Dec-2026): the permissions page by page – a matrix of the data pages (view / enter-edit / import Excel / manage records / page-specific),
+   the setup pages split one by one, and the portal tools; role templates fill the boxes, the person saves by hand; the platform manager holds everything automatically.
+   g: v view · e enter / edit · i import · r manage records · x page-specific · a data centre & setup · p portal */
 const PERM_AREAS = [
-  { k: 'users', en: 'Portal manager – full management of this portal: users & permissions, the activity log, every page and record management of every page (not included in any other permission)', ar: 'مدير البوابة – الإدارة الكاملة لهذه البوابة: المستخدمون والصلاحيات، سجل النشاط، كل الصفحات وإدارة السجلات في كل الصفحات (لا تأتي ضمن أي صلاحية أخرى)', g: 0 },
-  { k: 'admin', en: 'Planner / Project Control – edit all data pages and all progress columns (the administration pages and record management are separate permissions)', ar: 'التخطيط والتحكم – تعديل كل صفحات البيانات وكل أعمدة الإنجاز (صفحات الإدارة وإدارة السجلات صلاحيات منفصلة)', g: 0 },
-  { k: 'p6', en: 'Sources & outputs – cut-off and P6: open, edit and close cut-offs, load the baseline / update XER, generate the P6 file', ar: 'المصادر والمخرجات – تاريخ القطع و P6: فتح وتعديل وإغلاق تاريخ القطع، تحميل XER الأساسي / التحديث، إنشاء ملف P6', g: 3 },
-  { k: 'database', en: 'Sources & outputs – database and links: link and sync the database, Microsoft account, backups, Power BI tables, report sources (XER folder, photos), 4D model, cover image, delete project', ar: 'المصادر والمخرجات – قاعدة البيانات والروابط: ربط ومزامنة القاعدة، حساب Microsoft، النسخ الاحتياطية، جداول Power BI، مصادر التقرير (فولدر XER، الصور)، موديل 4D، صورة الغلاف، حذف المشروع', g: 3 },
-  { k: 'project', en: 'Project setup – project data, parties and logos, contract, dates, work hours, company identity', ar: 'إعداد المشروع – بيانات المشروع، الأطراف والشعارات، العقد، التواريخ، ساعات العمل، هوية الشركة', g: 3 },
-  { k: 'lists', en: 'Lists & codes – the general lists of the pages, the parameters and the P6 activity codes', ar: 'القوائم والأكواد – القوائم العامة للصفحات، المعايير، وأكواد أنشطة P6', g: 3 },
-  { k: 'ai', en: 'AI assistant – the AI tasks of the platform: requirements, prompts for Claude, import of the translated delay summaries (the 4D model is imported with “Database & links”)', ar: 'مساعد AI – مهام الذكاء الاصطناعي في المنصة: المتطلبات، البرومبتات إلى Claude، استيراد ملخصات التأخير المترجمة (موديل 4D يُستورد بصلاحية «القاعدة والروابط»)', g: 3 },
-  { k: 'ctr', en: 'Progress – contractor %, actual dates, remaining duration, delay reasons', ar: 'الإنجاز – نسبة المقاول، التواريخ الفعلية، المدة المتبقية، أسباب التأخير', g: 1 },
-  { k: 'cons', en: 'Progress – consultant review %', ar: 'الإنجاز – مراجعة الاستشاري %', g: 1 },
-  { k: 'own', en: 'Progress – owner review %', ar: 'الإنجاز – مراجعة المالك %', g: 1 },
-  { k: 'manpower', en: 'Manpower & equipment – daily entry and import', ar: 'العمالة والمعدات – الإدخال اليومي والاستيراد', g: 2 },
-  { k: 'hse', en: 'HSE daily – daily entry, observation summaries and import', ar: 'السلامة اليومية – الإدخال اليومي وملخص الملاحظات والاستيراد', g: 2 },
-  { k: 'dc', en: 'Document control – add documents, record replies and copy links', ar: 'التحكم بالوثائق – إضافة المستندات وتسجيل الردود وروابط النسخ', g: 2 },
-  { k: 'drawings', en: 'Drawings – register, submissions, reviews and targets', ar: 'المخططات – السجل والتقديمات والمراجعات والمستهدفات', g: 2 },
-  { k: 'invoices', en: 'Invoices – new invoices and their approval / payment steps', ar: 'المستخلصات – المستخلصات الجديدة وخطوات اعتمادها وصرفها', g: 2 },
-  { k: 'nod', en: 'Notices of delay – prepare, print, export and record the submission of notices of delay to the consultant / owner (invoice payments, replies to submittals, drawing reviews)', ar: 'إخطارات التأخير – إعداد وطباعة وتصدير وتسجيل تقديم إخطارات التأخير للاستشاري / المالك (صرف المستخلصات، الرد على المستندات، مراجعة المخططات)', g: 2 },
-  { k: 'drep', en: 'Daily report – prepare and edit the daily site report (works, site issues, materials, notes, sign-off names); everyone can view, print and export it', ar: 'التقرير اليومي – إعداد وتعديل التقرير اليومي للموقع (الأعمال، مشاكل الموقع، المواد، الملاحظات، أسماء التوقيعات)؛ الجميع يمكنهم الاطلاع عليه وطباعته وتصديره', g: 2 },
-  { k: 'cdocs', en: 'Contract documents – view the contract, BOQ and the other contract documents (links) on Document Control', ar: 'المستندات التعاقدية – الاطلاع على العقد والمقايسة وباقي المستندات التعاقدية (روابط) في التحكم بالوثائق', g: 2 },
-  { k: 'rm_progress', en: 'Manage records – Progress Updates: change the actual dates carried from earlier cut-offs (✎)', ar: 'إدارة السجلات – تحديث نسب الإنجاز: تعديل التواريخ الفعلية المرحّلة من قطوعات سابقة (✎)', g: 4 },
-  { k: 'rm_manpower', en: 'Manage records – Manpower & Equipment: edit / delete any record or date, work hours / day', ar: 'إدارة السجلات – العمالة والمعدات: تعديل / حذف أي سجل أو تاريخ، ساعات العمل / اليوم', g: 4 },
-  { k: 'rm_hse', en: 'Manage records – HSE Daily: edit / delete any recorded day', ar: 'إدارة السجلات – السلامة اليومية: تعديل / حذف أي يوم مسجل', g: 4 },
-  { k: 'rm_dc', en: 'Manage records – Document Control: edit / delete any document, contract-document links', ar: 'إدارة السجلات – التحكم بالوثائق: تعديل / حذف أي مستند، روابط المستندات التعاقدية', g: 4 },
-  { k: 'rm_drawings', en: 'Manage records – Drawings: edit / delete any drawing or target', ar: 'إدارة السجلات – المخططات: تعديل / حذف أي مخطط أو مستهدف', g: 4 },
-  { k: 'rm_invoices', en: 'Manage records – Invoices: edit / delete any invoice, working days / week', ar: 'إدارة السجلات – المستخلصات: تعديل / حذف أي مستخلص، أيام العمل / الأسبوع', g: 4 }
+  { k: 'users', g: 'p', en: 'Portal manager – full management of this portal in this project: every permission, users & permissions, the activity log, who is online', ar: 'مدير البوابة – الإدارة الكاملة لهذه البوابة في هذا المشروع: كل الصلاحيات، المستخدمون والصلاحيات، سجل النشاط، المتواجدون الآن' },
+  { k: 'ulog', g: 'p', en: 'Activity log – view the activity log of this portal (who changed what and when)', ar: 'سجل النشاط – الاطلاع على سجل النشاط لهذه البوابة (من عدّل ماذا ومتى)' },
+  { k: 'upres', g: 'p', en: 'Who is online – see who is using the portal now (top-bar chip)', ar: 'المتواجدون الآن – رؤية من يستخدم البوابة الآن (مؤشر الشريط العلوي)' },
+  { k: 'cut', g: 'a', en: 'Cut-off – open, edit, close, re-open and delete the cut-off', ar: 'تاريخ القطع – فتح وتعديل وإغلاق وإعادة فتح وحذف تاريخ القطع' },
+  { k: 'p6', g: 'a', en: 'P6 files – load the baseline / update XER, generate the P6 file', ar: 'ملفات P6 – تحميل XER الأساسي / التحديث، إنشاء ملف P6' },
+  { k: 'database', g: 'a', en: 'Database – link and sync the database, Microsoft account, data folder, backups, Power BI tables, delete the project', ar: 'قاعدة البيانات – ربط ومزامنة القاعدة، حساب Microsoft، مجلد البيانات، النسخ الاحتياطية، جداول Power BI، حذف المشروع' },
+  { k: 'rsrc', g: 'a', en: 'Report sources & files – XER folder, photos folder, contract-document and drawing / layout links, cover image, logos', ar: 'مصادر التقرير والملفات – فولدر XER، فولدر الصور، روابط المستندات التعاقدية والمخططات والـ Layout، صورة الغلاف، الشعارات' },
+  { k: 'm4d', g: 'a', en: '4D model – import, build and approve changes of the 4D model', ar: 'موديل 4D – استيراد وبناء واعتماد تعديلات موديل 4D' },
+  { k: 'project', g: 'a', en: 'Project setup – project data, parties, contract, dates, work hours, company identity', ar: 'إعداد المشروع – بيانات المشروع، الأطراف، العقد، التواريخ، ساعات العمل، هوية الشركة' },
+  { k: 'lists', g: 'a', en: 'General lists – the lists of the pages and the parameters', ar: 'القوائم العامة – قوائم الصفحات والمعايير' },
+  { k: 'codes', g: 'a', en: 'P6 activity codes – the codes, their roles and value replacement', ar: 'أكواد أنشطة P6 – الأكواد وأدوارها واستبدال القيم' },
+  { k: 'ai', g: 'a', en: 'AI assistant – requirements, prompts for Claude, import of the translated summaries', ar: 'مساعد AI – المتطلبات، البرومبتات إلى Claude، استيراد الملخصات المترجمة' },
+  { k: 'v_drep', g: 'v', en: 'Daily report – see the page, view, print and export the reports', ar: 'التقرير اليومي – ظهور الصفحة، عرض التقارير وطباعتها وتصديرها' },
+  { k: 'v_progress', g: 'v', en: 'Progress updates – see the page and the progress of every activity', ar: 'تحديث نسب الإنجاز – ظهور الصفحة ونسب إنجاز كل الأنشطة' },
+  { k: 'v_manpower', g: 'v', en: 'Manpower & equipment – see the page and its records', ar: 'العمالة والمعدات – ظهور الصفحة وسجلاتها' },
+  { k: 'v_hse', g: 'v', en: 'HSE daily – see the page and its records', ar: 'السلامة اليومية – ظهور الصفحة وسجلاتها' },
+  { k: 'v_dc', g: 'v', en: 'Document control – see the page and its register', ar: 'التحكم بالوثائق – ظهور الصفحة وسجلها' },
+  { k: 'v_drawings', g: 'v', en: 'Drawings – see the page and its register', ar: 'المخططات – ظهور الصفحة وسجلها' },
+  { k: 'v_invoices', g: 'v', en: 'Invoices – see the page, the invoices and the financial position', ar: 'المستخلصات – ظهور الصفحة والمستخلصات والموقف المالي' },
+  { k: 'v_checks', g: 'v', en: 'Data checks – see the page of the data checks', ar: 'فحص البيانات – ظهور صفحة فحص البيانات' },
+  { k: 'drep', g: 'e', en: 'Daily report – prepare and edit the daily report (and delete the reports he prepared)', ar: 'التقرير اليومي – إعداد وتعديل التقرير اليومي (وحذف التقارير التي أعدّها)' },
+  { k: 'ctr', g: 'e', en: 'Progress – contractor %, actual dates, remaining duration, delay reasons', ar: 'الإنجاز – نسبة المقاول، التواريخ الفعلية، المدة المتبقية، أسباب التأخير' },
+  { k: 'manpower', g: 'e', en: 'Manpower & equipment – daily entry', ar: 'العمالة والمعدات – الإدخال اليومي' },
+  { k: 'hse', g: 'e', en: 'HSE daily – daily entry and observation summaries', ar: 'السلامة اليومية – الإدخال اليومي وملخص الملاحظات' },
+  { k: 'dc', g: 'e', en: 'Document control – add documents and record replies', ar: 'التحكم بالوثائق – إضافة المستندات وتسجيل الردود' },
+  { k: 'drawings', g: 'e', en: 'Drawings – register, submissions, reviews and targets', ar: 'المخططات – السجل والتقديمات والمراجعات والمستهدفات' },
+  { k: 'invoices', g: 'e', en: 'Invoices – add new invoices', ar: 'المستخلصات – إضافة مستخلصات جديدة' },
+  { k: 'imp_drep', g: 'i', en: 'Daily report – import the Excel update template', ar: 'التقرير اليومي – استيراد قالب Excel للتحديث' },
+  { k: 'imp_progress', g: 'i', en: 'Progress – import Excel (only the columns he may edit)', ar: 'الإنجاز – استيراد Excel (الأعمدة التي يملك تعديلها فقط)' },
+  { k: 'imp_manpower', g: 'i', en: 'Manpower & equipment – import Excel', ar: 'العمالة والمعدات – استيراد Excel' },
+  { k: 'imp_hse', g: 'i', en: 'HSE daily – import Excel', ar: 'السلامة اليومية – استيراد Excel' },
+  { k: 'imp_dc', g: 'i', en: 'Document control – import Excel', ar: 'التحكم بالوثائق – استيراد Excel' },
+  { k: 'imp_drawings', g: 'i', en: 'Drawings – import Excel', ar: 'المخططات – استيراد Excel' },
+  { k: 'imp_invoices', g: 'i', en: 'Invoices – import Excel', ar: 'المستخلصات – استيراد Excel' },
+  { k: 'rm_drep', g: 'r', en: 'Manage records – Daily report: delete any daily report', ar: 'إدارة السجلات – التقرير اليومي: حذف أي تقرير يومي' },
+  { k: 'rm_progress', g: 'r', en: 'Manage records – Progress: change the actual dates carried from earlier cut-offs (✎)', ar: 'إدارة السجلات – الإنجاز: تعديل التواريخ الفعلية المرحّلة من قطوعات سابقة (✎)' },
+  { k: 'rm_manpower', g: 'r', en: 'Manage records – Manpower & equipment: edit / delete any record or date, work hours / day', ar: 'إدارة السجلات – العمالة والمعدات: تعديل / حذف أي سجل أو تاريخ، ساعات العمل / اليوم' },
+  { k: 'rm_hse', g: 'r', en: 'Manage records – HSE daily: edit / delete any recorded day', ar: 'إدارة السجلات – السلامة اليومية: تعديل / حذف أي يوم مسجل' },
+  { k: 'rm_dc', g: 'r', en: 'Manage records – Document control: edit / delete any document', ar: 'إدارة السجلات – التحكم بالوثائق: تعديل / حذف أي مستند' },
+  { k: 'rm_drawings', g: 'r', en: 'Manage records – Drawings: edit / delete any drawing or target', ar: 'إدارة السجلات – المخططات: تعديل / حذف أي مخطط أو مستهدف' },
+  { k: 'rm_invoices', g: 'r', en: 'Manage records – Invoices: edit / delete any invoice, working days / week', ar: 'إدارة السجلات – المستخلصات: تعديل / حذف أي مستخلص، أيام العمل / الأسبوع' },
+  { k: 'cons', g: 'x', en: 'Progress – consultant review %', ar: 'الإنجاز – مراجعة الاستشاري %' },
+  { k: 'own', g: 'x', en: 'Progress – owner review %', ar: 'الإنجاز – مراجعة المالك %' },
+  { k: 'cdocs', g: 'x', en: 'Contract documents – view the contract, BOQ and the other contract documents on Document Control', ar: 'المستندات التعاقدية – الاطلاع على العقد والمقايسة وباقي المستندات التعاقدية في التحكم بالوثائق' },
+  { k: 'inv_step', g: 'x', en: 'Invoices – record the approval and payment steps (submission → consultant → owner → payment)', ar: 'المستخلصات – تسجيل خطوات الاعتماد والصرف (التقديم ← الاستشاري ← المالك ← الصرف)' },
+  { k: 'nod', g: 'x', en: 'Notices of delay – prepare, print, export and record the submission of notices of delay (invoices, documents, drawings)', ar: 'إخطارات التأخير – إعداد وطباعة وتصدير وتسجيل تقديم إخطارات التأخير (المستخلصات، المستندات، المخططات)' }
 ];
-const PERM_SHORT = { admin: ['Planner (all data)', 'التخطيط (كل البيانات)'], users: ['Portal manager', 'مدير البوابة'], p6: ['Cut-off & P6', 'القطع و P6'], database: ['Database & links', 'القاعدة والروابط'], project: ['Project setup', 'إعداد المشروع'], lists: ['Lists & codes', 'القوائم والأكواد'], ai: ['AI assistant', 'مساعد AI'], ctr: ['Contractor %', 'المقاول %'], cons: ['Consultant %', 'الاستشاري %'], own: ['Owner %', 'المالك %'], hse: ['HSE', 'السلامة'], dc: ['DC', 'الوثائق'], manpower: ['Manpower', 'العمالة'], drawings: ['Drawings', 'المخططات'], invoices: ['Invoices', 'المستخلصات'], cdocs: ['Contract docs', 'المستندات التعاقدية'], nod: ['Notices of delay', 'إخطارات التأخير'], drep: ['Daily report', 'التقرير اليومي'],
-  rm_progress: ['Progress', 'الإنجاز'], rm_manpower: ['Manpower', 'العمالة'], rm_hse: ['HSE', 'السلامة'], rm_dc: ['DC', 'الوثائق'], rm_drawings: ['Drawings', 'المخططات'], rm_invoices: ['Invoices', 'المستخلصات'] };
-const PERM_GROUPS = () => [[0, LBL('Platform', 'المنصة'), 'key'], [3, LBL('Administration pages', 'صفحات الإدارة'), 'gear'], [1, LBL('Progress', 'الإنجاز'), 'chart'], [2, LBL('Data pages', 'صفحات البيانات'), 'doc'], [4, LBL('Manage records (per page)', 'إدارة السجلات (لكل صفحة)'), 'pen']];
-const ROLE_PERMS = { admin: ['admin', ...PAGE_PERMS], site: ['ctr', 'manpower', 'drep'], hse: ['hse'], dc: ['dc', 'drep'], design: ['drawings'], qs: ['invoices'], consultant: ['cons'], owner: ['own'], viewer: [] };
+const PERM_SHORT = { users: ['Portal manager', 'مدير البوابة'], ulog: ['Activity log', 'سجل النشاط'], upres: ['Who is online', 'المتواجدون الآن'],
+  cut: ['Cut-off', 'تاريخ القطع'], p6: ['P6 files', 'ملفات P6'], database: ['Database', 'قاعدة البيانات'], rsrc: ['Report sources & files', 'مصادر التقرير والملفات'], m4d: ['4D model', 'موديل 4D'], project: ['Project setup', 'إعداد المشروع'], lists: ['General lists', 'القوائم العامة'], codes: ['P6 activity codes', 'أكواد أنشطة P6'], ai: ['AI assistant', 'مساعد AI'],
+  ctr: ['Contractor %', 'المقاول %'], cons: ['Consultant %', 'الاستشاري %'], own: ['Owner %', 'المالك %'], hse: ['HSE', 'السلامة'], dc: ['DC', 'الوثائق'], manpower: ['Manpower', 'العمالة'], drawings: ['Drawings', 'المخططات'], invoices: ['Invoices', 'المستخلصات'], cdocs: ['Contract docs', 'المستندات التعاقدية'], inv_step: ['Approval steps', 'خطوات الاعتماد'], nod: ['Notices of delay', 'إخطارات التأخير'], drep: ['Daily report', 'التقرير اليومي'] };
+[['drep', 'Daily report', 'التقرير اليومي'], ['progress', 'Progress', 'الإنجاز'], ['manpower', 'Manpower', 'العمالة'], ['hse', 'HSE', 'السلامة'], ['dc', 'DC', 'الوثائق'], ['drawings', 'Drawings', 'المخططات'], ['invoices', 'Invoices', 'المستخلصات'], ['checks', 'Data checks', 'فحص البيانات']].forEach(([k, en, ar]) => { PERM_SHORT['v_' + k] = [en, ar]; PERM_SHORT['imp_' + k] = [en, ar]; PERM_SHORT['rm_' + k] = [en, ar]; });
+// the matrix of the data pages: page → its keys per column (v view · e enter / edit · i import · r manage records · x page-specific)
+const PERM_ROWS = [
+  { pg: 'drep', i0: 'file', v: 'v_drep', e: 'drep', i: 'imp_drep', r: 'rm_drep' },
+  { pg: 'progress', i0: 'chart', v: 'v_progress', e: 'ctr', i: 'imp_progress', r: 'rm_progress', x: ['cons', 'own'] },
+  { pg: 'manpower', i0: 'users', v: 'v_manpower', e: 'manpower', i: 'imp_manpower', r: 'rm_manpower' },
+  { pg: 'hse', i0: 'shield', v: 'v_hse', e: 'hse', i: 'imp_hse', r: 'rm_hse' },
+  { pg: 'dc', i0: 'doc', v: 'v_dc', e: 'dc', i: 'imp_dc', r: 'rm_dc', x: ['cdocs'] },
+  { pg: 'drawings', i0: 'layers', v: 'v_drawings', e: 'drawings', i: 'imp_drawings', r: 'rm_drawings' },
+  { pg: 'invoices', i0: 'cash', v: 'v_invoices', e: 'invoices', i: 'imp_invoices', r: 'rm_invoices', x: ['inv_step'] },
+  { pg: 'nod', i0: 'warn', x: ['nod'] },
+  { pg: 'checks', i0: 'check', v: 'v_checks' }
+];
+const PERM_COLS = () => [['v', LBL('View', 'عرض'), LBL('The page shows in the menu: view, print and export', 'تظهر الصفحة في القائمة: عرض وطباعة وتصدير')], ['e', LBL('Enter / edit', 'إدخال / تعديل'), LBL('Add and edit the entries of the day', 'إضافة وتعديل إدخالات اليوم')], ['i', LBL('Import Excel', 'استيراد Excel'), LBL('Import the page from an Excel file', 'استيراد بيانات الصفحة من ملف Excel')], ['r', LBL('Manage records', 'إدارة السجلات'), LBL('Edit / delete any saved record of the page', 'تعديل / حذف أي سجل محفوظ في الصفحة')], ['x', LBL('Page-specific', 'خاص بالصفحة'), LBL('Permissions of this page only', 'صلاحيات خاصة بهذه الصفحة فقط')]];
+const PERM_PAGEK = pg => { const R = PERM_ROWS.find(x => x.pg === pg); return R ? [R.v, R.e, R.i, R.r, ...(R.x || [])].filter(Boolean) : []; };
+const PERM_PGOF = k => { const R = PERM_ROWS.find(x => [R0 => R0.e, R0 => R0.i, R0 => R0.r].some(f => f(x) === k) || (x.x || []).includes(k)); return R && R.v ? R.pg : ''; };
+const PERM_GROUPS = () => [['v', LBL('Pages shown', 'الصفحات الظاهرة'), 'eye'], ['e', LBL('Enter / edit', 'إدخال / تعديل'), 'pen'], ['i', LBL('Import Excel', 'استيراد Excel'), 'up'], ['r', LBL('Manage records', 'إدارة السجلات'), 'pen'], ['x', LBL('Page-specific', 'خاص بالصفحة'), 'doc'], ['a', LBL('Data centre & setup', 'مركز البيانات والإعداد'), 'gear'], ['p', LBL('Portal management', 'إدارة البوابة'), 'key']];
+// role templates (decision 165): starting points only – the boxes are adjusted by hand before saving; record management and the portal manager are never in a template
+const ROLE_PERMS = (() => { const V = VIEW_PERMS, D = (...k) => [...V, ...k];
+  return { admin: D('ctr', 'cons', 'own', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'inv_step', 'cdocs', 'drep', ...IMP_PERMS, ...PAGE_PERMS), pm: D('drep', 'imp_drep', 'inv_step', 'nod', 'cdocs', 'ulog', 'upres'),
+    site: D('ctr', 'imp_progress', 'manpower', 'imp_manpower', 'drep', 'imp_drep'), super: D('manpower', 'imp_manpower', 'drep', 'imp_drep'), hse: D('hse', 'imp_hse'), qa: D('drep', 'imp_drep'),
+    dc: D('dc', 'imp_dc', 'cdocs', 'drep', 'imp_drep'), design: D('drawings', 'imp_drawings', 'cdocs'), qs: D('invoices', 'imp_invoices', 'inv_step', 'nod', 'cdocs'),
+    consultant: D('cons', 'imp_progress'), owner: D('own', 'imp_progress'), exec: D('ulog', 'upres'), viewer: D() }; })();
+const roleOf = ps => { const s = new Set((ps || []).filter(k => k !== PV && !RM_PERMS.includes(k))); if (s.has('users')) return 'admin';
+  return Object.keys(ROLE_PERMS).find(r => ROLE_PERMS[r].length === s.size && ROLE_PERMS[r].every(k => s.has(k))) || 'custom'; };
 /* PIN of a named user kept viewable for the platform manager (26-Nov-2026, Yasser's request): stored encoded (not plain text) next to the hash;
    the hash still signs in. A PIN set before this change becomes viewable at the user's next sign-in or PIN change. */
 const PINV = {   // db.pinv = { <userId>: { v, at } } – merged per user (newest wins), so capturing a PIN never re-stamps the user record
@@ -8399,12 +8506,18 @@ const usersActive = (db = S.db) => usersLive(db).filter(u => u.active !== false)
 const isMgr = u => (u.perms || []).includes('users');
 const userMode = (db = S.db) => usersActive(db).some(isMgr);   // named-user login is on once an active user-manager exists
 const canUsers = () => userPerms().includes('users');
+const canPres = () => canUsers() || userPerms().includes('upres');   // who is online (decision 165)
 // older databases: before the separate permission existed, planners managed users
 function migrateUsers(db) {
   const us = live(db.users || []); if (!us.length) return db;
-  const grant = k => { if (!us.some(u => (u.perms || []).includes(k))) us.forEach(u => { if ((u.perms || []).includes('admin')) { u.perms = [...u.perms, k]; u._at = nowISO(); } }); };
-  grant('users');
-  PAGE_PERMS.forEach(grant);   // administration pages became separate permissions: planners keep them until a manager changes it
+  const old = us.filter(u => !(u.perms || []).includes(PV));
+  if (old.length) {
+    // older databases: before the separate permissions existed, planners managed users and the administration pages
+    const grant = k => { if (!us.some(u => (u.perms || []).includes(k))) old.forEach(u => { if ((u.perms || []).includes('admin')) u.perms = [...u.perms, k]; }); };
+    ['users', 'p6', 'database', 'project', 'lists', 'ai'].forEach(grant);
+    // decision 165: the old keys become the finer keys with exactly the same rights (deterministic – no stamp, every copy migrates the same way)
+    old.forEach(u => { u.perms = PERMX.up(u.perms || []); });
+  }
   return db;
 }
 const userLabel = (u = S.user) => u ? (u.title || T('r_' + u.role)) : '';
@@ -8424,10 +8537,10 @@ function presRefresh() { // top-bar chip + the open presence tables
   document.querySelectorAll('[data-pron]').forEach(x => { x.textContent = fmtN(on); });
 }
 function presenceDialog() {
-  if (!canUsers()) return;
+  if (!canPres()) return;
   modal({ title: `${T('pr_title')}`, body: `<div class="tw" style="max-height:none" data-pres></div><div class="tiny muted" style="margin-top:8px">${T('pr_note')}</div>`,
-    foot: `<span class="sp"></span><button class="btn" data-prs>${ic('sync')}${T('pr_refresh')}</button><button class="btn" data-pu>${ic('user')}${T('users')}</button><button class="btn pri" data-c>${T('close')}</button>`,
-    onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; el.querySelector('[data-pu]').onclick = () => { close(); go('users'); }; el.querySelector('[data-prs]').onclick = () => presSync().then(presRefresh); presRefresh(); } });
+    foot: `<span class="sp"></span><button class="btn" data-prs>${ic('sync')}${T('pr_refresh')}</button>${canUsers() ? `<button class="btn" data-pu>${ic('user')}${T('users')}</button>` : ''}<button class="btn pri" data-c>${T('close')}</button>`,
+    onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; const pb = el.querySelector('[data-pu]'); if (pb) pb.onclick = () => { close(); go('users'); }; el.querySelector('[data-prs]').onclick = () => presSync().then(presRefresh); presRefresh(); } });
 }
 
 /* ---------- SHA-256 (crypto.subtle, with a pure-JS fallback) ---------- */
@@ -8459,54 +8572,81 @@ const pinHash = (id, pin) => SHA256(`dcp:${id}:${String(pin).trim()}`);
    Left: the users with their PIN (shown to the platform manager), permissions, status, last sign-in and who is online.
    Right: the editor of the selected / new user – identity, PIN, Platform manager button, Grant all / Remove all, the permissions
    by group including "Manage records" of every data page separately. */
-const usPermChips = u => { const ps = u.perms || []; if (ps.includes('users')) return `<span class="bdg warn">${ic('key')}${LBL(...PERM_SHORT.users)}</span>`;
-  const out = []; if (ps.includes('admin')) out.push(`<span class="bdg navy">${LBL(...PERM_SHORT.admin)}</span>`); else ps.filter(p => ['ctr', 'cons', 'own', ...DATA_PERMS].includes(p) && p !== 'cdocs').forEach(p => out.push(`<span class="bdg info">${LBL(...PERM_SHORT[p])}</span>`));
-  const pg = ps.filter(p => PAGE_PERMS.includes(p)).length, rm = ps.filter(p => RM_PERMS.includes(p)).length;
-  if (pg) out.push(`<span class="bdg ok"${TIP.a(LBL('Administration pages', 'صفحات الإدارة'), ps.filter(p => PAGE_PERMS.includes(p)).map(p => LBL(...PERM_SHORT[p])).join(' · '))}>${ic('gear')}${pg}</span>`);
-  if (rm) out.push(`<span class="bdg rmb"${TIP.a(LBL('Manage records', 'إدارة السجلات'), ps.filter(p => RM_PERMS.includes(p)).map(p => LBL(...PERM_SHORT[p])).join(' · '))}>${ic('pen')}${rm}</span>`);
-  return out.join(' ') || `<span class="bdg">${T('readonly')}</span>`; };
 PAGES.users = v => {
   if (!canUsers()) { S.page = 'home'; return PAGES.home(v); }
-  const st = S.ui.us = S.ui.us || { q: '', show: 'active', sel: null, eye: new Set() };
+  const st = S.ui.us = Object.assign({ q: '', show: 'active', sel: null, eye: new Set(), rf: '', mode: 'list' }, S.ui.us || {});
   const all = PU.portalUsers('dc', usersLive()).sort((a, b) => !!a._pend - !!b._pend || (b.active !== false) - (a.active !== false) || a.name.localeCompare(b.name)), plat = live(S.db.pusers || []).length > 0, npend = all.filter(u => u._pend).length;   // platform users (01-Dec-2026): granted on the front screen, activated here
   if (st.sel !== 'new' && !all.some(u => u._id === st.sel)) st.sel = all.length ? (all.find(u => u._id === S.user.id) || all[0])._id : 'new';
   const pl = PRES.list(), pres = {}; pl.forEach(r => pres[r.k] = r); const on = pl.filter(r => r.st === 'on').length;
   const mgrs = usersActive().filter(isMgr).length, LM = usLastMap(), LS = {}; all.forEach(u => LS[u._id] = usLast(u, LM));
   const t7 = new Date(Date.now() - 7 * 864e5).toISOString(), n7 = all.filter(u => LS[u._id].at && LS[u._id].at >= t7).length, nNever = all.filter(u => u.active !== false && !u._pend && !LS[u._id].at).length;
-  v.innerHTML = `<div class="us">${pageHead(T('users'), LBL('Who uses the data-collection portal and what each person may do. Only the portal manager sees this tab.', 'من يستخدم بوابة جمع البيانات وما يستطيع كل شخص عمله. يظهر هذا التبويب لمدير البوابة فقط.'), `<button class="btn" data-pres-d>${ic('users')}${LBL('Who is online', 'المتواجدون الآن')} <b>${fmtN(on)}</b></button><button class="btn" data-rpins title="${h(LBL('Shared PINs of the roles – used only before named users exist, and the master Planner PIN (emergency access)', 'رموز الأدوار المشتركة – تُستخدم فقط قبل وجود مستخدمين بالأسماء، والرمز الرئيسي للتخطيط (دخول الطوارئ)'))}">${ic('lock')}${LBL('Access PINs', 'رموز الدخول العامة')}</button>${plat ? `<span class="bdg ${npend ? 'warn' : 'navy'} pu-hint"${TIP.a(LBL('Platform users', 'مستخدمو المنصة'), LBL('New users are defined once on the front screen › Platform users (email + one PIN) and given this project; they appear here to be activated with their permissions.', 'المستخدمون الجدد يُعرَّفون مرة واحدة من الواجهة › مستخدمو المنصة (إيميل + رقم سري واحد) ويُمنحون هذا المشروع؛ ويظهرون هنا للتفعيل وتحديد الصلاحيات.'))}>${ic('globe')}${npend ? `${LBL('Awaiting activation', 'بانتظار التفعيل')} <b>${fmtN(npend)}</b>` : LBL('Users are added on the front screen', 'المستخدمون يُضافون من الواجهة')}</span>` : `<button class="btn pri" data-add>${ic('plus')}${T('user_add')}</button>`}`)}
+  v.innerHTML = `<div class="us">${pageHead(T('users'), LBL('Who uses the data-collection portal and what each person may do. Only the portal manager sees this tab.', 'من يستخدم بوابة جمع البيانات وما يستطيع كل شخص عمله. يظهر هذا التبويب لمدير البوابة فقط.'), `<div class="seg usmode">${[['list', 'user', LBL('Users', 'المستخدمون')], ['matrix', 'list', LBL('Permission matrix', 'مصفوفة الصلاحيات')]].map(([k, i, l]) => `<button class="${st.mode === k ? 'on' : ''}" data-mode="${k}">${ic(i)}${l}</button>`).join('')}</div><button class="btn" data-pres-d>${ic('users')}${LBL('Who is online', 'المتواجدون الآن')} <b>${fmtN(on)}</b></button><button class="btn" data-rpins title="${h(LBL('Shared PINs of the roles – used only before named users exist, and the master Planner PIN (emergency access)', 'رموز الأدوار المشتركة – تُستخدم فقط قبل وجود مستخدمين بالأسماء، والرمز الرئيسي للتخطيط (دخول الطوارئ)'))}">${ic('lock')}${LBL('Access PINs', 'رموز الدخول العامة')}</button>${plat ? `<span class="bdg ${npend ? 'warn' : 'navy'} pu-hint"${TIP.a(LBL('Platform users', 'مستخدمو المنصة'), LBL('New users are defined once on the front screen › Platform users (email + one PIN) and given this project; they appear here to be activated with their permissions.', 'المستخدمون الجدد يُعرَّفون مرة واحدة من الواجهة › مستخدمو المنصة (إيميل + رقم سري واحد) ويُمنحون هذا المشروع؛ ويظهرون هنا للتفعيل وتحديد الصلاحيات.'))}>${ic('globe')}${npend ? `${LBL('Awaiting activation', 'بانتظار التفعيل')} <b>${fmtN(npend)}</b>` : LBL('Users are added on the front screen', 'المستخدمون يُضافون من الواجهة')}</span>` : `<button class="btn pri" data-add>${ic('plus')}${T('user_add')}</button>`}`)}
     <div class="usk">${[[LBL('Users', 'المستخدمون'), fmtN(all.length), ''], [LBL('Active', 'نشط'), fmtN(all.filter(u => u.active !== false).length), 'ok'], [LBL('Online now', 'متصل الآن'), fmtN(on), on ? 'ok' : ''], [LBL('Signed in – last 7 days', 'دخلوا خلال 7 أيام'), fmtN(n7), n7 ? 'ok' : ''], [LBL('Never signed in', 'لم يدخلوا بعد'), fmtN(nNever), nNever ? 'warn' : 'ok'], [LBL('Portal managers', 'مديرو البوابة'), fmtN(mgrs), 'warn']].map(([k, x, c]) => `<div class="usk1 ${c}"><span>${k}</span><b>${x}</b></div>`).join('')}</div>
-    <div class="usw"><section class="usl"><div class="usb"><input class="in search" data-q placeholder="${h(LBL('Search name or title…', 'بحث بالاسم أو الوظيفة…'))}" value="${h(st.q)}"><div class="seg">${[['active', LBL('Active', 'النشطون')], ['all', LBL('All', 'الكل')], ['off', LBL('Inactive', 'غير نشط')]].map(([k, l]) => `<button class="${st.show === k ? 'on' : ''}" data-sh="${k}">${l}</button>`).join('')}</div></div>
+    <div class="usw"><section class="usl"><div class="usb"><input class="in search" data-q placeholder="${h(LBL('Search name or title…', 'بحث بالاسم أو الوظيفة…'))}" value="${h(st.q)}"><div class="seg">${[['active', LBL('Active', 'النشطون')], ['all', LBL('All', 'الكل')], ['off', LBL('Inactive', 'غير نشط')]].map(([k, l]) => `<button class="${st.show === k ? 'on' : ''}" data-sh="${k}">${l}</button>`).join('')}</div><select class="in usrf" data-rf title="${h(LBL('Filter by role', 'فلترة حسب الدور'))}"><option value="">${LBL('All roles', 'كل الأدوار')}</option>${[...Object.keys(ROLE_PERMS), 'custom'].map(k => `<option value="${k}" ${st.rf === k ? 'selected' : ''}>${T('r_' + k)}</option>`).join('')}</select></div>
       <div class="tw ust"><table class="t"><colgroup><col><col style="width:36%"><col style="width:178px"></colgroup><thead><tr><th>${T('u_name')}</th><th>${T('u_perms')}</th><th${TIP.a(LBL('Last sign-in', 'آخر دخول'), LBL('Date and time of the last sign-in of the user to this portal (your local time), how long ago, and the device used.', 'تاريخ ووقت آخر دخول للمستخدم إلى هذه البوابة (بتوقيتك المحلي)، ومنذ متى، والجهاز المستخدم.'))}>${LBL('Last sign-in', 'آخر دخول')}</th></tr></thead><tbody data-ub></tbody></table></div></section>
       <section class="use" data-ed></section></div></div>`;
   fitBox(v.querySelector('.us'), 520);
   const drawL = () => {
-    const q = st.q.toLowerCase(), rows = all.filter(u => (st.show === 'all' || (st.show === 'off') === (u.active === false)) && (!q || `${u.name} ${u.title || ''} ${u.contact || ''}`.toLowerCase().includes(q)));
+    if (st.mode === 'matrix') return usMatrix(v.querySelector('.ust'), all.filter(u => !u._pend || (u._pu && u._pu.pman)), st);
+    const q = st.q.toLowerCase(), rows = all.filter(u => (st.show === 'all' || (st.show === 'off') === (u.active === false)) && (!q || `${u.name} ${u.title || ''} ${u.contact || ''}`.toLowerCase().includes(q)) && (!st.rf || (!u._pend && !(u._pu && u._pu.pman) && roleOf(PERMX.up(u.perms || [])) === st.rf)));
     v.querySelector('[data-ub]').innerHTML = rows.map(u => { const p = pres[u._id] || {}, L = LS[u._id];
       return `<tr data-id="${u._id}" class="cl ${st.sel === u._id ? 'sel' : ''} ${u.active === false ? 'off' : ''}"><td><div class="usn"><i class="usd ${p.st || 'off'}" title="${h(p.st === 'on' ? T('pr_on') : p.st === 'idle' ? T('pr_idle') : T('pr_off'))}"></i><div><b>${h(u.name)}</b>${S.user.id === u._id ? ` <span class="bdg ok">${T('u_you')}</span>` : ''}${u.active === false ? ` <span class="bdg">${T('u_inactive')}</span>` : ''}${PU.chip(u)}<div class="tiny muted">${h(u.title || T('r_' + (u.role || 'viewer')))}</div></div></div></td>
         <td class="usc">${u._pu && u._pu.pman ? `<span class="bdg warn">${ic('key')}${LBL('Everything (platform manager)', 'كل الصلاحيات (مدير المنصة)')}</span>` : u._pend ? `<span class="muted tiny">${LBL('activate and choose the permissions ›', 'فعّله واختر الصلاحيات ›')}</span>` : usPermChips(u)}</td>
         <td class="usls">${p.st === 'on' ? `<span class="bdg ok">${LBL('Online now', 'متصل الآن')}</span>` : ''}${L.at ? `<bdi class="usl1">${h(D.fmt(alDayKey(L.at)))} · ${h(alHM(L.at))}</bdi><div class="tiny muted">${h(agoTxt(L.at))}${L.dev ? ` · ${h(L.dev)}` : ''}</div>` : `<span class="muted tiny">${u._pend ? '—' : LBL('Never signed in', 'لم يدخل بعد')}</span>`}</td></tr>`; }).join('') || `<tr><td colspan="3" class="empty">${T('u_none')}</td></tr>`;
     v.querySelectorAll('[data-ub] tr[data-id]').forEach(tr => tr.onclick = e => { st.sel = tr.dataset.id; drawL(); drawE(); });
   };
-  const drawE = () => usEditor(v.querySelector('[data-ed]'), st.sel === 'new' ? null : all.find(u => u._id === st.sel), st);
+  const drawE = () => st.mode !== 'matrix' && usEditor(v.querySelector('[data-ed]'), st.sel === 'new' ? null : all.find(u => u._id === st.sel), st);
   drawL(); drawE();
   v.querySelector('[data-q]').oninput = e => { st.q = e.target.value; drawL(); };
   v.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => { st.show = b.dataset.sh; v.querySelectorAll('[data-sh]').forEach(x => x.classList.toggle('on', x === b)); drawL(); });
   const ad = v.querySelector('[data-add]'); if (ad) ad.onclick = () => { st.sel = 'new'; drawL(); drawE(); };
   v.querySelector('[data-pres-d]').onclick = presenceDialog;
   v.querySelector('[data-rpins]').onclick = rolePinsDialog;
+  v.querySelector('[data-rf]').onchange = e => { st.rf = e.target.value; drawL(); };
+  v.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { st.mode = b.dataset.mode; render(true); });
 };
+/* decision 165: every user × every permission on one screen (review) + Excel */
+function usMatrix(box, us, st) {
+  const L = LBL, P = u => u._pu && u._pu.pman ? FULL_PERMS : PERMX.up(u.perms || []);
+  const G = PERM_GROUPS().map(([g, gl]) => [g, gl, PERM_AREAS.filter(a => a.g === g).map(a => a.k)]);
+  const q = (st.q || '').toLowerCase(), rows = us.filter(u => (st.show === 'all' || (st.show === 'off') === (u.active === false)) && (!q || `${u.name} ${u.title || ''}`.toLowerCase().includes(q)) && (!st.rf || (!(u._pu && u._pu.pman) && roleOf(PERMX.up(u.perms || [])) === st.rf)));
+  box.closest('.usw').classList.add('usmx'); box.classList.add('pmxw');
+  box.innerHTML = `<div class="pmxbar"><span class="tiny muted">${L('Every user of this project and portal against every permission. Click a name to edit it.', 'كل مستخدمي هذا المشروع والبوابة مقابل كل الصلاحيات. اضغط الاسم لتعديله.')}</span><span class="sp"></span><button class="btn sm" data-pmx>${ic('dl')}Excel</button></div>
+    <table class="t pmxt"><thead><tr><th rowspan="2" class="pmxn">${T('u_name')}</th><th rowspan="2">${T('u_template')}</th>${G.map(([g, gl, ks]) => `<th colspan="${ks.length}" class="pmxg g-${g}">${gl}</th>`).join('')}</tr>
+      <tr>${G.map(([g, , ks]) => ks.map(k => `<th class="pmxk g-${g}"${TIP.a(L(...PERM_SHORT[k]), (a => L(a.en, a.ar))(PERM_AREAS.find(a => a.k === k)))}><span>${h(L(...PERM_SHORT[k]))}</span></th>`).join('')).join('')}</tr></thead>
+      <tbody>${rows.map(u => { const ps = P(u); return `<tr class="${u.active === false ? 'off' : ''}"><td class="pmxn"><button class="lnk" data-ed="${u._id}"><b>${h(u.name)}</b></button><div class="tiny muted">${h(u.title || '')}</div></td><td class="small">${u._pu && u._pu.pman ? L('Platform manager', 'مدير المنصة') : ps.includes('users') ? L(...PERM_SHORT.users) : h(T('r_' + roleOf(ps)))}</td>${G.map(([g, , ks]) => ks.map(k => `<td class="pmxc g-${g}">${ps.includes(k) ? '✓' : ''}</td>`).join('')).join('')}</tr>`; }).join('') || `<tr><td colspan="99" class="empty">${T('u_none')}</td></tr>`}</tbody></table>`;
+  box.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { st.sel = b.dataset.ed; st.mode = 'list'; render(true); });
+  box.querySelector('[data-pmx]').onclick = async () => { const ks = G.flatMap(x => x[2]);
+    saveOutput(FN.name('permx', 'xlsx'), await XLSXW.build([{ name: 'Permissions', rows: [['Name', 'Title', 'Status', 'Role', ...ks.map(usPermFull)], ...rows.map(u => { const ps = P(u); return [u.name, u.title || '', u.active === false ? T('u_inactive') : T('u_active'), u._pu && u._pu.pman ? L('Platform manager', 'مدير المنصة') : ps.includes('users') ? L(...PERM_SHORT.users) : T('r_' + roleOf(ps)), ...ks.map(k => ps.includes(k) ? '✓' : '')]; })], styles: { headerRows: [0] }, widths: [24, 22, 10, 20, ...ks.map(() => 12)], freeze: 'E2', autoFilter: 1 }]), 'Exports'); };
+}
+const usPermFull = k => { const a = PERM_AREAS.find(x => x.k === k), g = a ? a.g : ''; const s = PERM_SHORT[k] ? LBL(...PERM_SHORT[k]) : k; const G = { v: LBL('View', 'عرض'), i: LBL('Import', 'استيراد'), r: LBL('Manage records', 'إدارة السجلات') }[g]; return G ? `${G} · ${s}` : s; };
+const usPermChips = u => { const ps = PERMX.up(u.perms || []); if (ps.includes('users')) return `<span class="bdg warn">${ic('key')}${LBL(...PERM_SHORT.users)}</span>`;
+  const list = g => ps.filter(k => (PERM_AREAS.find(a => a.k === k) || {}).g === g), chip = (cls, icn, g, n, ks) => n ? `<span class="bdg ${cls}"${TIP.a(PERM_GROUPS().find(x => x[0] === g)[1], ks.map(k => LBL(...PERM_SHORT[k])).join(' · '))}>${ic(icn)}${n}</span>` : '';
+  const role = roleOf(ps), V = list('v'), E = [...list('e'), ...list('x')], I = list('i'), A = list('a'), R = list('r'), P = list('p');
+  return `<span class="bdg navy">${h(T('r_' + role))}</span>${chip('', 'eye', 'v', V.length, V)}${chip('info', 'pen', 'e', E.length, E)}${chip('', 'up', 'i', I.length, I)}${chip('ok', 'gear', 'a', A.length, A)}${chip('rmb', 'pen', 'r', R.length, R)}${chip('warn', 'key', 'p', P.length, P)}` || `<span class="bdg">${T('readonly')}</span>`; };
 function usEditor(box, u, st) {
-  const isNew = !u, first = !usersLive().length;
-  const r = isNew ? { _id: uid(), name: '', title: '', contact: '', role: first ? 'admin' : 'site', perms: first ? [...ALL_PERMS] : ['ctr', 'manpower'], active: true } : clone(u);
-  const P = new Set(r.perms || []), cur = isNew ? '' : PINV.dec(u);
+  const isNew = !u, first = !usersLive().length && !PU.hasMgr();
+  const r = isNew ? { _id: uid(), name: '', title: '', contact: '', role: first ? 'admin' : 'custom', perms: first ? [...FULL_PERMS] : [PV], active: true } : clone(u);
+  const P = new Set(PERMX.up(r.perms || [])), cur = isNew ? '' : PINV.dec(u); P.delete(PV);
+  const P0 = new Set(isNew ? [] : P);   // saved permissions – the summary marks the changes before saving
   const desc = k => { const a = PERM_AREAS.find(x => x.k === k); return a ? LBL(a.en, a.ar) : k; };
   const mgr = () => P.has('users');
   const pu = r._pu || null, pman = !!(pu && pu.pman);   // platform account (01-Dec-2026): identity and PIN from the front screen; activation + permissions here
+  const others = PU.portalUsers('dc', usersLive()).filter(x => x._id !== r._id && !x._pend && !(x._pu && x._pu.pman)).sort((a, b) => a.name.localeCompare(b.name));
+  const rowName = R => R.pg === 'nod' ? LBL('Notices of delay', 'إخطارات التأخير') : T(R.pg);
+  const cb = (k, lab) => k ? `<label class="pmc ${P.has(k) ? 'on' : ''} ${lab ? 'lb' : ''}"${TIP.a(lab || usPermFull(k), desc(k))}><input type="checkbox" data-p="${k}" ${P.has(k) ? 'checked' : ''} ${mgr() ? 'disabled' : ''}>${lab ? `<span>${lab}</span>` : ''}</label>` : '<span class="pmna">·</span>';
+  const toggle = (k, on) => { if (on) { P.add(k); const pg = PERM_PGOF(k); if (pg) P.add('v_' + pg); } else { P.delete(k); if (k.startsWith('v_')) PERM_PAGEK(k.slice(2)).forEach(x => P.delete(x)); } };
+  const summary = () => { const has = g => PERM_AREAS.filter(a => a.g === g && P.has(a.k));
+    const ln = (l, ks, f) => `<div class="pms1"><b>${l}</b><span>${ks.length ? ks.map(a => h(f ? f(a) : LBL(...PERM_SHORT[a.k]))).join(' · ') : `<i class="muted">${LBL('nothing', 'لا شيء')}</i>`}</span></div>`;
+    const add = [...P].filter(k => !P0.has(k)), rem = [...P0].filter(k => !P.has(k));
+    return `<div class="pmsh">${ic('info')}<b>${LBL('What this user can do', 'ماذا يستطيع هذا المستخدم')}</b>${add.length || rem.length ? `<span class="pmchg">${LBL('Not saved yet', 'لم تُحفظ بعد')}: ${add.map(k => `<em class="ad">+ ${h(usPermFull(k))}</em>`).join('')}${rem.map(k => `<em class="rm">− ${h(usPermFull(k))}</em>`).join('')}</span>` : ''}</div>
+      ${ln(LBL('Sees', 'يرى'), has('v'), a => T(a.k.slice(2)))}${ln(LBL('Enters / edits', 'يُدخل ويعدّل'), [...has('e'), ...has('x')], a => desc(a.k).split(' – ')[0] + (a.g === 'x' ? ` (${LBL(...PERM_SHORT[a.k])})` : ''))}${ln(LBL('Imports Excel', 'يستورد Excel'), has('i'))}${ln(LBL('Manages records', 'يدير السجلات'), has('r'))}${ln(LBL('Data centre & setup', 'مركز البيانات والإعداد'), has('a'))}${ln(LBL('Portal', 'البوابة'), has('p'))}`; };
   const draw = () => {
-    const self = r._id === S.user.id;
+    const self = r._id === S.user.id, role = mgr() ? 'admin' : roleOf([...P]);
     box.innerHTML = `<div class="ueh"><div><h3>${isNew ? T('user_add') : h(r.name)}</h3><span class="tiny muted">${isNew ? (first ? T('u_first') : LBL('Fill the name and the PIN, choose the permissions, then Save.', 'أدخل الاسم والرمز، اختر الصلاحيات، ثم احفظ.')) : `${h(r.title || '')}${u._by ? ` · ${T('created_by')}: ${h(u._by)}` : ''}`}</span></div>
-        <button class="btn ${mgr() ? 'umgr on' : 'umgr'}" data-pm${TIP.a(LBL('Portal manager', 'مدير البوابة'), LBL('One click gives this person the full management of this portal: every page, every permission, record management of every page, users & permissions and the activity log. Click again to take it back (the other permissions stay).', 'ضغطة واحدة تعطي هذا الشخص الإدارة الكاملة لهذه البوابة: كل الصفحات، كل الصلاحيات، إدارة السجلات في كل الصفحات، المستخدمون والصلاحيات وسجل النشاط. اضغط مرة أخرى لسحبها (تبقى باقي الصلاحيات).'), { warn: LBL('At least one active portal manager must remain.', 'يجب أن يبقى مدير بوابة نشط واحد على الأقل.') })}>${ic('key')}${LBL('Portal manager', 'مدير البوابة')}${mgr() ? ' ✓' : ''}</button></div>
+        <button class="btn ${mgr() ? 'umgr on' : 'umgr'}" data-pm ${pman ? 'hidden' : ''}${TIP.a(LBL('Portal manager', 'مدير البوابة'), LBL('One click gives this person the full management of this portal in this project: every permission, users & permissions, the activity log. Click again to take it back (the other permissions stay).', 'ضغطة واحدة تعطي هذا الشخص الإدارة الكاملة لهذه البوابة في هذا المشروع: كل الصلاحيات، المستخدمون والصلاحيات، سجل النشاط. اضغط مرة أخرى لسحبها (تبقى باقي الصلاحيات).'), { warn: LBL('At least one active portal manager must remain.', 'يجب أن يبقى مدير بوابة نشط واحد على الأقل.') })}>${ic('key')}${LBL('Portal manager', 'مدير البوابة')}${mgr() ? ' ✓' : ''}</button></div>
       <div class="ueb">
+        <div class="pmstep"><i>1</i>${LBL('User and activation', 'المستخدم والتفعيل')}</div>
         ${pu ? `${PU.idBlock(r, 'dc')}<div class="uef pu-act"><input type="hidden" data-k="name" value="${h(pu.name)}"><input type="hidden" data-k="title" value="${h(pu.title || '')}"><input type="hidden" data-k="contact" value="${h(pu.email || '')}"><label class="f">${LBL('Activation in this portal', 'التفعيل في هذه البوابة')}<select class="in" data-k="active" ${pman ? 'disabled' : ''}><option value="1" ${r.active !== false ? 'selected' : ''}>${LBL('Active', 'مفعّل')}</option><option value="0" ${r.active === false ? 'selected' : ''}>${LBL('Not active', 'غير مفعّل')}</option></select></label></div>` : `<div class="uef"><label class="f"><span>${T('u_name')} <span class="req">*</span></span><input class="in" data-k="name" value="${h(r.name)}" placeholder="${h(LBL('e.g. Eng. Ahmed Ali', 'مثال: م. أحمد علي'))}"></label>
           <label class="f">${T('u_title')}<input class="in" data-k="title" value="${h(r.title || '')}" placeholder="${h(LBL('e.g. Site Engineer – Phase 03', 'مثال: مهندس موقع – المرحلة 03'))}"></label>
           <label class="f">${T('u_contact')}<input class="in" data-k="contact" value="${h(r.contact || '')}"></label>
@@ -8515,21 +8655,33 @@ function usEditor(box, u, st) {
           <label class="f"><span>${isNew ? `${T('pin')} <span class="req">*</span>` : LBL('New PIN', 'رمز جديد')}</span><input class="in mono" data-k="pin" autocomplete="off" placeholder="${h(isNew ? LBL('4 characters or more', '4 خانات أو أكثر') : T('u_keep'))}"></label>
           ${pu ? '' : `<button class="btn sm" data-gen title="${h(LBL('Suggest a 4-digit PIN', 'اقتراح رمز من 4 أرقام'))}">${ic('sync')}${LBL('Suggest', 'اقتراح')}</button>`}</div>
         ${pman ? `<div class="notice warn" style="margin:0">${ic('key')}<div>${LBL('Platform manager: every permission of every portal and project, automatically – nothing to set here.', 'مدير المنصة: كل صلاحيات كل البوابات والمشاريع تلقائياً – لا شيء يُحدد هنا.')}</div></div>` : ''}
-        <div class="uebar" ${pman ? 'hidden' : ''}><label class="f ueT">${T('u_template')}<select class="in" data-k="role">${Object.keys(ROLE_PERMS).map(k => `<option value="${k}" ${r.role === k ? 'selected' : ''}>${T('r_' + k)}</option>`).join('')}</select></label>
-          <button class="btn sm" data-all>${ic('ok')}${LBL('Grant all', 'منح الكل')}</button><button class="btn sm" data-none>${ic('x')}${LBL('Remove all', 'سحب الكل')}</button><span class="tiny muted" data-pc>${fmtN(P.size)} / ${fmtN(ALL_PERMS.length)}</span></div>
-        <div class="uep" ${pman ? 'hidden' : ''}>${PERM_GROUPS().map(([g, gl, gi]) => { const ks = PERM_AREAS.filter(p => p.g === g); const n = ks.filter(p => P.has(p.k)).length;
-          return `<div class="upg"><div class="upgh">${ic(gi)}<b>${gl}</b><em>${n} / ${ks.length}</em><button class="lnk" data-ga="${g}">${n === ks.length ? LBL('none', 'لا شيء') : LBL('all', 'الكل')}</button></div><div class="upgb">${ks.map(p => `<label class="upc ${P.has(p.k) ? 'on' : ''} ${p.k === 'users' ? 'pm' : ''}"${TIP.a(LBL(...PERM_SHORT[p.k]), desc(p.k))}><input type="checkbox" data-p="${p.k}" ${P.has(p.k) ? 'checked' : ''} ${mgr() && p.k !== 'users' ? 'disabled' : ''}>${LBL(...PERM_SHORT[p.k])}</label>`).join('')}</div></div>`; }).join('')}
+        <div ${pman ? 'hidden' : ''}><div class="pmstep"><i>2</i>${LBL('Starting point', 'نقطة البداية')}<span class="tiny muted">${LBL('fills the boxes only – nothing is saved until Save', 'تملأ الخانات فقط – لا يُحفظ شيء إلا بزر «حفظ»')}</span></div>
+        <div class="uebar"><label class="f ueT">${T('u_template')}<select class="in" data-k="role" ${mgr() ? 'disabled' : ''}>${[...Object.keys(ROLE_PERMS), 'custom'].map(k => `<option value="${k}" ${role === k ? 'selected' : ''} ${k === 'custom' ? 'disabled' : ''} title="${h(T('r_' + k + '_d'))}">${T('r_' + k)}</option>`).join('')}</select></label>
+          <label class="f ueT">${LBL('Copy from a user', 'نسخ من مستخدم')}<select class="in" data-cpu ${mgr() || !others.length ? 'disabled' : ''}><option value="">—</option>${others.map(x => `<option value="${x._id}">${h(x.name)}${x.title ? ' – ' + h(x.title) : ''}</option>`).join('')}</select></label>
+          <button class="btn sm" data-all ${mgr() ? 'disabled' : ''}>${ic('ok')}${LBL('Grant all', 'منح الكل')}</button><button class="btn sm" data-none ${mgr() ? 'disabled' : ''}>${ic('x')}${LBL('Remove all', 'سحب الكل')}</button><span class="tiny muted" data-pc>${fmtN(P.size)} / ${fmtN(ALL_PERMS.length)}</span></div>
+        <div class="pmstep"><i>3</i>${LBL('Permissions', 'الصلاحيات')}<span class="tiny muted">${LBL('click a page or a column title to grant / remove the whole row or column', 'اضغط اسم الصفحة أو عنوان العمود لمنح / سحب الصف أو العمود كاملاً')}</span></div>
+        <div class="uep">
+          <div class="pmw"><table class="pmt"><thead><tr><th>${LBL('Data pages', 'صفحات البيانات')}</th>${PERM_COLS().map(([c, l, t]) => `<th><button class="lnk" data-col="${c}" ${mgr() ? 'disabled' : ''}${TIP.a(l, t)}>${l}</button></th>`).join('')}</tr></thead>
+            <tbody>${PERM_ROWS.map(R => `<tr class="${R.v && !P.has(R.v) ? 'off' : ''}"><th><button class="lnk pmrow" data-row="${R.pg}" ${mgr() ? 'disabled' : ''}>${ic(R.i0)}<span>${rowName(R)}</span></button></th><td>${cb(R.v)}</td><td>${cb(R.e)}</td><td>${cb(R.i)}</td><td>${cb(R.r)}</td><td class="pmxc">${(R.x || []).map(k => cb(k, LBL(...PERM_SHORT[k]))).join('')}</td></tr>`).join('')}</tbody></table></div>
+          ${[['a', 'gear', LBL('Data centre & setup', 'مركز البيانات والإعداد'), PAGE_PERMS], ['p', 'key', LBL('Portal management', 'إدارة البوابة'), ['ulog', 'upres']]].map(([g, gi, gl, ks]) => { const n = ks.filter(k => P.has(k)).length;
+            return `<div class="upg"><div class="upgh">${ic(gi)}<b>${gl}</b><em>${n} / ${ks.length}</em><button class="lnk" data-ga="${g}" ${mgr() ? 'disabled' : ''}>${n === ks.length ? LBL('none', 'لا شيء') : LBL('all', 'الكل')}</button></div><div class="upgb">${ks.map(k => `<label class="upc ${P.has(k) ? 'on' : ''}"${TIP.a(LBL(...PERM_SHORT[k]), desc(k))}><input type="checkbox" data-p="${k}" ${P.has(k) ? 'checked' : ''} ${mgr() ? 'disabled' : ''}>${LBL(...PERM_SHORT[k])}</label>`).join('')}</div></div>`; }).join('')}
           ${mgr() ? `<div class="notice warn" style="margin:0">${ic('key')}<div>${LBL('Portal manager: holds every permission (the boxes are locked). Click “Portal manager” to take it back.', 'مدير البوابة: يملك كل الصلاحيات (الخانات مقفلة). اضغط «مدير البوابة» لسحبها.')}</div></div>` : ''}
-          <div class="tiny muted">${T('u_view_all')}</div></div></div>
+          <div class="pms">${summary()}</div>
+          <div class="tiny muted">${LBL('The Dashboard shows for everyone. A page without “View” is hidden from the menu of this user and cannot be opened.', 'لوحة المعلومات تظهر للجميع. الصفحة بدون «عرض» تختفي من قائمة هذا المستخدم ولا تُفتح.')}</div></div></div></div>
       <div class="uef2">${!isNew && !self && !pu ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}<span class="sp"></span>${isNew && usersLive().length ? `<button class="btn" data-cx>${T('cancel')}</button>` : ''}${pman ? '' : `<button class="btn pri" data-sv>${ic('ok')}${r._pend ? LBL('Activate and save', 'تفعيل وحفظ') : T('save')}</button>`}</div>`;
-    const keep = () => box.querySelectorAll('[data-k]').forEach(i => { if (i.closest('[hidden]')) return; if (i.dataset.k !== 'pin') r[i.dataset.k] = i.dataset.k === 'active' ? i.value === '1' : i.value; else r._pin = i.value; });
-    const setP = arr => { keep(); P.clear(); arr.forEach(x => P.add(x)); draw(); const pi = box.querySelector('[data-k=pin]'); if (pi && r._pin) pi.value = r._pin; };
+    const keep = () => box.querySelectorAll('[data-k]').forEach(i => { if (i.closest('[hidden]') || i.dataset.k === 'role') return; if (i.dataset.k !== 'pin') r[i.dataset.k] = i.dataset.k === 'active' ? i.value === '1' : i.value; else r._pin = i.value; });
+    const redraw = () => { const sc = box.querySelector('.ueb'), y = sc ? sc.scrollTop : 0; keep(); draw(); const pi = box.querySelector('[data-k=pin]'); if (pi && r._pin) pi.value = r._pin; const s2 = box.querySelector('.ueb'); if (s2) s2.scrollTop = y; };
+    const setP = arr => { P.clear(); arr.filter(k => ALL_PERMS.includes(k)).forEach(x => P.add(x)); redraw(); };
+    const many = (ks, on) => { ks.forEach(k => toggle(k, on)); redraw(); };
     box.querySelector('[data-pm]').onclick = () => setP(mgr() ? ALL_PERMS.filter(k => k !== 'users' && P.has(k)) : ALL_PERMS);
-    box.querySelector('[data-all]').onclick = () => setP(ALL_PERMS.filter(k => k !== 'users' || P.has('users')));
-    box.querySelector('[data-none]').onclick = () => setP(mgr() ? ['users', ...ALL_PERMS.filter(k => k !== 'users')] : []);
-    box.querySelector('[data-k=role]').onchange = e => { r.role = e.target.value; setP([...ROLE_PERMS[e.target.value], ...[...P].filter(k => k === 'users' || RM_PERMS.includes(k))]); };
-    box.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { const ks = PERM_AREAS.filter(p => p.g === +b.dataset.ga).map(p => p.k).filter(k => k !== 'users'); const all = ks.every(k => P.has(k)); setP(all ? [...P].filter(k => !ks.includes(k)) : [...new Set([...P, ...ks])]); });
-    box.querySelectorAll('[data-p]').forEach(c => c.onchange = () => { if (c.dataset.p === 'users') return setP(c.checked ? ALL_PERMS : [...P].filter(k => k !== 'users')); c.checked ? P.add(c.dataset.p) : P.delete(c.dataset.p); c.closest('.upc').classList.toggle('on', c.checked); box.querySelector('[data-pc]').textContent = `${fmtN(P.size)} / ${fmtN(ALL_PERMS.length)}`; });
+    box.querySelector('[data-all]').onclick = () => setP(ALL_PERMS.filter(k => k !== 'users'));
+    box.querySelector('[data-none]').onclick = () => setP([]);
+    box.querySelector('[data-k=role]').onchange = e => setP([...ROLE_PERMS[e.target.value], ...[...P].filter(k => RM_PERMS.includes(k))]);
+    box.querySelector('[data-cpu]').onchange = e => { const o = others.find(x => x._id === e.target.value); if (o) setP(o._pu && o._pu.pman ? ALL_PERMS : PERMX.up(o.perms || [])); };
+    box.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { const ks = b.dataset.ga === 'a' ? PAGE_PERMS : ['ulog', 'upres']; many(ks, !ks.every(k => P.has(k))); });
+    box.querySelectorAll('[data-row]').forEach(b => b.onclick = () => { const ks = PERM_PAGEK(b.dataset.row); many(ks, !ks.every(k => P.has(k))); });
+    box.querySelectorAll('[data-col]').forEach(b => b.onclick = () => { const c = b.dataset.col, ks = PERM_ROWS.flatMap(R => c === 'x' ? (R.x || []) : [R[c]]).filter(Boolean); many(ks, !ks.every(k => P.has(k))); });
+    box.querySelectorAll('[data-p]').forEach(c => c.onchange = () => { toggle(c.dataset.p, c.checked); redraw(); });
     const gn = box.querySelector('[data-gen]'); if (gn) gn.onclick = () => { box.querySelector('[data-k=pin]').value = String(1000 + Math.floor(Math.random() * 9000)); };
     const ce = box.querySelector('[data-ce]'); if (ce) ce.onclick = () => { const b = box.querySelector('[data-cur]'); b.textContent = b.textContent === '••••' ? cur : '••••'; };
     const cx = box.querySelector('[data-cx]'); if (cx) cx.onclick = () => { st.sel = null; render(true); };
@@ -8541,32 +8693,32 @@ function usEditor(box, u, st) {
 async function usSave(box, r, P, isNew, u, st) {
   const g = k => (box.querySelector(`[data-k=${k}]`).value || '').trim();
   const name = g('name'), pin = g('pin'), active = g('active') === '1';
-  let perms = ALL_PERMS.filter(k => P.has(k)); if (perms.includes('users')) perms = [...ALL_PERMS];
+  let perms = [...ALL_PERMS.filter(k => P.has(k)), PV]; if (perms.includes('users')) perms = [...FULL_PERMS];
   const pu = r._pu || null, pm = PU.hasMgr();   // platform account (01-Dec-2026): identity and PIN come from the front screen; a platform manager keeps the portal managed
+  const ups = x => PERMX.up(x.perms || []);
   if (!pm && !usersLive().length && !perms.includes('users')) return toast(T('u_first_mgr'), 'bad');
   if (!name) return toast(T('name_req'), 'bad');
   if (!pu && usersLive().some(x => x._id !== r._id && !x.pu && x.name.trim().toLowerCase() === name.toLowerCase())) return toast(T('u_dup'), 'bad');
   if (!pu && (isNew || pin) && pin.length < 4) return toast(T('u_pin_rule'), 'bad');
   if (!pm && !(active && perms.includes('users')) && !usersActive().some(x => x._id !== r._id && isMgr(x))) return toast(T('u_need_mgr'), 'bad');
-  if (!pm && usersLive().length && !(active && perms.includes('admin')) && !usersActive().some(x => x._id !== r._id && (x.perms || []).includes('admin'))) return toast(T('u_need_admin'), 'bad');
-  if (!pm && !isNew && u.active !== false) { const lost = PAGE_PERMS.find(k => (u.perms || []).includes(k) && !(active && perms.includes(k)) && !usersActive().some(x => x._id !== r._id && (x.perms || []).includes(k))); if (lost) return toast(T('u_need_page').replace('{p}', LBL(...PERM_SHORT[lost])), 'bad'); }
+  if (!pm && !isNew && u.active !== false) { const lost = PAGE_PERMS.find(k => ups(u).includes(k) && !(active && perms.includes(k)) && !usersActive().some(x => x._id !== r._id && ups(x).includes(k))); if (lost) return toast(T('u_need_page').replace('{p}', LBL(...PERM_SHORT[lost])), 'bad'); }
   if (r._id === S.user.id && !active) return toast(T('u_self_off'), 'bad');
-  const was = isNew ? [] : (u.perms || []), add = perms.filter(k => !was.includes(k)), rem = was.filter(k => !perms.includes(k));
-  const o = Object.assign(r, { name, title: g('title'), contact: g('contact'), role: g('role'), perms, active }); delete o._pin; const act = !!o._pend; delete o._pu; delete o._pend; if (pu) o.pu = pu._id;
+  const was = isNew ? [] : ups(u), add = perms.filter(k => k !== PV && !was.includes(k)), rem = was.filter(k => k !== PV && !perms.includes(k));
+  const o = Object.assign(r, { name, title: g('title'), contact: g('contact'), role: perms.includes('users') ? 'admin' : roleOf(perms), perms, active }); delete o._pin; const act = !!o._pend; delete o._pu; delete o._pend; if (pu) o.pu = pu._id;
   if (pin && !pu) { o.pinHash = await pinHash(o._id, pin); PINV.set(S.db, o._id, pin); o.pinSetAt = nowISO(); }
   const firstUser = !usersLive().length;
   stamp(o); S.db.users = S.db.users || [];
   const i = S.db.users.findIndex(x => x._id === o._id); if (i >= 0) S.db.users[i] = o; else S.db.users.push(o);
-  touch(act ? 'user activated' : isNew ? 'user added' : 'user edited', `${name}${isNew ? ' · ' + (perms.join('+') || 'view') : [add.length ? ' · +' + add.join('+') : '', rem.length ? ' · −' + rem.join('−') : ''].join('')}${active ? '' : ' · inactive'}${pin && !isNew ? ' · PIN reset' : ''}`);
+  touch(act ? 'user activated' : isNew ? 'user added' : 'user edited', `${name}${isNew ? ' · ' + (perms.filter(k => k !== PV).join('+') || 'view') : [add.length ? ' · +' + add.join('+') : '', rem.length ? ' · −' + rem.join('−') : ''].join('')}${active ? '' : ' · inactive'}${pin && !isNew ? ' · PIN reset' : ''}`);
   if (o._id === S.user.id) Object.assign(S.user, { name, title: o.title, perms, role: o.role });
   if (firstUser && !S.user.id) Object.assign(S.user, { id: o._id, name, title: o.title, perms, role: o.role });
   st.sel = o._id; toast(T('saved'), 'ok');
   if (!canUsers()) { toast(T('u_lost_mgr'), 'warn'); go('home'); } else render(true);
 }
 async function usDelete(r, st) {
+  const ups = x => PERMX.up(x.perms || []);
   if (isMgr(r) && !usersActive().some(x => x._id !== r._id && isMgr(x))) return toast(T('u_need_mgr'), 'bad');
-  if ((r.perms || []).includes('admin') && !usersActive().some(x => x._id !== r._id && (x.perms || []).includes('admin'))) return toast(T('u_need_admin'), 'bad');
-  { const lost = r.active !== false && PAGE_PERMS.find(k => (r.perms || []).includes(k) && !usersActive().some(x => x._id !== r._id && (x.perms || []).includes(k))); if (lost) return toast(T('u_need_page').replace('{p}', LBL(...PERM_SHORT[lost])), 'bad'); }
+  { const lost = r.active !== false && PAGE_PERMS.find(k => ups(r).includes(k) && !usersActive().some(x => x._id !== r._id && ups(x).includes(k))); if (lost) return toast(T('u_need_page').replace('{p}', LBL(...PERM_SHORT[lost])), 'bad'); }
   if (!(await confirmBox(`${T('u_del_q')}<br><b>${h(r.name)}</b><br><span class="small muted">${T('u_del_hint')}</span>`, T('del'), true))) return;
   const i = S.db.users.findIndex(x => x._id === r._id); S.db.users[i] = stamp({ _id: r._id, _del: true }); touch('user deleted', r.name); st.sel = null; render(true);
 }
@@ -8663,7 +8815,7 @@ const AL = {
   }
 };
 PAGES.actlog = v => {
-  if (!canUsers()) { S.page = 'home'; return PAGES.home(v); }
+  if (!canUsers() && !hasPerm('ulog')) { S.page = 'home'; return PAGES.home(v); }
   const st = S.ui.al = Object.assign({ q: '', who: [], pg: [], kind: [], per: 'd7', view: 'ch', lim: 150 }, S.ui.al || {}); if (!Array.isArray(st.kind)) st.kind = [];
   const ALL = AL.all(), from = AL.from(st.per), inPer = a => !from || (a.at || '') >= from;
   const pass = (a, skip) => inPer(a) && (skip === 'who' || !st.who.length || st.who.includes(a.by || '—')) && (skip === 'pg' || !st.pg.length || st.pg.includes(a.p || '—')) && (skip === 'kind' || !st.kind.length || st.kind.includes(a.k)) && (!st.q || `${a.action} ${AL_ACTL(a)} ${a.detail} ${a.by}`.toLowerCase().includes(st.q.toLowerCase()));
@@ -9000,6 +9152,7 @@ const IMP = (() => {
   const STB = { new: ['ok', 'imp_new'], upd: ['info', 'imp_upd'], same: ['', 'imp_same'], err: ['bad', 'imp_err'], skip: ['warn', 'imp_skip'] };
   function open(kind, ref, opts = {}) {
     const title = kind === 'progress' ? T('progress') : kind === 'list' ? LBL(LIST_DEF[ref].en, LIST_DEF[ref].ar) : T(ref === 'targets' ? 'drawings' : ref) + (ref === 'targets' ? ' — ' + T('summary') : '');
+    if (kind !== 'list' && !canImp(kind === 'progress' ? 'progress' : ref === 'targets' ? 'drawings' : ref)) { toast(T('readonly'), 'bad'); return; }   // decision 165: Excel import is a permission of its own
     if (kind === 'progress' && !activeCutoff()) { toast(T('no_open_cutoff'), 'bad'); return; }
     let book = null, fileName = '', res = null;
     const hasMode = kind !== 'progress';
@@ -9275,7 +9428,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
     const tSs = table([{ h: LBL('Person', 'الشخص'), v: s => `<b>${esc(s.who)}</b>` }, { h: LBL('Portal', 'البوابة'), v: s => s.portal === 'rp' ? LBL('Reports', 'التقارير') : LBL('Data collection', 'جمع البيانات') }, { h: LBL('Signed in', 'الدخول'), cls: 'nw', v: s => esc(TS(s.start, 16)) }, { h: LBL('Out / last activity', 'الخروج / آخر نشاط'), cls: 'nw', v: s => esc(alHM(s.end)) }, { h: LBL('Duration', 'المدة'), cls: 'nw', v: s => esc(alDur(s.min)) }, { h: LBL('Changes', 'التعديلات'), n: 1, v: s => fmtN(s.ch.length) }, { h: LBL('Pages worked on', 'الصفحات'), cls: 'w', v: s => esc([...s.pg].filter(Boolean).map(alPgName).join(' · ')) }], L.SS.slice(0, 300));
     return doc(T('actlog'), sub, K + (L.view === 'ss' ? sec(LBL('Sessions', 'الجلسات'), tSs, L.SS.length) + sec(LBL('Changes', 'التعديلات'), tCh, L.CH.length) : sec(LBL('Changes', 'التعديلات'), tCh, L.CH.length) + sec(LBL('Sessions', 'الجلسات'), tSs, L.SS.length)), 'landscape'); };
   R.users = () => { const us = usersLive().sort((a, b) => a.name.localeCompare(b.name));
-    return doc(T('users'), LBL('Permissions of every user', 'صلاحيات كل مستخدم'), table([{ h: T('u_name'), v: u => `<b>${esc(u.name)}</b><br><span class="note">${esc(u.title || '')}</span>` }, { h: T('status'), v: u => u.active === false ? esc(T('u_inactive')) : esc(T('u_active')) }, ...PERM_GROUPS().map(([g, gl]) => ({ h: esc(gl), cls: 'w', v: u => esc(PERM_AREAS.filter(p => p.g === g && (u.perms || []).includes(p.k)).map(p => LBL(...PERM_SHORT[p.k])).join(' · ')) }))], us), 'landscape'); };
+    return doc(T('users'), LBL('Permissions of every user', 'صلاحيات كل مستخدم'), table([{ h: T('u_name'), v: u => `<b>${esc(u.name)}</b><br><span class="note">${esc(u.title || '')}</span>` }, { h: T('status'), v: u => u.active === false ? esc(T('u_inactive')) : esc(T('u_active')) }, ...PERM_GROUPS().map(([g, gl]) => ({ h: esc(gl), cls: 'w', v: u => esc(PERM_AREAS.filter(p => p.g === g && PERMX.up(u.perms || []).includes(p.k)).map(p => LBL(...PERM_SHORT[p.k])).join(' · ')) }))], us), 'landscape'); };
   R.database = R.sources;
   R.nods = (d = 'inv') => {   // <page> › Notices of delay: action required + the notices register (invoices / document control / drawings)
     const K = NOD.D[d], A = NOD.alerts(d), L = NOD.all(d).slice().sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.seq || 0) - (b.seq || 0));
@@ -9334,7 +9487,7 @@ const DREP = {
   LAD: [2, 3, 7, 14],
   tr: (A, v) => { const x = A.find(a => a[0] === v); return x ? LBL(x[0], x[1]) : (v || ''); },
   can: () => can('drep') || hasPerm('users'),
-  canDel: r => hasPerm('users') || (DREP.can() && r && r.cby === (S.user || {}).name),
+  canDel: r => hasPerm('users') || hasPerm('rm_drep') || (DREP.can() && r && r.cby === (S.user || {}).name),
   col: () => (S.db.dreps = S.db.dreps || []),
   list: () => live(DREP.col()).sort((a, b) => b.date.localeCompare(a.date) || N(b.no) - N(a.no)),
   ref: r => { const p = S.db.project; return `${[p.number, p.code].filter(Boolean).join('-')}-DR-${String(N(r.no)).padStart(3, '0')}`; },
@@ -10285,7 +10438,7 @@ const DRX = {
   // the Excel button of the report: report data (read-only export) · update template · import (editors)
   menu(btn, w) {
     const L = LBL, old = document.querySelector('.drxm'); if (old) { old.remove(); if (old._b === btn) return; }
-    const m = document.createElement('div'); m.className = 'drxm'; m._b = btn; const ed = DREP.can();
+    const m = document.createElement('div'); m.className = 'drxm'; m._b = btn; const ed = DREP.can() && canImp('drep');   // decision 165: import = its own permission
     m.innerHTML = `<button data-k="rep">${ic('dl')}<span><b>${L('Report data', 'بيانات التقرير')}</b><em>${L('The report as tables (read-only)', 'التقرير كجداول (للاطلاع)')}</em></span></button>
       <button data-k="tpl">${ic('file')}<span><b>${L('Update template', 'نموذج التحديث')}</b><em>${L('Fill in Excel and import back', 'املأه في Excel ثم استورده')}</em></span></button>
       ${ed ? `<button data-k="imp">${ic('up')}<span><b>${L('Import from Excel', 'استيراد من Excel')}</b><em>${L('Preview the changes before applying', 'معاينة التغييرات قبل التطبيق')}</em></span></button>` : ''}`;
@@ -10558,7 +10711,7 @@ const PU = {
   },
   user(db, g, u) {   // S.user of an account in one project / portal
     const s = PU.state(db, g, u); if (s.st !== 'ok') return null; const r = s.rec, base = { pu: u._id, name: u.name, title: u.title || '', email: u.email || '' };
-    if (s.mgr) return g === 'rp' ? { ...base, id: r ? r._id : u._id, role: 'viewer', perms: [...RP_ALL], pv: 8, pman: 1 } : { ...base, id: r ? r._id : u._id, role: 'admin', perms: [...ALL_PERMS], pman: 1 };
+    if (s.mgr) return g === 'rp' ? { ...base, id: r ? r._id : u._id, role: 'viewer', perms: [...RP_ALL], pv: 8, pman: 1 } : { ...base, id: r ? r._id : u._id, role: 'admin', perms: [...FULL_PERMS], pman: 1 };
     return g === 'rp' ? { ...base, id: r._id, role: 'viewer', perms: (r.perms || []).slice(), pv: r.pv || 0 } : { ...base, id: r._id, role: r.role || 'viewer', perms: (r.perms || []).slice() };
   },
   pinOf(u) { if (!u) return ''; for (const x of PU.projs) { const v = PINV.dec(u, x.db); if (v) return v; } return ''; },
@@ -17712,7 +17865,7 @@ const AIA = {
   placed: c => AIA.DRAWN.has(c.e) && AIA.zOk(c) && AIA.lvOk(c),
   wide: c => AIA.WIDE.has(c.e) && (!c.z || c.z === 'ALL' || !c.lv) && !AIA.SITEEL.has(c.e),   // drawn building-wide or project-wide (counted inside "placed")
   pct: (x, d = 1) => !isNum(x) ? '—' : x >= 0.9999 ? '100%' : `${(Math.floor(x * 100 * 10 ** d) / 10 ** d).toFixed(d)}%`,   // 100 % only at 0.9999 (Unified prompt 3.2)
-  can: () => hasPerm('ai') || hasPerm('database') || hasPerm('users'),
+  can: () => hasPerm('ai') || hasPerm('m4d') || hasPerm('database') || hasPerm('users'),
   P: () => S.db.project || {},
   docs: k => live(S.db.pdocs || []).filter(x => (x.kind || 'other') === k),
   st: x => (x = x.filter(r => !r.res), x.some(r => r.st === 'bad')) ? 'bad' : x.some(r => r.st === 'warn') ? 'warn' : 'ok',
@@ -18041,7 +18194,7 @@ const M4B = {
     [/raft|foundation|footing|pile cap|plain concrete|blinding|\bPCC\b|ground beam|tie beam/i, 'raft'], [/slab|deck|beam|stair/i, 'slab']],
   WORK: [[/column/i, 'cols'], [/slab/i, 'slab'], [/foundation|raft|footing/i, 'raft'], [/excavat/i, 'exc'], [/block|mason|brick/i, 'walls'], [/water ?proof/i, 'wp'], [/post[- ]?tension|\bPT\b/i, 'pt'], [/handover|closeout/i, 'ho'], [/mobili/i, 'mob'], [/milestone/i, 'ms']],
   ELS: ['exc', 'raft', 'wp', 'cols', 'slab', 'pt', 'walls', 'plas', 'paint', 'floor', 'ceil', 'fac', 'mep', ...[...new Set(O4D.CAT.map(x => x[0]))].filter(e => !['plas', 'paint', 'floor', 'ceil', 'mep'].includes(e)), 'crane', 'jump', 'dism', 'mob', 'ho', 'dwg', 'proc', 'ms', 'misc'],   // decision 162: + every element of the catalogue O4D.CAT   // decision 156: finishes / façade / MEP
-  can: () => hasPerm('database') || hasPerm('users'),
+  can: () => hasPerm('m4d') || hasPerm('users'),   // decision 165: “4D model” permission
   sch: () => S.db.schedule || S.db.baseline || null,
   /* level of a code value / WBS / name: B1 … GF · L01 … RF · RAFT · EXC (the level keys of the engine) */
   lv(t) { if (t == null) return null; const u = String(t).toUpperCase(); if (!u.trim()) return null;
@@ -18318,7 +18471,7 @@ function m4bStep3(el, D, ed, C) {
         <td>${D.acts[a.id] && ed ? `<button class="lnk" data-un title="${L('Back to the automatic rule', 'العودة للربط التلقائي')}">↺</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">${ui.f === 'unm' ? L('Every activity is placed ✓', 'كل الأنشطة مربوطة ✓') : '—'}</td></tr>`}</tbody></table></div>
       <datalist id="m4b-lvs">${['RAFT', ...(D.levels.basement || []), 'GF', ...Array.from({ length: Math.max(1, ...Object.values(D.buildings).map(b => b.floors || 1)) }, (_, i) => 'L' + String(i + 1).padStart(2, '0')), 'RF'].map(x => `<option value="${x}">`).join('')}</datalist></div></div>
     <div class="aibt" style="margin-top:10px"><button class="btn" data-prev>← ${L('Layout', 'المخطط العام')}</button><span class="sp"></span>
-      ${appr ? `<button class="btn pri" data-ok>${ic('check')}${L('Approve – use this model on the report pages', 'اعتماد – استخدام الموديل في صفحات التقرير')}</button>` : `<span class="tiny muted">${L('Approval needs the “Database & links” permission.', 'الاعتماد يحتاج صلاحية «قاعدة البيانات والروابط».')}</span>`}</div>`;
+      ${appr ? `<button class="btn pri" data-ok>${ic('check')}${L('Approve – use this model on the report pages', 'اعتماد – استخدام الموديل في صفحات التقرير')}</button>` : `<span class="tiny muted">${L('Approval needs the “4D model” permission.', 'الاعتماد يحتاج صلاحية «موديل 4D».')}</span>`}</div>`;
   el.querySelector('[data-flt]').onchange = e => { ui.f = e.target.value; render(true); };
   const qi = el.querySelector('[data-q]'); qi.onchange = () => { ui.q = qi.value; render(true); };
   el.querySelectorAll('[data-a] [data-k]').forEach(i => i.onchange = () => { const tr = i.closest('[data-a]'), id = tr.dataset.a, g = k => tr.querySelector(`[data-k="${k}"]`).value;
@@ -18510,7 +18663,7 @@ Object.assign(AIA, {
     return R; },
   /* ---------- the model changed by the user (link / ignore / Claude fixes): one stamped write, undo kept until the page is closed ---------- */
   _undo: null,
-  apply(fx, log) { const M0 = M4(); if (!M0 || !M4B.can()) return toast(LBL('Changing the model needs the “Database & links” permission.', 'تعديل الموديل يحتاج صلاحية «قاعدة البيانات والروابط».'), 'bad');
+  apply(fx, log) { const M0 = M4(); if (!M0 || !M4B.can()) return toast(LBL('Changing the model needs the “4D model” permission.', 'تعديل الموديل يحتاج صلاحية «موديل 4D».'), 'bad');
     const M = AIA.patch(M0, fx); AIA._undo = clone(M0); delete AIA._undo._at; const old = M0._at; M.editedAt = todayISO(); M.editedBy = (S.user || {}).name || ''; S.db.model4d = stamp(M);
     const D = S.db.m4draft; if (D && !D.removed && D.edit && D.base === old && !D._dirty) { D.acts = clone(M.acts || {}); D.cls = clone(M.cls || []); D.base = S.db.model4d._at; S.db.m4draft = stamp(D); }
     AIA._cv = null; touch(log, `${fmtN(Object.keys(fx.acts || {}).length)} acts · ${fmtN((fx.cls || []).length)} rules`); render(true); },

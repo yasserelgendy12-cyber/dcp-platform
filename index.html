@@ -18815,6 +18815,201 @@ const PWA = {
 };
 PWA.init();
 
+/* ---------- Undo / Redo on every page of the Data Collection portal (12-Dec-2026) ----------
+   One mechanism for all pages, no page code changed: every change of the database already ends in touch(action, detail);
+   UNDO.mark() runs right after it and compares the database with the copy taken after the previous change, so each
+   saved change becomes one step: the records it added / changed / deleted (per _id), the progress entries (per cut-off and
+   activity) and the other parts of the database (project setup, lists, …) – before and after.
+   Undo writes the "before" back, redo the "after", one step or several (the list beside each button). Written records are
+   stamped now, so the shared copy (OneDrive / folder merge, newest stamp wins) takes the undo too; a record added by the
+   undone step is deleted (tombstone), progress fields are cleared field by field (per-field stamps).
+   A record that another user changed since the step is left as it is (reported). Each undo / redo is in the activity log.
+   Not part of a step: the P6 files (schedule, baseline, XER history) and the 4D model – a new import of one of them closes the
+   steps before it (they could no longer be undone safely); the activity log, presence and report visits.
+   Steps live in this window only (cleared at sign-out, project switch or reload), last 60 steps.
+   Keyboard: Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z; Cmd on Mac) outside text boxes – inside a text box the browser's own undo of the typing stays. */
+Object.assign(IC, { undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', redo: '<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>' });
+Object.assign(AL_ACT, { undo: ['Undo', 'تراجع'], redo: ['Redo', 'إعادة'] });
+const UNDO = {
+  MAX: 60, CAP: 40e6,
+  SKIP: ['audit', 'presence', 'rvisits', 'pinv', '_at', 'schema', 'updates', 'schedule', 'baseline', 'xhist', 'model4d'],   // updates: per activity below; the rest: not undone
+  HEAVY: ['schedule', 'baseline', 'xhist', 'model4d'],
+  st: { ref: null, key: '', base: null, u: [], r: [] },
+  on: () => !!(S.db && S.user && S.portal === 'dc'),
+  who: () => `${S.db.id}|${S.user.id || ''}|${S.user.name}|${S.user.role || ''}`,
+  same: () => UNDO.st.user === S.user && UNDO.st.key === UNDO.who(),   // the same sign-in (a new sign-in makes a new user object) and project
+  hsig(db) { return UNDO.HEAVY.map(k => { const o = db[k]; return o ? (o.importedAt || o._at || (Array.isArray(o) ? 'n' + o.length : 'x')) : ''; }).join('|'); },
+  snap(db) {
+    const k = {}; Object.keys(db).forEach(x => { if (!UNDO.SKIP.includes(x)) k[x] = JSON.stringify(db[x]); });
+    const u = {}; Object.keys(db.updates || {}).forEach(c => { u[c] = JSON.stringify(db.updates[c]); });
+    return { k, u, h: UNDO.hsig(db) };
+  },
+  reset() { const s = UNDO.st; s.u = []; s.r = []; s.ref = null; s.base = null; s.key = ''; s.user = null; UNDO.paint(); },
+  rebase() { const s = UNDO.st; s.ref = S.db; s.key = UNDO.who(); s.user = S.user; s.base = UNDO.snap(S.db); },
+  ensure() { // before the page shows: a new project / user / portal starts with no steps; a database copied in (sync) keeps them
+    if (!UNDO.on()) { if (UNDO.st.ref) UNDO.reset(); return; }
+    if (!UNDO.same()) { UNDO.reset(); UNDO.rebase(); } else if (UNDO.st.ref !== S.db) UNDO.rebase();
+  },
+  /* the difference between the copy after the previous change and now → list of changes {k | c+id | u+id, b: before, a: after} (JSON text, undefined = absent) */
+  diff(B, N) {
+    const ch = [], P = s => s === undefined ? undefined : JSON.parse(s);
+    const recs = (bs, ns, add) => { const bm = new Map(), nm = new Map(); (P(bs) || []).forEach(r => r && bm.set(r._id, JSON.stringify(r))); (P(ns) || []).forEach(r => r && nm.set(r._id, JSON.stringify(r)));
+      new Set([...bm.keys(), ...nm.keys()]).forEach(id => { if (bm.get(id) !== nm.get(id)) add(id, bm.get(id), nm.get(id)); }); };
+    new Set([...Object.keys(B.k), ...Object.keys(N.k)]).forEach(k => {
+      if (B.k[k] === N.k[k]) return;
+      const coll = COLLS.includes(k) && [B.k[k], N.k[k]].every(s => s === undefined || s[0] === '[') && [B.k[k], N.k[k]].every(s => s === undefined || (P(s) || []).every(r => r && r._id));
+      if (coll) recs(B.k[k], N.k[k], (id, b, a) => ch.push({ c: k, id, b, a })); else ch.push({ k, b: B.k[k], a: N.k[k] });
+    });
+    new Set([...Object.keys(B.u), ...Object.keys(N.u)]).forEach(c => {
+      if (B.u[c] === N.u[c]) return;
+      const bo = P(B.u[c]) || {}, no = P(N.u[c]) || {};
+      new Set([...Object.keys(bo), ...Object.keys(no)]).forEach(id => { const b = bo[id] === undefined ? undefined : JSON.stringify(bo[id]), a = no[id] === undefined ? undefined : JSON.stringify(no[id]); if (b !== a) ch.push({ u: c, id, b, a }); });
+    });
+    return ch;
+  },
+  mark(action, detail) { // runs after every touch()
+    if (UNDO.busy) return;
+    if (!UNDO.on()) { if (UNDO.st.ref) UNDO.reset(); return; }
+    const s = UNDO.st;
+    if (!UNDO.same()) { UNDO.reset(); UNDO.rebase(); return; }
+    if (s.ref !== S.db || !s.base) { UNDO.rebase(); return; }   // database object replaced (sign-in, copied from another project file)
+    const N = UNDO.snap(S.db);
+    if (N.h !== s.base.h) { s.u = []; s.r = []; s.base = N; UNDO.paint(); return; }   // a P6 file / 4D model was imported: the steps before it are closed
+    const ch = UNDO.diff(s.base, N); s.base = N;
+    if (!ch.length) return;   // prints, exports, sign-in … change nothing that can be undone
+    s.u.push({ t: nowISO(), pg: S.page, action: action || '', detail: detail || '', ch }); s.r = [];
+    if (s.u.length > UNDO.MAX) s.u.splice(0, s.u.length - UNDO.MAX);
+    let sz = 0; for (let i = s.u.length - 1; i >= 0; i--) { sz += s.u[i].ch.reduce((x, c) => x + (c.b || '').length + (c.a || '').length, 0); if (sz > UNDO.CAP && i < s.u.length - 1) { s.u.splice(0, i + 1); break; } }
+    UNDO.paint();
+  },
+  lbl: st => UNDO.label(st.action, st.detail, st.ch),   // in the language shown now
+  label(action, detail, ch) {
+    if (action) return AL_ACTL({ action }) + (detail ? ' · ' + detail : '');
+    const up = ch.filter(c => c.u);
+    if (up.length) { const f = new Set(); up.forEach(c => { const b = c.b ? JSON.parse(c.b) : {}, a = c.a ? JSON.parse(c.a) : {}; Object.keys({ ...b, ...a }).forEach(k => { if (k[0] !== '_' && JSON.stringify(b[k]) !== JSON.stringify(a[k])) f.add(k); }); });
+      return `${LBL('Progress update', 'تحديث التقدم')} · ${up[0].id}${up.length > 1 ? ` +${up.length - 1}` : ''}${f.size ? ` (${[...f].map(UNDO.fld).join(', ')})` : ''}`; }
+    return `${T(S.page)} · ${LBL('change', 'تعديل')}`;
+  },
+  fld: f => ({ ctr: LBL('Contractor %', 'نسبة المقاول'), cons: LBL('Consultant %', 'نسبة الاستشاري'), own: LBL('Owner %', 'نسبة المالك'), as: LBL('Actual start', 'البداية الفعلية'), af: LBL('Actual finish', 'النهاية الفعلية'), rd: LBL('Remaining duration', 'المدة المتبقية') }[f] || f),
+  /* the content of one item without its stamps (_at / _by / per-field _t): a step still applies after other steps re-stamped the same record;
+     a deleted record and an emptied progress entry read as absent */
+  norm(c, s) {
+    if (s === undefined) return c.k ? '' : c.c ? 'DEL' : '{}';
+    const o = JSON.parse(s); if (!o || typeof o !== 'object' || Array.isArray(o)) return s;
+    if (c.c && o._del) return 'DEL';
+    delete o._at; delete o._by; if (c.u) delete o._t; return JSON.stringify(o);
+  },
+  /* write one side of a step back ('b' = undo, 'a' = redo); returns the number of items left as they are because they changed since (another user) */
+  apply(step, side) {
+    const now = nowISO(), by = S.user ? `${S.user.name} (${userLabel()})` : '', other = side === 'b' ? 'a' : 'b', J = o => o === undefined ? undefined : JSON.stringify(o);
+    let skip = 0;
+    step.ch.forEach(c => {
+      const want = c[side] === undefined ? undefined : JSON.parse(c[side]);
+      if (c.k) {
+        if (UNDO.norm(c, J(S.db[c.k])) !== UNDO.norm(c, c[other])) { skip++; return; }
+        if (want === undefined) delete S.db[c.k]; else { if (want && typeof want === 'object' && !Array.isArray(want)) want._at = now; S.db[c.k] = want; }
+      } else if (c.c) {
+        const arr = S.db[c.c] = S.db[c.c] || [], i = arr.findIndex(r => r && r._id === c.id);
+        if (UNDO.norm(c, i < 0 ? undefined : J(arr[i])) !== UNDO.norm(c, c[other])) { skip++; return; }
+        const rec = want === undefined ? { _id: c.id, _del: true } : want; rec._at = now; rec._by = by;   // added by the step → deleted (a tombstone, so the shared copy deletes it too)
+        if (i < 0) arr.push(rec); else arr[i] = rec;
+      } else {
+        const U = S.db.updates = S.db.updates || {}, T_ = U[c.u] = U[c.u] || {}, cur = J(T_[c.id]);
+        if (UNDO.norm(c, cur) !== UNDO.norm(c, c[other])) { skip++; return; }
+        const o = cur === undefined ? {} : JSON.parse(cur), n = want === undefined ? {} : want, t = Object.assign({}, o._t || {}, n._t || {});
+        Object.keys({ ...o, ...n }).forEach(f => { if (f !== '_t' && f !== '_by' && JSON.stringify(o[f]) !== JSON.stringify(n[f])) t[f] = now; });   // per-field stamps: the shared copy takes each field (absent = cleared)
+        n._t = t; n._by = by; T_[c.id] = n;
+      }
+    });
+    return skip;
+  },
+  dirtyPage() { return !!(S.ui.hsDirty || S.ui.mpDirty || (S.ui.dr && S.ui.dr.dirty)); },
+  async run(dir, n) { // dir 'u' (undo) | 'r' (redo), n steps
+    const s = UNDO.st; UNDO.ensure(); const from = dir === 'u' ? s.u : s.r; n = Math.min(n || 1, from.length); if (!n) return;
+    if (UNDO.dirtyPage() && !(await confirmBox(LBL('This page has changes that are not saved yet. Continue? They will be discarded.', 'في هذه الصفحة تعديلات لم تُحفظ بعد. هل تريد المتابعة؟ سيتم تجاهلها.'), LBL('Continue', 'متابعة'), true))) return;
+    S.ui.hsDirty = false; S.ui.mpDirty = false; if (S.ui.dr) { S.ui.dr.w = null; S.ui.dr.dirty = false; }
+    UNDO.busy = true; let skip = 0; const done = [];
+    try {
+      for (let i = 0; i < n; i++) { const st = from.pop(); skip += UNDO.apply(st, dir === 'u' ? 'b' : 'a'); (dir === 'u' ? s.r : s.u).push(st); done.push(st); }
+      const l0 = S.lang; S.lang = 'en'; const lbl = done.map(UNDO.lbl); S.lang = l0; touch(dir === 'u' ? 'undo' : 'redo', lbl.length > 1 ? `${lbl.length} · ${lbl[lbl.length - 1]} … ${lbl[0]}` : lbl[0]);
+    } finally { UNDO.busy = false; }
+    s.ref = S.db; s.base = UNDO.snap(S.db);
+    render(true);
+    const what = dir === 'u' ? LBL('Undone', 'تم التراجع عن') : LBL('Redone', 'تمت إعادة');
+    toast(`${what}: ${done.length > 1 ? `${done.length} ${LBL('steps', 'خطوات')}` : UNDO.lbl(done[0])}`, 'ok');
+    if (skip) toast(LBL(`${skip} record(s) were changed by another user after this step and were left as they are`, `${skip} من السجلات عدّلها مستخدم آخر بعد هذه الخطوة وتُركت كما هي`), 'warn');
+  },
+  /* ---------- buttons in the top bar ---------- */
+  bar() {
+    return `<span class="urg" data-urg><button class="btn sm urb" data-ur="u" title="${LBL('Undo (Ctrl+Z)', 'تراجع (Ctrl+Z)')}">${ic('undo')}<span>${LBL('Undo', 'تراجع')}</span></button><button class="btn sm urm" data-urm="u" title="${LBL('Undo several steps', 'التراجع عن عدة خطوات')}">▾</button>`
+      + `<button class="btn sm urb" data-ur="r" title="${LBL('Redo (Ctrl+Y)', 'إعادة (Ctrl+Y)')}">${ic('redo')}<span>${LBL('Redo', 'إعادة')}</span></button><button class="btn sm urm" data-urm="r" title="${LBL('Redo several steps', 'إعادة عدة خطوات')}">▾</button></span>`;
+  },
+  paint() {
+    const g = document.querySelector('[data-urg]'); if (!g) return; const s = UNDO.st, on = UNDO.on();
+    const last = a => a.length ? UNDO.lbl(a[a.length - 1]) : '';
+    [['u', s.u], ['r', s.r]].forEach(([d, a]) => {
+      const b = g.querySelector(`[data-ur="${d}"]`), m = g.querySelector(`[data-urm="${d}"]`), n = on ? a.length : 0;
+      b.disabled = !n; m.disabled = !n;
+      b.title = (d === 'u' ? LBL('Undo (Ctrl+Z)', 'تراجع (Ctrl+Z)') : LBL('Redo (Ctrl+Y)', 'إعادة (Ctrl+Y)')) + (n ? '\n' + last(a) : '');
+    });
+  },
+  menu(btn, dir) {
+    document.querySelectorAll('.urpop').forEach(p => p.remove());
+    const s = UNDO.st, a = (dir === 'u' ? s.u : s.r).slice().reverse(); if (!a.length) return;
+    const p = document.createElement('div'); p.className = 'urpop';
+    const tm = t => { const d = new Date(t); return d.toLocaleTimeString(S.lang === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' }); };
+    p.innerHTML = `<div class="urh">${dir === 'u' ? LBL('Undo back to this step (the steps above it are undone too)', 'التراجع حتى هذه الخطوة (مع كل الخطوات التي فوقها)') : LBL('Redo up to this step (the steps above it are redone too)', 'الإعادة حتى هذه الخطوة (مع كل الخطوات التي فوقها)')}</div>`
+      + a.map((x, i) => `<button class="uri" data-uri="${i + 1}"><b>${i + 1}</b><span class="urt" dir="auto">${h(UNDO.lbl(x))}</span><span class="urp">${h(T(x.pg))} · ${tm(x.t)}</span></button>`).join('');
+    document.body.appendChild(p);
+    const r = btn.getBoundingClientRect(), w = Math.min(460, innerWidth - 16); p.style.width = w + 'px'; p.style.top = (r.bottom + 4) + 'px';
+    p.style.left = Math.max(8, Math.min(innerWidth - w - 8, S.lang === 'ar' ? r.left : r.right - w)) + 'px';
+    p.querySelectorAll('[data-uri]').forEach(b => { b.onmouseenter = () => p.querySelectorAll('[data-uri]').forEach(x => x.classList.toggle('hl', +x.dataset.uri <= +b.dataset.uri)); b.onclick = () => { p.remove(); UNDO.run(dir, +b.dataset.uri); }; });
+    const out = e => { if (!p.contains(e.target) && e.target !== btn) { p.remove(); document.removeEventListener('mousedown', out, true); } };
+    setTimeout(() => document.addEventListener('mousedown', out, true), 0);
+  },
+  wire() {
+    const g = document.querySelector('[data-urg]'); if (!g) return;
+    g.querySelectorAll('[data-ur]').forEach(b => b.onclick = () => UNDO.run(b.dataset.ur, 1));
+    g.querySelectorAll('[data-urm]').forEach(b => b.onclick = () => UNDO.menu(b, b.dataset.urm));
+    UNDO.paint();
+  },
+  key(e) {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || !UNDO.on() || document.getElementById('login')) return;
+    const k = e.key.toLowerCase(), dir = k === 'z' && !e.shiftKey ? 'u' : (k === 'y' && !e.shiftKey) || (k === 'z' && e.shiftKey) ? 'r' : ''; if (!dir) return;
+    const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;   // the browser's own undo of the typing
+    if (document.querySelector('.ov')) return;   // a dialog is open
+    e.preventDefault(); UNDO.run(dir, 1);
+  }
+};
+/* hooks: after every change (touch), around a merge with the shared copy (mergeDB – the steps follow the merged database), in the top bar (renderShell) */
+{
+  const touch0 = touch; touch = function () { const r = touch0.apply(this, arguments); try { UNDO.mark(arguments[0], arguments[1]); } catch (e) { console.error(e); } return r; };
+  const merge0 = mergeDB; mergeDB = function (A, B) { const own = !!A && A === S.db && UNDO.st.ref === A, M = merge0(A, B); if (own && M !== A) Promise.resolve().then(() => { if (S.db === M && UNDO.st.ref === A) { UNDO.st.ref = M; UNDO.st.base = UNDO.snap(M); } }); return M; };
+  const shell0 = renderShell; renderShell = function () { UNDO.ensure(); const r = shell0.apply(this, arguments); const pb = document.querySelector('#top [data-print]'); if (pb && UNDO.on()) { pb.insertAdjacentHTML('beforebegin', UNDO.bar()); UNDO.wire(); } return r; };
+  document.addEventListener('keydown', e => UNDO.key(e));
+}
+/* look (kept here, beside the code): one button group in the top bar, the steps list under it */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.urg{display:inline-flex;align-items:stretch;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:0 0 auto}
+.urg .btn{border:0;border-radius:0;box-shadow:none;margin:0;background:#fff}
+.urg .btn+.btn{border-inline-start:1px solid var(--line)}
+.urg .urb{gap:5px}.urg .urb svg{width:15px;height:15px}
+.urg .urm{padding:4px 6px;font-size:10px;color:var(--ink3)}
+.urg .btn:disabled{opacity:.42;cursor:default;background:#fff}
+.urg .btn:not(:disabled):hover{background:#EEF3FA}
+[dir=rtl] .urg .urb svg{transform:scaleX(-1)}
+@media (max-width:1800px){.urg .urb span{display:none}}
+@media (max-width:1500px){#top{gap:6px}#top [data-print]{font-size:0;gap:0;padding:4px 8px}}   /* narrow screens: the print button keeps its icon (name on hover), so the bar is no wider than before */
+.urpop{position:fixed;z-index:80;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(12,24,44,.18);padding:6px;max-height:60vh;overflow:auto}
+.urpop .urh{font-size:11px;color:var(--ink3);padding:4px 8px 6px}
+.urpop .uri{display:grid;grid-template-columns:22px 1fr;column-gap:8px;width:100%;text-align:start;border:0;background:none;padding:6px 8px;border-radius:7px;cursor:pointer;font:inherit}
+.urpop .uri b{grid-row:span 2;align-self:center;font-size:11px;color:#fff;background:var(--navy);border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+.urpop .uri .urt{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.urpop .uri .urp{font-size:11px;color:var(--ink3)}
+.urpop .uri.hl{background:#EEF3FA}
+@media print{.urg,.urpop{display:none!important}}
+</style>`);
+
 </script>
 </body>
 </html>

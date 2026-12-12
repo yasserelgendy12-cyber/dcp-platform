@@ -2733,6 +2733,13 @@ html[lang=en] .lgx{font-family:"Inter","IBM Plex Sans Arabic","Segoe UI",system-
 .lgx-cpc .cpi{width:28px;height:28px;border-radius:8px}.lgx-cpc .cpi svg{width:16px;height:16px}.lgx-cpc em{margin-inline-start:auto;font-style:normal;font-size:10.5px;color:var(--ink3)}
 .lgx-cob{background:#F4ECE0;color:#8A5A1F}
 
+/* decision 164: daily report – activities worked on the date (picker) + link of the P6 labour trades */
+.md.lg.drpk{width:min(1180px,100%)}.drpk-t{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.drpk-t .in{flex:1;min-width:240px}
+.drpk-f{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}.drpk-f button{border:0;background:#fff;padding:7px 11px;font:inherit;font-size:12px;cursor:pointer;color:var(--ink2,#4A5668);white-space:nowrap}
+.drpk-f button+button{border-inline-start:1px solid var(--line)}.drpk-f button.on{background:var(--navy);color:#fff}.drpk-h{margin:8px 0}.drpk-l{max-height:min(56vh,560px);overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.drpk-tb td{white-space:normal!important}.drpk-tb td.mono{white-space:nowrap!important;font-size:11.5px}.drpk-tb tr[data-id]{cursor:pointer}.drpk-tb tr.on td{background:#EEF5FF}.drpk-n{font-weight:600;color:var(--navy)}
+.drmp td{white-space:normal!important}.drmp select{width:100%}
+
 </style>
 </head>
 <body>
@@ -9307,6 +9314,12 @@ tfoot td{background:#E8EEF6;font-weight:700}
      - 5 Look-ahead of the next 2 / 3 / 7 / 14 days from the P6 update XER or from the site cycle of the Vertical Progress Layout (r.laSrc).
      - 7–10 site issues, materials, visitors, quality: numbered lines added on the page; 13 sign-off: small boxes, add / remove / rename.
      - any section can be hidden; the sections are renumbered.
+   Decision 164 (Yasser 12-Dec-2026, review of a KSQ user, applied to every project): the planned progress of the report date is removed (it does not match
+     the cut-off of the actual progress) – actual, planned at the cut-off and variance stay; activities without % (activity and group rows): per activity the
+     ongoing work of the date + the P6 planned start / finish; new reports list only the activities worked on the date (r.acts.mode 'day', r.acts.sel = IDs
+     chosen from the P6 schedule, "From previous" copies them), reports saved before keep 'all' (in progress at the cut-off); manpower: planned (labour
+     resources of the baseline XER on the date, trades linked by params.mpMap or by name) and actual by trade with the totals. Fix: a report without any
+     activity no longer fails (TypeError reading 'sort' – NOV).
    Approval = signatures on the printed copy (decision 03-Dec-2026). Exports: Print / PDF, Word (.doc), Excel; Excel update template + import (decision 155, drepx.js). Stored in db.dreps. */
 const DREP = {
   SECS: [['time', 'Time & progress', 'الزمن والإنجاز'], ['mp', 'Manpower & equipment', 'العمالة والمعدات'], ['hse', 'Health, safety & environment', 'الصحة والسلامة والبيئة'],
@@ -9332,14 +9345,14 @@ const DREP = {
   // a new report: carries the settings, the sign-off names and the open site issues of the previous report
   blank(date) {
     const prev = DREP.list().find(r => r.date < date);
-    const r = { _id: uid(), date, no: DREP.nextNo(), to: 'cons', wx: { c: '', max: '', min: '' }, hrs: '', iss: [], mats: [], vl: [], ql: [], rem: '', photos: [], sig: DREP.SIG0(), hide: [], acts: { ov: {}, del: [], add: [] }, col: [], laSrc: 'xer', laDays: 3, laMax: 40, prints: [], cby: S.user ? S.user.name : '', cat: nowISO() };
+    const r = { _id: uid(), date, no: DREP.nextNo(), to: 'cons', wx: { c: '', max: '', min: '' }, hrs: '', iss: [], mats: [], vl: [], ql: [], rem: '', photos: [], sig: DREP.SIG0(), hide: [], acts: { ov: {}, del: [], add: [], mode: 'day', sel: [] }, col: [], laSrc: 'xer', laDays: 3, laMax: 40, prints: [], cby: S.user ? S.user.name : '', cat: nowISO() };
     if (prev) { const q = DREP.norm(clone(prev)); Object.assign(r, { to: q.to || 'cons', hrs: q.hrs || '', sig: clone(q.sig || r.sig), hide: clone(q.hide || []), laSrc: q.laSrc, laDays: q.laDays, laMax: q.laMax || 40, phCols: q.phCols, iss: clone((q.iss || []).filter(i => i.st !== 'Closed')) }); }
     return r;
   },
   // a report saved before decision 148 (works list, free-text visitors / quality, look-ahead of 14 days) read in the new structure
   norm(r) {
     r.hide = [...new Set((r.hide || []).map(k => k === 'og' ? 'act' : k).filter(k => k === 'sum' || DREP.SECS.some(s => s[0] === k)))];
-    const A = r.acts = r.acts || {}; A.ov = A.ov || {}; A.del = A.del || []; A.add = A.add || []; r.col = r.col || [];
+    const A = r.acts = r.acts || {}; A.ov = A.ov || {}; A.del = A.del || []; A.add = A.add || []; A.mode = A.mode === 'day' ? 'day' : 'all'; A.sel = A.sel || []; r.col = r.col || [];   // decision 164: a report saved before keeps 'all' (every activity in progress at the cut-off)
     if (!Array.isArray(r.vl)) { r.vl = String(r.vis || '').split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => ({ nm: t, org: '', pur: '', tm: '' })); r.vis = ''; }
     if (!Array.isArray(r.ql)) { r.ql = String(r.qa || '').split(/\n+/).map(t => t.trim()).filter(Boolean).map(t => ({ t: 'Other', desc: t, loc: '', res: '' })); r.qa = ''; }
     if ((r.oth || '').trim()) { r.rem = [r.rem, r.oth].filter(x => (x || '').trim()).join('\n'); r.oth = ''; }
@@ -9348,6 +9361,26 @@ const DREP = {
   },
   // code value of an activity for a part (phase / building / level); 'All' / 'Multiple' says nothing
   cv: (a, k) => k && a.codes && a.codes[k] && !/^(all|multiple)\b/i.test(String(a.codes[k]).trim()) ? CODE.val(k, a.codes[k]) : '',
+  /* decision 164 (KSQ review 12-Dec-2026): planned manpower of the report date by trade = labour resources of the baseline XER (else the update), hours ÷ 8 spread on the
+     working time of the P6 calendar (WT, as the Resources page), linked to the trades of the Manpower & Equipment page by the link saved on the project (params.mpMap)
+     or by the same name (singular / plural, any case, or the only trade whose words are all in the P6 name). No labour resource in the XER = no Planned column. */
+  mpNorm: s => String(s || '').toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g, ' ').trim().split(/\s+/).filter(Boolean).map(w => w.length > 3 && /ies$/.test(w) ? w.slice(0, -3) + 'y' : w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w),
+  mpTrades: () => (S.db.lists.resources || []).filter(x => x.v && x.type !== 'Equipment'),
+  mpLink(crafts) {
+    const R = DREP.mpTrades().map(x => x.v), M = (S.db.params || {}).mpMap || {}, key = v => DREP.mpNorm(v).join(' '), byK = new Map(); R.forEach(v => { const k = key(v); if (!byK.has(k)) byK.set(k, v); });
+    const out = new Map(); crafts.forEach(c => { if (Object.prototype.hasOwnProperty.call(M, c)) return out.set(c, M[c] && R.includes(M[c]) ? M[c] : '');
+      let v = byK.get(key(c)); if (!v) { const cw = new Set(DREP.mpNorm(c)), sub = R.filter(x => { const t = DREP.mpNorm(x); return t.length && t.every(y => cw.has(y)); }); if (sub.length === 1) v = sub[0]; }
+      out.set(c, v || ''); }); return out; },
+  mpPlan(d) {
+    const ck = `${_dbVer}|${d}`; if (DREP._mp && DREP._mp.k === ck) return DREP._mp.v;
+    const B = S.db.baseline || S.db.schedule, R = (B && B.rsrc) || [], cr = new Map(), d0 = D.add(d, -1);
+    (B ? B.activities : []).forEach(a => (a.rr || []).forEach(([i, q]) => { const x = R[i]; if (!x || x.t !== 'L' || !a.ps || !a.pf || !(N(q) > 0)) return;
+      const sh = WT.frac(a, d, a.ps, a.pf, 'l') - WT.frac(a, d0, a.ps, a.pf, 'l'); if (sh > 0) cr.set(x.n, (cr.get(x.n) || 0) + N(q) / 8 * sh); }));
+    const crafts = [...new Set(R.filter(x => x.t === 'L').map(x => x.n))], lk = DREP.mpLink(crafts), by = new Map(), un = [];
+    crafts.forEach(c => { const v = cr.get(c) || 0, k = lk.get(c); if (k) by.set(k, (by.get(k) || 0) + v); else if (v > 0) un.push({ k: c, pl: v }); });
+    const o = { has: crafts.length > 0, bl: !!S.db.baseline, crafts, lk, by, un, tot: sum([...cr.values()], x => x) };
+    DREP._mp = { k: ck, v: o }; return o;
+  },
   // the data of the platform for the date of the report (cached until the database or the report settings change)
   data(r) {
     const key = [_dbVer, r.date, r.laDays, r.laSrc, S.lang, JSON.stringify(r.acts || {}), (S.db.manpower || []).length, (S.db.hse || []).length].join('|'); if (DREP._c && DREP._c.k === key) return DREP._c.v;
@@ -9380,23 +9413,24 @@ const DREP = {
     // progress: actual = the latest cut-off with progress recorded on the platform, on / before the report date (else the first one)
     const cuts = live(S.db.cutoffs).filter(c => c.date).sort((a, b) => a.date.localeCompare(b.date)), hasU = c => Object.keys(S.db.updates[c._id] || {}).length > 0;
     const cut = [...cuts].reverse().find(c => c.date <= d && hasU(c)) || [...cuts].reverse().find(c => c.date <= d) || cuts[0] || null, sch = SCH();
-    o.cut = cut; o.pl = null; o.plc = null; o.ac = null; o.items = []; o.actDel = []; o.la = []; o.laTo = D.add(d, N(r.laDays) || 3); o.laSrc = r.laSrc === 'cy' && laCyOk() ? 'cy' : 'xer';
+    o.cut = cut; o.plc = null; o.ac = null; o.items = []; o.actDel = []; o.la = []; o.laTo = D.add(d, N(r.laDays) || 3); o.laSrc = r.laSrc === 'cy' && laCyOk() ? 'cy' : 'xer';
     const kB = CODE.role('building'), kZ = CODE.role('zone'), kL = CODE.role('level'), ord = k => { const vs = k ? CODE.values(k) : []; return new Map(vs.map((v, i) => [CODE.val(k, v), i])); };
     o.ord = { p: ord(kZ), b: ord(kB), l: ord(kL) };
     const loc = a => ({ ph: DREP.cv(a, kZ), b: DREP.cv(a, kB), l: DREP.cv(a, kL) });
     if (cut && sch) { try {
-      const rows = PROG.rows(cut._id), { w } = PROG.weights(); o.pl = sum(rows, x => w(x.a) * N(PROG.planRaw(x.a, d))); o.plc = sum(rows, x => w(x.a) * N(PROG.planRaw(x.a, cut.date))); o.ac = sum(rows, x => w(x.a) * N(x.e.pct) / 100);
-      // activities being executed on site (in progress at the cut-off; finished works are not listed – Yasser 06-Dec-2026), with the edits of the report
-      const A = r.acts || {}, del = new Set(A.del || []), ov = A.ov || {};
-      const it = rows.filter(x => !PROG.isMs(x.a) && x.e.status === 'In Progress').map(x => {
-        const v = ov[x.a.id] || {}, ff0 = x.e.af || x.a.ef || x.a.pf || '';
-        return Object.assign({ id: x.a.id, nm: x.a.name, as: x.e.as || '', ff: v.ff || ff0, ff0, pct: isNum(v.pct) ? N(v.pct) : N(x.e.pct), p0: N(x.e.pct), od: Math.max(1, N(x.a.od)), done: x.e.status === 'Completed', chg: isNum(v.pct) || !!v.ff }, loc(x.a)); });
-      o.actDel = it.filter(x => del.has(x.id)); o.items = it.filter(x => !del.has(x.id));
+      const rows = PROG.rows(cut._id), { w } = PROG.weights(); o.plc = sum(rows, x => w(x.a) * N(PROG.planRaw(x.a, cut.date))); o.ac = sum(rows, x => w(x.a) * N(x.e.pct) / 100);
+      // activities: 'day' (decision 164, KSQ review 12-Dec-2026) = only the activities worked on the report date, chosen by the site team from the P6 schedule;
+      // 'all' (reports saved before) = every activity in progress at the cut-off. Each with the ongoing work of the date and its P6 planned start / finish.
+      const A = r.acts || {}, del = new Set(A.del || []), ov = A.ov || {}, day = A.mode === 'day', sel = new Set(A.sel || []);
+      const one = x => { const v = ov[x.a.id] || {}; return Object.assign({ id: x.a.id, nm: x.a.name, as: x.e.as || '', ps: x.a.ps || '', pf: x.a.pf || '', wk: v.wk || '', st: x.e.status, od: Math.max(1, N(x.a.od)), done: x.e.status === 'Completed', chg: !!v.wk }, loc(x.a)); };
+      if (day) { o.items = rows.filter(x => sel.has(x.a.id)).map(one); o.actDel = []; }
+      else { const it = rows.filter(x => !PROG.isMs(x.a) && x.e.status === 'In Progress').map(one); o.actDel = it.filter(x => del.has(x.id)); o.items = it.filter(x => !del.has(x.id)); }
       // look-ahead from the latest P6 update: activities not started, planned to start in the window (late starts first)
       if (o.laSrc === 'xer') o.la = rows.filter(x => x.e.status === 'Not Started' && !PROG.isMs(x.a)).map(x => ({ x, s: x.a.es || x.a.ps || '', f: x.a.ef || x.a.pf || '' })).filter(y => y.s && y.s <= o.laTo && y.s >= D.add(d, -7))
         .map(y => Object.assign({ id: y.x.a.id, nm: y.x.a.name, s: y.s, f: y.f, od: N(y.x.a.od), late: y.s <= d }, loc(y.x.a))).sort((a, b) => (b.late - a.late) || a.s.localeCompare(b.s) || DREP.lc(o, a, b));
     } catch (e) { console.error(e); } }
-    (r.acts && r.acts.add || []).forEach(x => o.items.push({ id: '', k: x.k, g: x.g, nm: x.nm || '', ph: x.ph || '', b: x.b || '', l: x.l || '', as: x.as || '', ff: x.ff || '', pct: N(x.pct), od: 1, man: 1 }));
+    (r.acts && r.acts.add || []).forEach(x => o.items.push({ id: '', k: x.k, g: x.g, nm: x.nm || '', ph: x.ph || '', b: x.b || '', l: x.l || '', as: x.as || '', ps: x.ps || '', pf: x.pf || '', wk: x.wk || '', od: 1, man: 1 }));
+    o.amode = r.acts && r.acts.mode === 'day' ? 'day' : 'all'; o.mpP = DREP.mpPlan(d);
     // look-ahead from the site cycle (Vertical Progress Layout): floor elements worked on in the window (cycle start ≤ end of the window), delayed ones first
     if (o.laSrc === 'cy') { try { const CY = laCyCells(); o.laLbl = CY ? CY.lbl : ''; (CY ? CY.cells : []).forEach(c => { const late = c.d <= d; if (!late && (c.s0 > o.laTo)) return;
       o.la.push({ el: c.en, ph: c.ph, b: c.bd, l: c.lvT || c.lv, s: c.s0, f: c.d, pct: N(c.pct), st: c.started, late, n: (c.ids || []).length }); });
@@ -9417,15 +9451,16 @@ const DREP = {
   // order of two rows by phase › building › level (P6 code value order, then the name)
   lc(o, a, b) { const c = (m, x, y) => { const i = m.has(x) ? m.get(x) : 1e6, j = m.has(y) ? m.get(y) : 1e6; return i - j || String(x).localeCompare(String(y), 'en', { numeric: true }); };
     return c(o.ord.p, a.ph || '', b.ph || '') || c(o.ord.b, a.b || '', b.b || '') || c(o.ord.l, a.l || '', b.l || ''); },
-  // activities tree: phase › building › level › activities; every node with its count and its duration-weighted average %
+  // activities tree: phase › building › level › activities; every node with its count of activities
   tree(o) {
     const P = new Map(), other = LBL('Other works', 'أعمال أخرى'), node = (m, v, n, key) => { let x = m.get(v); if (!x) m.set(v, x = { k: key, v, n, ch: new Map(), a: [] }); return x; };
     o.items.forEach(x => { const pv = x.ph || (x.man && !x.g ? '~o' : ''), p = node(P, pv, pv === '~o' ? other : x.ph || LBL('General', 'عام'), 'p:' + pv), b = node(p.ch, x.b || '', x.b || '', p.k + '|b:' + (x.b || '')), l = node(b.ch, x.l || '', x.l || '', b.k + '|l:' + (x.l || '')); l.a.push(x); });
     const cmp = m => (a, b) => (a.v === '~o') - (b.v === '~o') || (a.v === '') - (b.v === '') || (m.has(a.n) ? m.get(a.n) : 1e6) - (m.has(b.n) ? m.get(b.n) : 1e6) || String(a.n).localeCompare(String(b.n), 'en', { numeric: true });
-    const fin = (x, lv) => { const kids = [...x.ch.values()].sort(cmp(lv === 0 ? o.ord.p : lv === 1 ? o.ord.b : o.ord.l)); x.kids = kids; kids.forEach(c => fin(c, lv + 1));
-      if (!kids.length) x.a.sort((a, b) => (a.man || 0) - (b.man || 0) || String(a.as || '9').localeCompare(String(b.as || '9')) || String(a.id).localeCompare(String(b.id), 'en', { numeric: true }));
-      const all = x.all = kids.length ? kids.flatMap(c => c.all) : x.a; x.cnt = all.length; const W = sum(all, a => a.od); x.pct = W ? sum(all, a => a.od * a.pct) / W : 0; };
-    const root = { ch: P }; fin(root, 0); return root.kids;
+    const fin = (x, lv) => {   // decision 164: no % on the groups; x.a of the root = [] (a report without any activity read x.a.sort of undefined)
+      const kids = [...x.ch.values()].sort(cmp(lv === 0 ? o.ord.p : lv === 1 ? o.ord.b : o.ord.l)); x.kids = kids; kids.forEach(c => fin(c, lv + 1));
+      if (!kids.length) x.a.sort((a, b) => (a.man || 0) - (b.man || 0) || String(a.ps || '9').localeCompare(String(b.ps || '9')) || String(a.id).localeCompare(String(b.id), 'en', { numeric: true }));
+      const all = x.all = kids.length ? kids.flatMap(c => c.all) : x.a; x.cnt = all.length; };
+    const root = { ch: P, a: [] }; fin(root, 0); return root.kids;
   },
   /* ---- the report (A4 portrait): one table-based body for the page (mode 'ed' = editable, 'vw' = view with collapse), the print / PDF (no mode) and Word ('word') ---- */
   body(r, mode) {
@@ -9457,20 +9492,31 @@ const DREP = {
     // 1 time & progress
     const vr = o.plc !== null && o.ac !== null ? o.ac - o.plc : null, cutL = o.cut ? `${D.fmt(o.cut.date)}${o.cut.reportNo ? ` · #${o.cut.reportNo}` : ''}` : '';
     const s1 = kv([[L('Commencement', 'تاريخ البدء'), o.t.com ? D.fmt(o.t.com) : dash], [L('Completion', 'تاريخ الانتهاء'), o.t.cmp ? D.fmt(o.t.cmp) : dash], [L('Elapsed / total days', 'المنقضي / إجمالي الأيام'), o.t.tot ? `${fmtN(o.t.el)} / ${fmtN(o.t.tot)}` : dash], [L('Remaining days', 'الأيام المتبقية'), o.t.tot ? fmtN(o.t.rem) : dash], [L('Time elapsed', 'الزمن المنقضي'), o.t.pct !== undefined && o.t.pct !== null ? fmtP(o.t.pct) : dash]])
-      + kv([[L('Planned progress', 'الإنجاز المخطط'), o.pl !== null ? fmtP(o.pl, 2) : dash, '', `${L('P6 XER plan on the report date', 'خطة P6 (XER) بتاريخ التقرير')} · ${D.fmt(r.date)}`],
-        [L('Actual progress', 'الإنجاز الفعلي'), o.ac !== null ? fmtP(o.ac, 2) : dash, '', o.cut ? `${L('Last progress update · cut-off', 'آخر تحديث للإنجاز · تاريخ القطع')} ${cutL}` : L('No progress update on the platform', 'لا يوجد تحديث للإنجاز على المنصة')],
+      + kv([[L('Actual progress', 'الإنجاز الفعلي'), o.ac !== null ? fmtP(o.ac, 2) : dash, '', o.cut ? `${L('Last progress update · cut-off', 'آخر تحديث للإنجاز · تاريخ القطع')} ${cutL}` : L('No progress update on the platform', 'لا يوجد تحديث للإنجاز على المنصة')],
         [L('Planned at the cut-off', 'المخطط بتاريخ القطع'), o.plc !== null ? fmtP(o.plc, 2) : dash, '', o.cut ? D.fmt(o.cut.date) : ''],
         [L('Variance', 'الفرق'), vr !== null ? `${vr >= 0 ? '+' : ''}${fmtP(vr, 2)}` : dash, vr === null ? '' : vr < 0 ? 'bad' : 'ok', L('actual − planned at the cut-off', 'الفعلي − المخطط بتاريخ القطع')]]);
     // 2 manpower & equipment: the date + to the date
     const mpT = (title, A, t) => `<table class="g" ${B}><thead><tr><th>${title}</th><th class="n">${L('M/C', 'رئيسي')}</th><th class="n">${L('S/C', 'باطن')}</th><th class="n">${L('Total', 'الإجمالي')}</th></tr></thead><tbody>${A.map(x => `<tr><td>${e(listVal('resources', x.k))}</td><td class="n">${nz(x.mc)}</td><td class="n">${nz(x.sc)}</td><td class="n"><b>${fmtN(x.mc + x.sc)}</b></td></tr>`).join('') || `<tr><td colspan="4" class="mu">${L('None recorded', 'لا يوجد')}</td></tr>`}</tbody><tfoot><tr><td>${L('Total', 'الإجمالي')}</td><td class="n">${fmtN(t.mc)}</td><td class="n">${fmtN(t.sc)}</td><td class="n">${fmtN(t.mc + t.sc)}</td></tr></tfoot></table>`;
     const M = o.mp, tMP = M.tst.mc + M.tst.sc + M.tlb.mc + M.tlb.sc, tEQ = M.teq.mc + M.teq.sc, MC = o.mpc;
+    // decision 164: planned (P6 labour resources on the report date) and actual by trade, with the totals; P6 trades not linked to a trade of the platform listed as "(P6)"
+    const PP = o.mpP, pOn = PP.has, rnd = v => Math.round(N(v)), tyOf = k => (L_.res(k) || {}).type || 'Direct';
+    const wPl = (A, ty) => { const seen = new Set(A.map(x => x.k)), ex = [...PP.by.entries()].filter(([k, v]) => !seen.has(k) && rnd(v) > 0 && tyOf(k) === ty).map(([k]) => ({ k, mc: 0, sc: 0, idle: 0 }));
+      return [...A, ...ex, ...(ty === 'Direct' ? PP.un.filter(u => rnd(u.pl) > 0).map(u => ({ k: u.k, p6: 1, mc: 0, sc: 0, idle: 0 })) : [])].map(x => Object.assign({}, x, { pl: x.p6 ? PP.un.find(u => u.k === x.k).pl : PP.by.get(x.k) || 0 })); };
+    const vrC = v => v < 0 ? 'bad' : '', sg = v => `${v > 0 ? '+' : ''}${fmtN(v)}`;
+    const mpTP = (title, A, t, cls = '') => { const pt = sum(A, x => rnd(x.pl)), at = t.mc + t.sc;
+      return `<table class="g mpp ${cls}" ${B}><thead><tr><th>${title}</th><th class="n">${L('Planned', 'المخطط')}</th><th class="n">${L('Actual M/C', 'الفعلي رئيسي')}</th><th class="n">${L('Actual S/C', 'الفعلي باطن')}</th><th class="n">${L('Actual', 'الفعلي')}</th><th class="n">${L('Variance', 'الفرق')}</th></tr></thead><tbody>${A.map(x => { const a = x.mc + x.sc, pl = rnd(x.pl), vr = a - pl;
+        return `<tr><td>${x.p6 ? `${e(x.k)} <span class="mu">(P6)</span>` : e(listVal('resources', x.k))}</td><td class="n">${nz(pl)}</td><td class="n">${nz(x.mc)}</td><td class="n">${nz(x.sc)}</td><td class="n"><b>${fmtN(a)}</b></td><td class="n ${vrC(vr)}">${pl || a ? sg(vr) : dash}</td></tr>`; }).join('') || `<tr><td colspan="6" class="mu">${L('None recorded', 'لا يوجد')}</td></tr>`}</tbody>`
+        + `<tfoot><tr><td>${L('Total', 'الإجمالي')}</td><td class="n">${fmtN(pt)}</td><td class="n">${fmtN(t.mc)}</td><td class="n">${fmtN(t.sc)}</td><td class="n">${fmtN(at)}</td><td class="n ${vrC(at - pt)}">${sg(at - pt)}</td></tr></tfoot></table>`; };
+    const LBp = pOn ? wPl(M.lb, 'Direct') : M.lb, STp = pOn ? wPl(M.st, 'Indirect') : M.st, stPl = STp.some(x => rnd(x.pl) > 0), plTot = sum(LBp, x => rnd(x.pl)) + (stPl ? sum(STp, x => rnd(x.pl)) : 0);
     const s2 = fresh(o.mpLast, L('Manpower & Equipment', 'العمالة والمعدات'))
       + (M.n ? kv([[L('Staff (indirect)', 'الموظفون (غير مباشر)'), fmtN(M.tst.mc + M.tst.sc)], [L('Labour (direct)', 'العمالة (مباشرة)'), fmtN(M.tlb.mc + M.tlb.sc)], [L('Total manpower', 'إجمالي العمالة'), fmtN(tMP)], [L('Of which subcontractors', 'منها مقاولو الباطن'), fmtN(M.tst.sc + M.tlb.sc)], [L('Equipment on site', 'المعدات في الموقع'), fmtN(tEQ)], [L('Equipment idle', 'معدات متوقفة'), fmtN(M.teq.idle)]])
         : `<p class="nd">${L('No manpower or equipment recorded for the report date.', 'لم تسجل عمالة أو معدات في تاريخ التقرير.')}</p>`)
       + (MC.days ? `<div class="sub">${L('To the report date', 'حتى تاريخ التقرير')} · ${L('since the first record', 'منذ أول تسجيل')} ${D.fmt(MC.first)} (${fmtN(MC.days)} ${L('days recorded', 'يوم مسجل')})</div>`
         + kv([[L('Manpower man-days', 'يوميات العمالة'), fmtN(MC.st + MC.lb), 'hl'], [L('Staff man-days', 'يوميات الموظفين'), fmtN(MC.st)], [L('Labour man-days', 'يوميات العمال'), fmtN(MC.lb)], [L('Equipment-days', 'يوميات المعدات'), fmtN(MC.eq), 'hl'], [L('Average daily manpower', 'متوسط العمالة اليومي'), fmtN(MC.avg)], [L('Peak manpower', 'أعلى عدد عمالة'), fmtN(MC.peak), '', MC.peakD ? D.fmt(MC.peakD) : '']]) : '')
-      + (M.n ? `<table class="cols" width="100%" cellspacing="0" cellpadding="0"><tr><td>${mpT(L('Staff', 'الموظفون'), M.st, M.tst)}</td><td>${mpT(L('Labour', 'العمالة'), M.lb, M.tlb)}</td><td>${mpT(L('Equipment', 'المعدات'), M.eq, M.teq)}</td></tr></table>`
-        + (M.subs.length ? `<table class="g" ${B}><thead><tr><th>${L('Subcontractor', 'مقاول الباطن')}</th><th class="n">${L('Staff', 'الموظفون')}</th><th class="n">${L('Labour', 'العمالة')}</th><th class="n">${L('Equipment', 'المعدات')}</th></tr></thead><tbody>${M.subs.map(s => `<tr><td>${e(listVal('contractors', s.k))}</td><td class="n">${nz(s.st)}</td><td class="n">${nz(s.lb)}</td><td class="n">${nz(s.eq)}</td></tr>`).join('')}</tbody></table>` : '') : '');
+      + (pOn && (M.n || plTot) ? `<div class="sub">${L('Planned vs actual by trade on the report date', 'المخطط مقابل الفعلي حسب المهنة بتاريخ التقرير')} · ${L(`planned: labour resources of the ${PP.bl ? 'baseline' : 'P6 update'} XER`, `المخطط: موارد العمالة في ${PP.bl ? 'البرنامج الأساسي' : 'تحديث P6'} (XER)`)}</div>`
+        + mpTP(L('Labour – trade', 'العمالة – المهنة'), LBp, M.tlb) + `<table class="cols" width="100%" cellspacing="0" cellpadding="0"><tr><td${stPl ? ' style="width:58%"' : ''}>${stPl ? mpTP(L('Staff', 'الموظفون'), STp, M.tst, 'sm') : mpT(L('Staff', 'الموظفون'), M.st, M.tst)}</td><td>${mpT(L('Equipment', 'المعدات'), M.eq, M.teq)}</td></tr></table>` : '')
+      + (M.n && !pOn ? `<table class="cols" width="100%" cellspacing="0" cellpadding="0"><tr><td>${mpT(L('Staff', 'الموظفون'), M.st, M.tst)}</td><td>${mpT(L('Labour', 'العمالة'), M.lb, M.tlb)}</td><td>${mpT(L('Equipment', 'المعدات'), M.eq, M.teq)}</td></tr></table>`
+        : '') + (M.n && M.subs.length ? `<table class="g" ${B}><thead><tr><th>${L('Subcontractor', 'مقاول الباطن')}</th><th class="n">${L('Staff', 'الموظفون')}</th><th class="n">${L('Labour', 'العمالة')}</th><th class="n">${L('Equipment', 'المعدات')}</th></tr></thead><tbody>${M.subs.map(s => `<tr><td>${e(listVal('contractors', s.k))}</td><td class="n">${nz(s.st)}</td><td class="n">${nz(s.lb)}</td><td class="n">${nz(s.eq)}</td></tr>`).join('')}</tbody></table>` : '');
     // 3 HSE: the date and to the date
     const x = o.hsx, Hc = o.hsc, inc = x ? MOD.hse.F.totalInc.calc(x) : null, tv = (k, f) => x ? (f ? f(x) : nz0(N(x[k]))) : dash, pr = (a, b) => `${fmtN(a)} / ${fmtN(b)}`;
     const HI = [[L('Man-hours', 'ساعات العمل'), x ? fmtN(x.manHours) : dash, fmtN(Hc.mh)], [L('Lost time injuries (LTI)', 'إصابات مضيعة للوقت (LTI)'), tv('lti'), fmtN(Hc.lti), Hc.lti ? 'bad' : ''], [L('Fatalities', 'الوفيات'), tv('fatal'), fmtN(Hc.fatal), Hc.fatal ? 'bad' : ''],
@@ -9484,20 +9530,22 @@ const DREP = {
       + `<table class="cols" width="100%" cellspacing="0" cellpadding="0"><tr><td>${hT(HI.slice(0, hh))}</td><td>${hT(HI.slice(hh))}</td></tr></table>`
       + (x ? [['incSummary', L('Incidents', 'الحوادث')], ['obsSummary', L('Observations', 'الملاحظات')], ['remarks', L('Remarks', 'ملاحظات')]].filter(([k]) => x[k]).map(([k, l]) => `<p class="tx"><b>${l}:</b> ${e(x[k])}</p>`).join('') : '');
     // 4 activities executed & in progress (phase › building › level › activity)
-    const TR = DREP.tree(o), PR = v => `<span class="pb"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span>`;
+    const TR = DREP.tree(o), day = o.amode === 'day', nc = ed ? 7 : 6;
+    // decision 164 (KSQ review): per activity the ongoing work of the report date and its P6 planned start / finish – no % (activity or group)
     let an = 0; const aRows = [], gk = (n, lv) => { const shut = col.has(n.k), lbl = n.n || (lv === 1 ? L('All buildings', 'كل المباني') : L('All levels', 'كل المستويات'));
-      aRows.push(`<tr class="gr g${lv}${shut ? ' shut' : ''}"><td colspan="4">${scr ? `<b class="tg" data-a="tg" data-k="${e(n.k)}">${shut ? '▸' : '▾'}</b>` : ''}<b>${e(lbl)}</b> <span class="gc">${fmtN(n.cnt)} ${L(n.cnt === 1 ? 'activity' : 'activities', n.cnt === 1 ? 'نشاط' : 'أنشطة')}</span>${ed ? `<button class="eb ea ec" data-a="adda" data-k="${e(n.k)}" title="${e(L('Add an activity here', 'إضافة نشاط هنا'))}">${ic('plus')}</button>` : ''}</td><td class="n">${fmtN(n.pct)}%</td>${ed ? '<td></td>' : ''}</tr>`);
+      aRows.push(`<tr class="gr g${lv}${shut ? ' shut' : ''}"><td colspan="${nc}">${scr ? `<b class="tg" data-a="tg" data-k="${e(n.k)}">${shut ? '▸' : '▾'}</b>` : ''}<b>${e(lbl)}</b> <span class="gc">${fmtN(n.cnt)} ${L(n.cnt === 1 ? 'activity' : 'activities', n.cnt === 1 ? 'نشاط' : 'أنشطة')}</span>${ed ? `<button class="eb ea ec" data-a="adda" data-k="${e(n.k)}" title="${e(L('Add an activity here', 'إضافة نشاط هنا'))}">${ic('plus')}</button>` : ''}</td></tr>`);
       if (shut) return; if (lv < 2) n.kids.forEach(c => gk(c, lv + 1)); else n.a.forEach(a => { if (!ed && a.man && !a.nm) return; an++;
-        const pe = a.man ? `m|${a.k}` : `ov|${a.id}`;
-        aRows.push(`<tr class="ar${a.chg ? ' chg' : ''}${a.done ? ' dn' : ''}"><td class="n">${an}</td><td class="id" dir="ltr">${a.man ? `<span class="mu">${L('added', 'مضاف')}</span>` : e(a.id)}</td><td>${ed && a.man ? TA(`acts|m|${a.k}|nm`, a.nm, L('Activity description', 'وصف النشاط')) : e(a.nm)}${a.done ? ` <span class="ok2">${L('completed', 'مكتمل')}</span>` : ''}</td>`
-          + `<td class="nw">${ed ? IN(`acts|${pe}|ff`, a.ff, 'type="date" data-rp') : a.ff ? D.fmt(a.ff) : ''}</td>`
-          + `<td class="n pc">${ed ? `<span class="fx">${IN(`acts|${pe}|pct`, a.pct, 'type="number" min="0" max="100" step="1" class="fi fn" data-n data-rp')}%</span>` : `${PR(a.pct)}${fmtN(a.pct)}%`}</td>${ed ? `<td class="ex">${BT('dela', a.man ? 'm:' + a.k : a.id, 'x', L('Remove from the report', 'حذف من التقرير'))}</td>` : ''}</tr>`); }); };
+        const pe = a.man ? `m|${a.k}` : `ov|${a.id}`, dd = f => ed && a.man ? IN(`acts|${pe}|${f}`, a[f], 'type="date" data-rp') : dt(a[f]);
+        aRows.push(`<tr class="ar${a.done ? ' dn' : ''}"><td class="n">${an}</td><td class="id" dir="ltr">${a.man ? `<span class="mu">${L('added', 'مضاف')}</span>` : e(a.id)}</td><td>${ed && a.man ? TA(`acts|m|${a.k}|nm`, a.nm, L('Activity description', 'وصف النشاط')) : e(a.nm)}${a.done ? ` <span class="ok2">${L('completed', 'مكتمل')}</span>` : ''}</td>`
+          + `<td class="wk" dir="auto">${ed ? TA(`acts|${pe}|wk`, a.wk, L('Work done on site today…', 'الأعمال المنفذة بالموقع اليوم…')) : (a.wk || '').trim() ? e(a.wk).replace(/\n/g, '<br>') : dash}</td>`
+          + `<td class="nw">${dd('ps')}</td><td class="nw">${dd('pf')}</td>${ed ? `<td class="ex">${BT('dela', a.man ? 'm:' + a.k : a.id, 'x', L('Remove from the report', 'حذف من التقرير'))}</td>` : ''}</tr>`); }); };
     TR.forEach(n => gk(n, 0));
-    const s4 = (o.items.length ? `<table class="g sm at" ${B}><thead><tr><th class="n" style="width:4%">#</th><th style="width:19%">${L('Activity ID', 'رقم النشاط')}</th><th>${L('Activity', 'النشاط')}</th><th style="width:13%">${L('Forecast finish', 'الانتهاء المتوقع')}</th><th class="n" style="width:13%">${L('Progress', 'الإنجاز')}</th>${ed ? '<th style="width:3%"></th>' : ''}</tr></thead><tbody>${aRows.join('')}</tbody></table>`
-      : `<p class="nd">${o.cut && SCH() ? L('No activity in progress on this date.', 'لا توجد أنشطة جارية في هذا التاريخ.') : L('No cut-off / P6 schedule on the platform.', 'لا يوجد تاريخ قطع / برنامج P6 على المنصة.')}</p>`)
-      + (ed && o.actDel.length ? `<p class="ec erm">${L(`${o.actDel.length} activities removed from this report`, `${o.actDel.length} نشاط محذوف من هذا التقرير`)} <button class="eb ea" data-a="resa" data-k="">${L('Restore', 'استعادة')}</button></p>` : '');
-    const t4 = `${ed ? ADD('act', L('Activity', 'نشاط')) : ''}<button class="eb ea" data-a="xall" data-k="">${L('Expand', 'فتح الكل')}</button><button class="eb ea" data-a="call" data-k="">${L('Collapse', 'طي الكل')}</button>`;
-    const n4 = o.cut ? `${L('progress of cut-off', 'إنجاز تاريخ القطع')} ${cutL}${o.items.some(a => a.chg || a.man) || o.actDel.length ? ` · ${L('edited in the report', 'معدّل في التقرير')}` : ''}` : '';
+    const s4 = (o.items.length ? `<table class="g sm at" ${B}><thead><tr><th class="n" style="width:4%">#</th><th style="width:16%">${L('Activity ID', 'رقم النشاط')}</th><th style="width:28%">${L('Activity', 'النشاط')}</th><th>${L('Ongoing work on the report date', 'الأعمال الجارية بتاريخ التقرير')}</th><th style="width:10%">${L('Planned start', 'البدء المخطط')}</th><th style="width:10%">${L('Planned finish', 'الانتهاء المخطط')}</th>${ed ? '<th style="width:3%"></th>' : ''}</tr></thead><tbody>${aRows.join('')}</tbody></table>`
+      : `<p class="nd">${!(o.cut && SCH()) ? L('No cut-off / P6 schedule on the platform.', 'لا يوجد تاريخ قطع / برنامج P6 على المنصة.') : day ? (ed ? L('No activity chosen for this date yet – press "Select activities" to choose the activities worked on today.', 'لم يتم اختيار أنشطة لهذا التاريخ بعد – اضغط "اختيار الأنشطة" لاختيار الأنشطة المنفذة اليوم.') : L('No activity recorded for this date.', 'لا توجد أنشطة مسجلة لهذا التاريخ.')) : L('No activity in progress on this date.', 'لا توجد أنشطة جارية في هذا التاريخ.')}</p>`)
+      + (ed && !day && o.actDel.length ? `<p class="ec erm">${L(`${o.actDel.length} activities removed from this report`, `${o.actDel.length} نشاط محذوف من هذا التقرير`)} <button class="eb ea" data-a="resa" data-k="">${L('Restore', 'استعادة')}</button></p>` : '');
+    const t4 = `${ed ? `<span class="seg">${[['day', L('Worked today', 'المنفذة اليوم')], ['all', L('All in progress', 'كل الجارية')]].map(([k, l]) => `<button class="${o.amode === k ? 'on' : ''}" data-a="amode" data-k="${k}" title="${e(k === 'day' ? L('Only the activities worked on the report date, chosen from the P6 schedule', 'الأنشطة المنفذة في تاريخ التقرير فقط، تُختار من برنامج P6') : L('Every activity in progress at the cut-off', 'كل الأنشطة الجارية بتاريخ القطع'))}">${l}</button>`).join('')}</span>`
+      + (day ? `<button class="eb ea" data-a="asel" data-k="">${ic('list')}${L('Select activities', 'اختيار الأنشطة')}</button>${CP('act')}` : '') + ADD('act', L('Activity', 'نشاط')) : ''}<button class="eb ea" data-a="xall" data-k="">${L('Expand', 'فتح الكل')}</button><button class="eb ea" data-a="call" data-k="">${L('Collapse', 'طي الكل')}</button>`;
+    const sch4 = SCH(), n4 = o.cut ? `${day ? L('worked on the report date', 'المنفذة في تاريخ التقرير') : `${L('in progress at the cut-off', 'الجارية بتاريخ القطع')} ${cutL}`}${sch4 && sch4.dataDate ? ` · ${L('planned dates: P6 update', 'التواريخ المخططة: تحديث P6')} ${D.fmt(String(sch4.dataDate).slice(0, 10))}` : ''}` : '';
     // 5 look-ahead: P6 update XER | site cycle, next N days
     const LA = o.la.slice(0, N(r.laMax) || 40), cy = o.laSrc === 'cy', late = a => a.late ? ` <span class="lt">${cy ? L('delayed', 'متأخر') : L('late start', 'متأخر البدء')}</span>` : '', lcn = a => [a.ph, a.b, a.l].filter(Boolean).map(e).join(' · ');
     const s5 = LA.length ? (cy ? `<table class="g sm" ${B}><thead><tr><th class="n">#</th><th>${L('Element', 'العنصر')}</th><th>${L('Phase', 'المرحلة')}</th><th>${L('Building', 'المبنى')}</th><th>${L('Level', 'المستوى')}</th><th>${L('Start', 'البدء')}</th><th>${L('Cycle date', 'تاريخ الدورة')}</th><th class="n">%</th></tr></thead><tbody>${LA.map((a, i) => `<tr${a.late ? ' class="lr"' : ''}><td class="n">${i + 1}</td><td>${e(a.el)}${late(a)}</td><td>${e(a.ph)}</td><td>${e(a.b)}</td><td>${e(a.l)}</td><td class="nw">${D.fmt(a.s)}</td><td class="nw">${D.fmt(a.f)}</td><td class="n">${fmtN(a.pct)}%</td></tr>`).join('')}</tbody></table>`
@@ -9540,13 +9588,13 @@ const DREP = {
     const sum0 = hide.has('sum') ? (ed ? `<div class="ec ehid"><b>${L('Day summary', 'ملخص اليوم')}</b><em>${L('Hidden from the report', 'مخفي من التقرير')}</em><button class="eb ea" data-a="show" data-k="sum">${ic('eye')}${L('Show', 'إظهار')}</button></div>` : '')
       : `<div class="ds"><div class="dsh"><b>${L('Day summary', 'ملخص اليوم')}</b>${ed ? `<i class="ec et">${BT('hide', 'sum', 'eyeoff', L('Hide the day summary', 'إخفاء ملخص اليوم'), 'eh')}</i>` : ''}</div><table class="dst" ${B}><tr>`
       + tile(L('Actual progress', 'الإنجاز الفعلي'), o.ac !== null ? fmtP(o.ac, 2) : '—', vr === null ? '' : vr < 0 ? 'bad' : 'ok', vr !== null ? `${L('variance', 'الفرق')} <bdi dir="ltr">${vr >= 0 ? '+' : ''}${fmtP(vr, 2)}</bdi>` : '')
-      + tile(L('Manpower on site', 'العمالة بالموقع'), M.n ? fmtN(tMP) : '—', M.n ? '' : 'wn', M.n ? `${L('equipment', 'المعدات')} ${fmtN(tEQ)}` : L('not recorded today', 'غير مسجلة اليوم'))
-      + tile(L('Activities in progress', 'الأنشطة الجارية'), fmtN(o.items.filter(a => a.nm).length), '', LA.length ? `${L('look-ahead', 'القادمة')} ${fmtN(o.la.length)}` : '')
+      + tile(L('Manpower on site', 'العمالة بالموقع'), M.n ? fmtN(tMP) : '—', M.n ? '' : 'wn', M.n ? `${pOn && plTot ? `${L('planned', 'المخطط')} ${fmtN(plTot)} · ` : ''}${L('equipment', 'المعدات')} ${fmtN(tEQ)}` : L('not recorded today', 'غير مسجلة اليوم'))
+      + tile(o.amode === 'day' ? L('Activities worked today', 'الأنشطة المنفذة اليوم') : L('Activities in progress', 'الأنشطة الجارية'), fmtN(o.items.filter(a => a.nm).length), '', LA.length ? `${L('look-ahead', 'القادمة')} ${fmtN(o.la.length)}` : '')
       + tile(L('Incidents today', 'حوادث اليوم'), x ? fmtN(inc) : '—', x ? (inc ? 'bad' : 'ok') : 'wn', `${L('safe man-hours', 'ساعات آمنة')} ${fmtN(Hc.safe)}`)
       + tile(L('Open site issues', 'مشاكل مفتوحة'), fmtN(OI.length), OH ? 'bad' : OI.length ? 'warn' : 'ok', OH ? `${fmtN(OH)} ${L('high', 'عالية')}` : '')
       + tile(L('Weather', 'الطقس'), tmx !== '' ? `${e(tmx)}°C` : '—', '', e(r.wx && r.wx.c ? r.wx.c : (o.hs && o.hs.weather ? E(o.hs.weather) : '')))
       + `</tr></table></div>`;
-    return head + sum0 + sec('time', T_('time'), s1) + sec('mp', T_('mp'), s2, L('from Manpower & Equipment', 'من صفحة العمالة والمعدات')) + sec('hse', T_('hse'), s3, L('from HSE daily', 'من السلامة اليومية'))
+    return head + sum0 + sec('time', T_('time'), s1) + sec('mp', T_('mp'), s2, L('from Manpower & Equipment', 'من صفحة العمالة والمعدات'), ed && pOn ? `<button class="eb ea" data-a="mpl" data-k="" title="${e(L('Link the labour trades of P6 to the trades of the Manpower & Equipment page', 'ربط مهن العمالة في P6 بمهن صفحة العمالة والمعدات'))}">${ic('link')}${L('P6 trades', 'مهن P6')}</button>` : '') + sec('hse', T_('hse'), s3, L('from HSE daily', 'من السلامة اليومية'))
       + sec('act', T_('act'), s4, n4, t4) + sec('la', `${T_('la')} – ${L(`next ${fmtN(N(r.laDays) || 3)} days`, `الأيام الـ ${fmtN(N(r.laDays) || 3)} القادمة`)}`, s5, n5, t5)
       + sec('eng', T_('eng'), s6, L('from Drawings & Document Control', 'من المخططات والتحكم بالوثائق')) + sec('iss', T_('iss'), s7, '', ed ? ADD('iss', L('Issue', 'مشكلة')) : '') + sec('mt', T_('mt'), s8, '', ed ? CP('mats') + ADD('mats', L('Material', 'مادة')) : '')
       + sec('vis', T_('vis'), s9, '', ed ? CP('vl') + ADD('vl', L('Visitor', 'زائر')) : '') + sec('qa', T_('qa'), s10, '', ed ? CP('ql') + ADD('ql', L('Inspection / test', 'فحص / اختبار')) : '') + sec('nt', T_('nt'), s11, '', CP('rem'))
@@ -9577,7 +9625,7 @@ h2 span{display:inline-block;min-width:5.2mm;height:5.2mm;line-height:5.2mm;text
 .phd{padding:1.4mm 2mm 1.8mm;font-size:7.6pt;line-height:1.35;border-top:2px solid #E8A33D}.phd b{color:#0F2A4A}.phd span{color:#7B8698}.phd div{margin-top:.5mm;color:#16202E}
 .nd{margin:0 0 1.4mm;color:#7B8698;font-style:italic}.tx{margin:.6mm 0 1.2mm}.tx b{color:#0F2A4A}.mu{color:#8C97A8;font-weight:400}`,
   // decision 148: sections with freshness lines, activities tree, look-ahead switch, sign-off boxes; editing controls on the page (body.ed), never printed
-  CSS2: `h2 .ht{font-weight:700}h2 .et{display:inline-flex;gap:1.2mm;align-items:center;margin-inline-start:auto;font-style:normal}h2 em+.et{margin-inline-start:2.5mm}
+  CSS2: `h2 .ht{font-weight:700;white-space:nowrap}body.ed h2{flex-wrap:wrap;row-gap:1mm}body.ed h2 em{white-space:nowrap}h2 .et{display:inline-flex;gap:1.2mm;align-items:center;margin-inline-start:auto;font-style:normal}h2 em+.et{margin-inline-start:2.5mm}
 .kv small{display:block;font-size:6.2pt;color:#7B8698;margin-top:.3mm;line-height:1.25;font-weight:400}.kv b.hl{color:#B76E00}
 .fr{display:flex;align-items:center;gap:1.4mm;margin:0 0 1.4mm;font-size:7.2pt;padding:.8mm 2mm;border-radius:1mm;border:1px solid}.fr svg{width:3.2mm;height:3.2mm;flex:none}.fr b{font-weight:700}
 .fr.ok{background:#EAF7F1;border-color:#BFE6D3;color:#0E6B4A}.fr.wn{background:#FFF6E6;border-color:#F2D39B;color:#8A5300}.fr.no{background:#F4F6F9;border-color:#DCE3EC;color:#7B8698}
@@ -9587,7 +9635,7 @@ h2 span{display:inline-block;min-width:5.2mm;height:5.2mm;line-height:5.2mm;text
 .at tr.g1 td:first-child{padding-inline-start:4mm}.at tr.g2 td:first-child{padding-inline-start:7mm}.at tr.ar td{background:#fff!important}.at tr.chg td{background:#FFFBEB!important}
 .gc{font-weight:400;color:#7B8698;font-size:6.5pt;margin-inline-start:1.5mm}.tg{display:inline-block;width:4mm;cursor:pointer;user-select:none;font-size:7pt}
 .ok2{font-size:6pt;color:#0E8A5F;font-weight:700;border:1px solid #BFE6D3;border-radius:1mm;padding:0 1mm;white-space:nowrap}.lt{font-size:6pt;color:#C62828;font-weight:700;border:1px solid #F3C0C0;border-radius:1mm;padding:0 1mm;white-space:nowrap}
-.g tr.lr td{background:#FFF5F5!important}
+.g tr.lr td{background:#FFF5F5!important}.at td.wk{color:#16202E}.at td.wk .fi{min-height:5mm}.mpp td:first-child{width:34%}.mpp.sm{font-size:7pt}
 .pb{display:inline-block;width:8mm;height:1.5mm;background:#E3E8EF;border-radius:1mm;vertical-align:middle;margin-inline-end:1.2mm;overflow:hidden}.pb i{display:block;height:100%;background:#0E8A5F}
 table.sg{border-collapse:separate;border-spacing:1.8mm 1.8mm;margin:-1.8mm;width:calc(100% + 3.6mm);table-layout:fixed}.sg td.sgb{height:auto;vertical-align:top;border:1px solid #CFD8E3;border-top:2px solid #0F2A4A;padding:1.2mm 1.6mm 1mm;font-size:7pt;background:#fff}.sg td.sgb.e{border:0;background:none}
 .sgs b{color:#0F2A4A;font-size:7.3pt}.sgr{color:#4A5668;font-size:6.6pt;min-height:5.6mm}.sgn{font-weight:600;color:#16202E;min-height:3.3mm}
@@ -9655,15 +9703,17 @@ h2{font-size:10.5pt;color:#0F2A4A;border-bottom:1.5pt solid #0F2A4A;margin:10pt 
     sh.push({ name: L('Report', 'التقرير'), rows: [[L('Daily site report', 'التقرير اليومي للموقع'), DREP.ref(r)], [L('Report no.', 'رقم التقرير'), DREP.sno(r)], [L('Date', 'التاريخ'), dt(r.date)], [L('Day', 'اليوم'), DREP.day(r.date)], [L('Project', 'المشروع'), `${p.number} · ${p.code} · ${p.name}`], [L('Client', 'المالك'), p.owner || ''], [L('Consultant', 'الاستشاري'), p.consultant || ''], [L('Contractor', 'المقاول'), p.contractor || ''], [L('Location', 'الموقع'), p.location || ''],
       [L('Weather', 'الطقس'), (r.wx && r.wx.c) || (o.hs && o.hs.weather) || ''], [L('Max temperature (°C)', 'العظمى (°م)'), isNum(r.wx && r.wx.max) ? N(r.wx.max) : o.hs && isNum(o.hs.tempMax) ? N(o.hs.tempMax) : null], [L('Day status', 'حالة اليوم'), o.hs ? o.hs.dayStatus || '' : ''],
       [L('Commencement', 'تاريخ البدء'), dt(o.t.com)], [L('Completion', 'تاريخ الانتهاء'), dt(o.t.cmp)], [L('Elapsed days', 'الأيام المنقضية'), o.t.el ?? null], [L('Total days', 'إجمالي الأيام'), o.t.tot ?? null], [L('Remaining days', 'الأيام المتبقية'), o.t.rem ?? null], [L('Time elapsed', 'الزمن المنقضي'), pc(o.t.pct)],
-      [L('Planned progress (report date)', 'الإنجاز المخطط (تاريخ التقرير)'), pc(o.pl)], [L('Actual progress (last update)', 'الإنجاز الفعلي (آخر تحديث)'), pc(o.ac)], [L('Cut-off of the last update', 'تاريخ قطع آخر تحديث'), dt(o.cut && o.cut.date)], [L('Planned at the cut-off', 'المخطط بتاريخ القطع'), pc(o.plc)], [L('Variance (actual − planned at the cut-off)', 'الفرق (الفعلي − المخطط بتاريخ القطع)'), o.ac !== null && o.plc !== null ? pc(o.ac - o.plc) : null],
+      [L('Actual progress (last update)', 'الإنجاز الفعلي (آخر تحديث)'), pc(o.ac)], [L('Cut-off of the last update', 'تاريخ قطع آخر تحديث'), dt(o.cut && o.cut.date)], [L('Planned at the cut-off', 'المخطط بتاريخ القطع'), pc(o.plc)], [L('Variance (actual − planned at the cut-off)', 'الفرق (الفعلي − المخطط بتاريخ القطع)'), o.ac !== null && o.plc !== null ? pc(o.ac - o.plc) : null],
       [L('Total manpower', 'إجمالي العمالة'), M.tst.mc + M.tst.sc + M.tlb.mc + M.tlb.sc], [L('Equipment on site', 'المعدات في الموقع'), M.teq.mc + M.teq.sc], [L('Man-hours today', 'ساعات العمل اليوم'), x ? N(x.manHours) : null], [L('Last manpower record', 'آخر تسجيل للعمالة'), dt(o.mpLast)], [L('Manpower man-days to date', 'يوميات العمالة حتى تاريخه'), MC.st + MC.lb], [L('Equipment-days to date', 'يوميات المعدات حتى تاريخه'), MC.eq], [L('Average daily manpower', 'متوسط العمالة اليومي'), Math.round(MC.avg)], [L('Peak manpower', 'أعلى عدد عمالة'), MC.peak], [L('Last HSE record', 'آخر تسجيل للسلامة'), dt(Hc.last)], [L('Cumulative man-hours', 'ساعات العمل التراكمية'), Hc.mh], [L('Safe man-hours (no LTI)', 'ساعات آمنة'), Hc.safe], [L('Days without LTI', 'أيام بدون إصابة مضيعة للوقت'), Hc.ltiFree], [L('Incidents to date', 'الحوادث حتى تاريخه'), Hc.inc], [L('Open observations', 'ملاحظات مفتوحة'), o.obsOpen],
       [L('Documents issued today', 'مستندات صادرة اليوم'), o.dc.out], [L('Documents received today', 'مستندات واردة اليوم'), o.dc.inc], [L('Replies received today', 'ردود مستلمة اليوم'), o.dc.rep], [L('Awaiting reply', 'بانتظار الرد'), o.dc.wait], [L('Overdue reply', 'ردود متأخرة'), o.dc.ovr],
       [L('General remarks', 'ملاحظات عامة'), r.rem || '']], styles: { headerRows: [0] }, widths: [32, 60] });
-    const H0 = [L('Type', 'النوع'), L('Resource', 'المورد'), L('Main contractor', 'المقاول الرئيسي'), L('Subcontractors', 'مقاولو الباطن'), L('Total', 'الإجمالي'), L('Idle', 'متوقف')];
-    if (!hide.has('mp')) sh.push({ name: L('Manpower & equipment', 'العمالة والمعدات'), rows: [H0, ...[[L('Staff', 'الموظفون'), M.st], [L('Labour', 'العمالة'), M.lb], [L('Equipment', 'المعدات'), M.eq]].flatMap(([t, A]) => A.map(e => [t, listVal('resources', e.k), e.mc, e.sc, e.mc + e.sc, e.idle || null]))], styles: { headerRows: [0] }, widths: [14, 36, 16, 16, 12, 10], freeze: 'A2', autoFilter: 1 });
+    // decision 164: planned (P6 labour resources on the date) beside the actual, trades planned but not on site included
+    const PP = o.mpP, pOn = PP.has, H0 = [L('Type', 'النوع'), L('Resource', 'المورد'), ...(pOn ? [L('Planned', 'المخطط')] : []), L('Main contractor', 'المقاول الرئيسي'), L('Subcontractors', 'مقاولو الباطن'), L('Total', 'الإجمالي'), L('Idle', 'متوقف')];
+    const plk = (A, ty) => { if (!pOn) return A; const seen = new Set(A.map(e => e.k)); return [...A, ...[...PP.by.entries()].filter(([k, v]) => !seen.has(k) && Math.round(v) > 0 && ((L_.res(k) || {}).type || 'Direct') === ty).map(([k]) => ({ k, mc: 0, sc: 0, idle: 0 })), ...(ty === 'Direct' ? PP.un.filter(u => Math.round(u.pl) > 0).map(u => ({ k: u.k, p6: 1, pl: u.pl, mc: 0, sc: 0, idle: 0 })) : [])]; };
+    if (!hide.has('mp')) sh.push({ name: L('Manpower & equipment', 'العمالة والمعدات'), rows: [H0, ...[[L('Staff', 'الموظفون'), plk(M.st, 'Indirect'), 1], [L('Labour', 'العمالة'), plk(M.lb, 'Direct'), 1], [L('Equipment', 'المعدات'), M.eq, 0]].flatMap(([t, A, mp]) => A.map(e => [t, e.p6 ? `${e.k} (P6)` : listVal('resources', e.k), ...(pOn ? [mp ? Math.round(e.p6 ? e.pl : PP.by.get(e.k) || 0) : null] : []), e.mc, e.sc, e.mc + e.sc, e.idle || null]))], styles: { headerRows: [0] }, widths: [14, 36, ...(pOn ? [12] : []), 16, 16, 12, 10], freeze: 'A2', autoFilter: 1 });
     if (!hide.has('hse') && x) sh.push({ name: L('HSE', 'السلامة'), rows: [[L('Item', 'البند'), L('Value', 'القيمة')], ...MOD.hse.fields.filter(f => !['date', 'day'].includes(f.k)).map(f => [FL(f), (() => { const v = f.t === 'calc' ? f.calc(x) : x[f.k]; return v === '' || v === undefined || v === null ? null : typeof v === 'number' || isNum(v) && f.t !== 'area' ? N(v) : String(v); })()]).filter(y => y[1] !== null)], styles: { headerRows: [0] }, widths: [44, 50] });
-    if (!hide.has('act')) { const rows = []; DREP.tree(o).forEach(p => p.kids.forEach(b => b.kids.forEach(l => l.a.filter(a => a.nm).forEach(a => rows.push([p.n, b.n, l.n, a.id || '', a.nm, a.as ? dt(a.as) : null, dt(a.ff), { n: a.pct / 100, fmt: 'pct' }, a.man ? L('added in the report', 'مضاف في التقرير') : a.chg ? L('edited in the report', 'معدّل في التقرير') : a.done ? L('completed', 'مكتمل') : ''])))));
-      sh.push({ name: L('Activities', 'الأنشطة'), rows: [[L('Phase', 'المرحلة'), L('Building', 'المبنى'), L('Level', 'المستوى'), L('Activity ID', 'رقم النشاط'), L('Activity', 'النشاط'), L('Actual start', 'البدء الفعلي'), L('Forecast finish', 'الانتهاء المتوقع'), '%', L('Note', 'ملاحظة')], ...rows], styles: { headerRows: [0] }, widths: [16, 16, 18, 24, 60, 13, 13, 8, 18], freeze: 'A2', autoFilter: 1 }); }
+    if (!hide.has('act')) { const rows = []; DREP.tree(o).forEach(p => p.kids.forEach(b => b.kids.forEach(l => l.a.filter(a => a.nm).forEach(a => rows.push([p.n, b.n, l.n, a.id || '', a.nm, a.wk || '', dt(a.ps), dt(a.pf), a.man ? L('added in the report', 'مضاف في التقرير') : a.done ? L('completed', 'مكتمل') : ''])))));
+      sh.push({ name: L('Activities', 'الأنشطة'), rows: [[L('Phase', 'المرحلة'), L('Building', 'المبنى'), L('Level', 'المستوى'), L('Activity ID', 'رقم النشاط'), L('Activity', 'النشاط'), L('Ongoing work on the report date', 'الأعمال الجارية بتاريخ التقرير'), L('Planned start', 'البدء المخطط'), L('Planned finish', 'الانتهاء المخطط'), L('Note', 'ملاحظة')], ...rows], styles: { headerRows: [0] }, widths: [16, 16, 18, 24, 56, 56, 13, 13, 18], freeze: 'A2', autoFilter: 1 }); }
     if (!hide.has('la')) sh.push(o.laSrc === 'cy' ? { name: L('Look-ahead', 'النظرة المستقبلية'), rows: [[L('Element', 'العنصر'), L('Phase', 'المرحلة'), L('Building', 'المبنى'), L('Level', 'المستوى'), L('Start', 'البدء'), L('Cycle date', 'تاريخ الدورة'), '%', L('Delayed', 'متأخر')], ...o.la.map(a => [a.el, a.ph, a.b, a.l, dt(a.s), dt(a.f), { n: a.pct / 100, fmt: 'pct' }, a.late ? L('Yes', 'نعم') : ''])], styles: { headerRows: [0] }, widths: [24, 16, 18, 16, 13, 13, 8, 10], freeze: 'A2', autoFilter: 1 }
       : { name: L('Look-ahead', 'النظرة المستقبلية'), rows: [[L('Activity ID', 'رقم النشاط'), L('Activity', 'النشاط'), L('Phase', 'المرحلة'), L('Building', 'المبنى'), L('Level', 'المستوى'), L('Start', 'البدء'), L('Finish', 'الانتهاء'), L('Duration (d)', 'المدة (يوم)'), L('Late start', 'متأخر البدء')], ...o.la.map(a => [a.id, a.nm, a.ph, a.b, a.l, dt(a.s), dt(a.f), a.od, a.late ? L('Yes', 'نعم') : ''])], styles: { headerRows: [0] }, widths: [24, 60, 16, 16, 16, 13, 13, 10, 10], freeze: 'A2', autoFilter: 1 });
     if (!hide.has('eng')) sh.push({ name: L('Engineering & DC', 'الهندسة والوثائق'), rows: [[L('Drawings', 'المخططات'), L('Register', 'السجل'), L('Submitted to date', 'المقدم حتى التاريخ'), L('Submitted today', 'قُدم اليوم'), L('Reviewed today', 'رُوجع اليوم'), L('Under review', 'تحت المراجعة'), L('Approved', 'معتمد')], ...o.eng.map(g => [g.l, g.n, g.sub, g.subT, g.revT, g.ur, g.ap]), [], [L('Doc type', 'نوع المستند'), L('Direction', 'الاتجاه'), L('Reference', 'المرجع'), L('Title / subject', 'العنوان'), L('Qty', 'العدد')], ...o.dcT.map(d => [d.docType || '', d.direction || '', d.ref || '', d.title || '', N(d.qty) || 1])], styles: { headerRows: [0, o.eng.length + 2] }, widths: [30, 12, 30, 50, 12, 12, 12] });
@@ -9676,6 +9726,43 @@ h2{font-size:10.5pt;color:#0F2A4A;border-bottom:1.5pt solid #0F2A4A;margin:10pt 
     sh.forEach(s => { s.name = s.name.slice(0, 31); s.rtl = S.lang === 'ar'; });
     saveOutput(DREP.fname(r, 'xlsx'), await XLSXW.build(sh), 'Exports');
   }
+};
+/* decision 164: the activities the site team can choose for a date – every activity of the P6 schedule not completed at the cut-off of the report (milestones out), with its status and planned dates */
+DREP.cand = w => { const o = DREP.data(w); if (!o.cut || !SCH()) return []; const sel = new Set((w.acts || {}).sel || []), kZ = CODE.role('zone'), kB = CODE.role('building'), kL = CODE.role('level');
+  return PROG.rows(o.cut._id).filter(x => !PROG.isMs(x.a) && (x.e.status !== 'Completed' || sel.has(x.a.id))).map(x => ({ id: x.a.id, nm: x.a.name, st: x.e.status, ps: x.a.ps || '', pf: x.a.pf || '', ph: DREP.cv(x.a, kZ), b: DREP.cv(x.a, kB), l: DREP.cv(x.a, kL) }))
+    .sort((a, b) => DREP.lc(o, a, b) || String(a.ps).localeCompare(String(b.ps)) || String(a.id).localeCompare(String(b.id), 'en', { numeric: true })); };
+DREP.apick = (w, done) => {
+  const L = LBL, C = DREP.cand(w), d = w.date; if (!C.length) return toast(L('No cut-off / P6 schedule on the platform.', 'لا يوجد تاريخ قطع / برنامج P6 على المنصة.'), 'bad');
+  const sel = new Set((w.acts || {}).sel || []), st = { f: sel.size ? 'sel' : 'ip', q: '' }, near = c => c.st !== 'In Progress' && c.ps && c.ps <= D.add(d, 7) && (c.pf || c.ps) >= D.add(d, -7), MAX = 400;
+  const F = [['sel', L('Selected', 'المختارة')], ['ip', L('In progress', 'الجارية')], ['nr', L('Planned around the date (±7 days)', 'المخطط حول التاريخ (±7 أيام)')], ['all', L('All not completed', 'كل غير المكتملة')]];
+  const stL = v => v === 'In Progress' ? L('In progress', 'جارٍ') : v === 'Completed' ? L('Completed', 'مكتمل') : L('Not started', 'لم يبدأ');
+  modal({ title: `${L('Activities worked on', 'الأنشطة المنفذة في')} ${D.fmt(d)} · ${h(DREP.sno(w))}`, size: 'lg drpk',
+    body: `<div class="drpk-t"><input class="in search" type="search" data-q placeholder="${h(L('Search activity ID, name, building, level…', 'ابحث برقم النشاط أو الاسم أو المبنى أو المستوى…'))}"><div class="drpk-f" data-f>${F.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join('')}</div></div>
+      <div class="tiny muted drpk-h">${L('Tick the activities worked on site on the report date. Planned start / finish are the dates of the latest P6 update.', 'اختر الأنشطة التي نُفذت بالموقع في تاريخ التقرير. البدء والانتهاء المخطط من آخر تحديث P6.')}</div><div class="drpk-l" data-l></div>`,
+    foot: `<span class="drpk-n" data-n></span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-o>${ic('ok')}${L('Apply', 'تطبيق')}</button>`,
+    onMount: (el, close) => { const q = el.querySelector('[data-q]'), lst = el.querySelector('[data-l]'), cnt = () => { el.querySelector('[data-n]').textContent = L(`${sel.size} selected`, `${sel.size} مختار`); };
+      const draw = () => { el.querySelectorAll('[data-f] button').forEach(b => b.classList.toggle('on', b.dataset.k === st.f)); const t = st.q.trim().toLowerCase();
+        const A = C.filter(c => (st.f === 'sel' ? sel.has(c.id) : st.f === 'ip' ? c.st === 'In Progress' : st.f === 'nr' ? near(c) : true) && (!t || [c.id, c.nm, c.ph, c.b, c.l].join(' ').toLowerCase().includes(t)));
+        lst.innerHTML = A.length ? `<table class="t drpk-tb"><thead><tr><th style="width:28px"><input type="checkbox" data-all ${A.slice(0, MAX).every(c => sel.has(c.id)) ? 'checked' : ''}></th><th>${L('Activity ID', 'رقم النشاط')}</th><th>${L('Activity', 'النشاط')}</th><th>${L('Location', 'الموقع')}</th><th>${L('Status', 'الحالة')}</th><th>${L('Planned start', 'البدء المخطط')}</th><th>${L('Planned finish', 'الانتهاء المخطط')}</th></tr></thead><tbody>${A.slice(0, MAX).map(c => `<tr data-id="${h(c.id)}" class="${sel.has(c.id) ? 'on' : ''}"><td><input type="checkbox" ${sel.has(c.id) ? 'checked' : ''}></td><td dir="ltr" class="mono">${h(c.id)}</td><td>${h(c.nm)}</td><td>${[c.ph, c.b, c.l].filter(Boolean).map(h).join(' · ')}</td><td>${stL(c.st)}</td><td dir="ltr">${c.ps ? D.fmt(c.ps) : ''}</td><td dir="ltr">${c.pf ? D.fmt(c.pf) : ''}</td></tr>`).join('')}</tbody></table>${A.length > MAX ? `<div class="tiny muted" style="padding:6px">${L(`${A.length - MAX} more – refine the search.`, `${A.length - MAX} أخرى – ضيّق البحث.`)}</div>` : ''}`
+          : `<div class="empty" style="padding:18px">${L('No activity matches.', 'لا توجد أنشطة مطابقة.')}</div>`;
+        const all = lst.querySelector('[data-all]'); if (all) all.onchange = () => { A.slice(0, MAX).forEach(c => all.checked ? sel.add(c.id) : sel.delete(c.id)); draw(); };
+        lst.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = ev => { const id = tr.dataset.id, cb = tr.querySelector('input'); if (ev.target !== cb) cb.checked = !cb.checked; if (cb.checked) sel.add(id); else sel.delete(id); tr.classList.toggle('on', cb.checked); cnt(); });
+        cnt(); };
+      el.querySelectorAll('[data-f] button').forEach(b => b.onclick = () => { st.f = b.dataset.k; draw(); });
+      q.oninput = () => { st.q = q.value; if (st.q && st.f !== 'all') st.f = 'all'; draw(); };
+      el.querySelector('[data-c]').onclick = close; el.querySelector('[data-o]').onclick = () => { const order = new Map(C.map((c, i) => [c.id, i])); close(); done([...sel].sort((a, b) => (order.get(a) ?? 1e9) - (order.get(b) ?? 1e9))); };
+      draw(); setTimeout(() => q.focus(), 50); } });
+};
+// the P6 labour trades ↔ the trades of the Manpower & Equipment page (saved on the project: params.mpMap; used by every daily report)
+DREP.mpDlg = done => {
+  const L = LBL, B = S.db.baseline || S.db.schedule, crafts = [...new Set(((B && B.rsrc) || []).filter(x => x.t === 'L').map(x => x.n))], lk = DREP.mpLink(crafts), R = DREP.mpTrades();
+  modal({ title: L('P6 labour trades ↔ trades of the platform', 'مهن العمالة في P6 ↔ مهن المنصة'), size: 'md',
+    body: `<div class="tiny muted" style="margin-bottom:8px">${L('The planned manpower of the daily report comes from the labour resources of the P6 schedule. Link each P6 trade to the trade used on the Manpower & Equipment page (same names are linked automatically). The link is saved on the project and used by every daily report.', 'العمالة المخططة في التقرير اليومي تُقرأ من موارد العمالة في برنامج P6. اربط كل مهنة في P6 بالمهنة المستخدمة في صفحة العمالة والمعدات (الأسماء المتطابقة تُربط تلقائياً). يُحفظ الربط على المشروع ويُستخدم في كل التقارير اليومية.')}</div>
+      <table class="t drmp"><thead><tr><th>${L('P6 labour resource', 'مورد العمالة في P6')}</th><th>${L('Trade on the platform', 'المهنة في المنصة')}</th></tr></thead><tbody>${crafts.map((c, i) => `<tr><td dir="auto"><b>${h(c)}</b></td><td><select class="in" data-i="${i}"><option value="">${L('— not linked (listed as P6) —', '— غير مربوط (يظهر كـ P6) —')}</option>${R.map(x => `<option value="${h(x.v)}" ${lk.get(c) === x.v ? 'selected' : ''}>${h(listVal('resources', x.v))}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`,
+    foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-o>${ic('ok')}${T('save') !== 'save' ? T('save') : L('Save', 'حفظ')}</button>`,
+    onMount: (el, close) => { el.querySelector('[data-c]').onclick = close;
+      el.querySelector('[data-o]').onclick = () => { const M = {}; el.querySelectorAll('select[data-i]').forEach(s => { M[crafts[+s.dataset.i]] = s.value; });
+        S.db.params = stamp(Object.assign(clone(S.db.params || {}), { mpMap: M })); touch('parameters', LBL('Daily report: P6 labour trades linked', 'التقرير اليومي: ربط مهن العمالة في P6')); close(); toast(T('saved') !== 'saved' ? T('saved') : 'OK', 'ok'); done(); }; } });
 };
 Object.assign(AL_ACT, { 'daily report created': ['Daily report created', 'إنشاء تقرير يومي'], 'daily report saved': ['Daily report saved', 'حفظ تقرير يومي'], 'daily report deleted': ['Daily report deleted', 'حذف تقرير يومي'], 'daily report printed': ['Daily report printed', 'طباعة تقرير يومي'], 'daily report exported': ['Daily report exported', 'تصدير تقرير يومي'] });
 
@@ -9726,12 +9813,22 @@ PAGES.drep = v => {
     if (a === 'call') { w.col = DREP.tree(DREP.data(w)).map(n => n.k); dirty(); return paint(); }
     if (a === 'las' || a === 'lad') { if (a === 'las') w.laSrc = k; else w.laDays = N(k); dirty(); return paint(); }
     if (!ed) return;
+    // decision 164: activities worked on the date (chosen from the P6 schedule) | all in progress; link of the P6 labour trades
+    if (a === 'amode') { if (w.acts.mode === k) return; w.acts.mode = k; dirty(); return paint(); }
+    if (a === 'asel') return DREP.apick(w, ids => { w.acts.sel = ids; Object.keys(w.acts.ov).forEach(id => { if (!ids.includes(id)) delete w.acts.ov[id]; }); dirty(); paint(); });
+    if (a === 'mpl') return DREP.mpDlg(() => paint());
+    if (a === 'prev' && k === 'act') { const pv = DREP.list().find(r => r._id !== w._id && r.date < w.date), q = pv ? DREP.norm(clone(pv)) : null, cand = new Map(DREP.cand(w).map(c => [c.id, c]));
+      const ids = q ? (q.acts.mode === 'day' ? q.acts.sel : DREP.data(q).items.filter(x => !x.man).map(x => x.id)).filter(id => cand.has(id)) : [], adds = q ? q.acts.add.filter(x => String(x.nm || '').trim()) : [];
+      if (!ids.length && !adds.length) return toast(pv ? L(`${DREP.sno(pv)} has nothing to copy in this section.`, `لا يوجد ما يُنسخ في هذا القسم من ${DREP.sno(pv)}.`) : L('No earlier daily report.', 'لا يوجد تقرير يومي سابق.'), 'bad');
+      const A = w.acts; A.sel = [...new Set([...A.sel, ...ids])]; ids.forEach(id => { const t = ((q.acts.ov || {})[id] || {}).wk; if (t && !(A.ov[id] || {}).wk) A.ov[id] = Object.assign(A.ov[id] || {}, { wk: t }); });
+      adds.forEach(x => { if (!A.add.some(y => DREP.mpNorm(y.nm).join(' ') === DREP.mpNorm(x.nm).join(' '))) A.add.push(Object.assign(clone(x), { k: uid() })); });
+      toast(L(`Copied from ${DREP.sno(pv)} (${D.fmt(pv.date)}) – ${ids.length + adds.length} activities`, `تم النسخ من ${DREP.sno(pv)} (${D.fmt(pv.date)}) – ${ids.length + adds.length} نشاط`), 'ok'); dirty(); return paint(); }
     if (a === 'hide' || a === 'show') { const s = new Set(w.hide || []); if (a === 'hide') s.add(k); else s.delete(k); w.hide = [...s]; }
-    else if (a === 'add' && k === 'act') { const m = { k: uid(), ph: '', b: '', l: '', nm: '', pct: '', ff: '' }; w.acts.add.push(m); foc = `acts|m|${m.k}|nm`; }
+    else if (a === 'add' && k === 'act') { const m = { k: uid(), ph: '', b: '', l: '', nm: '', wk: '', ps: '', pf: '' }; w.acts.add.push(m); foc = `acts|m|${m.k}|nm`; }
     else if (a === 'add') { w[k] = w[k] || []; w[k].push(NEW[k]()); foc = `${k}|${w[k].length - 1}|${FIRST[k]}`; }
     else if (a === 'adda') { const g = {}; k.split('|').forEach(s => { const i = s.indexOf(':'); g[s.slice(0, i)] = s.slice(i + 1); });
-      const m = { k: uid(), g: 1, ph: g.p === '~o' ? '' : g.p || '', b: g.b || '', l: g.l || '', nm: '', pct: '', ff: '' }; if (g.p === '~o') delete m.g; w.acts.add.push(m); foc = `acts|m|${m.k}|nm`; w.col = (w.col || []).filter(c => !k.startsWith(c)); }
-    else if (a === 'dela') { if (k.startsWith('m:')) w.acts.add = w.acts.add.filter(y => y.k !== k.slice(2)); else { w.acts.del = [...new Set([...(w.acts.del || []), k])]; delete w.acts.ov[k]; } }
+      const m = { k: uid(), g: 1, ph: g.p === '~o' ? '' : g.p || '', b: g.b || '', l: g.l || '', nm: '', wk: '', ps: '', pf: '' }; if (g.p === '~o') delete m.g; w.acts.add.push(m); foc = `acts|m|${m.k}|nm`; w.col = (w.col || []).filter(c => !k.startsWith(c)); }
+    else if (a === 'dela') { if (k.startsWith('m:')) w.acts.add = w.acts.add.filter(y => y.k !== k.slice(2)); else if (w.acts.mode === 'day') { w.acts.sel = w.acts.sel.filter(id => id !== k); delete w.acts.ov[k]; } else { w.acts.del = [...new Set([...(w.acts.del || []), k])]; delete w.acts.ov[k]; } }
     else if (a === 'resa') w.acts.del = [];
     else if (a === 'prev') { const pv = DREP.list().find(r => r._id !== w._id && r.date < w.date), q = pv ? DREP.norm(clone(pv)) : null, t = v => String(v || '').trim();
       const add = !q ? [] : k === 'rem' ? (t(q.rem) ? [q.rem] : []) : (q[k] || []).filter(x => k === 'mats' ? t(x.item) : k === 'vl' ? t(x.nm) || t(x.org) : t(x.desc));
@@ -9902,12 +9999,13 @@ Object.assign(DREP, {
      (added / changed / removed line, field: before → after) and every error by sheet · row · column. Errors block the import.
      "Apply" writes the changes to the report on the screen (not to the database): the user reviews them on the A4 page and presses Save (or Discard).
    - What Excel can change: report no., submitted to, weather, working hours, look-ahead source / days, general remarks, sections shown,
-     activities (report %, forecast finish, include / remove, added activities), site issues, materials, visitors, quality, photo location /
+     activities (ongoing work of the date, include / remove, added activities – decision 164: no %, planned start / finish read from P6), site issues, materials, visitors, quality, photo location /
      description, sign-off. Platform data (time, manpower, HSE, look-ahead lines, engineering & documents) stay read from their pages.
    - Lines of the list sheets are matched by the "#" column (the line number on export): edit a line in place, delete a row to delete the line,
      type new lines in the empty rows (no "#"). */
 const DRX = {
-  VER: 'DCP-DREP-XL-1',
+  VER: 'DCP-DREP-XL-2',   // decision 164: activities = ongoing work + P6 planned start / finish (no %); files of version 1 are read without their Activities sheet
+  VERS: ['DCP-DREP-XL-1', 'DCP-DREP-XL-2'],
   YN: [['Yes', 'Yes', 'نعم'], ['No', 'No', 'لا']],
   LAS: [['xer', 'P6 update (XER)', 'تحديث P6 (XER)'], ['cy', 'Site cycle', 'دورة الموقع']],
   // [code, English, Arabic] choices of the report (DREP lists are [English = code, Arabic])
@@ -9957,8 +10055,8 @@ const DRX = {
       [{ v: 'How to use', s: 'ttl' }, { v: 'طريقة الاستخدام', s: 'ttl' }],
       ['1. Update the cream cells only. Grey cells come from the platform and are not imported.', '١. حدّث الخانات الكريمية فقط. الخانات الرمادية من المنصة ولا يتم استيرادها.'],
       ['2. Lists (issues, materials, visitors, quality, sign-off): edit a line in place; delete the row to delete the line; type new lines in the empty rows (leave "#" empty).', '٢. القوائم (المشاكل، المواد، الزوار، الجودة، التوقيعات): عدّل السطر مكانه؛ احذف الصف لحذف السطر؛ أضف الأسطر الجديدة في الصفوف الفارغة (اترك "#" فارغاً).'],
-      ['3. Activities: change "Report %", "Forecast finish" or "Include" (No = removed from this report). Add activities in the empty rows without an Activity ID.', '٣. الأنشطة: غيّر "نسبة التقرير" أو "الانتهاء المتوقع" أو "إدراج" (لا = حذف من هذا التقرير). أضف الأنشطة في الصفوف الفارغة بدون رقم نشاط.'],
-      ['4. Use the drop-down lists. Dates as dates (e.g. 07-Dec-2026), percentages 0–100.', '٤. استخدم القوائم المنسدلة. التواريخ بصيغة تاريخ (مثل 07-Dec-2026)، والنسب من 0 إلى 100.'],
+      ['3. Activities: type the ongoing work of the date. "Include" Yes = listed in the report (worked on today), No = not listed. Type any Activity ID of the P6 schedule in an empty row to add it; activities without an ID go in the empty rows (Activity column). Planned start / finish come from P6.', '٣. الأنشطة: اكتب الأعمال الجارية في تاريخ التقرير. "إدراج" نعم = يظهر في التقرير (منفذ اليوم)، لا = لا يظهر. اكتب أي رقم نشاط من برنامج P6 في صف فارغ لإضافته؛ والأنشطة بدون رقم تُكتب في الصفوف الفارغة (عمود النشاط). البدء والانتهاء المخطط من P6.'],
+      ['4. Use the drop-down lists. Dates as dates (e.g. 07-Dec-2026), numbers as numbers.', '٤. استخدم القوائم المنسدلة. التواريخ بصيغة تاريخ (مثل 07-Dec-2026)، والأرقام كأرقام.'],
       ['5. Do not rename the sheets or the headers. Keep the file as .xlsx.', '٥. لا تغيّر أسماء الأوراق أو العناوين. احفظ الملف بصيغة xlsx.'],
       ['6. On the portal: Daily report › Excel › Import from Excel › check the preview › Apply › review the report › Save.', '٦. على البوابة: التقرير اليومي › Excel › استيراد من Excel › راجع المعاينة › تطبيق › راجع التقرير › حفظ.'],
       [''], [{ v: 'Editable', s: 'in' }, { v: 'قابل للتعديل', s: 'in' }], [{ v: 'From the platform (read-only)', s: 'ro' }, { v: 'من المنصة (للقراءة فقط)', s: 'ro' }], [''],
@@ -9980,16 +10078,18 @@ const DRX = {
     const sr = [[title('sec')], [NT(L('No = the section is hidden from the report (the sections are renumbered).', 'لا = القسم مخفي من التقرير (يُعاد ترقيم الأقسام).'))], [H('Code', 'الرمز'), H('Section', 'القسم'), H('Show in the report', 'يظهر في التقرير')],
       ...DRX.SECX().map(([k, en, a]) => [R(k), R(H(en, a)), I(DRX.lbl(DRX.YN, hide.has(k) ? 'No' : 'Yes'))])];
     sh.push({ name: DRX.shName('sec'), rows: sr, styles: { headerRows: [2] }, widths: [10, 52, 22], validations: [VAL('C', 4, 'sel_yn')], freeze: 'A4', rtl: ar, rtlView: ar });
-    // 4 activities in progress (cut-off) + activities added in the report + activities removed (Include = No)
-    const ar_ = [], C = o.cut ? `${D.fmt(o.cut.date)}` : '';
+    // 4 activities (decision 164): 'day' = the activities chosen for the date (Include Yes) + the other activities in progress at the cut-off (Include No);
+    //   'all' = in progress at the cut-off (Yes) + removed (No); + activities added in the report. Ongoing work editable; planned start / finish from P6 (read-only)
+    const ar_ = [], C = o.cut ? `${D.fmt(o.cut.date)}` : '', day = o.amode === 'day';
     DREP.tree(o).forEach(P_ => P_.kids.forEach(B => B.kids.forEach(Lv => Lv.a.forEach(a => ar_.push(a)))));
-    const actRow = (a, inc) => a.man ? [R(''), I(a.ph), I(a.b), I(a.l), I(a.nm), R(''), I(isNum(a.pct) ? N(a.pct) : ''), I(dt(a.ff)), I(DRX.lbl(DRX.YN, 'Yes')), R(L('added in the report', 'مضاف في التقرير')), R('m:' + a.k)]
-      : [R(a.id), R(a.ph), R(a.b), R(a.l), R(a.nm), R(N(a.p0)), I(N(a.pct)), I(dt(a.ff)), I(DRX.lbl(DRX.YN, inc ? 'Yes' : 'No')), R(!inc ? L('removed from the report', 'محذوف من التقرير') : a.chg ? L('edited in the report', 'معدّل في التقرير') : ''), R('')];
-    const blank = n => Array.from({ length: n }, () => [R(''), I(''), I(''), I(''), I(''), R(''), I(''), I(''), I(''), R(''), R('')]);
-    const acts = [[title('act')], [NT(`${o.cut ? `${L('Activities in progress at the cut-off', 'الأنشطة الجارية بتاريخ القطع')} ${C}` : L('No cut-off / P6 schedule on the platform', 'لا يوجد تاريخ قطع / برنامج P6 على المنصة')} · ${L('Report % and forecast finish change this report only (not the Progress page).', 'نسبة التقرير والانتهاء المتوقع تخص هذا التقرير فقط (وليس صفحة الإنجاز).')}`)],
-      [H('Activity ID', 'رقم النشاط'), H('Phase', 'المرحلة'), H('Building', 'المبنى'), H('Level', 'المستوى'), H('Activity', 'النشاط'), H('Cut-off %', 'نسبة القطع'), H('Report %', 'نسبة التقرير'), H('Forecast finish', 'الانتهاء المتوقع'), H('Include', 'إدراج'), H('Note', 'ملاحظة'), H('Ref', 'مرجع')],
-      ...ar_.map(a => actRow(a, true)), ...o.actDel.map(a => actRow(a, false)), ...blank(20)];
-    sh.push({ name: DRX.shName('act'), rows: acts, styles: { headerRows: [2] }, widths: [24, 16, 16, 16, 56, 11, 11, 15, 10, 22, 10], validations: [VAL('I', 4, 'sel_yn')], freeze: 'A4', autoFilter: 3, rtl: ar, rtlView: ar });
+    const off = day ? DREP.cand(r).filter(c => c.st === 'In Progress' && !(r.acts.sel || []).includes(c.id)) : o.actDel, stN = a => a.st === 'In Progress' ? L('in progress in P6', 'جارٍ في P6') : a.st === 'Completed' ? L('completed', 'مكتمل') : L('not started in P6', 'لم يبدأ في P6');
+    const actRow = (a, inc) => a.man ? [R(''), I(a.ph), I(a.b), I(a.l), I(a.nm), I(a.wk || ''), I(dt(a.ps)), I(dt(a.pf)), I(DRX.lbl(DRX.YN, 'Yes')), R(L('added in the report', 'مضاف في التقرير')), R('m:' + a.k)]
+      : [R(a.id), R(a.ph), R(a.b), R(a.l), R(a.nm), I(inc ? a.wk || '' : ''), R(dt(a.ps)), R(dt(a.pf)), I(DRX.lbl(DRX.YN, inc ? 'Yes' : 'No')), R(!inc ? (day ? `${stN(a)} · ${L('not listed', 'غير مدرج')}` : L('removed from the report', 'محذوف من التقرير')) : day && a.st !== 'In Progress' ? stN(a) : ''), R('')];
+    const blank = n => Array.from({ length: n }, () => [I(''), I(''), I(''), I(''), I(''), I(''), I(''), I(''), I(''), R(''), R('')]);
+    const acts = [[title('act')], [NT(`${!o.cut ? L('No cut-off / P6 schedule on the platform', 'لا يوجد تاريخ قطع / برنامج P6 على المنصة') : day ? `${L('Activities worked on the report date (Include = Yes) and the other activities in progress at the cut-off', 'الأنشطة المنفذة في تاريخ التقرير (إدراج = نعم) وباقي الأنشطة الجارية بتاريخ القطع')} ${C}` : `${L('Activities in progress at the cut-off', 'الأنشطة الجارية بتاريخ القطع')} ${C}`} · ${L('Type the ongoing work of the date; planned start / finish are read from P6.', 'اكتب الأعمال الجارية في تاريخ التقرير؛ البدء والانتهاء المخطط من P6.')}`)],
+      [H('Activity ID', 'رقم النشاط'), H('Phase', 'المرحلة'), H('Building', 'المبنى'), H('Level', 'المستوى'), H('Activity', 'النشاط'), H('Ongoing work on the report date', 'الأعمال الجارية بتاريخ التقرير'), H('Planned start', 'البدء المخطط'), H('Planned finish', 'الانتهاء المخطط'), H('Include', 'إدراج'), H('Note', 'ملاحظة'), H('Ref', 'مرجع')],
+      ...ar_.map(a => actRow(a, true)), ...off.map(a => actRow(a, false)), ...blank(20)];
+    sh.push({ name: DRX.shName('act'), rows: acts, styles: { headerRows: [2] }, widths: [24, 16, 16, 16, 50, 50, 14, 14, 10, 22, 10], validations: [VAL('I', 4, 'sel_yn')], freeze: 'A4', autoFilter: 3, rtl: ar, rtlView: ar });
     // 5–8 + sign-off: the numbered lists
     DRX.LISTS().forEach(([k, shk, sec, key, cols]) => { const A = (r[k] || []).filter(it => key.some(f => String(it[f] || '').trim()));
       const cell = (c, it) => { const v = it[c[0]]; return c[3] === 'sel' ? I(DRX.lbl(c[4], v)) : c[3] === 'date' ? I(dt(v)) : c[3] === 'num' ? I(isNum(v) ? N(v) : (v || '')) : c[3] === 'sig' ? I(DREP.sgL(v)) : I(v || ''); };
@@ -10033,7 +10133,7 @@ const DRX = {
     const fmtV = (kind, v, A) => v === '' || v === undefined || v === null ? '—' : kind === 'date' ? D.fmt(v) : kind === 'sel' || kind === 'to' || kind === 'las' || kind === 'yn' ? DRX.lbl(A, v) : kind === 'sig' ? DREP.sgL(v) : String(v);
     // identity of the file
     const meta = {}, ms = book.sheets.find(s => s.name === '_meta'); if (ms) ms.rows.forEach(rw => { if (rw && rw[0]) meta[String(rw[0])] = rw[1]; });
-    if (!ms || meta.ver !== DRX.VER) { E_('', '', '', L('This file is not a daily report update template of the platform. Export the template from the report (Excel › Update template) and fill it in.', 'هذا الملف ليس نموذج تحديث تقرير يومي من المنصة. صدّر النموذج من التقرير (Excel › نموذج التحديث) ثم املأه.')); return { err, warn, ch, meta, next: nx }; }
+    if (!ms || !DRX.VERS.includes(meta.ver)) { E_('', '', '', L('This file is not a daily report update template of the platform. Export the template from the report (Excel › Update template) and fill it in.', 'هذا الملف ليس نموذج تحديث تقرير يومي من المنصة. صدّر النموذج من التقرير (Excel › نموذج التحديث) ثم املأه.')); return { err, warn, ch, meta, next: nx }; }
     if (meta.project && S.db.id && meta.project !== S.db.id) { E_('', '', '', L(`This file belongs to another project (${meta.code || meta.project}).`, `هذا الملف يخص مشروعاً آخر (${meta.code || meta.project}).`)); return { err, warn, ch, meta, next: nx }; }
     const other = meta.report !== w._id, fr = other ? DREP.list().find(x => x._id === meta.report) : null;
     if (other) warn.push({ k: 'other', msg: L(`The file was exported from ${fr ? `${DREP.sno(fr)} of ${D.fmt(fr.date)}` : `DR-${String(N(meta.no)).padStart(3, '0')} of ${D.fmt(DRX.date(meta.date) || '')}`}, not from the report open (${DREP.sno(w)} of ${D.fmt(w.date)}).`, `تم تصدير الملف من ${fr ? `${DREP.sno(fr)} بتاريخ ${D.fmt(fr.date)}` : `DR-${String(N(meta.no)).padStart(3, '0')} بتاريخ ${D.fmt(DRX.date(meta.date) || '')}`} وليس من التقرير المفتوح (${DREP.sno(w)} بتاريخ ${D.fmt(w.date)}).`) });
@@ -10066,44 +10166,46 @@ const DRX = {
           const was = !hide.has(code), now = yn === 'Yes'; if (was === now) continue; if (now) hide.delete(code); else hide.add(code);
           C_('sec', L(x[1], x[2]), 'chg', [[L('Shown', 'ظاهر'), DRX.lbl(DRX.YN, was ? 'Yes' : 'No'), DRX.lbl(DRX.YN, now ? 'Yes' : 'No')]]); }
         nx.hide = [...hide]; } }
-    // activities
+    // activities (decision 164): ongoing work, include / not, added activities; a file of version 1 (report % / forecast finish) is not read here
     const as = DRX.sheet(book, 'act');
-    if (!as) miss.push(shL('act')); else {
-      const AD = [['id', 'Activity ID', 'رقم النشاط'], ['ph', 'Phase', 'المرحلة'], ['b', 'Building', 'المبنى'], ['l', 'Level', 'المستوى'], ['nm', 'Activity', 'النشاط'], ['p0', 'Cut-off %', 'نسبة القطع'], ['pct', 'Report %', 'نسبة التقرير'], ['ff', 'Forecast finish', 'الانتهاء المتوقع'], ['inc', 'Include', 'إدراج'], ['note', 'Note', 'ملاحظة'], ['ref', 'Ref', 'مرجع']];
+    if (meta.ver !== DRX.VER) warn.push({ k: 'v1', msg: L('This file was exported before the activities table changed (ongoing work + planned dates): its Activities sheet is not read. Export a new template to update the activities.', 'تم تصدير هذا الملف قبل تعديل جدول الأنشطة (الأعمال الجارية + التواريخ المخططة): لم تتم قراءة ورقة الأنشطة. صدّر نموذجاً جديداً لتحديث الأنشطة.') });
+    else if (!as) miss.push(shL('act')); else {
+      const AD = [['id', 'Activity ID', 'رقم النشاط'], ['ph', 'Phase', 'المرحلة'], ['b', 'Building', 'المبنى'], ['l', 'Level', 'المستوى'], ['nm', 'Activity', 'النشاط'], ['wk', 'Ongoing work on the report date', 'الأعمال الجارية بتاريخ التقرير'], ['ps', 'Planned start', 'البدء المخطط'], ['pf', 'Planned finish', 'الانتهاء المخطط'], ['inc', 'Include', 'إدراج'], ['note', 'Note', 'ملاحظة'], ['ref', 'Ref', 'مرجع']];
       const cm = DRX.cols(as, AD);
-      if (!cm || cm.m.id === undefined || cm.m.pct === undefined) E_(shL('act'), '', '', L('The header row was not found – do not rename the headers.', 'لم يتم العثور على صف العناوين – لا تغيّر العناوين.'));
-      else { const P6 = new Map([...o.items.filter(a => !a.man), ...o.actDel].map(a => [a.id, a])), del = new Set(nx.acts.del || []), ov = nx.acts.ov, ADD0 = new Map((cur.acts.add || []).map(a => [a.k, a])), add = [], seen = new Set(), unk = [];
-        const g = (rw, k) => cm.m[k] === undefined ? null : rw[cm.m[k]], hn = k => { const x = AD.find(y => y[0] === k); return L(x[1], x[2]); };
+      if (!cm || cm.m.id === undefined || cm.m.inc === undefined || cm.m.wk === undefined) E_(shL('act'), '', '', L('The header row was not found – do not rename the headers.', 'لم يتم العثور على صف العناوين – لا تغيّر العناوين.'));
+      else { const day = nx.acts.mode === 'day', P6 = new Map((day ? DREP.cand(cur) : [...o.items.filter(a => !a.man), ...o.actDel]).map(a => [a.id, a])), del = new Set(nx.acts.del || []), sel = new Set(nx.acts.sel || []), ov = nx.acts.ov, ADD0 = new Map((cur.acts.add || []).map(a => [a.k, a])), add = [], seen = new Set(), unk = [], wkNo = [];
+        const g = (rw, k) => cm.m[k] === undefined ? null : rw[cm.m[k]], hn = k => { const x = AD.find(y => y[0] === k); return L(x[1], x[2]); }, isIn = id => day ? sel.has(id) : !del.has(id);
         for (let ri = cm.hr + 1; ri < as.rows.length; ri++) { const rw = as.rows[ri] || [], id = DRX.str(g(rw, 'id')), row = ri + 1;
           const inc = DRX.pick(DRX.YN, g(rw, 'inc')); if (inc === undefined) { E_(shL('act'), row, hn('inc'), L('Choose Yes or No.', 'اختر نعم أو لا.')); continue; }
-          const ps = DRX.str(g(rw, 'pct')), pct = ps === '' ? '' : DRX.num(g(rw, 'pct')); if (pct === undefined || (pct !== '' && (pct < 0 || pct > 100))) { E_(shL('act'), row, hn('pct'), L('Enter a percentage from 0 to 100.', 'أدخل نسبة من 0 إلى 100.')); continue; }
-          const fs = DRX.str(g(rw, 'ff')), ff = fs === '' ? '' : DRX.date(g(rw, 'ff'), d1904); if (ff === undefined) { E_(shL('act'), row, hn('ff'), L('Not a valid date.', 'تاريخ غير صالح.')); continue; }
+          const wk = DRX.str(g(rw, 'wk'));
           if (id) { const a = P6.get(id); if (!a) { unk.push(id); continue; } if (seen.has(id)) { E_(shL('act'), row, hn('id'), L(`Activity ${id} is listed twice.`, `النشاط ${id} مكرر.`)); continue; } seen.add(id);
-            const f = [], wasIn = !del.has(id), nowIn = inc !== 'No', o0 = cur.acts.ov[id] || {}, n0 = {};
-            if (wasIn !== nowIn) { f.push([hn('inc'), DRX.lbl(DRX.YN, wasIn ? 'Yes' : 'No'), DRX.lbl(DRX.YN, nowIn ? 'Yes' : 'No')]); if (nowIn) del.delete(id); else del.add(id); }
-            if (nowIn) { if (pct !== '' && pct !== N(a.p0)) n0.pct = pct; if (ff && ff !== a.ff0) n0.ff = ff;
-              const p0v = isNum(o0.pct) ? N(o0.pct) : N(a.p0), p1v = isNum(n0.pct) ? n0.pct : N(a.p0); if (p0v !== p1v) f.push([hn('pct'), `${fmtN(p0v)}%`, `${fmtN(p1v)}%`]);
-              const f0 = o0.ff || a.ff0 || '', f1 = n0.ff || a.ff0 || ''; if (f0 !== f1) f.push([hn('ff'), fmtV('date', f0), fmtV('date', f1)]);
-              if (Object.keys(n0).length) ov[id] = n0; else delete ov[id]; } else delete ov[id];
+            const f = [], wasIn = isIn(id), nowIn = inc !== 'No', w0 = (cur.acts.ov[id] || {}).wk || '';
+            if (!nowIn && wk) wkNo.push(id);
+            if (wasIn !== nowIn) { f.push([hn('inc'), DRX.lbl(DRX.YN, wasIn ? 'Yes' : 'No'), DRX.lbl(DRX.YN, nowIn ? 'Yes' : 'No')]); if (day) { if (nowIn) sel.add(id); else sel.delete(id); } else { if (nowIn) del.delete(id); else del.add(id); } }
+            if (nowIn) { const x = Object.assign({}, ov[id] || {}); delete x.pct; delete x.ff; if (wk) x.wk = wk; else delete x.wk; if (Object.keys(x).length) ov[id] = x; else delete ov[id]; if (w0 !== wk) f.push([hn('wk'), w0 || '—', wk || '—']); } else delete ov[id];
             if (f.length) C_('act', `${id} · ${a.nm}`, nowIn && wasIn ? 'chg' : nowIn ? 'add' : 'del', f); continue; }
           // an activity added in the report (no Activity ID)
           const nm = DRX.str(g(rw, 'nm')), ph = DRX.str(g(rw, 'ph')), b = DRX.str(g(rw, 'b')), l = DRX.str(g(rw, 'l')), ref = DRX.str(g(rw, 'ref'));
+          const dd = k => { const t = DRX.str(g(rw, k)); return t === '' ? '' : DRX.date(g(rw, k), d1904); }, ps = dd('ps'), pf = dd('pf');
+          if (ps === undefined || pf === undefined) { E_(shL('act'), row, hn(ps === undefined ? 'ps' : 'pf'), L('Not a valid date.', 'تاريخ غير صالح.')); continue; }
           let k0 = ref.startsWith('m:') && ADD0.has(ref.slice(2)) ? ref.slice(2) : '';   // no reference (typed in Excel): the same activity added earlier, if any
           if (!k0 && nm) for (const [kk, y] of ADD0) if (DRX.nrm(y.nm) === DRX.nrm(nm) && DRX.nrm(y.ph) === DRX.nrm(ph) && DRX.nrm(y.b) === DRX.nrm(b) && DRX.nrm(y.l) === DRX.nrm(l)) { k0 = kk; break; }
           const ex = k0 && ADD0.get(k0);
-          if (!nm && !ph && !b && !l && ps === '' && !fs) continue;
+          if (!nm && !ph && !b && !l && !wk && !ps && !pf) continue;
           if (inc === 'No') continue;
           if (!nm) { E_(shL('act'), row, hn('nm'), L('Enter the activity description (or clear the row).', 'أدخل وصف النشاط (أو امسح الصف).')); continue; }
-          const m = ex ? Object.assign(clone(ex), { nm, ph, b, l, pct, ff }) : { k: uid(), nm, ph, b, l, pct, ff }; if (!ex) { if (ph || b || l) m.g = 1; } else ADD0.delete(k0);
+          const m = ex ? Object.assign(clone(ex), { nm, ph, b, l, wk, ps, pf }) : { k: uid(), nm, ph, b, l, wk, ps, pf }; delete m.pct; delete m.ff; if (!ex) { if (ph || b || l) m.g = 1; } else ADD0.delete(k0);
           add.push(m); const lineN = `${L('added', 'مضاف')} · ${nm}`;
-          if (!ex) C_('act', lineN, 'add', [[hn('nm'), '—', nm], ...(pct !== '' ? [[hn('pct'), '—', `${fmtN(pct)}%`]] : []), ...(ff ? [[hn('ff'), '—', D.fmt(ff)]] : [])]);
-          else { const f = [['nm', 'nm'], ['ph', 'ph'], ['b', 'b'], ['l', 'l']].filter(([q]) => String(ex[q] || '') !== String(m[q] || '')).map(([q]) => [hn(q), ex[q] || '—', m[q] || '—']);
-            if (String(ex.pct ?? '') !== String(pct)) f.push([hn('pct'), isNum(ex.pct) ? `${fmtN(ex.pct)}%` : '—', pct !== '' ? `${fmtN(pct)}%` : '—']); if ((ex.ff || '') !== ff) f.push([hn('ff'), fmtV('date', ex.ff), fmtV('date', ff)]);
+          if (!ex) C_('act', lineN, 'add', [[hn('nm'), '—', nm], ...(wk ? [[hn('wk'), '—', wk]] : []), ...(ps ? [[hn('ps'), '—', D.fmt(ps)]] : []), ...(pf ? [[hn('pf'), '—', D.fmt(pf)]] : [])]);
+          else { const f = [['nm', 'nm'], ['ph', 'ph'], ['b', 'b'], ['l', 'l'], ['wk', 'wk']].filter(([q]) => String(ex[q] || '') !== String(m[q] || '')).map(([q]) => [hn(q), ex[q] || '—', m[q] || '—']);
+            ['ps', 'pf'].forEach(q => { if ((ex[q] || '') !== (m[q] || '')) f.push([hn(q), fmtV('date', ex[q]), fmtV('date', m[q])]); });
             if (f.length) C_('act', lineN, 'chg', f); } }
         // P6 activities of the report missing from the sheet stay as they are; added activities missing from the sheet are removed
         ADD0.forEach(a => { if (String(a.nm || '').trim()) C_('act', `${L('added', 'مضاف')} · ${a.nm}`, 'del', []); });
-        if (unk.length) warn.push({ k: 'unk', msg: L(`${unk.length} Activity ID(s) are not in progress on this report and were ignored: ${unk.slice(0, 8).join(', ')}${unk.length > 8 ? '…' : ''}`, `${unk.length} رقم نشاط غير جارٍ في هذا التقرير وتم تجاهله: ${unk.slice(0, 8).join('، ')}${unk.length > 8 ? '…' : ''}`) });
-        nx.acts.del = [...del]; nx.acts.add = add; } }
+        if (unk.length) warn.push({ k: 'unk', msg: day ? L(`${unk.length} Activity ID(s) are not in the P6 schedule (or are completed at the cut-off) and were ignored: ${unk.slice(0, 8).join(', ')}${unk.length > 8 ? '…' : ''}`, `${unk.length} رقم نشاط غير موجود في برنامج P6 (أو مكتمل بتاريخ القطع) وتم تجاهله: ${unk.slice(0, 8).join('، ')}${unk.length > 8 ? '…' : ''}`)
+          : L(`${unk.length} Activity ID(s) are not in progress on this report and were ignored: ${unk.slice(0, 8).join(', ')}${unk.length > 8 ? '…' : ''}`, `${unk.length} رقم نشاط غير جارٍ في هذا التقرير وتم تجاهله: ${unk.slice(0, 8).join('، ')}${unk.length > 8 ? '…' : ''}`) });
+        if (wkNo.length) warn.push({ k: 'wkno', msg: L(`${wkNo.length} activities have ongoing work typed but Include = No – they are not listed: ${wkNo.slice(0, 6).join(', ')}${wkNo.length > 6 ? '…' : ''}`, `${wkNo.length} نشاط مكتوب له أعمال جارية لكن إدراج = لا – لن يظهر: ${wkNo.slice(0, 6).join('، ')}${wkNo.length > 6 ? '…' : ''}`) });
+        nx.acts.del = [...del]; const ord = new Map(DREP.cand(cur).map((c, i) => [c.id, i])); nx.acts.sel = [...sel].sort((a, b) => (ord.get(a) ?? 1e9) - (ord.get(b) ?? 1e9)); nx.acts.add = add; } }
     // the numbered lists
     DRX.LISTS().forEach(([k, shk, sec, key, cols]) => { const s = DRX.sheet(book, shk); if (!s) return miss.push(shL(shk));
       const cm = DRX.cols(s, [['no', '#', '#'], ...cols.map(c => [c[0], c[1], c[2]])]);
@@ -10157,10 +10259,10 @@ const DRX = {
         const ready = () => { const ok = res && !res.err.length && res.ch.length && (!res.other || (el.querySelector('[data-oth]') || {}).checked); run.disabled = !ok; run.innerHTML = `${ic('ok')}${L('Apply to the report', 'تطبيق على التقرير')}${res && res.ch.length ? ` (${fmtN(res.ch.length)})` : ''}`; };
         const show = () => { const r = res, cnt = k => r.ch.filter(c => c.kind === k).length, secs = [...new Set(r.ch.map(c => c.secL))];
           const rows = r.ch.slice(0, 400).flatMap(c => (c.f.length ? c.f : [['', '', '']]).map((f, i) => `<tr class="${i ? 'cn' : ''}">${i ? '<td></td><td></td><td></td>' : `<td>${h(c.secL)}</td><td class="wrap">${h(c.line)}</td><td><span class="bdg ${KL[c.kind][1]}">${KL[c.kind][0]}</span></td>`}<td>${h(f[0])}</td><td class="wrap o">${h(f[1])}</td><td class="wrap n">${h(f[2])}</td></tr>`));
-          prev.innerHTML = `<div class="notice info">${ic('info')}<div><b>${h(fileName)}</b>${r.meta && r.meta.ver === DRX.VER ? ` · ${L('exported', 'تاريخ التصدير')} ${h(D.fmt(String(r.meta.exported || '').slice(0, 10)))}${r.meta.by ? ` · ${h(r.meta.by)}` : ''}` : ''}</div></div>
+          prev.innerHTML = `<div class="notice info">${ic('info')}<div><b>${h(fileName)}</b>${r.meta && DRX.VERS.includes(r.meta.ver) ? ` · ${L('exported', 'تاريخ التصدير')} ${h(D.fmt(String(r.meta.exported || '').slice(0, 10)))}${r.meta.by ? ` · ${h(r.meta.by)}` : ''}` : ''}</div></div>
             ${r.warn.map(x => `<div class="notice warn">${ic('warn')}<div>${h(x.msg)}${x.k === 'other' ? `<label class="drxo"><input type="checkbox" data-oth> ${L('Apply it to the report open anyway', 'تطبيقه على التقرير المفتوح على أي حال')}</label>` : ''}</div></div>`).join('')}
             ${r.err.length ? `<div class="notice bad">${ic('warn')}<div><b>${L(`${r.err.length} error(s) – correct the file and import it again`, `${r.err.length} خطأ – صحّح الملف ثم استورده مرة أخرى`)}</b></div></div><div class="tw drxe"><table class="t"><thead><tr><th>${L('Sheet', 'الورقة')}</th><th>${L('Row', 'الصف')}</th><th>${L('Column', 'العمود')}</th><th>${L('Problem', 'المشكلة')}</th></tr></thead><tbody>${r.err.slice(0, 200).map(x => `<tr><td>${h(x.sh)}</td><td class="mono">${h(x.row)}</td><td>${h(x.col)}</td><td class="wrap">${h(x.msg)}</td></tr>`).join('')}</tbody></table></div>` : ''}
-            ${r.meta && r.meta.ver === DRX.VER ? `<div class="grid g4 drxk">${kpi(L('Changes', 'التغييرات'), fmtN(r.ch.length))}${kpi(L('Added', 'إضافة'), fmtN(cnt('add')), '', 'ok')}${kpi(L('Changed', 'تعديل'), fmtN(cnt('chg')))}${kpi(L('Removed', 'حذف'), fmtN(cnt('del')), '', cnt('del') ? 'warn' : '')}</div>
+            ${r.meta && DRX.VERS.includes(r.meta.ver) ? `<div class="grid g4 drxk">${kpi(L('Changes', 'التغييرات'), fmtN(r.ch.length))}${kpi(L('Added', 'إضافة'), fmtN(cnt('add')), '', 'ok')}${kpi(L('Changed', 'تعديل'), fmtN(cnt('chg')))}${kpi(L('Removed', 'حذف'), fmtN(cnt('del')), '', cnt('del') ? 'warn' : '')}</div>
             ${r.ch.length ? `<div class="tiny muted">${L('Sections changed', 'الأقسام المعدلة')}: ${secs.map(h).join(' · ')}</div><div class="tw drxc"><table class="t"><thead><tr><th>${L('Section', 'القسم')}</th><th>${L('Line', 'السطر')}</th><th>${L('Change', 'التغيير')}</th><th>${L('Field', 'الحقل')}</th><th>${L('Before', 'قبل')}</th><th>${L('After', 'بعد')}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`
               : r.err.length ? '' : `<div class="notice ok">${ic('ok')}<div>${L('No change: the file matches the report.', 'لا يوجد تغيير: الملف مطابق للتقرير.')}</div></div>`}` : ''}`;
           const oc = prev.querySelector('[data-oth]'); if (oc) oc.onchange = ready; ready(); };

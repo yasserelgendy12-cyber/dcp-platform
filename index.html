@@ -3204,6 +3204,10 @@ Object.assign(I18N.en, { nav_g_quality: 'Data quality', nav_g_hub: 'Data hub', n
 Object.assign(I18N.ar, { nav_g_quality: 'جودة البيانات', nav_g_hub: 'مركز البيانات', nav_g_lists: 'القوائم والأكواد', nav_g_admin: 'إدارة البوابة', nav_g_ctrl: 'مركز البيانات',
   checks: 'فحص البيانات', sources: 'المصادر والمخرجات', project: 'إعداد المشروع', lists: 'القوائم العامة', codes: 'أكواد أنشطة P6', users: 'المستخدمون والصلاحيات', actlog: 'سجل النشاط', ai: 'مساعد AI', drep: 'التقرير اليومي' });
 
+/* decision 170 (14-Dec-2026): Data Collection menu grouped by the kind of site information; the Invoices page is the Owner Invoices page */
+Object.assign(I18N.en, { nav_g_time: 'Time & progress', nav_g_docs: 'Documents & drawings', nav_g_safety: 'Health & safety', nav_g_fin: 'Finance & contracts', invoices: 'Owner Invoices' });
+Object.assign(I18N.ar, { nav_g_time: 'الزمن والإنجاز', nav_g_docs: 'المستندات والمخططات', nav_g_safety: 'السلامة والصحة المهنية', nav_g_fin: 'المالية والتعاقدات', invoices: 'مستخلصات المالك' });
+
 /* ===== XER PARSER (Primavera P6) ===== */
 const XER = (() => {
   function decode(buf) {
@@ -4978,7 +4982,11 @@ const canSee = pg => { pg = PAGE_ALIAS[pg] || pg; return canView(pg) && (!PAGE_G
 const can = area => { const p = userPerms(); return p.includes('users') || p.includes(area); };
 const NAV = [
   { g: 'nav_g_main', items: [{ k: 'home', i: 'home' }, { k: 'drep', i: 'file', v: 1 }] },
-  { g: 'nav_g_input', items: [{ k: 'progress', i: 'chart', v: 1, a: ['ctr', 'cons', 'own'] }, { k: 'manpower', i: 'users', v: 1, a: ['manpower'] }, { k: 'hse', i: 'shield', v: 1, a: ['hse'] }, { k: 'dc', i: 'doc', v: 1, a: ['dc'] }, { k: 'drawings', i: 'layers', v: 1, a: ['drawings'] }, { k: 'invoices', i: 'cash', v: 1, a: ['invoices'] }] },
+  // decision 170 (14-Dec-2026): data pages grouped by the kind of site information – time & progress · documents & drawings · safety · finance & contracts
+  { g: 'nav_g_time', items: [{ k: 'progress', i: 'chart', v: 1, a: ['ctr', 'cons', 'own'] }, { k: 'manpower', i: 'users', v: 1, a: ['manpower'] }] },
+  { g: 'nav_g_docs', items: [{ k: 'dc', i: 'doc', v: 1, a: ['dc'] }, { k: 'drawings', i: 'layers', v: 1, a: ['drawings'] }] },
+  { g: 'nav_g_safety', items: [{ k: 'hse', i: 'shield', v: 1, a: ['hse'] }] },
+  { g: 'nav_g_fin', items: [{ k: 'invoices', i: 'cash', v: 1, a: ['invoices'] }] },
   { g: 'nav_g_quality', items: [{ k: 'checks', i: 'check', v: 1 }] },
   { g: 'nav_g_hub', items: [{ k: 'sources', i: 'link', a: ['cut', 'p6', 'database', 'rsrc', 'm4d'], hide: true }, { k: 'project', i: 'building', a: ['project'], hide: true }, { k: 'ai', i: 'ai', a: ['ai', 'm4d', 'database', 'users'], hide: true }] },
   { g: 'nav_g_lists', items: [{ k: 'lists', i: 'list', a: ['lists'], hide: true }, { k: 'codes', i: 'p6', a: ['codes'], hide: true }] },
@@ -7542,7 +7550,7 @@ PAGES.invoices = v => {
   const ed = can('invoices'), mgr = canRM('invoices');
   if (!mgr) S.ui.ivAdm = false; const adm = !!S.ui.ivAdm;
   const rows = RG.rows(IV_CFG), o = INV.fin(), gaps = INV.gaps();
-  v.innerHTML = RG.head('invoices', T('invoices'), LBL('Invoices & payments: every invoice with its deductions, the approval chain (submission → consultant → owner → payment) and the financial position of the project against the earned value.', 'المستخلصات والمدفوعات: كل مستخلص باستقطاعاته ومراحل اعتماده (تقديم ← استشاري ← مالك ← صرف) والموقف المالي للمشروع مقارنة بالقيمة المكتسبة.'), ed, mgr, adm, LBL('New invoice', 'مستخلص جديد')) +
+  v.innerHTML = RG.head('invoices', T('invoices'), LBL('Owner invoices & payments: every invoice to the owner with its deductions, the approval chain (submission → consultant → owner → payment) and the financial position of the project against the earned value.', 'مستخلصات المالك والمدفوعات: كل مستخلص للمالك باستقطاعاته ومراحل اعتماده (تقديم ← استشاري ← مالك ← صرف) والموقف المالي للمشروع مقارنة بالقيمة المكتسبة.'), ed, mgr, adm, LBL('New invoice', 'مستخلص جديد')) +
     RG.bar(IV_CFG, `<span class="ivdln"${TIP.a(LBL('Payment delay', 'تأخير الصرف'), LBL('Unpaid invoices: the delay is counted from the payment due date to today (not to the cut-off). Paid invoices: to the payment date.', 'المستخلصات غير المصروفة: يُحسب التأخير من تاريخ استحقاق الدفع حتى تاريخ اليوم (وليس تاريخ القطع). والمصروفة: حتى تاريخ الصرف.'))}>${ic('info')}${LBL('Delay days counted to today', 'أيام التأخير محسوبة حتى اليوم')} <b>${D.fmt(INV.dlEnd())}</b></span><button class="btn sm ${ivCardsOn() ? '' : 'on'}" data-ivc${TIP.a(LBL('Financial cards', 'البطاقات المالية'), LBL('Hide the eight cards to give the register more rows while recording; the financial bar stays.', 'إخفاء البطاقات الثماني لإظهار صفوف أكثر في السجل أثناء التسجيل؛ ويبقى شريط الموقف المالي.'))}>${ic(ivCardsOn() ? 'eyeoff' : 'eye')}${ivCardsOn() ? LBL('Hide cards', 'إخفاء البطاقات') : LBL('Show cards', 'عرض البطاقات')}</button>`) + (!ivCardsOn() ? '' : `<div class="mpk ivk">${ivCards(o).map(([k, val, sub, cls, tip, x]) => { const c = kpi(k, val, sub ? `<span>${sub}</span>` : '', cls, [...tip, { src: LBL('Whole project – not affected by the filters', 'المشروع بالكامل – لا تتأثر بالفلاتر') }]);
       return x === 'wd' ? c.replace('<div class="k"', `<button class="ivwd" data-wd${TIP.a(LBL('Working days per week', 'أيام العمل في الأسبوع'), `${fmtN(o.wd)} · ${LBL('off', 'إجازة')}: ${INV.offDays(o.wd).map(ivDay).join('، ') || '—'}`, mgr ? { how: LBL('Click to change (1–7).', 'اضغط للتغيير (1–7).') } : { warn: LBL('Changed by the record manager.', 'يغيّرها مدير السجلات.') })} aria-label="${h(LBL('Working days per week', 'أيام العمل في الأسبوع'))}">${ic('gear')}</button><div class="k"`).replace('class="kpi ', 'class="kpi ivdk ') : c; }).join('')}</div>`) + ivBar(o) + `<div data-tc></div>`;
   

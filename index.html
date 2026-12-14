@@ -2786,6 +2786,40 @@ html[lang=en] .lgx{font-family:"Inter","IBM Plex Sans Arabic","Segoe UI",system-
 .pmxt td.pmxc{text-align:center;color:var(--navy);font-weight:700;min-width:24px}
 .pmxt .g-v{background:#F4F8FD}.pmxt .g-e,.pmxt .g-x{background:#F3FAF5}.pmxt .g-i{background:#FDFAF2}.pmxt .g-r{background:#F8F3FC}.pmxt .g-a{background:#F5F6F8}.pmxt .g-p{background:#FFF7E8}
 .pmxt td.pmxn{position:sticky;inset-inline-start:0;background:#fff;z-index:2;white-space:nowrap;text-align:start}.pmxt th.pmxn{position:sticky;inset-inline-start:0;z-index:3;text-align:start}.pmxt tr.off td{opacity:.6}
+/* ===== decision 168: portal databases (pdb-) ===== */
+.pdb .notice{margin:0}
+.pdb .cpc h3 .pdb-pr{margin-inline-start:auto;padding:3px 10px;font-size:11.5px}
+.pdb-cf{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-top:6px}
+.pdb-cf .sp{flex:1}
+.pdb-cf label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#A9B0BB}
+.pdb-cf label b{font-size:14px;color:#fff;padding:7px 0}
+.pdb-cf .in{width:120px;background:#1B1F25;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 10px;font:600 14px/1.2 ui-monospace,Consolas,monospace}
+.pdb-tw{overflow-x:auto}
+.pdb-t{width:100%;border-collapse:collapse;font-size:13px}
+.pdb-t th{text-align:start;font-weight:600;font-size:11.5px;color:#9AA3AF;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
+.pdb-t td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.06);vertical-align:middle}
+.pdb-t tr:last-child td{border-bottom:0}
+.pdb-t .mono{font-size:12px;color:#DCE3EC;white-space:nowrap}
+.pdb-t a{color:#9CC3F2;display:inline-flex;vertical-align:middle}
+.pdb-t a svg{width:14px;height:14px}
+.pdb-pn{display:flex;align-items:center;gap:10px}
+.pdb-pn .cpi{width:30px;height:30px;border-radius:8px;background:var(--c);display:inline-flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+.pdb-pn .cpi svg{width:16px;height:16px}
+.pdb-pn>span:last-child{display:flex;flex-direction:column}
+.pdb-pn em{font-style:normal;font-size:10px;letter-spacing:1.5px;color:#9AA3AF;font-weight:700}
+.pdb-pn b{font-size:13.5px;white-space:nowrap}
+.pdb-ac{white-space:nowrap;text-align:end}
+.pdb-ac .btn{margin-inline-start:6px}
+.pdb-s{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;white-space:nowrap;color:#C9D0DA}
+.pdb-s i{width:8px;height:8px;border-radius:50%;background:#6B7480;flex:0 0 8px}
+.pdb-s.ok i{background:#3FB37F}.pdb-s.info i{background:#4F8FD8}.pdb-s.warn i{background:#E8A33D}.pdb-s.bad i{background:#E05252}
+.pdb-s em{font-style:normal;color:#8D96A3;font-size:11.5px}
+.pdb-cd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pdb-cd .mono{font-size:13px;color:#fff}
+.pdb-cm{font-size:12.5px;color:#A9B0BB;margin-top:8px}
+.pdb-cm b{color:#fff}
+.pdb-dot{position:absolute;top:9px;inset-inline-end:10px;width:8px;height:8px;border-radius:50%;background:#6B7480;box-shadow:0 0 0 2px #262A31}
+.pdb-dot.ok{background:#3FB37F}.pdb-dot.info{background:#4F8FD8}.pdb-dot.warn{background:#E8A33D}.pdb-dot.bad{background:#E05252}
 
 </style>
 </head>
@@ -3564,7 +3598,7 @@ const IDB = (() => {
 })();
 
 /* ---------- DB model ---------- */
-const COLLS = ['hse', 'dc', 'manpower', 'drawings', 'targets', 'invoices', 'cutoffs', 'users', 'rusers', 'ractions', 'rsums', 'pdocs', 'nods', 'pusers', 'dreps', 'rphc'];   // pusers = platform users (01-Dec-2026): one account (email + PIN) for every project and portal, a copy in each project database it reaches   // rusers = report-portal users (separate from the data-collection users), ractions = report decisions & actions, rsums = delay summaries EN / AR (merged per record)
+const COLLS = ['hse', 'dc', 'manpower', 'drawings', 'targets', 'invoices', 'cutoffs', 'users', 'rusers', 'ractions', 'rsums', 'pdocs', 'nods', 'pusers', 'dreps', 'rphc', 'pdbs'];   // pusers = platform users (01-Dec-2026): one account (email + PIN) for every project and portal, a copy in each project database it reaches   // rusers = report-portal users (separate from the data-collection users), ractions = report decisions & actions, rsums = delay summaries EN / AR (merged per record)
 function emptyDB(p) {
   return {
     schema: DB_SCHEMA, id: `${p.number}-${p.code}`, createdAt: nowISO(), _at: nowISO(),
@@ -10517,6 +10551,7 @@ async function showLogin() {
   const projs = []; for (const k of keys) { const d = await IDB.get('projects', k); if (d) projs.push({ id: k, p: d.project || {} }); }
   if (typeof PU !== 'undefined') { await PU.front0(projs); keys.splice(0, keys.length, ...projs.map(x => x.id)); }   // platform user signed in: only the projects he may open (01-Dec-2026)
   if (S.ui.front === 'users' && typeof PU !== 'undefined') { let lg0 = document.getElementById('login'); if (!lg0) { lg0 = document.createElement('div'); lg0.id = 'login'; document.body.appendChild(lg0); } lg0.className = 'ptm'; return PU.screen(lg0); }
+  if (S.ui.front === 'pdbs' && typeof PDB !== 'undefined') { let lg2 = document.getElementById('login'); if (!lg2) { lg2 = document.createElement('div'); lg2.id = 'login'; document.body.appendChild(lg2); } return PDB.screen(lg2); }   // decision 168: portal databases (platform manager)
   if (typeof ENT !== 'undefined') { let lg1 = document.getElementById('login'); if (!lg1) { lg1 = document.createElement('div'); lg1.id = 'login'; document.body.appendChild(lg1); }   // decision 163: one sign-in before the portals, company portals
     if (ENT.need()) return ENT.login(lg1); if (S.ui.co && PU.me()) return ENT.portal(lg1, S.ui.co); }
   const sel = S.ui.lproj && keys.includes(S.ui.lproj) ? S.ui.lproj : (keys.includes(last) ? last : keys[0]); if (sel) S.ui.lproj = sel;
@@ -10844,9 +10879,9 @@ PU.front = ctx => {
 PU.meMenu = anchor => {
   const me = PU.me(); if (!me) return; PU.closeMenu();
   const m = document.createElement('div'); m.id = 'pumenu'; m.className = 'pu-menu'; m.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
-  m.innerHTML = `<div class="pu-mh"><b dir="auto">${h(me.name)}</b><span dir="ltr">${h(me.email || '')}</span></div>${me.pman ? `<button data-m="users">${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button>` : ''}<button data-m="pin">${ic('key')}${LBL('Change my PIN', 'تغيير الرقم السري')}</button><button data-m="out">${ic('out')}${LBL('Sign out', 'تسجيل الخروج')}</button>`;
+  m.innerHTML = `<div class="pu-mh"><b dir="auto">${h(me.name)}</b><span dir="ltr">${h(me.email || '')}</span></div>${me.pman ? `<button data-m="users">${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button><button data-m="pdbs">${ic('db')}${LBL('Portal databases', 'قواعد بيانات البوابات')}</button>` : ''}<button data-m="pin">${ic('key')}${LBL('Change my PIN', 'تغيير الرقم السري')}</button><button data-m="out">${ic('out')}${LBL('Sign out', 'تسجيل الخروج')}</button>`;
   document.body.appendChild(m); const r = anchor.getBoundingClientRect(); m.style.top = (r.bottom + 6) + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, S.lang === 'ar' ? r.left : r.right - m.offsetWidth)) + 'px';
-  m.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { PU.closeMenu(); const a = b.dataset.m; if (a === 'users') { S.ui.front = 'users'; showLogin(); } if (a === 'pin') PU.pinDialog(); if (a === 'out') { PU.setSess(null); S.ui.front = null; showLogin(); } });
+  m.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { PU.closeMenu(); const a = b.dataset.m; if (a === 'users') { S.ui.front = 'users'; showLogin(); } if (a === 'pdbs') { S.ui.co = null; S.ui.front = 'pdbs'; showLogin(); } if (a === 'pin') PU.pinDialog(); if (a === 'out') { PU.setSess(null); S.ui.front = null; showLogin(); } });
   setTimeout(() => { PU._out = e => { if (!m.contains(e.target)) PU.closeMenu(); }; document.addEventListener('mousedown', PU._out, true); }, 0);
 };
 PU.closeMenu = () => { const m = document.getElementById('pumenu'); if (m) m.remove(); if (PU._out) document.removeEventListener('mousedown', PU._out, true); PU._out = null; };
@@ -11425,7 +11460,7 @@ const ENT = {
         <div class="cpg">
           <section class="cpc wide"><h3>${ic('list')}${LBL('Main pages', 'الصفحات الرئيسية')}</h3><div class="cpm">${c.pages.map((x, i) => `<div class="cpmi"><b><i dir="ltr">${String(i + 1).padStart(2, '0')}</i>${h(LBL(x[0], x[1]))}${x[4] ? `<em>${LBL('in the plan', 'من الخطة')}</em>` : `<em class="pr">${LBL('proposed', 'مقترح')}</em>`}</b><span>${h(LBL(x[2], x[3]))}</span></div>`).join('')}</div></section>
           <section class="cpc"><h3>${ic('users')}${LBL('Who uses it', 'المستخدمون')}</h3><ul>${c.roles.map(x => `<li>${h(L2(x))}</li>`).join('')}</ul><div class="cpn">${ic('key')}${LBL('Access to the portal is given by the platform manager; the permissions inside it are set in the portal itself.', 'الوصول للبوابة يمنحه مدير المنصة؛ والصلاحيات داخلها تُحدد من البوابة نفسها.')}</div></section>
-          <section class="cpc"><h3>${ic('db')}${LBL('Main records', 'السجلات الرئيسية')}</h3><div class="cpd">${c.data.map(x => `<span>${h(L2(x))}</span>`).join('')}</div><div class="cpn">${ic('info')}${LBL('Kept in the company database (one database for the whole company), linked to the project databases.', 'تُحفظ في قاعدة بيانات الشركة (قاعدة واحدة للشركة كلها) مرتبطة بقواعد بيانات المشاريع.')}</div></section>
+          <section class="cpc"><h3>${ic('db')}${LBL('Main records', 'السجلات الرئيسية')}</h3><div class="cpd">${c.data.map(x => `<span>${h(L2(x))}</span>`).join('')}</div><div class="cpn">${ic('info')}${LBL('Kept in the own database of this portal (OneDrive, decision 168), linked to the project databases by id.', 'تُحفظ في قاعدة البيانات المستقلة لهذه البوابة (OneDrive)، مرتبطة بقواعد بيانات المشاريع بالمعرّف.')}</div></section>
           <section class="cpc"><h3>${ic('link')}${LBL('Links with the other portals', 'الربط مع البوابات الأخرى')}</h3><ul class="cpl">${c.links.map(x => `<li><b>${h(gname(x[0]))}</b><span>${h(LBL(x[1], x[2]))}</span></li>`).join('')}</ul></section>
           <section class="cpc"><h3>${ic('print')}${LBL('Outputs & reports', 'المخرجات والتقارير')}</h3><ul>${c.out.map(x => `<li>${h(L2(x))}</li>`).join('')}</ul></section>
         </div></div></main>
@@ -11433,6 +11468,8 @@ const ENT = {
     ptCommon({ lg });
     lg.querySelector('[data-back]').onclick = () => { S.ui.co = null; showLogin(); };
   },
+  /* decision 168 (14-Dec-2026) replaces step 2–3 below: each company portal has its own database file on OneDrive (src/pdb.js – PDB, DAL);
+     the one company database comes later on Supabase, loaded from the merged export (DAL.bundle / DAL.SQL).
   /* the path to the one company database (decision 163 – not built now):
      1. now: the accounts (pusers, with co = company portals) live in every project database, as since decision 133;
      2. a company database file <CODE>_Company_DB.json in the platform folder, linked like a project (OneDrive link / folder): accounts, company settings
@@ -11450,6 +11487,289 @@ ENT.edSec = (r, pm) => `<div class="ru2-st">${LBL('Company portals – company-w
   <div class="lgx-cpx">${CO_PORTALS.map(p => { const on = pm || (r.co || []).includes(p.k); return `<label class="lgx-cpc ${on ? 'on' : ''}" style="--c:${p.c}"><input type="checkbox" data-co="${p.k}" ${on ? 'checked' : ''} ${pm ? 'disabled' : ''}><span class="cpi">${gateIc(p.k)}</span><b>${ENT.nm(p)}</b>${pm ? `<em>${LBL('Automatic', 'تلقائي')}</em>` : ''}</label>`; }).join('')}</div>`;
 ENT.edWire = (box, r, keep, draw) => box.querySelectorAll('[data-co]').forEach(c => c.onchange = () => { keep(); const a = new Set(r.co || []); c.checked ? a.add(c.dataset.co) : a.delete(c.dataset.co); r.co = CO_KEYS().filter(k => a.has(k)); draw(); });
 ENT.accBadge = u => { if (u.pman || !(u.co || []).length) return ''; const L = ENT.mine(u); return L.length ? ` <span class="bdg pu-ab lgx-cob"${TIP.a(LBL('Company portals', 'بوابات الشركة'), L.map(ENT.nm).join('\n'))}>${LBL('Company', 'الشركة')} <b dir="ltr">${L.length}</b></span>` : ''; };
+
+/* ===== PORTAL DATABASES + DATA-ACCESS LAYER (14-Dec-2026, decision 168) =====
+   Yasser's choice (14-Dec-2026): the databases stay on OneDrive, one database per portal.
+   - Project portals (Data Collection + Reports & 4D): unchanged – ONE database per project, <PROJECT>_Platform_DB.json in the project folder,
+     shared by both portals and linked per project as before (cloud.js / FS).
+   - Company portals (Procurement, Stores, Finance, Pricing, Tenders, HR): each portal has its OWN database file in the company database folder
+     "000 Alkayan Database": <COMPANY CODE>-<PORTAL CODE>_Portal_DB.json (e.g. C001-PRC_Portal_DB.json). The platform manager links the folder once
+     (OneDrive sharing link) – the platform finds or creates the six files in it.
+   - Registry (where each portal database is): db.pdbs[] in EVERY project database (merged per record, COLLS – the same route as the platform
+     accounts, decision 133/163), so every device that links a project knows the portal databases; only the OneDrive item (drive + item id) is kept,
+     never the sharing link: a person opens a portal database only if the file / folder is shared with his Microsoft account.
+       {_id:'pdb:cfg', code, dir, _at, _by}  ·  {_id:'pdb:<portal key>', k, file, ref:{driveId, itemId, name, webUrl}, _at, _by, (_del)}
+   - This device: IDB meta 'pdb:<portal key>' = {db (working copy), eTag, item, at (last sync)}.
+   - A portal database: {id:'C001-PRC', kind:'portal', portal:'pr', fmt, schema, company, settings{_at}, members[] (permissions inside the portal,
+     set when the portal is built), colls{<collection>: [records {_id,_at,_by,(_del)}]}, audit[]} – the same record rules as a project database
+     (merged per record, newest _at wins), so the files can be merged into one database later.
+   - DAL (data-access layer): every database of the platform seen the same way (scope = 'project:<id>' | 'portal:<key>', records as rows
+     {scope, coll, id, at, by, del, data}) – today OneDrive files; later ONE company database on Supabase (tables scopes / docs / records, DAL.SQL),
+     loaded from the merged export (DAL.bundle). */
+const PDB = {
+  DIR: '000 Alkayan Database', FMT: 'dcp-portal-1', SCHEMA: 1, MK: k => 'pdb:' + k,
+  PC: { pr: 'PRC', st: 'STR', fn: 'FIN', es: 'PRI', td: 'TND', hr: 'HRM' },
+  /* the record collections of each portal (from its concept – the portal adds its own when it is built) */
+  CL: {
+    pr: ['suppliers', 'preqs', 'quotes', 'pos', 'contracts', 'deliveries'],
+    st: ['items', 'stores', 'receipts', 'issues', 'transfers', 'counts'],
+    fn: ['oinvoices', 'collections', 'subcerts', 'sinvoices', 'payments', 'budgets'],
+    es: ['rates', 'analyses', 'boqs', 'subquotes'],
+    td: ['tenders', 'tdocs', 'clarifs', 'proposals', 'results'],
+    hr: ['employees', 'edocs', 'attendance', 'leave', 'assign']
+  },
+  st: {},   // last sync result on this device per portal: {s: 'busy' | 'ok' | 'err' | 'auth', m}
+  /* ---------- registry (shared through the project databases) ---------- */
+  reg() { const R = new Map(); (PU.projs || []).forEach(x => (x.db.pdbs || []).forEach(r => { const a = R.get(r._id); if (!a || (r._at || '') > (a._at || '')) R.set(r._id, r); })); return R; },
+  cfg() { const c = PDB.reg().get('pdb:cfg'); return { code: FN.clean((c && !c._del && c.code) || 'C001').toUpperCase(), dir: (c && c.dir) || PDB.DIR }; },
+  entry(k) { const r = PDB.reg().get(PDB.MK(k)); return r && !r._del && r.ref && r.ref.itemId ? r : null; },
+  id: k => `${PDB.cfg().code}-${PDB.PC[k]}`,
+  file(k) { const e = PDB.entry(k); return e ? e.file : `${PDB.id(k)}_Portal_DB.json`; },
+  async regPut(recs) {   // like PU.put: a copy in every project database on this device, then pushed to their shared copies (PSYNC)
+    const ids = [], at = nowISO(), by = PU.by(); recs.forEach(r => { r._at = at; r._by = by; });
+    for (const x of PU.projs) {
+      const db = x.db; db.pdbs = db.pdbs || [];
+      recs.forEach(rec => { const i = db.pdbs.findIndex(r => r._id === rec._id), c = clone(rec); if (i >= 0) db.pdbs[i] = c; else db.pdbs.push(c); });
+      db.audit = db.audit || []; db.audit.push({ at, by, role: 'admin', action: 'portal databases', detail: recs.map(r => `${r._id.slice(4)}${r._del ? ' unlinked' : r.file ? ' · ' + r.file : r.code ? ' · ' + r.code : ''}`).join(' | '), pg: 'pdbs' });
+      db._at = at;
+      if (S.db && S.db.id === db.id) { S.db = db; touch(); } else await IDB.put('projects', db.id, db);
+      ids.push(db.id);
+    }
+    PSYNC.run(ids.filter(i => !S.db || i !== S.db.id), false);
+    return ids;
+  },
+  /* ---------- one portal database ---------- */
+  empty(k) {
+    const p = ENT.co(k), c = PDB.cfg(), id = IDENT(ENT.identDb()), t = nowISO();
+    return { id: PDB.id(k), kind: 'portal', portal: k, fmt: PDB.FMT, schema: PDB.SCHEMA, name: p.en, nameAr: p.ar, company: { code: c.code, name: id.name || '', nameAr: id.nameAr || '' },
+      created: t, createdBy: PU.by(), _at: t, settings: { _at: '' }, members: [], colls: Object.fromEntries(PDB.CL[k].map(n => [n, []])), audit: [] };
+  },
+  valid: (d, k) => !!d && d.kind === 'portal' && d.portal === k && !!d.colls,
+  recs(A, B) { const m = new Map(); (A || []).forEach(r => m.set(r._id, r)); (B || []).forEach(r => { const a = m.get(r._id); if (!a || (r._at || '') > (a._at || '')) m.set(r._id, r); }); return Array.from(m.values()); },
+  merge(A, B) {   // the same rules as mergeDB: settings newest, records per record, audit joined
+    if (!B) return A; if (!A) return B;
+    const M = clone(A); M.schema = Math.max(A.schema || 1, B.schema || 1); M.settings = clone(newer(A.settings, B.settings) || { _at: '' });
+    M.members = clone(PDB.recs(A.members, B.members)); M.colls = {};
+    new Set([...Object.keys(A.colls || {}), ...Object.keys(B.colls || {})]).forEach(n => { M.colls[n] = clone(PDB.recs((A.colls || {})[n], (B.colls || {})[n])); });
+    const seen = new Set(); M.audit = [...(A.audit || []), ...(B.audit || [])].filter(a => { const q = a.at + a.by + a.action + a.detail; if (seen.has(q)) return false; seen.add(q); return true; }).sort((a, b) => String(a.at).localeCompare(String(b.at))).slice(-3000);
+    M._at = [A._at, B._at].sort().pop(); return M;
+  },
+  count: d => Object.values((d && d.colls) || {}).reduce((a, L) => a + live(L).length, 0),
+  async local(k) { return (await IDB.get('meta', PDB.MK(k)).catch(() => null)) || null; },
+  /* read the working copy of a portal (this device) – the portals call this, then PDB.save */
+  async get(k) { const L = await PDB.local(k); return L && L.db ? L.db : PDB.empty(k); },
+  async save(k, db, action, detail) {   // local first (at once), then OneDrive (4 s later, merged with If-Match)
+    db._at = nowISO(); if (action) { db.audit = db.audit || []; db.audit.push({ at: db._at, by: PU.by(), action, detail: detail || '' }); }
+    const L = (await PDB.local(k)) || {}; await IDB.put('meta', PDB.MK(k), { ...L, db, dirty: 1 });
+    clearTimeout(PDB['_t' + k]); PDB['_t' + k] = setTimeout(() => PDB.sync(k, false).catch(() => { }), 4000);
+  },
+  /* download → merge → upload with If-Match (retries on concurrent writes) – the same rules as a project database */
+  async sync(k, interactive) {
+    const e = PDB.entry(k); if (!e) return null;
+    if (!CLOUD.available()) { PDB.st[k] = { s: 'err', m: T('cl_e_unavail') }; return null; }
+    PDB.st[k] = { s: 'busy' };
+    try {
+      const L = (await PDB.local(k)) || {}, cur = L.item === e.ref.itemId || !L.item ? L.db || null : null;
+      for (let i = 0; i < 4; i++) {
+        const meta = await CLOUD.meta(e.ref, interactive);
+        if (cur && !L.dirty && meta.eTag && meta.eTag === L.eTag) { PDB.st[k] = { s: 'ok' }; await IDB.put('meta', PDB.MK(k), { ...L, at: nowISO() }); return cur; }
+        const text = await CLOUD.download(e.ref, meta, interactive); let remote = null;
+        if (text) { try { remote = JSON.parse(text); } catch (x) { throw cerr('json'); } if (!PDB.valid(remote, k)) throw cerr('json'); if ((remote.schema || 1) > PDB.SCHEMA) throw cerr('newer'); }
+        const M = cur && remote ? PDB.merge(cur, remote) : remote || cur || PDB.empty(k), out = JSON.stringify(M); let eTag = meta.eTag;
+        if (out !== text) { try { eTag = (await CLOUD.upload(e.ref, out, meta.eTag, interactive)).eTag; } catch (x) { if (x.code === 'conflict' && i < 3) continue; throw x; } }
+        await IDB.put('meta', PDB.MK(k), { db: M, eTag, item: e.ref.itemId, at: nowISO() }); PDB.st[k] = { s: 'ok' }; return M;
+      }
+      throw cerr('busy');
+    } catch (x) { PDB.st[k] = { s: x && x.code === 'auth_required' ? 'auth' : 'err', m: cloudMsg(x) }; throw x; }
+  },
+  async syncAll(interactive) { for (const p of CO_PORTALS) if (PDB.entry(p.k)) { try { await PDB.sync(p.k, interactive); } catch (e) { /* shown per portal */ } } },
+  /* ---------- linking (platform manager): a OneDrive sharing link of the folder "000 Alkayan Database" (all portals) or of one portal file ---------- */
+  bare: r => ({ driveId: r.driveId, itemId: r.itemId, name: r.name, webUrl: r.webUrl || '' }),
+  async link(url, only) {
+    const R = await CLOUD.resolve(url, true), keys = only ? [only] : CO_PORTALS.map(p => p.k), recs = [], made = [];
+    if (R.folder) {
+      const kids = await CLOUD.children(R, true);
+      for (const k of keys) {
+        const want = PDB.file(k).toLowerCase(), byId = new RegExp('^' + PDB.id(k).replace(/[-]/g, '\\-') + '_portal_db\\.json$', 'i');
+        let it = kids.find(x => x.file && (x.name.toLowerCase() === want || byId.test(x.name)));
+        if (!it) { const L = await PDB.local(k); it = await CLOUD.createIn(R, PDB.file(k), JSON.stringify(L && L.db ? L.db : PDB.empty(k)), true);
+          if (!it) { const r = await CLOUD.g(`${CLOUD.itemPath(R)}:/${encodeURIComponent(PDB.file(k))}`, {}, true); if (!r.ok) throw await CLOUD.gerr(r); it = await r.json(); } else made.push(k); }
+        recs.push({ _id: PDB.MK(k), k, file: it.name, ref: PDB.bare(CLOUD.fileRef(it, R)) });
+      }
+    } else {
+      const meta = await CLOUD.meta(R, true), text = await CLOUD.download(R, meta, true); let d = null;
+      if (text) { try { d = JSON.parse(text); } catch (e) { throw cerr('json'); } }
+      const k = only || (d && d.portal) || (CO_PORTALS.find(p => new RegExp('-' + PDB.PC[p.k] + '_Portal_DB\\.json$', 'i').test(R.name)) || {}).k;
+      if (!k || !PDB.PC[k] || (d && !PDB.valid(d, k))) throw cerr('other', LBL(`${R.name} is not the database of this portal.`, `${R.name} ليست قاعدة بيانات هذه البوابة.`));
+      recs.push({ _id: PDB.MK(k), k, file: R.name, ref: PDB.bare(R) });
+    }
+    await PDB.regPut(recs);
+    for (const r of recs) { try { await PDB.sync(r.k, true); } catch (e) { /* shown on the screen */ } }
+    return { n: recs.length, made, folder: R.folder ? R.name : '' };
+  },
+  async unlink(k) { await PDB.regPut([{ _id: PDB.MK(k), k, _del: true }]); delete PDB.st[k]; },
+  async setCode(code) { code = FN.clean(code).toUpperCase().replace(/\s+/g, ''); if (!code) return; await PDB.regPut([{ _id: 'pdb:cfg', code, dir: PDB.cfg().dir }]); },
+  /* ---------- status on this device ---------- */
+  async state(k) {
+    const e = PDB.entry(k), L = await PDB.local(k), r = PDB.st[k] || {};
+    if (!e) return { s: 'none', L };
+    if (r.s === 'busy' || r.s === 'err' || r.s === 'auth') return { s: r.s, m: r.m, e, L };
+    return L && L.at && L.item === e.ref.itemId ? { s: 'ok', e, L } : { s: 'reg', e, L };
+  },
+  SL: { none: ['Not linked', 'غير مربوطة', 'off'], reg: ['Linked – not opened on this device yet', 'مربوطة – لم تُفتح على هذا الجهاز بعد', 'info'], ok: ['Linked · synced', 'مربوطة · متزامنة', 'ok'],
+    busy: ['Syncing…', 'جارٍ المزامنة…', 'info'], auth: ['Sign in to Microsoft', 'سجّل الدخول إلى Microsoft', 'warn'], err: ['Not reached', 'تعذّر الوصول', 'bad'] },
+  when: at => { if (!at) return ''; const d = new Date(at), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; },
+  chip(st) { const l = PDB.SL[st.s] || PDB.SL.none; return `<span class="pdb-s ${l[2]}"${st.m ? ` title="${h(st.m)}"` : ''}><i></i>${LBL(l[0], l[1])}${st.s === 'ok' && st.L && st.L.at ? ` <em dir="ltr">${PDB.when(st.L.at)}</em>` : ''}</span>`; },
+  projStore: async id => (await projCloud(id)) ? 'cloud' : (await projFolder(id)) ? 'folder' : 'local',
+
+  /* ---------- the screen "Portal databases" (platform manager) ---------- */
+  async screen(lg) {
+    const me = PU.me(); if (!(me && me.pman)) { S.ui.front = null; return showLogin(); }
+    const c = PDB.cfg(), web = CLOUD.available(), P = [];
+    for (const x of PU.projs) P.push({ x, w: await PDB.projStore(x.id) });
+    const C = []; for (const p of CO_PORTALS) C.push({ p, st: await PDB.state(p.k) });
+    const anyLinked = C.some(r => r.st.s !== 'none'), WH = { cloud: ['OneDrive', 'OneDrive', 'cloud'], folder: ['Data folder', 'مجلد بيانات', 'folder'], local: ['This device only', 'هذا الجهاز فقط', 'warn'] };
+    lg.className = 'ptm';
+    lg.innerHTML = `<div class="pt">${ptHead(ENT.identDb(), `${ptLang()}<button class="pt-back" data-back>${ic('out')}${LBL('Back to the portals', 'العودة للبوابات')}</button>`)}
+      <main class="pt-cpm"><div class="cpw pdb" style="--c:#3F6C9E">
+        <section class="cph"><span class="cpi">${ic('db')}</span><div class="cpht"><em dir="ltr">DATABASES · ONEDRIVE</em><h1>${LBL('Portal databases', 'قواعد بيانات البوابات')}</h1><span>${LBL('Each portal keeps its own database on OneDrive, linked here once by the platform manager.', 'لكل بوابة قاعدة بيانات مستقلة على OneDrive، تُربط من هنا مرة واحدة بواسطة مدير المنصة.')}</span></div><span class="sp"></span>
+          ${anyLinked ? `<button class="btn" data-sya>${ic('sync')}${LBL('Sync all', 'مزامنة الكل')}</button>` : ''}</section>
+        ${web ? '' : `<div class="notice warn">${ic('warn')}<div>${T('cl_e_unavail')} <a href="${CLOUD.homeUrl}" target="_blank" rel="noopener" dir="ltr">${CLOUD.homeUrl}</a></div></div>`}
+        <section class="cpc"><h3>${ic('folder')}${LBL('Company database folder', 'مجلد قواعد بيانات الشركة')}</h3>
+          <div class="pdb-cf"><label>${LBL('Company code', 'كود الشركة')}<input class="in" data-code value="${h(c.code)}" dir="ltr" maxlength="12"></label>
+            <label>${LBL('Folder on OneDrive', 'المجلد على OneDrive')}<b dir="ltr">${h(c.dir)}</b></label>
+            <span class="sp"></span><button class="btn pri" data-lkall ${web ? '' : 'disabled'}>${ic('link')}${LBL('Link the folder – all portals', 'ربط المجلد – كل البوابات')}</button></div>
+          <div class="cpn">${ic('info')}<span>${LBL(`Paste the OneDrive sharing link of the folder "<bdi dir="ltr">${h(c.dir)}</bdi>" once: the platform finds the database of each company portal in it, or creates it (file name: company code – portal code). Share the folder (or each file) in OneDrive with the people of that portal only – the platform keeps the file reference, not the link, so a person opens a portal database only with his own Microsoft account.`, `الصق رابط مشاركة OneDrive للمجلد "<bdi dir="ltr">${h(c.dir)}</bdi>" مرة واحدة: تجد المنصة قاعدة بيانات كل بوابة من بوابات الشركة داخله أو تنشئها (اسم الملف: كود الشركة – كود البوابة). شارك المجلد (أو كل ملف) على OneDrive مع موظفي البوابة فقط – المنصة تحفظ مرجع الملف وليس الرابط، فلا يفتح أحد قاعدة بيانات بوابة إلا بحساب Microsoft الخاص به.`)}</span></div></section>
+        <section class="cpc"><h3>${ic('layers')}${LBL('Company portals – one database per portal', 'بوابات الشركة – قاعدة بيانات لكل بوابة')}</h3>
+          <div class="pdb-tw"><table class="pdb-t"><thead><tr><th>${LBL('Portal', 'البوابة')}</th><th>${LBL('Database file', 'ملف قاعدة البيانات')}</th><th>${LBL('Status on this device', 'الحالة على هذا الجهاز')}</th><th>${LBL('Records', 'السجلات')}</th><th></th></tr></thead><tbody>
+          ${C.map(({ p, st }) => `<tr style="--c:${p.c}"><td><span class="pdb-pn"><span class="cpi">${gateIc(p.k)}</span><span><em dir="ltr">PORTAL 0${p.n}</em><b>${ENT.nm(p)}</b></span></span></td>
+            <td><span class="mono" dir="ltr">${h(PDB.file(p.k))}</span>${st.e && st.e.ref.webUrl ? ` <a href="${h(st.e.ref.webUrl)}" target="_blank" rel="noopener" title="OneDrive">${ic('globe')}</a>` : ''}</td>
+            <td>${PDB.chip(st)}</td><td dir="ltr">${st.L && st.L.db ? fmtN(PDB.count(st.L.db)) : '—'}</td>
+            <td class="pdb-ac">${st.e ? `<button class="btn sm" data-sy="${p.k}" ${web ? '' : 'disabled'}>${ic('sync')}${LBL('Sync', 'مزامنة')}</button><button class="btn sm" data-lk="${p.k}" ${web ? '' : 'disabled'}>${ic('link')}${LBL('Change', 'تغيير')}</button><button class="btn sm" data-ul="${p.k}" title="${h(LBL('Unlink (the file stays on OneDrive)', 'إلغاء الربط (يبقى الملف على OneDrive)'))}">${ic('x')}</button>`
+              : `<button class="btn sm" data-lk="${p.k}" ${web ? '' : 'disabled'}>${ic('link')}${LBL('Link', 'ربط')}</button>`}</td></tr>`).join('')}
+          </tbody></table></div></section>
+        <section class="cpc"><h3>${ic('building')}${LBL('Project portals – Data Collection + Reports & 4D', 'بوابات المشاريع – جمع البيانات + التقارير و4D')}</h3>
+          <div class="pdb-tw"><table class="pdb-t"><thead><tr><th>${LBL('Project', 'المشروع')}</th><th>${LBL('Database file (both portals)', 'ملف قاعدة البيانات (البوابتان)')}</th><th>${LBL('Linked on this device', 'الربط على هذا الجهاز')}</th></tr></thead><tbody>
+          ${P.length ? P.map(({ x, w }) => `<tr><td><b dir="ltr">${h(x.p.number || x.id)}</b> <span dir="auto">${h(projTitle(x.p))}</span></td><td><span class="mono" dir="ltr">${h(FS.dbName(x.id))}</span></td><td><span class="pdb-s ${w === 'local' ? 'warn' : 'ok'}"><i></i>${LBL(WH[w][0], WH[w][1])}</span></td></tr>`).join('')
+            : `<tr><td colspan="3" class="muted">${LBL('No project on this device.', 'لا توجد مشاريع على هذا الجهاز.')}</td></tr>`}
+          </tbody></table></div>
+          <div class="cpn">${ic('info')}<span>${LBL('Unchanged: each project keeps one database in its project folder, shared by its two portals and linked per project as before.', 'بدون تغيير: لكل مشروع قاعدة بيانات واحدة في فولدر المشروع، مشتركة بين بوابتيه ومربوطة لكل مشروع كما هي.')}</span></div></section>
+        <section class="cpc"><h3>${ic('cube')}${LBL('Later: one company database (Supabase)', 'لاحقاً: قاعدة بيانات واحدة للشركة (Supabase)')}<span class="cpst pdb-pr">${LBL('Prepared', 'مُهيّأة')}</span></h3>
+          <ul><li>${LBL('Every database (each project, each portal) is read through one data-access layer and keeps the same record rules (id, time, user, deleted), so they merge without conversion.', 'كل قواعد البيانات (كل مشروع وكل بوابة) تُقرأ عبر طبقة وصول واحدة وبنفس قواعد السجلات (المعرّف، الوقت، المستخدم، المحذوف)، فتُدمج دون تحويل.')}</li>
+            <li>${LBL('With the subscription: the merged export below is loaded into Supabase (tables scopes / docs / records) and the platform switches its storage from OneDrive files to the company database – the portals and the sign-in stay as they are.', 'عند الاشتراك: يُرفع الملف المدمج أدناه إلى Supabase (جداول scopes / docs / records) وتتحول المنصة من ملفات OneDrive إلى قاعدة بيانات الشركة – وتبقى البوابات وتسجيل الدخول كما هي.')}</li></ul>
+          <div class="pdb-cf"><span class="sp"></span><button class="btn" data-sql>${ic('doc')}${LBL('Database structure (SQL)', 'هيكل قاعدة البيانات (SQL)')}</button><button class="btn" data-bun>${ic('dl')}${LBL('Export merged company database', 'تصدير قاعدة بيانات الشركة المدمجة')}</button></div></section>
+      </div></main>
+      <footer class="pt-f">${sigHTML(true)}</footer></div>`;
+    ptCommon({ lg });
+    const q = s => lg.querySelector(s), redraw = () => { if (S.ui.front === 'pdbs') PDB.screen(lg); };
+    q('[data-back]').onclick = () => { S.ui.front = null; showLogin(); };
+    const cd = q('[data-code]'); cd.onchange = async () => { const v = cd.value.trim(); if (!v || v.toUpperCase() === c.code) return; await PDB.setCode(v); toast(T('saved'), 'ok'); redraw(); };
+    q('[data-lkall]').onclick = () => PDB.linkDialog(null, redraw);
+    lg.querySelectorAll('[data-lk]').forEach(b => b.onclick = () => PDB.linkDialog(b.dataset.lk, redraw));
+    lg.querySelectorAll('[data-ul]').forEach(b => b.onclick = async () => { const p = ENT.co(b.dataset.ul);
+      if (!(await confirmBox(LBL(`Unlink the database of ${p.en}? The file stays on OneDrive; it can be linked again.`, `إلغاء ربط قاعدة بيانات ${p.ar}؟ يبقى الملف على OneDrive ويمكن ربطه مرة أخرى.`)))) return;
+      await PDB.unlink(p.k); toast(T('saved'), 'ok'); redraw(); });
+    lg.querySelectorAll('[data-sy]').forEach(b => b.onclick = async () => { b.disabled = true; try { await PDB.sync(b.dataset.sy, true); toast(T('sync_shared'), 'ok'); } catch (e) { toast(cloudMsg(e), 'bad'); } redraw(); });
+    const sa = q('[data-sya]'); if (sa) sa.onclick = async () => { sa.disabled = true; await PDB.syncAll(true); redraw(); };
+    q('[data-sql]').onclick = () => saveOutput(`${c.code}-Company Database Structure-${FN.date()}.sql`, new Blob([DAL.SQL], { type: 'text/plain' }), 'Exports');
+    q('[data-bun]').onclick = async () => { const b = await DAL.bundle(); saveOutput(`${c.code}-Company Database Export-${FN.date()}.json`, new Blob([JSON.stringify(b)], { type: 'application/json' }), 'Exports'); };
+  },
+  linkDialog(only, done) {
+    if (!CLOUD.available()) return toast(T('cl_e_unavail'), 'warn');
+    const p = only ? ENT.co(only) : null, c = PDB.cfg();
+    modal({ title: p ? `${LBL('Link the database', 'ربط قاعدة البيانات')} – ${ENT.nm(p)}` : LBL('Link the company database folder', 'ربط مجلد قواعد بيانات الشركة'), size: 'sm',
+      body: `<div class="small" style="line-height:1.6">${p ? LBL(`Paste the OneDrive sharing link of the file ${PDB.file(only)} – or of the folder "<bdi dir="ltr">${h(c.dir)}</bdi>" (the file is found or created in it).`, `الصق رابط مشاركة OneDrive للملف ${PDB.file(only)} – أو للمجلد "<bdi dir="ltr">${h(c.dir)}</bdi>" (يُبحث عن الملف داخله أو يُنشأ).`)
+        : LBL(`Paste the OneDrive sharing link of the folder "<bdi dir="ltr">${h(c.dir)}</bdi>". The databases of the six company portals are found in it or created (${PDB.id('pr')}_Portal_DB.json …).`, `الصق رابط مشاركة OneDrive للمجلد "<bdi dir="ltr">${h(c.dir)}</bdi>". يُبحث داخله عن قواعد بيانات بوابات الشركة الست أو تُنشأ (${PDB.id('pr')}_Portal_DB.json …).`)}</div>
+        <label class="f" style="margin-top:12px">${T('cl_paste')}<input class="in" data-pl dir="ltr" placeholder="https://1drv.ms/… · https://onedrive.live.com/… · https://…sharepoint.com/…" autocomplete="off"></label>
+        <div class="small" data-pst style="margin-top:10px;min-height:18px"></div>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-ok>${ic('link')}${T('cl_do_link')}</button>`,
+      onMount: (el, close) => {
+        const st = (m, bad) => { el.querySelector('[data-pst]').innerHTML = m ? `<span style="color:${bad ? 'var(--bad)' : 'var(--ink2)'}">${m}</span>` : ''; };
+        el.querySelector('[data-c]').onclick = close;
+        const ok = el.querySelector('[data-ok]');
+        ok.onclick = async () => {
+          const url = el.querySelector('[data-pl]').value.trim(); if (!/^https:\/\/\S+$/i.test(url)) return st(T('cl_e_link'), true);
+          ok.disabled = true; st(T('cl_linking'));
+          try { const r = await PDB.link(url, only); toast(`${LBL('Linked', 'تم الربط')}: ${r.n}${r.made.length ? ` · ${LBL('created', 'أُنشئت')} ${r.made.length}` : ''}`, 'ok'); close(); done && done(); }
+          catch (e) { st(h(cloudMsg(e)), true); ok.disabled = false; }
+        };
+      } });
+  },
+  /* the database card on a company portal page */
+  async card(lg, k) {
+    const box = lg.querySelector('[data-pdbc]'); if (!box) return;
+    const st = await PDB.state(k), pm = !!(PU.me() || {}).pman, L = st.L && st.L.db;
+    box.innerHTML = `<h3>${ic('db')}${LBL('Portal database', 'قاعدة بيانات البوابة')}</h3>
+      <div class="pdb-cd"><span class="mono" dir="ltr">${h(PDB.file(k))}</span>${PDB.chip(st)}</div>
+      <div class="pdb-cm">${LBL('Folder', 'المجلد')}: <b dir="ltr">${h(PDB.cfg().dir)}</b> · ${LBL('Records', 'السجلات')}: <b dir="ltr">${L ? fmtN(PDB.count(L)) : '—'}</b></div>
+      <div class="pdb-cf">${st.e ? `<button class="btn sm" data-csy>${ic('sync')}${st.s === 'auth' ? LBL('Sign in & sync', 'دخول ومزامنة') : LBL('Sync now', 'مزامنة الآن')}</button>` : ''}${pm ? `<button class="btn sm" data-cset>${ic('gear')}${LBL('Portal databases', 'قواعد بيانات البوابات')}</button>` : ''}</div>
+      <div class="cpn">${ic('info')}<span>${st.e ? LBL('Its own database on OneDrive – the records of this portal are kept there, linked to the project databases by id.', 'قاعدة بيانات مستقلة على OneDrive – تُحفظ فيها سجلات هذه البوابة، ومرتبطة بقواعد بيانات المشاريع بالمعرّف.')
+        : pm ? LBL('Not linked yet: link the company database folder once (Portal databases).', 'غير مربوطة بعد: اربط مجلد قواعد بيانات الشركة مرة واحدة (قواعد بيانات البوابات).') : LBL('Not linked yet – the platform manager links it.', 'غير مربوطة بعد – يربطها مدير المنصة.')}</span></div>`;
+    const sy = box.querySelector('[data-csy]'); if (sy) sy.onclick = async () => { sy.disabled = true; try { await PDB.sync(k, true); } catch (e) { toast(cloudMsg(e), 'bad'); } PDB.card(lg, k); };
+    const cs = box.querySelector('[data-cset]'); if (cs) cs.onclick = () => { S.ui.co = null; S.ui.front = 'pdbs'; showLogin(); };
+  }
+};
+
+/* ===== DATA-ACCESS LAYER: every database of the platform seen one way – today OneDrive files, later ONE company database (Supabase) ===== */
+const DAL = {
+  driver: 'onedrive',   // 'onedrive' (files: one per project, one per company portal) | 'supabase' (the company database – with the subscription)
+  supabase: { url: '', ready: false },   // the project URL / key are set when the company subscribes; until then the files are the store
+  scopes() {
+    return [...PU.projs.map(x => ({ scope: 'project:' + x.id, kind: 'project', code: x.id, name: x.p.name || '', file: FS.dbName(x.id) })),
+      ...CO_PORTALS.map(p => ({ scope: 'portal:' + p.k, kind: 'portal', code: PDB.id(p.k), name: p.en, file: PDB.file(p.k), linked: !!PDB.entry(p.k) }))];
+  },
+  async get(scope) { const [kind, id] = scope.split(':'); return kind === 'project' ? migrate(await IDB.get('projects', id)) : PDB.get(id); },
+  /* one database → rows {scope, coll, id, at, by, del, data} (records) + docs {scope, key, data} (settings and other single parts) */
+  flat(scope, db) {
+    const rows = [], docs = [], row = (coll, r, id) => rows.push({ scope, coll, id: id || r._id, at: r._at || '', by: r._by || '', del: !!r._del, data: r });
+    if (scope.startsWith('project:')) {
+      COLLS.forEach(k => (db[k] || []).forEach(r => r && r._id && row(k, r)));
+      Object.entries(db.updates || {}).forEach(([cid, acts]) => Object.entries(acts || {}).forEach(([aid, r]) => rows.push({ scope, coll: 'updates', id: cid + '/' + aid, at: Object.values(r._t || {}).sort().pop() || '', by: r._by || '', del: false, data: r })));
+      Object.keys(db).filter(k => !COLLS.includes(k) && !['updates', 'presence'].includes(k)).forEach(k => docs.push({ scope, key: k, data: db[k] }));
+    } else {
+      Object.entries(db.colls || {}).forEach(([n, L]) => (L || []).forEach(r => r && r._id && row(n, r)));
+      (db.members || []).forEach(r => r && r._id && row('members', r));
+      Object.keys(db).filter(k => !['colls', 'members'].includes(k)).forEach(k => docs.push({ scope, key: k, data: db[k] }));
+    }
+    return { rows, docs };
+  },
+  /* the merged company database: every project database on this device + every company portal database (working copies) */
+  async bundle() {
+    await PU.load(); const c = PDB.cfg(), id = IDENT(ENT.identDb()), sc = DAL.scopes(), rows = [], docs = [];
+    for (const s of sc) { const db = await DAL.get(s.scope); if (!db) continue; const f = DAL.flat(s.scope, db); rows.push(...f.rows); docs.push(...f.docs); }
+    return { fmt: 'dcp-company-1', company: { id: c.code, name: id.name || '', nameAr: id.nameAr || '' }, at: nowISO(), by: PU.by(), driver: DAL.driver, scopes: sc, docs, rows };
+  },
+  SQL: `-- Projects & Operations Control Platform – ONE company database (Supabase / PostgreSQL) – decision 168, 14-Dec-2026
+-- Loaded from "<CODE>-Company Database Export-<date>.json" (platform: Portal databases → Export merged company database):
+--   company ← company, scopes ← scopes, docs ← docs, records ← rows (company_id = company.id). Same record rules as the OneDrive files.
+create table if not exists company (id text primary key, name text, name_ar text, created_at timestamptz default now());
+create table if not exists scopes (
+  company_id text not null references company(id), scope text not null,            -- 'project:<PROJECT ID>' | 'portal:<pr|st|fn|es|td|hr>'
+  kind text not null check (kind in ('project', 'portal')), code text, name text, file text,
+  primary key (company_id, scope));
+create table if not exists docs (                                                    -- settings and single parts of a database (project setup, P6 schedule, lists …)
+  company_id text not null, scope text not null, key text not null, data jsonb, updated_at timestamptz default now(),
+  primary key (company_id, scope, key), foreign key (company_id, scope) references scopes(company_id, scope));
+create table if not exists records (                                                 -- every record of every collection: merged per record, newest "at" wins
+  company_id text not null, scope text not null, coll text not null, id text not null,
+  data jsonb not null, at text, by text, del boolean not null default false,
+  primary key (company_id, scope, coll, id), foreign key (company_id, scope) references scopes(company_id, scope));
+create index if not exists records_coll on records (company_id, coll);
+create index if not exists records_at on records (company_id, scope, at);
+-- access: one sign-in (Supabase Auth) per platform account; row level security per scope from the account (portals / projects) – set when activated
+alter table scopes enable row level security; alter table docs enable row level security; alter table records enable row level security;
+`
+};
+
+/* hooks: the portals screen shows the database status of each company portal + "Portal databases" for the platform manager; the company portal page shows its database */
+{ const f0 = ptFront; ptFront = function (ctx) { f0(ctx); PDB.front(ctx); }; }
+PDB.front = async ctx => {
+  const { lg } = ctx, me = PU.me(); if (!me) return;
+  if (me.pman) { const a = lg.querySelector('[data-puusr]'); if (a && !lg.querySelector('[data-pdbs]')) { a.insertAdjacentHTML('afterend', `<button class="pt-rl pu-in" data-pdbs${TIP.a(LBL('Portal databases', 'قواعد بيانات البوابات'), LBL('Where the database of each portal is kept (OneDrive) – link, sync, export.', 'أين تُحفظ قاعدة بيانات كل بوابة (OneDrive) – ربط ومزامنة وتصدير.'))}>${ic('db')}${LBL('Databases', 'قواعد البيانات')}</button>`); lg.querySelector('[data-pdbs]').onclick = () => { S.ui.front = 'pdbs'; showLogin(); }; } }
+  for (const b of lg.querySelectorAll('.pt-cp[data-cp]')) { const st = await PDB.state(b.dataset.cp), l = PDB.SL[st.s]; b.insertAdjacentHTML('beforeend', `<span class="pdb-dot ${l[2]}" title="${h(LBL('Database', 'قاعدة البيانات') + ': ' + LBL(l[0], l[1]))}"></span>`); }
+};
+{ const p0 = ENT.portal; ENT.portal = function (lg, k) { p0.call(ENT, lg, k); const g = lg.querySelector('.cpg'); if (!g || !PDB.PC[k]) return;
+  g.insertAdjacentHTML('beforeend', `<section class="cpc" data-pdbc></section>`); PDB.card(lg, k).then(() => { if (PDB.entry(k) && !PDB.st[k]) PDB.sync(k, false).catch(() => { }).then(() => { if (S.ui.co === k) PDB.card(lg, k); }); }); }; }
 
 /* ===== REPORTS & 4D PORTAL =====
    Paged like the approved Power BI report: one 1280×720 page at a time, scaled to the window (no scrolling), page tabs + previous / next (also the arrow keys).

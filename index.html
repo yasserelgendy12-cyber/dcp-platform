@@ -2956,6 +2956,17 @@ label.f.w2{grid-column:span 2}
 .sc-pick{display:flex;flex-direction:column;gap:6px}.sc-pk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:9px 12px;font:inherit;cursor:pointer;text-align:start}.sc-pk:hover:not(:disabled){border-color:var(--pri);background:var(--pri-l)}.sc-pk:disabled{opacity:.55;cursor:not-allowed}
 .sc-pk b{color:var(--navy)}.sc-pk span{font-size:12px;color:var(--ink2)}.sc-pk em{font-style:normal;font-size:11.5px;color:var(--ok)}.sc-pk:disabled em{color:var(--warn)}
 .sc-mine{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink2)}.si-mt .in{width:100%}.si-mt .in.n{text-align:end}
+/* decision 174 – past subcontractor invoices import */
+.md.lg.simp{width:min(1180px,100%)}
+.simp-w{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.simp-k{border:1px solid var(--line,#dfe5ee);border-radius:10px;padding:12px 14px;background:#fafbfd;display:flex;flex-direction:column;gap:6px}
+.simp-k h4{margin:0;font-size:14px;color:#0F2A4A;display:flex;align-items:center;gap:6px}
+.simp-k p{margin:0;font-size:12px;color:#5b6b80}
+.simp-b{display:flex;gap:8px;flex-wrap:wrap}
+.simp-h{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.simp-t{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:8px;padding:8px 12px;border-radius:8px;background:#f1f5fa;font-size:12.5px}
+.simp-t b{color:#0F2A4A}
+@media (max-width:760px){.simp-w{grid-template-columns:1fr}.simp-h{grid-template-columns:1fr 1fr}}
 
 </style>
 </head>
@@ -9055,7 +9066,9 @@ const SINV = {
     const A = (c.ap && c.ap.items) || [], M = new Map((v.rows || []).map(r => [r.k, r]));
     const base = A.map(it => { const r = M.get(it.k) || { k: it.k, q: '' }; return Object.assign({}, r, { sec: it.sec, no: it.no, desc: it.desc, unit: it.unit, rate: it.rate, pct: it.pct ?? 100, act: it.act, ret: it.ret !== false, cq0: it.qty }); });
     const kept = (v.rows || []).filter(r => !r.x && !A.some(it => it.k === r.k) && N(r.q));   // rows of an older revision still carrying quantities
-    return [...base, ...kept.map(r => Object.assign({}, r, { gone: 1 })), ...(v.rows || []).filter(r => r.x)]; },
+    const own = (v.rows || []).filter(r => r.x), ks = new Set(own.map(r => r.k)), cf = [];   // additional rows of earlier invoices carry on (fixed, quantity only)
+    SINV.ofCon(v.con).filter(o => o._id !== v._id && N(o.no) < N(v.no)).forEach(o => (o.rows || []).forEach(r => { if (r.x && !ks.has(r.k)) { ks.add(r.k); cf.push({ k: r.k, x: 1, cf: 1, q: '', desc: r.desc, unit: r.unit, rate: r.rate, pct: r.pct ?? 100, act: r.act, vo: r.vo, ret: r.ret !== false }); } }));
+    return [...base, ...kept.map(r => Object.assign({}, r, { gone: 1 })), ...own.map(r => { const o = cf.find(z => z.k === r.k); return o ? Object.assign({}, o, { q: r.q, m: r.m, note: r.note }) : r; }), ...cf.filter(z => !own.some(r => r.k === z.k))]; },
   /* the figures of every invoice of a subcontract, in order (previous quantities, cumulative values, deductions) */
   chain(conId) {
     const k = `${conId}|${_dbVer}|${S.db._at}`; SINV._cc = SINV._cc || new Map(); if (SINV._cc.has(k)) return SINV._cc.get(k);
@@ -9137,13 +9150,13 @@ SINV.edit = (v0, isNew) => {
     foot: `<span class="tiny muted" data-err></span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${ic('ok')}${T('save')}</button>`,
     onMount: (el, close) => {
       const g = el.querySelector('[data-g]'), dd = el.querySelector('[data-dd]'), sm = el.querySelector('[data-sum]');
-      const sync = () => { const F = SINV.frame(v, c); v.rows = F.map(r => { const o = { k: r.k, q: r.q }; ['m', 'note', 'x', 'vo'].forEach(k2 => { if (r[k2] != null && r[k2] !== '') o[k2] = r[k2]; }); if (r.x || r.gone) ['sec', 'no', 'desc', 'unit', 'rate', 'pct', 'act', 'ret', 'cq0'].forEach(k2 => { if (r[k2] != null) o[k2] = r[k2]; }); return o; }); };
+      const sync = () => { const F = SINV.frame(v, c); v.rows = F.map(r => { const o = { k: r.k, q: r.q }; ['m', 'note', 'x', 'vo', 'cf'].forEach(k2 => { if (r[k2] != null && r[k2] !== '') o[k2] = r[k2]; }); if (r.x || r.gone) ['sec', 'no', 'desc', 'unit', 'rate', 'pct', 'act', 'ret', 'cq0'].forEach(k2 => { if (r[k2] != null) o[k2] = r[k2]; }); return o; }); };
       const paintSum = () => { const x = SINV.calc(v, c); const ln = (l, a, cls) => `<div class="${cls || ''}"><span>${l}</span><b>${fmtN(Math.abs(a) < 0.005 ? 0 : a, 2)}</b></div>`;
         sm.innerHTML = ln(LBL('Cumulative work to date', 'إجمالي الأعمال حتى تاريخه'), x.tot) + ln(LBL('Less previous invoices', 'يخصم إجمالي المستخلصات السابقة'), -x.prev) + ln(LBL('Work of this invoice', 'صافي أعمال المستخلص الحالي'), x.cur, 'b') + ln(`${LBL('Retention', 'ضمان الأعمال (محتجز)')} ${fmtN(x.retP)}%`, -x.ret) + (x.adv ? ln(`${LBL('Advance recovery', 'استرداد الدفعة المقدمة')} ${fmtN(x.recP)}%`, -x.adv) : '') + (x.ded ? ln(LBL('Other deductions', 'خصومات أخرى'), -x.ded) : '') + ln(LBL('Taxable amount', 'الصافي الخاضع للضريبة'), x.taxable, 'b') + ln(`${LBL('VAT', 'ضريبة القيمة المضافة')} ${fmtN(x.vatP)}%`, x.vat) + ln(LBL('Due to the subcontractor', 'المستحق لمقاول الباطن'), x.due, 'tot') + `<p dir="auto">${h(NW.sar(x.due))}</p>` + (x.over ? `<div class="si-ov">${ic('warn')}${fmtN(x.over)} ${LBL('rows above the subcontract quantity', 'بنود تتجاوز كمية العقد')}</div>` : ''); };
       const draw = () => { const x = SINV.calc(v, c); let i = 0;
-        g.innerHTML = x.secs.map(sg => `${sg.s ? `<tr class="si-sg"><td colspan="12">${h(sg.s)}</td></tr>` : ''}${sg.rows.map(r => { i++; return `<tr data-k="${h(r.k)}" class="${r.over ? 'si-over' : ''} ${r.gone ? 'si-gone' : ''}"><td class="lsno">${h(r.no || i)}</td><td dir="auto">${r.x ? `<input class="in" data-x="desc" value="${h(r.desc || '')}" placeholder="${h(LBL('Description', 'البيان'))}"><div class="si-xr"><input class="in" data-x="vo" value="${h(r.vo || '')}" placeholder="${h(LBL('VO / instruction ref.', 'رقم الأمر التغييري / التعليمات'))}"><button class="btn sm sc-act ${r.act ? '' : 'miss'}" data-act>${r.act ? `<code dir="ltr">${h(r.act)}</code>` : LBL('Activity…', 'النشاط…')}</button><label class="tiny"><input type="checkbox" data-x="ret" ${r.ret !== false ? 'checked' : ''}> ${LBL('Ret.', 'محتجز')}</label><button class="btn sm ghost" data-rx>${ic('x')}</button></div>` : `${h(r.desc || '')}<div class="tiny muted" dir="ltr" title="${h(ADICT.label(r.act))}">${h(r.act || '')}${r.ret === false ? ` · ${LBL('no retention', 'بدون محتجز')}` : ''}${r.gone ? ` · ${LBL('not in the current revision', 'غير موجود في الإصدار الحالي')}` : ''}</div>`}</td>
-          <td>${r.x ? `<input class="in" data-x="unit" value="${h(r.unit || '')}" style="width:54px">` : h(r.unit || '')}</td><td class="n">${r.x ? '' : fmtN(r.cq0, 2)}</td><td class="n">${fmtN(r.pq, 2)}</td><td class="nw"><input class="in n" data-q type="number" step="any" value="${h(r.q ?? '')}" ${r.m && r.m.length ? 'readonly' : ''}><button class="btn sm ghost ${r.m && r.m.length ? 'on' : ''}" data-m title="${h(LBL('Measurement sheet by location', 'حصر الكميات حسب الموقع'))}">${ic('list')}${r.m && r.m.length ? r.m.length : ''}</button></td><td class="n ${r.over ? 'bad' : ''}">${fmtN(r.tq, 2)}</td>
-          <td class="n">${r.x ? `<input class="in n" data-x="rate" type="number" step="any" value="${h(r.rate ?? '')}">` : fmtN(r.rate, 2)}</td><td class="n">${r.x ? `<input class="in n" data-x="pct" type="number" step="any" value="${h(r.pct ?? 100)}" style="width:54px">` : fmtN(r.pct ?? 100)}</td><td class="n" data-cv>${fmtN(r.cv, 2)}</td><td class="n">${fmtN(r.tv, 2)}</td><td><input class="in" data-n value="${h(r.note || '')}" dir="auto"></td></tr>`; }).join('')}`).join('');
+        g.innerHTML = x.secs.map(sg => `${sg.s ? `<tr class="si-sg"><td colspan="12">${h(sg.s)}</td></tr>` : ''}${sg.rows.map(r => { i++; return `<tr data-k="${h(r.k)}" class="${r.over ? 'si-over' : ''} ${r.gone ? 'si-gone' : ''}"><td class="lsno">${h(r.no || i)}</td><td dir="auto">${r.x && !r.cf ? `<input class="in" data-x="desc" value="${h(r.desc || '')}" placeholder="${h(LBL('Description', 'البيان'))}"><div class="si-xr"><input class="in" data-x="vo" value="${h(r.vo || '')}" placeholder="${h(LBL('VO / instruction ref.', 'رقم الأمر التغييري / التعليمات'))}"><button class="btn sm sc-act ${r.act ? '' : 'miss'}" data-act>${r.act ? `<code dir="ltr">${h(r.act)}</code>` : LBL('Activity…', 'النشاط…')}</button><label class="tiny"><input type="checkbox" data-x="ret" ${r.ret !== false ? 'checked' : ''}> ${LBL('Ret.', 'محتجز')}</label><button class="btn sm ghost" data-rx>${ic('x')}</button></div>` : `${h(r.desc || '')}<div class="tiny muted" dir="ltr" title="${h(ADICT.label(r.act))}">${h(r.act || '')}${r.ret === false ? ` · ${LBL('no retention', 'بدون محتجز')}` : ''}${r.gone ? ` · ${LBL('not in the current revision', 'غير موجود في الإصدار الحالي')}` : ''}</div>`}</td>
+          <td>${r.x && !r.cf ? `<input class="in" data-x="unit" value="${h(r.unit || '')}" style="width:54px">` : h(r.unit || '')}</td><td class="n">${r.x ? '' : fmtN(r.cq0, 2)}</td><td class="n">${fmtN(r.pq, 2)}</td><td class="nw"><input class="in n" data-q type="number" step="any" value="${h(r.q ?? '')}" ${r.m && r.m.length ? 'readonly' : ''}><button class="btn sm ghost ${r.m && r.m.length ? 'on' : ''}" data-m title="${h(LBL('Measurement sheet by location', 'حصر الكميات حسب الموقع'))}">${ic('list')}${r.m && r.m.length ? r.m.length : ''}</button></td><td class="n ${r.over ? 'bad' : ''}">${fmtN(r.tq, 2)}</td>
+          <td class="n">${r.x && !r.cf ? `<input class="in n" data-x="rate" type="number" step="any" value="${h(r.rate ?? '')}">` : fmtN(r.rate, 2)}</td><td class="n">${r.x && !r.cf ? `<input class="in n" data-x="pct" type="number" step="any" value="${h(r.pct ?? 100)}" style="width:54px">` : fmtN(r.pct ?? 100)}</td><td class="n" data-cv>${fmtN(r.cv, 2)}</td><td class="n">${fmtN(r.tv, 2)}</td><td><input class="in" data-n value="${h(r.note || '')}" dir="auto"></td></tr>`; }).join('')}`).join('');
         const row = tr => v.rows.find(r => r.k === tr.dataset.k);
         g.querySelectorAll('[data-q]').forEach(inp => inp.oninput = () => { const r = row(inp.closest('tr')); r.q = inp.value === '' ? '' : Number(inp.value); const y = SINV.calc(v, c).rows.find(z => z.k === r.k); const tr = inp.closest('tr'); tr.querySelector('[data-cv]').textContent = fmtN(y.cv, 2); tr.children[6].textContent = fmtN(y.tq, 2); tr.children[6].classList.toggle('bad', y.over); tr.classList.toggle('si-over', y.over); paintSum(); });
         g.querySelectorAll('[data-n]').forEach(inp => inp.oninput = () => { row(inp.closest('tr')).note = inp.value; });
@@ -9161,9 +9174,9 @@ SINV.edit = (v0, isNew) => {
       el.querySelector('[data-c]').onclick = close;
       el.querySelector('[data-s]').onclick = async () => {
         el.querySelectorAll('[data-h]').forEach(i => { const k2 = i.dataset.h, x = i.value.trim(); if (x) v[k2] = x; else delete v[k2]; });
-        v.ded = v.ded.filter(d => d.d || N(d.a)); v.rows = v.rows.filter(r => !r.x || r.desc || N(r.q));
+        v.ded = v.ded.filter(d => d.d || N(d.a)); v.rows = v.rows.filter(r => !r.x || (r.cf ? N(r.q) : (r.desc || N(r.q))));
         const err = [], x = SINV.calc(v, c); if (!v.date) err.push(LBL('date', 'التاريخ')); if (!x.rows.some(r => N(r.q))) err.push(LBL('at least one current quantity', 'كمية حالية واحدة على الأقل'));
-        const bx = v.rows.filter(r => r.x && (!r.desc || !r.act || !N(r.rate) || !r.vo)).length; if (bx) err.push(`${fmtN(bx)} ${LBL('additional rows without description, activity, rate or VO ref.', 'بنود إضافية بدون بيان أو نشاط أو سعر أو مرجع الأمر التغييري')}`);
+        const bx = v.rows.filter(r => r.x && !r.cf && (!r.desc || !r.act || !N(r.rate) || !r.vo)).length; if (bx) err.push(`${fmtN(bx)} ${LBL('additional rows without description, activity, rate or VO ref.', 'بنود إضافية بدون بيان أو نشاط أو سعر أو مرجع الأمر التغييري')}`);
         if (err.length) { el.querySelector('[data-err]').textContent = `${LBL('Missing', 'ناقص')}: ${err.join('، ')}`; return toast(err.join('، '), 'bad'); }
         if (x.over && !(await confirmBox(`${fmtN(x.over)} ${LBL('rows go above the subcontract quantity. Save anyway (explain in the row note)?', 'بنود تتجاوز كمية العقد. الحفظ مع ذلك (وضّح في ملاحظة البند)؟')}`, T('save')))) return;
         const st0 = APV.state(v, 'sinv'); if (st0.done && !(await confirmBox(st0.st === 'ok' ? LBL('Save as a new revision, hold finance and open the approvals again?', 'الحفظ كإصدار جديد وإيقاف التحويل للمالية وإعادة فتح الاعتمادات؟') : LBL('Save and open the approvals again?', 'الحفظ وإعادة فتح الاعتمادات؟'), T('save')))) return;
@@ -9288,6 +9301,105 @@ PAGES.subinv = v => {
   const a = v.querySelector('[data-apc]'); if (a) a.onclick = () => APV.cfg();
   const box = v.querySelector('[data-tc]');
   ({ inv: SINV.tab, con: SCON.tabCon, sub: SCON.tabSub }[st.tab] || SINV.tab)(box);
+};
+
+/* ---------- Past subcontractor invoices (decision 174, 14-Dec-2026) ----------
+   The projects on the platform were running before it: for each approved subcontract the position of the last paid invoice is imported once
+   as an approved "opening" invoice (src 'imp'): its number, date, the CUMULATIVE quantity of every subcontract row up to that invoice,
+   additional rows, and the retention / advance recovery / VAT to date. The next invoice prepared on the platform continues from it
+   (number + 1, previous quantities = the imported ones). Two ways in: an Excel template of the subcontract (filled by hand), or Claude
+   reads the PDF of the last invoice (copy the prompt with the subcontract rows into Claude with the PDF, paste Claude's JSON back).
+   Both end in the same preview, nothing is written before "Save". */
+const SIMP = {
+  cons: () => SCON.list().filter(c => c.ap && SINV.ofCon(c._id).every(v => v.src === 'imp')),
+  open() {
+    if (!(can('sinv') && canImp('subinv'))) return; const C = SIMP.cons();
+    if (!C.length) return toast(LBL('Only an approved subcontract without invoices prepared on the platform can take past invoices', 'يُستورد المستخلص السابق فقط لعقد معتمد ليس له مستخلصات معدّة على المنصة'), 'bad');
+    modal({ title: LBL('Import past invoices', 'استيراد المستخلصات السابقة'), size: 'lg simp', body: `<div class="tiny muted" style="margin-bottom:10px">${LBL('Import the position of the LAST paid invoice of the subcontract (cumulative quantities to date). The next invoice on the platform continues from it.', 'استورد موقف آخر مستخلص مصروف للعقد (الكميات التراكمية حتى تاريخه)، ويُكمل المستخلص التالي على المنصة منه.')}</div>
+      <label class="f">${LBL('Subcontract', 'العقد')}<select class="in" data-c>${C.map(c => `<option value="${c._id}">${h(c.no)} · ${h(SCON.subName(SCON.sub(c.subId)))} · ${h(c.title || '')}${SINV.ofCon(c._id).length ? ` (${LBL('replaces the imported invoice', 'يستبدل المستخلص المستورد')})` : ''}</option>`).join('')}</select></label>
+      <div class="simp-w"><div class="simp-k"><h4>${ic('dl')} 1 · ${LBL('Excel template', 'قالب Excel')}</h4><p>${LBL('Download the template of the subcontract, fill the cumulative quantities and the totals to date, then upload it.', 'نزّل قالب العقد واملأ الكميات التراكمية والإجماليات حتى تاريخه ثم ارفعه.')}</p><div class="simp-b"><button class="btn" data-tp>${ic('dl')}${LBL('Download template', 'تنزيل القالب')}</button><button class="btn pri" data-up>${ic('up')}${LBL('Upload filled template', 'رفع القالب المعبأ')}</button></div></div>
+        <div class="simp-k"><h4>${ic('ai')} 2 · ${LBL('Read the PDF with Claude', 'قراءة PDF بواسطة Claude')}</h4><p>${LBL('Copy the prompt, paste it in Claude with the PDF of the last invoice attached, then paste Claude\'s JSON answer here.', 'انسخ البرومبت والصقه في Claude مع إرفاق PDF آخر مستخلص، ثم الصق رد Claude (JSON) هنا.')}</p><div class="simp-b"><button class="btn" data-cp>${ic('copy')}${LBL('Copy the prompt', 'نسخ البرومبت')}</button></div><textarea class="in" rows="5" data-js dir="ltr" placeholder='{ "invoice_no": 6, "rows": [ … ] }'></textarea><button class="btn pri" data-rj style="margin-top:6px">${LBL('Read the answer', 'قراءة الرد')}</button></div></div>`,
+      foot: false,
+      onMount: (el, close) => { const cur = () => C.find(c => c._id === el.querySelector('[data-c]').value);
+        el.querySelector('[data-tp]').onclick = () => SIMP.template(cur());
+        el.querySelector('[data-up]').onclick = () => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xlsx'; inp.onchange = async () => { const f = inp.files[0]; if (!f) return; try { const d = SIMP.fromBook(await XLSXR.read(f), cur()); close(); SIMP.preview(cur(), d, { method: 'excel', file: f.name }); } catch (e) { toast(e.message, 'bad'); } }; inp.click(); };
+        el.querySelector('[data-cp]').onclick = async () => { const t = SIMP.prompt(cur()); try { await navigator.clipboard.writeText(t); toast(LBL('Prompt copied – paste it in Claude with the PDF', 'تم نسخ البرومبت – الصقه في Claude مع ملف PDF'), 'ok'); } catch (e) { SIMP.showText(t); } };
+        el.querySelector('[data-rj]').onclick = () => { try { const d = SIMP.fromJSON(el.querySelector('[data-js]').value, cur()); close(); SIMP.preview(cur(), d, { method: 'claude' }); } catch (e) { toast(e.message, 'bad'); } }; } });
+  },
+  showText(t) { modal({ title: LBL('Prompt for Claude', 'البرومبت إلى Claude'), body: `<textarea class="in" rows="18" style="width:100%" dir="ltr" readonly>${h(t)}</textarea>`, foot: false }); },
+  rowsOf: c => c.ap.items.map((it, i) => ({ key: it.k, item: it.no || String(i + 1), section: it.sec || '', description: it.desc || '', unit: it.unit || '', contract_qty: N(it.qty), rate: N(it.rate), pay_pct: N(it.pct ?? 100) })),
+  prompt(c) { const s = SCON.sub(c.subId);
+    return `You read a subcontractor interim payment certificate (PDF attached) and return ONLY a JSON object – no other text.
+Project: ${S.db.project.name || S.db.project.code || ''}
+Subcontract: ${c.no} – ${c.title || ''} – Subcontractor: ${SCON.subName(s, 'en')} / ${SCON.subName(s, 'ar')}
+
+The subcontract rows (key = the id to use; match every line of the certificate to one key by description, unit, rate and pay %; a supply / installation stage with its own percentage is its own row):
+${JSON.stringify(SIMP.rowsOf(c), null, 1)}
+
+Return this JSON (numbers without thousands separators; dates YYYY-MM-DD):
+{
+ "invoice_no": <number of the certificate>,
+ "date": "<certificate date>",
+ "period_to": "<end of the period if shown, else the date>",
+ "subcontractor_ref": "<subcontractor's invoice reference if shown, else empty>",
+ "rows": [ { "key": "<key from the list>", "cumulative_qty": <TOTAL quantity to date of that row (column total / الإجمالي), not the current one>, "note": "<remark of the line if any>" } ],
+ "additional_rows": [ { "description": "<line not in the list>", "unit": "", "rate": 0, "pay_pct": 100, "cumulative_qty": 0, "vo": "<variation ref if shown>" } ],
+ "cumulative_work": <total value of work to date (إجمالي الأعمال)>,
+ "retention_to_date": <total retention deducted to date, all certificates including this one>,
+ "advance_recovered_to_date": <total advance payment recovered to date, 0 if none>,
+ "vat_to_date": <total VAT of all certificates to date if shown, else null>,
+ "notes": "<anything that could not be matched or looks inconsistent>"
+}
+Rules: read Arabic and English; do not invent rows; if a quantity is unreadable put null and explain in notes; keep the keys exactly as given.`; },
+  async template(c) { const R = SIMP.rowsOf(c);
+    const hd = [['Field', 'Value', 'Explanation'], ['Subcontract', c.no, 'do not change'], ['Last invoice No.', null, 'number of the last paid invoice'], ['Invoice date', null, 'YYYY-MM-DD'], ['Period to', null, 'YYYY-MM-DD'], ['Subcontractor ref.', null, 'optional'], ['Retention to date', null, 'total retention deducted, all invoices to date'], ['Advance recovered to date', null, '0 if none'], ['VAT to date', null, 'optional: total VAT of all invoices to date']];
+    const rows = [['Key', 'Item', 'Section', 'Description', 'Unit', 'Contract Qty', 'Rate', 'Pay %', 'Cumulative Qty to date', 'Note', 'Activity Code (additional rows)'], ...R.map(r => [r.key, r.item, r.section || null, r.description, r.unit || null, r.contract_qty, r.rate, r.pay_pct, null, null, null])];
+    const rd = [['How to fill'], ['Header: the last paid invoice – its number, date and the totals to date.'], ['Rows: the CUMULATIVE quantity to date of every row (the total column of the invoice, not the current one). Leave empty = 0.'], ['Additional rows (variations): add rows at the end WITHOUT a key: Description, Unit, Rate, Pay %, Cumulative Qty, Activity Code (from the Activity Dictionary).'], ['Do not change the keys. Upload on Subcontractor Invoices › Import past invoices › Upload filled template.']];
+    saveOutput(FN.name('Past Invoice Template', 'xlsx', c.no), await XLSXW.build([{ name: 'Header', rows: hd, styles: { headerRows: [0] }, widths: [26, 22, 50] }, { name: 'Rows', rows, styles: { headerRows: [0] }, widths: [10, 8, 20, 48, 8, 12, 12, 8, 18, 26, 26], freeze: 'A2' }, { name: 'README', rows: rd, widths: [120] }]), 'Exports'); },
+  // both ways give: { no, date, to, subRef, rows: [{k, q, note}], extra: [{desc, unit, rate, pct, q, vo, act}], work, ret, adv, vat, notes, warn: [] }
+  fromBook(book, c) {
+    const sh = n => book.sheets.find(s => s.name.trim().toLowerCase() === n); const H = sh('header'), R = sh('rows'); if (!H || !R) throw new Error(LBL('This is not the past-invoice template (sheets Header and Rows)', 'هذا ليس قالب المستخلص السابق (ورقتا Header و Rows)'));
+    const cell = v => v === null || v === undefined ? '' : (typeof v === 'object' && v.d ? v.d : String(v).trim()), num = v => { if (v === null || v === undefined || v === '') return null; const x = typeof v === 'number' ? v : parseFloat(String(v).replace(/,/g, '')); return isFinite(x) ? x : null; };
+    const date = v => { if (typeof v === 'number' && v > 20000) { const d = new Date(Date.UTC(1899, 11, 30) + v * 864e5); return d.toISOString().slice(0, 10); } return cell(v).slice(0, 10); };
+    const hv = {}; H.rows.slice(1).forEach(r => { hv[cell(r[0]).toLowerCase()] = r[1]; });
+    if (cell(hv['subcontract']) && cell(hv['subcontract']) !== c.no) throw new Error(`${LBL('Template of another subcontract', 'القالب لعقد آخر')}: ${cell(hv['subcontract'])}`);
+    const hd = R.rows[0].map(x => cell(x).toLowerCase()), ix = n => hd.indexOf(n.toLowerCase());
+    const out = { no: num(hv['last invoice no.']), date: date(hv['invoice date']), to: date(hv['period to']), subRef: cell(hv['subcontractor ref.']), rows: [], extra: [], ret: num(hv['retention to date']), adv: num(hv['advance recovered to date']), vat: num(hv['vat to date']), warn: [] };
+    R.rows.slice(1).forEach((r, i) => { const k = cell(r[ix('key')]), q = num(r[ix('cumulative qty to date')]);
+      if (k) { if (!c.ap.items.some(it => it.k === k)) out.warn.push(`${LBL('Row', 'صف')} ${i + 2}: ${LBL('unknown key', 'مفتاح غير معروف')} ${k}`); else out.rows.push({ k, q: q || 0, note: cell(r[ix('note')]) }); }
+      else if (cell(r[ix('description')])) out.extra.push({ desc: cell(r[ix('description')]), unit: cell(r[ix('unit')]), rate: num(r[ix('rate')]) || 0, pct: num(r[ix('pay %')]) ?? 100, q: q || 0, act: cell(r[ix('activity code (additional rows)')]), vo: cell(r[ix('note')]) }); });
+    return out; },
+  fromJSON(txt, c) {
+    const m = String(txt || '').match(/\{[\s\S]*\}/); if (!m) throw new Error(LBL('Paste Claude\'s JSON answer', 'الصق رد Claude بصيغة JSON')); let j; try { j = JSON.parse(m[0]); } catch (e) { throw new Error('JSON: ' + e.message); }
+    const num = v => v === null || v === undefined || v === '' ? null : (isFinite(+v) ? +v : null);
+    const out = { no: num(j.invoice_no), date: String(j.date || '').slice(0, 10), to: String(j.period_to || '').slice(0, 10), subRef: j.subcontractor_ref || '', rows: [], extra: [], work: num(j.cumulative_work), ret: num(j.retention_to_date), adv: num(j.advance_recovered_to_date), vat: num(j.vat_to_date), notes: j.notes || '', warn: [] };
+    (j.rows || []).forEach(r => { if (!c.ap.items.some(it => it.k === r.key)) out.warn.push(`${LBL('unknown key', 'مفتاح غير معروف')} ${r.key}`); else if (r.cumulative_qty === null || r.cumulative_qty === undefined) out.warn.push(`${r.key}: ${LBL('quantity not read', 'الكمية غير مقروءة')}`); else out.rows.push({ k: r.key, q: num(r.cumulative_qty) || 0, note: r.note || '' }); });
+    (j.additional_rows || []).forEach(r => { if (r && r.description) out.extra.push({ desc: r.description, unit: r.unit || '', rate: num(r.rate) || 0, pct: num(r.pay_pct) ?? 100, q: num(r.cumulative_qty) || 0, vo: r.vo || '', act: '' }); });
+    return out; },
+  preview(c, d, meta) {
+    const ex = SINV.ofCon(c._id)[0];
+    const v = { _id: ex ? ex._id : 'si_' + uid(), con: c._id, src: 'imp', no: d.no || 0, date: d.date || '', to: d.to || d.date || '', subRef: d.subRef || '', rows: [], ded: [], fx: { ret: d.ret || 0, adv: d.adv || 0, vat: d.vat }, imp: { by: S.user.name, at: nowISO(), method: meta.method, file: meta.file || '' }, notes: d.notes || '' };
+    const Q = new Map(d.rows.map(r => [r.k, r]));
+    v.rows = c.ap.items.map(it => { const r = Q.get(it.k) || {}; return { k: it.k, q: N(r.q), note: r.note || '', sec: it.sec, no: it.no, desc: it.desc, unit: it.unit, rate: it.rate, pct: it.pct ?? 100, act: it.act, ret: it.ret !== false, cq0: it.qty }; });
+    d.extra.forEach(x => v.rows.push({ k: 'x' + uid(), x: 1, q: x.q, desc: x.desc, unit: x.unit, rate: x.rate, pct: x.pct, act: x.act || '', vo: x.vo || '', ret: true }));
+    const draw = el => { const x = SINV.calc(v, c), w = [...d.warn]; if (!v.no) w.push(LBL('invoice number missing', 'رقم المستخلص ناقص')); if (!v.date) w.push(LBL('date missing', 'التاريخ ناقص')); if (x.over) w.push(`${x.over} ${LBL('rows above the subcontract quantity', 'بنود تتجاوز كمية العقد')}`);
+      if (d.work != null && Math.abs(d.work - x.cur) > 1) w.push(`${LBL('Cumulative work in the PDF', 'إجمالي الأعمال في الملف')} ${fmtN(d.work, 2)} ≠ ${LBL('computed', 'المحسوب')} ${fmtN(x.cur, 2)}`);
+      const miss = v.rows.filter(r => r.x && !r.act).length; if (miss) w.push(`${miss} ${LBL('additional rows need their activity', 'بنود إضافية تحتاج النشاط')}`);
+      el.querySelector('[data-b]').innerHTML = `<div class="simp-h"><label class="f">${LBL('Last invoice No.', 'رقم آخر مستخلص')}<input class="in" type="number" data-h="no" value="${h(v.no || '')}"></label><label class="f">${LBL('Date', 'التاريخ')}<input class="in" type="date" data-h="date" value="${h(v.date)}"></label><label class="f">${LBL('Retention to date', 'المحتجزات حتى تاريخه')}<input class="in" type="number" step="any" data-fx="ret" value="${h(v.fx.ret)}"></label><label class="f">${LBL('Advance recovered to date', 'المسترد من الدفعة المقدمة')}<input class="in" type="number" step="any" data-fx="adv" value="${h(v.fx.adv)}"></label><label class="f">${LBL('VAT to date (optional)', 'الضريبة حتى تاريخه (اختياري)')}<input class="in" type="number" step="any" data-fx="vat" value="${h(v.fx.vat ?? '')}"></label></div>
+        ${w.length ? `<div class="notice warn">${ic('warn')}<div>${w.map(h).join('<br>')}</div></div>` : ''}${d.notes ? `<div class="notice info">${ic('info')}<div>${h(d.notes)}</div></div>` : ''}
+        <div class="tw" style="max-height:42vh"><table class="t"><thead><tr><th>#</th><th>${LBL('Description', 'البيان')}</th><th>${LBL('Unit', 'الوحدة')}</th><th>${LBL('Contract qty', 'كمية العقد')}</th><th>${LBL('Cumulative qty to date', 'الكمية التراكمية حتى تاريخه')}</th><th>${LBL('Rate', 'السعر')}</th><th>%</th><th>${LBL('Cumulative value', 'القيمة التراكمية')}</th><th>${LBL('Activity', 'النشاط')}</th></tr></thead><tbody>${x.rows.map((r, i) => `<tr data-k="${h(r.k)}" class="${r.over ? 'si-over' : ''}"><td>${h(r.no || i + 1)}</td><td dir="auto">${r.x ? `<b class="tiny">${LBL('additional', 'إضافي')}</b> ` : ''}${h(r.desc || '')}</td><td>${h(r.unit || '')}</td><td class="n">${r.x ? '' : fmtN(r.cq0, 2)}</td><td><input class="in n" type="number" step="any" data-q value="${h(r.q)}" style="width:110px"></td><td class="n">${fmtN(r.rate, 2)}</td><td class="n">${fmtN(r.pct ?? 100)}</td><td class="n">${fmtN(r.cv, 2)}</td><td>${r.x ? `<button class="btn sm sc-act ${r.act ? '' : 'miss'}" data-act>${r.act ? `<code dir="ltr">${h(r.act)}</code>` : LBL('Choose…', 'اختر…')}</button>` : `<code class="tiny" dir="ltr">${h(r.act || '')}</code>`}</td></tr>`).join('')}</tbody></table></div>
+        <div class="simp-t"><span>${LBL('Cumulative work', 'إجمالي الأعمال')} <b>${fmtN(x.cur, 2)}</b></span><span>${LBL('Retention', 'المحتجزات')} <b>${fmtN(x.ret, 2)}</b></span><span>${LBL('Advance recovered', 'الدفعة المستردة')} <b>${fmtN(x.adv, 2)}</b></span><span>${LBL('VAT', 'الضريبة')} <b>${fmtN(x.vat, 2)}</b></span><span>${LBL('Due to date', 'المستحق حتى تاريخه')} <b>${fmtN(x.due, 2)}</b></span></div>`;
+      el.querySelectorAll('[data-h]').forEach(i => i.onchange = () => { v[i.dataset.h] = i.dataset.h === 'no' ? (parseInt(i.value, 10) || 0) : i.value; if (i.dataset.h === 'date' && !d.to) v.to = i.value; draw(el); });
+      el.querySelectorAll('[data-fx]').forEach(i => i.onchange = () => { v.fx[i.dataset.fx] = i.value === '' ? (i.dataset.fx === 'vat' ? null : 0) : Number(i.value); draw(el); });
+      el.querySelectorAll('[data-q]').forEach(i => i.onchange = () => { v.rows.find(r => r.k === i.closest('tr').dataset.k).q = Number(i.value) || 0; draw(el); });
+      el.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => { const r = v.rows.find(z => z.k === b.closest('tr').dataset.k); const k = await ADICT.pick(r.act, c.cat); if (k === null) return; r.act = k; draw(el); });
+      return w; };
+    modal({ title: `${LBL('Past invoice – preview', 'المستخلص السابق – معاينة')} — ${h(c.no)}`, size: 'lg simp', body: '<div data-b></div>',
+      foot: `<span class="tiny muted">${LBL('Saved as an approved opening invoice; the next invoice continues from it.', 'يُحفظ كمستخلص افتتاحي معتمد ويُكمل عليه المستخلص التالي.')}</span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${ic('ok')}${T('save')}</button>`,
+      onMount: (el, close) => { draw(el); el.querySelector('[data-c]').onclick = close;
+        el.querySelector('[data-s]').onclick = () => { if (!v.no || !v.date) return toast(LBL('Invoice number and date are needed', 'رقم المستخلص والتاريخ مطلوبان'), 'bad'); if (v.rows.some(r => r.x && !r.act)) return toast(LBL('Choose the activity of the additional rows', 'اختر نشاط البنود الإضافية'), 'bad');
+          if (v.fx.vat == null) delete v.fx.vat; v.cr = c.ap.rev; SINV.save(v, `past invoice imported (${meta.method})`); toast(T('saved'), 'ok'); close(); S.ui.subinv = Object.assign(S.ui.subinv || {}, { tab: 'inv' }); render(true); }; } });
+  }
 };
 
 /* ---------- LISTS & SETTINGS (rebuilt 18-Nov-2026, decision 93) ----------

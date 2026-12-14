@@ -2820,6 +2820,67 @@ html[lang=en] .lgx{font-family:"Inter","IBM Plex Sans Arabic","Segoe UI",system-
 .pdb-cm b{color:#fff}
 .pdb-dot{position:absolute;top:9px;inset-inline-end:10px;width:8px;height:8px;border-radius:50%;background:#6B7480;box-shadow:0 0 0 2px #262A31}
 .pdb-dot.ok{background:#3FB37F}.pdb-dot.info{background:#4F8FD8}.pdb-dot.warn{background:#E8A33D}.pdb-dot.bad{background:#E05252}
+/* ===== decision 169: portals screen of a signed-in account (pf-) ===== */
+.pgw-m{flex:1;width:100%;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:22px 32px 26px;display:flex;flex-direction:column;gap:22px}
+.pgw-t{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.pgw-t h1{margin:0;font-size:26px;font-weight:700}
+.pgw-t>div>span{font-size:13.5px;color:#A9B0BB}
+.pgw-t .sp,.pgw-sh2 .sp,.pgw-db .sp{flex:1}
+.pgw-hi{font-size:13px;color:#A9B0BB}
+.pgw-hi b{color:#fff}
+.pgw-s{display:flex;flex-direction:column;gap:14px}
+.pgw-sh2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.pgw-sh2 h2{margin:0;font-size:16px;font-weight:700}
+.pgw-sh2>span:not(.sp){font-size:12.5px;color:#8D96A3}
+.pgw-pj{display:inline-flex;align-items:center;gap:8px;background:#262A31;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:0 10px;height:40px;min-width:320px}
+.pgw-pj svg{width:17px;height:17px;color:#E8A33D;flex:0 0 17px}
+.pgw-pj select{flex:1;background:transparent;color:#fff;border:0;font:600 14px/1.2 inherit;font-family:inherit;outline:none;cursor:pointer;height:38px}
+.pgw-pj select option{background:#262A31;color:#fff}
+.pgw-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pgw-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pgw-c{background:#23272E;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;border-top:3px solid var(--c,#4F8FD8)}
+.pgw-dc{--c:#3B7DD8;background:linear-gradient(180deg,#14294A 0,#23272E 70%)}
+.pgw-rp{--c:#E8A33D;background:linear-gradient(180deg,#0F3F48 0,#23272E 70%)}
+.pgw-co{padding:14px 16px;gap:10px}
+.pgw-ch{display:flex;align-items:center;gap:12px}
+.pgw-ic{width:44px;height:44px;border-radius:12px;background:var(--c);display:inline-flex;align-items:center;justify-content:center;color:#fff;flex:0 0 44px}
+.pgw-ic svg{width:22px;height:22px}
+.pgw-co .pgw-ic{width:38px;height:38px;flex-basis:38px;border-radius:10px}
+.pgw-co .pgw-ic svg{width:19px;height:19px}
+.pgw-ct{display:flex;flex-direction:column;min-width:0;flex:1}
+.pgw-ct em{font-style:normal;font-size:10.5px;letter-spacing:1.8px;color:#9AA3AF;font-weight:700}
+.pgw-ct b{font-size:18px;line-height:1.3}
+.pgw-co .pgw-ct b{font-size:15px}
+.pgw-ct span{font-size:12px;color:#A9B0BB}
+.pgw-acc{align-self:flex-start}
+.pgw-c p{margin:0;font-size:13px;line-height:1.6;color:#C9D0DA}
+.pgw-db{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 10px}
+.pgw-db>svg{width:16px;height:16px;color:#9AA3AF;flex:0 0 16px}
+.pgw-dbf{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pgw-dbf .mono{font-size:12px;color:#E6EBF1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgw-dbf .pdb-s{font-size:11.5px}
+.pgw-ib{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#DCE3EC;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 30px}
+.pgw-ib:hover{background:rgba(255,255,255,.08)}
+.pgw-ib svg{width:15px;height:15px}
+.pgw-cf{display:flex;align-items:center;gap:10px;margin-top:auto}
+.pgw-cf>span:first-child{flex:1}
+.pgw-sh,.pgw-dev{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#8D96A3}
+.pgw-sh svg{width:13px;height:13px}
+.pgw-go{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;background:var(--c);color:#fff;font:700 13.5px/1 inherit;font-family:inherit;padding:10px 18px;cursor:pointer}
+.pgw-rp .pgw-go{color:#1D2026}
+.pgw-go svg{width:15px;height:15px}
+[dir=rtl] .pgw-go svg{transform:scaleX(-1)}
+.pgw-go:disabled{opacity:.35;cursor:not-allowed}
+.pgw-co .pgw-go{padding:8px 14px;font-size:12.5px}
+.pgw-add{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#8D96A3}
+.pgw-add>span{margin-inline-end:4px}
+.pgw-ab{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#DCE3EC;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+.pgw-ab:hover{background:rgba(255,255,255,.07)}
+.pgw-ab svg{width:14px;height:14px}
+@media (max-width:980px){.pgw-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.pgw-g2,.pgw-g3{grid-template-columns:1fr}.pgw-m{padding:16px}.pgw-pj{min-width:0;width:100%}}
+[dir=rtl] .pgw-ct>*,[dir=rtl] .pgw-dbf>*{text-align:right}
+[dir=ltr] .pgw-ct>*,[dir=ltr] .pgw-dbf>*{text-align:left}
 
 </style>
 </head>
@@ -10595,18 +10656,20 @@ function ptFront(ctx) {
   lg.querySelectorAll('[data-pj]').forEach(b => b.onclick = () => { S.ui.lproj = b.dataset.pj; showLogin(); });
   lg.querySelectorAll('[data-gate]').forEach(b => b.onclick = () => { if (!sel) return toast(T('pt_pick_first'), 'warn'); S.ui.gate = b.dataset.gate; showLogin(); });
   const sy = lg.querySelector('[data-sync]'); if (sy) sy.onclick = () => ptRefresh(ctx);
-  const cf = lg.querySelector('[data-cf]'); if (cf) cf.onclick = async () => {
-    if (selDir && await permOK(selDir, true)) { const n = await pullFolderDBs(selDir); toast(`${T('connected')}: ${selDir.name} (${n})`, 'ok'); return showLogin(); }
-    const d = await pickFolder(); if (!d) return;
-    const ids = await peekDBs(d);
-    if (ids.length) { await pullFolderDBs(d); for (const id of ids) await bindFolder(id, d); S.ui.lproj = ids.includes(sel) ? sel : ids[0]; toast(`${T('connected')}: ${d.name} · ${ids.join(', ')}`, 'ok'); return showLogin(); }
-    if (sel && await confirmBox(`${T('pf_empty')}<br><b>${h(d.name)}</b> → <b>${h(sel)}</b>`, T('pf_bind'))) { await bindFolder(sel, d); toast(`${T('pf_bound')}: ${sel} → ${d.name}`, 'ok'); showLogin(); }
-  };
+  const cf = lg.querySelector('[data-cf]'); if (cf) cf.onclick = () => ptLinkFolder(ctx);
   lg.querySelector('[data-cl]').onclick = () => cloudLinkDialog(null, id => { S.ui.lproj = id; showLogin(); });
   const of = lg.querySelector('[data-of]'); const odb = lg.querySelector('[data-od]'); if (odb) odb.onclick = () => of.click();
   if (of) of.onchange = async () => { try { const d = JSON.parse(await of.files[0].text()); if (!d.id || !d.project) throw new Error('Invalid database file'); const ex = await IDB.get('projects', d.id); await IDB.put('projects', d.id, ex ? mergeDB(ex, d) : d); S.ui.lproj = d.id; toast(T('merged'), 'ok'); showLogin(); } catch (e) { toast(e.message, 'bad'); } };
   lg.querySelector('[data-np]').onclick = () => newProjectDialog();
   if (typeof PU !== 'undefined') PU.front(ctx);   // platform user chip, sign-in, Platform users (01-Dec-2026)
+}
+async function ptLinkFolder(ctx) {   // link a data folder (offline tool): the project databases in it, or bind the selected project to an empty folder
+  const { sel, selDir } = ctx;
+    if (selDir && await permOK(selDir, true)) { const n = await pullFolderDBs(selDir); toast(`${T('connected')}: ${selDir.name} (${n})`, 'ok'); return showLogin(); }
+    const d = await pickFolder(); if (!d) return;
+    const ids = await peekDBs(d);
+    if (ids.length) { await pullFolderDBs(d); for (const id of ids) await bindFolder(id, d); S.ui.lproj = ids.includes(sel) ? sel : ids[0]; toast(`${T('connected')}: ${d.name} · ${ids.join(', ')}`, 'ok'); return showLogin(); }
+    if (sel && await confirmBox(`${T('pf_empty')}<br><b>${h(d.name)}</b> → <b>${h(sel)}</b>`, T('pf_bind'))) { await bindFolder(sel, d); toast(`${T('pf_bound')}: ${sel} → ${d.name}`, 'ok'); showLogin(); }
 }
 async function ptRefresh(ctx) { // pull the selected project from its OneDrive file / data folder (latest users and data before signing in)
   const { sel, selDir, selCloud } = ctx;
@@ -11770,6 +11833,67 @@ PDB.front = async ctx => {
 };
 { const p0 = ENT.portal; ENT.portal = function (lg, k) { p0.call(ENT, lg, k); const g = lg.querySelector('.cpg'); if (!g || !PDB.PC[k]) return;
   g.insertAdjacentHTML('beforeend', `<section class="cpc" data-pdbc></section>`); PDB.card(lg, k).then(() => { if (PDB.entry(k) && !PDB.st[k]) PDB.sync(k, false).catch(() => { }).then(() => { if (S.ui.co === k) PDB.card(lg, k); }); }); }; }
+
+/* ===== PORTALS SCREEN – signed-in account (14-Dec-2026, decision 169) =====
+   One simple screen after the sign-in, the same for the platform manager and every user – each sees only what his access gives him:
+   - Project portals (Data Collection, Reports & 4D): the project chosen from a drop-down list (only his projects), each portal with its database
+     beside it (the project database – one file per project, shared by both portals) and its access state; Enter.
+   - Company portals: only the portals of the account, each with its own database (decision 168) beside it; Enter.
+   - Database controls: the platform manager links / changes / syncs every database here; a user can sync, and link his project on a new device.
+   - Without a signed-in account (other sign-in options) the screen stays as before (ptFront of portal.js). */
+const PFR = {
+  async front(ctx) {
+    const { lg, projs, sel, seldb, selDir, selCloud } = ctx, me = PU.me(), pm = !!me.pman, web = WEB(), ar = S.lang === 'ar';
+    const G = [['dc', 1], ['rp', 2]].map(([g, n]) => ({ g, n, s: seldb ? PU.state(seldb, g, me) : { st: 'none' } })).filter(x => pm || x.s.st !== 'none');
+    const anyProj = pm || projs.length > 0, mine = ENT.mine(me), C = [];
+    for (const p of mine) C.push({ p, st: await PDB.state(p.k) });
+    const where = selCloud ? { s: 'ok', t: LBL('OneDrive', 'OneDrive'), i: 'cloud', n: selCloud.name } : selDir ? { s: 'ok', t: LBL('Data folder', 'مجلد بيانات'), i: 'folder', n: selDir.name } : { s: 'warn', t: LBL('This device only – not linked', 'على هذا الجهاز فقط – غير مربوطة'), i: 'warn', n: '' };
+    const dbRow = (file, chip, acts) => `<div class="pgw-db">${ic('db')}<span class="pgw-dbf"><span class="mono" dir="ltr">${h(file)}</span>${chip}</span><span class="sp"></span>${acts}</div>`;
+    const pjChip = `<span class="pdb-s ${where.s}"><i></i>${where.t}</span>`;
+    const pjActs = !sel ? '' : `${selCloud || selDir ? `<button class="pgw-ib" data-pjsy title="${h(LBL('Sync now', 'مزامنة الآن'))}">${ic('sync')}</button>` : ''}${pm || (!selCloud && !selDir) ? `<button class="pgw-ib" data-pjlk title="${h(selCloud || selDir ? LBL('Change the link', 'تغيير الربط') : LBL('Link the database (OneDrive)', 'ربط قاعدة البيانات (OneDrive)'))}">${ic('link')}</button>` : ''}`;
+    const STL = { ok: ['Active', 'مفعّلة', 'ok'], pending: ['Awaiting activation', 'بانتظار التفعيل', 'warn'], off: ['Stopped', 'موقوفة', 'bad'], none: ['No access', 'لا صلاحية', 'off'] };
+    const gate = x => { const st = x.s.mgr ? ['Platform manager', 'مدير المنصة', 'ok'] : STL[x.s.st] || STL.none, can = !!sel && (pm || x.s.st === 'ok');
+      return `<article class="pgw-c pgw-${x.g}"><div class="pgw-ch"><span class="pgw-ic">${gateIc(x.g)}</span><div class="pgw-ct"><em dir="ltr">PORTAL 0${x.n}</em><b>${T('pt_gate_' + x.g)}</b><span dir="auto">${T('pt_gate_' + x.g + '_alt')}</span></div><span class="pdb-s ${st[2]} pgw-acc"><i></i>${LBL(st[0], st[1])}</span></div>
+        <p>${T('pt_' + x.g + '_d')}</p>
+        ${sel ? dbRow(FS.dbName(sel), pjChip, pjActs) : ''}
+        <div class="pgw-cf">${x.g === 'rp' && sel ? `<span class="pgw-sh">${ic('link')}${LBL('Same database as Data Collection', 'نفس قاعدة بيانات جمع البيانات')}</span>` : '<span></span>'}<button class="pgw-go" data-gate="${x.g}" ${can ? '' : 'disabled'}>${T('pt_enter')}${ic('out')}</button></div></article>`; };
+    const co = ({ p, st }) => `<article class="pgw-c pgw-co" style="--c:${p.c}"><div class="pgw-ch"><span class="pgw-ic">${gateIc(p.k)}</span><div class="pgw-ct"><em dir="ltr">PORTAL 0${p.n}</em><b>${ENT.nm(p)}</b><span dir="auto">${ENT.alt(p)}</span></div></div>
+        ${dbRow(PDB.file(p.k), PDB.chip(st), `${st.e ? `<button class="pgw-ib" data-cosy="${p.k}" title="${h(LBL('Sync now', 'مزامنة الآن'))}">${ic('sync')}</button>` : ''}${pm ? `<button class="pgw-ib" data-colk="${p.k}" title="${h(st.e ? LBL('Change the link', 'تغيير الربط') : LBL('Link the database (OneDrive)', 'ربط قاعدة البيانات (OneDrive)'))}">${ic('link')}</button>` : ''}`)}
+        <div class="pgw-cf"><span class="pgw-dev">${LBL('Under development', 'قيد التطوير')}</span><button class="pgw-go" data-cp="${p.k}">${T('pt_enter')}${ic('out')}</button></div></article>`;
+    const add = `<div class="pgw-add"><span>${LBL('Add a project', 'إضافة مشروع')}</span><button class="pgw-ab" data-cl>${ic('link')}${T('pt_onedrive')}</button>${pm ? `<button class="pgw-ab" data-np>${ic('plus')}${T('pt_new')}</button>` : ''}${pm && FS.supported() && !web && !selCloud ? `<button class="pgw-ab" data-cf>${ic('folder')}${T('pt_folder')}</button>` : ''}${web ? '' : `<button class="pgw-ab" data-od>${ic('up')}${T('pt_file')}</button><input type="file" accept=".json" hidden data-of>`}</div>`;
+    lg.className = 'ptm';
+    lg.innerHTML = `<div class="pt pgw-root">${ptHead(seldb || ENT.identDb(), ptLang())}
+      <main class="pgw-m">
+        <div class="pgw-t"><div><h1>${T('pt_title')}</h1><span dir="auto">${T('pt_title_alt')}</span></div><span class="sp"></span><span class="pgw-hi">${LBL('Welcome', 'أهلاً')} <b dir="auto">${h(me.name)}</b>${pm ? ` · ${PUL.pm()}` : me.title ? ` · ${h(me.title)}` : ''}</span></div>
+        ${anyProj ? `<section class="pgw-s"><div class="pgw-sh2"><h2>${LBL('Project portals', 'بوابات المشاريع')}</h2><span>${LBL('one database per project, in the project folder', 'قاعدة بيانات واحدة لكل مشروع في فولدر المشروع')}</span><span class="sp"></span>
+            <label class="pgw-pj">${ic('building')}<select data-pjsel ${projs.length ? '' : 'disabled'}>${projs.length ? projs.map(({ id, p }) => `<option value="${h(id)}" ${id === sel ? 'selected' : ''}>${h(p.number || id)} · ${h(projTitle(p))}</option>`).join('') : `<option>${T('pt_none')}</option>`}</select></label></div>
+          ${G.length ? `<div class="pgw-g2">${G.map(gate).join('')}</div>` : ''}
+          ${add}</section>` : ''}
+        ${C.length ? `<section class="pgw-s"><div class="pgw-sh2"><h2>${LBL('Company portals', 'بوابات الشركة')}</h2><span>${LBL('company-wide – each portal has its own database', 'على مستوى الشركة – لكل بوابة قاعدة بيانات مستقلة')}</span><span class="sp"></span>
+            ${pm ? `<button class="pgw-ab" data-pdbs2>${ic('db')}${LBL('Portal databases', 'قواعد بيانات البوابات')}</button><button class="pgw-ab" data-enusr>${ic('users')}${LBL('Users & portal access', 'المستخدمون وصلاحيات البوابات')}</button>` : ''}</div>
+          <div class="pgw-g3">${C.map(co).join('')}</div></section>` : ''}
+        ${!anyProj && !C.length ? `<div class="notice info">${ic('info')}<div>${LBL('No portal is open for your account yet – ask the platform manager.', 'لا توجد بوابة مفتوحة لحسابك بعد – راجع مدير المنصة.')}</div></div>` : ''}
+      </main>
+      <footer class="pt-f">${sigHTML(true)}</footer></div>`;
+    ptCommon(ctx);
+    const q = s => lg.querySelector(s), on = (s, f) => { const e = q(s); if (e) e.onclick = f; };
+    const ps = q('[data-pjsel]'); if (ps) ps.onchange = () => { S.ui.lproj = ps.value; showLogin(); };
+    lg.querySelectorAll('[data-gate]').forEach(b => b.onclick = () => { if (!sel) return toast(T('pt_pick_first'), 'warn'); S.ui.gate = b.dataset.gate; showLogin(); });
+    lg.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { S.ui.co = b.dataset.cp; showLogin(); });
+    on('[data-pjsy]', () => ptRefresh(ctx));
+    on('[data-pjlk]', () => cloudLinkDialog(sel, id => { S.ui.lproj = id; showLogin(); }));
+    on('[data-cl]', () => cloudLinkDialog(null, id => { S.ui.lproj = id; showLogin(); }));
+    on('[data-np]', () => newProjectDialog());
+    on('[data-cf]', () => ptLinkFolder(ctx));
+    const of = q('[data-of]'); on('[data-od]', () => of.click()); if (of) of.onchange = () => ENT.openFile(of);
+    lg.querySelectorAll('[data-cosy]').forEach(b => b.onclick = async () => { b.disabled = true; try { await PDB.sync(b.dataset.cosy, true); toast(T('sync_shared'), 'ok'); } catch (e) { toast(cloudMsg(e), 'bad'); } showLogin(); });
+    lg.querySelectorAll('[data-colk]').forEach(b => b.onclick = () => PDB.linkDialog(b.dataset.colk, () => showLogin()));
+    on('[data-pdbs2]', () => { S.ui.front = 'pdbs'; showLogin(); });
+    on('[data-enusr]', () => { S.ui.front = 'users'; showLogin(); });
+    PU.front(ctx);   // header: account menu, Platform users (Portal databases: section button + account menu)
+  }
+};
+{ const f0 = ptFront; ptFront = function (ctx) { if (typeof PU !== 'undefined' && PU.me() && !S.ui.classic) return PFR.front(ctx); f0(ctx); }; }
 
 /* ===== REPORTS & 4D PORTAL =====
    Paged like the approved Power BI report: one 1280×720 page at a time, scaled to the window (no scrolling), page tabs + previous / next (also the arrow keys).

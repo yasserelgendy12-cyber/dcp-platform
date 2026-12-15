@@ -3388,6 +3388,13 @@ label.f.req>:first-child::after,.f.req>span:first-child::after{content:" *";colo
 .scp-seg{padding:3px;border-radius:10px}
 .scp-seg button{height:38px;padding:0 18px;gap:8px;font:700 13.5px var(--font);border-radius:8px}
 .scp-seg button svg{width:17px;height:17px}.scp-seg button em{font-size:11.5px;padding:1px 8px}
+/* decision 185: load existing subcontracts from a package */
+.spk .spk-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+.spk .spk-k>div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card)}
+.spk .spk-k b{display:block;font-size:18px}.spk .spk-k span{font-size:12px;color:var(--muted)}
+.spk .spk-t td{vertical-align:top}.spk .spk-t tr.muted{opacity:.55}
+.spk .spk-n{margin-top:10px}.spk .spk-n summary{cursor:pointer;font-weight:700;display:flex;gap:6px;align-items:center}
+.spk .spk-n ul{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;line-height:1.7;max-height:24vh;overflow:auto}
 
 </style>
 </head>
@@ -10092,6 +10099,90 @@ Rules: read Arabic and English; do not invent rows; if a quantity is unreadable 
   }
 };
 
+/* ---------- Existing subcontracts loaded from a package (decision 185, 15-Dec-2026) ----------
+   The signed paper subcontracts of a running project (read by Claude from the PDFs) come as one JSON package (fmt dcp-scon-pkg-1):
+   subs[] (key, kind co|ind, names, ID / CR …), cons[] (key, sub, title, cat, date, type, items[], terms, ref, note, file) and invs[]
+   (con, no, date, cumulative rows[{k,q}], extra rows, deductions, retention to date, final, note, file).
+   Loading = preview first, nothing is written before "Load": every subcontractor is matched by ID No. / CR (else added), every contract by
+   its package key (c.impK, else added with the next SC No.) and saved as APPROVED ON PAPER (all approval steps ticked "imported – signed
+   on paper", approved copy made), the last invoice of each contract as an approved opening invoice (src 'imp', like decision 174) – the
+   next interim on the platform continues from it. Loading the same package again updates the same records (no duplicates); a contract that
+   already has invoices made on the platform is left as it is. No file or image is stored in the database (the signed PDFs stay files). */
+const SPKG = {
+  M: v => fmtN(v, 2), D: d => d ? String(d).slice(0, 10) : '',
+  ok: () => can('scon') && can('imp_subinv'),
+  pick() {
+    if (!SPKG.ok()) return toast(LBL('Needs the permissions "contracts" and "import past invoices"', 'يحتاج صلاحيتي «العقود» و«استيراد المستخلصات السابقة»'), 'bad');
+    const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+    i.onchange = async () => { const f = i.files && i.files[0]; if (!f) return; try { const p = JSON.parse(await f.text()); SPKG.preview(p, f.name); } catch (e) { toast(LBL('Not a valid package file', 'ملف غير صالح') + ': ' + e.message, 'bad'); } };
+    i.click(); },
+  digits: v => String(v || '').replace(/\D/g, ''),
+  findSub(p) { const L = live(S.db.subs || []), id = SPKG.digits(p.idNo), cr = SPKG.digits(p.cr);
+    return L.find(s => s.impK && s.impK === p.key) || (id && L.find(s => SPKG.digits(s.idNo) === id)) || (cr && L.find(s => SPKG.digits(s.cr) === cr)) || null; },
+  plan(p) {
+    if (!p || p.fmt !== 'dcp-scon-pkg-1') throw new Error(LBL('Unknown package format', 'صيغة غير معروفة'));
+    const warn = [], subs = (p.subs || []).map(x => ({ p: x, ex: SPKG.findSub(x) })), SK = new Map(subs.map(s => [s.p.key, s]));
+    const LC = live(S.db.scons || []);
+    const cons = (p.cons || []).map(x => { const ex = LC.find(c => c.impK === x.key) || null, sb = SK.get(x.sub);
+      if (!sb) warn.push(`${x.key}: ${LBL('subcontractor not in the package', 'المقاول غير موجود في الملف')}`);
+      const own = ex && SINV.ofCon(ex._id).some(v => v.src !== 'imp');
+      const val = sum(x.items || [], it => N(it.qty) * N(it.rate) * N(it.pct ?? 100) / 100);
+      return { p: x, ex, sb, skip: !!own, val, inv: null }; });
+    const CK = new Map(cons.map(c => [c.p.key, c]));
+    (p.invs || []).forEach(v => { const c = CK.get(v.con); if (!c) { warn.push(`${v.con}: ${LBL('contract not in the package', 'العقد غير موجود في الملف')}`); return; }
+      const it = new Map((c.p.items || []).map(i => [i.k, i])), A = r => N(r.q) * N(r.rate) * N(r.pct ?? 100) / 100;
+      const work = sum(v.rows || [], r => { const i = it.get(r.k); return i ? A(Object.assign({}, i, { q: r.q })) : 0; }) + sum(v.extra || [], x => A({ q: x.q, rate: x.r, pct: x.p }));
+      c.inv = Object.assign({ work }, v); });
+    return { p, subs, cons, warn }; },
+  preview(p, fname) {
+    let P; try { P = SPKG.plan(p); } catch (e) { return toast(e.message, 'bad'); }
+    const nS = P.subs.filter(s => !s.ex).length, nC = P.cons.filter(c => !c.ex).length, nU = P.cons.filter(c => c.ex && !c.skip).length, nV = P.cons.filter(c => c.inv && !c.skip).length;
+    const notes = P.cons.filter(c => c.p.note || (c.inv && c.inv.note));
+    const row = c => { const s = c.sb ? c.sb.p : {}, v = c.inv;
+      return `<tr class="${c.skip ? 'muted' : ''}"><td>${c.ex ? `<code>${h(c.ex.no)}</code> <span class="bdg">${LBL('update', 'تحديث')}</span>` : `<span class="bdg ok">${LBL('new', 'جديد')}</span>`}</td>
+        <td dir="auto"><b>${h(s.nameAr || s.name || '')}</b>${s.kind === 'ind' ? ` <span class="scp-ind">${LBL('Individual', 'فرد')}</span>` : ''}<br><small class="muted">${h(c.p.title || '')}</small></td>
+        <td>${h(ADICT.catName(c.p.cat))}</td><td>${h(SPKG.D(c.p.date))}</td><td class="n">${(c.p.items || []).length}</td><td class="n">${c.val ? SPKG.M(c.val) : `<span class="tiny muted">${LBL('by measurement', 'حسب الطبيعة')}</span>`}</td>
+        <td>${v ? `${v.final ? LBL('Final', 'ختامي') : LBL('Interim', 'جاري')} ${h(v.no)} · ${h(SPKG.D(v.date))}<br><b>${SPKG.M(v.work)}</b>` : `<span class="tiny muted">${LBL('none', 'لا يوجد')}</span>`}</td>
+        <td>${c.skip ? `<span class="tiny bad">${LBL('Has invoices made on the platform – left as it is', 'له مستخلصات على المنصة – لن يتغير')}</span>` : (c.p.note || (v && v.note)) ? `<span class="bdg warn">!</span>` : ''}</td></tr>`; };
+    modal({ title: LBL('Load existing subcontracts – preview', 'تحميل العقود السابقة – معاينة'), size: 'lg spk',
+      body: `<div class="spk-k"><div><b>${P.subs.length}</b><span>${LBL('subcontractors', 'مقاول باطن')}${nS ? ` · ${nS} ${LBL('new', 'جديد')}` : ''}</span></div><div><b>${P.cons.length}</b><span>${LBL('contracts', 'عقد')} · ${nC} ${LBL('new', 'جديد')}${nU ? ` · ${nU} ${LBL('update', 'تحديث')}` : ''}</span></div><div><b>${nV}</b><span>${LBL('last invoices', 'آخر مستخلص')}</span></div><div><b>${SPKG.M(sum(P.cons, c => c.inv ? c.inv.work : 0))}</b><span>${LBL('certified to date', 'المنفذ حتى تاريخه')}</span></div></div>
+        <div class="notice info">${ic('info')}<div>${LBL('Contracts are saved as approved on paper (signed copies); the last invoice of each contract as an approved opening invoice – the next interim on the platform continues from it. No file or image is added to the database.', 'تُحفظ العقود كمعتمدة ورقياً (نسخ موقّعة)، وآخر مستخلص لكل عقد كمستخلص افتتاحي معتمد يُكمل عليه الجاري التالي على المنصة. لا يُضاف أي ملف أو صورة إلى قاعدة البيانات.')}</div></div>
+        ${P.warn.length ? `<div class="notice warn">${ic('warn')}<div>${P.warn.map(h).join('<br>')}</div></div>` : ''}
+        <div class="tw" style="max-height:44vh"><table class="t spk-t"><thead><tr><th>${LBL('Contract', 'العقد')}</th><th>${LBL('Subcontractor / works', 'المقاول / الأعمال')}</th><th>${LBL('Department', 'القسم')}</th><th>${LBL('Date', 'التاريخ')}</th><th>${LBL('Items', 'البنود')}</th><th>${LBL('Value', 'القيمة')}</th><th>${LBL('Last invoice', 'آخر مستخلص')}</th><th></th></tr></thead><tbody>${P.cons.map(row).join('')}</tbody></table></div>
+        ${notes.length ? `<details class="spk-n"><summary>${ic('warn')}${LBL('Notes to check', 'ملاحظات للمراجعة')} (${notes.length})</summary><ul>${notes.map(c => `<li><b>${h((c.sb && (c.sb.p.nameAr || c.sb.p.name)) || '')} – ${h(c.p.title || '')}:</b> ${h([c.p.note, c.inv && c.inv.note].filter(Boolean).join(' '))}</li>`).join('')}</ul></details>` : ''}`,
+      foot: `<span class="tiny muted">${h(fname || '')}</span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${ic('ok')}${LBL('Load into the project', 'تحميل إلى المشروع')}</button>`,
+      onMount: (el, close) => { el.querySelector('[data-c]').onclick = close;
+        el.querySelector('[data-s]').onclick = () => { const r = SPKG.apply(P, fname); close(); toast(`${LBL('Loaded', 'تم التحميل')}: ${r.c} ${LBL('contracts', 'عقد')} · ${r.v} ${LBL('invoices', 'مستخلص')}`, 'ok'); S.ui.subinv = Object.assign(S.ui.subinv || {}, { tab: 'con' }); render(true); }; } }); },
+  apply(P, fname) {
+    const at = nowISO(), by = S.user ? S.user.name : '', meta = { by, at, file: fname || '', src: P.p.source || '' };
+    const SUBF = ['kind', 'nameAr', 'name', 'idNo', 'phone', 'cr', 'vat', 'rep', 'email', 'addr', 'bank', 'iban', 'cat', 'notes'];
+    const SID = new Map(); let nc = 0, nv = 0;
+    P.subs.forEach(x => { const s = x.ex ? x.ex : { _id: 'sb_' + uid() };
+      SUBF.forEach(k => { if (x.p[k] != null && x.p[k] !== '' && (s[k] == null || s[k] === '')) s[k] = x.p[k]; });
+      if (s.kind === 'ind' && s.idNo) s.idType = String(s.idNo)[0] === '1' ? 'nid' : 'iqama';
+      s.impK = s.impK || x.p.key; if (!s.no) s.no = SCON.nextSubNo(); stamp(s);
+      const L = S.db.subs = S.db.subs || []; const i = L.findIndex(y => y._id === s._id); if (i < 0) L.push(s); else L[i] = s; SID.set(x.p.key, s._id); });
+    P.cons.forEach(x => { if (x.skip || !x.sb) return;
+      const p = x.p, c = x.ex ? x.ex : Object.assign({ _id: 'sc_' + uid(), no: SCON.nextNo(), city: S.db.project.location || '' }, SCON.TERMS);
+      Object.assign(c, { subId: SID.get(p.sub), title: p.title || '', cat: p.cat || '', date: p.date || '', type: p.type || 'rm', impK: p.key, src: 'imp', imp: Object.assign({ ref: p.ref || '', pdf: p.file || '', note: p.note || '' }, meta) });
+      ['vat', 'ret', 'adv', 'advRec', 'perf', 'ldDay', 'ldCap', 'pay', 'dlp'].forEach(k => { if (p[k] != null) c[k] = p[k]; });
+      if (p.ref) c.ref = p.ref;
+      c.items = (p.items || []).map(it => { const o = { k: it.k, no: it.no, desc: it.desc, unit: UNIT.code(it.unit), qty: N(it.qty), rate: N(it.rate), pct: it.pct ?? 100, act: it.act || '' }; if (it.sec) o.sec = it.sec; if (it.ret === false) o.ret = false; return o; });
+      const d0 = (p.date ? p.date + 'T09:00:00.000Z' : at), T0 = {};
+      APV.chain('scon').forEach(st => { T0[st.k] = { by: 'imp', n: LBL('Signed on paper (imported)', 'معتمد ورقياً (مستورد)'), ti: '', at: d0 }; });
+      c.apv = { r: 1, t: T0, h: [], notes: [], ok: d0 }; c.rev = c.rev || 0; c.ap = SCON.snap(c); c.ap.at = d0; stamp(c);
+      const L = S.db.scons = S.db.scons || []; const i = L.findIndex(y => y._id === c._id); if (i < 0) L.push(c); else L[i] = c; nc++;
+      const v0 = x.inv; if (!v0) return;
+      const ex = SINV.ofCon(c._id).find(v => v.src === 'imp'), Q = new Map((v0.rows || []).map(r => [r.k, r.q]));
+      const v = { _id: ex ? ex._id : 'si_' + uid(), con: c._id, src: 'imp', no: v0.no || 1, date: v0.date || '', to: v0.date || '', subRef: '', ded: (v0.ded || []).map(d => ({ d: d.d, a: N(d.a) })), fx: { ret: N(v0.ret), adv: N(v0.adv) }, imp: Object.assign({ method: 'pkg', pdf: v0.file || '' }, meta), notes: v0.note || '', cr: c.ap.rev };
+      if (v0.final) v.final = true;
+      v.rows = c.ap.items.map(it => ({ k: it.k, q: N(Q.get(it.k)), note: '', sec: it.sec, no: it.no, desc: it.desc, unit: it.unit, rate: it.rate, pct: it.pct ?? 100, act: it.act, ret: it.ret !== false, cq0: it.qty }));
+      (v0.extra || []).forEach(e => v.rows.push({ k: 'x' + uid(), x: 1, q: N(e.q), desc: e.d, unit: UNIT.code(e.u), rate: N(e.r), pct: e.p ?? 100, act: e.a || '', vo: e.vo || '', ret: true }));
+      SINV.ensureNo(c); SINV.save(v, 'past invoice loaded from package'); nv++; });
+    touch('subcontracts', `package loaded: ${nc} contracts, ${nv} invoices (${fname || ''})`);
+    return { c: nc, v: nv }; }
+};
+
 /* ---------- Subcontractor invoices page rebuilt (decision 175, 14-Dec-2026) ----------
    Yasser's review of 170–174: page shell (slim header, small KPI chips, larger work area), approval path drawn as a line, contracts tab
    holding everything of the subcontracts (register of subcontractors, contracts, conditions template, approval path, how approved
@@ -10373,7 +10464,7 @@ SCON.paneReg = (box, st, ed) => {
   const sel = (k, all, O) => `<select class="in" data-k="${k}"><option value="">${h(all)}</option>${O.map(([v, t]) => `<option value="${h(v)}" ${st[k] === v ? 'selected' : ''}>${h(t)}</option>`).join('')}</select>`;
   box.innerHTML = `<div class="scp-rg"><div class="scp-r1" data-ks></div>
       <div class="scp-ap"><span class="scp-apl">${ic('check')}${LBL('Awaiting approval at', 'بانتظار التعميد عند')}</span><div class="scp-aps" data-ka></div>${APV.canCfg() ? `<button class="scp-apx" data-pa title="${h(LBL('Add an approval step to the path', 'إضافة خطوة تعميد للمسار'))}">${ic('plus')}${LBL('Step', 'خطوة')}</button><button class="scp-apx" data-pc title="${h(LBL('Edit the approval path', 'تعديل مسار الاعتماد'))}">${ic('gear')}</button>` : ''}</div>
-      <div class="scp-fb">${ed ? `<button class="btn sm pri" data-new>${ic('plus')}${LBL('New contract', 'عقد جديد')}</button>` : ''}<input class="in search" data-q value="${h(st.q || '')}" placeholder="${h(LBL('Search no., subcontractor, works, item…', 'بحث بالرقم أو المقاول أو الأعمال أو البند…'))}">
+      <div class="scp-fb">${ed ? `<button class="btn sm pri" data-new>${ic('plus')}${LBL('New contract', 'عقد جديد')}</button>` : ''}${SPKG.ok() ? `<button class="btn sm" data-pkg title="${h(LBL('Load the signed contracts and their last invoices from a package file prepared by Claude', 'تحميل العقود الموقّعة وآخر مستخلصاتها من ملف تجهّزه Claude'))}">${ic('up')}${LBL('Load existing contracts', 'تحميل العقود السابقة')}</button>` : ''}<input class="in search" data-q value="${h(st.q || '')}" placeholder="${h(LBL('Search no., subcontractor, works, item…', 'بحث بالرقم أو المقاول أو الأعمال أو البند…'))}">
         ${sel('dep', LBL('Department: all', 'القسم: الكل'), cats.map(k => [k, k ? ADICT.catName(k) : LBL('Not set', 'غير محدد')]))}${sel('rsb', LBL('Subcontractor: all', 'المقاول: الكل'), subs.map(s => [s._id, SCON.subName(s)]))}${sel('rit', LBL('Work item: all', 'البند: الكل'), [...items].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => [k, `${k} · ${n}`]))}
         <button class="btn sm ghost" data-clr title="${h(LBL('Clear the filters', 'مسح الفلاتر'))}">${ic('x')}</button><span class="si-tot" data-tot></span></div></div><div class="tw sv-tw" data-t></div>`;
   const draw = () => {
@@ -10395,6 +10486,7 @@ SCON.paneReg = (box, st, ed) => {
   box.querySelectorAll('select[data-k]').forEach(s => s.onchange = () => { st[s.dataset.k] = s.value; draw(); });
   box.querySelector('[data-clr]').onclick = () => { Object.assign(st, { q: '', fs: '', dep: '', rsb: '', rit: '' }); render(true); };
   const nb = box.querySelector('[data-new]'); if (nb) nb.onclick = () => { st.v = 'new'; st.cur = ''; st.ps = 0; render(true); };
+  const pk = box.querySelector('[data-pkg]'); if (pk) pk.onclick = () => SPKG.pick();
   const pa = box.querySelector('[data-pa]'); if (pa) pa.onclick = () => APV.cfg('scon', true); const pc = box.querySelector('[data-pc]'); if (pc) pc.onclick = () => APV.cfg('scon');
   draw();
 };

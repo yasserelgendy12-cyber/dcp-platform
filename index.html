@@ -3247,6 +3247,16 @@ table.t.si-ft td{padding:6px 8px}
 .si-ft col.w-ac{width:122px}
 .si-ft col.w-ck{width:40px}.si-ft td:first-child{text-overflow:clip;padding:6px 4px}
 .sv-bm{top:96px}
+/* decision 180: page guide with tabs; wider "last interim" column */
+.sg-tb{display:flex;gap:4px;margin-bottom:8px}
+.sg-tb button{flex:1;border:1px solid var(--line);background:#F7F9FC;border-radius:8px;padding:6px 8px;font:700 12px var(--font);color:var(--ink3);cursor:pointer}
+.sg-tb button.on.t-inv{background:#1F5FAD;border-color:#1F5FAD;color:#fff}.sg-tb button.on.t-con{background:#0E7C66;border-color:#0E7C66;color:#fff}.sg-tb button.on.t-how{background:var(--navy);border-color:var(--navy);color:#fff}
+.sg-dl{margin:6px 0 0;font-size:12.3px;line-height:1.6}
+.sg-dl dt{font-weight:700;color:var(--navy);margin-top:5px}
+.sg-dl dd{margin:0;color:var(--ink2,#3A4A5E)}
+.si-ft col.w-ap{width:200px}
+.si-ft .apl.mini{max-width:none}
+.si-ft .apl-c{white-space:normal;line-height:1.3}
 
 </style>
 </head>
@@ -9850,9 +9860,68 @@ const SGUIDE = {
     [LBL('Approve and send to finance', 'الاعتماد والإرسال للمالية'), [LBL('Each approver ticks his step in order; name, date and time are kept.', 'كل معتمد يضع علامة ✓ على خطوته بالترتيب، ويُسجل الاسم والتاريخ والوقت.'), LBL('Return for correction with a note sends it back to the site.', 'الإرجاع للتعديل مع ملاحظة يعيده للموقع.'), LBL('After the last approval: Send to finance (beside it). The approved PDF is kept.', 'بعد آخر تعميد: زر إرسال للمالية بجواره، ويُحفظ PDF المعتمد.'), LBL('An edit after approval makes a new revision and opens the approvals again.', 'أي تعديل بعد الاعتماد يُنشئ إصداراً جديداً ويعيد فتح الاعتمادات.')]],
     [LBL('Find, select and act', 'البحث والتحديد والإجراءات'), [LBL('The small buttons above the list filter at once: awaiting me, awaiting each approval step, returned, approved – to send, sent to finance.', 'الأزرار الصغيرة أعلى الجدول تفلتر مباشرة: بانتظاري، بانتظار كل خطوة اعتماد، المعادة، المعتمدة بانتظار الإرسال، المرسلة للمالية.'), LBL('Tick invoices (or all) › download a zip (Excel + PDF of the last interim), send the approved ones to finance in one transmittal, or delete / archive.', 'حدّد مستخلصاً أو الكل › تنزيل ملف مضغوط (Excel و PDF لآخر جاري)، أو إرسال المعتمد منها للمالية بكشف تحويل واحد، أو الحذف / الأرشفة.'), LBL('Only the last interim not yet approved can be deleted, with a reason; approved interims are revised, never deleted.', 'يُحذف فقط آخر جاري لم يكتمل اعتماده مع ذكر السبب؛ الجاري المعتمد يُعدّل بإصدار جديد ولا يُحذف.')]],
     [LBL('Try it first', 'جرّب أولاً'), [LBL('Demo invoice (top of the page) shows the whole cycle with sample data – nothing is saved.', 'زر مستخلص تجريبي (أعلى الصفحة) يعرض الدورة كاملة ببيانات تجريبية – لا يُحفظ شيء.')]]],
+  // decision 180: the page explained field by field – Invoices / Subcontracts / Steps (one bookmark, opens on the tab in use)
+  F: () => ({
+    inv: [
+      [LBL('Top of the page', 'أعلى الصفحة'), [
+        [LBL('New interim', 'جاري جديد'), LBL('opens the next interim of an approved subcontract.', 'يفتح الجاري التالي لعقد معتمد.')],
+        [LBL('Search and lists', 'البحث والقوائم'), LBL('subcontractor, category, work item (activity dictionary), above contract qty.', 'المقاول، تصنيف الأعمال، بند الأعمال (من قاموس الأنشطة)، تجاوز كميات العقد.')],
+        [LBL('Small buttons', 'الأزرار الصغيرة'), LBL('filters with their counts: awaiting me, awaiting each approval step, draft, returned, approved – to send, sent to finance, final, archived. Click again to clear.', 'فلاتر بأعدادها: بانتظاري، بانتظار كل مرحلة اعتماد، مسودة، معادة، معتمدة للإرسال، مرسلة للمالية، ختامي، مؤرشفة. الضغط مرة ثانية يلغي الفلتر.')],
+        [LBL('Due to date', 'المستحق حتى تاريخه'), LBL('total due incl. VAT of the approved interims.', 'إجمالي المستحق شامل الضريبة للجواري المعتمدة.')]]],
+      [LBL('Columns of the list', 'أعمدة الجدول'), [
+        ['☐', LBL('select one or all invoices for the actions below.', 'تحديد مستخلص أو الكل للإجراءات الجماعية.')],
+        [LBL('Subcontractor', 'المقاول'), LBL('name and number (S01).', 'الاسم ورقمه (S01).')],
+        [LBL('Works · invoice No.', 'الأعمال · رقم المستخلص'), LBL('works of the subcontract, invoice No. project-subcontractor-invoice, category.', 'أعمال العقد، رقم المستخلص (المشروع-المقاول-المستخلص)، التصنيف.')],
+        [LBL('Interims', 'عدد الجواري'), LBL('all interims recorded; below it the last one.', 'كل الجواري المسجلة، وتحته آخر جاري.')],
+        [LBL('Sent to finance', 'المفوترة للمالية'), LBL('interims sent to finance.', 'عدد الجواري المرسلة للمالية.')],
+        [LBL('Last at finance', 'آخر فاتورة لدى المالية'), LBL('its number, sending date and transmittal No.', 'رقمها وتاريخ الإرسال ورقم كشف التحويل.')],
+        [LBL('Work to last approval', 'الأعمال حتى آخر اعتماد'), LBL('cumulative work value to the last approved interim.', 'القيمة التراكمية للأعمال حتى آخر جاري معتمد.')],
+        [LBL('Due incl. VAT', 'المستحق شامل الضريبة'), LBL('due of the approved interims to date.', 'مستحق الجواري المعتمدة حتى تاريخه.')],
+        [LBL('Progress', 'الإنجاز المالي'), LBL('work as % of the subcontract value; ⚠ = quantity above the contract.', 'الأعمال كنسبة من قيمة العقد؛ ⚠ = كمية تتجاوز العقد.')],
+        [LBL('Last interim', 'موقف آخر جاري'), LBL('approval path line and where it stands.', 'خط مسار الاعتماد وأين يقف الجاري.')],
+        [LBL('Contract · Open', 'العقد · فتح'), LBL('preview the subcontract / open the invoice with all its interims.', 'معاينة العقد / فتح المستخلص بجميع جواريه.')]]],
+      [LBL('Selected invoices', 'عند تحديد مستخلصات'), [
+        [LBL('Download zip', 'تنزيل مضغوط'), LBL('Excel + PDF of the last interim of each.', 'Excel و PDF لآخر جاري في كل مستخلص.')],
+        [LBL('Send to finance', 'إرسال للمالية'), LBL('approved, not yet sent – one transmittal No. + Excel.', 'المعتمد غير المرسل فقط – بكشف تحويل واحد برقم وملف Excel.')],
+        [LBL('Delete / archive', 'حذف / أرشفة'), LBL('only the last unapproved interim is deleted, with a reason; approved ones are archived, never deleted.', 'يُحذف آخر جاري غير معتمد فقط بسبب مكتوب؛ المعتمد يُؤرشف ولا يُحذف.')]]],
+      [LBL('Invoice window', 'نافذة المستخلص'), [
+        [LBL('Interim buttons', 'أزرار الجواري'), LBL('view any earlier interim.', 'عرض أي جاري سابق.')],
+        [LBL('Interim No. n + Final', 'جاري رقم n + ختامي'), LBL('starts the next interim after the last approved one.', 'يبدأ الجاري التالي بعد آخر جاري معتمد.')],
+        [LBL('Approval path', 'مسار الاعتماد'), LBL('each approver ticks his step in order; one person, one step; return with a note.', 'كل معتمد يوقّع خطوته بالترتيب؛ لا يوقّع الشخص خطوتين؛ الإرجاع بملاحظة.')],
+        [LBL('Send to finance', 'إرسال للمالية'), LBL('beside the last approval.', 'بجوار آخر اعتماد.')],
+        [LBL('Edit', 'تعديل'), LBL('last interim only; any edit cancels the approvals and restarts the path.', 'لآخر جاري فقط؛ أي تعديل يلغي الاعتمادات ويعيد المسار من البداية.')]]],
+      [LBL('Interim editor', 'محرر الجاري'), [
+        [LBL('1 Details', '1 بيانات الجاري'), LBL('number given by the platform; date not before the previous interim.', 'الرقم تعطيه المنصة؛ التاريخ لا يسبق الجاري السابق.')],
+        [LBL('2 Work items', '2 بنود الأعمال'), LBL('enter the current quantity only; previous qty and rates come from the contract; ☰ = measurement by location; above the contract needs an approved VO No.', 'أدخل الكمية الحالية فقط؛ السابق والأسعار من العقد؛ ☰ = حصر حسب الموقع؛ التجاوز يحتاج رقم أمر تغييري معتمد.')],
+        [LBL('Additional row', 'بند إضافي'), LBL('description, activity, rate and VO No.', 'البيان والنشاط والسعر ورقم الأمر التغييري.')],
+        [LBL('3 Deductions · 4 Summary', '3 الخصومات · 4 الملخص'), LBL('retention, advance recovery and VAT are calculated.', 'المحتجز واسترداد الدفعة المقدمة والضريبة تُحسب آلياً.')],
+        ['Excel', LBL('fill outside and upload: quantities, notes, VO Nos., deductions; the platform keeps numbers, dates and calculations.', 'تعبئة خارجية ثم رفع: الكميات والملاحظات وأرقام الأوامر والخصومات؛ والمنصة تحتفظ بالأرقام والتواريخ والحسابات.')],
+        [LBL('Not saved?', 'لم يُحفظ؟'), LBL('kept on this device and offered back when the interim is opened again.', 'يبقى على هذا الجهاز ويُعرض للاستعادة عند فتح الجاري مرة أخرى.')]]]],
+    con: [
+      [LBL('Sections', 'الأقسام'), [
+        [LBL('Subcontracts', 'العقود'), LBL('list with the approval line; view, edit, Word / Excel, PDF.', 'القائمة مع خط الاعتماد؛ عرض وتعديل و Word / Excel و PDF.')],
+        [LBL('Subcontractors', 'مقاولو الباطن'), LBL('added once: CR, VAT No., representative, bank, IBAN.', 'تُضاف مرة واحدة: السجل والرقم الضريبي والممثل والبنك والآيبان.')],
+        [LBL('General conditions', 'الشروط العامة'), LBL('standard clauses printed with every subcontract (editable).', 'البنود المطبوعة مع كل عقد (قابلة للتعديل).')],
+        [LBL('Approval path', 'مسار الاعتماد'), LBL('steps for subcontracts and invoices.', 'خطوات اعتماد العقود والمستخلصات.')],
+        [LBL('Saving after approval', 'الحفظ بعد التعميد'), LBL('where the approved copy and PDF are kept.', 'مكان حفظ النسخة المعتمدة و PDF.')]]],
+      [LBL('Subcontract data', 'بيانات العقد'), [
+        [LBL('Header', 'الرأس'), LBL('No., date, subcontractor, works, category, type (re-measured / lump sum), start, completion, city.', 'الرقم والتاريخ والمقاول والأعمال والتصنيف والنوع (إعادة قياس / مقطوعية) والبدء والإنجاز والمدينة.')],
+        [LBL('Terms', 'الشروط'), LBL('retention %, advance % and its recovery, performance security, VAT, delay damages per day and cap, payment days, defects period.', 'المحتجز %، الدفعة المقدمة واستردادها، ضمان حسن التنفيذ، الضريبة، غرامة التأخير اليومية وحدها الأقصى، مدة الصرف، فترة الضمان.')],
+        [LBL('Schedule', 'جدول الكميات'), LBL('section, item, description, unit, qty, rate, pay % (payment stage), activity code, retention yes/no.', 'القسم، البند، البيان، الوحدة، الكمية، السعر، نسبة الصرف (مرحلة الدفع)، رمز النشاط، خاضع للمحتجز.')],
+        [LBL('Scope', 'النطاق'), LBL('scope, exclusions, particular conditions.', 'نطاق الأعمال والاستثناءات والشروط الخاصة.')]]],
+      [LBL('How it works', 'طريقة العمل'), [
+        [LBL('Editor', 'المحرر'), LBL('the contract form beside it updates while you type; most boxes are choice lists.', 'نموذج العقد بجواره يتحدث أثناء الكتابة؛ ومعظم الخانات قوائم اختيار.')],
+        ['Word / Excel', LBL('export, fill outside and import back with a preview.', 'تصدير وتعبئة خارجية واستيراد مع معاينة.')],
+        [LBL('Approval', 'الاعتماد'), LBL('the approved copy is frozen and used by the invoices; an edit = new revision, approved again.', 'تُجمّد النسخة المعتمدة وتستخدمها المستخلصات؛ أي تعديل = إصدار جديد يُعتمد من جديد.')],
+        [LBL('Delete', 'الحذف'), LBL('a subcontract with interims cannot be deleted.', 'لا يُحذف عقد عليه جواري.')]]]]
+  }),
   open() { const o = document.querySelector('.sg-d'); if (o) return o.remove();
-    const d = document.createElement('div'); d.className = 'sg-d'; d.innerHTML = `<div class="sg-h"><b>${ic('info')}${LBL('Quick guide', 'دليل سريع')}</b><button class="btn sm ghost" data-x>${ic('x')}</button></div>${SGUIDE.T().map(([t, L], i) => `<details ${i === 0 ? 'open' : ''}><summary>${h(t)}</summary><ol>${L.map(x => `<li>${h(x)}</li>`).join('')}</ol></details>`).join('')}`;
-    document.body.appendChild(d); d.querySelector('[data-x]').onclick = () => d.remove(); }
+    const st = (S.ui.subinv || {}).tab === 'con' ? 'con' : 'inv', d = document.createElement('div'); d.className = 'sg-d';
+    const pane = k => k === 'how' ? SGUIDE.T().map(([t, L], i) => `<details ${i === 0 ? 'open' : ''}><summary>${h(t)}</summary><ol>${L.map(x => `<li>${h(x)}</li>`).join('')}</ol></details>`).join('')
+      : SGUIDE.F()[k].map(([t, L], i) => `<details ${i < 2 ? 'open' : ''}><summary>${h(t)}</summary><dl class="sg-dl">${L.map(([a, b]) => `<dt>${h(a)}</dt><dd>${h(b)}</dd>`).join('')}</dl></details>`).join('');
+    d.innerHTML = `<div class="sg-h"><b>${ic('info')}${LBL('Page guide', 'دليل الصفحة')}</b><button class="btn sm ghost" data-x>${ic('x')}</button></div><div class="sg-tb">${[['inv', LBL('Invoices', 'المستخلصات')], ['con', LBL('Subcontracts', 'العقود')], ['how', LBL('Steps', 'خطوات الاستخدام')]].map(([k, l]) => `<button class="${k === st ? 'on' : ''} t-${k}" data-gt="${k}">${l}</button>`).join('')}</div><div data-gp>${pane(st)}</div>`;
+    document.body.appendChild(d); d.querySelector('[data-x]').onclick = () => d.remove();
+    d.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { d.querySelectorAll('[data-gt]').forEach(x => x.classList.toggle('on', x === b)); d.querySelector('[data-gp]').innerHTML = pane(b.dataset.gt); }); }
 };
 
 /* ---- page permissions (platform manager): page rights + who approves each step + who sends to finance ---- */

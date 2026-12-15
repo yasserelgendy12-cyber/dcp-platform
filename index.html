@@ -1155,6 +1155,49 @@ table.dbt .pp{font-size:10.5px;color:var(--ink3);font-variant-numeric:tabular-nu
 @media (max-width:1250px){.dbks{grid-template-columns:repeat(4,minmax(0,1fr))}.dbg{grid-template-columns:1fr 1fr}.c-al{grid-column:1/-1}}
 @media (max-width:1460px){.dbm .k{font-size:9.5px}.dbms.m5{gap:4px}.dbms.m5 .dbm{padding:3px 4px}.dbk .k{font-size:10.5px}.dbms.m1 .dbm .v{font-size:13.5px}}
 @media (max-height:800px){.dbx{gap:7px}.dbk{padding:4px 9px}.dbk .v{font-size:16px}.dbc .bd{padding:6px 10px;gap:5px}.dbc>header{padding:5px 10px}table.dbt td,table.dbt th{padding:2px 4px}.dbal .al{padding:3px 7px}}
+/* Dashboard decision 178 (15-Dec-2026): status line, five key figures, progress · finance + subcontractors · site status + data-entry check */
+.d178{gap:10px}
+.d178 .dbs{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-inline-start:5px solid #9AA8B8;border-radius:10px;padding:7px 14px;box-shadow:var(--sh);flex:0 0 auto;cursor:help;min-width:0}
+.d178 .dbs .vd{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:0 0 auto}.d178 .dbs .vd i{width:11px;height:11px;border-radius:50%;background:#9AA8B8;box-shadow:0 0 0 4px #EEF1F5}
+.d178 .dbs .vd span{font-size:11.5px;color:var(--ink3);font-weight:600}.d178 .dbs .vd b{font-size:15px;color:var(--navy)}
+.d178 .dbs.v-ok{border-inline-start-color:var(--ok)}.d178 .dbs.v-ok .vd i{background:var(--ok);box-shadow:0 0 0 4px var(--ok-l)}.d178 .dbs.v-ok .vd b{color:var(--ok)}
+.d178 .dbs.v-warn{border-inline-start-color:#E0A21B}.d178 .dbs.v-warn .vd i{background:#E0A21B;box-shadow:0 0 0 4px var(--warn-l)}.d178 .dbs.v-warn .vd b{color:var(--warn)}
+.d178 .dbs.v-bad{border-inline-start-color:var(--bad)}.d178 .dbs.v-bad .vd i{background:var(--bad);box-shadow:0 0 0 4px var(--bad-l)}.d178 .dbs.v-bad .vd b{color:var(--bad)}
+.d178 .dbs .ws{display:flex;flex-wrap:wrap;gap:4px 16px;min-width:0;border-inline-start:1px solid var(--line2);padding-inline-start:14px;font-size:12px;color:var(--ink2)}
+.d178 .dbs .ws span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.d178 .dbs .ws i{width:7px;height:7px;border-radius:50%;background:var(--info)}
+.d178 .dbs .ws .ok i{background:var(--ok)}.d178 .dbs .ws .warn i{background:#E0A21B}.d178 .dbs .ws .bad i{background:var(--bad)}.d178 .dbs .ws .info{color:var(--ink3)}
+.d178 .dbk{padding:9px 13px 8px;border-top-width:3px;position:relative}.d178 .dbk .k{font-size:11.5px}.d178 .dbk .v{font-size:23px;line-height:1.2;margin-top:1px}.d178 .dbk .s{font-size:11px;margin-top:1px}
+.d178 .dbk .mb{position:relative;height:5px;background:var(--line2);border-radius:3px;margin-top:6px}.d178 .dbk .mb i{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--pri);border-radius:3px}.d178 .dbk.ok .mb i{background:var(--ok)}.d178 .dbk.warn .mb i{background:#E0A21B}.d178 .dbk.bad .mb i{background:var(--bad)}
+.d178 .dbk .mb u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-inline-start:-1px;background:var(--navy);border-radius:1px}.d178 .dbk .mb.t i{background:#8FA3BC}
+.d178 .dbg{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
+.d178 .dbcol{grid-template-rows:auto minmax(0,1fr)}.d178 .dbcol.c2{grid-template-rows:minmax(0,1fr) auto}.d178 .c-fn .bd{justify-content:center;gap:13px}
+.d178 .c-pg .bd{gap:8px}.d178 .dbtr{min-height:120px}.d178 .dbch .ar{fill:var(--pri);opacity:.07}
+/* owner finance */
+.dbf{display:grid;grid-template-columns:104px minmax(0,1fr) 62px 34px;align-items:center;gap:8px;font-size:12px;color:var(--ink2);cursor:help}
+.dbf .bar{height:10px;background:var(--line2);border-radius:5px;overflow:hidden}.dbf .bar i{display:block;height:100%;border-radius:5px}
+.dbf .bar i.bc{background:#C9D5E4}.dbf .bar i.ev{background:var(--pri)}.dbf .bar i.iv{background:#5B7FA8}.dbf .bar i.rc{background:var(--ok)}
+.dbf b{text-align:end;color:var(--navy);font-variant-numeric:tabular-nums}.dbf em{font-style:normal;font-size:10.5px;color:var(--ink3);text-align:end;font-variant-numeric:tabular-nums}
+.dbqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px;margin-top:2px}
+.c-sb .dbqs{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dbq{background:#F7F9FC;border:1px solid var(--line2);border-radius:8px;padding:5px 9px;min-width:0;cursor:help}
+.dbq .k{font-size:10.5px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbq .v{font-size:16px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}.dbq .s{font-size:10.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbq.ok .v{color:var(--ok)}.dbq.warn .v{color:var(--warn)}.dbq.bad .v{color:var(--bad)}
+/* site status rows */
+.dbls{display:flex;flex-direction:column}
+.dbl{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto 12px;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line2);cursor:pointer}.dbl:last-child{border-bottom:0}.dbl:hover{background:#F7F9FC}
+.dbl .ic{width:28px;height:28px;border-radius:8px;background:#EEF3FA;color:var(--pri);display:flex;align-items:center;justify-content:center}.dbl .ic svg{width:15px;height:15px}
+.dbl .tx{min-width:0;display:flex;flex-direction:column}.dbl .tx b{font-size:12.5px;color:var(--ink)}.dbl .tx span{font-size:10.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbl em{font-style:normal;font-weight:700;font-size:15px;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}.dbl.ok em{color:var(--ok)}.dbl.warn em{color:var(--warn)}.dbl.bad em{color:var(--bad)}
+.dbl .ch{font-style:normal;color:var(--ink3);font-size:15px}.dbl .spk{width:64px;height:22px;display:block}.dbl .spk .sd{fill:#2F6DB5}.dbl .spk .si{fill:#B9CCE3}
+/* data-entry check */
+.dbcn{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;flex:0 0 auto}.dbcn span{display:inline-flex;align-items:center;gap:5px;cursor:help}.dbcn i{width:9px;height:9px;border-radius:50%}
+.dbcn .bad{color:var(--bad)}.dbcn .bad i{background:var(--bad)}.dbcn .warn{color:var(--warn)}.dbcn .warn i{background:#E0A21B}.dbcn .info{color:var(--info)}.dbcn .info i{background:var(--info)}
+.dbcn .lnk{margin-inline-start:auto;font-size:11.5px;font-weight:600}.dbcn .lnk b.w{color:var(--warn)}
+.d178 .dbal{overflow-y:auto}.d178 .dbal .al{flex:0 0 auto}.c-al .dball{align-self:stretch;justify-content:center;flex:0 0 auto;height:auto;position:static;background:#fff}
+.dbal-m{max-height:65vh;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
+@media (max-width:1500px){.d178 .dbk .v{font-size:20px}.dbf{grid-template-columns:92px minmax(0,1fr) 58px 30px;font-size:11.5px}.dbq .v{font-size:14.5px}.dbl em{font-size:14px}}
+@media (max-width:1250px){.d178 .dbg{grid-template-columns:1fr 1fr}.d178 .c-pg{grid-column:1/-1}.d178 .dbs{flex-wrap:wrap}}
+@media (max-height:800px){.d178 .dbs{padding:5px 12px}.d178 .dbk{padding:6px 11px}.d178 .dbk .v{font-size:19px}.dbl{padding:4px 2px}.dbl .ic{width:24px;height:24px}}
 @media print{.dbx{height:auto!important}}
 /* carried entries (decision 88): dates of an earlier cut-off locked with a padlock, ✎ for the user manager; carried delay fields tinted */
 table.t.pgt .cfw{position:relative}
@@ -5917,7 +5960,7 @@ function invStats() {
   return { net: sum(I, r => f.net.calc(r)), rel: sum(I, r => f.releasedAmt.calc(r)), out: sum(I, r => f.outstandingAmt.calc(r)), n: I.length, overdue: I.filter(r => f.status.calc(r) === 'Overdue').length, gross: sum(interim, r => r.amount), due30: sum(I.filter(r => { const d = f.dueDate.calc(r); return !r.releaseDate && d && d >= reportDate() && d <= D.add(reportDate(), 30); }), r => f.outstandingAmt.calc(r)) };
 }
 
-/* ---------- HOME – Dashboard (rebuilt 17-Nov-2026): one screen, the main figures of every page and the data-entry check ---------- */
+/* ---------- HOME – data-entry alerts (used by the Dashboard below) ---------- */
 // alerts of missing / late entries, for the planner: [severity bad|warn|info, area, responsible, title, detail, count, page, fix]
 function homeAlerts(ctx) {
   const { cut, sch, sm, rd, hs, lastMp } = ctx; const out = []; const L = LBL;
@@ -5962,10 +6005,20 @@ function homeAlerts(ctx) {
   const ord = { bad: 0, warn: 1, info: 2 };
   return out.sort((a, b) => ord[a.sev] - ord[b.sev]);
 }
+/* ---------- HOME – Dashboard (rebuilt 15-Dec-2026, decision 178): one screen, simple and complete –
+   overall status line (verdict + the reasons behind it), five key figures (actual progress, earned value, forecast finish, time elapsed, contract value),
+   progress & earned value · owner finance + subcontractors · site status + data-entry check (top alerts, the full list in a popup) ---------- */
+function subStats() {
+  try {
+    const C = SCON.consL().filter(c => !c._demo && c.ap), V = SINV.invL().filter(x => !x._demo), ok = V.filter(x => SINV.st(x) === 'ok');
+    const fig = x => { try { return SINV.fig(x) || {}; } catch (e) { return {}; } };
+    return { nC: C.length, nS: new Set(C.map(c => c.subId)).size, val: sum(C, c => SCON.value(c.ap)), cert: sum(ok, x => N(fig(x).cur)), due: sum(ok, x => N(fig(x).due)), nInv: V.length, nApv: V.filter(x => SINV.st(x) === 'sub').length, nRet: V.filter(x => SINV.st(x) === 'ret').length, toFin: ok.filter(x => x.src !== 'imp' && !SINV.sent(x)).length };
+  } catch (e) { return { nC: 0, nS: 0, val: 0, cert: 0, due: 0, nInv: 0, nApv: 0, nRet: 0, toFin: 0 }; }
+}
 PAGES.home = v => {
   const p = S.db.project, cut = activeCutoff(), rd = reportDate(), L = LBL;
-  const tot = D.diff(p.completion, p.commencement) + 1, el = Math.max(0, Math.min(tot, D.diff(rd, p.commencement) + 1)), rem = D.diff(p.completion, rd);   // decision 158: both dates counted (451 d as P6 and Project setup), elapsed incl. the report date → elapsed + remaining = total
-  const bac = N(p.contractValue) + N(p.totalVO), inv = invStats(), hs = hseStats(), mp = mpDaily(), dc = dcStats(), dr = drwStats();
+  const tot = D.diff(p.completion, p.commencement) + 1, el = Math.max(0, Math.min(tot, D.diff(rd, p.commencement) + 1)), rem = D.diff(p.completion, rd);   // decision 158: both dates counted, elapsed incl. the report date
+  const bac = N(p.contractValue) + N(p.totalVO), hs = hseStats(), mp = mpDaily(), dc = dcStats(), dr = drwStats(), fn = INV.fin(), sb = subStats();
   const lastMp = [...mp].reverse().find(d => d.direct + d.indirect > 0) || {};
   const last7 = mp.filter(d => d.date > D.add(lastMp.date || rd, -7) && d.direct > 0);
   const sch = SCH(); const pc = cut || lastCutoff(); const sm = (pc && sch) ? PROG.summary(pc._id) : null;
@@ -5973,74 +6026,108 @@ PAGES.home = v => {
   const alerts = homeAlerts({ cut, sch, sm, rd, hs, lastMp }).filter(a => !a.page || canView(a.page));   // decision 165: alerts of hidden pages left out
   const tip = (t, ...x) => TIP.a(t, ...x);
   const pct = x => isNum(x) ? (x * 100).toFixed(1) + '%' : '—';
-  // forecast completion = scheduled finish of the latest update XER vs the baseline finish (as the report pages)
+  const pp = x => `<span dir="ltr">${x >= 0 ? '+' : '−'}${Math.abs(x * 100).toFixed(1)} pp</span>`;
   const fin = sch && sch.upd ? (sch.upd.planEnd || '') : '', blFin = S.db.baseline ? (S.db.baseline.planEnd || S.db.baseline.mustFinish || '') : (p.completion || '');
   const slip = fin && blFin ? D.diff(fin, blFin) : null;
   const spi = sm && sm.planned ? sm.ctr / sm.planned : null;
-  const tile = (k, val, sub, cls, t) => `<div class="dbk ${cls || ''}"${tip(k, ...t)}><div class="k">${k}</div><div class="v">${val}</div><div class="s">${sub || '&nbsp;'}</div></div>`;
   const sev = x => x >= 0.95 ? 'ok' : x >= 0.85 ? 'warn' : 'bad';
+  const vP = canView('progress'), vI = canView('invoices'), vS = canView('subinv');
+  const nB = alerts.filter(a => a.sev === 'bad').length, nW = alerts.filter(a => a.sev === 'warn').length, nI = alerts.length - nB - nW;
+
+  /* ---- overall status: the worst of schedule, time, safety and payments; the reasons are listed beside it ---- */
+  const why = [];
+  if (vP && spi !== null) why.push([sev(spi), L(`Progress ${pct(sm.ctr)} vs ${pct(sm.planned)} planned · SPI ${spi.toFixed(2)}`, `الإنجاز ${pct(sm.ctr)} مقابل ${pct(sm.planned)} مخطط · SPI ${spi.toFixed(2)}`)]);
+  if (slip !== null) why.push([slip > 30 ? 'bad' : slip > 0 ? 'warn' : 'ok', slip > 0 ? L(`Forecast finish ${fmtN(slip)} days after the baseline`, `الإنجاز المتوقع بعد الأساسي بـ ${fmtN(slip)} يوماً`) : L('Forecast finish within the baseline', 'الإنجاز المتوقع ضمن البرنامج الأساسي')]);
+  else if (rem < 0) why.push(['bad', L(`Contract completion passed ${fmtN(-rem)} days ago`, `تجاوز تاريخ الإنجاز التعاقدي بـ ${fmtN(-rem)} يوماً`)]);
+  if (canView('hse') && hs.fatLti) why.push(['bad', L(`${fmtN(hs.fatLti)} fatal / lost-time injuries`, `${fmtN(hs.fatLti)} وفيات / إصابات مضيعة للوقت`)]);
+  if (vI && fn.nOver) why.push(['warn', L(`${fmtN(fn.nOver)} owner payments overdue (${fmtM(fn.over)})`, `${fmtN(fn.nOver)} دفعات متأخرة من المالك (${fmtM(fn.over)})`)]);
+  const rank = { bad: 2, warn: 1, ok: 0 }, worst = why.reduce((m, w) => rank[w[0]] > rank[m] ? w[0] : m, 'ok');
+  if (alerts.length) why.push(['info', nB ? L(`Alerts that stop the P6 file: ${fmtN(nB)} · data alerts: ${fmtN(alerts.length)}`, `تنبيهات تمنع ملف P6: ${fmtN(nB)} · تنبيهات البيانات: ${fmtN(alerts.length)}`) : L(`Data alerts: ${fmtN(alerts.length)}`, `تنبيهات البيانات: ${fmtN(alerts.length)}`)]);
+  const verdict = !why.some(w => w[0] !== 'info') ? ['na', L('Not enough data', 'بيانات غير كافية')] : worst === 'bad' ? ['bad', L('Behind – action needed', 'متأخر – يحتاج إجراء')] : worst === 'warn' ? ['warn', L('At risk – under watch', 'تحت المراقبة')] : ['ok', L('On track', 'ضمن الخطة')];
+  const stat = `<div class="dbs v-${verdict[0]}"${tip(L('Overall status', 'الحالة العامة'), L('The worst of: progress vs plan (SPI), forecast finish vs baseline, fatal / lost-time injuries and overdue owner payments.', 'الأسوأ من: الإنجاز مقابل المخطط (SPI)، الإنجاز المتوقع مقابل الأساسي، الوفيات والإصابات المضيعة للوقت، ودفعات المالك المتأخرة.'), L('Data-entry alerts are shown but do not change the status.', 'تنبيهات المدخلات تظهر ولا تغيّر الحالة.'))}><div class="vd"><i></i><span>${L('Overall status', 'الحالة العامة')}</span><b>${verdict[1]}</b></div><div class="ws">${why.map(w => `<span class="${w[0]}"><i></i>${w[1]}</span>`).join('')}</div></div>`;
+
+  /* ---- five key figures ---- */
+  const tile = (k, val, sub, cls, t, extra) => `<div class="dbk ${cls || ''}"${tip(k, ...t)}><div class="k">${k}</div><div class="v">${val}</div><div class="s">${sub || '&nbsp;'}</div>${extra || ''}</div>`;
   const kp = [
-    canView('progress') && tile(T('planned'), sm ? pct(sm.planned) : '—', sm ? (sm.plannedDD !== null && sch.upd ? `${L('P6 data date', 'تاريخ بيانات P6')} ${pct(sm.plannedDD)}` : `${L('cut-off', 'القطع')} ${D.fmt(sm.cdate)}`) : '', '', [L('Σ weight × planned share on the baseline dates, at the cut-off date (P6 data date in the sub-line).', 'مجموع (الوزن × النسبة المخططة) على تواريخ البرنامج الأساسي في تاريخ القطع (تاريخ بيانات P6 في السطر السفلي).')]),
-    canView('progress') && tile(T('contractor_act'), sm ? pct(sm.ctr) : '—', sm ? `<span dir="ltr">${sm.ctr - sm.planned >= 0 ? '+' : ''}${((sm.ctr - sm.planned) * 100).toFixed(1)} pp</span> ${L('vs plan', 'عن المخطط')}` : '', sm ? (sm.ctr >= sm.planned ? 'ok' : 'bad') : '', [L('Σ weight × % sent to P6 (higher of P6 % and contractor %).', 'مجموع (الوزن × النسبة المرسلة إلى P6، الأعلى بين نسبة P6 والمقاول).'), L('Variance = actual − planned, in percentage points.', 'الفرق = الفعلي − المخطط بالنقاط المئوية.')]),
-    canView('progress') && tile('SPI', spi === null ? '—' : spi.toFixed(2), spi === null ? '' : spi >= 0.95 ? L('on track', 'حسب الخطة') : spi >= 0.85 ? L('at risk', 'معرّض للتأخر') : L('behind', 'متأخر'), spi === null ? '' : sev(spi), [L('Contractor actual ÷ planned at the cut-off.', 'فعلي المقاول ÷ المخطط في تاريخ القطع.'), L('≥ 0.95 on track · ≥ 0.85 at risk · below = behind.', '≥ 0.95 حسب الخطة · ≥ 0.85 معرّض للتأخر · أقل = متأخر.')]),
-    tile(L('Forecast finish', 'الإنجاز المتوقع'), fin ? D.fmt(fin) : '—', slip === null ? (blFin ? `${L('baseline', 'الأساسي')} ${D.fmt(blFin)}` : '') : `<span dir="ltr">${slip > 0 ? '+' : ''}${fmtN(slip)} d</span> ${L('vs baseline', 'عن الأساسي')}`, slip === null ? '' : slip > 30 ? 'bad' : slip > 0 ? 'warn' : 'ok', [L('Scheduled finish of the latest update XER compared with the baseline finish.', 'الانتهاء المجدول في آخر تحديث XER مقارنة بانتهاء البرنامج الأساسي.'), blFin ? `${L('Baseline finish', 'انتهاء الأساسي')} ${D.fmt(blFin)}` : '']),
-    tile(T('time_elapsed'), tot > 0 ? fmtP(el / tot) : '—', `${fmtN(el)} ${L('days', 'يوم')} · ${L('remaining', 'متبقي')} ${fmtN(rem)}`, rem < 0 ? 'bad' : '', [L('Days from commencement to the report date ÷ contract duration.', 'الأيام من البدء حتى تاريخ التقرير ÷ مدة العقد.'), `${T('commencement')} ${D.fmt(p.commencement)} · ${T('completion')} ${D.fmt(p.completion)}`]),
-    tile(T('bac'), fmtM(bac), `${L('contract', 'العقد')} ${fmtM(p.contractValue)} · VO ${fmtM(p.totalVO || 0)}`, '', [L('Contract value + approved variations (SAR).', 'قيمة العقد + الأوامر التغييرية المعتمدة (ريال).')]),
-    canView('invoices') && tile(T('net_invoiced'), fmtM(inv.net), `${bac ? fmtP(inv.gross / bac) + ' ' + L('of BAC', 'من الميزانية') : ''}`, '', [L('Σ net invoice amounts (after retention and advance recovery).', 'مجموع صافي المستخلصات (بعد المحتجزات واسترداد المقدمة).'), L('Sub-line: gross interim invoices ÷ BAC.', 'السطر السفلي: إجمالي المستخلصات ÷ الميزانية.'), [L('Released', 'المصروف'), fmtM(inv.rel)]]),
-    canView('invoices') && tile(T('outstanding'), fmtM(inv.out), `${L('released', 'مصروف')} ${fmtM(inv.rel)} · ${T('overdue')} ${fmtN(inv.overdue)}`, inv.overdue ? 'bad' : '', [L('Net invoiced − released; overdue = past the payment due date.', 'صافي المستخلص − المصروف؛ المتأخر = تجاوز تاريخ استحقاق الدفع.')])
-  ].filter(Boolean).join('');   // decision 165: a tile of a page the user may not view is left out
-  // progress card: bars, status split, trend of the updates, progress by life cycle
+    vP && tile(L('Actual progress', 'نسبة الإنجاز الفعلية'), sm ? pct(sm.ctr) : '—', sm ? `${T('planned')} ${pct(sm.planned)} · ${pp(sm.ctr - sm.planned)}` : (sch ? T('no_open_cutoff') : T('no_schedule')), spi === null ? '' : sev(spi),
+      [L('Σ weight × % sent to P6 (higher of P6 % and contractor %), weighted by the P6 budgeted cost.', 'مجموع (الوزن × النسبة المرسلة إلى P6، الأعلى بين نسبة P6 والمقاول)، مرجّحة بتكلفة P6.'), sm ? [T('planned'), pct(sm.planned)] : '', sm ? [L('Cut-off', 'تاريخ القطع'), D.fmt(sm.cdate)] : ''],
+      sm ? `<div class="mb"><i style="width:${Math.min(100, sm.ctr * 100)}%"></i><u style="inset-inline-start:${Math.min(100, sm.planned * 100)}%"></u></div>` : ''),
+    (vP || vI) && tile(L('Earned value (EV)', 'القيمة المكتسبة (EV)'), fn.ev === null ? '—' : fmtM(fn.ev), fn.ev === null ? L('load the XER files', 'حمّل ملفات XER') : `PV ${fmtM(fn.pv)}${spi !== null ? ` · SPI ${spi.toFixed(2)}` : ''}`, spi === null ? '' : sev(spi),
+      [L('Value of the work done = BAC × contractor actual %.', 'قيمة الأعمال المنفذة = قيمة العقد × نسبة الإنجاز الفعلية للمقاول.'), fn.pv !== null ? [L('Planned value (PV)', 'القيمة المخططة (PV)'), fmtM(fn.pv)] : '', fn.ev !== null && fn.pv !== null ? [L('EV − PV', 'المكتسب − المخطط'), fmtM(fn.ev - fn.pv)] : '']),
+    vP && tile(L('Forecast finish', 'الإنجاز المتوقع'), fin ? D.fmt(fin) : '—', slip === null ? (blFin ? `${L('baseline', 'الأساسي')} ${D.fmt(blFin)}` : '') : `<span dir="ltr">${slip > 0 ? '+' : ''}${fmtN(slip)} d</span> ${L('vs baseline', 'عن الأساسي')} ${D.fmt(blFin)}`, slip === null ? '' : slip > 30 ? 'bad' : slip > 0 ? 'warn' : 'ok',
+      [L('Scheduled finish of the latest update XER compared with the baseline finish.', 'الانتهاء المجدول في آخر تحديث XER مقارنة بانتهاء البرنامج الأساسي.')]),
+    tile(T('time_elapsed'), tot > 0 ? fmtP(el / tot) : '—', `${fmtN(el)} / ${fmtN(tot)} ${L('days', 'يوم')} · ${rem >= 0 ? `${L('remaining', 'متبقي')} ${fmtN(rem)}` : `${L('passed', 'متجاوز')} ${fmtN(-rem)}`}`, rem < 0 ? 'bad' : '',
+      [L('Days from commencement to the report date ÷ contract duration. Compare it with the actual progress.', 'الأيام من البدء حتى تاريخ التقرير ÷ مدة العقد. قارنها بنسبة الإنجاز الفعلية.'), `${T('commencement')} ${D.fmt(p.commencement)} · ${T('completion')} ${D.fmt(p.completion)}`],
+      tot > 0 ? `<div class="mb t"><i style="width:${Math.min(100, el / tot * 100)}%"></i></div>` : ''),
+    tile(L('Contract value (BAC)', 'قيمة العقد (BAC)'), fmtM(bac), `${L('contract', 'العقد')} ${fmtM(p.contractValue)} · VO ${fmtM(p.totalVO || 0) || 0}`, '', [L('Contract value + approved variations (SAR).', 'قيمة العقد + الأوامر التغييرية المعتمدة (ريال).')])
+  ].filter(Boolean);
+  const card = (icon, title, page, body, cls, extra) => page && !canView(page) ? '' : `<section class="dbc ${cls || ''}"><header>${ic(icon)}<h3>${title}</h3>${extra || ''}${page && canSee(page) ? `<button class="lnk" data-go="${page}" title="${h(T('go'))}">${L('Open', 'فتح')} ›</button>` : ''}</header><div class="bd">${body}</div></section>`;
+
+  /* ---- progress & earned value ---- */
   let pg = `<div class="muted small">${sch ? T('no_open_cutoff') : T('no_schedule')}</div>`;
   if (sm) {
     const bar = (lbl, val, cls, t) => `<div class="dbr"${tip(lbl, t)}><span>${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.min(100, val * 100)}%"></i></div><b>${pct(val)}</b></div>`;
     const n = sm.n || 1, sp = (x, c) => `<i class="${c}" style="width:${x / n * 100}%"></i>`;
-    const key = CODE.role('life') || sch.filterKeys[0] || (sch.codeTypes || [])[0];
-    const grp = {}; const { w } = PROG.weights();
-    sm.rows.forEach(r => { const g = (r.a.codes[key] || '—'); const o = grp[g] = grp[g] || { n: 0, w: 0, pl: 0, ac: 0, beh: 0 }; o.n++; const wt = w(r.a); o.w += wt; o.pl += wt * N(r.pl); o.ac += wt * r.e.pct; if (r.behind) o.beh++; });
-    const G = Object.entries(grp).sort((a, b) => b[1].w - a[1].w).slice(0, 6);
-    pg = `${bar(T('planned'), sm.planned, 'pl', L('At the cut-off date, on the baseline dates.', 'في تاريخ القطع على تواريخ البرنامج الأساسي.'))}${bar(T('contractor_act'), sm.ctr, '', L('% sent to P6 (higher of P6 % and contractor %).', 'النسبة المرسلة إلى P6 (الأعلى بين نسبة P6 والمقاول).'))}${bar(T('consultant_rev'), sm.cons, 'co', L('Consultant review; P6 % where not reviewed.', 'مراجعة الاستشاري؛ ونسبة P6 لغير المراجَع.'))}${bar(T('owner_rev'), sm.own, 'ow', L('Owner entries only; an activity without one counts 0.', 'مدخلات المالك فقط؛ النشاط بدون إدخال يُحتسب صفراً.'))}
-      <div class="dbst"${tip(T('activities'), L('Status after the team entries (as sent to P6).', 'الحالة بعد إدخالات الفريق (كما تُرسل إلى P6).'))}><div class="sb">${sp(sm.comp, 'c')}${sp(sm.inprog, 'i')}${sp(sm.ns, 'n')}</div><div class="lg"><span><i class="c"></i>${T('completed')} <b>${fmtN(sm.comp)}</b></span><span><i class="i"></i>${T('in_progress')} <b>${fmtN(sm.inprog)}</b></span><span><i class="n"></i>${T('not_started')} <b>${fmtN(sm.ns)}</b></span><span class="beh">${T('behind')} <b>${fmtN(sm.behind)}</b></span></div></div>
+    pg = `${bar(T('planned'), sm.planned, 'pl', L('At the cut-off date, on the baseline dates.', 'في تاريخ القطع على تواريخ البرنامج الأساسي.'))}${bar(T('contractor_act'), sm.ctr, '', L('% sent to P6 (higher of P6 % and contractor %).', 'النسبة المرسلة إلى P6 (الأعلى بين نسبة P6 والمقاول).'))}${bar(T('consultant_rev'), sm.cons, 'co', L('Consultant review; P6 % where not reviewed.', 'مراجعة الاستشاري؛ ونسبة P6 لغير المراجَع.'))}${sm.own > 0 ? bar(T('owner_rev'), sm.own, 'ow', L('Owner entries only; an activity without one counts 0.', 'مدخلات المالك فقط؛ النشاط بدون إدخال يُحتسب صفراً.')) : ''}
       <div class="dbtr"${tip(L('Progress trend', 'منحنى الإنجاز'), L('Cumulative planned and earned % of every P6 update (report sources), and the current cut-off.', 'النسبة التراكمية المخططة والمكتسبة لكل تحديث P6 (مصادر التقرير)، وتاريخ القطع الحالي.'))}><div class="tt"><span>${L('Progress trend', 'منحنى الإنجاز')}</span><em><i class="pl"></i>${T('planned')}</em><em><i class="ac"></i>${L('Actual', 'الفعلي')}</em></div><div class="dbch" data-trend></div></div>
-      <table class="dbt"><thead><tr><th${tip(h(key || ''), L('Activity code of the P6 schedule.', 'كود النشاط في برنامج P6.'))}>${h(String(key || '').replace(/^\d\d /, ''))}</th><th class="n"${tip(T('activities'), L('Activities of the group.', 'أنشطة المجموعة.'))}>${T('activities')}</th><th${tip(`${T('planned')} / ${L('Actual', 'الفعلي')}`, L('Weighted planned % at the cut-off (light) and contractor actual (dark).', 'المخطط المرجّح في تاريخ القطع (الفاتح) وفعلي المقاول (الداكن).'))}>${T('planned')} / ${L('Actual', 'الفعلي')}</th><th class="n"${tip(T('behind'), L('Activities of the group behind plan.', 'أنشطة المجموعة المتأخرة عن الخطة.'))}>${T('behind')}</th></tr></thead>
-      <tbody>${G.map(([g, o]) => { const pl = o.w ? o.pl / o.w : 0, ac = o.w ? o.ac / o.w : 0; return `<tr><td>${h(CODE.val(key, g))}</td><td class="n">${fmtN(o.n)}</td><td><div class="b2"><i class="pl" style="width:${pl}%"></i><i style="width:${ac}%"></i></div><span class="pp">${pl.toFixed(0)}% / <b class="${ac + 0.5 < pl ? 'bad' : ''}">${ac.toFixed(0)}%</b></span></td><td class="n ${o.beh ? 'bad' : ''}">${fmtN(o.beh)}</td></tr>`; }).join('')}</tbody></table>`;
+      <div class="dbst"${tip(T('activities'), L('Status after the team entries (as sent to P6).', 'الحالة بعد إدخالات الفريق (كما تُرسل إلى P6).'))}><div class="sb">${sp(sm.comp, 'c')}${sp(sm.inprog, 'i')}${sp(sm.ns, 'n')}</div><div class="lg"><span><i class="c"></i>${T('completed')} <b>${fmtN(sm.comp)}</b></span><span><i class="i"></i>${T('in_progress')} <b>${fmtN(sm.inprog)}</b></span><span><i class="n"></i>${T('not_started')} <b>${fmtN(sm.ns)}</b></span><span class="beh">${T('behind')} <b>${fmtN(sm.behind)}</b></span></div></div>`;
   }
-  const mini = (k, val, sub, cls, t) => `<div class="dbm ${cls || ''}"${tip(k, t)}><div class="k">${k}</div><div class="v">${val}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
-  const hseC = mini(L('Man-hours', 'ساعات العمل'), fmtN(hs.mh), L('project to date', 'حتى تاريخه'), '', L('Σ man-hours to date (from Manpower & Equipment).', 'مجموع ساعات العمل حتى تاريخه (من العمالة والمعدات).')) +
-    mini(L('Safe man-hours', 'ساعات آمنة'), fmtN(hs.ltiFree), L('since last LTI', 'منذ آخر إصابة'), 'ok', L('Man-hours since the last fatality or lost-time injury.', 'ساعات العمل منذ آخر وفاة أو إصابة مضيعة للوقت.')) +
-    mini(L('Fatal + LTI', 'وفيات + LTI'), fmtN(hs.fatLti), '', hs.fatLti ? 'bad' : 'ok', L('Fatalities + lost-time injuries to date.', 'الوفيات + الإصابات المضيعة للوقت حتى تاريخه.')) +
-    mini(T('incidents'), fmtN(hs.inc), '', hs.inc ? 'warn' : 'ok', L('Incidents of every type to date.', 'الحوادث بكل أنواعها حتى تاريخه.')) +
-    mini(T('open_obs'), fmtN(hs.openObs), '', hs.openObs > 0 ? 'warn' : 'ok', L('Safety observations raised − closed.', 'ملاحظات السلامة المسجلة − المغلقة.')) +
-    mini(T('permits'), fmtN(hs.permits), '', '', L('Permits to work issued to date.', 'تصاريح العمل الصادرة حتى تاريخه.'));
-  const mpC = mini(L('Direct', 'مباشرة'), fmtN(lastMp.direct), '', '', L('Direct labour (day + night) on the last day recorded.', 'العمالة المباشرة (نهاري + ليلي) في آخر يوم مسجل.')) +
-    mini(L('Indirect', 'غير مباشرة'), fmtN(lastMp.indirect), '', '', L('Indirect labour on the last day recorded.', 'العمالة غير المباشرة في آخر يوم مسجل.')) +
-    mini(L('Equipment', 'معدات'), fmtN(lastMp.eqW), '', '', L('Equipment working on the last day recorded.', 'المعدات العاملة في آخر يوم مسجل.')) +
-    mini(L('Peak direct', 'أعلى مباشرة'), fmtN(Math.max(0, ...mp.map(d => d.direct))), '', '', L('Highest direct labour of one day.', 'أعلى عمالة مباشرة في يوم واحد.')) +
-    mini(L('Avg. 7 days', 'متوسط 7 أيام'), last7.length ? fmtN(sum(last7, d => d.direct) / last7.length) : '—', '', '', L('Average direct labour of the last 7 recorded days.', 'متوسط العمالة المباشرة لآخر 7 أيام مسجلة.'));
-  const dcC = mini(T('total_subm'), fmtN(dc.total), `${T('last7')}: ${fmtN(dc.last7)}`, '', L('Documents (quantity); sub-line: last 7 days.', 'المستندات (بالكمية)؛ السطر السفلي: آخر 7 أيام.')) +
-    mini(T('awaiting'), fmtN(dc.awaiting), `${T('overdue')}: ${fmtN(dc.overdue)}`, dc.overdue ? 'bad' : '', L('Need a reply and have none; overdue = past the due date.', 'تحتاج رداً ولا يوجد رد؛ المتأخر = تجاوز الاستحقاق.')) +
-    mini('A / B / C', `${fmtN(dc.A)} / ${fmtN(dc.B)} / ${fmtN(dc.C)}`, '', '', L('Documents returned with codes A / B / C.', 'مستندات عادت بالأكواد A / B / C.'));
-  const dwC = mini(T('eng_prog'), fmtP(dr.O), `${L('design', 'تصميمي')} ${fmtP(dr.dP, 0)} · ${L('shop', 'تنفيذي')} ${fmtP(dr.sP, 0)}`, 'ok', L('Design and shop progress weighted by their weights.', 'إنجاز التصميمي والتنفيذي مرجّحاً بأوزانهما.')) +
-    mini(L('Late submissions', 'تقديمات متأخرة'), fmtN(dr.late), '', dr.late ? 'bad' : 'ok', L('Planned date passed, not submitted.', 'تجاوز التاريخ المخطط ولم يُقدَّم.')) +
-    mini(L('Overdue reviews', 'مراجعات متأخرة'), fmtN(dr.ovr), '', dr.ovr ? 'warn' : 'ok', L('Submitted, review due date passed.', 'مقدَّمة وتجاوزت تاريخ استحقاق المراجعة.'));
-  const card = (icon, title, page, body, cls, extra) => page && !canView(page) ? '' : `<section class="dbc ${cls || ''}"><header>${ic(icon)}<h3>${title}</h3>${extra || ''}${page && canSee(page) ? `<button class="lnk" data-go="${page}" title="${h(T('go'))}">${L('Open', 'فتح')} ›</button>` : ''}</header><div class="bd">${body}</div></section>`;
-  const nB = alerts.filter(a => a.sev === 'bad').length, nW = alerts.filter(a => a.sev === 'warn').length;
-  const AREAS = [['progress', T('progress')], ['manpower', T('manpower')], ['hse', T('hse')], ['dc', T('dc')], ['drawings', T('drawings')], ['invoices', T('invoices')]].filter(([k]) => canView(k));
-  const okAreas = AREAS.filter(([k]) => !alerts.some(a => a.page === k)).map(x => x[1]);
-  const alC = `<div class="dbal">${alerts.map(a => `<div class="al ${a.sev}"${tip(a.title, a.detail, [L('Responsible', 'المسؤول'), a.who], [L('Page', 'الصفحة'), a.area])}><i class="dt"></i><div class="tx"><b>${h(a.title)}</b><span>${h(a.who)} · ${h(a.detail)}</span></div><em>${fmtN(a.n)}</em>${canSee(a.page) ? `<button class="lnk" data-go="${a.page}" aria-label="${h(T('go'))}">›</button>` : ''}</div>`).join('') || `<div class="alok">${ic('ok')}${L('Every page is up to date – nothing missing.', 'كل الصفحات محدّثة – لا توجد معلومات ناقصة.')}</div>`}</div>
-    <div class="alf">${okAreas.length ? `<span class="okl">${ic('ok')}${L('Complete', 'مكتملة')}: ${okAreas.join(' · ')}</span>` : ''}<button class="lnk" data-go="checks"${tip(T('checks'), L('The 37 data checks of the platform; each one with how to fix it.', 'فحوصات البيانات الـ37 في المنصة، ولكل منها طريقة المعالجة.'))}>${T('checks')}: <b class="${rev ? 'w' : ''}">${checks.length - rev} / ${checks.length}</b> ›</button></div>`;
-  v.innerHTML = `<div class="dbx">
+
+  /* ---- owner finance: earned → invoiced → received on one scale ---- */
+  const fb = (k, val, cls, t) => { const mx = Math.max(bac, fn.ev || 0, fn.inv, 1); return `<div class="dbf"${tip(k, ...t)}><span>${k}</span><div class="bar"><i class="${cls}" style="width:${Math.max(0, Math.min(100, N(val) / mx * 100))}%"></i></div><b>${val === null ? '—' : fmtM(val)}</b><em>${val === null || !bac ? '' : fmtP(val / bac, 0)}</em></div>`; };
+  const fq = (k, val, sub, cls, t) => `<div class="dbq ${cls || ''}"${tip(k, ...t)}><div class="k">${k}</div><div class="v">${val}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+  const ub = fn.unbilled;
+  const finC = fb(L('Contract (BAC)', 'قيمة العقد'), bac, 'bc', [L('Contract value + approved variations.', 'قيمة العقد + الأوامر التغييرية المعتمدة.')]) +
+    fb(L('Earned value', 'القيمة المكتسبة'), fn.ev, 'ev', [L('BAC × contractor actual % at the cut-off.', 'قيمة العقد × نسبة الإنجاز الفعلية في تاريخ القطع.')]) +
+    fb(L('Invoiced – work', 'المُفوتر – أعمال'), fn.inv, 'iv', [L('Σ gross amount of the submitted work invoices.', 'مجموع القيمة الإجمالية لمستخلصات الأعمال المقدَّمة.'), [L('Invoices', 'المستخلصات'), fmtN(fn.nInv)]]) +
+    fb(L('Received', 'المُحصَّل'), fn.rec, 'rc', [L('Σ net amount of the invoices with a payment date (advance payment included).', 'مجموع صافي المستخلصات التي لها تاريخ صرف (تشمل الدفعة المقدمة).')]) +
+    `<div class="dbqs">${fq(ub !== null && ub < 0 ? L('Invoiced ahead of EV', 'مُفوتر أكثر من المكتسب') : L('Earned – not invoiced', 'منفذ – لم يُفوتر'), ub === null ? '—' : fmtM(Math.abs(ub)), '', ub === null ? '' : ub < 0 ? 'bad' : ub > 0 ? 'warn' : 'ok', [L('Earned value − invoiced work.', 'القيمة المكتسبة − المُفوتر من الأعمال.')])}${fq(L('Receivable', 'مستحق للتحصيل'), fmtM(fn.recv) || '0', fn.nOver ? `${L('overdue', 'متأخر')} ${fmtN(fn.nOver)}` : L('none overdue', 'لا يوجد متأخر'), fn.nOver ? 'bad' : '', [L('Net amount approved by the owner and not paid yet.', 'صافي ما اعتمده المالك ولم يُصرف بعد.'), fn.nOver ? [L('Overdue', 'المتأخر'), fmtM(fn.over)] : '', [L('Due in 30 days', 'مستحق خلال 30 يوم'), fmtM(fn.due30) || '0']])}${fq(L('Under approval', 'تحت الاعتماد'), fmtM(fn.pend) || '0', `${fmtN(fn.nPend)} ${L('invoices', 'مستخلص')}`, fn.nPend ? 'warn' : '', [L('Submitted invoices not approved by the owner yet.', 'مستخلصات مقدَّمة لم يعتمدها المالك بعد.'), [L('At the consultant', 'لدى الاستشاري'), fmtN(fn.nCons)], [L('At the owner', 'لدى المالك'), fmtN(fn.nClient)]])}</div>`;
+
+  /* ---- subcontractors ---- */
+  const subC = sb.nC || sb.nInv ? `<div class="dbqs">${fq(L('Approved subcontracts', 'عقود معتمدة'), fmtN(sb.nC), `${fmtN(sb.nS)} ${L('subcontractors', 'مقاول باطن')}`, '', [L('Subcontracts with an approved copy.', 'عقود مقاولي الباطن المعتمدة.')])}${fq(L('Subcontract value', 'قيمة العقود'), fmtM(sb.val) || '0', '', '', [L('Σ value of the approved subcontracts (before VAT).', 'مجموع قيمة العقود المعتمدة (قبل الضريبة).')])}${fq(L('Certified work', 'الأعمال المعتمدة'), fmtM(sb.cert) || '0', sb.val ? `${fmtP(sb.cert / sb.val, 0)} ${L('of value', 'من القيمة')}` : '', '', [L('Σ work value of the approved interims (gross, before deductions).', 'مجموع قيمة أعمال الجاري المعتمدة (إجمالي قبل الخصومات).'), [L('Due incl. VAT', 'المستحق شامل الضريبة'), fmtM(sb.due) || '0']])}${fq(L('In approval', 'قيد الاعتماد'), fmtN(sb.nApv), sb.nRet ? `${L('returned', 'معاد')} ${fmtN(sb.nRet)}` : sb.toFin ? `${L('to finance', 'للمالية')} ${fmtN(sb.toFin)}` : '', sb.nRet ? 'bad' : sb.nApv ? 'warn' : '', [L('Interims waiting for an approval step.', 'مستخلصات جاري بانتظار خطوة اعتماد.'), [L('Returned for correction', 'معادة للتعديل'), fmtN(sb.nRet)], [L('Approved, not sent to finance', 'معتمدة ولم تُرسل للمالية'), fmtN(sb.toFin)]])}</div>`
+    : `<div class="muted small">${L('No approved subcontract yet.', 'لا توجد عقود مقاولي باطن معتمدة بعد.')}</div>`;
+
+  /* ---- site status: one line per page ---- */
+  const M14 = mp.filter(d => d.direct + d.indirect > 0).slice(-14);
+  const spark = M14.length > 1 ? (() => { const mx = Math.max(...M14.map(d => d.direct + d.indirect)) || 1, bw = 100 / M14.length; return `<svg class="spk" viewBox="0 0 100 24" preserveAspectRatio="none" dir="ltr">${M14.map((d, i) => { const hd = 22 * d.direct / mx, hi = 22 * d.indirect / mx; return `<rect x="${i * bw + 0.6}" y="${24 - hd}" width="${bw - 1.2}" height="${hd}" class="sd"/><rect x="${i * bw + 0.6}" y="${24 - hd - hi}" width="${bw - 1.2}" height="${hi}" class="si"/>`; }).join('')}</svg>`; })() : '';
+  const dr0 = (typeof DREP !== 'undefined' && DREP.list()[0]) || null;
+  const row = (page, icon, k, val, sub, cls, t, extra) => !canView(page) ? '' : `<div class="dbl ${cls || ''}"${canSee(page) ? ` data-go="${page}"` : ''}${tip(k, ...t)}><span class="ic">${ic(icon)}</span><div class="tx"><b>${k}</b><span>${sub}</span></div>${extra || ''}<em>${val}</em>${canSee(page) ? '<i class="ch">›</i>' : ''}</div>`;
+  const site = [
+    row('manpower', 'users', L('Manpower', 'العمالة'), fmtN(N(lastMp.direct) + N(lastMp.indirect)), lastMp.date ? `${L('direct', 'مباشرة')} ${fmtN(lastMp.direct)} · ${L('indirect', 'غير مباشرة')} ${fmtN(lastMp.indirect)} · ${D.fmt(lastMp.date)}` : L('No record yet', 'لا يوجد سجل'), '',
+      [L('Labour (day + night) on the last day recorded; bars = last 14 days (direct dark, indirect light).', 'العمالة (نهاري + ليلي) في آخر يوم مسجل؛ الأعمدة = آخر 14 يوماً (المباشرة داكن، غير المباشرة فاتح).'), [L('Equipment working', 'معدات عاملة'), fmtN(lastMp.eqW)], [L('Avg. direct 7 days', 'متوسط المباشرة 7 أيام'), last7.length ? fmtN(sum(last7, d => d.direct) / last7.length) : '—'], [L('Peak direct', 'أعلى مباشرة'), fmtN(Math.max(0, ...mp.map(d => d.direct)))]], spark),
+    row('hse', 'shield', L('Safety', 'السلامة'), fmtN(hs.ltiFree), `${L('safe man-hours', 'ساعات آمنة')} · LTI ${fmtN(hs.fatLti)} · ${L('open obs.', 'ملاحظات مفتوحة')} ${fmtN(hs.openObs)}`, hs.fatLti ? 'bad' : 'ok',
+      [L('Man-hours since the last fatality or lost-time injury.', 'ساعات العمل منذ آخر وفاة أو إصابة مضيعة للوقت.'), [L('Man-hours to date', 'ساعات العمل حتى تاريخه'), fmtN(hs.mh)], [T('incidents'), fmtN(hs.inc)], [T('permits'), fmtN(hs.permits)], [T('last_day'), D.fmt(hs.last) || '—']]),
+    row('dc', 'doc', L('Document control', 'التحكم بالوثائق'), fmtN(dc.awaiting), `${L('awaiting reply', 'بانتظار الرد')} · ${T('overdue')} ${fmtN(dc.overdue)} · A/B/C ${fmtN(dc.A)}/${fmtN(dc.B)}/${fmtN(dc.C)}`, dc.overdue ? 'bad' : '',
+      [L('Documents that need a reply and have none; overdue = past the due date.', 'مستندات تحتاج رداً ولا يوجد رد؛ المتأخر = تجاوز الاستحقاق.'), [T('total_subm'), fmtN(dc.total)], [T('last7'), fmtN(dc.last7)]]),
+    row('drawings', 'layers', L('Drawings', 'المخططات'), fmtP(dr.O), `${L('engineering progress', 'الإنجاز الهندسي')} · ${L('late', 'متأخرة')} ${fmtN(dr.late)} · ${L('overdue reviews', 'مراجعات متأخرة')} ${fmtN(dr.ovr)}`, dr.late ? 'bad' : dr.ovr ? 'warn' : '',
+      [L('Design and shop progress weighted by their weights.', 'إنجاز التصميمي والتنفيذي مرجّحاً بأوزانهما.'), [L('Design', 'تصميمي'), fmtP(dr.dP, 0)], [L('Shop', 'تنفيذي'), fmtP(dr.sP, 0)]]),
+    row('drep', 'file', L('Daily report', 'التقرير اليومي'), dr0 ? DREP.sno(dr0) : '—', dr0 ? `${L('last report', 'آخر تقرير')} ${D.fmt(dr0.date)}` : L('No report yet', 'لا يوجد تقرير بعد'), dr0 && D.diff(rd, dr0.date) > 2 ? 'warn' : '',
+      [L('The last daily report prepared on the platform.', 'آخر تقرير يومي أُعد على المنصة.'), [L('Reports', 'التقارير'), fmtN(dr0 ? DREP.list().length : 0)]])
+  ].join('');
+
+  /* ---- data-entry check: severity counts, the top alerts, the full list in a popup ---- */
+  const alRow = a => `<div class="al ${a.sev}"${tip(a.title, a.detail, [L('Responsible', 'المسؤول'), a.who], [L('Page', 'الصفحة'), a.area])}><i class="dt"></i><div class="tx"><b>${h(a.title)}</b><span>${h(a.who)} · ${h(a.detail)}</span></div><em>${fmtN(a.n)}</em>${canSee(a.page) ? `<button class="lnk" data-go="${a.page}" aria-label="${h(T('go'))}">›</button>` : ''}</div>`;
+  const TOP = 4;
+  const alC = `<div class="dbcn"><span class="bad"${tip(L('Stops the P6 file', 'يمنع ملف P6'), L('Red alerts.', 'التنبيهات الحمراء.'))}><i></i>${fmtN(nB)}</span><span class="warn"${tip(L('Missing entry', 'إدخال ناقص'), L('Amber alerts.', 'التنبيهات الكهرمانية.'))}><i></i>${fmtN(nW)}</span><span class="info"${tip(L('Follow-up', 'للمتابعة'), L('Blue alerts.', 'التنبيهات الزرقاء.'))}><i></i>${fmtN(nI)}</span><button class="lnk" data-go="checks"${tip(T('checks'), L('The data checks of the platform; each one with how to fix it.', 'فحوصات البيانات في المنصة، ولكل منها طريقة المعالجة.'))}>${T('checks')} <b class="${rev ? 'w' : ''}">${checks.length - rev}/${checks.length}</b> ›</button></div>
+    <div class="dbal">${alerts.slice(0, TOP).map(alRow).join('') || `<div class="alok">${ic('ok')}${L('Every page is up to date – nothing missing.', 'كل الصفحات محدّثة – لا توجد معلومات ناقصة.')}</div>`}</div>
+    ${alerts.length > TOP ? `<button class="btn sm dball" data-all>${L('All alerts', 'كل التنبيهات')} (${fmtN(alerts.length)}) ›</button>` : ''}`;
+
+  v.innerHTML = `<div class="dbx d178">
     <div class="dbh"><div><b>${h(p.name || '')}</b><span><bdi>${h(reportCode())}</bdi> · ${T('report_date')} ${D.fmt(rd)}${pc ? ` · ${T('cutoff')} ${D.fmt(pc.date)}${cut ? '' : ` (${L('closed', 'مغلق')})`}` : ''}</span></div><button class="btn sm" data-pr>${ic('print')}${T('print')}</button></div>
-    <div class="dbks"${(kp.match(/class="dbk[ "]/g) || []).length < 8 ? ` style="grid-template-columns:repeat(${Math.max(1, (kp.match(/class="dbk[ "]/g) || []).length)},minmax(0,1fr))"` : ''}>${kp}</div>
+    ${stat}
+    <div class="dbks" style="grid-template-columns:repeat(${Math.max(1, kp.length)},minmax(0,1fr))">${kp.join('')}</div>
     <div class="dbg">
-      ${card('chart', T('kpi_prog'), 'progress', pg, 'c-pg', sm ? `<span class="chip">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span>` : '')}
-      <div class="dbcol">
-        ${card('shield', T('kpi_hse'), 'hse', `<div class="dbms m3">${hseC}</div>`, '', `<span class="chip">${T('last_day')} ${D.fmt(hs.last) || '—'}</span>`)}
-        ${card('users', T('kpi_mp'), 'manpower', `<div class="dbms m5">${mpC}</div><div class="sptt"><span>${L('Labour – last 14 days recorded', 'العمالة – آخر 14 يوماً مسجلة')}</span><em><i style="background:#2F6DB5"></i>${L('Direct', 'مباشرة')}</em><em><i style="background:#B9CCE3"></i>${L('Indirect', 'غير مباشرة')}</em></div><div class="dbch sp" data-spark${tip(L('Labour – last 14 days recorded', 'العمالة – آخر 14 يوماً مسجلة'), L('Direct (dark) and indirect (light) labour per day.', 'العمالة المباشرة (الداكن) وغير المباشرة (الفاتح) لكل يوم.'))}></div>`, '', `<span class="chip">${T('last_day')} ${D.fmt(lastMp.date) || '—'}</span>`)}
-        <div class="dbtw">${card('doc', T('kpi_dc'), 'dc', `<div class="dbms m1">${dcC}</div>`)}${card('layers', T('kpi_drw'), 'drawings', `<div class="dbms m1">${dwC}</div>`)}</div>
+      ${card('chart', L('Progress & earned value', 'الإنجاز والقيمة المكتسبة'), 'progress', pg, 'c-pg', sm ? `<span class="chip">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span>` : '')}
+      <div class="dbcol c2">
+        ${card('cash', L('Owner finance', 'الموقف المالي – المالك'), 'invoices', finC, 'c-fn')}
+        ${vS ? card('building', L('Subcontractors', 'مقاولو الباطن'), 'subinv', subC, 'c-sb') : ''}
       </div>
-      ${card('warn', L('Data-entry check', 'اختبار المدخلات'), '', alC, 'c-al', `<span class="chip ${nB ? 'bad' : nW ? 'warn' : 'ok'}"${tip(L('Alerts', 'التنبيهات'), L('Missing or late entries by page and by responsible user; red = stops the P6 file, amber = missing entry, blue = follow-up.', 'معلومات ناقصة أو متأخرة حسب الصفحة والمسؤول؛ الأحمر = يمنع ملف P6، الكهرماني = إدخال ناقص، الأزرق = للمتابعة.'))}>${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}</span>`)}
+      <div class="dbcol c3">
+        ${card('cube', L('Site status', 'حالة الموقع'), '', `<div class="dbls">${site}</div>`, 'c-st')}
+        ${card('warn', L('Data-entry check', 'اختبار المدخلات'), '', alC, 'c-al', `<span class="chip ${nB ? 'bad' : nW ? 'warn' : 'ok'}">${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}</span>`)}
+      </div>
     </div></div>`;
-  // charts drawn at the size of their box
+  // progress trend drawn at the size of its box
   const trendPts = () => {
     const X = ((S.db.xhist || {}).updates || []).filter(u => (N(u.pv) || N(u.ev)) && u.dd).map(u => ({ d: u.dd, p: N(u.pv), a: N(u.ev) })).sort((a, b) => a.d.localeCompare(b.d));
     if (sm && (!X.length || sm.cdate > X[X.length - 1].d)) X.push({ d: sm.cdate, p: sm.planned, a: sm.ctr, cur: 1 });
@@ -6049,20 +6136,21 @@ PAGES.home = v => {
   const draw = () => {
     const tb = v.querySelector('[data-trend]');
     if (tb) { const P = trendPts(), W = tb.clientWidth, Hh = tb.clientHeight; if (P.length < 2 || W < 40 || Hh < 30) tb.innerHTML = `<div class="muted tiny" style="padding:6px">${L('Trend appears after two updates (Report sources) or two cut-offs.', 'يظهر المنحنى بعد تحديثين (مصادر التقرير) أو تاريخي قطع.')}</div>`;
-      else { const pad = { l: 30, r: 34, t: 6, b: 16 }; const t0 = new Date(P[0].d).getTime(), t1 = new Date(P[P.length - 1].d).getTime(); const mx = Math.max(...P.map(q => Math.max(q.p, q.a))) * 1.08 || 1;
+      else { const pad = { l: 30, r: 34, t: 8, b: 16 }; const t0 = new Date(P[0].d).getTime(), t1 = new Date(P[P.length - 1].d).getTime(); const mx = Math.max(...P.map(q => Math.max(q.p, q.a))) * 1.08 || 1;
         const x = d => pad.l + (W - pad.l - pad.r) * ((new Date(d).getTime() - t0) / Math.max(1, t1 - t0)), y = vv => Hh - pad.b - (Hh - pad.t - pad.b) * vv / mx;
         const line = k => P.map((q, i) => `${i ? 'L' : 'M'}${x(q.d).toFixed(1)},${y(q[k]).toFixed(1)}`).join(' ');
         const ticks = [0, 0.5, 1].map(f => mx / 1.08 * f).map(vv => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(vv)}" y2="${y(vv)}" class="gl"/><text x="${pad.l - 4}" y="${y(vv) + 3}" text-anchor="end">${(vv * 100).toFixed(0)}%</text>`).join('');
         const lastP = P[P.length - 1]; const mo = []; let m = new Date(t0); m.setUTCDate(1); while (m.getTime() <= t1) { if (m.getTime() >= t0) mo.push(m.toISOString().slice(0, 10)); m.setUTCMonth(m.getUTCMonth() + 1); }
-        tb.innerHTML = `<svg width="${W}" height="${Hh}" dir="ltr">${ticks}${mo.map(d => `<text x="${x(d)}" y="${Hh - 3}" text-anchor="middle">${D.MON[+d.slice(5, 7) - 1]}</text>`).join('')}<path d="${line('p')}" class="lp"/><path d="${line('a')}" class="la"/>${P.map(q => `<circle cx="${x(q.d)}" cy="${y(q.a)}" r="${q.cur ? 3.2 : 2}" class="pa"/>`).join('')}<text x="${x(lastP.d) + 4}" y="${y(lastP.p) + (lastP.p > lastP.a ? -2 : 9)}" class="vp">${(lastP.p * 100).toFixed(1)}</text><text x="${x(lastP.d) + 4}" y="${y(lastP.a) + (lastP.a >= lastP.p ? -2 : 9)}" class="va">${(lastP.a * 100).toFixed(1)}</text></svg>`; } }
-    const sb = v.querySelector('[data-spark]');
-    if (sb) { const M = mp.filter(d => d.direct + d.indirect > 0).slice(-14), W = sb.clientWidth, Hh = sb.clientHeight; if (!M.length || W < 40) sb.innerHTML = ''; else { const mx = (Math.max(...M.map(d => d.direct + d.indirect)) || 1) * 1.12, bw = (W - 4) / M.length;
-      sb.innerHTML = `<svg width="${W}" height="${Hh}" dir="ltr">${M.map((d, i) => { const hd = (Hh - 12) * d.direct / mx, hi = (Hh - 12) * d.indirect / mx; return `<rect x="${2 + i * bw + 1}" y="${Hh - 10 - hd}" width="${Math.max(2, bw - 3)}" height="${hd}" class="sd"/><rect x="${2 + i * bw + 1}" y="${Hh - 10 - hd - hi}" width="${Math.max(2, bw - 3)}" height="${hi}" class="si"/>`; }).join('')}<text x="${2 + (M.length - 0.5) * bw}" y="${Hh - 13 - (Hh - 12) * (M[M.length - 1].direct + M[M.length - 1].indirect) / mx}" text-anchor="middle" class="lv">${fmtN(M[M.length - 1].direct + M[M.length - 1].indirect)}</text><text x="2" y="${Hh - 1}">${D.fmt(M[0].date)}</text><text x="${W - 2}" y="${Hh - 1}" text-anchor="end">${D.fmt(M[M.length - 1].date)}</text></svg>`; } }
+        const area = `M${x(P[0].d).toFixed(1)},${y(0).toFixed(1)} ${P.map(q => `L${x(q.d).toFixed(1)},${y(q.a).toFixed(1)}`).join(' ')} L${x(lastP.d).toFixed(1)},${y(0).toFixed(1)} Z`;
+        tb.innerHTML = `<svg width="${W}" height="${Hh}" dir="ltr">${ticks}${mo.map(d => `<text x="${x(d)}" y="${Hh - 3}" text-anchor="middle">${D.MON[+d.slice(5, 7) - 1]}</text>`).join('')}<path d="${area}" class="ar"/><path d="${line('p')}" class="lp"/><path d="${line('a')}" class="la"/><circle cx="${x(lastP.d)}" cy="${y(lastP.a)}" r="3.4" class="pa"/><text x="${x(lastP.d) + 5}" y="${y(lastP.p) + (lastP.p > lastP.a ? -2 : 9)}" class="vp">${(lastP.p * 100).toFixed(1)}</text><text x="${x(lastP.d) + 5}" y="${y(lastP.a) + (lastP.a >= lastP.p ? -2 : 9)}" class="va">${(lastP.a * 100).toFixed(1)}</text></svg>`; } }
   };
   const fit = () => { const box = v.querySelector('.dbx'); if (!box) return; const vw = document.getElementById('view'); const cs = getComputedStyle(vw); const avail = vw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2; box.style.height = Math.max(560, avail) + 'px'; draw(); };
   requestAnimationFrame(fit);
-  if (!PAGES.home._rs) { PAGES.home._rs = 1; addEventListener('resize', () => { if (S.page === 'home' && S.portal !== 'rp' && document.querySelector('#view .dbx')) { clearTimeout(PAGES.home._t); PAGES.home._t = setTimeout(() => requestAnimationFrame(() => { const box = document.querySelector('#view .dbx'); if (box) { const vw = document.getElementById('view'); const cs = getComputedStyle(vw); box.style.height = Math.max(560, vw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2) + 'px'; } PAGES.home(document.getElementById('view')); }), 150); } }); }
-  v.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+  if (!PAGES.home._rs) { PAGES.home._rs = 1; addEventListener('resize', () => { if (S.page === 'home' && S.portal !== 'rp' && document.querySelector('#view .dbx')) { clearTimeout(PAGES.home._t); PAGES.home._t = setTimeout(() => requestAnimationFrame(() => PAGES.home(document.getElementById('view'))), 150); } }); }
+  v.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { e.stopPropagation(); go(b.dataset.go); });
+  const all = v.querySelector('[data-all]');
+  if (all) all.onclick = () => modal({ title: `${L('Data-entry check', 'اختبار المدخلات')} — ${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}`, size: 'lg', foot: false, body: `<div class="dbal dbal-m">${alerts.map(alRow).join('')}</div>`,
+    onMount: (el, close) => el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { close(); go(b.dataset.go); }) });
   v.querySelector('[data-pr]').onclick = () => RPT.print('home');
 };
 function lastClosedBefore(cut) { return live(S.db.cutoffs).filter(c => c.status === 'closed' && c.date < cut.date).sort((a, b) => b.date.localeCompare(a.date))[0]; }
@@ -11313,7 +11401,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
     const checks = runChecks().filter(c => c.v !== 0 && c.v !== 'n/a');
     return doc(LBL('Weekly project status report', 'تقرير الموقف الأسبوعي للمشروع'), esc(reportCode()), sec(T('kpi_time'), kp([[T('commencement'), D.fmt(p.commencement)], [T('completion'), D.fmt(p.completion)], [T('report_date'), D.fmt(rd)], [T('elapsed'), fmtN(el)], [T('remaining'), fmtN(rem), '', rem < 0 ? 'bad' : ''], [T('time_elapsed'), tot > 0 ? fmtP(el / tot) : '—']])) +
       (sm ? sec(T('kpi_prog'), kp([[T('planned'), fmtP(sm.planned)], [T('contractor_act'), fmtP(sm.ctr), '', sm.ctr >= sm.planned ? 'ok' : 'warn'], [T('consultant_rev'), fmtP(sm.cons)], [T('owner_rev'), fmtP(sm.own)], [T('variance'), ((sm.ctr - sm.planned) * 100).toFixed(1) + ' pp', `SPI ${sm.planned ? (sm.ctr / sm.planned).toFixed(2) : '—'}`, sm.ctr >= sm.planned ? 'ok' : 'bad'], [T('behind'), fmtN(sm.behind), `${sm.behindNoReason} ${LBL('without reason', 'بدون سبب')}`]]) + lc) : '') +
-      sec(`${T('kpi_comm')} (SAR)`, kp([[T('contract_value'), fmtN(p.contractValue)], [T('vo'), fmtN(p.totalVO || 0)], [T('bac'), fmtN(bac)], [T('net_invoiced'), fmtN(inv.net)], [T('released'), fmtN(inv.rel), inv.net ? fmtP(inv.rel / inv.net) : '', 'ok'], [T('outstanding'), fmtN(inv.out), `${T('overdue')}: ${inv.overdue}`, inv.overdue ? 'bad' : '']])) +
+      sec(`${T('kpi_comm')} (SAR)`, kp([[T('contract_value'), fmtN(p.contractValue)], [T('vo'), fmtN(p.totalVO || 0)], [T('bac'), fmtN(bac)], ...(() => { const f = INV.fin(); return f.ev === null ? [] : [[LBL('Earned value (EV)', 'القيمة المكتسبة (EV)'), fmtN(f.ev), f.pv !== null ? `PV ${fmtN(f.pv)}` : ''], [f.unbilled < 0 ? LBL('Invoiced ahead of EV', 'مُفوتر أكثر من المكتسب') : LBL('Earned – not invoiced', 'منفذ – لم يُفوتر'), fmtN(Math.abs(f.unbilled)), '', f.unbilled < 0 ? 'bad' : '']]; })(), [T('net_invoiced'), fmtN(inv.net)], [T('released'), fmtN(inv.rel), inv.net ? fmtP(inv.rel / inv.net) : '', 'ok'], [T('outstanding'), fmtN(inv.out), `${T('overdue')}: ${inv.overdue}`, inv.overdue ? 'bad' : '']])) +
       sec(T('kpi_hse'), kp([[T('manhours') + ' (PTD)', fmtN(hs.mh)], [T('lti_free'), fmtN(hs.ltiFree), '', 'ok'], [LBL('Fatalities + LTI', 'الوفيات + LTI'), hs.fatLti, '', hs.fatLti ? 'bad' : 'ok'], [T('incidents') + ' (PTD)', hs.inc], [T('open_obs'), hs.openObs, '', hs.openObs > 0 ? 'warn' : 'ok'], [T('permits') + ' (PTD)', fmtN(hs.permits)]])) +
       sec(T('kpi_mp'), kp([[T('last_day'), D.fmt(lastMp.date) || '—'], [T('direct'), fmtN(lastMp.direct)], [T('indirect'), fmtN(lastMp.indirect)], [T('equip_working'), fmtN(lastMp.eqW)], [T('peak_direct'), fmtN(Math.max(0, ...mp.map(d => d.direct)))], [T('total'), fmtN(N(lastMp.direct) + N(lastMp.indirect))]])) +
       sec(`${T('kpi_dc')} · ${T('kpi_drw')}`, kp([[T('total_subm'), fmtN(dc.total)], [T('awaiting'), fmtN(dc.awaiting), `${T('overdue')}: ${dc.overdue}`, dc.overdue ? 'bad' : ''], ['A / B / C', `${dc.A} / ${dc.B} / ${dc.C}`], [T('design_prog'), fmtP(dr.dP)], [T('shop_prog'), fmtP(dr.sP)], [T('eng_prog'), fmtP(dr.O)]])) +

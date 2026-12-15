@@ -3246,6 +3246,7 @@ table.t.si-ft th{white-space:normal;padding:7px 8px}
 table.t.si-ft td{padding:6px 8px}
 .si-ft col.w-ac{width:122px}
 .si-ft col.w-ck{width:40px}.si-ft td:first-child{text-overflow:clip;padding:6px 4px}
+.sv-bm{top:96px}
 
 </style>
 </head>
@@ -10260,7 +10261,7 @@ PAGES.subinv = v => {
   const pm = APV.canCfg(), nF = SINV.files().length, nC = SCON.list().length;
   const tabs = [['inv', LBL('Invoices', 'المستخلصات'), LBL('one per subcontract, all its interims', 'مستخلص لكل عقد بجميع جواريه'), 'cash', nF], ['con', LBL('Subcontracts & subcontractors', 'العقود ومقاولو الباطن'), LBL('preparation, approval, conditions', 'الإعداد والاعتماد والشروط'), 'doc', nC]];
   v.innerHTML = `<div class="sv"><div class="sv-h"><p>${LBL('Subcontract → its invoice → interims approved one after another → send to finance, with the approved PDF kept on OneDrive.', 'العقد ← مستخلصه ← الجواري تُعتمد واحداً بعد الآخر ← الإرسال للمالية، مع حفظ PDF المعتمد على OneDrive.')}</p><span class="sp"></span>
-      ${SDEMO.on ? `<button class="btn warn" data-dx>${ic('x')}${LBL('End the demo', 'إنهاء التجربة')}</button>` : `<button class="btn" data-dm>${ic('eye')}${LBL('Demo invoice', 'مستخلص تجريبي')}</button>`}<button class="btn" data-gd>${ic('info')}${LBL('Guide', 'الدليل')}</button>${pm ? `<button class="btn" data-pm title="${h(LBL('Who prepares, edits, approves each step and sends to finance', 'من يُعد ويعدّل ويعتمد كل خطوة ويرسل للمالية'))}">${ic('key')}${LBL('Permissions', 'الصلاحيات')}</button>` : ''}</div>
+      ${SDEMO.on ? `<button class="btn warn" data-dx>${ic('x')}${LBL('End the demo', 'إنهاء التجربة')}</button>` : `<button class="btn" data-dm>${ic('eye')}${LBL('Demo invoice', 'مستخلص تجريبي')}</button>`}${pm ? `<button class="btn" data-pm title="${h(LBL('Who prepares, edits, approves each step and sends to finance', 'من يُعد ويعدّل ويعتمد كل خطوة ويرسل للمالية'))}">${ic('key')}${LBL('Permissions', 'الصلاحيات')}</button>` : ''}</div>
     ${SDEMO.on ? SDEMO.banner() : ''}<div class="sv-tabs sv-tabs2">${tabs.map(([k, l, d, i, n]) => `<button class="${st.tab === k ? 'on' : ''}" data-tb="${k}">${ic(i)}<span><b>${l}</b><small>${d}</small></span><em>${fmtN(n)}</em></button>`).join('')}</div>
     <div class="sv-b" data-tc></div></div><button class="sv-bm" data-gd title="${h(LBL('Quick guide', 'دليل سريع'))}">${ic('info')}<span>${LBL('Guide', 'دليل')}</span></button>`;
   v.querySelectorAll('[data-tb]').forEach(t => t.onclick = () => { st.tab = t.dataset.tb; render(true); });

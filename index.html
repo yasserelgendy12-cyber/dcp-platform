@@ -1022,6 +1022,13 @@ html[lang=ar] #dtip,#dtip[dir=rtl]{font-size:13px;line-height:1.65}
 #dtip .tw2{margin-top:5px;color:#FFC86B;font-weight:600}
 #dtip .tt2{white-space:pre-wrap;color:#fff;font-size:13px;line-height:1.6;max-height:260px;overflow:hidden;margin-top:2px}
 @media print{#dtip{display:none!important}}
+/* decision 177: full value of shortened numbers on hover */
+#nftip{position:fixed;z-index:10001;display:none;pointer-events:none;max-width:360px;background:#0F2A4A;color:#E7EEF7;border:1px solid #2A4D77;border-radius:9px;padding:7px 11px 8px;box-shadow:0 12px 30px rgba(9,24,44,.32);font:12.5px/1.5 var(--font);text-align:start}
+#nftip>i,#dtip .nfs>i{display:block;font-style:normal;font-weight:700;font-size:10.5px;letter-spacing:.3px;color:#7FE0A8;margin-bottom:2px}
+#nftip dl{display:grid;grid-template-columns:auto auto;column-gap:12px;row-gap:2px;margin:0}#nftip dt{color:#93A9C4;white-space:nowrap}#nftip dd{margin:0;color:#fff;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#nftip .nft{color:#fff;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+#dtip .nfs{margin-top:7px;padding-top:5px;border-top:1px solid rgba(255,255,255,.12)}#dtip .nfs dd{white-space:nowrap}
+@media print{#nftip{display:none!important}}
 [data-tip] .hl,[data-tipk] .hl,.pgt thead th .hl{text-decoration:underline dotted rgba(255,255,255,.55);text-underline-offset:4px;text-decoration-thickness:1px}
 .kpi[data-tip] .k,.kpi[data-tipk] .k{text-decoration:underline dotted #AAB6C6;text-underline-offset:3px;text-decoration-thickness:1px;cursor:help}
 
@@ -3890,7 +3897,10 @@ const N = v => { const x = typeof v === 'number' ? v : parseFloat(v); return isF
 const isNum = v => v !== '' && v !== null && v !== undefined && isFinite(typeof v === 'number' ? v : parseFloat(v));
 const fmtN = (v, d = 0) => isNum(v) ? Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '';
 const fmtP = (v, d = 1) => isNum(v) ? (Number(v) * 100).toFixed(d) + '%' : '';
-const fmtM = v => { if (!isNum(v)) return ''; const a = Math.abs(v); return a >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : a >= 1e3 ? (v / 1e3).toFixed(1) + 'K' : fmtN(v); };
+const fmtM = v => { if (!isNum(v)) return ''; const a = Math.abs(v); return a >= 1e6 ? NF.r((v / 1e6).toFixed(2) + 'M', v) : a >= 1e3 ? NF.r((v / 1e3).toFixed(1) + 'K', v) : fmtN(v); };
+/* 15-Dec-2026 (decision 177): every shortened number (240.00M, 1.5K, 350k …) is recorded here with its full value – src/nfull.js shows it on hover */
+const NF = { m: new Map(), key: s => String(s).replace(/[\s\u00a0\u202f\u2009,]/g, '').replace(/\u2212/g, '-').toUpperCase(),
+  r(s, v) { if (s && isNum(v)) { const k = NF.key(s); if (/\d[KMB]$/.test(k)) { if (NF.m.size > 20000) NF.m.clear(); NF.m.delete(k); NF.m.set(k, Number(v)); } } return s; } };
 const sum = (arr, f) => arr.reduce((a, r) => a + N(f(r)), 0);
 const live = arr => (arr || []).filter(r => !r._del);
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -5549,7 +5559,7 @@ const TIP = {
     const flush = () => { if (kv.length) { out.push(`<dl>${kv.splice(0).join('')}</dl>`); } };
     it.forEach(x => {
       if (x === null || x === undefined || x === '' || x === false) return;
-      if (Array.isArray(x)) { if (x[1] === '' || x[1] === null || x[1] === undefined) return; kv.push(`<dt>${h(x[0])}</dt><dd dir="auto">${h(x[1])}</dd>`); return; }
+      if (Array.isArray(x)) { if (x[1] === '' || x[1] === null || x[1] === undefined) return; kv.push(`<dt>${h(x[0])}</dt><dd dir="auto">${h(NF.inl(x[1]))}</dd>`); return; }
       flush();
       if (typeof x === 'object') {
         if (x.how) out.push(`<div class="th"><i>${L('How to enter', 'طريقة الإدخال')}</i>${h(x.how)}</div>`);
@@ -5565,7 +5575,7 @@ const TIP = {
   },
   box() { let b = document.getElementById('dtip'); if (!b) { b = document.createElement('div'); b.id = 'dtip'; b.setAttribute('role', 'tooltip'); document.body.appendChild(b); } return b; },
   show(el) {
-    const html = TIP.html(TIP.get(el)); if (!html || !el.isConnected) return TIP.hide();
+    const arr = TIP.get(el), html = TIP.html(arr) + NF.sect(NF.rows(el, TIP.tg, arr)); if (!html || !el.isConnected) return TIP.hide();
     const b = TIP.box(); b.innerHTML = html; b.dir = S.lang === 'ar' ? 'rtl' : 'ltr'; b.style.display = 'block'; b.style.left = '0px'; b.style.top = '0px';
     const r = el.getBoundingClientRect(), w = b.offsetWidth, hh = b.offsetHeight, top0 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb')) || 0;
     let y = r.bottom + 6; if (y + hh > innerHeight - 6) y = r.top - hh - 6; if (y < 6 + top0) y = Math.max(6 + top0, Math.min(innerHeight - hh - 6, r.bottom + 6));
@@ -5578,7 +5588,7 @@ const TIP = {
     const SEL = '[data-tip],[data-tipk],[data-tipf]';
     document.addEventListener('mouseover', e => {
       const el = e.target.closest && !e.target.closest('.trb,#xtrb') && e.target.closest(SEL);   // decision 149: the translation bookmark has its own card
-      if (el === TIP.el) return; clearTimeout(TIP.tm); TIP.el = el;
+      TIP.tg = e.target; if (el === TIP.el) return; clearTimeout(TIP.tm); TIP.el = el;
       if (!el) { if (TIP.cur) TIP.hide(); return; }
       if (TIP.cur) { TIP.hide(); TIP.el = el; }
       TIP.tm = setTimeout(() => { if (TIP.el === el) TIP.show(el); }, el.matches('td,td *') ? 380 : 220);
@@ -5803,6 +5813,73 @@ const COL_TIPS = {
     reply: ['Last review: date, code, reference and copy link; ＋ Record review.', 'آخر مراجعة: التاريخ والكود والمرجع ورابط النسخة؛ ＋ تسجيل المراجعة.'], cr: ['Share counted as done (review code or under-review credit).', 'النسبة المحتسبة منجزة (كود المراجعة أو نسبة قيد المراجعة).'], copy: ['Opens the submitted copy; ＋ Link to add it.', 'يفتح النسخة المقدَّمة؛ ＋ رابط لإضافتها.'] }
 };
 TIP.col = (pg, k, label) => { const d = (COL_TIPS[pg] || {})[k]; return d ? TIP.a(label, S.lang === 'ar' ? d[1] : d[0]) : ''; };
+
+/* ---------- Full value of shortened numbers (15-Dec-2026, decision 177) ----------
+   Every number the platform shows shortened (240.00M, 12.35 M, 1.5K, 350k …) is recorded by NF.r (core.js) with its full value.
+   On hover, on every page of every portal:
+     - a bookmark card (data-tip / report hover card data-tp) lists the shortened numbers of its element in full, and its own values get "(= full)" after them;
+     - any other shortened number, or an element marked data-nf="<full value>" (a figure shown in millions without its sign), shows a small card with the full value;
+     - a number cut by its box (… or a field too narrow) shows its whole text. */
+Object.assign(NF, {
+  rx: () => /[-−]?\d[\d,]*(?:\.\d+)?[    ]?[KkMB](?![A-Za-z؀-ۿ])/g,
+  full: v => fmtN(v, Math.abs(v - Math.round(v)) < 0.005 ? 0 : 2),
+  get(t) { const v = NF.m.get(NF.key(t)); return v === undefined ? null : v; },
+  inl(s) { return String(s).replace(NF.rx(), t => { const v = NF.get(t); return v === null ? t : `${t} (${NF.full(v)})`; }); },   // tooltip values
+  // [[shown, full]] of the shortened numbers of el (or, for a large element, of the hovered part tg); skip = texts that already give them
+  rows(el, tg, skip) {
+    if (!el || !el.textContent) return [];
+    const sc = el.textContent.length <= 600 || !tg || !el.contains(tg) ? el : tg, tx = sc.textContent || '';
+    if (tx.length > 3000) return [];
+    const done = new Set(), out = [], sk = (skip || []).filter(Boolean).map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ');
+    (sk.match(NF.rx()) || []).forEach(t => done.add(NF.key(t)));
+    const add = (s, v, k) => { if (done.has(k) || out.length >= 12) return; done.add(k); out.push([s, NF.full(v)]); };
+    [...(sc.matches && sc.matches('[data-nf]') ? [sc] : []), ...(sc.querySelectorAll ? sc.querySelectorAll('[data-nf]') : [])].forEach(x => { const v = parseFloat(x.dataset.nf), s = (x.textContent || '').trim().slice(0, 24); if (isNum(v) && s) add(s, v, 'nf:' + s); });
+    (tx.match(NF.rx()) || []).forEach(t => { const v = NF.get(t); if (v !== null) add(t.trim(), v, NF.key(t)); });
+    return out;
+  },
+  dl: rows => `<dl>${rows.map(([s, v]) => `<dt dir="ltr">${h(s)}</dt><dd dir="ltr">${h(v)}</dd>`).join('')}</dl>`,
+  sect: rows => rows.length ? `<div class="nfs"><i>${h(S.lang === 'ar' ? 'القيمة كاملة' : 'Full value')}</i>${NF.dl(rows)}</div>` : '',
+  // whole text of a number cut by its box (ellipsis / clamp / field too narrow)
+  cut(t) {
+    for (let el = t, i = 0; el && el.nodeType === 1 && i < 3; el = el.parentElement, i++) {
+      if (!(el instanceof HTMLElement)) continue;
+      const fld = /^(INPUT|TEXTAREA)$/.test(el.tagName), cs = getComputedStyle(el);
+      if (!fld && !/hidden|clip/.test(cs.overflowX + cs.overflowY + cs.overflow)) continue;
+      if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) continue;
+      const s = (fld ? el.value : el.innerText || '').trim();
+      if (s && s.length <= 300 && /\d/.test(s) && s !== (el.getAttribute('title') || '').trim()) return s;
+      if (fld) return '';
+    }
+    return '';
+  },
+  box() { let b = document.getElementById('nftip'); if (!b) { b = document.createElement('div'); b.id = 'nftip'; b.setAttribute('role', 'tooltip'); document.body.appendChild(b); } return b; },
+  show(t) {
+    if (!t.isConnected) return;
+    const sc = t.closest('[data-nf]') || t, rows = (sc.textContent || '').length <= 300 ? NF.rows(sc) : [], cut = rows.length ? '' : NF.cut(t);
+    if (!rows.length && !cut) return;
+    const b = NF.box(); b.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+    b.innerHTML = rows.length ? `<i>${h(S.lang === 'ar' ? 'القيمة كاملة' : 'Full value')}</i>${NF.dl(rows)}` : `<div class="nft" dir="auto">${h(cut)}</div>`;
+    b.style.display = 'block'; b.style.left = '0px'; b.style.top = '0px';
+    const r = (rows.length ? sc : t).getBoundingClientRect(), w = b.offsetWidth, hh = b.offsetHeight;
+    let y = r.bottom + 6; if (y + hh > innerHeight - 6) y = Math.max(6, r.top - hh - 6);
+    let x = S.lang === 'ar' ? r.right - w : r.left; x = Math.max(6, Math.min(innerWidth - w - 6, x));
+    b.style.left = x + 'px'; b.style.top = y + 'px'; NF.cur = t;
+  },
+  hide() { clearTimeout(NF.tm); NF.cur = null; const b = document.getElementById('nftip'); if (b) b.style.display = 'none'; },
+  wire() {
+    if (NF.on) return; NF.on = 1;
+    document.addEventListener('mouseover', e => {
+      const t = e.target; if (!t || t.nodeType !== 1 || t === NF.el) return;
+      clearTimeout(NF.tm); NF.el = t; if (NF.cur) NF.hide();
+      if (t.closest('[data-tip],[data-tipk],[data-tipf],[data-tp],.trb,#xtrb,#dtip,#xtip,#nftip')) return;   // those cards list the full values themselves
+      NF.tm = setTimeout(() => { if (NF.el === t) NF.show(t); }, 260);
+    });
+    document.addEventListener('mouseout', e => { if (!e.relatedTarget) { NF.el = null; NF.hide(); } });
+    ['mousedown', 'keydown', 'wheel'].forEach(ev => document.addEventListener(ev, () => { if (NF.cur || NF.el) { NF.el = null; NF.hide(); } }, true));
+    document.addEventListener('scroll', () => { if (NF.cur) NF.hide(); }, true);
+  }
+});
+NF.wire();
 
 /* ===== PAGES ===== */
 const LBL = (en, ar) => S.lang === 'ar' ? ar : en;
@@ -14053,7 +14130,7 @@ RP.P.photos = async (el, pg) => {
 
 /* ===== report pages from the platform database (cut-off = the open one, else the last) ===== */
 const rpK = (k, v, s, cls) => `<div class="up-k ${cls || ''}"><span>${k}</span><b dir="ltr">${v}</b>${s ? `<em>${s}</em>` : ''}</div>`;
-const rpM = x => isNum(x) ? `${fmtN(N(x) / 1e6, 2)} M` : '—';   // SAR millions
+const rpM = x => isNum(x) ? NF.r(`${fmtN(N(x) / 1e6, 2)} M`, N(x)) : '—';   // SAR millions
 const rpHead = (t, sub) => `<div class="up-h"><h2>${t}</h2>${sub ? `<span>${sub}</span>` : ''}</div>`;
 const rpCut = () => activeCutoff() || lastCutoff();
 const RPX = { key: '', rows: null };
@@ -14142,7 +14219,7 @@ RP.P.cost = (el, pg) => {
   el.innerHTML = `<div class="up">${rpHead(LBL('Cost & invoices', 'التكلفة والمستخلصات'), `${LBL('Contract value', 'قيمة العقد')} <b dir="ltr">${rpM(bac)}</b> SAR`)}
     <div class="up-kpis">${rpK(LBL('Net invoiced', 'صافي المستخلصات'), rpM(st.net), `${fmtN(st.n)} ${LBL('invoices', 'مستخلص')}`)}${rpK(LBL('Released', 'المصروف'), rpM(st.rel), st.net ? fmtPct(st.rel / st.net) : '')}${rpK(LBL('Outstanding', 'المتبقي'), rpM(st.out), `${LBL('due in 30 days', 'مستحق خلال 30 يوم')} ${rpM(st.due30)}`)}${rpK(LBL('Overdue', 'متأخر الدفع'), fmtN(st.overdue), '', st.overdue ? 'bad' : 'ok')}${rpK(LBL('Down payment', 'الدفعة المقدمة'), rpM(N(p.contractValue) * N(p.dpPct)), p.dpPct ? fmtPct(p.dpPct, 0) : '')}${rpK(LBL('Retention', 'المحتجزات'), rpM(sum(I, r => f.retention.calc(r))), p.retPct ? fmtPct(p.retPct, 0) : '')}</div>
     <div class="up-b"><div class="up-c" style="flex:0 0 560px"><div class="up-ct">${LBL('Cumulative: earned value vs net invoiced vs released (SAR M)', 'تراكمي: القيمة المكتسبة مقابل صافي المستخلصات مقابل المصروف (مليون ريال)')}</div>${svgCols({ w: 548, h: 400, cats: mk.map(monthLbl), bars: [{ v: inv, c: '#A9B8C4' }, { v: rel, c: '#1E88C7' }], lines: H.length ? [{ v: ev, c: '#0E4A55' }] : [], fmt: v => fmtN(v / 1e6, 0) })}<div class="up-lg"><span><i style="background:#A9B8C4"></i>${LBL('Net invoiced', 'صافي المستخلصات')}</span><span><i style="background:#1E88C7"></i>${LBL('Released', 'المصروف')}</span>${H.length ? `<span><i style="background:#0E4A55"></i>${LBL('Earned value', 'القيمة المكتسبة')}</span>` : ''}</div></div>
-      <div class="up-t"><div class="up-ct">${LBL('Invoices', 'المستخلصات')}</div><div class="up-tw"><table class="t"><thead><tr><th>#</th><th>${LBL('Invoice', 'المستخلص')}</th><th>${LBL('Net', 'الصافي')}</th><th>${LBL('Submitted', 'التقديم')}</th><th>${LBL('Due', 'الاستحقاق')}</th><th>${LBL('Released', 'الصرف')}</th><th>${T('status')}</th></tr></thead><tbody>${[...I].reverse().map(r => `<tr><td>${h(r.no)}</td><td class="small" dir="auto">${h(INV.label(r))}</td><td dir="ltr">${fmtN(f.net.calc(r) / 1e6, 2)} M</td><td dir="ltr">${D.fmt(r.submittal)}</td><td dir="ltr">${D.fmt(f.dueDate.calc(r))}</td><td dir="ltr">${D.fmt(r.releaseDate)}</td><td>${bdg(f.status.calc(r))}</td></tr>`).join('') || `<tr><td colspan="7" class="empty">—</td></tr>`}</tbody></table></div></div></div></div>`;
+      <div class="up-t"><div class="up-ct">${LBL('Invoices', 'المستخلصات')}</div><div class="up-tw"><table class="t"><thead><tr><th>#</th><th>${LBL('Invoice', 'المستخلص')}</th><th>${LBL('Net', 'الصافي')}</th><th>${LBL('Submitted', 'التقديم')}</th><th>${LBL('Due', 'الاستحقاق')}</th><th>${LBL('Released', 'الصرف')}</th><th>${T('status')}</th></tr></thead><tbody>${[...I].reverse().map(r => `<tr><td>${h(r.no)}</td><td class="small" dir="auto">${h(INV.label(r))}</td><td dir="ltr">${rpM(f.net.calc(r))}</td><td dir="ltr">${D.fmt(r.submittal)}</td><td dir="ltr">${D.fmt(f.dueDate.calc(r))}</td><td dir="ltr">${D.fmt(r.releaseDate)}</td><td>${bdg(f.status.calc(r))}</td></tr>`).join('') || `<tr><td colspan="7" class="empty">—</td></tr>`}</tbody></table></div></div></div></div>`;
 };
 
 /* ---------- Documents ---------- */
@@ -16395,7 +16472,7 @@ function rpTipWire() {
   const tp = document.createElement('div'); tp.id = 'xtip'; tp.setAttribute('role', 'tooltip'); document.body.appendChild(tp);
   document.addEventListener('mousemove', e => { const c = e.target && e.target.closest ? e.target.closest('[data-tp]') : null; if (!c) { if (tp.style.display !== 'none') { tp.style.display = 'none'; tp._c = null; } return; }
     if (tp._c !== c) { tp._c = c; const [t0, ...rs] = c.dataset.tp.split('␟'); tp.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
-      tp.innerHTML = `<b dir="auto">${h(t0)}</b>${rs.map(r => { const [k, v] = r.split('␞'); return `<span><em>${h(k)}</em><i dir="ltr">${h(v)}</i></span>`; }).join('')}`; }
+      tp.innerHTML = `<b dir="auto">${h(t0)}</b>${rs.map(r => { const [k, v] = r.split('␞'); return `<span><em>${h(k)}</em><i dir="ltr">${h(NF.inl(v))}</i></span>`; }).join('')}${NF.rows(c, e.target, [c.dataset.tp]).map(([s, v]) => `<span><em dir="ltr">${h(s)}</em><i dir="ltr">${h(v)}</i></span>`).join('')}`; }
     tp.style.display = 'block'; const w = tp.offsetWidth, hh = tp.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 6) x = e.clientX - w - 14; if (y + hh > innerHeight - 6) y = e.clientY - hh - 14; tp.style.left = x + 'px'; tp.style.top = y + 'px'; }, { passive: true });
 }
 
@@ -17223,7 +17300,7 @@ RP.P.rescost = (el, pg) => {
     <div class="xs-r xs-m" style="flex:1.3"><div class="xc xg" data-v="mp" style="flex:1"><div class="xc-t">${LBL('Daily manpower per week – planned vs actual', 'العمالة اليومية أسبوعياً – المخطط مقابل الفعلي')}${lg([[RCOL.p, LBL('Planned', 'المخطط')], [RCOL.act, LBL('Actual direct', 'مباشر فعلي')], [RCOL.pl, LBL('Actual indirect', 'غير مباشر فعلي')]])}</div>${C && C.wks.length ? svgCols({ w: 580, h: 230, cats: idx.map(i => D.dm(C.wks[i])), bars: [{ v: idx.map(i => C.acD[i]), c: RCOL.act }, { v: idx.map(i => C.acI[i]), c: RCOL.pl }], lines: [{ v: idx.map(i => C.plW[i]), c: RCOL.p }], fmt: v => fmtN(v, 0) }) : '<div class="empty">—</div>'}</div>
       <div class="xc xg" data-v="cash" style="flex:1"><div class="xc-t">${LBL('Cumulative: earned value vs invoiced vs released (SAR M)', 'تراكمي: المكتسب مقابل المستخلص مقابل المصروف (مليون)')}${lg([[RCOL.pl, LBL('Invoiced', 'مستخلص')], ['#E8A33D', LBL('Released', 'مصروف')], [RCOL.p, LBL('Earned', 'مكتسب')]])}</div>${svgCols({ w: 580, h: 230, cats: mk.map(monthLbl), bars: [{ v: inv, c: RCOL.pl }, { v: rel, c: '#E8A33D' }], lines: [{ v: ev, c: RCOL.p }], fmt: v => fmtN(v / 1e6, 0) })}</div></div>
     <div class="xs-r xs-m"><div class="xc" data-v="craft" style="flex:1"><div class="xc-t">${LBL('Planned labour by craft (baseline)', 'العمالة المخططة حسب الحرفة (الأساسي)')}</div><div class="rs-cr">${C ? C.crafts.slice(0, 8).map((c, i) => { const tot = sum(Object.values(C.cr[c]), x => x) * 7, td = sum(Object.entries(C.cr[c]).filter(([k]) => k <= C.cd), ([, v]) => v) * 7; return `<div class="rs-k" style="--c:${PAL[i % PAL.length]}"><b dir="auto">${h(c)}</b><span>${LBL('total', 'الإجمالي')} <em dir="ltr">${fmtN(tot)}</em> · ${LBL('to date', 'حتى تاريخه')} <em dir="ltr">${fmtN(td)}</em></span></div>`; }).join('') : ''}</div></div>
-      <div class="xc" data-v="inv" style="flex:1"><div class="xc-t">${LBL('Latest invoices', 'آخر المستخلصات')}</div><div class="xtw"><table class="t"><thead><tr><th>#</th><th>${LBL('Invoice', 'المستخلص')}</th><th>${LBL('Net', 'الصافي')}</th><th>${LBL('Submitted', 'التقديم')}</th><th>${T('status')}</th></tr></thead><tbody>${[...I].reverse().slice(0, 5).map(r => `<tr><td>${h(r.no)}</td><td class="small" dir="auto">${h(INV.label(r))}</td><td dir="ltr">${fmtN(f.net.calc(r) / 1e6, 2)} M</td><td dir="ltr">${D.fmt(r.submittal)}</td><td>${bdg(f.status.calc(r))}</td></tr>`).join('') || `<tr><td colspan="5" class="empty">—</td></tr>`}</tbody></table></div></div></div></div>`;
+      <div class="xc" data-v="inv" style="flex:1"><div class="xc-t">${LBL('Latest invoices', 'آخر المستخلصات')}</div><div class="xtw"><table class="t"><thead><tr><th>#</th><th>${LBL('Invoice', 'المستخلص')}</th><th>${LBL('Net', 'الصافي')}</th><th>${LBL('Submitted', 'التقديم')}</th><th>${T('status')}</th></tr></thead><tbody>${[...I].reverse().slice(0, 5).map(r => `<tr><td>${h(r.no)}</td><td class="small" dir="auto">${h(INV.label(r))}</td><td dir="ltr">${rpM(f.net.calc(r))}</td><td dir="ltr">${D.fmt(r.submittal)}</td><td>${bdg(f.status.calc(r))}</td></tr>`).join('') || `<tr><td colspan="5" class="empty">—</td></tr>`}</tbody></table></div></div></div></div>`;
 };
 
 /* ---------- 10 · Quality & Safety ---------- */
@@ -18099,8 +18176,8 @@ function _svgBars({ w, h: hh, cats, bars = [], lines = [], stack = false, fmt = 
   return `<svg viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}" role="img"><line x1="${L}" x2="${w - R}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="#B4C0CA"/>${grid}${vl}${hit}${bs}${tl}${ls}${xl}</svg>`;
 }
 const svgBars = o => { if (RCH.size > 600) RCH.clear(); const id = 'c' + (++rchN); RCH.set(id, [_svgBars, o]); return _svgBars(o).replace('<svg ', `<svg data-ch="${id}" `); };
-const rpK0 = x => x >= 1e4 ? `${Math.round(x / 1e3)}k` : x >= 1e3 ? `${(x / 1e3).toFixed(1)}k` : fmtN(x, x && x < 10 ? 1 : 0);
-const rpMx = x => Math.abs(x) >= 1e7 ? `${fmtN(x / 1e6, 0)}M` : Math.abs(x) >= 1e5 ? `${fmtN(x / 1e6, 1)}M` : Math.abs(x) >= 1e3 ? `${fmtN(x / 1e3, 0)}k` : fmtN(x);
+const rpK0 = x => NF.r(rpK0_(x), x), rpK0_ = x => x >= 1e4 ? `${Math.round(x / 1e3)}k` : x >= 1e3 ? `${(x / 1e3).toFixed(1)}k` : fmtN(x, x && x < 10 ? 1 : 0);
+const rpMx = x => NF.r(rpMx_(x), x), rpMx_ = x => Math.abs(x) >= 1e7 ? `${fmtN(x / 1e6, 0)}M` : Math.abs(x) >= 1e5 ? `${fmtN(x / 1e6, 1)}M` : Math.abs(x) >= 1e3 ? `${fmtN(x / 1e3, 0)}k` : fmtN(x);
 
 /* ======================= 08 · RESOURCES – manpower and equipment recorded on the platform ======================= */
 const RMR_C = { d: RCOL.act, i: '#A9B8C4', pl: RCOL.plab, ew: RCOL.p, ei: RCOL.acc };   // direct violet, indirect grey, planned labour blue, equipment working petrol, idle amber
@@ -18174,9 +18251,9 @@ RP.P.manres = (el, pg) => {
       ${xk('k6', LBL('Equipment / day', 'المعدات / يوم'), fmtN(aE, 0), `${LBL('idle', 'متوقفة')} ${fmtPct(idleP, 0)}${X.lastE ? ` · ${LBL('last day', 'آخر يوم')} ${fmtN(X.lastE.E)}` : ''}`, idleP > 0.15 ? 'warn' : '')}
       ${xk('k7', LBL('Days recorded', 'الأيام المسجلة'), `${fmtN(X.nL)} / ${fmtN(X.nDays)}`, `${fmtN(Math.max(0, X.nDays - X.nL))} ${LBL('days without labour', 'يوم بدون عمالة')}`, X.nDays - X.nL > Math.ceil(X.nDays / 7) + 1 ? 'warn' : 'ok')}</div>
     <div class="xs-r xs-m" style="flex:1.12"><div class="xc xg" data-v="mp" style="flex:1.62"><div class="xc-t">${LBL('Manpower on site – average per day', 'العمالة في الموقع – المتوسط اليومي')}${lg([[RMR_C.d, LBL('Direct', 'مباشرة')], [RMR_C.i, LBL('Indirect', 'غير مباشرة')], [RMR_C.pl, LBL('Planned direct (baseline)', 'المباشرة المخططة (الأساسي)')]])}${prt ? '' : gBtn}</div>
-        ${svgBars({ w: 760, h: 214, cats: SR.map(o => o.lb), stack: true, bars: [{ v: SR.map(o => o.aD), c: RMR_C.d }, { v: SR.map(o => o.aI), c: RMR_C.i }], lines: X.C ? [{ v: SR.map(o => o.aP), c: RMR_C.pl, dash: '5 3', wd: 2 }] : [], tips: tipL, tot: x => rpK0(x), fmt: rpK0, gw0: g === 'D' ? 18 : 26 })}</div>
+        ${svgBars({ w: 760, h: 214, cats: SR.map(o => o.lb), stack: true, bars: [{ v: SR.map(o => o.aD), c: RMR_C.d }, { v: SR.map(o => o.aI), c: RMR_C.i }], lines: X.C ? [{ v: SR.map(o => o.aP), c: RMR_C.pl, dash: '5 3', wd: 2 }] : [], tips: tipL, tot: x => rpK0(x), fmt: rpK0_, gw0: g === 'D' ? 18 : 26 })}</div>
       <div class="xc xg" data-v="eq" style="flex:1"><div class="xc-t">${LBL('Equipment on site – per day', 'المعدات في الموقع – يومياً')}${lg([[RMR_C.ew, LBL('Working', 'عاملة')], [RMR_C.ei, LBL('Idle', 'متوقفة')]])}</div>
-        ${X.nE ? svgBars({ w: 460, h: 214, cats: SR.map(o => o.lb), stack: true, bars: [{ v: SR.map(o => o.aE), c: RMR_C.ew }, { v: SR.map(o => o.aEI), c: RMR_C.ei }], tips: tipE, tot: x => rpK0(x), fmt: rpK0, gw0: g === 'D' ? 16 : 22 }) : `<div class="empty">${LBL('No equipment recorded in this period.', 'لا توجد معدات مسجلة في هذه الفترة.')}</div>`}</div></div>
+        ${X.nE ? svgBars({ w: 460, h: 214, cats: SR.map(o => o.lb), stack: true, bars: [{ v: SR.map(o => o.aE), c: RMR_C.ew }, { v: SR.map(o => o.aEI), c: RMR_C.ei }], tips: tipE, tot: x => rpK0(x), fmt: rpK0_, gw0: g === 'D' ? 16 : 22 }) : `<div class="empty">${LBL('No equipment recorded in this period.', 'لا توجد معدات مسجلة في هذه الفترة.')}</div>`}</div></div>
     <div class="xs-r xs-m"><div class="xc mr-rk" data-v="trd"><div class="xc-t">${LBL('Direct labour by trade', 'العمالة المباشرة حسب الحرفة')}<span class="xsub">${detN}</span></div>${rpMRrank(X.byD, X, 'D', rkN)}</div>
       <div class="xc mr-rk" data-v="ind"><div class="xc-t">${LBL('Indirect staff by position', 'الجهاز الفني والإداري حسب الوظيفة')}<span class="xsub">${LBL('average per day', 'المتوسط اليومي')}</span></div>${rpMRrank(X.byI, X, 'I', rkN)}</div>
       <div class="xc mr-rk" data-v="eqt"><div class="xc-t">${LBL('Equipment by type', 'المعدات حسب النوع')}${lg([[RMR_C.ew, LBL('Working', 'عاملة')], [RMR_C.ei, LBL('Idle', 'متوقفة')]])}</div>${rpMRrank(X.byE, X, 'E', rkN)}</div></div></div>`;
@@ -18258,12 +18335,12 @@ function rpFNcycle(X, rows) {
     add(c, RFN_C.cons, x.cons ? '' : 'op'); add(ow, RFN_C.own, x.own ? '' : 'op'); if (x.own) add(Math.max(0, x.dT - c - ow), RFN_C.wait, x.open ? 'op' : '');
     const lt = x.late > 0 && x.dA != null ? `<i class="lt${x.open ? ' op' : ''}" style="left:${P(x.dA).toFixed(2)}%;width:${(P(x.dT) - P(x.dA)).toFixed(2)}%;background:${RFN_C.late}"></i>` : '';
     return `${out.join('')}${lt}${x.dA != null ? `<b class="due" style="left:${P(x.dA).toFixed(2)}%"></b>` : ''}${x.open ? `<em class="now" style="left:${P(x.dT).toFixed(2)}%"></em>` : ''}`; };
-  const tip = x => rpTip(`#${x.no} · ${x.nm}`, [[LBL('Gross / net', 'الإجمالي / الصافي'), `${fmtN(x.gross / 1e6, 2)} M / ${fmtN(x.net / 1e6, 2)} M`], [LBL('Submitted', 'التقديم'), df(x.sub) || '—'], [LBL('Consultant approval', 'اعتماد الاستشاري'), x.cons ? `${df(x.cons)} · ${dd(x.dC)} ${dU}` : '—'], [LBL('Owner approval', 'اعتماد المالك'), x.own ? `${df(x.own)} · ${dd(x.dO)} ${dU}` : '—'], [LBL('Tax invoice', 'الفاتورة الضريبية'), df(x.tax) || (x.needTax ? LBL('awaited', 'بانتظارها') : '—')], [LBL('Payment due', 'استحقاق الصرف'), df(x.due) || '—'], [LBL('Paid', 'الصرف'), x.rel ? df(x.rel) : LBL('not yet', 'لم يُصرف')], [LBL('Submission → payment', 'من التقديم إلى الصرف'), x.dT != null ? `${dd(x.dT)} ${dU}${x.open ? ' …' : ''}` : ''], [LBL('Delay after the due date', 'التأخير بعد الاستحقاق'), `${fmtN(x.lateC)} ${LBL('d', 'ي')} · ${fmtN(x.lateW)} ${LBL('working d', 'يوم عمل')}`]]);
+  const tip = x => rpTip(`#${x.no} · ${x.nm}`, [[LBL('Gross / net', 'الإجمالي / الصافي'), `${rpM(x.gross)} / ${rpM(x.net)}`], [LBL('Submitted', 'التقديم'), df(x.sub) || '—'], [LBL('Consultant approval', 'اعتماد الاستشاري'), x.cons ? `${df(x.cons)} · ${dd(x.dC)} ${dU}` : '—'], [LBL('Owner approval', 'اعتماد المالك'), x.own ? `${df(x.own)} · ${dd(x.dO)} ${dU}` : '—'], [LBL('Tax invoice', 'الفاتورة الضريبية'), df(x.tax) || (x.needTax ? LBL('awaited', 'بانتظارها') : '—')], [LBL('Payment due', 'استحقاق الصرف'), df(x.due) || '—'], [LBL('Paid', 'الصرف'), x.rel ? df(x.rel) : LBL('not yet', 'لم يُصرف')], [LBL('Submission → payment', 'من التقديم إلى الصرف'), x.dT != null ? `${dd(x.dT)} ${dU}${x.open ? ' …' : ''}` : ''], [LBL('Delay after the due date', 'التأخير بعد الاستحقاق'), `${fmtN(x.lateC)} ${LBL('d', 'ي')} · ${fmtN(x.lateW)} ${LBL('working d', 'يوم عمل')}`]]);
   const head = `<div class="fc-h">${tk.filter((v, i) => i % (tk.length > 7 ? 2 : 1) === 0).map(v => `<em style="left:${P(v).toFixed(2)}%">${v}</em>`).join('')}</div>`, ar = S.lang === 'ar';
   const th = (t, tt) => `<th${tt ? ` title="${h(tt)}"` : ''}>${t}</th>`;
   return `<table class="t fcy"><colgroup><col style="width:24px"><col><col style="width:44px"><col style="width:${ar ? 58 : 56}px"><col style="width:${ar ? 58 : 56}px"><col style="width:${ar ? 50 : 46}px"><col style="width:${ar ? 44 : 42}px"><col style="width:${ar ? 58 : 56}px"><col style="width:${ar ? 58 : 56}px"><col style="width:${ar ? 44 : 46}px"><col style="width:${ar ? 46 : 42}px"><col style="width:${ar ? 50 : 46}px"><col style="width:100px"><col style="width:27%"></colgroup>
     <thead><tr>${th('#')}${th(LBL('Invoice', 'المستخلص'))}${th(LBL('Gross M', 'الإجمالي م'))}${th(LBL('Submitted', 'التقديم'))}${th(LBL('Tax invoice', 'الفاتورة الضريبية'), LBL('Tax invoice date', 'تاريخ الفاتورة الضريبية'))}${th(`${LBL('Cons.', 'الاستشاري')} (${dU})`, LBL('Submission → consultant approval', 'من التقديم إلى اعتماد الاستشاري'))}${th(`${LBL('Owner', 'المالك')} (${dU})`, LBL('Consultant approval → owner approval', 'من اعتماد الاستشاري إلى اعتماد المالك'))}${th(LBL('Payment due', 'استحقاق الصرف'), LBL('Due date = basis date + payment days', 'تاريخ الاستحقاق = تاريخ الأساس + مدة الدفع'))}${th(LBL('Paid on', 'تاريخ الصرف'), LBL('Actual payment date', 'تاريخ الصرف الفعلي'))}${th(`${LBL('Payment', 'الصرف')} (${dU})`, LBL('Owner approval → payment (or to the report date while unpaid)', 'من اعتماد المالك إلى الصرف (أو تاريخ التقرير إن لم يُصرف)'))}${th(`${LBL('Delay', 'التأخير')} (${LBL('d', 'ي')})`, LBL('Payment delay after the due date – calendar days', 'تأخير الصرف بعد الاستحقاق – أيام تقويمية'))}${th(`${LBL('Delay', 'التأخير')} (${LBL('wd', 'ي.ع')})`, LBL('Payment delay after the due date – working days (days off excluded)', 'تأخير الصرف بعد الاستحقاق – أيام عمل (بدون الإجازات)'))}${th(T('status'))}<th class="fc-th">${head}</th></tr></thead>
-    <tbody>${rows.map(x => `<tr data-tp="${tip(x)}" class="${x.lateC > 0 ? 'lt' : ''}"><td dir="ltr">${h(x.no)}</td><td class="fc-n" dir="auto">${h(x.nm)}</td><td dir="ltr" class="nm">${fmtN(x.gross / 1e6, 2)}</td><td dir="ltr" class="dt">${df(x.sub) || '—'}</td><td dir="ltr" class="dt ${x.needTax ? 'opn' : ''}">${df(x.tax) || (x.needTax ? LBL('awaited', 'بانتظارها') : '—')}</td><td dir="ltr" class="nm">${dd(x.dC)}</td><td dir="ltr" class="nm">${dd(x.dO)}</td><td dir="ltr" class="dt">${df(x.due) || '—'}</td><td dir="ltr" class="dt ${x.open ? 'opn' : ''}">${x.rel ? df(x.rel) : x.sub ? LBL('not paid', 'لم يُصرف') : ''}</td><td dir="ltr" class="nm ${x.open && x.own ? 'opn' : ''}">${x.own ? dd(x.dP) : ''}</td><td dir="ltr" class="nm ${x.lateC > 0 ? 'neg' : ''}">${x.sub ? fmtN(x.lateC) : ''}</td><td dir="ltr" class="nm ${x.lateW > 0 ? 'neg' : ''}">${x.sub ? fmtN(x.lateW) : ''}</td><td>${bdg(x.st)}</td><td class="fc-g"><div>${grid}${seg(x)}</div></td></tr>`).join('') || `<tr><td colspan="14" class="empty">${LBL('No invoice for this choice.', 'لا توجد مستخلصات لهذا الاختيار.')}</td></tr>`}</tbody>
+    <tbody>${rows.map(x => `<tr data-tp="${tip(x)}" class="${x.lateC > 0 ? 'lt' : ''}"><td dir="ltr">${h(x.no)}</td><td class="fc-n" dir="auto">${h(x.nm)}</td><td dir="ltr" class="nm" data-nf="${N(x.gross)}">${fmtN(x.gross / 1e6, 2)}</td><td dir="ltr" class="dt">${df(x.sub) || '—'}</td><td dir="ltr" class="dt ${x.needTax ? 'opn' : ''}">${df(x.tax) || (x.needTax ? LBL('awaited', 'بانتظارها') : '—')}</td><td dir="ltr" class="nm">${dd(x.dC)}</td><td dir="ltr" class="nm">${dd(x.dO)}</td><td dir="ltr" class="dt">${df(x.due) || '—'}</td><td dir="ltr" class="dt ${x.open ? 'opn' : ''}">${x.rel ? df(x.rel) : x.sub ? LBL('not paid', 'لم يُصرف') : ''}</td><td dir="ltr" class="nm ${x.open && x.own ? 'opn' : ''}">${x.own ? dd(x.dP) : ''}</td><td dir="ltr" class="nm ${x.lateC > 0 ? 'neg' : ''}">${x.sub ? fmtN(x.lateC) : ''}</td><td dir="ltr" class="nm ${x.lateW > 0 ? 'neg' : ''}">${x.sub ? fmtN(x.lateW) : ''}</td><td>${bdg(x.st)}</td><td class="fc-g"><div>${grid}${seg(x)}</div></td></tr>`).join('') || `<tr><td colspan="14" class="empty">${LBL('No invoice for this choice.', 'لا توجد مستخلصات لهذا الاختيار.')}</td></tr>`}</tbody>
     <tfoot><tr class="fc-av"><td></td><td>${X.filt ? LBL('Average – invoices shown', 'المتوسط – المستخلصات المعروضة') : LBL('Average – submitted invoices', 'المتوسط – المستخلصات المقدمة')}</td><td></td><td></td><td></td><td dir="ltr" class="nm">${A.cons != null ? fmtN(A.cons, 1) : '—'}</td><td dir="ltr" class="nm">${A.own != null ? fmtN(A.own, 1) : '—'}</td><td></td><td></td><td dir="ltr" class="nm">${A.pay != null ? fmtN(A.pay, 1) : '—'}</td><td dir="ltr" class="nm ${A.sC ? 'neg' : ''}" title="${LBL('Total payment delay – calendar days', 'إجمالي تأخير الصرف – أيام تقويمية')}">Σ ${fmtN(A.sC)}</td><td dir="ltr" class="nm ${A.sW ? 'neg' : ''}" title="${LBL('Total payment delay – working days', 'إجمالي تأخير الصرف – أيام عمل')}">Σ ${fmtN(A.sW)}</td><td colspan="2" class="fc-avs">${LBL('Paid on time', 'صُرف في موعده')} <b dir="ltr" class="${A.onTime < A.nPaid ? 'neg' : ''}">${fmtN(A.onTime)} / ${fmtN(A.nPaid)}</b> · ${LBL('late', 'متأخر')} <b dir="ltr" class="${A.nLate ? 'neg' : ''}">${fmtN(A.nLate)}</b> · ${LBL('submission → payment', 'من التقديم للصرف')} <b dir="ltr">${A.cyc != null ? fmtN(A.cyc, 1) : '—'} ${dU}</b></td></tr></tfoot></table>`;
 }
 RP.P.finance = (el, pg) => {
@@ -18286,7 +18363,7 @@ RP.P.finance = (el, pg) => {
   const pBtn = `<button class="xper" data-fnp title="${LBL('Monthly ↔ quarterly', 'شهري ↔ ربع سنوي')}">${ic('sync')}${st.per === 'Q' ? LBL('Quarterly', 'ربع سنوي') : LBL('Monthly', 'شهري')}</button>`;
   const lb = (i, v) => CS.length <= 8 || i === CS.length - 1 ? rpMx(v) : '';
   const evL = CS.map((c, i) => c.est || i === iE ? c.ev : null), evA = CS.map(c => c.est ? null : c.ev);
-  const chart = svgBars({ w: 470, h: 214, cats: CS.map(c => c.lb), bars: [{ v: CS.map(c => c.inv), c: RFN_C.inv, lbl: lb }, { v: CS.map(c => c.paid), c: RFN_C.paid, lbl: lb }], lines: [...(CS.some(c => c.pv != null) ? [{ v: CS.map(c => c.pv), c: RFN_C.pv, dash: '5 3', wd: 2 }] : []), ...(hasEst ? [{ v: evL, c: RFN_C.ev, dash: '3 3', wd: 2.2 }] : []), { v: evA, c: RFN_C.ev, wd: 2.6, end: v => rpMx(v) }], tips, fmt: rpMx, gw0: 26 });
+  const chart = svgBars({ w: 470, h: 214, cats: CS.map(c => c.lb), bars: [{ v: CS.map(c => c.inv), c: RFN_C.inv, lbl: lb }, { v: CS.map(c => c.paid), c: RFN_C.paid, lbl: lb }], lines: [...(CS.some(c => c.pv != null) ? [{ v: CS.map(c => c.pv), c: RFN_C.pv, dash: '5 3', wd: 2 }] : []), ...(hasEst ? [{ v: evL, c: RFN_C.ev, dash: '3 3', wd: 2.2 }] : []), { v: evA, c: RFN_C.ev, wd: 2.6, end: v => rpMx(v) }], tips, fmt: rpMx_, gw0: 26 });
   const wp = X.filt ? `<span class="xsub fn-wp">${LBL('whole project', 'المشروع كاملاً')}</span>` : '';
   el.innerHTML = `<div class="xs xfn">
     <div class="xs-r xs-k fn-k">${k}</div>
@@ -19079,7 +19156,7 @@ PF.R.finance = (el, pg) => {
     xk('pf7', LBL('Under approval', 'تحت الاعتماد'), rpM(s(o => o.pend)), `${fmtN(s(o => o.nPend))} ${LBL('invoices', 'مستخلص')}`, s(o => o.nPend) ? 'warn' : ''), xk('pf8', LBL('Payment delay', 'تأخير الصرف'), `${fmtN(s(o => o.dCal))} ${LBL('d', 'يوم')}`, `${fmtN(s(o => o.dWork))} ${LBL('working', 'عمل')} · ${fmtN(s(o => o.nLate))} ${LBL('late', 'متأخر')}`, s(o => o.nLate) ? 'bad' : 'ok')].join('');
   const cats = R.map(PF.nm), fv = f => R.map(r => r.m.fin ? N(f(r.m.fin)) : 0), tips = R.map(x => { const o = x.m.fin || {}; return rpTip(`${x.p.number} · ${projTitle(x.p)}`, [[LBL('Contract', 'العقد'), rpM(o.bac)], [LBL('Earned value', 'القيمة المكتسبة'), o.ev == null ? '—' : rpM(o.ev)], [LBL('Invoiced', 'المستخلص'), rpM(o.inv)], [LBL('Received (net)', 'المحصّل (صافي)'), rpM(o.rec)], [LBL('Receivable', 'مستحق التحصيل'), rpM(o.recv)]]); });
   const ch = PF.chart('pf-c1', LBL('Earned, invoiced and received by project', 'المكتسب والمستخلص والمحصّل حسب المشروع'), LBL('SAR', 'ريال'), lg([[RFN_C.ev, LBL('Earned', 'المكتسب')], [RFN_C.inv, LBL('Invoiced', 'المستخلص')], [RFN_C.paid, LBL('Received', 'المحصّل')]]),
-    svgBars({ w: 600, h: 220, cats, bars: [{ v: fv(o => o.ev), c: RFN_C.ev, lbl: (i, v) => rpMx(v) }, { v: fv(o => o.inv), c: RFN_C.inv, lbl: (i, v) => rpMx(v) }, { v: fv(o => o.rec), c: RFN_C.paid, lbl: (i, v) => rpMx(v) }], fmt: rpMx, tips, gw0: 66 }), 1.2);
+    svgBars({ w: 600, h: 220, cats, bars: [{ v: fv(o => o.ev), c: RFN_C.ev, lbl: (i, v) => rpMx(v) }, { v: fv(o => o.inv), c: RFN_C.inv, lbl: (i, v) => rpMx(v) }, { v: fv(o => o.rec), c: RFN_C.paid, lbl: (i, v) => rpMx(v) }], fmt: rpMx_, tips, gw0: 66 }), 1.2);
   const share = PF.chart('pf-c2', LBL('Share of the contract value', 'حصة قيمة العقود'), '', '', `<div class="pf-sh">${R.map(x => { const b = x.m.fin ? x.m.fin.bac : 0; return `<div class="pf-shr">${PF.pj(x)}<div class="pf-shb"><i style="width:${bac ? (b / bac * 100).toFixed(1) : 0}%;background:${PF.color(x.id)}"></i></div><b dir="ltr">${bac ? fmtPct(b / bac, 0) : '—'}</b><em dir="ltr">${rpM(b)}</em></div>`; }).join('')}</div>`, .8);
   const t = PF.tbl('pf-tbl', LBL('Financial status by project', 'الموقف المالي حسب المشروع'), LBL('as the Invoices page of each project', 'كما في صفحة المستخلصات لكل مشروع'), [[LBL('Project', 'المشروع')], [LBL('Contract', 'العقد'), 'n'], [LBL('Earned', 'المكتسب'), 'n'], [LBL('Invoiced', 'المستخلص'), 'n'], [LBL('Not invoiced', 'لم يُستخلص'), 'n'], [LBL('Received', 'المحصّل'), 'n'], [LBL('Receivable', 'مستحق'), 'n'], [LBL('Overdue', 'متأخر'), 'n'], [LBL('Under approval', 'تحت الاعتماد'), 'n'], [LBL('Delay (d)', 'التأخير (يوم)'), 'n']],
     R.map(x => { const o = x.m.fin || {}; return `<tr><td>${PF.pj(x)}</td><td class="n">${rpM(o.bac)}</td><td class="n">${o.ev == null ? '—' : rpM(o.ev)}</td><td class="n">${rpM(o.inv)}</td><td class="n">${o.ev == null ? '—' : rpM(Math.max(0, o.ev - o.inv))}</td><td class="n">${rpM(o.rec)}</td><td class="n">${rpM(o.recv)}</td><td class="n ${o.nOver ? 'neg' : ''}">${o.nOver ? rpM(o.over) : '—'}</td><td class="n">${rpM(o.pend)}</td><td class="n ${o.nLate ? 'neg' : ''}">${fmtN(o.dCal)}</td></tr>`; }),
@@ -19110,7 +19187,7 @@ PF.R.qhse = (el, pg) => {
     xk('pf5', LBL('Incidents', 'الحوادث'), fmtN(s(x => x.inc)), '', s(x => x.inc) ? 'warn' : 'ok'), xk('pf6', LBL('Open observations', 'ملاحظات مفتوحة'), fmtN(s(x => x.openObs)), '', s(x => x.openObs) > 0 ? 'warn' : 'ok'), xk('pf7', LBL('Permits to work', 'تصاريح العمل'), fmtN(s(x => x.permits)))].join('');
   const cats = R.map(PF.nm), hv = f => R.map(r => r.m.hs ? N(f(r.m.hs)) : 0);
   const ch = PF.chart('pf-c1', LBL('Man-hours and safe man-hours by project', 'ساعات العمل والساعات الآمنة حسب المشروع'), '', lg([[RCOL.p, LBL('Man-hours', 'ساعات العمل')], [RCOL.ok, LBL('Safe man-hours', 'ساعات آمنة')]]),
-    svgBars({ w: 600, h: 220, cats, bars: [{ v: hv(x => x.mh), c: RCOL.p, lbl: (i, v) => rpK0(v) }, { v: hv(x => x.ltiFree), c: RCOL.ok, lbl: (i, v) => rpK0(v) }], fmt: rpK0, gw0: 60 }), 1.1);
+    svgBars({ w: 600, h: 220, cats, bars: [{ v: hv(x => x.mh), c: RCOL.p, lbl: (i, v) => rpK0(v) }, { v: hv(x => x.ltiFree), c: RCOL.ok, lbl: (i, v) => rpK0(v) }], fmt: rpK0_, gw0: 60 }), 1.1);
   const ch2 = PF.chart('pf-c2', LBL('Incidents and open observations', 'الحوادث والملاحظات المفتوحة'), '', lg([[RCOL.bad, LBL('Incidents', 'الحوادث')], [RCOL.acc, LBL('Open observations', 'ملاحظات مفتوحة')]]),
     svgBars({ w: 420, h: 220, cats, bars: [{ v: hv(x => x.inc), c: RCOL.bad, lbl: (i, v) => fmtN(v) }, { v: hv(x => Math.max(0, x.openObs)), c: RCOL.acc, lbl: (i, v) => fmtN(v) }], gw0: 50 }), .9);
   const t = PF.tbl('pf-tbl', LBL('Safety by project', 'السلامة حسب المشروع'), '', [[LBL('Project', 'المشروع')], [LBL('Last day', 'آخر يوم'), 'n'], [LBL('Man-hours', 'ساعات العمل'), 'n'], [LBL('Safe man-hours', 'ساعات آمنة'), 'n'], [LBL('Fatal + LTI', 'وفيات + LTI'), 'n'], ['LTIFR', 'n'], [LBL('Incidents', 'الحوادث'), 'n'], [LBL('Open obs.', 'ملاحظات مفتوحة'), 'n'], [LBL('Permits', 'التصاريح'), 'n']],

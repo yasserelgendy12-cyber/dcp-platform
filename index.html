@@ -3257,6 +3257,58 @@ table.t.si-ft td{padding:6px 8px}
 .si-ft col.w-ap{width:200px}
 .si-ft .apl.mini{max-width:none}
 .si-ft .apl-c{white-space:normal;line-height:1.3}
+/* decision 181: contracts tab – build path, approved / drafts branches, clauses of one contract */
+.scp-nav .scp-ng{font:700 10.5px var(--font);color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;padding:8px 10px 2px}
+[dir=rtl] .scp-nav .scp-ng{letter-spacing:0}
+.scp-nav button.v-new{color:#0E7C66}.scp-nav button.v-new.on{background:#0E7C66;color:#fff}
+.scp-nav button.on{background:#EAF6F2;color:#0E7C66}
+.scp-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.scp-cur{display:flex;align-items:center;gap:8px}.scp-cur>span{font:600 12px var(--font);color:var(--ink3)}.scp-cur select{min-width:280px;max-width:420px}
+.scp-pr{margin-inline-start:auto;font-size:12px;color:var(--ink3)}.scp-pr b{color:#0E7C66;font-size:14px}
+.scp-fl{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:2px 2px 8px}
+.scp-ar{display:flex;align-items:center;padding:0 3px;color:#9FB3CC;font-size:18px;font-weight:700;flex:none}
+.scp-s{flex:1 1 0;min-width:112px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;font-family:inherit;text-align:center;transition:border-color .15s,box-shadow .15s}
+.scp-s i{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;background:#E6EBF2;color:var(--ink2,#3A4A5E);font:700 12.5px var(--font);font-style:normal}
+.scp-s b{font:600 12px var(--font);color:var(--navy);line-height:1.3}.scp-s span{font-size:10.5px;color:var(--ink3);min-height:13px}
+.scp-s:hover{border-color:#0E7C66}
+.scp-s.done{background:#F2FAF7;border-color:#CBE7DE}.scp-s.done i{background:#0E7C66;color:#fff}.scp-s.done span{color:#0E7C66}
+.scp-s.nx i{background:#FFF1D6;color:#9A5B00;box-shadow:0 0 0 2px #F5B342}.scp-s.nx span{color:#9A5B00;font-weight:600}
+.scp-s.on{border-color:#0E7C66;box-shadow:0 0 0 2px #0E7C66,0 6px 16px rgba(14,124,102,.16)}
+.scp-p{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.scp-ph{display:flex;align-items:center;gap:10px;margin-bottom:10px}.scp-ph>i{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--navy);color:#fff;font:700 13px var(--font);font-style:normal}.scp-ph>i.done{background:#0E7C66}.scp-ph>b{font-size:15px;color:var(--navy)}
+.scp-pb{display:grid;grid-template-columns:minmax(230px,320px) minmax(0,1fr);gap:14px;align-items:start}
+.scp-pb.wd{grid-template-columns:minmax(230px,300px) minmax(0,1fr)}.scp-pb.wd .scp-w{grid-column:1/-1}
+.scp-how{background:#F4FAF8;border:1px solid #D7ECE5;border-radius:10px;padding:10px 12px}.scp-how h5{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12.5px;color:#0E7C66}.scp-how h5 svg{width:15px;height:15px}
+.scp-how ol{margin:0;padding-inline-start:18px;font-size:12px;line-height:1.6;color:var(--ink2,#3A4A5E)}.scp-how li+li{margin-top:3px}
+.scp-a{display:flex;flex-direction:column;gap:10px;min-width:0}.scp-a .notice{margin:0}.scp-a label.f{max-width:520px}
+.scp-ab{display:flex;flex-wrap:wrap;gap:6px}
+.scp-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:5px 14px;margin:0;font-size:12.5px}.scp-kv dt{color:var(--ink3);font-weight:600}.scp-kv dd{margin:0;color:var(--navy)}
+.scp-tx{display:block;white-space:pre-wrap;max-height:84px;overflow:auto;line-height:1.5}
+.scp-cl{margin:0;padding-inline-start:20px;columns:2;column-gap:24px;font-size:11.5px;color:var(--ink2,#3A4A5E);line-height:1.6}
+.scp-if{width:100%;height:calc(100vh - 360px);min-height:420px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.scp-nv{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.scp-lt .si-tb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.scp-lt .search{flex:1;min-width:220px}
+.scp-ft{table-layout:fixed;width:100%}.scp-ft th{white-space:normal;line-height:1.25;vertical-align:middle}.scp-ft td{vertical-align:middle;overflow:hidden;text-overflow:ellipsis}
+.scp-ft col.w-no{width:118px}.scp-ft col.w-ct{width:170px}.scp-ft col.w-v{width:130px}.scp-ft col.w-d{width:110px}.scp-ft col.w-i{width:82px}.scp-ft col.w-pd{width:100px}.scp-ft col.w-ac{width:170px}.scp-ft col.w-ac2{width:184px}.scp-ft col.w-pg{width:150px}.scp-ft col.w-ap{width:180px}
+.scp-ft th.c,.scp-ft td.c{text-align:center}.scp-ft th.n{text-align:end}.scp-ft td:nth-child(2){white-space:normal;line-height:1.35}
+.scp-ft .wt{color:#B7700F;display:flex;align-items:center;gap:4px}.scp-ft .wt svg{width:12px;height:12px}.scp-ft td a{display:inline-flex;align-items:center;gap:3px}
+.scp-ft .apl.mini{max-width:none}.scp-ft .apl-c{white-space:normal;line-height:1.3}
+.scp-pg{display:flex;align-items:center;gap:6px}.scp-pg b{font-size:11.5px;color:var(--navy)}
+.scp-bar{flex:1;height:7px;border-radius:4px;background:#E6EBF2;overflow:hidden}.scp-bar i{display:block;height:100%;background:#0E7C66;border-radius:4px}
+.se-s.hl{border-color:#0E7C66;box-shadow:0 0 0 2px rgba(14,124,102,.35)}
+.scp-c5{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.scl-hd{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.scl-fk{display:flex;flex-wrap:wrap;gap:4px}
+.scl-k{border:1px solid #CBE7DE;background:#F2FAF7;color:#0E7C66;border-radius:6px;padding:2px 7px;font:600 11px ui-monospace,Consolas,monospace;cursor:pointer;direction:ltr}.scl-k:hover{background:#0E7C66;color:#fff}
+.scl-l{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.scl{border:1px solid var(--line);border-radius:10px;background:#fff;padding:6px 10px}.scl.ed{border-inline-start:3px solid #F5B342}.scl.new{border-inline-start:3px solid #2F7FD8}.scl.on{box-shadow:0 0 0 2px rgba(14,124,102,.3);border-color:#0E7C66}
+.scl-h{display:flex;align-items:center;gap:8px}.scl-h>b{display:inline-flex;min-width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:var(--navy);color:#fff;font-size:11px}.scl-h>span:not(.sp):not(.bdg){font-weight:600;color:var(--navy);font-size:13px}
+.scl-h .btn{padding:3px 6px}.scl p{margin:4px 0 2px;font-size:12px;line-height:1.55;color:var(--ink2,#3A4A5E);text-align:justify}
+.scl-e{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.scl-e textarea{resize:vertical;line-height:1.5}
+@media (max-width:1100px){.scp-pb,.scp-pb.wd{grid-template-columns:1fr}.scp-cl{columns:1}}
+.scp-s{min-width:0;padding:9px 4px 7px}.scp-s b{font-size:11.5px}.scp-ar{padding:0 1px;font-size:15px}
+.scp-fl{overflow-x:visible}
+.scp-ft col.w-ct{width:130px}.scp-ft col.w-d{width:96px}.scp-ft col.w-i{width:74px}.scp-ft col.w-pd{width:92px}.scp-ft col.w-ac{width:150px}.scp-ft col.w-v{width:120px}.scp-ft col.w-pg{width:140px}.scp-ft col.w-ap{width:170px}
+.scp-ft td:first-child{white-space:normal;line-height:1.5}
 
 </style>
 </head>
@@ -9211,7 +9263,7 @@ Object.assign(SCON, {
       [L('Subcontractor\'s representative', 'ممثل مقاول الباطن'), [s.rep, s.phone, s.email].filter(Boolean).join(' · ')], [L('Subcontractor\'s address', 'عنوان مقاول الباطن'), s.addr || ''], [L('Bank / IBAN', 'البنك / الآيبان'), [s.bank, s.iban].filter(Boolean).join(' – ')]];
     const sched = `<table class="sq"><thead><tr><th>#</th><th>${L('Description', 'البيان')}</th><th>${L('Activity', 'النشاط')}</th><th>${L('Unit', 'الوحدة')}</th><th>${L('Qty', 'الكمية')}</th><th>${L('Rate', 'السعر')}</th><th>%</th><th>${L('Amount', 'القيمة')}</th></tr></thead><tbody>${secs.map(g => `${g.k ? `<tr class="sg"><td colspan="8">${h(g.k)}</td></tr>` : ''}${g.L.map((it, i) => `<tr><td>${h(it.no || i + 1)}</td><td>${h(it.desc || '')}${it.ret === false ? `<small> · ${L('no retention', 'بدون محتجز')}</small>` : ''}</td><td class="ac">${h(it.act || '')}</td><td>${h(UNIT.nm(it.unit))}</td><td class="n">${fmtN(it.qty, 2)}</td><td class="n">${money(it.rate)}</td><td class="n">${fmtN(it.pct ?? 100)}</td><td class="n">${money(SCON.amt(it))}</td></tr>`).join('')}${g.k ? `<tr class="ss"><td colspan="7">${L('Total', 'إجمالي')} ${h(g.k)}</td><td class="n">${money(sum(g.L, SCON.amt))}</td></tr>` : ''}`).join('')}
       <tr class="st"><td colspan="7">${L('Subcontract Price (excl. VAT)', 'قيمة العقد بدون الضريبة')}</td><td class="n">${money(val)}</td></tr><tr><td colspan="7">${L('VAT', 'ضريبة القيمة المضافة')} ${fmtN(c.vat ?? 15)}%</td><td class="n">${money(vat)}</td></tr><tr class="st"><td colspan="7">${L('Total incl. VAT', 'الإجمالي شامل الضريبة')}</td><td class="n">${money(val + vat)}</td></tr></tbody></table>`;
-    const gc = SCON.gc().map((x, i) => `<div class="cl"><b>${i + 1}. ${h(ar ? x[1] : x[0])}</b><p>${h(SCON.fill(ar ? x[3] : x[2], F))}</p></div>`).join('');
+    const gc = SCON.gcOf(c).map((x, i) => `<div class="cl"><b>${i + 1}. ${h(ar ? x[1] : x[0])}</b><p>${h(SCON.fill(ar ? x[3] : x[2], F))}</p></div>`).join('');
     const apvRows = st.C.map(x => { const t = st.t[x.k]; return `<tr><td>${h(APV.sname(x))}</td><td>${t ? h(t.n) : ''}</td><td>${t ? h(t.ti || '') : ''}</td><td dir="ltr">${t ? h(TS(t.at, 16)) : ''}</td><td>${t ? '✓' : ''}</td><td>${t && t.note ? h(t.note) : ''}</td></tr>`; }).join('');
     const logo = idn.logo ? `<img src="${idn.logo}" alt="">` : '';
     const pg = `@page{size:A4 portrait;margin:14mm 13mm 15mm 13mm;@bottom-left{content:${JSON.stringify(`${c.no}${c.rev ? ' Rev ' + c.rev : ''} · ${F.sub}`)};font:7pt Arial;color:#7B8698}@bottom-right{content:${JSON.stringify(L('Page ', 'صفحة '))} counter(page) " / " counter(pages);font:7.5pt Arial;color:#7B8698}}`;
@@ -9275,8 +9327,7 @@ SCON.open = id => {
     foot: `${SCON.canDel(c) ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}<span class="sp"></span><button class="btn" data-wd>${ic('dl')}Word</button><button class="btn" data-xl>${ic('dl')}Excel</button><button class="btn" data-pr>${ic('print')}${LBL('Print', 'طباعة')}</button>${SCON.ok(c) && (APV.isApprover('scon') || S.user.pman) ? `<button class="btn" data-mk>${ic('file')}${c.pdf && c.pdf.rev === (c.rev || 0) ? LBL('Make the approved PDF again', 'إعادة إنشاء PDF المعتمد') : LBL('Make the approved PDF', 'إنشاء PDF المعتمد')}</button>` : ''}${SCON.canEdit() ? `<button class="btn pri" data-ed>${ic('pen')}${T('edit')}</button>` : ''}`,
     onMount: (el, close) => {
       const w = el.querySelector('[data-apw]');
-      const paint = () => { w.innerHTML = APV.panel(c, 'scon'); APV.wire(w, c, 'scon', async (d, what) => { const was = SCON.ok(c0); SCON.save(d, what); toast(T('saved'), 'ok'); close(); render(true); if (!was && SCON.ok(d)) await SCON.makePdf(d); SCON.open(d._id); }); };
-      paint();
+      SCON.apvBox(w, c, d => { close(); render(true); if (!SCON.ok(d)) SCON.open(d._id); }, d => SCON.open(d._id));
       el.querySelector('[data-pr]').onclick = () => SCON.print(c); el.querySelector('[data-xl]').onclick = () => SCON.xlsx(c); el.querySelector('[data-wd]').onclick = () => SCON.word(c);
       const op = el.querySelector('[data-op]'); if (op) op.onclick = e2 => { e2.preventDefault(); SFILE.open(c.pdf); };
       const mk = el.querySelector('[data-mk]'); if (mk) mk.onclick = async () => { mk.disabled = true; await SCON.makePdf(c); close(); render(true); SCON.open(c._id); };
@@ -9290,9 +9341,9 @@ SCON.FLD = [['no', 'Subcontract No.', 'رقم العقد'], ['date', 'Agreement 
   ['perf', 'Performance security %', 'ضمان حسن التنفيذ %', 'n'], ['vat', 'VAT %', 'ضريبة القيمة المضافة %', 'n'], ['ldDay', 'Delay damages per day (SAR)', 'غرامة التأخير لكل يوم (ريال)', 'n'], ['ldCap', 'Delay damages maximum %', 'الحد الأقصى لغرامة التأخير %', 'n'], ['pay', 'Payment within (days)', 'مدة الصرف (يوم)', 'n'], ['dlp', 'Defects notification period (months)', 'فترة الضمان (شهر)', 'n'],
   ['scope', 'Scope of works', 'نطاق الأعمال', 'x'], ['excl', 'Exclusions', 'الاستثناءات', 'x'], ['part', 'Particular conditions', 'الشروط الخاصة', 'x']];
 SCON.SCH = [['sec', 'Section', 'القسم'], ['no', 'Item', 'البند'], ['desc', 'Description', 'البيان'], ['unit', 'Unit', 'الوحدة'], ['qty', 'Qty', 'الكمية'], ['rate', 'Rate', 'السعر'], ['pct', 'Pay %', 'نسبة الصرف %'], ['act', 'Activity code', 'رمز النشاط'], ['ret', 'Retention (Yes / No)', 'محتجز (نعم / لا)']];
-SCON.edit = (c0, fromFile) => {
+SCON.edit = (c0, fromFile, o = {}) => {
   if (!SCON.canEdit()) return;
-  const isNew = !c0 || (fromFile && !SCON.byId(c0._id)), c = c0 ? clone(c0) : Object.assign({ _id: 'sc_' + uid(), no: SCON.nextNo(), date: todayISO(), type: 'rm', items: [], city: S.db.project.location || '' }, SCON.TERMS);
+  const isNew = !c0 || (fromFile && !SCON.byId(c0._id)), c = c0 ? clone(c0) : Object.assign({ _id: 'sc_' + uid(), no: SCON.nextNo(), date: todayISO(), type: 'rm', items: [], city: S.db.project.location || '' }, SCON.TERMS, o.subId ? { subId: o.subId } : {});
   c.items = c.items || []; const s0 = APV.state(c, 'scon'), U = S.ui.scon = S.ui.scon || {}; if (U.pv == null) U.pv = window.innerWidth > 1300;
   const subs = () => SCON.subsL().sort((a, b) => SCON.subName(a).localeCompare(SCON.subName(b)));
   const fl = (k, en, ar, o = {}) => `<label class="f${o.w ? ' w2' : ''}">${LBL(en, ar)}<input class="in" data-f="${k}" ${o.t ? `type="${o.t}"` : ''} ${o.t === 'number' ? 'step="any" data-num' : ''} value="${h(c[k] ?? '')}" dir="${o.dir || 'auto'}"${o.list ? ` list="${o.list}"` : ''}></label>`;
@@ -9315,7 +9366,7 @@ SCON.edit = (c0, fromFile) => {
         <div class="tw sc-gw"><table class="t egrid sc-g"><thead><tr><th>#</th><th>${LBL('Section', 'القسم')}</th><th>${LBL('Item', 'البند')}</th><th>${LBL('Description', 'البيان')}</th><th>${LBL('Unit', 'الوحدة')}</th><th>${LBL('Qty', 'الكمية')}</th><th>${LBL('Rate', 'السعر')}</th><th>${LBL('Pay %', 'الصرف %')}</th><th>${LBL('Amount', 'القيمة')}</th><th>${LBL('Activity', 'النشاط')}</th><th>${LBL('Ret.', 'محتجز')}</th><th></th></tr></thead><tbody data-g></tbody></table></div>${SOPT.dl('scSecL', SOPT.sec)}
         <div class="sc-gb"><button class="btn sm" data-ar>${ic('plus')}${LBL('Add row', 'إضافة صف')}</button><button class="btn sm" data-pa>${ic('copy')}${LBL('Paste rows from Excel', 'لصق صفوف من Excel')}</button></div>`)}
       ${sec(4, 'x', LBL('Scope, exclusions, particular conditions, signed copy', 'النطاق والاستثناءات والشروط الخاصة والنسخة الموقعة'), `<div class="fgrid">${ta('scope', 'Scope of works', 'نطاق الأعمال', LBL('Supply, labour, equipment, tests… as per drawings and specifications', 'التوريد والعمالة والمعدات والاختبارات… حسب المخططات والمواصفات'))}${ta('excl', 'Exclusions', 'الاستثناءات')}${ta('part', 'Particular conditions (amend the General Conditions)', 'الشروط الخاصة (تعدّل الشروط العامة)')}${fl('sign', 'Signed copy (OneDrive / SharePoint link)', 'النسخة الموقعة (رابط OneDrive / SharePoint)', { w: 1, dir: 'ltr' })}</div>`)}
-      ${sec(5, 'g', LBL('General conditions', 'الشروط العامة'), `<div class="tiny">${fmtN(SCON.gc().length)} ${LBL('clauses of the conditions template of the project are part of every subcontract (fields filled from the contract data). Edit them in Contracts › General conditions.', 'بنداً من نموذج الشروط العامة للمشروع جزء من كل عقد (تُملأ الحقول من بيانات العقد). تُعدّل من العقود › الشروط العامة.')}</div>`)}
+      ${sec(5, 'g', LBL('Contract clauses', 'فقرات العقد'), `<div class="scp-c5"><span class="tiny" data-gi></span><button class="btn sm" data-gx>${ic('pen')}${LBL('Edit the clauses of this contract', 'تعديل فقرات هذا العقد')}</button></div>`)}
     </div><div class="se-p"><iframe data-pf title="preview"></iframe></div></div>`,
     foot: `<span class="tiny muted" data-err></span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${ic('ok')}${T('save')}</button>`,
     onMount: (el, close) => {
@@ -9339,6 +9390,9 @@ SCON.edit = (c0, fromFile) => {
       g.addEventListener('input', onCell, true); g.addEventListener('change', onCell, true);
       ff.addEventListener('input', e => { if (e.target.closest('[data-f]')) prev(); }, true); ff.addEventListener('change', e => { if (e.target.closest('[data-f]')) prev(); }, true);
       draw();
+      const gi = () => { const n = SCON.gcEd(c); el.querySelector('[data-gi]').textContent = `${fmtN(SCON.gcOf(c).length)} ${LBL('clauses', 'فقرة')} · ${c.gcl && c.gcl.length ? `${fmtN(n)} ${LBL('changed for this contract', 'معدّلة لهذا العقد')}` : LBL('as the template of the project (fields filled from the contract data)', 'حسب نموذج المشروع (الحقول تُملأ من بيانات العقد)')}`; }; gi();
+      el.querySelector('[data-gx]').onclick = () => SCON.clauses(collect(), () => { gi(); prev(); });
+      if (o.sec) setTimeout(() => { const x = el.querySelectorAll('.se-s')[o.sec - 1]; if (x) { x.scrollIntoView({ block: 'start' }); x.classList.add('hl'); const f = x.querySelector('input:not([type=checkbox]),select,textarea'); if (f && o.sec > 1) f.focus({ preventScroll: true }); } }, 80);
       el.querySelector('[data-pv]').onchange = e => { U.pv = e.target.checked; el.querySelector('[data-se]').classList.toggle('pv', U.pv); prev(); };
       el.querySelector('[data-ar]').onclick = () => { const last = c.items[c.items.length - 1]; c.items.push({ k: uid(), sec: last ? last.sec : '', no: '', desc: '', unit: last ? last.unit : '', qty: '', rate: '', pct: 100, act: last ? last.act : '', ret: true }); draw(); const ins = g.querySelectorAll('tr:last-child [data-c="desc"]'); if (ins[0]) ins[0].focus(); };
       el.querySelector('[data-pa]').onclick = () => modal({ title: LBL('Paste rows from Excel', 'لصق صفوف من Excel'), body: `<div class="tiny muted">${LBL('Copy the columns in this order from Excel and paste below: Description · Unit · Qty · Rate · Pay % (optional) · Section (optional). The activity is chosen after.', 'انسخ الأعمدة بهذا الترتيب من Excel والصقها: البيان · الوحدة · الكمية · السعر · نسبة الصرف (اختياري) · القسم (اختياري). يُختار النشاط بعدها.')}</div><textarea class="in" rows="10" style="width:100%;margin-top:8px" data-tx dir="auto"></textarea>`,
@@ -9350,14 +9404,14 @@ SCON.edit = (c0, fromFile) => {
       const im = el.querySelector('[data-imp]'); if (im) im.onclick = () => SCON.importFile(collect(), c2 => { close(); SCON.edit(c2, true); });
       el.querySelector('[data-c]').onclick = close;
       el.querySelector('[data-s]').onclick = async () => {
-        collect(); const err = []; if (!c.subId) err.push(LBL('subcontractor', 'مقاول الباطن')); if (!c.title) err.push(LBL('title of the works', 'عنوان الأعمال')); if (!c.no) err.push(LBL('number', 'الرقم'));
-        if (!c.items.length) err.push(LBL('at least one schedule row', 'صف واحد على الأقل في الجدول'));
-        const miss = c.items.filter(it => !it.desc || !it.act).length; if (miss) err.push(`${fmtN(miss)} ${LBL('rows without description or activity', 'صف بدون بيان أو نشاط')}`);
+        collect(); const err = []; if (!c.subId) err.push(LBL('subcontractor', 'مقاول الباطن')); if (!c.no) err.push(LBL('number', 'الرقم'));
         if (SCON.consL().some(x => !x._del && x._id !== c._id && x.no === c.no)) err.push(LBL('number already used', 'الرقم مستخدم'));
         if (err.length) { el.querySelector('[data-err]').textContent = `${LBL('Missing', 'ناقص')}: ${err.join('، ')}`; return toast(err.join('، '), 'bad'); }
         const st0 = APV.state(c, 'scon'); if (st0.done && !(await confirmBox(st0.st === 'ok' ? LBL('Save as a new revision and open the approvals again?', 'الحفظ كإصدار جديد وإعادة فتح الاعتمادات؟') : LBL('Save and open the approvals again?', 'الحفظ وإعادة فتح الاعتمادات؟'), T('save')))) return;
         const ro = APV.reopen(c, 'scon'); c.items.forEach(it => { if (!it.k) it.k = uid(); });
-        SCON.save(c, isNew ? 'created' : ro === 'rev' ? `revision ${c.rev}` : 'edited'); toast(T('saved'), 'ok'); close(); render(true); SCON.open(c._id);
+        SCON.save(c, isNew ? 'created' : ro === 'rev' ? `revision ${c.rev}` : 'edited'); const m = SCON.miss(c);
+        toast(m.length ? `${LBL('Saved as draft – to complete before approval', 'حُفظ كمسودة – يُستكمل قبل الاعتماد')}: ${m.join('، ')}` : T('saved'), m.length ? 'info' : 'ok'); close();
+        if (o.done) return o.done(c); render(true); if (m.length && !SCON.isOk(c)) return SCON.goPath(c._id); SCON.open(c._id);
       };
     } });
 };
@@ -9368,7 +9422,7 @@ SCON.word = c => {
     <h1>${B('Subcontract Agreement', 'عقد مقاولة من الباطن')} – ${h(c.no)}</h1><p class="n">${h(LBL('Edit the values in the second column and the schedule rows; keep the first column and the headings. Import the file back on the platform (Contracts › Import Word / Excel) – save it as .docx or keep this file.', 'عدّل القيم في العمود الثاني وصفوف الجدول، واترك العمود الأول والعناوين كما هي. أعد استيراد الملف على المنصة (العقود › استيراد Word / Excel) – احفظه بصيغة docx أو اتركه كما هو.'))}</p>
     <h2>${B('Contract data', 'بيانات العقد')}</h2><table>${SCON.FLD.map(([k, en, ar, t]) => `<tr><td class="k">${h(B(en, ar))}</td><td>${h(val(k, t)).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>
     <h2>${B('Schedule of quantities and rates', 'جدول الكميات والأسعار')}</h2><table><tr>${SCON.SCH.map(([k, en, ar]) => `<th>${h(B(en, ar))}</th>`).join('')}<th>${B('Amount', 'القيمة')}</th></tr>${(c.items || []).map(it => `<tr>${SCON.SCH.map(([k]) => `<td>${h(k === 'unit' ? UNIT.nm(it.unit) : k === 'ret' ? (it.ret === false ? 'No' : 'Yes') : k === 'pct' ? (it.pct ?? 100) : (it[k] ?? ''))}</td>`).join('')}<td>${fmtN(SCON.amt(it), 2)}</td></tr>`).join('')}</table>
-    <h2>${B('General conditions (for reading – managed in the template of the project)', 'الشروط العامة (للاطلاع – تُدار من نموذج المشروع)')}</h2>${SCON.gc().map((x, i) => `<p><b>${i + 1}. ${h(S.lang === 'ar' ? x[1] : x[0])}</b><br>${h(SCON.fill(S.lang === 'ar' ? x[3] : x[2], SCON.fields(c, S.lang)))}</p>`).join('')}</div></body></html>`;
+    <h2>${B('General conditions (for reading – managed in the template of the project)', 'الشروط العامة (للاطلاع – تُدار من نموذج المشروع)')}</h2>${SCON.gcOf(c).map((x, i) => `<p><b>${i + 1}. ${h(S.lang === 'ar' ? x[1] : x[0])}</b><br>${h(SCON.fill(S.lang === 'ar' ? x[3] : x[2], SCON.fields(c, S.lang)))}</p>`).join('')}</div></body></html>`;
   saveOutput(FN.name('scon', 'doc', c.no), new Blob(['﻿', html], { type: 'application/msword' }), 'Exports');
 };
 SCON.xlsx = async c => {
@@ -9432,6 +9486,38 @@ SCON.importPreview = (c, R, fname, done) => {
       close(); done(x); }; } });
 };
 // the platform manager edits the General Conditions template of the project
+/* ---- the clauses of one contract (decision 181): they start from the project template; edit, add, delete or move them for this contract only ---- */
+SCON.gcOf = c => (c && c.gcl && c.gcl.length) ? c.gcl : SCON.gc();
+SCON.gcJ = x => (x || []).join('\u0001');
+SCON.gcSrc = x => { const G = SCON.gc(); if (G.some(g => SCON.gcJ(g) === SCON.gcJ(x))) return { st: 'same' }; const g = G.find(g => (g[0] && g[0] === x[0]) || (g[1] && g[1] === x[1])); return g ? { st: 'ed', g } : { st: 'new' }; };
+SCON.gcEd = c => { if (!c || !c.gcl || !c.gcl.length) return 0; const G = SCON.gc();
+  return c.gcl.filter(x => SCON.gcSrc(x).st !== 'same').length + G.filter(g => !c.gcl.some(x => SCON.gcJ(x) === SCON.gcJ(g) || (g[0] && x[0] === g[0]) || (g[1] && x[1] === g[1]))).length; };
+SCON.clauses = (c, apply) => {
+  const G = SCON.gc(), W = clone(SCON.gcOf(c)), F = SCON.fields(c, S.lang), ar = S.lang === 'ar', open = new Set(); let last = null;
+  const KEYS = ['co', 'sub', 'proj', 'start', 'end', 'type', 'payDays', 'retPct', 'advPct', 'advRec', 'perfPct', 'ldDay', 'ldCap', 'dlp', 'city'];
+  modal({ title: `${LBL('Contract clauses', 'فقرات العقد')} — ${h(c.no)}`, size: 'lg scl-d', body: `<div class="scl-hd"><span class="tiny muted">${LBL('Changes here apply to this contract only. Pencil = edit a clause; click a field to put it in the text you are editing (it is filled from the contract data).', 'التعديل هنا لهذا العقد فقط. القلم = تعديل الفقرة؛ اضغط على حقل لإدراجه في النص الجاري تعديله (يُملأ من بيانات العقد).')}</span><div class="scl-fk">${KEYS.map(k => `<button class="scl-k" data-k="${k}" title="${h(F[k] || '')}">{${k}}</button>`).join('')}</div></div><div class="scl-l" data-w></div><button class="btn sm" data-ad>${ic('plus')}${LBL('Add clause', 'إضافة فقرة')}</button>`,
+    foot: `<button class="btn" data-df>${ic('reload')}${LBL('All back to the template', 'إعادة كل الفقرات للنموذج')}</button><span class="tiny muted" data-n></span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${ic('ok')}${T('save')}</button>`,
+    onMount: (el, close) => { const w = el.querySelector('[data-w]');
+      const draw = () => { w.innerHTML = W.map((x, i) => { const s = SCON.gcSrc(x), o = open.has(i), t = (ar ? x[1] : x[0]) || (ar ? x[0] : x[1]);
+        return `<div class="scl ${o ? 'on' : ''} ${s.st}" data-i="${i}"><div class="scl-h"><b>${i + 1}</b><span dir="auto">${h(t || LBL('New clause', 'فقرة جديدة'))}</span>${s.st === 'ed' ? `<span class="bdg warn">${LBL('changed', 'معدّلة')}</span>` : s.st === 'new' ? `<span class="bdg info">${LBL('added', 'مضافة')}</span>` : ''}<span class="sp"></span>
+          <button class="btn sm ghost" data-b="up" ${i ? '' : 'disabled'} title="${h(LBL('Move up', 'تحريك لأعلى'))}">▲</button><button class="btn sm ghost" data-b="dn" ${i < W.length - 1 ? '' : 'disabled'} title="${h(LBL('Move down', 'تحريك لأسفل'))}">▼</button>${s.st === 'ed' ? `<button class="btn sm ghost" data-b="rs" title="${h(LBL('Back to the template', 'إعادة للنموذج'))}">${ic('reload')}</button>` : ''}<button class="btn sm ${o ? 'pri' : 'ghost'}" data-b="ed" title="${h(o ? LBL('Done', 'تم') : T('edit'))}">${o ? ic('ok') : ic('pen')}</button><button class="btn sm ghost danger" data-b="rm" title="${h(T('del'))}">${ic('trash')}</button></div>
+          ${o ? `<div class="scl-e"><input class="in" data-j="1" value="${h(x[1] || '')}" dir="rtl" placeholder="العنوان بالعربية"><input class="in" data-j="0" value="${h(x[0] || '')}" dir="ltr" placeholder="Title in English"><textarea class="in" rows="5" data-j="3" dir="rtl" placeholder="نص الفقرة بالعربية">${h(x[3] || '')}</textarea><textarea class="in" rows="5" data-j="2" dir="ltr" placeholder="Clause text in English">${h(x[2] || '')}</textarea></div>` : `<p dir="auto">${h(SCON.fill((ar ? x[3] : x[2]) || (ar ? x[2] : x[3]), F))}</p>`}</div>`; }).join('');
+        w.querySelectorAll('[data-j]').forEach(i => { i.oninput = () => { W[+i.closest('[data-i]').dataset.i][+i.dataset.j] = i.value; }; i.onfocus = () => { last = i; }; });
+        el.querySelector('[data-n]').textContent = `${fmtN(W.length)} ${LBL('clauses', 'فقرة')} · ${fmtN(W.filter(x => SCON.gcSrc(x).st !== 'same').length)} ${LBL('changed / added', 'معدّلة / مضافة')}`; };
+      w.onclick = async e => { const b = e.target.closest('[data-b]'); if (!b) return; const i = +b.closest('[data-i]').dataset.i, a = b.dataset.b;
+        if (a === 'up' || a === 'dn') { const j = a === 'up' ? i - 1 : i + 1; [W[i], W[j]] = [W[j], W[i]]; const oi = open.has(i), oj = open.has(j); open.delete(i); open.delete(j); if (oi) open.add(j); if (oj) open.add(i); }
+        if (a === 'ed') open.has(i) ? open.delete(i) : open.add(i);
+        if (a === 'rs') { const s = SCON.gcSrc(W[i]); if (s.g) W[i] = clone(s.g); open.delete(i); }
+        if (a === 'rm') { if (!(await confirmBox(`${T('del')} ${LBL('clause', 'الفقرة')} ${i + 1}?`, T('del'), true))) return; W.splice(i, 1); open.clear(); }
+        draw(); };
+      el.querySelectorAll('[data-k]').forEach(b => { b.onmousedown = e => e.preventDefault(); b.onclick = () => { if (!last || !last.isConnected) return toast(LBL('Click inside a clause text first (pencil)', 'اضغط داخل نص فقرة أولاً (القلم)'), 'info'); const t = `{${b.dataset.k}}`, p0 = last.selectionStart ?? last.value.length, p1 = last.selectionEnd ?? p0; last.value = last.value.slice(0, p0) + t + last.value.slice(p1); last.selectionStart = last.selectionEnd = p0 + t.length; last.dispatchEvent(new Event('input')); last.focus(); }; });
+      el.querySelector('[data-ad]').onclick = () => { W.push(['', '', '', '']); open.add(W.length - 1); draw(); const x = w.querySelector('.scl:last-child [data-j="1"]'); if (x) { x.scrollIntoView({ block: 'center' }); x.focus(); } };
+      el.querySelector('[data-df]').onclick = async () => { if (!(await confirmBox(LBL('Put all clauses back as in the template of the project?', 'إعادة كل الفقرات كما في نموذج المشروع؟'), LBL('Reset', 'إعادة')))) return; W.length = 0; G.forEach(x => W.push(clone(x))); open.clear(); draw(); };
+      el.querySelector('[data-c]').onclick = close;
+      el.querySelector('[data-s]').onclick = () => { const L = W.filter(x => x.some(v => String(v || '').trim())); if (L.some(x => !(x[0] || x[1]) || !(x[2] || x[3]))) return toast(LBL('Every clause needs a title and a text', 'كل فقرة تحتاج عنواناً ونصاً'), 'bad');
+        if (L.length === G.length && L.every((x, i) => SCON.gcJ(x) === SCON.gcJ(G[i]))) delete c.gcl; else c.gcl = L; close(); if (apply) apply(c); };
+      draw(); } });
+};
 SCON.gcDlg = () => {
   const W = clone(SCON.gc());
   modal({ title: LBL('General Conditions – template of this project', 'الشروط العامة – نموذج هذا المشروع'), size: 'lg sc-gcd', body: `<div class="tiny muted" style="margin-bottom:8px">${LBL('Fields in braces are filled from each subcontract', 'الحقول بين الأقواس تُملأ من بيانات كل عقد')}: {co} {sub} {proj} {start} {end} {type} {payDays} {retPct} {advPct} {advRec} {perfPct} {ldDay} {ldCap} {dlp} {city}</div><div data-w></div><button class="btn sm" data-ad>${ic('plus')}${LBL('Add clause', 'إضافة بند')}</button>`,
@@ -9899,7 +9985,10 @@ const SGUIDE = {
         [LBL('Not saved?', 'لم يُحفظ؟'), LBL('kept on this device and offered back when the interim is opened again.', 'يبقى على هذا الجهاز ويُعرض للاستعادة عند فتح الجاري مرة أخرى.')]]]],
     con: [
       [LBL('Sections', 'الأقسام'), [
-        [LBL('Subcontracts', 'العقود'), LBL('list with the approval line; view, edit, Word / Excel, PDF.', 'القائمة مع خط الاعتماد؛ عرض وتعديل و Word / Excel و PDF.')],
+        [LBL('Build a new contract', 'مسار بناء عقد جديد'), LBL('8 steps with arrows from the subcontractor to the last approval; click a step to see how to register it; includes review & print.', '8 مراحل بالأسهم من مقاول الباطن حتى آخر تعميد؛ اضغط المرحلة لترى طريقة تسجيلها؛ ومنها الاستعراض والطباعة.')],
+        [LBL('Approved contracts', 'العقود المعتمدة'), LBL('contracts with an approved copy: value, approval date, invoices, PDF; an edit makes a new revision.', 'العقود التي لها نسخة معتمدة: القيمة وتاريخ الاعتماد والمستخلصات و PDF؛ وأي تعديل يُنشئ إصداراً جديداً.')],
+        [LBL('Drafts', 'المسودات'), LBL('contracts not yet fully approved, with their build progress; Continue returns to the path.', 'العقود التي لم يكتمل تعميدها مع نسبة البناء؛ و«متابعة» تعيدك للمسار.')],
+        [LBL('Contract clauses', 'فقرات العقد'), LBL('edit, add, delete or move clauses for one contract only; the project template stays as it is.', 'تعديل أو إضافة أو حذف أو ترتيب الفقرات لعقد واحد فقط؛ ويبقى نموذج المشروع كما هو.')],
         [LBL('Subcontractors', 'مقاولو الباطن'), LBL('added once: CR, VAT No., representative, bank, IBAN.', 'تُضاف مرة واحدة: السجل والرقم الضريبي والممثل والبنك والآيبان.')],
         [LBL('General conditions', 'الشروط العامة'), LBL('standard clauses printed with every subcontract (editable).', 'البنود المطبوعة مع كل عقد (قابلة للتعديل).')],
         [LBL('Approval path', 'مسار الاعتماد'), LBL('steps for subcontracts and invoices.', 'خطوات اعتماد العقود والمستخلصات.')],
@@ -9954,35 +10043,125 @@ const SPERM = {
   }
 };
 
-/* ---- the contracts tab: everything of the subcontracts in one place ---- */
+/* ---- the contracts tab (decision 181): a build path for a new subcontract, approved contracts, drafts, then the references ---- */
+SCON.isOk = c => !!(c && (c.ap || SCON.ok(c)));   // approved branch: an approved copy exists (a revision in approval stays here)
+SCON.miss = c => { const m = [], it = c.items || [];
+  if (!c.subId) m.push(LBL('subcontractor', 'مقاول الباطن')); if (!c.no) m.push(LBL('number', 'الرقم')); if (!c.title) m.push(LBL('title of the works', 'عنوان الأعمال'));
+  if (!c.start || !c.end) m.push(LBL('start / completion dates', 'تاريخي البدء والإنجاز')); if (!it.length) m.push(LBL('schedule rows', 'صفوف جدول الكميات'));
+  const b = it.filter(x => !x.desc || !x.act || !N(x.qty)).length; if (b) m.push(`${fmtN(b)} ${LBL('rows without description, activity or qty', 'صف بدون بيان أو نشاط أو كمية')}`); return m; };
+SCON.STEPS = () => [
+  { k: 'sub', t: LBL('Subcontractor', 'مقاول الباطن'), ok: c => !!c.subId, how: [LBL('Choose the subcontractor from the register.', 'اختر مقاول الباطن من السجل.'), LBL('Not in the register? Add it once: name AR/EN, CR, VAT No., category, representative, bank and IBAN.', 'غير موجود؟ أضفه مرة واحدة: الاسم عربي/إنجليزي، السجل التجاري، الرقم الضريبي، التصنيف، الممثل، البنك والآيبان.'), LBL('Press "Create the draft" – or create the contract from a Word / Excel file.', 'اضغط «إنشاء مسودة العقد» – أو أنشئ العقد من ملف Word / Excel.')] },
+  { k: 'data', t: LBL('Contract data', 'بيانات العقد'), sec: 1, ok: c => !!(c.no && c.title && c.date), how: [LBL('The No. is proposed (SC-001…); keep it or type the number of the signed contract.', 'الرقم مقترح آلياً (SC-001…)؛ اتركه أو اكتب رقم العقد الموقّع.'), LBL('Date and title of the works.', 'تاريخ العقد وعنوان الأعمال.'), LBL('Category from the dictionary and type: re-measured (unit rates) or lump sum.', 'التصنيف من القاموس والنوع: إعادة قياس (أسعار وحدات) أو مقطوعية.')] },
+  { k: 'terms', t: LBL('Dates & financial terms', 'المدد والشروط المالية'), sec: 2, ok: c => !!(c.start && c.end), how: [LBL('Commencement, completion and the city (courts).', 'تاريخ البدء والإنجاز والمدينة (المحاكم).'), LBL('Retention, advance payment and its recovery, performance security, VAT.', 'المحتجز، الدفعة المقدمة واستردادها، ضمان حسن التنفيذ، الضريبة.'), LBL('Delay damages per day and cap, payment days, defects period – choice lists with "Other…".', 'غرامة التأخير اليومية وحدها الأقصى، مدة الصرف، فترة الضمان – قوائم اختيار مع «أخرى…».')] },
+  { k: 'sch', t: LBL('Quantities & activities', 'جدول الكميات والأنشطة'), sec: 3, ok: c => !!(c.items || []).length && !(c.items || []).some(x => !x.desc || !x.act || !N(x.qty)), how: [LBL('Type the rows one by one (section, item, description, unit, qty, rate).', 'أدخل الصفوف صفاً صفاً (القسم، البند، البيان، الوحدة، الكمية، السعر).'), LBL('Or paste rows copied from Excel, or import the contract from Word / Excel.', 'أو الصق صفوفاً منسوخة من Excel، أو استورد العقد من ملف Word / Excel.'), LBL('Every row needs its activity (dictionary); Pay % splits an item into payment stages.', 'كل صف يحتاج نشاطه من القاموس؛ ونسبة الصرف تقسم البند إلى مراحل دفع.')] },
+  { k: 'scope', t: LBL('Scope & particular conditions', 'النطاق والشروط الخاصة'), sec: 4, ok: c => !!c.scope, how: [LBL('Scope of works: supply, labour, equipment, tests…', 'نطاق الأعمال: التوريد والعمالة والمعدات والاختبارات…'), LBL('Exclusions, then the particular conditions that amend the general conditions.', 'الاستثناءات، ثم الشروط الخاصة التي تعدّل الشروط العامة.'), LBL('After signature: the link of the signed copy.', 'بعد التوقيع: رابط النسخة الموقعة.')] },
+  { k: 'cl', t: LBL('Contract clauses', 'فقرات العقد'), ok: c => !!c._id && !!c.subId, how: [LBL('The clauses start from the general conditions template of the project.', 'تبدأ الفقرات من نموذج الشروط العامة للمشروع.'), LBL('Edit any clause for this contract only (pencil), add, delete or move clauses.', 'عدّل أي فقرة لهذا العقد فقط (القلم)، أو أضف أو احذف أو حرّك الفقرات.'), LBL('Fields in {braces} are filled from the contract data; "Back to template" undoes an edit.', 'الحقول بين {الأقواس} تُملأ من بيانات العقد؛ و«إعادة للنموذج» تلغي التعديل.')] },
+  { k: 'pv', t: LBL('Review & print', 'استعراض وطباعة العقد'), ok: c => !!c.subId && !SCON.miss(c).length, how: [LBL('Read the contract as it prints: data, schedule, clauses, signatures, approval sheet.', 'راجع العقد كما سيُطبع: البيانات، الجدول، الفقرات، التوقيعات، ورقة الاعتمادات.'), LBL('Print, or export Word / Excel for the subcontractor.', 'اطبع، أو صدّر Word / Excel لمقاول الباطن.'), LBL('"DRAFT" shows on the pages until the final approval.', 'تظهر علامة «مسودة» على الصفحات حتى الاعتماد النهائي.')] },
+  { k: 'apv', t: LBL('Approvals', 'الاعتمادات'), ok: c => SCON.ok(c), how: [LBL('The preparer ticks the first step: the contract goes to the next approver.', 'يعمّد المعدّ الخطوة الأولى فينتقل العقد للمعتمد التالي.'), LBL('Each approver ticks his step in order, or returns it for correction with a note.', 'يعمّد كل معتمد خطوته بالترتيب، أو يعيده للتعديل بملاحظة.'), LBL('At the last approval the copy is frozen, the PDF is made and the contract moves to Approved.', 'عند آخر تعميد تُجمّد النسخة وتُنشأ PDF وينتقل العقد إلى «العقود المعتمدة».')] }];
 SCON.tabCon = box => {
-  const st = S.ui.scon = S.ui.scon || { q: '', f: '', v: 'list' }; st.v = st.v || 'list';
-  const L = SCON.list(), subs = SCON.subsL(), ed = can('scon');
-  const steps = [[LBL('Subcontractor', 'مقاول الباطن'), 'subs'], [LBL('Contract data & terms', 'بيانات العقد والشروط'), 'list'], [LBL('Schedule + activities', 'جدول الكميات + الأنشطة'), 'list'], [LBL('Approval path', 'مسار الاعتماد'), 'path'], [LBL('Approved copy + PDF', 'النسخة المعتمدة + PDF'), 'store']];
-  const V = [['list', LBL('Subcontracts', 'العقود'), 'doc', L.length], ['subs', LBL('Subcontractors', 'مقاولو الباطن'), 'users', subs.length], ['gc', LBL('General conditions', 'الشروط العامة'), 'list'], ['path', LBL('Approval path', 'مسار الاعتماد'), 'check'], ['store', LBL('Saving after approval', 'الحفظ بعد التعميد'), 'cloud']];
-  box.innerHTML = `<div class="sc-how">${steps.map(([t, v], i) => `<button data-go="${v}"><i>${i + 1}</i><span>${h(t)}</span></button>`).join('')}</div>
-    <div class="sc-hub"><nav class="sc-nav">${V.map(([k, t, i, n]) => `<button class="${st.v === k ? 'on' : ''}" data-v="${k}">${ic(i)}<span>${h(t)}</span>${n != null ? `<em>${fmtN(n)}</em>` : ''}</button>`).join('')}</nav><div class="sc-pane" data-p></div></div>`;
-  box.querySelectorAll('[data-v],[data-go]').forEach(b => b.onclick = () => { st.v = b.dataset.v || b.dataset.go; render(true); });
+  const st = S.ui.scon = S.ui.scon || { q: '', f: '' }, L = SCON.list(), subs = SCON.subsL(), ed = can('scon');
+  const nOk = L.filter(SCON.isOk).length, nDr = L.length - nOk;
+  if (!st.v || st.v === 'list') st.v = nOk ? 'ok' : 'new';
+  const V = [['new', LBL('Build a new contract', 'مسار بناء عقد جديد'), 'plus'], ['ok', LBL('Approved contracts', 'العقود المعتمدة'), 'check', nOk], ['draft', LBL('Drafts', 'المسودات'), 'pen', nDr], 0,
+    ['subs', LBL('Subcontractors', 'مقاولو الباطن'), 'users', subs.length], ['gc', LBL('General conditions', 'الشروط العامة'), 'list'], ['path', LBL('Approval path', 'مسار الاعتماد'), 'check'], ['store', LBL('Saving after approval', 'الحفظ بعد التعميد'), 'cloud']];
+  box.innerHTML = `<div class="sc-hub"><nav class="sc-nav scp-nav"><div class="scp-ng">${LBL('Subcontracts', 'العقود')}</div>${V.map(x => x ? `<button class="${st.v === x[0] ? 'on' : ''} v-${x[0]}" data-v="${x[0]}">${ic(x[2])}<span>${h(x[1])}</span>${x[3] != null ? `<em>${fmtN(x[3])}</em>` : ''}</button>` : `<div class="scp-ng">${LBL('References', 'المراجع')}</div>`).join('')}</nav><div class="sc-pane" data-p></div></div>`;
+  box.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { st.v = b.dataset.v; if (st.v === 'new') { st.cur = ''; st.ps = 0; } render(true); });
   const p = box.querySelector('[data-p]');
-  ({ list: SCON.paneList, subs: SCON.paneSubs, gc: SCON.paneGC, path: SCON.panePath, store: SCON.paneStore }[st.v] || SCON.paneList)(p, st, ed);
+  ({ new: SCON.paneNew, ok: SCON.paneOk, draft: SCON.paneDraft, subs: SCON.paneSubs, gc: SCON.paneGC, path: SCON.panePath, store: SCON.paneStore }[st.v] || SCON.paneOk)(p, st, ed);
 };
-SCON.paneList = (box, st, ed) => {
-  const L = SCON.list(), S0 = L.map(c => ({ c, s: APV.state(c, 'scon') })), k = x => S0.filter(o => o.s.st === x).length, tv = sum(S0.filter(o => o.c.ap), o => SCON.value(o.c.ap));
-  box.innerHTML = `<div class="sv-k"><div><b>${fmtN(L.length)}</b><span>${LBL('Contracts', 'العقود')}</span></div><div class="ok"><b>${fmtN(k('ok'))}</b><span>${LBL('Approved', 'معتمدة')}</span></div><div class="warn"><b>${fmtN(k('sub'))}</b><span>${LBL('In approval', 'قيد الاعتماد')}</span></div><div class="bad"><b>${fmtN(k('ret'))}</b><span>${LBL('Returned', 'معادة')}</span></div><div><b>${fmtN(k('draft'))}</b><span>${LBL('Draft', 'مسودة')}</span></div><div class="nv"><b>${fmtN(tv, 0)}</b><span>${LBL('Approved value (SAR excl. VAT)', 'قيمة المعتمد (ريال بدون ضريبة)')}</span></div></div>
-    <div class="sc-bar">${ed ? `<button class="btn pri" data-new>${ic('plus')}${LBL('New subcontract', 'عقد جديد')}</button>${canImp('subinv') ? `<button class="btn" data-imf>${ic('up')}${LBL('New from Word / Excel', 'عقد من ملف Word / Excel')}</button>` : ''}` : ''}<input class="in search" data-q value="${h(st.q)}" placeholder="${h(LBL('Search no., subcontractor, works…', 'بحث بالرقم أو المقاول أو الأعمال…'))}">
-      <div class="seg">${[['', LBL('All', 'الكل')], ['draft', LBL('Draft', 'مسودة')], ['sub', LBL('In approval', 'قيد الاعتماد')], ['ret', LBL('Returned', 'معادة')], ['ok', LBL('Approved', 'معتمدة')]].map(([v, l]) => `<button class="${st.f === v ? 'on' : ''}" data-f="${v}">${l}</button>`).join('')}</div></div><div class="tw sv-tw" data-t></div>`;
-  const draw = () => { const q = st.q.toLowerCase(), R = S0.filter(x => (!st.f || x.s.st === st.f) && (!q || [x.c.no, x.c.title, SCON.subName(SCON.sub(x.c.subId)), x.c.cat].join(' ').toLowerCase().includes(q)));
-    box.querySelector('[data-t]').innerHTML = `<table class="t sc-t"><thead><tr><th>${LBL('No.', 'الرقم')}</th><th>${LBL('Subcontractor / works', 'مقاول الباطن / الأعمال')}</th><th>${LBL('Category', 'التصنيف')}</th><th>${LBL('Value (excl. VAT)', 'القيمة بدون الضريبة')}</th><th>${LBL('Approval path', 'مسار الاعتماد')}</th><th>${LBL('Invoices', 'المستخلصات')}</th><th></th></tr></thead><tbody>${R.map(({ c }) => `<tr class="clk" data-o="${c._id}"><td class="nw"><b>${h(c.no)}</b>${c.rev ? ` <span class="bdg navy">Rev ${c.rev}</span>` : ''}${c._demo ? ` <span class="bdg warn">${LBL('demo', 'تجريبي')}</span>` : ''}</td><td><b dir="auto">${h(SCON.subName(SCON.sub(c.subId)))}</b><div class="tiny muted" dir="auto">${h(c.title || '')}</div></td><td class="tiny">${c.cat ? `${h(c.cat)} · ${h(ADICT.catName(c.cat))}` : ''}</td><td class="n">${fmtN(SCON.value(c), 2)}</td><td>${APV.line(c, 'scon', { mini: 1 })}${c.ap && !SCON.ok(c) ? `<div class="tiny ok">✓ ${LBL('invoices use', 'المستخلصات على')} Rev ${c.ap.rev}</div>` : ''}</td><td class="n">${fmtN(SCON.invCount(c))}</td>
-      <td class="nw sv-ac"><button class="btn sm ghost" data-a="v" title="${h(LBL('View', 'عرض'))}">${ic('eye')}</button>${ed ? `<button class="btn sm ghost" data-a="e" title="${h(T('edit'))}">${ic('pen')}</button>` : ''}<button class="btn sm ghost" data-a="w" title="Word">W</button><button class="btn sm ghost" data-a="x" title="Excel">X</button>${c.pdf ? `<button class="btn sm ghost" data-a="p" title="PDF">${ic('file')}</button>` : ''}${SCON.canDel(c) && !SCON.invCount(c) ? `<button class="btn sm ghost danger" data-a="d" title="${h(T('del'))}">${ic('trash')}</button>` : ''}</td></tr>`).join('')}</tbody></table>${R.length ? '' : `<div class="empty">${L.length ? LBL('No subcontract matches', 'لا يوجد عقد مطابق') : `${LBL('No subcontract yet. Start with the subcontractor, then New subcontract – or try the demo.', 'لا توجد عقود بعد. ابدأ بمقاول الباطن ثم عقد جديد – أو جرّب البيانات التجريبية.')}`}</div>`}`;
-    box.querySelectorAll('[data-o]').forEach(r => r.onclick = async e => { const c = SCON.byId(r.dataset.o), a = (e.target.closest('[data-a]') || {}).dataset; const act = a ? a.a : 'v';
-      if (act === 'e') return SCON.edit(c); if (act === 'w') return SCON.word(c); if (act === 'x') return SCON.xlsx(c); if (act === 'p') return SFILE.open(c.pdf);
-      if (act === 'd') { if (!(await confirmBox(`${T('del')} ${h(c.no)}?`, T('del'), true))) return; const x = clone(c); x._del = true; SCON.save(x, 'deleted'); return render(true); }
-      SCON.open(c._id); }); };
-  const q = box.querySelector('[data-q]'); q.oninput = () => { st.q = q.value; draw(); };
-  box.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { st.f = b.dataset.f; box.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
-  const nb = box.querySelector('[data-new]'); if (nb) nb.onclick = () => SCON.edit(null);
-  const im = box.querySelector('[data-imf]'); if (im) im.onclick = () => SCON.importFile(null, c => SCON.edit(c, true));
-  draw();
+// continue building a contract on the path, at its first open step
+SCON.goPath = id => { const st = S.ui.scon = S.ui.scon || {}, c = SCON.byId(id); st.v = 'new'; st.cur = id; const S0 = SCON.STEPS(), i = c ? S0.findIndex(s => !s.ok(c)) : 0; st.ps = i < 0 ? S0.length - 1 : i; render(true); };
+SCON.paneNew = (box, st, ed) => {
+  let c = st.cur ? SCON.byId(st.cur) : null; if (!c) st.cur = '';
+  const S0 = SCON.STEPS(), ps = Math.min(Math.max(+st.ps || 0, 0), S0.length - 1), nx = c ? S0.findIndex(s => !s.ok(c)) : 0, rtl = S.lang === 'ar';
+  const opts = SCON.list().filter(x => !SCON.ok(x) || x._id === st.cur);
+  box.innerHTML = `<div class="scp-top"><div class="scp-cur"><span>${LBL('Contract being built', 'العقد قيد البناء')}</span><select class="in" data-cur><option value="">${LBL('— New contract —', '— عقد جديد —')}</option>${opts.map(x => `<option value="${x._id}" ${x._id === st.cur ? 'selected' : ''}>${h(x.no)} · ${h(SCON.subName(SCON.sub(x.subId)) || LBL('no subcontractor', 'بدون مقاول'))}${x.title ? ` · ${h(x.title)}` : ''}</option>`).join('')}</select>${c ? APV.badge(c, 'scon') : ''}</div>
+      <div class="scp-pr">${c ? `<b>${fmtN(S0.filter(s => s.ok(c)).length)}/${S0.length}</b> ${LBL('steps complete', 'مراحل مكتملة')}` : LBL('Follow the steps in order; each step shows how to register it.', 'اتبع المراحل بالترتيب؛ كل مرحلة تعرض طريقة تسجيلها.')}</div>${c && ed ? `<button class="btn sm" data-nw>${ic('plus')}${LBL('Start another new contract', 'بدء عقد جديد آخر')}</button>` : ''}</div>
+    <div class="scp-fl">${S0.map((s, i) => { const ok = c && s.ok(c), cls = [ok ? 'done' : '', i === ps ? 'on' : '', !ok && i === nx ? 'nx' : ''].join(' ');
+      return `${i ? `<span class="scp-ar">${rtl ? '←' : '→'}</span>` : ''}<button class="scp-s ${cls}" data-s="${i}"><i>${ok ? '✓' : i + 1}</i><b>${h(s.t)}</b><span>${ok ? LBL('done', 'مكتملة') : i === nx ? LBL('next', 'التالية') : c ? LBL('to do', 'لم تكتمل') : ''}</span></button>`; }).join('')}</div>
+    <div class="scp-p" data-sp></div>`;
+  box.querySelector('[data-cur]').onchange = e => { e.target.value ? SCON.goPath(e.target.value) : (st.cur = '', st.ps = 0, render(true)); };
+  const nw = box.querySelector('[data-nw]'); if (nw) nw.onclick = () => { st.cur = ''; st.ps = 0; render(true); };
+  box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { st.ps = +b.dataset.s; render(true); });
+  SCON.stepPane(box.querySelector('[data-sp]'), S0, ps, c, st, ed);
+};
+SCON.stepPane = (box, S0, i, c, st, ed) => {
+  const s = S0[i], ok = c && s.ok(c), sb = c ? SCON.sub(c.subId) : null, kv = R => `<dl class="scp-kv">${R.map(([a, b]) => `<dt>${h(a)}</dt><dd>${b == null || b === '' ? '<span class="muted">—</span>' : b}</dd>`).join('')}</dl>`;
+  const done = d => { st.cur = d._id; const j = S0.findIndex(x => !x.ok(d)); st.ps = j < 0 ? S0.length - 1 : j; render(true); };
+  const after = d => { st.cur = d._id; render(true); };
+  let act = '', wide = '';
+  if (!c && i > 0) act = `<div class="notice info">${ic('info')}<div>${LBL('Start with step 1: choose the subcontractor and create the draft.', 'ابدأ بالمرحلة 1: اختر مقاول الباطن وأنشئ مسودة العقد.')}</div></div><button class="btn pri" data-gs="0">${LBL('Go to step 1', 'الذهاب للمرحلة 1')}</button>`;
+  else if (s.k === 'sub') act = c ? `${kv([[LBL('Subcontractor', 'مقاول الباطن'), h(SCON.subName(sb))], [LBL('CR / VAT No.', 'السجل / الرقم الضريبي'), h([sb && sb.cr, sb && sb.vat].filter(Boolean).join(' / '))], [LBL('Representative', 'الممثل'), h(sb ? [sb.rep, sb.phone].filter(Boolean).join(' · ') : '')], [LBL('Bank / IBAN', 'البنك / الآيبان'), h(sb ? [sb.bank, sb.iban].filter(Boolean).join(' – ') : '')]])}${ed ? `<div class="scp-ab"><button class="btn" data-ed="1">${ic('pen')}${LBL('Change the subcontractor', 'تغيير مقاول الباطن')}</button>${sb ? `<button class="btn" data-es>${ic('users')}${LBL('Edit subcontractor data', 'تعديل بيانات المقاول')}</button>` : ''}</div>` : ''}`
+    : ed ? `<label class="f">${LBL('Subcontractor', 'مقاول الباطن')}<div class="sc-sp"><select class="in" data-sb><option value=""></option>${SCON.subsL().sort((a, b) => SCON.subName(a).localeCompare(SCON.subName(b))).map(x => `<option value="${x._id}" ${st.sb === x._id ? 'selected' : ''}>${h(SCON.subName(x))}</option>`).join('')}</select><button class="btn" data-ns>${ic('plus')}${LBL('New subcontractor', 'مقاول جديد')}</button></div></label>
+      <div class="scp-ab"><button class="btn pri" data-mk ${st.sb ? '' : 'disabled'}>${ic('plus')}${LBL('Create the draft', 'إنشاء مسودة العقد')}</button>${canImp('subinv') ? `<button class="btn" data-imf>${ic('up')}${LBL('From a Word / Excel file', 'من ملف Word / Excel')}</button>` : ''}</div>` : `<div class="muted">${LBL('You have no permission to prepare subcontracts.', 'ليس لديك صلاحية إعداد العقود.')}</div>`;
+  else if (s.k === 'data') act = kv([[LBL('No.', 'الرقم'), `<b dir="ltr">${h(c.no)}</b>`], [LBL('Date', 'التاريخ'), c.date ? h(D.fmt(c.date)) : ''], [LBL('Works', 'الأعمال'), h(c.title || '')], [LBL('Category', 'التصنيف'), c.cat ? h(`${c.cat} · ${ADICT.catName(c.cat)}`) : ''], [LBL('Type', 'النوع'), h(LBL(...SCON.TYPES[c.type || 'rm']))]]);
+  else if (s.k === 'terms') act = kv([[LBL('Start → completion', 'البدء ← الإنجاز'), c.start || c.end ? `<span dir="ltr">${h(c.start ? D.fmt(c.start) : '—')} → ${h(c.end ? D.fmt(c.end) : '—')}</span>` : ''], [LBL('Retention', 'المحتجز'), `${fmtN(c.ret ?? 10)}%`], [LBL('Advance / recovery', 'الدفعة المقدمة / الاسترداد'), `${fmtN(c.adv || 0)}% / ${fmtN(c.advRec || 0)}%`], [LBL('Performance security', 'ضمان التنفيذ'), `${fmtN(c.perf ?? 10)}%`], [LBL('VAT', 'الضريبة'), `${fmtN(c.vat ?? 15)}%`], [LBL('Delay damages', 'غرامة التأخير'), `${fmtN(c.ldDay || 0, 2)} / ${LBL('day', 'يوم')} · ${LBL('max', 'حد')} ${fmtN(c.ldCap ?? 10)}%`], [LBL('Payment / defects', 'الصرف / الضمان'), `${fmtN(c.pay ?? 30)} ${LBL('days', 'يوم')} · ${fmtN(c.dlp ?? 12)} ${LBL('months', 'شهر')}`]]);
+  else if (s.k === 'sch') { const it = c.items || [], bad = it.filter(x => !x.desc || !x.act || !N(x.qty)).length;
+    act = `${kv([[LBL('Rows', 'الصفوف'), fmtN(it.length)], [LBL('Value (excl. VAT)', 'القيمة بدون الضريبة'), `<b>${fmtN(SCON.value(c), 2)}</b> ${LBL('SAR', 'ريال')}`], [LBL('Incomplete rows', 'صفوف ناقصة'), bad ? `<span class="bad">${fmtN(bad)}</span>` : '0'], [LBL('Sections', 'الأقسام'), h([...new Set(it.map(x => x.sec).filter(Boolean))].join('، '))]])}${ed ? `<div class="scp-ab"><button class="btn" data-xo>${ic('dl')}${LBL('Excel form', 'نموذج Excel')}</button>${canImp('subinv') ? `<button class="btn" data-im>${ic('up')}${LBL('Import Word / Excel', 'استيراد Word / Excel')}</button>` : ''}</div>` : ''}`; }
+  else if (s.k === 'scope') act = kv([[LBL('Scope of works', 'نطاق الأعمال'), c.scope ? `<span class="scp-tx" dir="auto">${h(c.scope)}</span>` : ''], [LBL('Exclusions', 'الاستثناءات'), c.excl ? `<span class="scp-tx" dir="auto">${h(c.excl)}</span>` : ''], [LBL('Particular conditions', 'الشروط الخاصة'), c.part ? `<span class="scp-tx" dir="auto">${h(c.part)}</span>` : ''], [LBL('Signed copy', 'النسخة الموقعة'), c.sign ? linkA(c.sign, LBL('open', 'فتح')) : '']]);
+  else if (s.k === 'cl') { const G = SCON.gcOf(c), n = SCON.gcEd(c); act = `${kv([[LBL('Clauses', 'الفقرات'), fmtN(G.length)], [LBL('Source', 'المصدر'), c.gcl && c.gcl.length ? `<span class="bdg warn">${fmtN(n)} ${LBL('changed for this contract', 'معدّلة لهذا العقد')}</span>` : LBL('template of the project', 'نموذج المشروع')]])}<ol class="scp-cl">${G.map(x => `<li>${h(S.lang === 'ar' ? x[1] : x[0])}</li>`).join('')}</ol>${ed ? `<div class="scp-ab"><button class="btn pri" data-cl>${ic('pen')}${LBL('Edit the clauses of this contract', 'تعديل فقرات هذا العقد')}</button></div>` : ''}`; }
+  else if (s.k === 'pv') { const m = SCON.miss(c); act = `${m.length ? `<div class="notice warn">${ic('warn')}<div>${LBL('Still missing', 'ما زال ناقصاً')}: ${h(m.join('، '))}</div></div>` : `<div class="notice ok">${ic('ok')}<div>${LBL('The contract is complete and ready for approval.', 'العقد مكتمل وجاهز للاعتماد.')}</div></div>`}<div class="scp-ab"><button class="btn pri" data-pr>${ic('print')}${LBL('Print', 'طباعة')}</button><button class="btn" data-wd>${ic('dl')}Word</button><button class="btn" data-xl>${ic('dl')}Excel</button><button class="btn" data-vw>${ic('eye')}${LBL('Open full view', 'العرض الكامل')}</button></div>`;
+    wide = `<iframe class="scp-if" data-pf title="preview"></iframe>`; }
+  else if (s.k === 'apv') { act = `${APV.line(c, 'scon', { sm: 1 })}${c.pdf ? `<div class="notice ok">${ic('file')}<div>${LBL('Approved PDF kept', 'النسخة المعتمدة PDF محفوظة')}: <a href="#" data-op>${h(c.pdf.name)}</a></div></div>` : ''}${SCON.ok(c) ? `<div class="scp-ab"><button class="btn pri" data-gok>${ic('check')}${LBL('Open in Approved contracts', 'فتح في العقود المعتمدة')}</button></div>` : ''}`; wide = `<div data-apw></div>`; }
+  const H = [ed && c && s.sec ? `<button class="btn pri" data-ed="${s.sec}">${ic('pen')}${LBL('Register this step', 'تسجيل هذه المرحلة')}</button>` : ''].join('');
+  box.innerHTML = `<div class="scp-ph"><i class="${ok ? 'done' : ''}">${ok ? '✓' : i + 1}</i><b>${h(s.t)}</b>${c ? `<span class="bdg ${ok ? 'ok' : 'warn'}">${ok ? LBL('complete', 'مكتملة') : LBL('not complete', 'غير مكتملة')}</span>` : ''}<span class="sp"></span>${H}</div>
+    <div class="scp-pb ${wide ? 'wd' : ''}"><div class="scp-how"><h5>${ic('info')}${LBL('How to register', 'طريقة التسجيل')}</h5><ol>${s.how.map(x => `<li>${h(x)}</li>`).join('')}</ol></div><div class="scp-a">${act}</div>${wide ? `<div class="scp-w">${wide}</div>` : ''}</div>
+    <div class="scp-nv">${i ? `<button class="btn" data-gs="${i - 1}">${S.lang === 'ar' ? '→' : '←'} ${LBL('Previous', 'السابقة')}: ${h(S0[i - 1].t)}</button>` : ''}<span class="sp"></span>${i < S0.length - 1 ? `<button class="btn" data-gs="${i + 1}">${LBL('Next', 'التالية')}: ${h(S0[i + 1].t)} ${S.lang === 'ar' ? '←' : '→'}</button>` : ''}</div>`;
+  const q = (k, f) => { const b = box.querySelector(k); if (b) b.onclick = f; };
+  box.querySelectorAll('[data-gs]').forEach(b => b.onclick = () => { st.ps = +b.dataset.gs; render(true); });
+  box.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => SCON.edit(c, false, { sec: +b.dataset.ed, done }));
+  const sbs = box.querySelector('[data-sb]'); if (sbs) sbs.onchange = () => { st.sb = sbs.value; box.querySelector('[data-mk]').disabled = !st.sb; };
+  q('[data-ns]', () => SCON.subDlg(null, x => { st.sb = x._id; render(true); }));
+  q('[data-mk]', () => SCON.edit(null, false, { subId: st.sb, sec: 1, done }));
+  q('[data-imf]', () => SCON.importFile(null, x => SCON.edit(x, true, { done })));
+  q('[data-es]', () => SCON.subDlg(sb, () => render(true)));
+  q('[data-xo]', () => SCON.xlsx(c)); q('[data-im]', () => SCON.importFile(clone(c), x => SCON.edit(x, true, { sec: 3, done })));
+  q('[data-cl]', () => SCON.clauses(clone(c), async d => { if (await SCON.commit(d, 'clauses edited')) after(d); }));
+  q('[data-pr]', () => SCON.print(c)); q('[data-wd]', () => SCON.word(c)); q('[data-xl]', () => SCON.xlsx(c)); q('[data-vw]', () => SCON.open(c._id));
+  q('[data-op]', e => { e.preventDefault(); SFILE.open(c.pdf); }); q('[data-gok]', () => { st.v = 'ok'; render(true); });
+  const pf = box.querySelector('[data-pf]'); if (pf) { const d = pf.contentWindow.document; d.open(); d.write(SCON.html(c).replace('</head>', '<style>body{padding:14px 18px}</style></head>')); d.close(); }
+  const w = box.querySelector('[data-apw]'); if (w) SCON.apvBox(w, clone(c), d => after(d), () => render(true));
+};
+// the approval panel of a contract; it is shown only when the contract is complete (or the approvals already started)
+SCON.apvBox = (w, c, after, fin) => {
+  const m = SCON.miss(c); if (m.length && !APV.state(c, 'scon').done) { w.innerHTML = `<div class="notice warn">${ic('warn')}<div><b>${LBL('Complete the contract before sending it for approval', 'أكمل العقد قبل إرساله للاعتماد')}</b><br>${LBL('Missing', 'ناقص')}: ${h(m.join('، '))}</div></div>`; return; }
+  w.innerHTML = APV.panel(c, 'scon'); APV.wire(w, c, 'scon', async (d, what) => { const was = SCON.ok(SCON.byId(d._id) || {}); SCON.save(d, what); toast(T('saved'), 'ok'); if (after) after(d); if (!was && SCON.ok(d)) { await SCON.makePdf(d); if (fin) fin(d); } });
+};
+SCON.commit = async (c, what) => { const st0 = APV.state(c, 'scon');
+  if (st0.done && !(await confirmBox(st0.st === 'ok' ? LBL('Save as a new revision and open the approvals again?', 'الحفظ كإصدار جديد وإعادة فتح الاعتمادات؟') : LBL('Save and open the approvals again?', 'الحفظ وإعادة فتح الاعتمادات؟'), T('save')))) return false;
+  const ro = APV.reopen(c, 'scon'); SCON.save(c, ro === 'rev' ? `revision ${c.rev}` : what); toast(T('saved'), 'ok'); return true; };
+// the list bar shared by the approved and drafts branches
+SCON.listTop = (st, ed, chips, tot) => `<div class="si-top scp-lt"><div class="tb si-tb">${ed ? `<button class="btn pri si-new" data-new>${ic('plus')}${LBL('New contract', 'عقد جديد')}</button>` : ''}<input class="in search" data-q value="${h(st.q || '')}" placeholder="${h(LBL('Search no., subcontractor, works…', 'بحث بالرقم أو المقاول أو الأعمال…'))}">${tot}</div><div class="si-qb">${chips}</div></div><div class="tw sv-tw" data-t></div>`;
+SCON.chips = (F, A, cur) => F.map(([k, l, cls]) => { const n = A.filter(F.find(x => x[0] === k)[3]).length; return `<button class="si-q ${cls || ''} ${cur === k ? 'on' : ''}" data-fq="${k}" ${n || !k ? '' : 'disabled'}>${h(l)}<b>${fmtN(n)}</b></button>`; }).join('');
+SCON.wireList = (box, st, key, draw) => { const q = box.querySelector('[data-q]'); q.oninput = () => { st.q = q.value; draw(); };
+  box.querySelectorAll('[data-fq]').forEach(b => b.onclick = () => { st[key] = st[key] === b.dataset.fq ? '' : b.dataset.fq; box.querySelectorAll('[data-fq]').forEach(x => x.classList.toggle('on', x.dataset.fq === st[key])); draw(); });
+  const nb = box.querySelector('[data-new]'); if (nb) nb.onclick = () => { st.v = 'new'; st.cur = ''; st.ps = 0; render(true); }; };
+SCON.match = (c, q) => !q || [c.no, c.title, SCON.subName(SCON.sub(c.subId)), c.cat].join(' ').toLowerCase().includes(q);
+SCON.act = (box, ed) => box.querySelectorAll('[data-o]').forEach(r => r.onclick = async e => { const c = SCON.byId(r.dataset.o), a = (e.target.closest('[data-a]') || {}).dataset, act = a ? a.a : r.dataset.def || 'v';
+  if (act === 'e') return SCON.edit(c); if (act === 'w') return SCON.word(c); if (act === 'x') return SCON.xlsx(c); if (act === 'p') return SFILE.open(c.pdf); if (act === 'pr') return SCON.print(c); if (act === 'g') return SCON.goPath(c._id);
+  if (act === 'd') { if (!(await confirmBox(`${T('del')} ${h(c.no)}?`, T('del'), true))) return; const x = clone(c); x._del = true; SCON.save(x, 'deleted'); return render(true); }
+  SCON.open(c._id); });
+SCON.paneOk = (box, st, ed) => {
+  const A = SCON.list().filter(SCON.isOk), pdfOk = c => c.pdf && c.ap && c.pdf.rev === c.ap.rev;
+  const F = [['', LBL('All', 'الكل'), '', () => 1], ['cur', LBL('In force', 'سارية'), 'ok', c => SCON.ok(c)], ['rev', LBL('Revision in approval', 'إصدار جديد قيد الاعتماد'), 'wt', c => !SCON.ok(c)], ['inv', LBL('With invoices', 'عليها مستخلصات'), 'fin', c => SCON.invCount(c) > 0], ['np', LBL('Approved PDF missing', 'بدون PDF معتمد'), 'bad', c => !pdfOk(c)]];
+  box.innerHTML = SCON.listTop(st, ed, SCON.chips(F, A, st.fo || ''), `<span class="si-tot">${fmtN(A.length)} ${LBL('contracts', 'عقد')} · ${LBL('approved value', 'القيمة المعتمدة')} <b>${fmtN(sum(A, c => SCON.value(c.ap || c)), 2)}</b> ${LBL('SAR', 'ريال')}</span>`);
+  const draw = () => { const q = (st.q || '').toLowerCase(), f = (F.find(x => x[0] === (st.fo || '')) || F[0])[3], R = A.filter(c => f(c) && SCON.match(c, q));
+    box.querySelector('[data-t]').innerHTML = `<table class="t scp-ft sc-t"><colgroup><col class="w-no"><col><col class="w-ct"><col class="w-v"><col class="w-d"><col class="w-i"><col class="w-pd"><col class="w-ac"></colgroup><thead><tr><th>${LBL('No.', 'الرقم')}</th><th>${LBL('Subcontractor / works', 'مقاول الباطن / الأعمال')}</th><th>${LBL('Category', 'التصنيف')}</th><th class="n">${LBL('Approved value (excl. VAT)', 'القيمة المعتمدة بدون الضريبة')}</th><th>${LBL('Approved on', 'تاريخ الاعتماد')}</th><th class="c">${LBL('Invoices', 'المستخلصات')}</th><th>${LBL('Approved copy', 'النسخة المعتمدة')}</th><th></th></tr></thead><tbody>${R.map(c => { const ap = c.ap || SCON.snap(c);
+      return `<tr class="clk" data-o="${c._id}"><td><b dir="ltr">${h(c.no)}</b>${ap.rev ? ` <span class="bdg navy">Rev ${ap.rev}</span>` : ''}${c._demo ? ` <span class="bdg warn">${LBL('demo', 'تجريبي')}</span>` : ''}</td><td><b dir="auto">${h(SCON.subName(SCON.sub(c.subId)))}</b><div class="tiny muted" dir="auto">${h(c.title || '')}</div>${!SCON.ok(c) ? `<div class="tiny wt">${ic('reload')}Rev ${c.rev || 0} ${LBL('in approval', 'قيد الاعتماد')} – ${LBL('invoices on', 'المستخلصات على')} Rev ${ap.rev}</div>` : ''}</td><td class="tiny">${c.cat ? `${h(c.cat)} · ${h(ADICT.catName(c.cat))}` : ''}</td><td class="n"><b>${fmtN(SCON.value(ap), 2)}</b></td><td class="tiny" dir="ltr">${h(ap.at ? D.fmt(String(ap.at).slice(0, 10)) : '')}</td><td class="c">${fmtN(SCON.invCount(c))}</td><td class="tiny">${pdfOk(c) ? `<a href="#" data-a="p">${ic('file')} PDF</a>` : `<span class="bad">${LBL('not made', 'لم يُنشأ')}</span>`}</td>
+        <td class="nw sv-ac"><button class="btn sm ghost" data-a="v" title="${h(LBL('View', 'عرض'))}">${ic('eye')}</button><button class="btn sm ghost" data-a="pr" title="${h(LBL('Print', 'طباعة'))}">${ic('print')}</button><button class="btn sm ghost" data-a="w" title="Word">W</button><button class="btn sm ghost" data-a="x" title="Excel">X</button>${ed ? `<button class="btn sm ghost" data-a="e" title="${h(LBL('Edit = new revision', 'تعديل = إصدار جديد'))}">${ic('pen')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table>${R.length ? '' : `<div class="empty">${A.length ? LBL('No contract matches', 'لا يوجد عقد مطابق') : LBL('No approved contract yet. Contracts arrive here after their last approval.', 'لا توجد عقود معتمدة بعد. تنتقل العقود إلى هنا بعد آخر تعميد.')}</div>`}`;
+    box.querySelectorAll('[data-a="p"]').forEach(a => a.addEventListener('click', e => e.preventDefault())); SCON.act(box, ed); };
+  SCON.wireList(box, st, 'fo', draw); draw();
+};
+SCON.paneDraft = (box, st, ed) => {
+  const A = SCON.list().filter(c => !SCON.isOk(c)), S0 = SCON.STEPS(), sv = c => APV.state(c, 'scon').st;
+  const F = [['', LBL('All', 'الكل'), '', () => 1], ['draft', LBL('Being prepared', 'قيد الإعداد'), '', c => sv(c) === 'draft'], ['inc', LBL('Incomplete', 'غير مكتمل'), 'wt', c => SCON.miss(c).length > 0], ['sub', LBL('In approval', 'قيد الاعتماد'), 'fin', c => sv(c) === 'sub'], ['ret', LBL('Returned', 'معادة'), 'bad', c => sv(c) === 'ret']];
+  box.innerHTML = SCON.listTop(st, ed, SCON.chips(F, A, st.fd || ''), `<span class="si-tot">${fmtN(A.length)} ${LBL('drafts', 'مسودة')} · ${LBL('value', 'القيمة')} <b>${fmtN(sum(A, SCON.value), 2)}</b> ${LBL('SAR', 'ريال')}</span>`);
+  const draw = () => { const q = (st.q || '').toLowerCase(), f = (F.find(x => x[0] === (st.fd || '')) || F[0])[3], R = A.filter(c => f(c) && SCON.match(c, q));
+    box.querySelector('[data-t]').innerHTML = `<table class="t scp-ft sc-t"><colgroup><col class="w-no"><col><col class="w-v"><col class="w-pg"><col class="w-ap"><col class="w-d"><col class="w-ac2"></colgroup><thead><tr><th>${LBL('No.', 'الرقم')}</th><th>${LBL('Subcontractor / works', 'مقاول الباطن / الأعمال')}</th><th class="n">${LBL('Value (excl. VAT)', 'القيمة بدون الضريبة')}</th><th>${LBL('Build steps', 'مراحل البناء')}</th><th>${LBL('Approval path', 'مسار الاعتماد')}</th><th>${LBL('Last update', 'آخر تحديث')}</th><th></th></tr></thead><tbody>${R.map(c => { const n = S0.filter(s => s.ok(c)).length, nx = S0.find(s => !s.ok(c));
+      return `<tr class="clk" data-o="${c._id}" data-def="g"><td><b dir="ltr">${h(c.no)}</b>${c._demo ? ` <span class="bdg warn">${LBL('demo', 'تجريبي')}</span>` : ''}</td><td><b dir="auto">${h(SCON.subName(SCON.sub(c.subId)) || '—')}</b><div class="tiny muted" dir="auto">${h(c.title || '')}</div></td><td class="n">${fmtN(SCON.value(c), 2)}</td><td><div class="scp-pg"><div class="scp-bar"><i style="width:${Math.round(n / S0.length * 100)}%"></i></div><b>${n}/${S0.length}</b></div>${nx ? `<div class="tiny muted">${LBL('next', 'التالية')}: ${h(nx.t)}</div>` : ''}</td><td>${APV.line(c, 'scon', { mini: 1 })}</td><td class="tiny">${h(c._at ? TS(c._at, 16) : '')}${c._by ? `<div class="muted">${h(String(c._by).split(' (')[0])}</div>` : ''}</td>
+        <td class="nw sv-ac">${ed ? `<button class="btn sm pri" data-a="g">${LBL('Continue', 'متابعة')}</button>` : ''}<button class="btn sm ghost" data-a="v" title="${h(LBL('View', 'عرض'))}">${ic('eye')}</button><button class="btn sm ghost" data-a="w" title="Word">W</button>${SCON.canDel(c) && !SCON.invCount(c) ? `<button class="btn sm ghost danger" data-a="d" title="${h(T('del'))}">${ic('trash')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table>${R.length ? '' : `<div class="empty">${A.length ? LBL('No draft matches', 'لا توجد مسودة مطابقة') : LBL('No drafts. A contract stays here until its last approval.', 'لا توجد مسودات. يبقى العقد هنا حتى آخر تعميد.')}</div>`}`;
+    SCON.act(box, ed); };
+  SCON.wireList(box, st, 'fd', draw); draw();
 };
 SCON.paneSubs = (box, st, ed) => {
   const L = SCON.subsL().sort((a, b) => SCON.subName(a).localeCompare(SCON.subName(b))), C = SCON.list(), q0 = st.qs || '';

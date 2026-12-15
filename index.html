@@ -5824,11 +5824,12 @@ Object.assign(NF, {
   rx: () => /[-−]?\d[\d,]*(?:\.\d+)?[    ]?[KkMB](?![A-Za-z؀-ۿ])/g,
   full: v => fmtN(v, Math.abs(v - Math.round(v)) < 0.005 ? 0 : 2),
   get(t) { const v = NF.m.get(NF.key(t)); return v === undefined ? null : v; },
+  t: (s, v) => isNum(v) && NF.rx().test(String(s)) ? `${s} (${NF.full(N(v))})` : s,   // chart bar title: shortened label + full value
   inl(s) { return String(s).replace(NF.rx(), t => { const v = NF.get(t); return v === null ? t : `${t} (${NF.full(v)})`; }); },   // tooltip values
   // [[shown, full]] of the shortened numbers of el (or, for a large element, of the hovered part tg); skip = texts that already give them
   rows(el, tg, skip) {
     if (!el || !el.textContent) return [];
-    const sc = el.textContent.length <= 600 || !tg || !el.contains(tg) ? el : tg, tx = sc.textContent || '';
+    const sc = el.textContent.length <= 600 || !tg || !el.contains(tg) ? el : tg, tx = NF.txt(sc);
     if (tx.length > 3000) return [];
     const done = new Set(), out = [], sk = (skip || []).filter(Boolean).map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(' ');
     (sk.match(NF.rx()) || []).forEach(t => done.add(NF.key(t)));
@@ -5837,6 +5838,8 @@ Object.assign(NF, {
     (tx.match(NF.rx()) || []).forEach(t => { const v = NF.get(t); if (v !== null) add(t.trim(), v, NF.key(t)); });
     return out;
   },
+  // text of el with its text nodes kept apart (textContent glues "115.67M" to the next line's word)
+  txt(el) { if (el.nodeType === 3) return el.nodeValue || ''; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), out = []; let n, len = 0; while ((n = w.nextNode()) && len < 4000) { out.push(n.nodeValue); len += n.nodeValue.length; } return out.join(' \n'); },
   dl: rows => `<dl>${rows.map(([s, v]) => `<dt dir="ltr">${h(s)}</dt><dd dir="ltr">${h(v)}</dd>`).join('')}</dl>`,
   sect: rows => rows.length ? `<div class="nfs"><i>${h(S.lang === 'ar' ? 'القيمة كاملة' : 'Full value')}</i>${NF.dl(rows)}</div>` : '',
   // whole text of a number cut by its box (ellipsis / clamp / field too narrow)
@@ -14157,7 +14160,7 @@ function svgCols({ w, h: hh, cats, bars = [], lines = [], fmt = v => fmtN(v), yM
   const Y = v => T + (1 - N(v) / M) * (hh - T - B), X = i => L + bw * i + bw / 2;
   const grid = [0, .25, .5, .75, 1].map(f => `<line x1="${L}" x2="${w - R}" y1="${Y(f * M)}" y2="${Y(f * M)}" stroke="#E6EBF0"/><text x="${L - 6}" y="${Y(f * M) + 4}" text-anchor="end" font-size="10.5" fill="#5B6B7A">${fmt(f * M)}</text>`).join('');
   const nb = bars.length, gw = Math.min(46, bw * 0.72), cw = gw / Math.max(1, nb);
-  const bs = bars.map((b, j) => `<g data-c="${b.c}">` + b.v.map((v, i) => N(v) ? `<rect x="${(X(i) - gw / 2 + j * cw).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(cw - 1).toFixed(1)}" height="${(Y(0) - Y(v)).toFixed(1)}" fill="${b.c}" rx="2"><title>${h(cats[i])}: ${fmt(v)}</title></rect>` : '').join('') + '</g>').join('');
+  const bs = bars.map((b, j) => `<g data-c="${b.c}">` + b.v.map((v, i) => N(v) ? `<rect x="${(X(i) - gw / 2 + j * cw).toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(cw - 1).toFixed(1)}" height="${(Y(0) - Y(v)).toFixed(1)}" fill="${b.c}" rx="2"><title>${h(cats[i])}: ${NF.t(fmt(v), v)}</title></rect>` : '').join('') + '</g>').join('');
   const ls = lines.map(l => { const q = l.v.map((v, i) => [v, i]).filter(([v]) => v != null); return `<g data-c="${l.c}"><polyline fill="none" stroke="${l.c}" stroke-width="2.5" points="${q.map(([v, i]) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}"/>${q.map(([v, i]) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3" fill="#fff" stroke="${l.c}" stroke-width="2"/>`).join('')}</g>`; }).join('');   // a null value leaves the point out (no data that month)
   const step = Math.ceil(n / 12); const xl = cats.map((c, i) => i % step ? '' : `<text x="${X(i)}" y="${hh - B + 16}" text-anchor="middle" font-size="10.5" fill="#5B6B7A">${h(String(c).slice(0, 14))}</text>`).join('');
   return `<svg viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}" role="img"><line x1="${L}" x2="${w - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="#B4C0CA"/>${grid}${bs}${ls}${xl}</svg>`;
@@ -16484,7 +16487,7 @@ function _svgCombo({ w, h: hh, cats, bars = [], lines = [], fmtL = v => fmtN(v),
   const grid = [0, .25, .5, .75, 1].map(f => `<line x1="${L}" x2="${w - Rm}" y1="${YL(f * mL)}" y2="${YL(f * mL)}" stroke="#EEF2F5"/><text x="${L - 6}" y="${YL(f * mL) + 4}" text-anchor="end" font-size="10" fill="#5B6B7A">${fmtL(f * mL)}</text>`).join('')
     + (tot ? [0, .25, .5, .75, 1].map(f => { const v = f * tot; return v <= mR ? `<text x="${w - Rm + 6}" y="${YR(v) + 4}" font-size="10" fill="#5B6B7A">${Math.round(f * 100)}%</text>` : ''; }).join('') : '');
   const nb = bars.length, gw = Math.min(bars.gw || 30, bw * 0.78), cw = gw / Math.max(1, nb);
-  const bs = bars.map((b, j) => `<g data-c="${b.c}">` + b.v.map((v, i) => v != null && N(v) ? `<rect x="${(X(i) - gw / 2 + j * cw).toFixed(1)}" y="${YL(v).toFixed(1)}" width="${Math.max(1, cw - 1).toFixed(1)}" height="${Math.max(0, YL(0) - YL(v)).toFixed(1)}" fill="${b.c}" rx="1.5"${b.op && b.op(i) < 1 ? ` opacity="${b.op(i)}"` : ''}><title>${h(cats[i])} · ${h(b.n || '')}: ${fmtL(v)}</title></rect>${b.lbl && b.lbl(i, v) ? `<text x="${(X(i) - gw / 2 + j * cw + cw / 2).toFixed(1)}" y="${(YL(v) - 4).toFixed(1)}" text-anchor="middle" font-size="${b.fs || 9.5}" font-weight="700" fill="${b.lc || '#2F3D4A'}">${b.lbl(i, v)}</text>` : ''}` : '').join('') + '</g>').join('');
+  const bs = bars.map((b, j) => `<g data-c="${b.c}">` + b.v.map((v, i) => v != null && N(v) ? `<rect x="${(X(i) - gw / 2 + j * cw).toFixed(1)}" y="${YL(v).toFixed(1)}" width="${Math.max(1, cw - 1).toFixed(1)}" height="${Math.max(0, YL(0) - YL(v)).toFixed(1)}" fill="${b.c}" rx="1.5"${b.op && b.op(i) < 1 ? ` opacity="${b.op(i)}"` : ''}><title>${h(cats[i])} · ${h(b.n || '')}: ${NF.t(fmtL(v), v)}</title></rect>${b.lbl && b.lbl(i, v) ? `<text x="${(X(i) - gw / 2 + j * cw + cw / 2).toFixed(1)}" y="${(YL(v) - 4).toFixed(1)}" text-anchor="middle" font-size="${b.fs || 9.5}" font-weight="700" fill="${b.lc || '#2F3D4A'}">${b.lbl(i, v)}</text>` : ''}` : '').join('') + '</g>').join('');
   const ls = lines.map(l => { const q = l.v.map((v, i) => [v, i]).filter(([v]) => v != null); return `<g data-c="${l.c}"><polyline fill="none" stroke="${l.c}" stroke-width="${l.wd || 2.4}" ${l.dash ? `stroke-dasharray="${l.dash}"` : ''} points="${q.map(([v, i]) => `${X(i).toFixed(1)},${YR(v).toFixed(1)}`).join(' ')}"/>`
     + q.map(([v, i]) => `${l.marks ? `<circle cx="${X(i).toFixed(1)}" cy="${YR(v).toFixed(1)}" r="3.2" fill="#fff" stroke="${l.c}" stroke-width="2"/>` : ''}${l.lbl && l.lbl(i, v) ? (l.box ? (() => { const s = l.lbl(i, v), wd = s.length * 5.6 + 8, y = l.below ? YR(v) + 5 : YR(v) - 15; return `<rect x="${(X(i) - wd / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${wd.toFixed(1)}" height="13" rx="3" fill="${l.c}" opacity=".9"/><text x="${X(i).toFixed(1)}" y="${(y + 9.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${s}</text>`; })() : `<text x="${X(i).toFixed(1)}" y="${(YR(v) + (l.below ? 15 : -8)).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${l.c}" paint-order="stroke" stroke="#fff" stroke-width="3">${l.lbl(i, v)}</text>`) : ''}`).join('') + '</g>'; }).join('');
   const step = Math.max(1, Math.ceil(n / Math.max(4, (w - L - Rm) / 54))), xl = cats.map((c, i) => i % step ? '' : `<text x="${X(i)}" y="${hh - B + 15}" text-anchor="middle" font-size="10" fill="#5B6B7A">${h(c)}</text>`).join('');

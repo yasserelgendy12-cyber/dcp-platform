@@ -3395,6 +3395,17 @@ label.f.req>:first-child::after,.f.req>span:first-child::after{content:" *";colo
 .spk .spk-t td{vertical-align:top}.spk .spk-t tr.muted{opacity:.55}
 .spk .spk-n{margin-top:10px}.spk .spk-n summary{cursor:pointer;font-weight:700;display:flex;gap:6px;align-items:center}
 .spk .spk-n ul{margin:6px 0 0;padding-inline-start:18px;font-size:12.5px;line-height:1.7;max-height:24vh;overflow:auto}
+/* decision 186: signed copies */
+.sg-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card);display:grid;gap:6px}
+.sg-box.ok{border-color:#9fd3b4;background:#f3fbf6}.sg-box.wt{border-color:#f1c27d;background:#fffaf1}.sg-box.off{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12.5px}
+.sg-box .sg-h{display:flex;gap:6px;align-items:center}.sg-box .sg-h svg{width:16px;height:16px}.sg-box.ok .sg-h{color:#17804a}.sg-box.wt .sg-h{color:#b26b00}
+.sg-box p{margin:0;font-size:12.5px;color:var(--muted)}.sg-box .sg-f{display:grid;font-size:12.5px}.sg-box .sg-f small{color:var(--muted)}
+.sg-box .sg-a{display:flex;gap:6px;flex-wrap:wrap}.sg-box .sg-dc{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;border-top:1px dashed var(--line);padding-top:6px}
+.sg-box .sg-dc a{display:inline-flex;gap:4px;align-items:center}.sg-box .sg-dc svg{width:13px;height:13px}
+.sg-b{display:inline-flex;gap:4px;align-items:center;font-size:11px;font-weight:700;border-radius:20px;padding:1px 8px;margin-top:3px}.sg-b svg{width:12px;height:12px}
+.sg-b.ok{background:#e6f6ec;color:#17804a}.sg-b.wt{background:#fff3df;color:#b26b00}
+.sg-vw .sg-if{width:100%;height:72vh;border:0;border-radius:8px;background:#f4f5f7}.sg-vw .sg-im{text-align:center}.sg-vw .sg-im img{max-width:100%;max-height:72vh}
+.sg-bk .sg-bt select{max-width:280px}.sg-bk tr.sg-no td{background:#fff7ec}
 
 </style>
 </head>
@@ -9378,7 +9389,7 @@ h1{font-size:16pt;color:#0F2A4A;margin:6px 0 0;text-align:center}h2{font-size:11
 .gc .cl{margin:0 0 6px;break-inside:avoid}.gc b{color:#0F2A4A}.gc p{margin:2px 0 0;line-height:1.5;text-align:justify}
 .sg2 td{border:1px solid #DCE3EC;padding:8px;height:34mm;vertical-align:top;width:50%}.sg2 b,.sg2 span,.sg2 i{display:block}.sg2 span{color:#4A5668;margin:2px 0 18mm}.sg2 i{font-size:7.5pt;color:#7B8698;font-style:normal;border-top:1px dashed #B8C4D4;padding-top:2px}
 .ap th{background:#F3F6FA;color:#0F2A4A;padding:3px;font-size:8pt;border:1px solid #DCE3EC}.ap td{border:1px solid #DCE3EC;padding:4px;font-size:8.3pt;height:9mm}.ft{margin-top:14px;font-size:7pt;color:#7B8698;text-align:center}`,
-  print(c) { const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'; document.body.appendChild(fr);
+  async print(c) { await SGN.pre(c); const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'; document.body.appendChild(fr);
     const d = fr.contentWindow.document; d.open(); d.write(SCON.html(c)); d.close(); let done = false; FN.print('scon', c.no + (c.rev ? ' Rev ' + c.rev : ''), d);
     const fire = () => { if (done) return; done = true; setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast(e.message, 'bad'); } setTimeout(() => fr.remove(), 60000); }, 350); };
     Promise.all(Array.from(d.images).map(i => i.complete ? 1 : new Promise(x => { i.onload = i.onerror = x; }))).then(() => d.fonts && d.fonts.ready ? d.fonts.ready : 0).then(fire); setTimeout(fire, 2500); },
@@ -9394,7 +9405,7 @@ SCON.subDlg = (s0, onSaved, kind0) => {
     ? `<div class="fgrid">${fl('nameAr', 'Name as in the ID (Arabic)', 'الاسم كما في الهوية (عربي)', { w: 1, dir: 'rtl', req: 1 })}${fl('name', 'Name in English (optional)', 'الاسم بالإنجليزي (اختياري)', { w: 1, dir: 'ltr' })}
 ${fl('idNo', 'ID number (national 1… / resident 2…)', 'رقم الهوية (مواطن 1… / مقيم 2…)', { dir: 'ltr', req: 1, ph: '10 digits' })}
         ${fl('phone', 'Mobile', 'الجوال', { dir: 'ltr' })}${cat}${fl('email', 'Email (optional)', 'البريد (اختياري)', { dir: 'ltr' })}${fl('bank', 'Bank (optional)', 'البنك (اختياري)', { list: 'scBank' })}${SOPT.dl('scBank', SOPT.bank)}${fl('iban', 'IBAN (optional)', 'الآيبان (اختياري)', { dir: 'ltr' })}
-        <div class="f w2 sb-id"><span>${LBL('Copy of the ID (image) – printed with the contract for signature', 'صورة الهوية – تُطبع مع العقد لتوقيع المقاول')} <b class="rq">*</b></span><div class="sb-idw"><div class="sb-idp" data-ip>${s.idImg ? `<img src="${s.idImg}" alt="">` : `<span class="muted tiny">${LBL('No image yet', 'لا توجد صورة بعد')}</span>`}</div><div class="sb-idb"><label class="btn">${ic('up')}${LBL('Choose image', 'اختيار صورة')}<input type="file" accept="image/*" data-img hidden></label>${s.idImg ? `<button class="btn ghost danger" data-ix>${ic('trash')}${LBL('Remove', 'حذف')}</button>` : ''}<span class="tiny muted">${LBL('JPG / PNG; reduced automatically.', 'JPG / PNG؛ يُصغّر حجمها آلياً.')}</span></div></div></div>${fl('notes', 'Notes', 'ملاحظات', { w: 1 })}</div>`
+        <div class="f w2 sb-id"><span>${LBL('Copy of the ID (image) – printed with the contract for signature', 'صورة الهوية – تُطبع مع العقد لتوقيع المقاول')} <b class="rq">*</b></span><div class="sb-idw"><div class="sb-idp" data-ip>${s.idImg ? `<img src="${s.idImg}" alt="">` : s.idRef ? `<button class="btn sm" data-iv>${ic('eye')}${LBL('On OneDrive – view', 'على OneDrive – عرض')}</button>` : `<span class="muted tiny">${LBL('No image yet', 'لا توجد صورة بعد')}</span>`}</div><div class="sb-idb"><label class="btn">${ic('up')}${LBL('Choose image', 'اختيار صورة')}<input type="file" accept="image/*" data-img hidden></label>${s.idImg || s.idRef ? `<button class="btn ghost danger" data-ix>${ic('trash')}${LBL('Remove', 'حذف')}</button>` : ''}<span class="tiny muted">${LBL('JPG / PNG; reduced automatically.', 'JPG / PNG؛ يُصغّر حجمها آلياً.')}</span></div></div></div>${fl('notes', 'Notes', 'ملاحظات', { w: 1 })}</div>`
     : `<div class="fgrid">${fl('name', 'Name EN', 'الاسم EN', { w: 1, dir: 'ltr' })}${fl('nameAr', 'Name AR', 'الاسم AR', { w: 1, dir: 'rtl' })}${fl('cr', 'Commercial registration', 'السجل التجاري', { dir: 'ltr', req: 1 })}${fl('vat', 'VAT No.', 'الرقم الضريبي', { dir: 'ltr' })}
         ${cat}${fl('rep', 'Representative', 'الممثل')}${fl('phone', 'Phone', 'الجوال', { dir: 'ltr' })}${fl('email', 'Email', 'البريد', { dir: 'ltr' })}${fl('addr', 'Address', 'العنوان', { w: 1 })}${fl('bank', 'Bank', 'البنك', { list: 'scBank' })}${SOPT.dl('scBank', SOPT.bank)}${fl('iban', 'IBAN', 'الآيبان', { dir: 'ltr' })}${fl('notes', 'Notes', 'ملاحظات', { w: 1 })}</div>`;
   modal({ title: `${LBL('Subcontractor', 'مقاول الباطن')} — ${isNew ? LBL('New', 'جديد') : h(SCON.subName(s))}`, size: 'sb-dlg', body: `<div class="sb-kd">${[['co', 'building', LBL('Company / establishment', 'شركة / مؤسسة'), LBL('CR, VAT No. – full subcontract', 'سجل تجاري ورقم ضريبي – عقد كامل')], ['ind', 'user', LBL('Individual', 'شخص (فرد)'), LBL('ID number + ID image – short contract', 'رقم الهوية + صورتها – عقد مختصر')]].map(([k, i, t, d]) => `<button class="${s.kind === k ? 'on' : ''}" data-kd="${k}" ${!isNew && s.kind !== k && SCON.consL().some(c => c.subId === s._id) ? 'disabled' : ''}>${ic(i)}<span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div><div data-fb>${body()}</div>`,
@@ -9402,15 +9413,16 @@ ${fl('idNo', 'ID number (national 1… / resident 2…)', 'رقم الهوية (
     onMount: (el, close) => { el.querySelector('[data-c]').onclick = close;
       const read = () => el.querySelectorAll('[data-fb] [data-f]').forEach(i => { const v = i.value.trim(); if (v) s[i.dataset.f] = v; else delete s[i.dataset.f]; });
       const wire = () => { const f = el.querySelector('[data-img]'); if (f) f.onchange = async () => { const x = f.files[0]; if (!x) return; try { read(); s.idImg = await SCON.shrink(x); el.querySelector('[data-fb]').innerHTML = body(); wire(); } catch (e) { toast(e.message, 'bad'); } };
-        const ix = el.querySelector('[data-ix]'); if (ix) ix.onclick = () => { read(); delete s.idImg; el.querySelector('[data-fb]').innerHTML = body(); wire(); }; };
+        const iv = el.querySelector('[data-iv]'); if (iv) iv.onclick = () => SGN.view(s.idRef, LBL('ID copy', 'صورة الهوية')); const ix = el.querySelector('[data-ix]'); if (ix) ix.onclick = () => { read(); delete s.idImg; delete s.idRef; el.querySelector('[data-fb]').innerHTML = body(); wire(); }; };
       wire();
       el.querySelectorAll('[data-kd]').forEach(b => b.onclick = () => { read(); s.kind = b.dataset.kd; el.querySelectorAll('[data-kd]').forEach(x => x.classList.toggle('on', x === b)); el.querySelector('[data-fb]').innerHTML = body(); wire(); });
-      el.querySelector('[data-s]').onclick = () => { read();
+      el.querySelector('[data-s]').onclick = async () => { read();
         if (s.kind === 'ind') { if (!s.nameAr && !s.name) return toast(LBL('Enter the name as in the ID', 'أدخل الاسم كما في الهوية'), 'bad'); if (!s.idNo) return toast(LBL('Enter the ID number', 'أدخل رقم الهوية'), 'bad');
-          if (!/^[12]\d{9}$/.test(s.idNo)) return toast(LBL('The ID number is 10 digits starting with 1 (national) or 2 (resident)', 'رقم الهوية 10 أرقام يبدأ بـ 1 (مواطن) أو 2 (مقيم)'), 'bad'); if (!s.idImg) return toast(LBL('Add the image of the ID', 'أضف صورة الهوية'), 'bad');
+          if (!/^[12]\d{9}$/.test(s.idNo)) return toast(LBL('The ID number is 10 digits starting with 1 (national) or 2 (resident)', 'رقم الهوية 10 أرقام يبدأ بـ 1 (مواطن) أو 2 (مقيم)'), 'bad'); if (!s.idImg && !s.idRef) return toast(LBL('Add the image of the ID', 'أضف صورة الهوية'), 'bad');
           s.idType = s.idNo[0] === '1' ? 'nid' : 'iqama'; ['cr', 'vat', 'rep', 'addr'].forEach(k => delete s[k]); }
-        else { if (!s.name && !s.nameAr) return toast(LBL('Enter the name', 'أدخل الاسم'), 'bad'); ['idNo', 'idType', 'idImg'].forEach(k => delete s[k]); }
+        else { if (!s.name && !s.nameAr) return toast(LBL('Enter the name', 'أدخل الاسم'), 'bad'); ['idNo', 'idType', 'idImg', 'idRef'].forEach(k => delete s[k]); }
         if (!s.no) s.no = SCON.nextSubNo();
+        if (s.idImg && !s._demo && SGN.store()) { try { await SGN.idPut(s); } catch (e) { toast(`${LBL('ID image kept in the database', 'بقيت صورة الهوية في قاعدة البيانات')}: ${e.message}`, 'bad'); } }   // decision 186: the ID image goes to OneDrive
         if (s._demo) SDEMO.put('subs', s); else { const L = S.db.subs = S.db.subs || []; const i = L.findIndex(x => x._id === s._id); stamp(s); if (i < 0) L.push(s); else L[i] = s; touch('subcontractor', `${SCON.subName(s, 'en')}${s.kind === 'ind' ? ' (individual)' : ''}`); } toast(T('saved'), 'ok'); close(); onSaved ? onSaved(s) : render(true); }; } });
 };
 // an image reduced to at most 1400 px (JPEG): the ID copy kept inside the project database
@@ -9424,6 +9436,7 @@ SCON.open = id => {
   modal({ title: `${h(c.no)} — ${h(SCON.subName(s))}`, size: 'lg sc-vw', body: `${c._demo ? SDEMO.banner() : ''}${APV.line(c, 'scon')}<div class="sc-v"><div class="sc-vl">
       <div class="sc-vh"><div><b dir="auto">${h(c.title || '')}</b><span>${c.cat ? `${h(c.cat)} · ${h(ADICT.catName(c.cat))} · ` : ''}${h(LBL(...SCON.TYPES[c.type || 'rm']))}</span></div><div class="sc-vv"><b>${fmtN(val, 2)}</b><span>${LBL('SAR excl. VAT', 'ريال بدون ضريبة')}</span></div></div>
       ${c.pdf ? `<div class="notice ok">${ic('file')}<div>${LBL('Approved PDF kept', 'النسخة المعتمدة PDF محفوظة')}: <a href="#" data-op>${h(c.pdf.name)}</a> · Rev ${c.pdf.rev} · ${h(TS(c.pdf.at, 16))}</div></div>` : ''}
+      <div data-sgw>${SGN.box(c, 'con')}</div>
       ${c.ap && APV.state(c, 'scon').st !== 'ok' ? `<div class="notice info">${ic('info')}<div>${LBL('The invoices use the approved revision', 'المستخلصات تستخدم الإصدار المعتمد')} Rev ${c.ap.rev} (${h(TS(c.ap.at, 10))}) ${LBL('until this revision is approved.', 'حتى اعتماد هذا الإصدار.')}</div></div>` : ''}
       <div class="sc-kv">${[[LBL('Date', 'التاريخ'), c.date ? D.fmt(c.date) : ''], [LBL('Start → completion', 'البدء ← الإنجاز'), `<span dir="ltr">${c.start ? D.fmt(c.start) : '—'} → ${c.end ? D.fmt(c.end) : '—'}</span>`], [LBL('Retention', 'المحتجز'), `${fmtN(c.ret ?? 10)}%`], [LBL('Advance / recovery', 'الدفعة المقدمة / الاسترداد'), `${fmtN(c.adv || 0)}% / ${fmtN(c.advRec || 0)}%`], [LBL('Performance security', 'ضمان التنفيذ'), `${fmtN(c.perf ?? 10)}%`], [LBL('VAT', 'الضريبة'), `${fmtN(c.vat ?? 15)}%`], [LBL('Payment', 'الصرف'), `${fmtN(c.pay ?? 30)} ${LBL('days', 'يوم')}`], [LBL('Defects period', 'فترة الضمان'), `${fmtN(c.dlp ?? 12)} ${LBL('months', 'شهر')}`], [LBL('Signed copy', 'النسخة الموقعة'), c.sign ? linkA(c.sign, LBL('open', 'فتح')) : '—']].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>
       ${SCON.addsBox(c)}
@@ -9433,6 +9446,7 @@ SCON.open = id => {
     onMount: (el, close) => {
       const w = el.querySelector('[data-apw]');
       SCON.apvBox(w, c, d => { close(); render(true); if (!SCON.ok(d)) SCON.open(d._id); }, d => SCON.open(d._id));
+      SGN.wire(el.querySelector('[data-sgw]'), c, 'con', c, SGN.saveCon, () => { close(); render(true); SCON.open(c._id); }); SGN.pre(c);
       el.querySelector('[data-pr]').onclick = () => SCON.print(c); el.querySelector('[data-xl]').onclick = () => SCON.xlsx(c); el.querySelector('[data-wd]').onclick = () => SCON.word(c);
       const op = el.querySelector('[data-op]'); if (op) op.onclick = e2 => { e2.preventDefault(); SFILE.open(c.pdf); };
       const mk = el.querySelector('[data-mk]'); if (mk) mk.onclick = async () => { mk.disabled = true; await SCON.makePdf(c); close(); render(true); SCON.open(c._id); };
@@ -9626,7 +9640,7 @@ SCON.htmlInd = c => {
     <h3>3- ${L('Conditions', 'الشروط')}</h3><ol class="cl">${cl}</ol>${c.part ? `<p class="tx bx">${h(c.part)}</p>` : ''}
     ${SCON.addsNote(c, L)}
     <table class="sg"><tr><td><b>${L('First party', 'الطرف الأول')}</b><span>${h(PJ)}</span><i>${L('Signature', 'التوقيع')}</i></td><td><b>${L('Second party – contractor', 'الطرف الثاني – المقاول')}</b><span>${h(F.sub)}</span><i>${L('Signature / fingerprint', 'التوقيع / البصمة')}</i></td></tr></table>
-    ${s.idImg ? `<div class="idp"><h3>${L('Copy of the ID of the Second Party', 'صورة هوية الطرف الثاني')}</h3><img src="${s.idImg}" alt=""><p>${h(F.sub)} · <span dir="ltr">${h(s.idNo || '')}</span></p><div class="sg1">${L('Signature of the Second Party', 'توقيع الطرف الثاني')}: ..............................</div></div>` : ''}
+    ${(s.idImg || SGN.idc(s)) ? `<div class="idp"><h3>${L('Copy of the ID of the Second Party', 'صورة هوية الطرف الثاني')}</h3><img src="${s.idImg || SGN.idc(s)}" alt=""><p>${h(F.sub)} · <span dir="ltr">${h(s.idNo || '')}</span></p><div class="sg1">${L('Signature of the Second Party', 'توقيع الطرف الثاني')}: ..............................</div></div>` : ''}
   </body></html>`;
 };
 SCON.CSSI = `*{box-sizing:border-box}body{font-family:"IBM Plex Sans Arabic",Arial,sans-serif;font-size:10.5pt;color:#111;margin:0;background:#fff}
@@ -9755,7 +9769,7 @@ SCON.gcDlg = kind => {
       el.querySelector('[data-c]').onclick = close;
       el.querySelector('[data-s]').onclick = () => { S.db.sctx = stamp(Object.assign({}, S.db.sctx || {}, { [ind ? 'gci' : 'gc']: W.filter(x => x.some(Boolean)) })); touch('subcontract conditions', `${ind ? 'individual ' : ''}${W.length} clauses`); toast(T('saved'), 'ok'); close(); }; } });
 };
-SCON.makePdf = async c => { if (c._demo) return;
+SCON.makePdf = async c => { if (c._demo) return; await SGN.pre(c);
   toast(LBL('Making the approved PDF…', 'جارٍ إنشاء PDF المعتمد…'), 'info');
   try { const s = SCON.sub(c.subId), ref = await SFILE.approved(c, SCON.html(c), { file: `${FN.pfx()}-${c.no}${c.rev ? ' Rev ' + c.rev : ''}-Subcontract-Approved`, path: ['Subcontracts', FN.clean(`${c.no} ${SCON.subName(s, 'en') || ''}`).slice(0, 60)], foot: `${FN.pfx()} · ${c.no}${c.rev ? ' Rev ' + c.rev : ''} · ${LBL('Approved copy', 'النسخة المعتمدة')}`, title: c.no });
     if (ref) { const x = SCON.byId(c._id); x.pdf = ref; c.pdf = ref; stamp(x); touch('subcontract', `${x.no} approved PDF ${ref.name}`); toast(`${LBL('Approved PDF kept on', 'حُفظت النسخة المعتمدة PDF في')} ${SFILE.where()}`, 'ok'); }
@@ -9822,12 +9836,18 @@ const PDFX = {
 /* ---------- files of the platform records (approved PDFs): next to the project database ----------
    OneDrive: <database folder>/<sub path>/<name>; linked data folder: <platform folder>/<sub path>/<name>; neither: not stored (downloaded only) */
 const SFILE = {
-  async put(blob, path, name) {
+  async put(blob, path, name, type) {
     if (S.cloud) {
       const r0 = await CLOUD.g(CLOUD.itemPath(S.cloud) + '?$select=id,parentReference', {}, true); if (!r0.ok) throw await CLOUD.gerr(r0);
-      const it = await r0.json(), pr = it.parentReference || {}, drv = pr.driveId || S.cloud.driveId;
-      const r = await CLOUD.g(`/drives/${drv}/items/${pr.id}:/${path.map(encodeURIComponent).join('/')}/${encodeURIComponent(name)}:/content?@microsoft.graph.conflictBehavior=replace`, { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: blob }, true);
-      if (!r.ok) throw await CLOUD.gerr(r, true); const x = await r.json(); return { kind: 'cloud', driveId: (x.parentReference || {}).driveId || drv, itemId: x.id, name: x.name, webUrl: x.webUrl || '', size: blob.size };
+      const it = await r0.json(), pr = it.parentReference || {}, drv = pr.driveId || S.cloud.driveId, at = `/drives/${drv}/items/${pr.id}:/${path.map(encodeURIComponent).join('/')}/${encodeURIComponent(name)}:`;
+      let x;
+      if (blob.size <= 4 * 1024 * 1024) { const r = await CLOUD.g(`${at}/content?@microsoft.graph.conflictBehavior=replace`, { method: 'PUT', headers: { 'Content-Type': type || 'application/pdf' }, body: blob }, true); if (!r.ok) throw await CLOUD.gerr(r, true); x = await r.json(); }
+      else {   // decision 186: large scans (> 4 MB) through an upload session, 5 MB chunks (multiple of 320 KiB)
+        const rs = await CLOUD.g(`${at}/createUploadSession`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ item: { '@microsoft.graph.conflictBehavior': 'replace' } }) }, true); if (!rs.ok) throw await CLOUD.gerr(rs, true);
+        const u = (await rs.json()).uploadUrl, CH = 16 * 327680;
+        for (let o = 0; o < blob.size; o += CH) { const e = Math.min(o + CH, blob.size), r = await fetch(u, { method: 'PUT', headers: { 'Content-Range': `bytes ${o}-${e - 1}/${blob.size}` }, body: blob.slice(o, e) });
+          if (!r.ok) throw new Error(`Upload ${r.status}`); if (e === blob.size) x = await r.json(); } }
+      return { kind: 'cloud', driveId: (x.parentReference || {}).driveId || drv, itemId: x.id, name: x.name, webUrl: x.webUrl || '', size: blob.size };
     }
     if (S.dir) { const { plat, dbDir } = await FS.base(); let d = plat || dbDir; for (const p of path) d = await d.getDirectoryHandle(p, { create: true }); await FS.write(d, name, blob); return { kind: 'local', path, name, size: blob.size }; }
     return null;
@@ -10183,6 +10203,145 @@ const SPKG = {
     return { c: nc, v: nv }; }
 };
 
+/* ---------- Signed copies of subcontracts and interims (decision 186, 15-Dec-2026) ----------
+   Every approved subcontract, addendum and interim (past or new) gets its copy SIGNED BY THE SUBCONTRACTOR uploaded from the platform.
+   The file is stored on OneDrive in the project folder, next to the project database (or in the linked data folder of the device):
+     <database folder>/Project Files/01 Subcontracts/<SC-No> <Subcontractor>/01 Contract | 02 Interims | 03 Documents
+     <database folder>/Project Files/01 Subcontracts/00 IDs/<ID No> <name>.jpg   (ID images of individual subcontractors)
+   The record keeps only a small reference (rec.sgn = { kind, driveId, itemId, name, size, at, by, orig }; earlier copies in rec.sgnH;
+   supporting documents in c.docs[]), never the file. Viewing / downloading reads the file from OneDrive with the user's own Microsoft
+   sign-in: the database folder must be shared with the user's account (edit for the users who upload). Several files at once:
+   matched to the contracts / interims by file name (the name of the imported PDF, else subcontractor + work + interim No.), reviewed,
+   then uploaded. The same engine is meant for the Stores and Procurement files later. */
+const SGN = {
+  BASE: ['Project Files', '01 Subcontracts'],
+  can: () => can('scon') || can('sinv'),
+  store: () => !!(S.cloud || S.dir),
+  sname: c => { const s = SCON.sub(c.subId); return FN.clean(`${c.no || 'SC'} ${SCON.subName(s, 'en') || SCON.subName(s, 'ar') || ''}`).slice(0, 70); },
+  dir: (c, k) => [...SGN.BASE, SGN.sname(c), { con: '01 Contract', add: '01 Contract', inv: '02 Interims', doc: '03 Documents' }[k] || '03 Documents'],
+  type: n => /\.pdf$/i.test(n) ? 'application/pdf' : /\.png$/i.test(n) ? 'image/png' : /\.jpe?g$/i.test(n) ? 'image/jpeg' : 'application/octet-stream',
+  ext: n => (String(n || '').match(/\.[a-z0-9]{2,5}$/i) || ['.pdf'])[0].toLowerCase(),
+  // records that should carry a signed copy
+  needC: c => !!(c && c.ap && !c._demo),
+  needV: v => !!(v && !v._demo && SINV.st(v) === 'ok'),
+  waitC: c => SGN.needC(c) && !c.sgn,
+  waitV: v => SGN.needV(v) && !v.sgn,
+  wait: c => SGN.waitC(c) || SINV.ofCon(c._id).some(SGN.waitV),
+  badge: r => r.sgn ? `<span class="sg-b ok" title="${h(r.sgn.name || '')}">${ic('ok')}${LBL('Signed copy', 'موقّع')}</span>` : `<span class="sg-b wt">${ic('info')}${LBL('Awaiting signed copy', 'بانتظار الموقّع')}</span>`,
+  async upload(blob, path, name) {
+    if (!SGN.store()) throw new Error(LBL('Open the project from OneDrive (or link its data folder) to store files', 'افتح المشروع من OneDrive (أو اربط مجلد بياناته) لحفظ الملفات'));
+    try { const r = await SFILE.put(blob, path, FN.clean(name), SGN.type(name)); if (!r) throw new Error('no store'); return r; }
+    catch (e) { if (/403|404|accessDenied|itemNotFound|not found|denied/i.test(String(e.message))) throw new Error(LBL('Your Microsoft account cannot write to the project folder. The owner shares the database folder with your account (Edit).', 'حساب Microsoft الخاص بك لا يملك صلاحية الكتابة في مجلد المشروع. يشارك مالك المشروع مجلد قاعدة البيانات مع حسابك (تعديل).')); throw e; } },
+  ref: (r, f) => Object.assign(r, { at: nowISO(), by: S.user ? S.user.name : '', orig: f && f.name ? f.name : '' }),
+  async blob(ref) {
+    if (ref.kind === 'cloud') { const r = await CLOUD.g(`/drives/${ref.driveId}/items/${ref.itemId}/content`, {}, true);
+      if (!r.ok) { if (r.status === 403 || r.status === 404) throw new Error(LBL('The file is not shared with your Microsoft account. Ask the owner to share the project database folder with you.', 'الملف غير مُشارك مع حساب Microsoft الخاص بك. اطلب من مالك المشروع مشاركة مجلد قاعدة البيانات معك.')); throw await CLOUD.gerr(r); }
+      return await r.blob(); }
+    if (ref.kind === 'local') { if (!S.dir) throw new Error(LBL('Link the data folder of the project on this device', 'اربط مجلد بيانات المشروع على هذا الجهاز')); const { plat, dbDir } = await FS.base(); let d = plat || dbDir; for (const p of ref.path) d = await d.getDirectoryHandle(p); return await (await d.getFileHandle(ref.name)).getFile(); }
+    throw new Error('?'); },
+  // the viewer: the file read through the user's own sign-in and shown inside the platform; Download saves it
+  async view(ref, title) {
+    let b; try { b = await SGN.blob(ref); } catch (e) { return toast(e.message, 'bad'); }
+    const u = URL.createObjectURL(b.type ? b : new Blob([b], { type: SGN.type(ref.name) })), img = /^image\//.test(b.type || SGN.type(ref.name));
+    modal({ title: `${ic('file')} ${h(title || ref.name)}`, size: 'lg sg-vw', body: img ? `<div class="sg-im"><img src="${u}" alt=""></div>` : `<iframe class="sg-if" src="${u}" title="file"></iframe>`,
+      foot: `<span class="tiny muted">${h(ref.name)} · ${fmtN((ref.size || b.size) / 1024, 0)} KB${ref.at ? ` · ${h(ref.by || '')} ${h(TS(ref.at, 16))}` : ''}</span><span class="sp"></span>${ref.webUrl ? `<button class="btn" data-w>${ic('link')}OneDrive</button>` : ''}<button class="btn pri" data-d>${ic('dl')}${LBL('Download', 'تحميل')}</button>`,
+      onClose: () => setTimeout(() => URL.revokeObjectURL(u), 2000),
+      onMount: el => { el.querySelector('[data-d]').onclick = () => saveOutput(ref.name, b); const w = el.querySelector('[data-w]'); if (w) w.onclick = () => window.open(ref.webUrl, '_blank', 'noopener'); } }); },
+  async download(ref) { try { saveOutput(ref.name, await SGN.blob(ref)); } catch (e) { toast(e.message, 'bad'); } },
+  // the "signed copy" box of a contract ('con'), an addendum ('add', a) or an interim ('inv')
+  box(rec, k) {
+    const need = k === 'inv' ? SGN.needV(rec) : k === 'con' ? SGN.needC(rec) : true, s = rec.sgn, ed = SGN.can() && !rec._demo;
+    const docs = k === 'con' ? (rec.docs || []) : [];
+    if (!need && !s) return `<div class="sg-box off">${ic('file')}<span>${k === 'inv' ? LBL('The signed copy is uploaded after the approval of the interim.', 'تُرفع النسخة الموقّعة بعد اعتماد الجاري.') : LBL('The signed copy is uploaded after the approval of the contract.', 'تُرفع النسخة الموقّعة بعد اعتماد العقد.')}</span></div>`;
+    return `<div class="sg-box ${s ? 'ok' : 'wt'}"><div class="sg-h">${ic(s ? 'ok' : 'info')}<b>${k === 'inv' ? LBL('Interim signed by the subcontractor', 'المستخلص موقّعاً من المقاول') : k === 'add' ? LBL('Addendum signed by the subcontractor', 'الملحق موقّعاً من المقاول') : LBL('Contract signed by the subcontractor', 'العقد موقّعاً من المقاول')}</b></div>
+      ${s ? `<div class="sg-f"><span dir="auto">${h(s.name)}</span><small>${h(s.by || '')} · ${h(TS(s.at, 16))}${(rec.sgnH || []).length ? ` · ${fmtN(rec.sgnH.length)} ${LBL('earlier copies', 'نسخ سابقة')}` : ''}</small></div><div class="sg-a"><button class="btn sm" data-sv>${ic('eye')}${LBL('View', 'عرض')}</button><button class="btn sm" data-sd>${ic('dl')}${LBL('Download', 'تحميل')}</button>${ed ? `<button class="btn sm ghost" data-su>${ic('up')}${LBL('Replace', 'استبدال')}</button>` : ''}</div>`
+        : `<p>${LBL('Print the approved copy, have it signed by the subcontractor, then upload the scan (PDF or image).', 'اطبع النسخة المعتمدة، ووقّعها من المقاول، ثم ارفع الملف الممسوح (PDF أو صورة).')}</p>${ed ? `<div class="sg-a"><button class="btn sm pri" data-su>${ic('up')}${LBL('Upload the signed copy', 'رفع النسخة الموقّعة')}</button></div>` : ''}`}
+      ${k === 'con' && (docs.length || ed) ? `<div class="sg-dc"><span>${LBL('Supporting documents', 'مستندات داعمة')} (${fmtN(docs.length)})</span>${docs.map((d, i) => `<a href="#" data-dv="${i}" dir="auto">${ic('file')}${h(d.name)}</a>`).join('')}${ed ? `<button class="btn sm ghost" data-du>${ic('plus')}${LBL('Add', 'إضافة')}</button>` : ''}</div>` : ''}
+      <input type="file" accept=".pdf,image/*" data-sf hidden></div>`; },
+  // wire the box; save(rec) writes the record; done() redraws
+  wire(el, rec, k, c, save, done) {
+    const f = el.querySelector('[data-sf]'); if (!f) return; let mode = 'sgn';
+    const sv = el.querySelector('[data-sv]'); if (sv) sv.onclick = () => SGN.view(rec.sgn);
+    const sd = el.querySelector('[data-sd]'); if (sd) sd.onclick = () => SGN.download(rec.sgn);
+    el.querySelectorAll('[data-dv]').forEach(a => a.onclick = e => { e.preventDefault(); SGN.view((rec.docs || [])[+a.dataset.dv]); });
+    const su = el.querySelector('[data-su]'); if (su) su.onclick = () => { mode = 'sgn'; f.click(); };
+    const du = el.querySelector('[data-du]'); if (du) du.onclick = () => { mode = 'doc'; f.click(); };
+    f.onchange = async () => { const x = f.files && f.files[0]; f.value = ''; if (!x) return;
+      const nm = mode === 'doc' ? x.name : SGN.fname(rec, k, c, x.name);
+      try { toast(LBL('Uploading…', 'جارٍ الرفع…')); const r = SGN.ref(await SGN.upload(x, SGN.dir(c, mode === 'doc' ? 'doc' : k), nm), x);
+        if (mode === 'doc') (rec.docs = rec.docs || []).push(r); else { if (rec.sgn) (rec.sgnH = rec.sgnH || []).push(rec.sgn); rec.sgn = r; }
+        save(rec, mode === 'doc' ? 'supporting document uploaded' : 'signed copy uploaded'); toast(LBL('Stored on OneDrive', 'حُفظ على OneDrive'), 'ok'); done && done(); }
+      catch (e) { toast(e.message, 'bad'); } }; },
+  fname(rec, k, c, orig) { const e = SGN.ext(orig);
+    if (k === 'inv') return `${SINV.ref(rec)}${rec.rev ? '-Rev' + rec.rev : ''}-Signed${e}`;
+    if (k === 'add') return `${SCON.addNo(c, rec)}-Signed${e}`;
+    return `${c.no}${c.rev ? '-Rev' + c.rev : ''}-Signed-Contract${e}`; },
+  saveCon: (c, what) => { const x = SCON.byId(c._id) || c; ['sgn', 'sgnH', 'docs'].forEach(k => { if (c[k] !== undefined) x[k] = c[k]; }); SCON.save(x, what); },
+  saveInv: (v, what) => { const x = SINV.invL().find(y => y._id === v._id) || v; ['sgn', 'sgnH'].forEach(k => { if (v[k] !== undefined) x[k] = v[k]; }); SINV.save(x, what); },
+
+  /* ---------- several files at once ---------- */
+  norm: s => String(s || '').replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').toLowerCase().trim(),
+  match(name) {
+    const C = SCON.list().filter(c => !c._demo && c.ap), out = [], n = SGN.norm(name), toks = new Set(n.split(' ')), V = c => SINV.ofCon(c._id).filter(v => !v._demo);
+    C.forEach(c => { if (c.imp && c.imp.pdf === name) out.push({ c, k: 'con' }); V(c).forEach(v => { if (v.imp && v.imp.pdf === name) out.push({ c, k: 'inv', v }); }); });
+    if (out.length) return out;
+    const stop = new Set(['محمد', 'احمد', 'علي', 'عبد', 'شركه', 'مؤسسه', 'للمقاولات', 'المقاولات', 'اعمال', 'عقد', 'مستخلص', 'جاري', 'جارى', 'رقم', 'البساتين', 'مشروع']);
+    const sc = c => { const s = SCON.sub(c.subId); const st = SGN.norm(`${SCON.subName(s, 'ar')} ${SCON.subName(s, 'en')}`).split(' ').filter(t => t.length > 2 && !stop.has(t)); const tt = SGN.norm(c.title).split(' ').filter(t => t.length > 3 && !stop.has(t));
+      return st.filter(t => toks.has(t)).length * 2 + tt.filter(t => toks.has(t)).length + (toks.has(SGN.norm(c.no)) ? 3 : 0); };
+    const R = C.map(c => ({ c, s: sc(c) })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s);
+    if (!R.length || (R[1] && R[1].s === R[0].s && !/عقد|مستخلص/.test(n))) return [];
+    const c = R[0].c, isC = /(^| )عقد( |$)|contract/.test(n), m = n.match(/(?:مستخلص|جاري|جارى|interim|ipc)\D{0,12}?0*(\d{1,3})/), fin = /ختامي|final/.test(n);
+    if (isC) out.push({ c, k: 'con' });
+    if (m || fin) { const L = V(c); const v = fin ? L.find(x => x.final) || L[L.length - 1] : L.find(x => +x.no === +m[1]); if (v) out.push({ c, k: 'inv', v }); }
+    if (!out.length) out.push({ c, k: 'doc' });
+    return out; },
+  bulk() {
+    if (!SGN.can()) return; if (!SGN.store()) return toast(LBL('Open the project from OneDrive (or link its data folder) to store files', 'افتح المشروع من OneDrive (أو اربط مجلد بياناته) لحفظ الملفات'), 'bad');
+    const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.accept = '.pdf,image/*';
+    i.style.display = 'none'; document.body.appendChild(i); i.onchange = () => { const F = [...(i.files || [])]; i.remove(); if (F.length) SGN.bulkDlg(F); }; i.click(); },
+  bulkDlg(F) {
+    const C = SCON.list().filter(c => !c._demo && c.ap);
+    const R = F.map((f, i) => { const m = SGN.match(f.name); const m0 = m.find(x => x.k === 'con') || m[0]; return { i, f, c: m0 ? m0.c._id : '', con: m.some(x => x.k === 'con'), inv: (m.find(x => x.k === 'inv') || {}).v ? m.find(x => x.k === 'inv').v._id : '', doc: m.some(x => x.k === 'doc'), st: '' }; });
+    const opt = r => `<option value=""></option>${C.map(c => `<option value="${c._id}" ${r.c === c._id ? 'selected' : ''}>${h(c.no)} · ${h(SCON.subName(SCON.sub(c.subId)))} · ${h(c.title || '')}</option>`).join('')}`;
+    const invs = r => { const L = r.c ? SINV.ofCon(r.c).filter(v => !v._demo) : []; if (r.inv && !L.some(v => v._id === r.inv)) { const x = SINV.invL().find(v => v._id === r.inv); if (x) L.push(x); } return `<option value="">—</option>${L.map(v => `<option value="${v._id}" ${r.inv === v._id ? 'selected' : ''}>${h(SINV.nm(v))}${v.sgn ? ' ✓' : ''}</option>`).join('')}`; };
+    const draw = el => { el.querySelector('[data-b]').innerHTML = `<div class="notice info">${ic('info')}<div>${LBL('Each file is matched to its contract / interim by its name. Check the matching, then upload: the files go to OneDrive (project folder) and only their reference is kept in the database. A file that is both the contract and an interim is uploaded once and linked to both.', 'تُربط كل ملف بعقده أو مستخلصه من اسمه. راجع الربط ثم ارفع: تُحفظ الملفات على OneDrive (مجلد المشروع) ويُحفظ مرجعها فقط في قاعدة البيانات. الملف الذي يحوي العقد والمستخلص معاً يُرفع مرة واحدة ويُربط بالاثنين.')}</div></div>
+      <div class="tw" style="max-height:52vh"><table class="t sg-bt"><thead><tr><th>${LBL('File', 'الملف')}</th><th>${LBL('Contract', 'العقد')}</th><th class="c">${LBL('Signed contract', 'عقد موقّع')}</th><th>${LBL('Signed interim', 'مستخلص موقّع')}</th><th class="c">${LBL('Supporting document', 'مستند داعم')}</th><th></th></tr></thead><tbody>${R.map(r => `<tr data-r="${r.i}" class="${r.c ? '' : 'sg-no'}"><td dir="auto"><b>${h(r.f.name)}</b><div class="tiny muted">${fmtN(r.f.size / 1024, 0)} KB</div></td>
+        <td><select class="in" data-c>${opt(r)}</select></td><td class="c"><input type="checkbox" data-k="con" ${r.con ? 'checked' : ''}></td><td><select class="in" data-v>${invs(r)}</select></td><td class="c"><input type="checkbox" data-k="doc" ${r.doc ? 'checked' : ''}></td><td class="tiny" data-st>${r.st}</td></tr>`).join('')}</tbody></table></div>
+      <div class="tiny muted">${fmtN(R.filter(r => r.c).length)} / ${fmtN(R.length)} ${LBL('files matched', 'ملف مربوط')}</div>`;
+      el.querySelectorAll('tr[data-r]').forEach(tr => { const r = R[+tr.dataset.r];
+        tr.querySelector('[data-c]').onchange = e => { r.c = e.target.value; r.inv = ''; draw(el); };
+        tr.querySelector('[data-v]').onchange = e => { r.inv = e.target.value; };
+        tr.querySelectorAll('[data-k]').forEach(x => x.onchange = () => { r[x.dataset.k] = x.checked; }); }); };
+    modal({ title: LBL('Upload signed files', 'رفع الملفات الموقّعة'), size: 'lg sg-bk', body: '<div data-b></div>',
+      foot: `<span class="sp"></span><button class="btn" data-x>${T('cancel')}</button><button class="btn pri" data-go>${ic('up')}${LBL('Upload', 'رفع')}</button>`,
+      onMount: (el, close) => { draw(el); el.querySelector('[data-x]').onclick = close;
+        el.querySelector('[data-go]').onclick = async e => { const b = e.currentTarget; b.disabled = true; let n = 0, bad = 0;
+          for (const r of R) { const tr = el.querySelector(`tr[data-r="${r.i}"]`), stE = tr.querySelector('[data-st]'); if (!r.c || !(r.con || r.inv || r.doc)) { stE.textContent = LBL('skipped', 'تخطّي'); continue; }
+            const c = SCON.byId(r.c), v = r.inv ? SINV.invL().find(x => x._id === r.inv) : null; stE.textContent = '…';
+            try { const k = r.con ? 'con' : v ? 'inv' : 'doc', ref = SGN.ref(await SGN.upload(r.f, SGN.dir(c, k), r.f.name), r.f);
+              if (r.con) { if (c.sgn) (c.sgnH = c.sgnH || []).push(c.sgn); c.sgn = Object.assign({}, ref); }
+              if (r.doc && !r.con && !v) (c.docs = c.docs || []).push(Object.assign({}, ref));
+              if (r.con || (r.doc && !v)) SCON.save(c, r.con ? 'signed copy uploaded' : 'supporting document uploaded');
+              if (v) { if (v.sgn) (v.sgnH = v.sgnH || []).push(v.sgn); v.sgn = Object.assign({}, ref); SINV.save(v, 'signed copy uploaded'); }
+              stE.innerHTML = `<span class="ok">${ic('ok')}</span>`; n++; } catch (x) { stE.innerHTML = `<span class="bad" title="${h(x.message)}">${ic('warn')}</span>`; bad++; if (bad === 1) toast(x.message, 'bad'); } }
+          toast(`${LBL('Uploaded', 'تم رفع')} ${n}${bad ? ` · ${bad} ${LBL('failed', 'تعذّر')}` : ''}`, bad ? 'bad' : 'ok');
+          el.querySelector('[data-go]').outerHTML = `<button class="btn pri" data-dn>${T('close') || LBL('Close', 'إغلاق')}</button>`; el.querySelector('[data-dn]').onclick = () => { close(); render(true); }; }; } }); },
+
+  /* ---------- ID images of individuals: on OneDrive, not in the database ---------- */
+  _id: new Map(),
+  idc: s => s && s.idRef ? (SGN._id.get(s.idRef.itemId || s.idRef.name) || '') : '',
+  has: s => !!(s && (s.idImg || s.idRef)),
+  async pre(c) { const s = SCON.sub(c && c.subId); if (!s || !s.idRef || SGN.idc(s)) return; try { const b = await SGN.blob(s.idRef); const u = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); SGN._id.set(s.idRef.itemId || s.idRef.name, u); } catch (e) { toast(`${LBL('ID image', 'صورة الهوية')}: ${e.message}`, 'bad'); } },
+  idName: s => FN.clean(`${s.idNo || s.no || 'ID'} ${SCON.subName(s, 'en') || SCON.subName(s, 'ar')}`).slice(0, 70) + '.jpg',
+  async idPut(s) { if (!s.idImg || !SGN.store()) return false;
+    const b = await (await fetch(s.idImg)).blob(); const r = SGN.ref(await SGN.upload(b, [...SGN.BASE, '00 IDs'], SGN.idName(s)));
+    SGN._id.set(r.itemId || r.name, s.idImg); s.idRef = r; delete s.idImg; return true; },
+  async moveIds(btn) { const L = live(S.db.subs || []).filter(s => s.idImg); let n = 0;
+    if (btn) btn.disabled = true;
+    for (const s of L) { try { if (await SGN.idPut(s)) { stamp(s); n++; } } catch (e) { toast(e.message, 'bad'); break; } }
+    if (n) touch('subcontractor', `${n} ID images moved to OneDrive`); toast(`${n} ${LBL('ID images moved to OneDrive', 'صورة هوية نُقلت إلى OneDrive')}`, 'ok'); render(true); }
+};
+
 /* ---------- Subcontractor invoices page rebuilt (decision 175, 14-Dec-2026) ----------
    Yasser's review of 170–174: page shell (slim header, small KPI chips, larger work area), approval path drawn as a line, contracts tab
    holding everything of the subcontracts (register of subcontractors, contracts, conditions template, approval path, how approved
@@ -10402,7 +10561,7 @@ SCON.stepPane = (box, S0, i, c, st, ed) => {
   const after = d => { st.cur = d._id; render(true); };
   let act = '', wide = '';
   if (!c && i > 0) act = `<div class="notice info">${ic('info')}<div>${LBL('Start with step 1: choose the subcontractor and create the draft.', 'ابدأ بالمرحلة 1: اختر مقاول الباطن وأنشئ مسودة العقد.')}</div></div><button class="btn pri" data-gs="0">${LBL('Go to step 1', 'الذهاب للمرحلة 1')}</button>`;
-  else if (s.k === 'sub') act = c ? `${sb && sb.kind === 'ind' ? kv([[LBL('Individual', 'شخص (فرد)'), `<b>${h(SCON.subName(sb))}</b>`], [sb.idType === 'nid' ? LBL('National ID', 'الهوية الوطنية') : LBL('Residence ID', 'الإقامة'), `<span dir="ltr">${h(sb.idNo || '')}</span>`], [LBL('Mobile', 'الجوال'), `<span dir="ltr">${h(sb.phone || '')}</span>`], [LBL('ID copy', 'صورة الهوية'), sb.idImg ? `<img class="scp-idt" src="${sb.idImg}" alt="">` : '']]) : kv([[LBL('Subcontractor', 'مقاول الباطن'), h(SCON.subName(sb))], [LBL('CR / VAT No.', 'السجل / الرقم الضريبي'), h([sb && sb.cr, sb && sb.vat].filter(Boolean).join(' / '))], [LBL('Representative', 'الممثل'), h(sb ? [sb.rep, sb.phone].filter(Boolean).join(' · ') : '')], [LBL('Bank / IBAN', 'البنك / الآيبان'), h(sb ? [sb.bank, sb.iban].filter(Boolean).join(' – ') : '')]])}${ed ? `<div class="scp-ab"><button class="btn" data-ed="1">${ic('pen')}${LBL('Change the subcontractor', 'تغيير مقاول الباطن')}</button>${sb ? `<button class="btn" data-es>${ic('users')}${LBL('Edit subcontractor data', 'تعديل بيانات المقاول')}</button>` : ''}</div>` : ''}`
+  else if (s.k === 'sub') act = c ? `${sb && sb.kind === 'ind' ? kv([[LBL('Individual', 'شخص (فرد)'), `<b>${h(SCON.subName(sb))}</b>`], [sb.idType === 'nid' ? LBL('National ID', 'الهوية الوطنية') : LBL('Residence ID', 'الإقامة'), `<span dir="ltr">${h(sb.idNo || '')}</span>`], [LBL('Mobile', 'الجوال'), `<span dir="ltr">${h(sb.phone || '')}</span>`], [LBL('ID copy', 'صورة الهوية'), sb.idImg ? `<img class="scp-idt" src="${sb.idImg}" alt="">` : sb.idRef ? `<span class="tiny">${ic('ok')}OneDrive</span>` : '']]) : kv([[LBL('Subcontractor', 'مقاول الباطن'), h(SCON.subName(sb))], [LBL('CR / VAT No.', 'السجل / الرقم الضريبي'), h([sb && sb.cr, sb && sb.vat].filter(Boolean).join(' / '))], [LBL('Representative', 'الممثل'), h(sb ? [sb.rep, sb.phone].filter(Boolean).join(' · ') : '')], [LBL('Bank / IBAN', 'البنك / الآيبان'), h(sb ? [sb.bank, sb.iban].filter(Boolean).join(' – ') : '')]])}${ed ? `<div class="scp-ab"><button class="btn" data-ed="1">${ic('pen')}${LBL('Change the subcontractor', 'تغيير مقاول الباطن')}</button>${sb ? `<button class="btn" data-es>${ic('users')}${LBL('Edit subcontractor data', 'تعديل بيانات المقاول')}</button>` : ''}</div>` : ''}`
     : ed ? `<label class="f">${LBL('Subcontractor from the register', 'مقاول الباطن من السجل')}<select class="in" data-sb><option value=""></option>${[['co', LBL('Companies / establishments', 'شركات / مؤسسات')], ['ind', LBL('Individuals', 'أشخاص (أفراد)')]].map(([k, l]) => { const L0 = SCON.subsL().filter(x => (x.kind || 'co') === k).sort((a, b) => SCON.subName(a).localeCompare(SCON.subName(b))); return L0.length ? `<optgroup label="${h(l)}">${L0.map(x => `<option value="${x._id}" ${st.sb === x._id ? 'selected' : ''}>${h(SCON.subName(x))}${x.kind === 'ind' && x.idNo ? ` – ${h(x.idNo)}` : ''}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
       <div class="scp-nk"><span class="tiny muted">${LBL('or add a new subcontractor:', 'أو أضف مقاول باطن جديد:')}</span><button class="btn" data-ns="co">${ic('building')}${LBL('Company / establishment', 'شركة / مؤسسة')}</button><button class="btn" data-ns="ind">${ic('user')}${LBL('Individual', 'شخص (فرد)')}</button></div>
       <div class="scp-ab"><button class="btn pri" data-mk ${st.sb ? '' : 'disabled'}>${ic('plus')}${LBL('Create the draft', 'إنشاء مسودة العقد')}</button>${canImp('subinv') ? `<button class="btn" data-imf>${ic('up')}${LBL('From a Word / Excel file', 'من ملف Word / Excel')}</button>` : ''}</div>` : `<div class="muted">${LBL('You have no permission to prepare subcontracts.', 'ليس لديك صلاحية إعداد العقود.')}</div>`;
@@ -10456,7 +10615,7 @@ SCON.itemsOf = c => [...new Set((c.items || []).map(x => { const p = x.act && AD
 SCON.paneReg = (box, st, ed) => {
   const A = SCON.list(), C = APV.chain('scon'), S0 = SCON.STEPS(), pdfOk = c => c.pdf && c.ap && c.pdf.rev === c.ap.rev, sv = c => APV.state(c, 'scon');
   const F = [['', LBL('All contracts', 'كل العقود'), 'all', () => 1], ['ok', LBL('Approved – in force', 'معتمدة – سارية'), 'ok', c => SCON.ok(c)], ['ret', LBL('Returned', 'معادة للتعديل'), 'bad', c => sv(c).st === 'ret'], ['inc', LBL('Incomplete drafts', 'مسودات غير مكتملة'), 'inc', c => !SCON.ok(c) && !sv(c).done && SCON.miss(c).length > 0],
-    ['add', LBL('Addenda in approval', 'ملاحق قيد الاعتماد'), 'fin', c => SCON.addL(c).some(a => !SCON.addOk(a))], ['ind', LBL('Individuals', 'عقود أشخاص'), 'ind', c => SCON.isInd(c)],
+    ['add', LBL('Addenda in approval', 'ملاحق قيد الاعتماد'), 'fin', c => SCON.addL(c).some(a => !SCON.addOk(a))], ['ind', LBL('Individuals', 'عقود أشخاص'), 'ind', c => SCON.isInd(c)], ['sg', LBL('Awaiting signed copy', 'بانتظار النسخة الموقّعة'), 'wt', c => SGN.wait(c)],
     ...C.map((s, i) => [`s:${s.k}`, APV.sname(s), 'wt', c => { const x = sv(c); return x.st !== 'ok' && x.st !== 'ret' && x.next === i; }, i + 1])];
   const cats = [...new Set(A.map(c => c.cat || ''))].sort(), items = new Map(); A.forEach(c => SCON.itemsOf(c).forEach(k => { if (!items.has(k)) { const r = ADICT.rows().find(x => x.item === k); items.set(k, r ? ADICT.lv(r, 'item') : k); } }));
   const subs = [...new Set(A.map(c => c.subId).filter(Boolean))].map(id => SCON.sub(id)).filter(Boolean).sort((a, b) => SCON.subName(a).localeCompare(SCON.subName(b)));
@@ -10464,7 +10623,7 @@ SCON.paneReg = (box, st, ed) => {
   const sel = (k, all, O) => `<select class="in" data-k="${k}"><option value="">${h(all)}</option>${O.map(([v, t]) => `<option value="${h(v)}" ${st[k] === v ? 'selected' : ''}>${h(t)}</option>`).join('')}</select>`;
   box.innerHTML = `<div class="scp-rg"><div class="scp-r1" data-ks></div>
       <div class="scp-ap"><span class="scp-apl">${ic('check')}${LBL('Awaiting approval at', 'بانتظار التعميد عند')}</span><div class="scp-aps" data-ka></div>${APV.canCfg() ? `<button class="scp-apx" data-pa title="${h(LBL('Add an approval step to the path', 'إضافة خطوة تعميد للمسار'))}">${ic('plus')}${LBL('Step', 'خطوة')}</button><button class="scp-apx" data-pc title="${h(LBL('Edit the approval path', 'تعديل مسار الاعتماد'))}">${ic('gear')}</button>` : ''}</div>
-      <div class="scp-fb">${ed ? `<button class="btn sm pri" data-new>${ic('plus')}${LBL('New contract', 'عقد جديد')}</button>` : ''}${SPKG.ok() ? `<button class="btn sm" data-pkg title="${h(LBL('Load the signed contracts and their last invoices from a package file prepared by Claude', 'تحميل العقود الموقّعة وآخر مستخلصاتها من ملف تجهّزه Claude'))}">${ic('up')}${LBL('Load existing contracts', 'تحميل العقود السابقة')}</button>` : ''}<input class="in search" data-q value="${h(st.q || '')}" placeholder="${h(LBL('Search no., subcontractor, works, item…', 'بحث بالرقم أو المقاول أو الأعمال أو البند…'))}">
+      <div class="scp-fb">${ed ? `<button class="btn sm pri" data-new>${ic('plus')}${LBL('New contract', 'عقد جديد')}</button>` : ''}${SPKG.ok() ? `<button class="btn sm" data-pkg title="${h(LBL('Load the signed contracts and their last invoices from a package file prepared by Claude', 'تحميل العقود الموقّعة وآخر مستخلصاتها من ملف تجهّزه Claude'))}">${ic('up')}${LBL('Load existing contracts', 'تحميل العقود السابقة')}</button>` : ''}${SGN.can() ? `<button class="btn sm" data-sgb title="${h(LBL('Upload signed contracts / interims – matched by file name', 'رفع العقود والمستخلصات الموقّعة – تُربط من اسم الملف'))}">${ic('up')}${LBL('Upload signed files', 'رفع الملفات الموقّعة')}</button>` : ''}<input class="in search" data-q value="${h(st.q || '')}" placeholder="${h(LBL('Search no., subcontractor, works, item…', 'بحث بالرقم أو المقاول أو الأعمال أو البند…'))}">
         ${sel('dep', LBL('Department: all', 'القسم: الكل'), cats.map(k => [k, k ? ADICT.catName(k) : LBL('Not set', 'غير محدد')]))}${sel('rsb', LBL('Subcontractor: all', 'المقاول: الكل'), subs.map(s => [s._id, SCON.subName(s)]))}${sel('rit', LBL('Work item: all', 'البند: الكل'), [...items].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => [k, `${k} · ${n}`]))}
         <button class="btn sm ghost" data-clr title="${h(LBL('Clear the filters', 'مسح الفلاتر'))}">${ic('x')}</button><span class="si-tot" data-tot></span></div></div><div class="tw sv-tw" data-t></div>`;
   const draw = () => {
@@ -10477,7 +10636,7 @@ SCON.paneReg = (box, st, ed) => {
         <td><b dir="auto">${h(SCON.subName(SCON.sub(c.subId)) || '—')}</b>${ind ? ` <span class="scp-ind">${LBL('individual', 'شخص')}</span>` : ''}<div class="tiny muted" dir="auto">${h(c.title || '')}</div>${ap && !ok ? `<div class="tiny wt">${ic('reload')}${LBL('invoices on approved', 'المستخلصات على المعتمد')} Rev ${ap.rev}</div>` : ''}</td>
         <td>${c.cat ? `<span class="scp-dp">${h(ADICT.catName(c.cat))}</span>` : '<span class="muted">—</span>'}</td><td class="n"><b>${fmtN(SCON.value(c), 2)}</b>${ap && !ok && SCON.value(ap) !== SCON.value(c) ? `<div class="tiny muted">${LBL('approved', 'المعتمد')} ${fmtN(SCON.value(ap), 2)}</div>` : ''}</td>
         <td>${APV.line(c, 'scon', { mini: 1 })}${ok && c.apv && c.apv.ok ? `<div class="tiny muted" dir="ltr">${h(D.fmt(String(c.apv.ok).slice(0, 10)))}</div>` : ''}</td>
-        <td>${ok ? `<span class="scp-done">${ic('ok')}${LBL('complete', 'مكتمل')}</span>` : `<div class="scp-pg"><div class="scp-bar"><i style="width:${Math.round(n / S0.length * 100)}%"></i></div><b>${n}/${S0.length}</b></div>${nx ? `<div class="tiny muted">${LBL('next', 'التالية')}: ${h(nx.t)}</div>` : ''}`}</td>
+        <td>${ok ? `<span class="scp-done">${ic('ok')}${LBL('complete', 'مكتمل')}</span>${c._demo ? '' : `<div>${SGN.badge(c)}</div>`}` : `<div class="scp-pg"><div class="scp-bar"><i style="width:${Math.round(n / S0.length * 100)}%"></i></div><b>${n}/${S0.length}</b></div>${nx ? `<div class="tiny muted">${LBL('next', 'التالية')}: ${h(nx.t)}</div>` : ''}`}</td>
         <td class="c">${fmtN(SCON.invCount(c))}</td><td class="tiny"><span dir="ltr">${h(c._at ? TS(c._at, 10) : '')}</span>${c._by ? `<div class="muted">${h(String(c._by).split(' (')[0])}</div>` : ''}</td>
         <td class="nw sv-ac">${!ok && ed ? `<button class="btn sm pri" data-a="g">${LBL('Continue', 'متابعة')}</button>` : ''}<button class="btn sm ghost" data-a="v" title="${h(LBL('View', 'عرض'))}">${ic('eye')}</button>${ok ? `<button class="btn sm ghost" data-a="pr" title="${h(LBL('Print', 'طباعة'))}">${ic('print')}</button>` : ''}<button class="btn sm ghost" data-a="w" title="Word">W</button>${pdfOk(c) ? `<button class="btn sm ghost" data-a="p" title="${h(LBL('Approved PDF', 'PDF المعتمد'))}">${ic('file')}</button>` : ''}${ok && ed ? `<button class="btn sm ghost" data-a="ad" title="${h(LBL('New contract addendum', 'ملحق عقد جديد'))}">${ic('plus')}</button><button class="btn sm ghost" data-a="e" title="${h(LBL('Edit = new revision, approvals start again', 'تعديل = إصدار جديد ويبدأ الاعتماد من جديد'))}">${ic('pen')}</button>` : ''}${!ok && !ap && SCON.canDel(c) && !SCON.invCount(c) ? `<button class="btn sm ghost danger" data-a="d" title="${h(T('del'))}">${ic('trash')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table>${R.length ? '' : `<div class="empty">${A.length ? LBL('No contract matches', 'لا يوجد عقد مطابق') : LBL('No contract yet. Start with "Build a new contract".', 'لا توجد عقود بعد. ابدأ من «مسار بناء عقد جديد».')}</div>`}`;
     box.querySelectorAll('[data-fk]').forEach(b => b.onclick = () => { st.fs = (st.fs || '') === b.dataset.fk ? '' : b.dataset.fk; draw(); });
@@ -10487,6 +10646,7 @@ SCON.paneReg = (box, st, ed) => {
   box.querySelector('[data-clr]').onclick = () => { Object.assign(st, { q: '', fs: '', dep: '', rsb: '', rit: '' }); render(true); };
   const nb = box.querySelector('[data-new]'); if (nb) nb.onclick = () => { st.v = 'new'; st.cur = ''; st.ps = 0; render(true); };
   const pk = box.querySelector('[data-pkg]'); if (pk) pk.onclick = () => SPKG.pick();
+  const sgb = box.querySelector('[data-sgb]'); if (sgb) sgb.onclick = () => SGN.bulk();
   const pa = box.querySelector('[data-pa]'); if (pa) pa.onclick = () => APV.cfg('scon', true); const pc = box.querySelector('[data-pc]'); if (pc) pc.onclick = () => APV.cfg('scon');
   draw();
 };
@@ -10521,7 +10681,10 @@ SCON.paneStore = box => {
   box.innerHTML = `<div class="sc-st">${[[ic('lock'), LBL('Frozen approved copy', 'نسخة معتمدة مجمّدة'), LBL('At the last approval the platform keeps a frozen copy of the contract (rows, rates, terms) inside the project database. Every invoice uses it.', 'عند آخر تعميد تحفظ المنصة نسخة مجمّدة من العقد (البنود والأسعار والشروط) داخل قاعدة بيانات المشروع، وتستخدمها كل المستخلصات.')],
     [ic('file'), LBL('Approved PDF on OneDrive', 'PDF معتمد على OneDrive'), `${LBL('The approved contract is made as PDF (with the approval sheet) and kept next to the project database:', 'يُنشأ العقد المعتمد PDF (مع ورقة الاعتمادات) ويُحفظ بجوار قاعدة بيانات المشروع:')} <code dir="ltr">…/Subcontracts/&lt;SC-No&gt; &lt;Subcontractor&gt;/</code>${w ? ` · ${LBL('now', 'حالياً')}: <b>${h(w)}</b>` : ''}`],
     [ic('reload'), LBL('Revisions', 'الإصدارات'), LBL('An edit after approval makes Rev 1, 2… and opens the approvals again; the invoices keep using the last approved revision until the new one is approved. Earlier rounds stay in the history.', 'أي تعديل بعد الاعتماد يُنشئ Rev 1، 2… ويعيد فتح الاعتمادات، وتستمر المستخلصات على آخر إصدار معتمد حتى اعتماد الجديد، وتبقى الجولات السابقة في السجل.')],
-    [ic('link'), LBL('Signed copy', 'النسخة الموقعة'), LBL('After signature with the subcontractor, put the link of the signed scan (OneDrive / SharePoint) in the contract (section 4).', 'بعد التوقيع مع مقاول الباطن ضع رابط النسخة الموقعة الممسوحة (OneDrive / SharePoint) في العقد (القسم 4).')]].map(([i, t, d]) => `<div><span>${i}</span><b>${h(t)}</b><p>${d}</p></div>`).join('')}</div>`;
+    [ic('up'), LBL('Signed copies', 'النسخ الموقّعة'), `${LBL('Every approved contract and interim gets its copy signed by the subcontractor uploaded (button in the contract / interim, or several files at once). Stored on OneDrive, the database keeps only the reference:', 'كل عقد ومستخلص معتمد تُرفع نسخته الموقّعة من المقاول (زر في العقد أو المستخلص، أو عدة ملفات مرة واحدة). تُحفظ على OneDrive، وقاعدة البيانات تحفظ المرجع فقط:')} <code dir="ltr">…/Project Files/01 Subcontracts/&lt;SC-No&gt; &lt;Subcontractor&gt;/01 Contract · 02 Interims · 03 Documents</code>`],
+    [ic('users'), LBL('Access of the users', 'وصول المستخدمين'), LBL('Each user opens the files with his own Microsoft sign-in: the owner shares the project database folder once with each user\'s account (Edit for those who upload, View for the others). No link per file.', 'يفتح كل مستخدم الملفات بحساب Microsoft الخاص به: يشارك المالك مجلد قاعدة بيانات المشروع مرة واحدة مع حساب كل مستخدم (تعديل لمن يرفع، وعرض للباقين). لا روابط لكل ملف.')]].map(([i, t, d]) => `<div><span>${i}</span><b>${h(t)}</b><p>${d}</p></div>`).join('')}</div>
+    ${(() => { const n = live(S.db.subs || []).filter(s => s.idImg).length; return n && SGN.can() ? `<div class="notice warn">${ic('info')}<div>${fmtN(n)} ${LBL('ID images are still inside the database.', 'صورة هوية ما زالت داخل قاعدة البيانات.')} <button class="btn sm" data-mvid ${SGN.store() ? '' : 'disabled'}>${ic('up')}${LBL('Move them to OneDrive', 'نقلها إلى OneDrive')}</button></div></div>` : ''; })()}`;
+  const mv = box.querySelector('[data-mvid]'); if (mv) mv.onclick = () => SGN.moveIds(mv);
 };
 
 /* the invoices tab and the page: sfile.js (decision 176) */
@@ -10698,6 +10861,7 @@ SINV.file = (conId, sel) => {
       if (v.src === 'imp') w.innerHTML = `<div class="notice info">${ic('info')}<div>${LBL('Past invoice imported as approved – the new interims continue from it.', 'مستخلص سابق مستورد كمعتمد – تُكمل الجواري الجديدة عليه.')}${v.imp ? `<br><span class="tiny">${h(v.imp.by || '')} · ${h(TS(v.imp.at, 16))}${v.imp.file ? ' · ' + h(v.imp.file) : ''}</span>` : ''}</div></div>`;
       else { w.innerHTML = APV.panel(v, 'sinv', null, { fin: v }); APV.wire(w, v, 'sinv', async (d2, what) => { const was = SINV.st(v0) === 'ok'; SINV.save(d2, what); toast(T('saved'), 'ok'); close(); render(true);
         if (!was && SINV.st(d2) === 'ok' && !d2._demo) await SINV.makePdf(d2); SINV.file(conId, d2._id); }); }
+      if (!v._demo) { w.insertAdjacentHTML('afterbegin', `<div data-sgw>${SGN.box(v, 'inv')}</div>`); SGN.wire(w.querySelector('[data-sgw]'), v, 'inv', SINV.con(v), SGN.saveInv, () => re(v._id)); }   // decision 186
       el.querySelector('[data-pr]').onclick = () => SINV.print(v); el.querySelector('[data-xl]').onclick = () => SINV.xlsx(v);
       const op = el.querySelector('[data-op]'); if (op) op.onclick = e => { e.preventDefault(); SFILE.open(v.pdf); };
       const mk = el.querySelector('[data-mk]'); if (mk) mk.onclick = async () => { mk.disabled = true; await SINV.makePdf(v); re(v._id); };

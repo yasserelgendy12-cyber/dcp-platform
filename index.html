@@ -3553,10 +3553,10 @@ html.thm-gl.thm-rt #side{background:var(--gside)}
 @media print{html.thm-gl body{background:#fff!important}html.thm-gl #side{margin:0}}
 
 /* ---------- page slide (Shared Axis) + top progress line ---------- */
-.thm-in{animation:thmIn .3s cubic-bezier(.2,.8,.2,1) both}
+.thm-in{animation:thmIn .26s cubic-bezier(.25,.85,.3,1) both}
 .thm-in.bk{animation-name:thmInB}
-@keyframes thmIn{from{opacity:0;transform:translateX(28px)}}
-@keyframes thmInB{from{opacity:0;transform:translateX(-28px)}}
+@keyframes thmIn{from{opacity:0;transform:translateX(16px)}}
+@keyframes thmInB{from{opacity:0;transform:translateX(-16px)}}
 [dir=rtl] .thm-in{animation-name:thmInB}[dir=rtl] .thm-in.bk{animation-name:thmIn}
 .thm-pb{position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:0;background:var(--gac);opacity:0;z-index:5;pointer-events:none}
 .thm-pb.go{animation:thmPb .55s cubic-bezier(.2,.8,.2,1) forwards}
@@ -3807,6 +3807,201 @@ html.cmd-rp .rpo:not(.pres) .rp-nav2>*:not(.rp-tb):not(.rp-g4):not(.rp-ar){align
 }
 @media (max-width:640px){.rp-h .cm-seg span{display:none}}
 .thm-pop{max-height:calc(100vh / var(--gz,1) - 16px);overflow-y:auto}
+
+/* ================= decision 199: Glass Command on design A + three themes (white / black / red) ================= */
+.thm-x{position:absolute;top:10px;inset-inline-end:10px;width:30px;height:30px;border-radius:9px;border:0;background:transparent;color:var(--ink3);font-size:15px;cursor:pointer}.thm-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.thm-pop{position:fixed}
+/* glass frame */
+html.cmd.thm-gl #ctb{background:color-mix(in srgb,var(--gsurf) 62%,transparent);border-bottom:1px solid var(--gline);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+html.cmd.thm-gl #side{margin:10px;margin-inline-end:0;height:auto;align-self:stretch;border-radius:18px;background:color-mix(in srgb,var(--gsurf) 60%,transparent);border:1px solid var(--gline);box-shadow:0 10px 34px rgba(10,16,30,.10);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);color:var(--ink2)}
+html.cmd.thm-gl #side .nv.on{background:color-mix(in srgb,var(--gac) 14%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gac) 22%,transparent)!important}
+html.cmd.thm-gl .pgdet,html.cmd.thm-gl .pgsp .pgdet{background:color-mix(in srgb,var(--gsurf) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:var(--gline)}
+html.cmd.thm-gl .d198 .dbs{background:color-mix(in srgb,var(--gsurf) 74%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+/* black: deep surfaces, bright text and icons */
+html[data-thm=dark] body{color-scheme:dark}
+html[data-thm=dark].thm-gl body{background:radial-gradient(1100px 620px at 100% -10%,color-mix(in srgb,var(--gred) 20%,transparent),transparent 62%),radial-gradient(900px 600px at -5% 110%,color-mix(in srgb,var(--gac) 12%,transparent),transparent 60%),#07090c fixed}
+html[data-thm=dark] #ctb .cm-seg button,html[data-thm=dark] #ctb .cm-ib,html[data-thm=dark].cmd #side .nv{color:#C9D1DC}
+html[data-thm=dark] #ctb .cm-seg button.on{background:color-mix(in srgb,#fff 12%,transparent);color:#fff}
+html[data-thm=dark] .cm-nm small,html[data-thm=dark] .cm-mn small,html[data-thm=dark] .cm-pj small{color:#9AA5B4}
+/* red: the frame in the company red, white text and icons; the pages stay light for reading */
+html[data-thm=red].thm-gl body,html[data-thm=red] body{background:radial-gradient(1200px 640px at 100% -12%,color-mix(in srgb,var(--gred) 30%,transparent),transparent 60%),radial-gradient(900px 620px at -5% 112%,color-mix(in srgb,var(--gred) 16%,transparent),transparent 60%),#F7F1F2 fixed}
+html[data-thm=red] #ctb{background:linear-gradient(90deg,color-mix(in srgb,var(--gred) 92%,transparent),color-mix(in srgb,var(--gred2) 92%,transparent))!important;color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
+html[data-thm=red] #ctb .cm-nm small,html[data-thm=red] #ctb .cm-pj small,html[data-thm=red] #ctb .cm-mn small{color:rgba(255,255,255,.75)}
+html[data-thm=red] #ctb .cm-pj,html[data-thm=red] #ctb .cm-q{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.24);color:#fff}
+html[data-thm=red] #ctb .cm-q kbd{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3);color:#fff}
+html[data-thm=red] #ctb .cm-seg{background:rgba(0,0,0,.2)}html[data-thm=red] #ctb .cm-seg button{color:rgba(255,255,255,.9)}html[data-thm=red] #ctb .cm-seg button.on{background:#fff;color:var(--gred)}html[data-thm=red] #ctb .cm-seg .on svg{color:var(--gred)}
+html[data-thm=red] #ctb .cm-ib{color:#fff}html[data-thm=red] #ctb .cm-ib:hover,html[data-thm=red] #ctb .cm-me:hover{background:rgba(255,255,255,.14)}
+html[data-thm=red] .cm-ib em{background:#fff;color:var(--gred);border-color:var(--gred)}
+html[data-thm=red] .cm-av{background:#fff;color:var(--gred)}
+html[data-thm=red] .cm-pjt{background:#fff;color:var(--gred)}
+html[data-thm=red].cmd #side{background:linear-gradient(180deg,color-mix(in srgb,var(--gred) 94%,transparent),color-mix(in srgb,var(--gred2) 94%,transparent))!important;border-color:rgba(255,255,255,.12)!important;color:#fff}
+html[data-thm=red].cmd #side .nv,html[data-thm=red].cmd #side .grp,html[data-thm=red].cmd #side .cm-rt{color:rgba(255,255,255,.92)!important}
+html[data-thm=red].cmd #side .nv svg{opacity:1}
+html[data-thm=red].cmd #side .nv:hover{background:rgba(255,255,255,.12)}
+html[data-thm=red].cmd #side .nv.on{background:#fff!important;color:var(--gred)!important;box-shadow:0 4px 14px rgba(0,0,0,.18)!important}
+html[data-thm=red].cmd #side .gw+.gw,html[data-thm=red].cmd #side .gpinw+.gw{border-top-color:rgba(255,255,255,.18)}
+html[data-thm=red].cmd #side .nv .cnt{background:#fff;color:var(--gred)}
+html[data-thm=red].cmd.cmd-wide #side .grp em{background:rgba(255,255,255,.16);color:#fff}
+html[data-thm=red] #top .ttl{color:var(--gred)}
+
+/* ===== decision 199 (16-Dec-2026): Glass Command for the sign-in, the portals screen and the other portal screens – three themes ===== */
+html[data-thm=light]{--p-ink:#121722;--p-ink2:#475467;--p-ink3:#7A8597;--p-line:rgba(16,24,40,.10);--p-head:rgba(255,255,255,.58);--p-field:#fff;--p-tile:rgba(255,255,255,.74);--p-tink:#121722;--p-card:rgba(255,255,255,.74);--p-cink:#121722;--p-btn:rgba(255,255,255,.7);
+  --p-bgimg:radial-gradient(1100px 620px at 100% -10%,color-mix(in srgb,var(--gred,#C8102E) 15%,transparent),transparent 62%),radial-gradient(900px 600px at -6% 108%,rgba(37,99,235,.10),transparent 60%),#F2F4F8}
+html[data-thm=dark]{--p-ink:#F4F6F9;--p-ink2:#C5CCD6;--p-ink3:#8E98A6;--p-line:rgba(255,255,255,.10);--p-head:rgba(12,15,20,.55);--p-field:rgba(255,255,255,.06);--p-tile:rgba(28,32,40,.62);--p-tink:#F4F6F9;--p-card:rgba(20,24,31,.70);--p-cink:#F4F6F9;--p-btn:rgba(255,255,255,.06);
+  --p-bgimg:radial-gradient(1100px 640px at 100% -12%,color-mix(in srgb,var(--gred,#C8102E) 24%,transparent),transparent 62%),radial-gradient(900px 620px at -6% 110%,rgba(37,99,235,.16),transparent 60%),#07090C}
+html[data-thm=red]{--p-ink:#fff;--p-ink2:rgba(255,255,255,.9);--p-ink3:rgba(255,255,255,.72);--p-line:rgba(255,255,255,.2);--p-head:rgba(0,0,0,.14);--p-field:#fff;--p-tile:rgba(255,255,255,.95);--p-tink:#1A1416;--p-card:rgba(255,255,255,.96);--p-cink:#1A1416;--p-btn:rgba(255,255,255,.12);
+  --p-bgimg:radial-gradient(1000px 620px at 100% -10%,rgba(255,255,255,.16),transparent 60%),radial-gradient(800px 600px at -8% 110%,rgba(0,0,0,.28),transparent 60%),linear-gradient(135deg,var(--gred,#C8102E),var(--gred2,#7A0A1C))}
+@keyframes lkIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes lkSide{from{opacity:0;transform:translateX(calc(var(--lkx,1) * 26px))}}
+html[dir=rtl]{--lkx:-1}
+@keyframes lkOrb{to{transform:translate(40px,-30px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.lgx-g *,.pgx *{animation:none!important}}
+
+/* ---------- portal screens (.pt): background, glass header ---------- */
+#login.ptm:has(.pt){background:var(--p-bgimg)}
+.pt{background:var(--p-bgimg);color:var(--p-ink)}
+.pt .pt-h{background:var(--p-head);border-bottom:1px solid var(--p-line);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);position:relative;z-index:3;padding-block:10px}
+.pt .pt-h .pt-co b{color:var(--p-ink)}.pt .pt-h .pt-co span{color:var(--p-ink3)}
+.pt .pt-h .pt-logo{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.pt .pt-h :is(.pt-rl,.pt-back,.pt-so,.pwa-r,.pu-mb){background:var(--p-btn);border:1px solid var(--p-line);color:var(--p-ink)}
+.pt .pt-h :is(.pt-rl,.pt-back,.pt-so,.pu-mb):hover{border-color:color-mix(in srgb,var(--p-ink) 35%,transparent)}
+.pt .pt-h .pt-lang{background:var(--p-btn);border:1px solid var(--p-line)}.pt .pt-h .pt-lang button{color:var(--p-ink2)}.pt .pt-h .pt-lang button.on{background:var(--p-ink);color:var(--p-head-on,#fff)}
+html[data-thm=dark] .pt .pt-h .pt-lang button.on,html[data-thm=red] .pt .pt-h .pt-lang button.on{background:#fff;color:#121722}
+.pt .pt-f{color:var(--p-ink3);border-top:1px solid var(--p-line)}
+.thm-sws{display:inline-flex;gap:5px;padding:4px;border-radius:20px;background:var(--p-btn,rgba(0,0,0,.05));border:1px solid var(--p-line,rgba(0,0,0,.1))}
+.thm-sws button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.thm-sws button i{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.thm-sws button.on{border-color:var(--p-ink,#121722)}
+
+/* ---------- portals screen: everything on one screen, a clear colour per portal ---------- */
+.pgw-root .pgx{max-width:1440px;padding:16px 30px 14px;gap:14px;min-height:0}
+.pgw-root .pgw-t h1{font-size:24px;color:var(--p-ink)}.pgw-root .pgw-t>div>span,.pgw-root .pgw-hi{color:var(--p-ink3)}.pgw-root .pgw-hi b{color:var(--p-ink)}
+.pgw-root .pgw-t{animation:lkIn .4s cubic-bezier(.22,.9,.3,1) both}
+.pgx-b{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+.pgx-b.one{grid-template-columns:minmax(0,1fr)}
+.pgw-root .pgw-s{gap:12px;min-width:0}
+.pgw-root .pgw-sh2{border-bottom:1px solid var(--p-line);padding-bottom:8px;gap:10px}
+.pgw-root .pgw-sh2 h2{color:var(--p-ink);font-size:16px}.pgw-root .pgw-sh2>span:not(.sp){color:var(--p-ink3);font-size:12px}
+.pgw-root .pgw-pj{background:var(--p-field);border:1px solid var(--p-line);min-width:260px;height:38px;color:var(--p-tink)}
+html[data-thm=dark] .pgw-root .pgw-pj{color:var(--p-ink)}
+.pgw-root .pgw-pj select{color:inherit}.pgw-root .pgw-pj select option{background:#fff;color:#121722}.pgw-root .pgw-pj svg{color:var(--gred,#C8102E)}
+.pgw-root .pgw-g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pgw-root .pgx-c .pgw-g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pgw-root .pgw-dc{--c:#2563EB}.pgw-root .pgw-rp{--c:#F59E0B}
+.pgw-root .pgw-c{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--p-line);border-top:1px solid var(--p-line);color:var(--p-tink);background:linear-gradient(155deg,color-mix(in srgb,var(--c) 15%,var(--p-tile)) 0,var(--p-tile) 58%);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 1px 2px rgba(10,20,40,.05),0 10px 30px rgba(10,20,40,.08);padding:16px 18px;gap:10px;transition:transform .18s,box-shadow .18s;animation:lkIn .42s cubic-bezier(.22,.9,.3,1) both}
+.pgw-root .pgw-c::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:var(--c)}
+.pgw-root .pgw-c:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(10,20,40,.06),0 16px 36px color-mix(in srgb,var(--c) 22%,transparent)}
+.pgw-root .pgw-g2 .pgw-c:nth-child(2){animation-delay:.05s}.pgw-root .pgw-g3 .pgw-c:nth-child(1){animation-delay:.08s}.pgw-root .pgw-g3 .pgw-c:nth-child(2){animation-delay:.11s}.pgw-root .pgw-g3 .pgw-c:nth-child(3){animation-delay:.14s}.pgw-root .pgw-g3 .pgw-c:nth-child(4){animation-delay:.17s}.pgw-root .pgw-g3 .pgw-c:nth-child(5){animation-delay:.2s}.pgw-root .pgw-g3 .pgw-c:nth-child(6){animation-delay:.23s}
+.pgw-root .pgw-ic{background:var(--c);color:#fff;width:50px;height:50px;flex-basis:50px;border-radius:14px;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 38%,transparent)}
+.pgw-root .pgw-ic svg{width:25px;height:25px}
+.pgw-root .pgw-co .pgw-ic{width:44px;height:44px;flex-basis:44px;border-radius:12px}.pgw-root .pgw-co .pgw-ic svg{width:22px;height:22px}
+.pgw-root .pgw-ct em{color:var(--c);font-size:10.5px;letter-spacing:1.6px}
+html[data-thm=dark] .pgw-root .pgw-ct em{color:color-mix(in srgb,var(--c) 70%,#fff)}
+.pgw-root .pgw-ct b{color:var(--p-tink);font-size:18px}.pgw-root .pgw-co .pgw-ct b{font-size:15px}
+.pgw-root .pgw-ct span,.pgw-root .pgw-c p{color:color-mix(in srgb,var(--p-tink) 66%,transparent)}
+.pgw-root .pgw-c p{font-size:12.5px;line-height:1.6}
+.pgw-root .pgw-db{background:color-mix(in srgb,var(--p-tink) 5%,transparent);border:1px solid var(--p-line);color:var(--p-tink);padding:6px 10px}
+html[data-thm=red] .pgw-root .pgw-db,html[data-thm=red] .pgw-root .pgw-c{border-color:rgba(26,20,22,.10)}
+.pgw-root .pgw-db>svg,.pgw-root .pgw-dbm svg{color:color-mix(in srgb,var(--p-tink) 55%,transparent)}
+.pgw-root .pgw-db .mono{color:var(--p-tink)}
+.pgw-root .pgw-cf{display:flex;align-items:center;gap:8px;margin-top:auto}
+.pgw-root .pgw-dbm{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:12px}.pgw-root .pgw-dbm svg{width:15px;height:15px;flex:none}
+.pgw-root .pgw-sh{color:color-mix(in srgb,var(--p-tink) 60%,transparent)}
+.pgw-root .pgw-ib{color:var(--p-tink);background:transparent;border:1px solid var(--p-line)}
+.pgw-root .pgw-go{background:var(--c);color:#fff;border:0;border-radius:11px;height:38px;padding:0 16px;font-weight:600;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 35%,transparent);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.pgw-root .pgw-go:hover{filter:brightness(1.07)}.pgw-root .pgw-go:disabled{opacity:.45;box-shadow:none;cursor:default}
+.pgw-root .pgw-rp .pgw-go,.pgw-root .pgw-rp .pgw-ic{color:#1A1416}
+.pgw-root .pgw-dev{margin-inline-start:auto;align-self:flex-start;font-size:10.5px;font-weight:600;border-radius:20px;padding:2px 8px;background:color-mix(in srgb,var(--p-tink) 7%,transparent);color:color-mix(in srgb,var(--p-tink) 65%,transparent);white-space:nowrap}
+.pgw-root .pgw-acc{background:color-mix(in srgb,var(--p-tink) 6%,transparent)}
+.pgw-root .pgw-add{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pgw-root .pgw-add>span{color:var(--p-ink3);font-size:12px}
+.pgw-root .pgw-ab{background:var(--p-btn);border:1px solid var(--p-line);color:var(--p-ink);border-radius:10px;height:34px}
+.pgw-root .pgw-ab:hover{border-color:color-mix(in srgb,var(--p-ink) 35%,transparent)}
+.pgw-root [data-resume]{background:var(--p-btn);border:1px solid var(--p-line);color:var(--p-ink)}
+@media (max-height:820px){.pgw-root .pgw-c p{display:none}.pgw-root .pgx{gap:10px;padding-top:12px}}
+@media (max-width:1150px){.pgx-b{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pgw-root .pgw-g2,.pgw-root .pgx-c .pgw-g3{grid-template-columns:minmax(0,1fr)}.pgw-root .pgx{padding:12px 14px}.pgw-root .pgw-pj{min-width:0;width:100%}}
+
+/* ---------- other portal screens (users, portal databases, company portals) – same surfaces ---------- */
+.pt :is(.cpw,.pu,.pdb-w,.pt-um .card){border-color:var(--p-line)}
+
+/* ---------- sign-in: the front of the platform ---------- */
+#login.lgx-mh:has(.lgx-g){background:var(--p-bgimg)}
+.lgx-h.lgx-g{background:var(--p-bgimg);color:var(--p-ink);position:relative;overflow:hidden;min-height:calc(100vh - var(--tb,0px));display:flex;flex-direction:column}
+.lgx-gbg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lgx-gbg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:lkOrb 16s ease-in-out infinite alternate}
+.lgx-gbg .o1{width:520px;height:520px;background:var(--gred,var(--brand));top:-160px;inset-inline-end:-120px;opacity:.32}
+.lgx-gbg .o2{width:460px;height:460px;background:#2563EB;bottom:-200px;inset-inline-start:-140px;opacity:.18;animation-duration:20s}
+.lgx-gbg .o3{width:300px;height:300px;background:#F59E0B;top:40%;inset-inline-start:38%;opacity:.10;animation-duration:24s}
+html[data-thm=red] .lgx-gbg .o1{background:#fff;opacity:.14}html[data-thm=red] .lgx-gbg .o2{background:#000;opacity:.22}html[data-thm=red] .lgx-gbg .o3{background:#FFB4B4;opacity:.12}
+.lgx-gbg .gr{position:absolute;inset:0;background-image:linear-gradient(var(--p-line) 1px,transparent 1px),linear-gradient(90deg,var(--p-line) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 45%,#000 20%,transparent 75%);opacity:.6}
+.lgx-g .lgx-htop{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:18px 34px}
+.lgx-g .lgx-htop .sp{flex:1}
+.lgx-g .lgx-hpm{color:var(--p-ink)}.lgx-g .lgx-hpm span{color:var(--p-ink)}
+.lgx-g .lgx-lang{background:var(--p-btn);border:1px solid var(--p-line)}.lgx-g .lgx-lang button{color:var(--p-ink2)}.lgx-g .lgx-lang button.on{background:var(--p-ink);color:#fff}
+html[data-thm=dark] .lgx-g .lgx-lang button.on,html[data-thm=red] .lgx-g .lgx-lang button.on{background:#fff;color:#121722}
+.lgx-gw{position:relative;z-index:2;flex:1;width:100%;max-width:1120px;margin:0 auto;box-sizing:border-box;padding:16px 34px 24px;display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:center}
+.lgx-gs{display:flex;flex-direction:column;align-items:flex-start;gap:12px;animation:lkSide .6s cubic-bezier(.22,.9,.3,1) both}
+.lgx-glogo{display:inline-flex;align-items:center;justify-content:center;height:84px;min-width:84px;padding:10px 16px;box-sizing:border-box;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.lgx-glogo img{max-height:64px;max-width:240px;object-fit:contain}.lgx-glogo.mono{font:800 26px Inter,sans-serif;color:var(--gred,#C8102E)}
+.lgx-gs h2{margin:8px 0 0;font-size:30px;line-height:1.3;font-weight:800;color:var(--p-ink)}
+.lgx-gsa{font-size:14px;color:var(--p-ink3)}
+.lgx-gpn{margin:4px 0 6px;display:flex;flex-direction:column;gap:2px}.lgx-gpn b{font-size:17px;color:var(--p-ink)}.lgx-gpn span{font-size:13px;color:var(--p-ink3)}
+.lgx-gs ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.lgx-gs li{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--p-ink2)}
+.lgx-gs li svg{width:34px;height:34px;padding:8px;box-sizing:border-box;border-radius:11px;background:var(--p-btn);border:1px solid var(--p-line);color:var(--p-ink);flex:none}
+.lgx-g .lgx-gc{width:auto;max-width:none;margin:0;background:var(--p-card);color:var(--p-cink);border:1px solid var(--p-line);border-radius:24px;-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 30px 80px rgba(0,0,0,.22);overflow:hidden;animation:lkIn .55s .08s cubic-bezier(.22,.9,.3,1) both}
+html[data-thm=red] .lgx-g .lgx-gc{border-color:rgba(255,255,255,.6)}
+.lgx-g .lgx-gc .lgx-hbd{padding:30px 32px 22px}
+.lgx-g .lgx-gc .lgx-ht h1{color:var(--p-cink)}.lgx-g .lgx-gc .lgx-ht span,.lgx-g .lgx-gc .lgx-f>span{color:color-mix(in srgb,var(--p-cink) 62%,transparent)}
+.lgx-g .lgx-gc .lgx-in{background:color-mix(in srgb,var(--p-cink) 4%,transparent);border-color:color-mix(in srgb,var(--p-cink) 14%,transparent);color:var(--p-cink)}
+.lgx-g .lgx-gc .lgx-in :is(select,input){color:var(--p-cink);background:transparent}
+.lgx-g .lgx-gc .lgx-in select option{background:#fff;color:#121722}
+.lgx-g .lgx-gc .lgx-in>svg,.lgx-g .lgx-gc .lgx-eye{color:color-mix(in srgb,var(--p-cink) 55%,transparent)}
+.lgx-g .lgx-gc .lgx-lk a,.lgx-g .lgx-gc .lgx-cf a{color:color-mix(in srgb,var(--p-cink) 70%,transparent)}
+.lgx-g .lgx-gc .lgx-cf{border-top-color:color-mix(in srgb,var(--p-cink) 10%,transparent)}
+.lgx-g .lgx-go{background:var(--gred,var(--brand));box-shadow:0 10px 24px color-mix(in srgb,var(--gred,var(--brand)) 35%,transparent)}
+html[data-thm=red] .lgx-g .lgx-go{background:linear-gradient(135deg,var(--gred),var(--gred2))}
+.lgx-g .lgx-hft{position:relative;z-index:2;color:var(--p-ink3)}.lgx-g .lgx-hft .lgx-hcn{color:var(--p-ink2)}
+@media (max-width:960px){.lgx-gw{grid-template-columns:minmax(0,1fr);gap:22px;max-width:520px}.lgx-gs{align-items:center;text-align:center}.lgx-gs ul{display:none}.lgx-gs h2{font-size:22px}.lgx-glogo{height:68px}}
+@media (max-width:640px){.lgx-g .lgx-htop{padding:12px 14px;flex-wrap:wrap}.lgx-g .lgx-hpm span{display:none}.lgx-gw{padding:8px 14px 18px}.lgx-g .lgx-gc .lgx-hbd{padding:22px 18px 16px}.lgx-gpn{display:none}}
+/* fixes after review shots */
+.lgx-g .lgx-hft{position:relative;left:auto;right:auto;bottom:auto;padding:10px 34px 14px}
+:is(.lgx-g,.pt) .sigbar .sigc{background:var(--p-btn)!important;border-color:var(--p-line)!important;color:var(--p-ink2)!important}
+:is(.lgx-g,.pt) .sigbar .sigc.nm{color:var(--p-ink)!important}:is(.lgx-g,.pt) .sigbar :is(span,a,em,b){color:inherit}
+:is(.lgx-g,.pt) .sigbar{color:var(--p-ink3)}
+.pt .pt-h{flex-wrap:nowrap;gap:8px;padding-inline:24px}
+.pt .pt-h .pt-co{min-width:0}.pt .pt-h .pt-co b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.pt .pt-h :is(.pt-rl,.pt-back,.pt-so,.pu-mb){padding-inline:10px;white-space:nowrap}
+@media (max-width:1250px){.pt .pt-h .pt-co span,.pt .pt-h .pt-co b{display:none}}
+.pgw-root .pdb-s{color:color-mix(in srgb,var(--p-tink) 72%,transparent)}.pgw-root .pdb-s em{color:color-mix(in srgb,var(--p-tink) 55%,transparent)}
+.pgw-root .pgw-dbf .mono{color:var(--p-tink)}
+.pgw-root .pgw-acc{color:color-mix(in srgb,var(--p-tink) 78%,transparent)!important;font-weight:600}
+.lgx-h.lgx-g::after{display:none}
+/* company portal pages (concept shells) on the theme */
+.pt-cpm .cpw .cph,.pt-cpm .cpw .cpc{background:linear-gradient(155deg,color-mix(in srgb,var(--c) 10%,var(--p-tile)),var(--p-tile) 60%);border:1px solid var(--p-line);color:var(--p-tink);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 26px rgba(10,20,40,.07);animation:lkIn .4s cubic-bezier(.22,.9,.3,1) both}
+.pt-cpm .cpw .cph{border-inline-start:6px solid var(--c)}
+.pt-cpm .cpw .cpp{color:var(--p-ink2)}
+.pt-cpm .cpw :is(.cpht em,.cpht span,.cpt em,.cpn,.cpmi em,.cpmi span,.cpl li){color:color-mix(in srgb,var(--p-tink) 65%,transparent)}
+.pt-cpm .cpw :is(.cpmi,.cpd span){background:color-mix(in srgb,var(--p-tink) 5%,transparent);border-color:var(--p-line);color:var(--p-tink)}
+.pt-cpm .cpw :is(h1,h2,h3,b){color:var(--p-tink)}
+.pt-cpm .cpw .cpb{background:color-mix(in srgb,var(--p-tink) 7%,transparent);color:color-mix(in srgb,var(--p-tink) 72%,transparent)}
+/* Reports & 4D top bar on the three themes */
+html.cmd-rp[data-thm=dark] .rp-h{background:color-mix(in srgb,#0E1117 82%,transparent)!important;border-bottom:1px solid rgba(255,255,255,.08);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+html.cmd-rp[data-thm=red] .rp-h{background:linear-gradient(90deg,var(--gred),var(--gred2))!important;border-bottom:1px solid rgba(255,255,255,.14)}
+html.cmd-rp[data-thm=red] .rp-h .rh-tools .rh-i{border-color:rgba(255,255,255,.4);color:#fff}
+html.cmd-rp[data-thm=light] .rp-h{background:color-mix(in srgb,#fff 66%,transparent)!important;color:#121722;border-bottom:1px solid rgba(16,24,40,.09);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+html.cmd-rp[data-thm=light] .rp-h :is(.rp-pt b,.rh-u,.rh-u b){color:#121722}
+html.cmd-rp[data-thm=light] .rp-h :is(.rp-pt span,.rp-pt small){color:#667085}
+html.cmd-rp[data-thm=light] .rp-h .rh-c{background:rgba(16,24,40,.05);border-color:rgba(16,24,40,.1);color:#475467}html.cmd-rp[data-thm=light] .rp-h .rh-c b{color:#121722}
+html.cmd-rp[data-thm=light] .rp-h .rh-c.co{background:var(--gac);border-color:var(--gac);color:#fff}html.cmd-rp[data-thm=light] .rp-h .rh-c.co b{color:#fff}
+html.cmd-rp[data-thm=light] .rp-h .rh-b{border-color:rgba(16,24,40,.14);background:#fff;color:#121722}
+html.cmd-rp[data-thm=light] .rp-h .rh-b.pres{background:var(--gac);border-color:var(--gac);color:#fff}
+html.cmd-rp[data-thm=light] .rp-h .rh-i{color:#475467}html.cmd-rp[data-thm=light] .rp-h .rh-i:hover{background:rgba(16,24,40,.06)}
+html.cmd-rp[data-thm=light] .rp-h .rh-tools .rh-i{border-color:rgba(16,24,40,.16);color:#475467}html.cmd-rp[data-thm=light] .rp-h .rh-tools .rh-i.on{background:var(--gac);border-color:var(--gac);color:#fff}
+html.cmd-rp[data-thm=light] .rp-h .rh-u{border-color:rgba(16,24,40,.14)}
+html.cmd-rp[data-thm=light] .rp-h .cm-seg{background:rgba(16,24,40,.06)}html.cmd-rp[data-thm=light] .rp-h .cm-seg button{color:#475467}html.cmd-rp[data-thm=light] .rp-h .cm-seg button.on{background:#fff;color:#121722}
+.rp-h .cm-seg{display:flex;gap:2px;border-radius:12px;padding:3px;background:rgba(255,255,255,.12)}.rp-h .cm-seg button{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:9px;border:0;background:transparent;color:rgba(255,255,255,.88);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}.rp-h .cm-seg button.on{background:#fff;color:#121722;font-weight:600}.rp-h .cm-seg svg{width:14px;height:14px}
+@media (max-width:640px){.pt .pt-h{flex-wrap:wrap;padding-inline:12px;row-gap:8px}}
 
 </style>
 </head>
@@ -14379,7 +14574,7 @@ function ptHead(db, right) {
   const pri = ar ? (id.nameAr || id.name) : (id.name || id.nameAr), sec = ar ? (id.nameAr && id.name ? id.name : '') : (id.name && id.nameAr ? id.nameAr : '');
   return `<header class="pt-h">${id.logo ? `<div class="pt-logo"><img src="${id.logo}" alt=""></div>` : ''}<div class="pt-co">${pri ? `<b dir="auto">${h(pri)}</b>${sec ? `<span dir="auto">${h(sec)}</span>` : ''}` : `<b>${T('pt_title')}</b><span>${T('pt_title_alt')}</span>`}</div><span class="sp"></span>${right}</header>`;
 }
-const ptLang = () => `${typeof PWA !== 'undefined' ? PWA.slot() + PWA.rbtn() : ''}<div class="pt-lang"><button class="${S.lang === 'ar' ? 'on' : ''}" data-l="ar">عربي</button><button class="${S.lang === 'en' ? 'on' : ''}" data-l="en">EN</button></div>`;
+const ptLang = () => `${typeof PWA !== 'undefined' ? PWA.slot() + PWA.rbtn() : ''}${THM.swatch()}<div class="pt-lang"><button class="${S.lang === 'ar' ? 'on' : ''}" data-l="ar">عربي</button><button class="${S.lang === 'en' ? 'on' : ''}" data-l="en">EN</button></div>`;
 const GATE_IC = { dc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 12l2 2 4-4M9 17h6"/>', rp: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>' };
 const gateIc = g => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${GATE_IC[g]}</svg>`;
 
@@ -15031,12 +15226,12 @@ PJ.rpHead = p => {   // identity block of the report top bar = the project filte
    - Future single company database (not built now): <CODE>_Company_DB.json in the platform folder, holding the accounts (pusers), company settings and
      the records of the company portals with the same record rules (_id/_at/_by/_del, merged per record) – see ENT.CDB. */
 const CO_PORTALS = [
-  { k: 'pr', n: 3, c: '#2E8B74', en: 'Procurement', ar: 'بوابة المشتريات' },
-  { k: 'st', n: 4, c: '#A8783A', en: 'Stores', ar: 'بوابة المخازن' },
-  { k: 'fn', n: 5, c: '#3C8A4E', en: 'Finance', ar: 'البوابة المالية' },
-  { k: 'es', n: 6, c: '#7A5BA8', en: 'Pricing', ar: 'بوابة التسعير' },
-  { k: 'td', n: 7, c: '#3F6C9E', en: 'Tender Preparation', ar: 'بوابة إعداد العطاءات' },
-  { k: 'hr', n: 8, c: '#B85C42', en: 'Human Resources', ar: 'بوابة الموارد البشرية' }
+  { k: 'pr', n: 3, c: '#0D9488', en: 'Procurement', ar: 'بوابة المشتريات' },
+  { k: 'st', n: 4, c: '#7C3AED', en: 'Stores', ar: 'بوابة المخازن' },
+  { k: 'fn', n: 5, c: '#16A34A', en: 'Finance', ar: 'البوابة المالية' },
+  { k: 'es', n: 6, c: '#C026D3', en: 'Pricing', ar: 'بوابة التسعير' },
+  { k: 'td', n: 7, c: '#EA580C', en: 'Tender Preparation', ar: 'بوابة إعداد العطاءات' },
+  { k: 'hr', n: 8, c: '#E11D48', en: 'Human Resources', ar: 'بوابة الموارد البشرية' }
 ];
 Object.assign(GATE_IC, {
   pr: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/>',
@@ -15216,10 +15411,16 @@ const ENT = {
     const coLogo = id.logo ? `<img class="lgx-hlogo" src="${id.logo}" alt="">` : (coN ? `<span class="lgx-hco"><span class="lgx-mono">${h(ENT.ini(id.name || id.nameAr))}</span><b dir="auto">${h(coN)}</b></span>` : '');
     const head = `<div class="lgx-ht"><h1>${LBL('Sign in', 'تسجيل الدخول')}</h1><span>${LBL('Choose your name and enter your password', 'اختر اسمك واكتب كلمة المرور')}</span></div>`;
     lg.className = 'ptm lgx-m lgx-mh';
-    lg.innerHTML = `<div class="lgx lgx-h" style="--brand:${ENT.brand(id.logo)}"><div class="lgx-hglow"></div>${ENT.sky()}
-        <div class="lgx-htop"><div class="lgx-hpm">${ENT.mark()}<span>${T('pt_title')}</span></div>${lang}</div>
-        <main class="lgx-hw"><div class="lgx-card lgx-hc"><div class="lgx-hhd">${coLogo}<b>${T('pt_title')}</b><span class="lgx-hsub" dir="auto">${T('pt_title_alt')}</span></div>
-        <div class="lgx-hbd">${head}<div class="lgx-form">${form}</div>
+    /* 16-Dec-2026 (decision 199): "Glass Command" front of the platform – theme background (white / black / red), company identity on one side,
+       the glass sign-in card on the other, a gentle slide when the platform opens, and the theme buttons beside the language */
+    const pts = [['grid', LBL('Every project and company portal in one place', 'كل بوابات المشاريع والشركة في مكان واحد')], ['chart', LBL('Progress, cost and site data as they happen', 'الإنجاز والتكلفة وبيانات الموقع لحظة بلحظة')], ['cube', LBL('Weekly reports and 4D simulation', 'التقارير الأسبوعية ومحاكاة 4D')]];
+    lg.innerHTML = `<div class="lgx lgx-h lgx-g" style="--brand:${ENT.brand(id.logo)}"><div class="lgx-gbg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="gr"></span></div>
+        <div class="lgx-htop"><div class="lgx-hpm">${ENT.mark()}<span>${T('pt_title')}</span></div><span class="sp"></span>${THM.swatch()}${lang}</div>
+        <main class="lgx-gw"><section class="lgx-gs">${id.logo ? `<span class="lgx-glogo"><img src="${id.logo}" alt=""></span>` : coN ? `<span class="lgx-glogo mono">${h(ENT.ini(id.name || id.nameAr))}</span>` : ''}
+          ${coN ? `<h2 dir="auto">${h(coN)}</h2>${coA ? `<span class="lgx-gsa" dir="auto">${h(coA)}</span>` : ''}` : ''}
+          <p class="lgx-gpn"><b>${T('pt_title')}</b><span dir="auto">${T('pt_title_alt')}</span></p>
+          <ul>${pts.map(x => `<li>${ic(x[0])}<span>${x[1]}</span></li>`).join('')}</ul></section>
+        <div class="lgx-card lgx-hc lgx-gc"><div class="lgx-hbd">${head}<div class="lgx-form">${form}</div>
         <div class="lgx-cf"><span></span>${web ? '' : `<input type="file" accept=".json" hidden data-of>`}<a href="#" data-cls>${LBL('Other sign-in options', 'خيارات دخول أخرى')}</a></div></div></div></main>
         <footer class="lgx-hft">${coN ? `<span class="lgx-hcn" dir="auto">${h(coN)}${coA ? ` · <i dir="auto">${h(coA)}</i>` : ''}</span>` : '<span></span>'}${sigHTML(true)}</footer></div>`;
     if (id.logo && !ENT._bc[id.logo.length + id.logo.slice(-48)]) ENT.brandScan(id.logo, c => { const r = lg.querySelector('.lgx-h'); if (r && c) r.style.setProperty('--brand', c); });
@@ -15638,21 +15839,23 @@ const PFR = {
         <p>${T('pt_' + x.g + '_d')}</p>
         ${sel ? dbRow(FS.dbName(sel), pjChip, pjActs) : ''}
         <div class="pgw-cf">${x.g === 'rp' && sel ? `<span class="pgw-sh">${ic('link')}${LBL('Same database as Data Collection', 'نفس قاعدة بيانات جمع البيانات')}</span>` : '<span></span>'}<button class="pgw-go" data-gate="${x.g}" ${can ? '' : 'disabled'}>${T('pt_enter')}${ic('out')}</button></div></article>`; };
-    const co = ({ p, st }) => `<article class="pgw-c pgw-co" style="--c:${p.c}"><div class="pgw-ch"><span class="pgw-ic">${gateIc(p.k)}</span><div class="pgw-ct"><em dir="ltr">PORTAL 0${p.n}</em><b>${ENT.nm(p)}</b><span dir="auto">${ENT.alt(p)}</span></div></div>
-        ${dbRow(PDB.file(p.k), PDB.chip(st), `${st.e ? `<button class="pgw-ib" data-cosy="${p.k}" title="${h(LBL('Sync now', 'مزامنة الآن'))}">${ic('sync')}</button>` : ''}${pm ? `<button class="pgw-ib" data-colk="${p.k}" title="${h(st.e ? LBL('Change the link', 'تغيير الربط') : LBL('Link the database (OneDrive)', 'ربط قاعدة البيانات (OneDrive)'))}">${ic('link')}</button>` : ''}`)}
-        <div class="pgw-cf"><span class="pgw-dev">${LBL('Under development', 'قيد التطوير')}</span><button class="pgw-go" data-cp="${p.k}">${T('pt_enter')}${ic('out')}</button></div></article>`;
+    // 16-Dec-2026 (decision 199): compact company tile – colour of the portal, name, database state (file name on hover), Enter
+    const co = ({ p, st }) => `<article class="pgw-c pgw-co" data-k="${p.k}" style="--c:${p.c}"><div class="pgw-ch"><span class="pgw-ic">${gateIc(p.k)}</span><div class="pgw-ct"><em dir="ltr">PORTAL 0${p.n}</em><b>${ENT.nm(p)}</b><span dir="auto">${ENT.alt(p)}</span></div><span class="pgw-dev">${LBL('In development', 'قيد التطوير')}</span></div>
+        <div class="pgw-cf"><span class="pgw-dbm" title="${h(PDB.file(p.k))}">${ic('db')}${PDB.chip(st)}</span>${st.e ? `<button class="pgw-ib" data-cosy="${p.k}" title="${h(LBL('Sync now', 'مزامنة الآن'))}">${ic('sync')}</button>` : ''}${pm ? `<button class="pgw-ib" data-colk="${p.k}" title="${h(st.e ? LBL('Change the link', 'تغيير الربط') : LBL('Link the database (OneDrive)', 'ربط قاعدة البيانات (OneDrive)'))}">${ic('link')}</button>` : ''}<span class="sp"></span><button class="pgw-go" data-cp="${p.k}">${T('pt_enter')}${ic('out')}</button></div></article>`;
     const add = `<div class="pgw-add"><span>${LBL('Add a project', 'إضافة مشروع')}</span><button class="pgw-ab" data-cl>${ic('link')}${T('pt_onedrive')}</button>${pm ? `<button class="pgw-ab" data-np>${ic('plus')}${T('pt_new')}</button>` : ''}${pm && FS.supported() && !web && !selCloud ? `<button class="pgw-ab" data-cf>${ic('folder')}${T('pt_folder')}</button>` : ''}${web ? '' : `<button class="pgw-ab" data-od>${ic('up')}${T('pt_file')}</button><input type="file" accept=".json" hidden data-of>`}</div>`;
     lg.className = 'ptm';
     lg.innerHTML = `<div class="pt pgw-root">${ptHead(seldb || ENT.identDb(), ptLang())}
-      <main class="pgw-m">
+      <main class="pgw-m pgx">
         <div class="pgw-t"><div><h1>${T('pt_title')}</h1><span dir="auto">${T('pt_title_alt')}</span></div><span class="sp"></span>${SCR.resume(me, projs)}<span class="pgw-hi">${LBL('Welcome', 'أهلاً')} <b dir="auto">${h(me.name)}</b>${pm ? ` · ${PUL.pm()}` : me.title ? ` · ${h(me.title)}` : ''}</span></div>
-        ${anyProj ? `<section class="pgw-s"><div class="pgw-sh2"><h2>${LBL('Project portals', 'بوابات المشاريع')}</h2><span>${LBL('one database per project, in the project folder', 'قاعدة بيانات واحدة لكل مشروع في فولدر المشروع')}</span><span class="sp"></span>
+        <div class="pgx-b${anyProj && C.length ? '' : ' one'}">
+        ${anyProj ? `<section class="pgw-s pgx-p"><div class="pgw-sh2"><h2>${LBL('Project portals', 'بوابات المشاريع')}</h2><span>${LBL('one database per project, in the project folder', 'قاعدة بيانات واحدة لكل مشروع في فولدر المشروع')}</span><span class="sp"></span>
             <label class="pgw-pj">${ic('building')}<select data-pjsel ${projs.length ? '' : 'disabled'}>${projs.length ? projs.map(({ id, p }) => `<option value="${h(id)}" ${id === sel ? 'selected' : ''}>${h(p.number || id)} · ${h(projTitle(p))}</option>`).join('') : `<option>${T('pt_none')}</option>`}</select></label></div>
           ${G.length ? `<div class="pgw-g2">${G.map(gate).join('')}</div>` : ''}
           ${add}</section>` : ''}
-        ${C.length ? `<section class="pgw-s"><div class="pgw-sh2"><h2>${LBL('Company portals', 'بوابات الشركة')}</h2><span>${LBL('company-wide – each portal has its own database', 'على مستوى الشركة – لكل بوابة قاعدة بيانات مستقلة')}</span><span class="sp"></span>
+        ${C.length ? `<section class="pgw-s pgx-c"><div class="pgw-sh2"><h2>${LBL('Company portals', 'بوابات الشركة')}</h2><span>${LBL('company-wide – each portal has its own database', 'على مستوى الشركة – لكل بوابة قاعدة بيانات مستقلة')}</span><span class="sp"></span>
             ${pm ? `<button class="pgw-ab" data-pdbs2>${ic('db')}${LBL('Portal databases', 'قواعد بيانات البوابات')}</button><button class="pgw-ab" data-enusr>${ic('users')}${LBL('Users & portal access', 'المستخدمون وصلاحيات البوابات')}</button>` : ''}</div>
           <div class="pgw-g3">${C.map(co).join('')}</div></section>` : ''}
+        </div>
         ${!anyProj && !C.length ? `<div class="notice info">${ic('info')}<div>${LBL('No portal is open for your account yet – ask the platform manager.', 'لا توجد بوابة مفتوحة لحسابك بعد – راجع مدير المنصة.')}</div></div>` : ''}
       </main>
       <footer class="pt-f">${sigHTML(true)}</footer></div>`;
@@ -23565,15 +23768,17 @@ const THM_TOK = ["b061a1f", "b082f37", "b0a3a43", "b0a3c46", "b0b1220", "b0b1c21
      command palette (type a page name). Respects "reduce motion".
    - Screen sizes: theme.css – icon rail ≤1100 px, phone ≤640 px: bottom bar (main pages + menu) and the side bar as a drawer. */
 const THM = {
-  K: 'dcp-look-a',   // decision 198: new key (the glass default of decision 197 is not carried over)
-  MODES: [['auto', 'Automatic', 'تلقائي'], ['light', 'Light', 'فاتح'], ['dark', 'Dark', 'داكن'], ['dim', 'Dim grey', 'رمادي مريح'], ['warm', 'Warm', 'دافئ'], ['contrast', 'High contrast', 'تباين عالٍ']],
-  SW: { auto: 'linear-gradient(135deg,#F3F5F9 50%,#151a21 50%)', light: '#F3F5F9', dark: '#11151b', dim: '#262b32', warm: '#F3EEE5', contrast: 'linear-gradient(135deg,#fff 50%,#000 50%)' },
+  K: 'dcp-look-b',   // decision 199: new key – Glass Command + three themes for everyone (layout choice of 198 carried over below)
+  MODES: [['light', 'White', 'أبيض'], ['dark', 'Black', 'أسود'], ['red', 'Red', 'أحمر']],   // 16-Dec-2026 (Yasser): three themes only
+  SW: { light: 'linear-gradient(135deg,#ffffff,#EEF1F5)', dark: 'linear-gradient(135deg,#1c2027,#07090c)', red: 'linear-gradient(135deg,var(--gred,#C8102E),color-mix(in srgb,var(--gred,#C8102E) 55%,#000))' },
   FONTS: [['plex', 'IBM Plex + Inter', '"IBM Plex Sans Arabic","Inter"', ''], ['readex', 'Readex Pro', '"Readex Pro"', 'Readex+Pro:wght@300..700'], ['kufi', 'Noto Kufi', '"Noto Kufi Arabic","Inter"', 'Noto+Kufi+Arabic:wght@400..700'], ['tajawal', 'Tajawal', '"Tajawal","Inter"', 'Tajawal:wght@400;500;700']],
   SIZES: [['s', 'S', .93], ['m', 'M', 1], ['l', 'L', 1.08], ['xl', 'XL', 1.16]],
-  D: { mode: 'auto', font: 'plex', size: 'm', glass: false, rail: true },   // decision 198: design A (Command Center) – solid surfaces by default, glass is an option
-  _all() { try { return JSON.parse(localStorage.getItem(THM.K) || '{}'); } catch (e) { return {}; } },
+  D: { mode: 'light', font: 'plex', size: 'm', glass: true, rail: true },   // decision 199: Glass Command on design A by default (solid surfaces stay an option)
+  _all() { try { const v = localStorage.getItem(THM.K); if (v) return JSON.parse(v);
+      const o = JSON.parse(localStorage.getItem('dcp-look-a') || '{}'), n = {};   // carried from decision 198: layout, menu, font and size (theme and glass start fresh)
+      Object.keys(o).forEach(k => { const x = o[k] || {}, y = {}; ['lay', 'rail', 'font', 'size'].forEach(f => { if (f in x) y[f] = x[f]; }); n[k] = y; }); return n; } catch (e) { return {}; } },
   who() { const m = typeof PU !== 'undefined' && PU.me && PU.me(); return m ? 'pu:' + (m._id || m.name) : S && S.user ? 'u:' + S.user.name : ''; },
-  get() { const a = THM._all(), w = THM.who(); return Object.assign({}, THM.D, a._last || {}, (w && a[w]) || {}); },
+  get() { const a = THM._all(), w = THM.who(), p = Object.assign({}, THM.D, a._last || {}, (w && a[w]) || {}); if (!THM.MODES.some(x => x[0] === p.mode)) p.mode = p.mode === 'dim' ? 'dark' : p.mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; return p; },
   set(k, v) { const a = THM._all(), w = THM.who(), p = Object.assign(THM.get(), { [k]: v }); a._last = p; if (w) a[w] = p; try { localStorage.setItem(THM.K, JSON.stringify(a)); } catch (e) { } THM.apply(); },
   /* ---------- colour maths (OKLCH) ---------- */
   rgb: x => { x = x.replace('#', ''); if (x.length === 3) x = x.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16) / 255); },
@@ -23606,18 +23811,14 @@ const THM = {
     if (fm) { H = B[2]; C = C * Math.min(2.2, Math.max(.55, B[1] / .09)); }
     else if (B && B.red && C > .12 && H >= 18 && H <= 34) { H = 358; }   // company colour is red: the "late / error" reds move to crimson so they never read as the brand
     const neu = C < .035, Hn = B ? B[2] : 255;
-    if (mode === 'dark' || mode === 'dim') { const dm = mode === 'dim';
-      if (role === 'b') { if (fm && L < .6) { L = Math.min(.4, Math.max(.24, L * .8)); C *= .6; } else if (C > .08) { L = Math.min(.62, Math.max(.3, L * .82)); } else if (L >= .6) { L = (dm ? .25 : .165) + (1 - L) * (dm ? .45 : .55); C = neu ? .012 : Math.min(C, .035); if (neu) H = Hn; } else { L = L * .7 + .05; } }
+    if (mode === 'dark') { const dm = false;
+      if (role === 'b') { if (fm && L < .6) { L = Math.min(.4, Math.max(.24, L * .8)); C *= .6; } else if (C > .08) { L = Math.min(.62, Math.max(.3, L * .82)); } else if (L >= .6) { L = .118 + (1 - L) * .5; C = neu ? .012 : Math.min(C, .035); if (neu) H = Hn; } else { L = L * .7 + .05; } }
       else if (role === 'f') { if (C > .08) { L = Math.max(L, .74); C *= .9; } else if (L < .6) { L = (dm ? .9 : .95) - L * .55; if (neu) { C = .01; H = Hn; } } }
       else { if (C > .08) { L = Math.min(.65, Math.max(.35, L * .85)); } else if (L >= .6) { L = (dm ? .36 : .27) + (1 - L) * .6; C = neu ? .012 : Math.min(C, .03); if (neu) H = Hn; } }
-    } else if (mode === 'warm') {
-      if (role === 'b' && neu && L >= .85) { L -= .014; C = .016; H = 82; } else if (role === 'l' && neu && L >= .7) { C = .022; H = 78; } else if (role === 'f' && neu && L < .5) { C = .018; H = 60; }
-    } else if (mode === 'contrast') {
-      if (role === 'f' && C < .1 && L < .8) L *= .45; else if (role === 'l' && L >= .55 && C < .1) L = Math.max(.25, L - .4);
     }
     return THM.hex(L, C, H);
   },
-  mode(p) { return p.mode === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : p.mode; },
+  mode(p) { return p.mode; },
   ROOT: { navy: 'b', navy2: 'b', navy3: 'b', pri: 'f', 'pri-l': 'b', ink: 'f', ink2: 'f', ink3: 'f', line: 'l', line2: 'l', bg: 'b', card: 'b', ok: 'f', 'ok-l': 'b', warn: 'f', 'warn-l': 'b', bad: 'f', 'bad-l': 'b', info: 'f', 'info-l': 'b', input: 'f', calc: 'b' },
   R0: { navy: '#0F2A4A', navy2: '#163A63', navy3: '#1F4C80', pri: '#1D5FA8', 'pri-l': '#E8F0FA', ink: '#16202E', ink2: '#4A5668', ink3: '#7B8698', line: '#E1E6EE', line2: '#EEF1F6', bg: '#F3F5F9', card: '#ffffff', ok: '#0E8A5F', 'ok-l': '#E3F5EE', warn: '#B76E00', 'warn-l': '#FFF3DC', bad: '#C62828', 'bad-l': '#FDE8E8', info: '#2F6FB5', 'info-l': '#E6F0FB', input: '#0B7A4B', calc: '#F4F6F9' },
   _key: '',
@@ -23638,6 +23839,7 @@ const THM = {
     const g = k => THM.val(k[0], k[1], m, B), dark = m === 'dark' || m === 'dim';
     const gac = g(['#1D5FA8', 'b']);
     A.push(`--gbrand:${bc && !dark ? bc : g(['#1F4C80', 'b'])}`, `--gbrand2:${g(['#0E4A55', 'b'])}`, `--gbg:${g(['#F3F5F9', 'b'])}`, `--gsurf:${g(['#ffffff', 'b'])}`, `--gac:${dark ? (B ? THM.hex(.7, Math.min(B[1], .15), B[2]) : '#6FA3E8') : gac}`,
+      `--gred:${B && B.red ? bc : '#C8102E'}`, `--gred2:${B && B.red ? THM.hex(Math.max(.28, B[0] * .62), Math.min(B[1], .16), B[2]) : '#7A0A1C'}`,
       `--gside:${dark ? (B ? THM.hex(.2, Math.min(B[1], .045), B[2]) : '#141c28') : THM.val('#0B2240', 'b', 'light', B)}`, `--gline:${dark ? 'rgba(255,255,255,.08)' : 'rgba(15,30,60,.09)'}`);
     let st = document.getElementById('thmVars'); if (!st) { st = document.createElement('style'); st.id = 'thmVars'; document.head.appendChild(st); }
     st.textContent = `:root{${A.join(';')}}@media print{:root{${P.join(';')}}}`;
@@ -23648,12 +23850,12 @@ const THM = {
     THM.close(); const p = THM.get(), ar = S.lang === 'ar', L2 = (e, a) => ar ? a : e;
     const el = document.createElement('div'); el.className = 'thm-pop'; el.id = 'thmPop'; el.dir = ar ? 'rtl' : 'ltr';
     const bc = THM.brand();
-    el.innerHTML = `<h4>${L2('Appearance', 'المظهر')}</h4><div class="small" style="opacity:.7">${L2('Your choice, on this device', 'اختيارك أنت، على هذا الجهاز')}</div>
+    el.innerHTML = `<button type="button" class="thm-x" data-thmx aria-label="${L2('Close', 'إغلاق')}">✕</button><h4>${L2('Appearance', 'المظهر')}</h4><div class="small" style="opacity:.7">${L2('Your choice, on this device', 'اختيارك أنت، على هذا الجهاز')}</div>
       <div class="thm-s">${L2('Layout', 'التصميم')}</div><div class="thm-g f2">${[['a', 'Command center', 'مركز القيادة', 'new', 'الجديد'], ['classic', 'Classic', 'الكلاسيكي', 'previous layout', 'الشكل السابق']].map(x => `<button class="thm-o ${(p.lay === 'classic') === (x[0] === 'classic') ? 'on' : ''}" data-lay="${x[0]}"><b style="font-size:13px">${L2(x[1], x[2])}</b>${L2(x[3], x[4])}</button>`).join('')}</div>
       <div class="thm-s">${L2('Theme', 'الثيم')}</div><div class="thm-g">${THM.MODES.map(x => `<button class="thm-o ${p.mode === x[0] ? 'on' : ''}" data-k="mode" data-v="${x[0]}"><i class="thm-sw" style="background:${THM.SW[x[0]]}"></i>${L2(x[1], x[2])}</button>`).join('')}</div>
       <div class="thm-s">${L2('Font', 'الخط')}</div><div class="thm-g f2">${THM.FONTS.map(x => `<button class="thm-o ${p.font === x[0] ? 'on' : ''}" data-k="font" data-v="${x[0]}" style="font-family:${x[2].replace(/"/g, '\'')},sans-serif"><b style="font-size:15px">أبجد Abc</b>${x[1]}</button>`).join('')}</div>
       <div class="thm-s">${L2('Text size', 'حجم الخط')}</div><div class="thm-g f4">${THM.SIZES.map((x, i) => `<button class="thm-o ${p.size === x[0] ? 'on' : ''}" data-k="size" data-v="${x[0]}"><b style="font-size:${12 + i * 2}px">${ar ? 'أ' : 'A'}</b>${x[1]}</button>`).join('')}</div>
-      <label class="thm-row"><input type="checkbox" data-glass ${p.glass ? 'checked' : ''}>${L2('Glass effect (translucent surfaces – needs a fast device)', 'تأثير الزجاج (أسطح شفافة – يحتاج جهازًا سريعًا)')}</label>
+      <label class="thm-row"><input type="checkbox" data-glass ${p.glass ? 'checked' : ''}>${L2('Glass Command (translucent glass surfaces)', 'Glass Command (أسطح زجاجية شفافة)')}</label>
       <div class="thm-br">${bc ? `<i style="background:${bc}"></i>${L2('Company colour – read from the company logo', 'لون الشركة – مقروء من شعار الشركة')}` : L2('No company logo yet – the platform colours are used', 'لا يوجد شعار للشركة بعد – تُستخدم ألوان المنصة')}</div>
       <div class="thm-ft">Ctrl + K – ${L2('go to any page', 'انتقال سريع لأي صفحة')}</div>`;
     document.body.appendChild(el);
@@ -23663,6 +23865,7 @@ const THM = {
     el.style.top = Math.max(8, top) / z + 'px'; el.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) / z + 'px';
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { THM.set(b.dataset.k, b.dataset.v); el.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('on', x === b)); });
     el.querySelectorAll('[data-lay]').forEach(b => b.onclick = () => { if ((THM.get().lay === 'classic') === (b.dataset.lay === 'classic')) return; THM.set('lay', b.dataset.lay); THM.close(); if (!S.db) return; if (S.portal === 'rp') RP.render(); else if (typeof render === 'function') render(true); });
+    el.querySelector('[data-thmx]').onclick = () => THM.close();
     el.querySelector('[data-glass]').onchange = e => THM.set('glass', e.target.checked);
     setTimeout(() => { THM._out = e => { if (!el.contains(e.target) && !e.target.closest('[data-thm]')) THM.close(); }; document.addEventListener('mousedown', THM._out, true); }, 0);
   },
@@ -23688,7 +23891,7 @@ const THM = {
     const draw = () => { const t = nrm(q.value.trim()); L = all.filter(x => !t || nrm(x.t + ' ' + x.grp).includes(t)); sel = Math.min(sel, Math.max(0, L.length - 1));
       kl.innerHTML = L.map((x, i) => `<div class="ki ${i === sel ? 'sel' : ''}" data-i="${i}">${(x.el.querySelector('svg') || {}).outerHTML || ''}<span>${h(x.t)}</span><small>${h(x.grp)}</small></div>`).join('') || `<div class="ki" style="opacity:.6">${ar ? 'لا نتائج' : 'No match'}</div>`;
       const s = kl.querySelector('.sel'); if (s) s.scrollIntoView({ block: 'nearest' }); };
-    const close = () => { w.remove(); document.removeEventListener('keydown', key, true); };
+    const close = () => { w.remove(); document.removeEventListener('keydown', key, true); }; w._close = close;
     const run = i => { const x = L[i]; close(); if (x) x.el.click(); };
     const key = e => { if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(sel + 1, L.length - 1); draw(); } else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(sel - 1, 0); draw(); } else if (e.key === 'Enter') { e.preventDefault(); run(sel); } };
     document.addEventListener('keydown', key, true);
@@ -23734,6 +23937,24 @@ addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey &
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (THM.get().mode === 'auto') { THM._key = ''; THM.apply(); } });
 addEventListener('resize', () => { if (innerWidth > 640) THM.drawer(false); });
 THM.apply();
+
+/* 16-Dec-2026 (decision 199): every floating window closes with a click in the empty space, its ✕ or Esc – also a click inside a report frame
+   (the window loses focus) – and a click on the button that opened it closes it instead of opening it again */
+const POP = {
+  list: [['#thmPop', () => THM.close(), '[data-thm],[data-cm="thm"]'], ['#cmmenu', () => CMD.close(), '[data-cmme]'], ['.thm-k', el => el._close ? el._close() : el.remove(), '[data-cmq],.thm-kbtn'], ['#pumenu', () => typeof PU !== 'undefined' && PU.closeMenu ? PU.closeMenu() : 0, '[data-pume],.pu-me']],
+  shut(t) { let n = 0; POP.list.forEach(([q, fn, op]) => { const el = document.querySelector(q); if (!el) return; const box = q === '.thm-k' ? el.querySelector('.kb') : el;
+      if (t && box && box.contains(t)) return; fn(el); n++; if (t && t.closest && t.closest(op)) POP._just = Date.now(); }); return n; }
+};
+document.addEventListener('pointerdown', e => POP.shut(e.target), true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && POP.shut(null)) e.stopPropagation(); }, true);
+addEventListener('blur', () => setTimeout(() => { if (document.activeElement && document.activeElement.tagName === 'IFRAME') POP.shut(null); }, 0));
+{ const p0 = THM.pop; THM.pop = function () { if (POP._just && Date.now() - POP._just < 400) { POP._just = 0; return; } return p0.apply(this, arguments); }; }
+if (typeof PU !== 'undefined' && PU.meMenu) { const m1 = PU.meMenu; PU.meMenu = function () { if (POP._just && Date.now() - POP._just < 400) { POP._just = 0; return; } return m1.apply(this, arguments); }; }
+/* decision 199: the three themes as small round buttons on the sign-in and the portal screens (same choice as Appearance) */
+THM.swatch = () => { const m = THM.get().mode, ar = S.lang === 'ar';
+  return `<div class="thm-sws" role="group" aria-label="${ar ? 'الثيم' : 'Theme'}">${THM.MODES.map(x => `<button type="button" class="${m === x[0] ? 'on' : ''}" data-thsw="${x[0]}" title="${ar ? x[2] : x[1]}" aria-label="${ar ? x[2] : x[1]}"><i style="background:${THM.SW[x[0]]}"></i></button>`).join('')}</div>`; };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-thsw]'); if (!b) return; THM.set('mode', b.dataset.thsw);
+  document.querySelectorAll('[data-thsw]').forEach(x => x.classList.toggle('on', x.dataset.thsw === b.dataset.thsw)); });
 
 /* ===== DESIGN A – COMMAND CENTER (16-Dec-2026, decision 198, stage 1: the frame of Data Collection) =====
    Chosen by Yasser from the 4 full designs (A Command Center · B Workspace · C Mission Control · D Executive Story).
@@ -23814,8 +24035,10 @@ const CMD = {
 };
 Object.assign(IC, { search: IC.search || '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', menu: IC.menu || '<path d="M4 7h16M4 12h16M4 17h16"/>', bell: IC.bell || '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>' });
 { const r0 = renderShell; renderShell = function () { r0.apply(this, arguments); CMD.apply(); }; }
-if (typeof RP !== 'undefined') { const rr = RP.render; RP.render = function () { const de = document.documentElement; de.classList.remove('cmd', 'cmd-wide'); const r = rr.apply(this, arguments); de.classList.toggle('cmd-rp', !CMD.classic() && S.portal === 'rp'); CMD.rpSeg(); return r; }; }
+if (typeof RP !== 'undefined') { const rr = RP.render; RP.render = function () { const de = document.documentElement; de.classList.remove('cmd', 'cmd-wide'); de.classList.toggle('cmd-rp', !CMD.classic() && S.portal === 'rp'); const r = rr.apply(this, arguments); CMD.rpSeg(); return r; }; }
 { const sl = showLogin; showLogin = function () { document.documentElement.classList.remove('cmd', 'cmd-wide', 'cmd-rp'); CMD.close(); return sl.apply(this, arguments); }; }
+
+{ const m0 = CMD.menu; CMD.menu = function () { if (POP._just && Date.now() - POP._just < 400) { POP._just = 0; return; } return m0.apply(this, arguments); }; }   // decision 199: a second click on the account closes its menu
 
 </script>
 </body>

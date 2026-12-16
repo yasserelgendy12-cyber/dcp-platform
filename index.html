@@ -3553,10 +3553,10 @@ html.thm-gl.thm-rt #side{background:var(--gside)}
 @media print{html.thm-gl body{background:#fff!important}html.thm-gl #side{margin:0}}
 
 /* ---------- page slide (Shared Axis) + top progress line ---------- */
-.thm-in{animation:thmIn .26s cubic-bezier(.25,.85,.3,1) both}
+.thm-in{animation:thmIn .45s cubic-bezier(.22,.8,.25,1) both}
 .thm-in.bk{animation-name:thmInB}
-@keyframes thmIn{from{opacity:0;transform:translateX(16px)}}
-@keyframes thmInB{from{opacity:0;transform:translateX(-16px)}}
+@keyframes thmIn{from{opacity:0;transform:translateX(24px)}}
+@keyframes thmInB{from{opacity:0;transform:translateX(-24px)}}
 [dir=rtl] .thm-in{animation-name:thmInB}[dir=rtl] .thm-in.bk{animation-name:thmIn}
 .thm-pb{position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:0;background:var(--gac);opacity:0;z-index:5;pointer-events:none}
 .thm-pb.go{animation:thmPb .55s cubic-bezier(.2,.8,.2,1) forwards}
@@ -4002,6 +4002,56 @@ html.cmd-rp[data-thm=light] .rp-h .rh-u{border-color:rgba(16,24,40,.14)}
 html.cmd-rp[data-thm=light] .rp-h .cm-seg{background:rgba(16,24,40,.06)}html.cmd-rp[data-thm=light] .rp-h .cm-seg button{color:#475467}html.cmd-rp[data-thm=light] .rp-h .cm-seg button.on{background:#fff;color:#121722}
 .rp-h .cm-seg{display:flex;gap:2px;border-radius:12px;padding:3px;background:rgba(255,255,255,.12)}.rp-h .cm-seg button{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:9px;border:0;background:transparent;color:rgba(255,255,255,.88);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}.rp-h .cm-seg button.on{background:#fff;color:#121722;font-weight:600}.rp-h .cm-seg svg{width:14px;height:14px}
 @media (max-width:640px){.pt .pt-h{flex-wrap:wrap;padding-inline:12px;row-gap:8px}}
+
+/* ===== decision 200: portals screen – two separate panels, one tile layout, nothing overlaps ===== */
+.pgw-root .pgx{gap:12px;padding:14px 28px 12px;max-width:1360px}
+.pgx-b{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.pgw-root .pgw-s{background:color-mix(in srgb,var(--p-tile) 45%,transparent);border:1px solid var(--p-line);border-radius:20px;padding:12px 16px 16px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:lkIn .6s cubic-bezier(.22,.8,.25,1) both}
+.pgw-root .pgx-c{animation-delay:.08s}
+html[data-thm=red] .pgw-root .pgw-s{background:rgba(255,255,255,.08)}
+.pgw-root .pgw-sh2{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border-bottom:1px solid var(--p-line);padding-bottom:10px;margin-bottom:2px}
+.pgw-root .pgw-sh2 h2{display:inline-flex;align-items:center;gap:8px;font-size:16px}.pgw-root .pgw-sh2 h2 svg{width:18px;height:18px;color:var(--p-ink2)}
+.pgw-root .pgw-add{gap:6px}.pgw-root .pgw-add>span{display:none}
+.pgw-root .pgw-ab{height:34px;padding:0 10px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pgw-root .pgw-g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pgw-root .pgx-c .pgw-g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pgw-root .pgw-c{padding:14px 16px;gap:10px;animation-duration:.6s}
+.pgw-root .pgw-ch{display:flex;align-items:center;gap:12px;min-width:0}
+.pgw-root .pgw-ct{flex:1 1 auto;min-width:0}
+.pgw-root .pgw-ct em{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pgw-root .pgw-ct b,.pgw-root .pgw-ct span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgw-root .pgw-ct em .pdb-s,.pgw-root .pgw-ct em .pgw-dev{letter-spacing:0;font-size:10.5px;font-weight:600;margin:0;padding:1px 8px;border-radius:20px;align-self:auto}
+.pgw-root .pgw-ch .pgw-go{flex:none;align-self:center}
+.pgw-root .pgw-c p{margin:0;font-size:12.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pgw-root .pgw-db{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px 6px 10px;border-radius:12px}
+.pgw-root .pgw-db>svg{flex:none}
+.pgw-root .pgw-dbf{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pgw-root .pgw-dbf .mono{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgw-root .pgw-dbf .pdb-s{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.pgw-root .pgw-db .sp{display:none}
+.pgw-root .pgw-db .pgw-ib{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;padding:0}.pgw-root .pgw-db .pgw-ib svg{width:15px;height:15px}
+.pgw-root .pgw-nt{display:flex;align-items:center;gap:6px;font-size:11.5px;color:color-mix(in srgb,var(--p-tink) 58%,transparent)}.pgw-root .pgw-nt svg{width:13px;height:13px}
+.pgw-root .pgw-go{height:36px;padding:0 14px}
+@media (max-height:860px){.pgw-root .pgw-c p{-webkit-line-clamp:1}}
+@media (max-width:1250px){.pgw-root .pgx-c .pgw-g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.pgw-root .pgw-g2,.pgw-root .pgx-c .pgw-g3{grid-template-columns:minmax(0,1fr)}.pgw-root .pgw-s{padding:10px 10px 12px}}
+.pgx-b>.pgw-s{align-self:stretch;width:100%;box-sizing:border-box;max-width:none;margin:0}
+
+/* ===== decision 200: every portal carries its own colour – frame line, rail and page icons ===== */
+html.cmd{--pc:#2563EB}html[data-thm=dark].cmd{--pc:#6B9BFF}
+html.cmd-rp{--pc:#D97706}html[data-thm=dark].cmd-rp,html[data-thm=red].cmd-rp{--pc:#F59E0B}
+html.cmd,html.cmd-rp{--gac:var(--pc)}
+html.cmd #ctb{box-shadow:inset 0 -3px 0 var(--pc)}
+html.cmd #side{box-shadow:inset 0 3px 0 var(--pc),0 10px 34px rgba(10,16,30,.10)}
+html.cmd:not([data-thm=red]) #side .nv svg{color:var(--pc);opacity:1}
+html.cmd:not([data-thm=red]) #side .nv.on{background:color-mix(in srgb,var(--pc) 14%,transparent)!important;color:var(--pc)!important}
+html[data-thm=red].cmd #side .nv.on{color:var(--pc)!important}html[data-thm=red].cmd #side .nv.on svg{color:var(--pc)}
+html.cmd #ctb .cm-seg .on svg{color:var(--pc)}
+html[data-thm=red].cmd #ctb .cm-seg button.on{color:var(--pc)}
+html.cmd #view :is(.dbc>header>svg,.page-h h1>svg,.card h3>svg,.dbl .ic svg,.pgdet h3 .ms){color:var(--pc)}
+html.cmd-rp .rp-h{box-shadow:inset 0 -3px 0 var(--pc)}
+.pt-co-pg .pt-h{box-shadow:inset 0 -3px 0 var(--c)}
+.pt-co-pg .pt-h .pt-back svg,.pt-cpm .cpw :is(h2,h3)>svg{color:var(--c)}
 
 </style>
 </head>
@@ -15415,7 +15465,7 @@ const ENT = {
        the glass sign-in card on the other, a gentle slide when the platform opens, and the theme buttons beside the language */
     const pts = [['grid', LBL('Every project and company portal in one place', 'كل بوابات المشاريع والشركة في مكان واحد')], ['chart', LBL('Progress, cost and site data as they happen', 'الإنجاز والتكلفة وبيانات الموقع لحظة بلحظة')], ['cube', LBL('Weekly reports and 4D simulation', 'التقارير الأسبوعية ومحاكاة 4D')]];
     lg.innerHTML = `<div class="lgx lgx-h lgx-g" style="--brand:${ENT.brand(id.logo)}"><div class="lgx-gbg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><span class="gr"></span></div>
-        <div class="lgx-htop"><div class="lgx-hpm">${ENT.mark()}<span>${T('pt_title')}</span></div><span class="sp"></span>${THM.swatch()}${lang}</div>
+        <div class="lgx-htop"><div class="lgx-hpm">${ENT.mark()}<span>${T('pt_title')}</span></div><span class="sp"></span>${THM.swatch('lmode')}${lang}</div>
         <main class="lgx-gw"><section class="lgx-gs">${id.logo ? `<span class="lgx-glogo"><img src="${id.logo}" alt=""></span>` : coN ? `<span class="lgx-glogo mono">${h(ENT.ini(id.name || id.nameAr))}</span>` : ''}
           ${coN ? `<h2 dir="auto">${h(coN)}</h2>${coA ? `<span class="lgx-gsa" dir="auto">${h(coA)}</span>` : ''}` : ''}
           <p class="lgx-gpn"><b>${T('pt_title')}</b><span dir="auto">${T('pt_title_alt')}</span></p>
@@ -15498,7 +15548,7 @@ const ENT = {
     if (!p || !c || !ENT.grants(me, k)) { S.ui.co = null; return showLogin(); }
     const L2 = a => LBL(a[0], a[1]), gname = g => { const x = ENT.co(g); return x ? ENT.nm(x) : LBL(...PUL.g[g]); };
     lg.className = 'ptm';
-    lg.innerHTML = `<div class="pt">${ptHead(ENT.identDb(), `${ptLang()}<button class="pt-back" data-back>${ic('out')}${LBL('Back to the portals', 'العودة للبوابات')}</button>`)}
+    lg.innerHTML = `<div class="pt pt-co-pg" style="--c:${p.c}">${ptHead(ENT.identDb(), `${ptLang()}<button class="pt-back" data-back>${ic('out')}${LBL('Back to the portals', 'العودة للبوابات')}</button>`)}
       <main class="pt-cpm"><div class="cpw" style="--c:${p.c}">
         <section class="cph"><span class="cpi">${gateIc(k)}</span><div class="cpht"><em dir="ltr">PORTAL 0${p.n} · ${h(L2(c.scope))}</em><h1>${ENT.nm(p)}</h1><span dir="auto">${ENT.alt(p)}</span></div><span class="sp"></span><span class="cpst">${ic('gear')}${LBL('Under development – general concept', 'قيد التطوير – تصور عام')}</span></section>
         <p class="cpp">${h(L2(c.purpose))}</p>
@@ -15834,25 +15884,27 @@ const PFR = {
     const pjChip = `<span class="pdb-s ${where.s}"><i></i>${where.t}</span>`;
     const pjActs = !sel ? '' : `${selCloud || selDir ? `<button class="pgw-ib" data-pjsy title="${h(LBL('Sync now', 'مزامنة الآن'))}">${ic('sync')}</button>` : ''}${pm || (!selCloud && !selDir) ? `<button class="pgw-ib" data-pjlk title="${h(selCloud || selDir ? LBL('Change the link', 'تغيير الربط') : LBL('Link the database (OneDrive)', 'ربط قاعدة البيانات (OneDrive)'))}">${ic('link')}</button>` : ''}`;
     const STL = { ok: ['Active', 'مفعّلة', 'ok'], pending: ['Awaiting activation', 'بانتظار التفعيل', 'warn'], off: ['Stopped', 'موقوفة', 'bad'], none: ['No access', 'لا صلاحية', 'off'] };
+    // 16-Dec-2026 (decision 200): one tile layout for every portal – icon, number, name and Enter on one line; the database bar (same for
+    // project and company portals: file, state, sync, link) under it; project portals add their short description
+    const tile = (cls, style, icon, n, name, alt, badge, go, desc, db, note) => `<article class="pgw-c ${cls}"${style}><div class="pgw-ch"><span class="pgw-ic">${icon}</span><div class="pgw-ct"><em dir="ltr">PORTAL 0${n}${badge}</em><b>${name}</b><span dir="auto">${alt}</span></div>${go}</div>
+        ${desc ? `<p>${desc}</p>` : ''}${db}${note ? `<div class="pgw-nt">${note}</div>` : ''}</article>`;
     const gate = x => { const st = x.s.mgr ? ['Platform manager', 'مدير المنصة', 'ok'] : STL[x.s.st] || STL.none, can = !!sel && (pm || x.s.st === 'ok');
-      return `<article class="pgw-c pgw-${x.g}"><div class="pgw-ch"><span class="pgw-ic">${gateIc(x.g)}</span><div class="pgw-ct"><em dir="ltr">PORTAL 0${x.n}</em><b>${T('pt_gate_' + x.g)}</b><span dir="auto">${T('pt_gate_' + x.g + '_alt')}</span></div><span class="pdb-s ${st[2]} pgw-acc"><i></i>${LBL(st[0], st[1])}</span></div>
-        <p>${T('pt_' + x.g + '_d')}</p>
-        ${sel ? dbRow(FS.dbName(sel), pjChip, pjActs) : ''}
-        <div class="pgw-cf">${x.g === 'rp' && sel ? `<span class="pgw-sh">${ic('link')}${LBL('Same database as Data Collection', 'نفس قاعدة بيانات جمع البيانات')}</span>` : '<span></span>'}<button class="pgw-go" data-gate="${x.g}" ${can ? '' : 'disabled'}>${T('pt_enter')}${ic('out')}</button></div></article>`; };
-    // 16-Dec-2026 (decision 199): compact company tile – colour of the portal, name, database state (file name on hover), Enter
-    const co = ({ p, st }) => `<article class="pgw-c pgw-co" data-k="${p.k}" style="--c:${p.c}"><div class="pgw-ch"><span class="pgw-ic">${gateIc(p.k)}</span><div class="pgw-ct"><em dir="ltr">PORTAL 0${p.n}</em><b>${ENT.nm(p)}</b><span dir="auto">${ENT.alt(p)}</span></div><span class="pgw-dev">${LBL('In development', 'قيد التطوير')}</span></div>
-        <div class="pgw-cf"><span class="pgw-dbm" title="${h(PDB.file(p.k))}">${ic('db')}${PDB.chip(st)}</span>${st.e ? `<button class="pgw-ib" data-cosy="${p.k}" title="${h(LBL('Sync now', 'مزامنة الآن'))}">${ic('sync')}</button>` : ''}${pm ? `<button class="pgw-ib" data-colk="${p.k}" title="${h(st.e ? LBL('Change the link', 'تغيير الربط') : LBL('Link the database (OneDrive)', 'ربط قاعدة البيانات (OneDrive)'))}">${ic('link')}</button>` : ''}<span class="sp"></span><button class="pgw-go" data-cp="${p.k}">${T('pt_enter')}${ic('out')}</button></div></article>`;
+      return tile('pgw-' + x.g, '', gateIc(x.g), x.n, T('pt_gate_' + x.g), T('pt_gate_' + x.g + '_alt'), `<span class="pdb-s ${st[2]} pgw-acc"><i></i>${LBL(st[0], st[1])}</span>`,
+        `<button class="pgw-go" data-gate="${x.g}" ${can ? '' : 'disabled'}>${T('pt_enter')}${ic('out')}</button>`, T('pt_' + x.g + '_d'),
+        sel ? dbRow(FS.dbName(sel), pjChip, pjActs) : '', x.g === 'rp' && sel ? `${ic('link')}${LBL('Same database as Data Collection', 'نفس قاعدة بيانات جمع البيانات')}` : ''); };
+    const co = ({ p, st }) => tile('pgw-co', ` data-k="${p.k}" style="--c:${p.c}"`, gateIc(p.k), p.n, ENT.nm(p), ENT.alt(p), `<span class="pgw-dev">${LBL('In development', 'قيد التطوير')}</span>`,
+      `<button class="pgw-go" data-cp="${p.k}">${T('pt_enter')}${ic('out')}</button>`, '',
+      dbRow(PDB.file(p.k), PDB.chip(st), `${st.e ? `<button class="pgw-ib" data-cosy="${p.k}" title="${h(LBL('Sync now', 'مزامنة الآن'))}">${ic('sync')}</button>` : ''}${pm ? `<button class="pgw-ib" data-colk="${p.k}" title="${h(st.e ? LBL('Change the link', 'تغيير الربط') : LBL('Link the database (OneDrive)', 'ربط قاعدة البيانات (OneDrive)'))}">${ic('link')}</button>` : ''}`), '');
     const add = `<div class="pgw-add"><span>${LBL('Add a project', 'إضافة مشروع')}</span><button class="pgw-ab" data-cl>${ic('link')}${T('pt_onedrive')}</button>${pm ? `<button class="pgw-ab" data-np>${ic('plus')}${T('pt_new')}</button>` : ''}${pm && FS.supported() && !web && !selCloud ? `<button class="pgw-ab" data-cf>${ic('folder')}${T('pt_folder')}</button>` : ''}${web ? '' : `<button class="pgw-ab" data-od>${ic('up')}${T('pt_file')}</button><input type="file" accept=".json" hidden data-of>`}</div>`;
     lg.className = 'ptm';
     lg.innerHTML = `<div class="pt pgw-root">${ptHead(seldb || ENT.identDb(), ptLang())}
       <main class="pgw-m pgx">
         <div class="pgw-t"><div><h1>${T('pt_title')}</h1><span dir="auto">${T('pt_title_alt')}</span></div><span class="sp"></span>${SCR.resume(me, projs)}<span class="pgw-hi">${LBL('Welcome', 'أهلاً')} <b dir="auto">${h(me.name)}</b>${pm ? ` · ${PUL.pm()}` : me.title ? ` · ${h(me.title)}` : ''}</span></div>
-        <div class="pgx-b${anyProj && C.length ? '' : ' one'}">
-        ${anyProj ? `<section class="pgw-s pgx-p"><div class="pgw-sh2"><h2>${LBL('Project portals', 'بوابات المشاريع')}</h2><span>${LBL('one database per project, in the project folder', 'قاعدة بيانات واحدة لكل مشروع في فولدر المشروع')}</span><span class="sp"></span>
-            <label class="pgw-pj">${ic('building')}<select data-pjsel ${projs.length ? '' : 'disabled'}>${projs.length ? projs.map(({ id, p }) => `<option value="${h(id)}" ${id === sel ? 'selected' : ''}>${h(p.number || id)} · ${h(projTitle(p))}</option>`).join('') : `<option>${T('pt_none')}</option>`}</select></label></div>
-          ${G.length ? `<div class="pgw-g2">${G.map(gate).join('')}</div>` : ''}
-          ${add}</section>` : ''}
-        ${C.length ? `<section class="pgw-s pgx-c"><div class="pgw-sh2"><h2>${LBL('Company portals', 'بوابات الشركة')}</h2><span>${LBL('company-wide – each portal has its own database', 'على مستوى الشركة – لكل بوابة قاعدة بيانات مستقلة')}</span><span class="sp"></span>
+        <div class="pgx-b">
+        ${anyProj ? `<section class="pgw-s pgx-p"><div class="pgw-sh2"><h2>${ic('building')}${LBL('Project portals', 'بوابات المشاريع')}</h2><span>${LBL('one database per project, in the project folder', 'قاعدة بيانات واحدة لكل مشروع في فولدر المشروع')}</span><span class="sp"></span>
+            <label class="pgw-pj">${ic('building')}<select data-pjsel ${projs.length ? '' : 'disabled'}>${projs.length ? projs.map(({ id, p }) => `<option value="${h(id)}" ${id === sel ? 'selected' : ''}>${h(p.number || id)} · ${h(projTitle(p))}</option>`).join('') : `<option>${T('pt_none')}</option>`}</select></label>${add}</div>
+          ${G.length ? `<div class="pgw-g2">${G.map(gate).join('')}</div>` : ''}</section>` : ''}
+        ${C.length ? `<section class="pgw-s pgx-c"><div class="pgw-sh2"><h2>${ic('grid')}${LBL('Company portals – general', 'البوابات العامة للشركة')}</h2><span>${LBL('company-wide – each portal has its own database', 'على مستوى الشركة – لكل بوابة قاعدة بيانات مستقلة')}</span><span class="sp"></span>
             ${pm ? `<button class="pgw-ab" data-pdbs2>${ic('db')}${LBL('Portal databases', 'قواعد بيانات البوابات')}</button><button class="pgw-ab" data-enusr>${ic('users')}${LBL('Users & portal access', 'المستخدمون وصلاحيات البوابات')}</button>` : ''}</div>
           <div class="pgw-g3">${C.map(co).join('')}</div></section>` : ''}
         </div>
@@ -23818,7 +23870,7 @@ const THM = {
     }
     return THM.hex(L, C, H);
   },
-  mode(p) { return p.mode; },
+  mode(p) { return THM._scope === 'login' && THM.MODES.some(x => x[0] === p.lmode) ? p.lmode : p.mode; },   // decision 200: the sign-in has its own theme (lmode)
   ROOT: { navy: 'b', navy2: 'b', navy3: 'b', pri: 'f', 'pri-l': 'b', ink: 'f', ink2: 'f', ink3: 'f', line: 'l', line2: 'l', bg: 'b', card: 'b', ok: 'f', 'ok-l': 'b', warn: 'f', 'warn-l': 'b', bad: 'f', 'bad-l': 'b', info: 'f', 'info-l': 'b', input: 'f', calc: 'b' },
   R0: { navy: '#0F2A4A', navy2: '#163A63', navy3: '#1F4C80', pri: '#1D5FA8', 'pri-l': '#E8F0FA', ink: '#16202E', ink2: '#4A5668', ink3: '#7B8698', line: '#E1E6EE', line2: '#EEF1F6', bg: '#F3F5F9', card: '#ffffff', ok: '#0E8A5F', 'ok-l': '#E3F5EE', warn: '#B76E00', 'warn-l': '#FFF3DC', bad: '#C62828', 'bad-l': '#FDE8E8', info: '#2F6FB5', 'info-l': '#E6F0FB', input: '#0B7A4B', calc: '#F4F6F9' },
   _key: '',
@@ -23831,6 +23883,7 @@ const THM = {
     if (fn[3] && !document.getElementById('thmF-' + fn[0])) { const l = document.createElement('link'); l.id = 'thmF-' + fn[0]; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${fn[3]}&display=swap`; document.head.appendChild(l); }
     let fs = document.getElementById('thmFont'); if (!fs) { fs = document.createElement('style'); fs.id = 'thmFont'; document.head.appendChild(fs); }
     fs.textContent = p.font === 'plex' ? '' : `html body,html[dir=rtl] body,button,input,select,textarea{font-family:${fn[2]},"Segoe UI",Tahoma,sans-serif!important}`;
+    de.dataset.scope = THM._scope || 'app';
     const key = m + '|' + bc; if (key === THM._key) return; THM._key = key;
     const tok = typeof THM_TOK !== 'undefined' ? THM_TOK : [], A = [], P = [];
     tok.forEach(t => { const r = t[0], hx = '#' + t.slice(1), v = THM.val(hx, r, m, B), lv = B || m !== 'light' ? THM.val(hx, r, 'light', B) : hx;
@@ -23951,10 +24004,16 @@ addEventListener('blur', () => setTimeout(() => { if (document.activeElement && 
 { const p0 = THM.pop; THM.pop = function () { if (POP._just && Date.now() - POP._just < 400) { POP._just = 0; return; } return p0.apply(this, arguments); }; }
 if (typeof PU !== 'undefined' && PU.meMenu) { const m1 = PU.meMenu; PU.meMenu = function () { if (POP._just && Date.now() - POP._just < 400) { POP._just = 0; return; } return m1.apply(this, arguments); }; }
 /* decision 199: the three themes as small round buttons on the sign-in and the portal screens (same choice as Appearance) */
-THM.swatch = () => { const m = THM.get().mode, ar = S.lang === 'ar';
-  return `<div class="thm-sws" role="group" aria-label="${ar ? 'الثيم' : 'Theme'}">${THM.MODES.map(x => `<button type="button" class="${m === x[0] ? 'on' : ''}" data-thsw="${x[0]}" title="${ar ? x[2] : x[1]}" aria-label="${ar ? x[2] : x[1]}"><i style="background:${THM.SW[x[0]]}"></i></button>`).join('')}</div>`; };
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-thsw]'); if (!b) return; THM.set('mode', b.dataset.thsw);
-  document.querySelectorAll('[data-thsw]').forEach(x => x.classList.toggle('on', x.dataset.thsw === b.dataset.thsw)); });
+THM.swatch = (k = 'mode') => { const p = THM.get(), m = k === 'lmode' ? THM.mode(Object.assign({}, p, { mode: p.lmode || p.mode })) : p.mode, ar = S.lang === 'ar';
+  return `<div class="thm-sws" role="group" aria-label="${ar ? 'الثيم' : 'Theme'}">${THM.MODES.map(x => `<button type="button" class="${m === x[0] ? 'on' : ''}" data-thsw="${x[0]}" data-thk="${k}" title="${ar ? x[2] : x[1]}" aria-label="${ar ? x[2] : x[1]}"><i style="background:${THM.SW[x[0]]}"></i></button>`).join('')}</div>`; };
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-thsw]'); if (!b) return; const k = b.dataset.thk || 'mode'; THM.set(k, b.dataset.thsw);
+  document.querySelectorAll(`[data-thk="${k}"]`).forEach(x => x.classList.toggle('on', x.dataset.thsw === b.dataset.thsw)); });
+/* decision 200: which theme applies – the sign-in (its own choice) or the rest of the platform */
+THM.scope = sc => { if (THM._scope === sc) return; THM._scope = sc; THM._key = ''; THM.apply(); };
+{ const l0 = ENT.login; ENT.login = function () { THM.scope('login'); return l0.apply(this, arguments); }; }
+{ const s0 = showLogin; showLogin = function () { THM.scope('app'); return s0.apply(this, arguments); }; }
+if (typeof renderShell === 'function') { const r0 = renderShell; renderShell = function () { THM.scope('app'); return r0.apply(this, arguments); }; }
+if (typeof RP !== 'undefined') { const r1 = RP.render; RP.render = function () { THM.scope('app'); return r1.apply(this, arguments); }; }
 
 /* ===== DESIGN A – COMMAND CENTER (16-Dec-2026, decision 198, stage 1: the frame of Data Collection) =====
    Chosen by Yasser from the 4 full designs (A Command Center · B Workspace · C Mission Control · D Executive Story).

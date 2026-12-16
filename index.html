@@ -3433,8 +3433,8 @@ label.f.req>:first-child::after,.f.req>span:first-child::after{content:" *";colo
 .pset-ap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}.pset-ap .btn{margin-inline-start:auto}
 .pset-f{margin-top:6px}
 #side .grp.gx{display:flex;align-items:center;gap:6px;width:calc(100% - 20px);background:none;border:0;cursor:pointer;font:inherit;font-size:10.5px;color:#6F87A8;padding:0;text-align:start}
-#side .grp.gx:hover{color:#C9D6E8}#side .grp .gch{width:13px;height:13px;margin-inline-start:auto;transition:transform .15s}
-#side .grp.gx.cl .gch{transform:rotate(-90deg)}html[dir=rtl] #side .grp.gx.cl .gch{transform:rotate(90deg)}
+#side .grp.gx:hover{color:#C9D6E8}#side .grp .nvch{transition:transform .15s}
+#side .grp.gx.cl .nvch{transform:rotate(-90deg)}html[dir=rtl] #side .grp.gx.cl .nvch{transform:rotate(90deg)}
 #side .gi.cl{display:none}
 #side .grp.gpin{display:flex;align-items:center;gap:6px;color:#E8C35A}#side .grp.gpin svg{width:12px;height:12px}
 #side .nv{position:relative}#side .nv .nvp{margin-inline-start:auto;background:none;border:0;padding:2px;color:#8FA6C4;cursor:pointer;opacity:0;display:flex}
@@ -3463,6 +3463,51 @@ label.f.req>:first-child::after,.f.req>span:first-child::after{content:" *";colo
 .sto-low td{background:#FFF6F5}.sto-cat{max-width:200px}
 .prc .empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px;color:var(--muted)}.prc .empty svg{width:34px;height:34px;opacity:.5}
 @media(max-width:1750px){.pset-b .l{display:none}}
+/* ===== decision 195 (16-Dec-2026): side menu and top bar tidied (his review of 188–193) ===== */
+#side nav{padding:8px 10px 14px}
+#side .gw{margin:2px 0 4px;border-radius:12px;transition:background .15s}
+#side .gw.act{background:rgba(255,255,255,.025)}
+#side .grp.gx{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:9px 10px;border-radius:9px;font-size:12px;font-weight:700;letter-spacing:.2px;text-transform:none;color:#A9BDD6;background:none}
+html[dir=rtl] #side .grp.gx{font-size:12.5px}
+#side .grp.gx:hover{background:rgba(255,255,255,.06);color:#fff}
+#side .grp.gx em{font-style:normal;font-size:10.5px;font-weight:700;min-width:20px;height:18px;line-height:18px;text-align:center;border-radius:9px;background:rgba(255,255,255,.08);color:#9FB3CE;margin-inline-start:auto;padding:0 6px}
+#side .grp.gx .nvch{display:block;width:15px;height:15px;flex:0 0 15px;margin:0;color:#8FA6C4;opacity:1}
+#side .grp.gx.cl{color:#8FA6C4}#side .gw.act .grp.gx{color:#fff}
+#side .gi{margin:2px 0 6px;padding-inline-start:10px;margin-inline-start:14px;border-inline-start:1px solid rgba(255,255,255,.09)}
+#side .nv{gap:10px;padding:8px 10px;font-size:13.5px;border-radius:9px;color:#D3DEEC;margin:2px 0}
+#side .nv svg{width:18px;height:18px;flex:0 0 18px;opacity:.9}
+#side .nv span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side .nv.on{background:linear-gradient(90deg,#2E5E9E,#24508A);color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+#side .nv.on::before{content:'';position:absolute;inset-inline-start:-11px;top:8px;bottom:8px;width:3px;border-radius:3px;background:#E8C35A}
+#side .nv .nvp{opacity:.4;width:26px;height:26px;flex:0 0 26px;border-radius:7px;align-items:center;justify-content:center;color:#C9D6E8;margin-inline-start:4px;padding:0;transition:all .15s}
+#side .nv .nvp svg{width:15px;height:15px;flex:0 0 15px;opacity:1}
+#side .nv:hover .nvp{opacity:.85}#side .nv .nvp:hover{opacity:1;background:rgba(232,195,90,.18);color:#F3D27A}
+#side .nv .nvp.on{opacity:1;color:#F3D27A}#side .nv .nvp.on svg{fill:#F3D27A}
+#side .gpinw{margin:4px 0 10px;padding:4px 6px 6px;border-radius:12px;background:rgba(232,195,90,.07);border:1px solid rgba(232,195,90,.22)}
+#side .grp.gpin{display:flex;align-items:center;gap:7px;margin:4px 6px 4px;font-size:12px;font-weight:700;color:#F3D27A;text-transform:none;letter-spacing:0}
+#side .grp.gpin svg{width:14px;height:14px;fill:#F3D27A}#side .grp.gpin em{font-style:normal;margin-inline-start:auto;font-size:10.5px;background:rgba(232,195,90,.2);border-radius:9px;padding:0 7px;line-height:18px}
+#side .gpinw .gi{margin:0;padding:0;border:0}#side .gpinw .nv.on::before{display:none}
+/* top bar: title · info · tools · administration · status · logos – one height (32 px), grouped */
+#top{height:60px;flex:0 0 60px;gap:10px;padding:0 18px;box-shadow:0 1px 3px rgba(16,42,80,.05)}
+#top .ttl{font-size:17px;font-weight:800;color:var(--navy);padding-inline-end:14px;border-inline-end:2px solid #E3EAF3;line-height:28px}
+#top .tb-g{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+#top .tb-g.box{gap:2px;padding:3px;border:1px solid #DCE4EE;border-radius:11px;background:#F5F8FC}
+#top .chip{height:30px;display:inline-flex;align-items:center;gap:6px;padding:0 11px;border-radius:8px;font-size:12px;box-sizing:border-box;white-space:nowrap}
+#top .tb-dd{background:#fff;border:1px solid #DCE4EE;color:var(--ink3)}#top .tb-dd svg{width:14px;height:14px;color:#6F87A8}#top .tb-dd b{color:var(--navy)}
+#top .btn.sm{height:32px;align-self:center;padding:0 11px;gap:6px;font-size:12.5px;font-weight:600;border-radius:8px;box-sizing:border-box}
+#top .tb-g.box .btn,#top .tb-g.box .urg .btn{background:transparent;border:0;box-shadow:none;color:#2B3D55}
+#top .tb-g.box .btn:hover{background:#fff;box-shadow:0 1px 3px rgba(16,42,80,.12)}
+#top .tb-g.box .btn svg{width:16px;height:16px}
+#top .tb-g.box .urg{border:0;background:transparent;margin-inline-end:2px;padding-inline-end:4px;border-inline-end:1px solid #DCE4EE;border-radius:0}
+#top .tb-g.box .urg .urm{padding:0 5px}
+#top .hdd{width:34px;padding:0;justify-content:center}#top .hdd svg{width:17px;height:17px}
+#top .tb-g.box .hdd.on{background:var(--navy);color:#fff;box-shadow:0 1px 4px rgba(16,42,80,.3)}
+#top .tb-st .chip{border:1px solid transparent}
+.tb-sep{width:1px;height:30px;background:#E3EAF3;flex:0 0 1px}
+#top .logos{gap:8px}#top .logos img{height:32px;max-width:84px;border-color:#E3EAF3}
+@media(max-width:1500px){#top .tbl,#top .pset-b .l{display:none}#top [data-print]{font-size:12.5px;padding:0 9px}}
+@media(max-width:1300px){#top .tb-dd span{display:none}#top .logos img{height:28px;max-width:64px}}
+#side{width:264px;flex-basis:264px}
 
 </style>
 </head>
@@ -5601,7 +5646,7 @@ const NAV = [
   { g: 'nav_g_gen', items: [{ k: 'lists', i: 'list', a: ['lists'], hide: true }, { k: 'adict', i: 'layers', a: ['lists'], hide: true }] }
 ];
 const NAV_DD = ['users', 'actlog'];   // pages shown as a drop-down panel under the top bar (decision 191)
-Object.assign(IC, { pin: '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/>', chev: '<path d="M6 9l6 6 6-6"/>', cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>', box: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>' });
+Object.assign(IC, { pin: '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/>', chev: '<path d="M6 9l6 6 6-6"/>', hist: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>', cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>', box: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>' });
 /* decision 190 (16-Dec-2026): the side menu – groups open / close from their title (kept on this device), and each user pins the pages he uses most:
    they show first, under "Pinned". The pins are kept per user in the project database (db.uprefs, one record per user, merged per record). */
 const NAVX = {
@@ -5611,7 +5656,8 @@ const NAVX = {
   pin(k) { const L = NAVX.pins().filter(x => x !== k); if (!NAVX.pins().includes(k)) L.push(k);
     try { localStorage.setItem('dcp-pins|' + NAVX.who(), JSON.stringify(L)); } catch (e) { }
     if (S.user && S.user.id) { S.db.uprefs = S.db.uprefs || []; const i = S.db.uprefs.findIndex(r => r._id === 'up:' + NAVX.who()); const r = stamp(Object.assign(i >= 0 ? clone(S.db.uprefs[i]) : { _id: 'up:' + NAVX.who() }, { pins: L })); if (i >= 0) S.db.uprefs[i] = r; else S.db.uprefs.push(r); touch(); }
-    render(true); },
+    toast(L.includes(k) ? LBL(`${T(k)} pinned at the top of the menu`, `تم تثبيت «${T(k)}» أعلى القائمة`) : LBL(`${T(k)} unpinned`, `تم إلغاء تثبيت «${T(k)}»`), 'ok');
+    render(true); const nv = document.querySelector('#side nav'); if (nv && L.includes(k)) nv.scrollTop = 0; },
   shut() { try { return JSON.parse(localStorage.getItem('dcp-navc|' + NAVX.who()) || '[]'); } catch (e) { return []; } },
   tog(g) { const L = NAVX.shut(), i = L.indexOf(g); if (i >= 0) L.splice(i, 1); else L.push(g); try { localStorage.setItem('dcp-navc|' + NAVX.who(), JSON.stringify(L)); } catch (e) { } }
 };
@@ -5678,18 +5724,19 @@ function renderShell() {
   const navA = it => { const locked = it.a && !it.a.some(a => can(a)), cnt = it.k === 'checks' ? (S.ui.checkCount || 0) : 0, pn = pins.includes(it.k);
     return `<a class="nv ${S.page === it.k ? 'on' : ''}" data-nav="${it.k}">${ic(it.i)}<span>${T(it.k)}</span>${cnt ? `<em class="cnt">${cnt}</em>` : ''}${locked ? ic('lock', 'lock') : ''}<button class="nvp ${pn ? 'on' : ''}" data-pin="${it.k}" title="${h(pn ? LBL('Unpin', 'إلغاء التثبيت') : LBL('Pin to the top of the menu', 'تثبيت أعلى القائمة'))}">${ic('pin')}</button></a>`; };
   const allIt = NAV.flatMap(g => g.items).filter(okIt), pinIt = pins.map(k => allIt.find(it => it.k === k)).filter(Boolean);
-  const nav = (pinIt.length ? `<div class="grp gpin">${ic('pin')}${T('nav_pinned')}</div><div class="gi">${pinIt.map(navA).join('')}</div>` : '') + NAV.map(g => { const its = g.items.filter(okIt); if (!its.length) return ''; const cl = shut.includes(g.g) && !its.some(it => it.k === S.page);
-    return `<button class="grp gx ${cl ? 'cl' : ''}" data-g="${g.g}" aria-expanded="${!cl}">${T(g.g)}${ic('chev', 'gch')}</button><div class="gi ${cl ? 'cl' : ''}">${its.map(navA).join('')}</div>`; }).join('');
+  const nav = (pinIt.length ? `<div class="gpinw"><div class="grp gpin">${ic('pin')}<span>${T('nav_pinned')}</span><em>${pinIt.length}</em></div><div class="gi">${pinIt.map(navA).join('')}</div></div>` : '') + NAV.map(g => { const its = g.items.filter(okIt); if (!its.length) return ''; const cl = shut.includes(g.g) && !its.some(it => it.k === S.page), act = its.some(it => it.k === S.page);
+    return `<div class="gw ${act ? 'act' : ''}"><button class="grp gx ${cl ? 'cl' : ''}" data-g="${g.g}" aria-expanded="${!cl}"><span>${T(g.g)}</span><em>${its.length}</em>${ic('chev', 'nvch')}</button><div class="gi ${cl ? 'cl' : ''}">${its.map(navA).join('')}</div></div>`; }).join('');
   document.getElementById('app').innerHTML = `
   <aside id="side"><div class="brand" title="${h(p.number)} · ${h(p.code)}"><div class="t1" dir="ltr">${h(p.name || `${p.number} · ${p.code}`)}</div><div class="t2">${h(S.lang === 'ar' && p.nameAr ? p.nameAr : `${p.number} · ${p.code}`)}</div></div>
     <nav>${nav}</nav>
     <div class="foot"><div class="who">${h(S.user.name)}</div><div class="x2" style="color:#8FA6C4">${h(userLabel())}</div>
       <div style="display:flex;gap:6px;margin-top:8px"><button class="btn sm ghost" style="color:#C9D6E8" data-reload title="${PWA.tip()}">${ic('reload')}</button><button class="btn sm ghost" style="color:#C9D6E8" data-lang>${ic('globe')}${T('switch_lang')}</button>${S.user.id ? `<button class="btn sm ghost" style="color:#C9D6E8" data-mypin title="${T('u_change_mine')}">${ic('key')}</button>` : ''}<button class="btn sm ghost" style="color:#C9D6E8" data-out>${ic('out')}</button></div></div></aside>
-  <main id="main"><header id="top"><div class="ttl">${T(S.page)}</div><span class="sp"></span>
-    ${CUTM.chip()}
-    ${SCH() ? `<span class="chip">${T('data_date')}: <b>${D.fmt(SCH().dataDate)}</b></span>` : ''}
-    ${PSET.has(S.page) ? PSET.btn() : ''}<button class="btn sm" data-print title="${T('print_rpt')}">${ic('print')}${T('print_rpt')}</button>${NAV_DD.filter(canSee).map(k => `<button class="btn sm hdd ${S.ui.dd === k ? 'on' : ''}" data-dd="${k}" title="${h(T(k))}" aria-label="${h(T(k))}">${ic(k === 'users' ? 'user' : 'sync')}</button>`).join('')}${canPres() ? `<span class="chip" id="presChip" style="cursor:pointer" title="${T('pr_title')}"></span>` : ''}<span class="chip" id="syncChip"></span><div class="logos">${['owner', 'consultant', 'contractor'].map(k => p.logos && p.logos[k] ? `<img src="${p.logos[k]}" alt="${k}">` : '').join('')}</div></header>
-  ${CUTM.bar()}<section id="view"></section>${S.ui.dd ? `<div id="ddp" class="ddp"><div class="ddh">${ic(S.ui.dd === 'users' ? 'user' : 'sync')}<b>${T(S.ui.dd)}</b><span class="sp"></span><button class="btn sm ghost" data-ddx title="${h(T('close'))}">${ic('x')}</button></div><div id="ddv"></div></div>` : ''}<footer id="sig">${sigHTML(false)}</footer></main>`;
+  <main id="main"><header id="top"><div class="ttl">${T(S.page)}</div>
+    <div class="tb-g tb-info">${CUTM.chip()}${SCH() ? `<span class="chip tb-dd">${ic('p6')}<span>${T('data_date')}</span><b dir="ltr">${D.fmt(SCH().dataDate)}</b></span>` : ''}</div><span class="sp"></span>
+    <div class="tb-g box tb-tools"><button class="btn sm" data-print title="${T('print_rpt')}">${ic('print')}<span class="tbl">${T('print_rpt')}</span></button>${PSET.has(S.page) ? PSET.btn() : ''}</div>
+    ${NAV_DD.some(canSee) ? `<div class="tb-g box tb-adm">${NAV_DD.filter(canSee).map(k => `<button class="btn sm hdd ${S.ui.dd === k ? 'on' : ''}" data-dd="${k}" data-tip="${h(T(k))}" title="${h(T(k))}" aria-label="${h(T(k))}">${ic(k === 'users' ? 'users' : 'hist')}</button>`).join('')}</div>` : ''}
+    <div class="tb-g tb-st">${canPres() ? `<span class="chip" id="presChip" style="cursor:pointer" title="${T('pr_title')}"></span>` : ''}<span class="chip" id="syncChip"></span></div>${p.logos && ['owner', 'consultant', 'contractor'].some(k => p.logos[k]) ? `<span class="tb-sep"></span>` : ''}<div class="logos">${['owner', 'consultant', 'contractor'].map(k => p.logos && p.logos[k] ? `<img src="${p.logos[k]}" alt="${k}">` : '').join('')}</div></header>
+  ${CUTM.bar()}<section id="view"></section>${S.ui.dd ? `<div id="ddp" class="ddp"><div class="ddh">${ic(S.ui.dd === 'users' ? 'users' : 'hist')}<b>${T(S.ui.dd)}</b><span class="sp"></span><button class="btn sm ghost" data-ddx title="${h(T('close'))}">${ic('x')}</button></div><div id="ddv"></div></div>` : ''}<footer id="sig">${sigHTML(false)}</footer></main>`;
   document.querySelectorAll('[data-pin]').forEach(b => b.onclick = e => { e.stopPropagation(); e.preventDefault(); NAVX.pin(b.dataset.pin); });
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { NAVX.tog(b.dataset.g); b.classList.toggle('cl'); b.setAttribute('aria-expanded', !b.classList.contains('cl')); const gi = b.nextElementSibling; if (gi) gi.classList.toggle('cl', b.classList.contains('cl')); });
   const ps_ = document.querySelector('[data-pset]'); if (ps_) ps_.onclick = () => PSET.open(S.page);

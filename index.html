@@ -3721,6 +3721,34 @@ html.cmd #view{padding-top:6px}
   html.cmd #side.thm-open .grp{display:flex!important}
 }
 
+/* ---- decision 198 stage 2: dashboard as a bento grid ---- */
+.d198{gap:14px}
+.d198 .dbh{align-items:flex-end}
+.d198 .dbh h2{margin:0;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.2px;line-height:1.25}
+.d198 .dbh span{display:block;font-size:12.5px;color:var(--ink3)}.d198 .dbh span b{font-size:15px;margin:0 0 0 0;color:var(--ink);font-weight:700;display:block}
+.d198 .bento{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(112px,auto);grid-auto-flow:row dense;gap:14px;min-height:0}
+.d198 .bento>.dbk,.d198 .bento>.dbc{border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.d198 .bento>.dbk{display:flex;flex-direction:column;justify-content:center;padding:14px 18px;border:1px solid var(--line)}
+.d198 .bento>.dbk::before{content:"";position:absolute;inset-inline-start:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--line)}
+.d198 .bento>.dbk.ok::before{background:var(--ok)}.d198 .bento>.dbk.warn::before{background:#E0A21B}.d198 .bento>.dbk.bad::before{background:var(--bad)}
+.d198 .bento>.dbk .k{font-size:12px}.d198 .bento>.dbk .v{font-size:28px;font-weight:700;margin-top:4px;line-height:1.15}.d198 .bento>.dbk .s{font-size:11.5px;margin-top:3px}
+.d198 .b-hero{grid-column:span 2;grid-row:span 2}
+.d198 .b-site{grid-row:span 2}
+.d198 .b-al{grid-column:span 2;grid-row:span 2}
+.d198 .bento.ns .b-fin{grid-row:span 2}
+@media (min-width:1251px){.d198 .b-site{grid-column:1}.d198 .b-fin,.d198 .b-sub{grid-column:2}.d198 .b-al{grid-column:3/5}}
+.d198 .dbc>header{padding:12px 16px 8px;border-bottom:0}.d198 .dbc>header h3{font-size:14px}.d198 .dbc>header svg{width:17px;height:17px;color:var(--gac,var(--pri))}
+.d198 .dbc .bd{padding:4px 16px 14px;gap:10px}
+.d198 .hst{display:flex;flex-wrap:wrap;gap:8px 30px;margin:2px 0 4px;cursor:help}
+.d198 .hst div{display:flex;flex-direction:column}.d198 .hst b{font-size:32px;font-weight:800;line-height:1.1;color:var(--ink);font-family:Inter,"IBM Plex Sans Arabic",sans-serif}
+.d198 .hst b span{font-size:inherit}.d198 .hst b.ac{color:var(--gac,var(--pri))}.d198 .hst b.pl{color:var(--ink3)}.d198 .hst b.ok{color:var(--ok)}.d198 .hst b.warn{color:var(--warn)}.d198 .hst b.bad{color:var(--bad)}
+.d198 .hst>div>span{font-size:12px;color:var(--ink3)}
+.d198 .c-pg .dbtr{min-height:150px}
+.d198 .dbrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+@media (max-width:1500px){.d198 .bento>.dbk .v{font-size:24px}.d198 .hst b{font-size:28px}}
+@media (max-width:1250px){.d198 .bento{grid-template-columns:repeat(2,minmax(0,1fr))}.d198 .b-site,.d198 .bento.ns .b-fin{grid-row:auto}}
+@media (max-width:640px){.d198 .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto}.d198 .b-hero,.d198 .b-site,.d198 .b-fin,.d198 .b-sub,.d198 .b-al{grid-column:1/-1;grid-row:auto}.d198 .dbrs{grid-template-columns:1fr}.d198 .hst{gap:6px 18px}.d198 .hst b{font-size:24px}.d198 .bento>.dbk .v{font-size:19px}.d198 .bento>.dbk{padding:10px 12px}.d198 .dbh h2{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -6694,9 +6722,10 @@ PAGES.home = v => {
   if (sm) {
     const bar = (lbl, val, cls, t) => `<div class="dbr"${tip(lbl, t)}><span>${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.min(100, val * 100)}%"></i></div><b>${pct(val)}</b></div>`;
     const n = sm.n || 1, sp = (x, c) => `<i class="${c}" style="width:${x / n * 100}%"></i>`;
-    pg = `${bar(T('planned'), sm.planned, 'pl', L('At the cut-off date, on the baseline dates.', 'في تاريخ القطع على تواريخ البرنامج الأساسي.'))}${bar(T('contractor_act'), sm.ctr, '', L('% sent to P6 (higher of P6 % and contractor %).', 'النسبة المرسلة إلى P6 (الأعلى بين نسبة P6 والمقاول).'))}${bar(T('consultant_rev'), sm.cons, 'co', L('Consultant review; P6 % where not reviewed.', 'مراجعة الاستشاري؛ ونسبة P6 لغير المراجَع.'))}${sm.own > 0 ? bar(T('owner_rev'), sm.own, 'ow', L('Owner entries only; an activity without one counts 0.', 'مدخلات المالك فقط؛ النشاط بدون إدخال يُحتسب صفراً.')) : ''}
-      <div class="dbtr"${tip(L('Progress trend', 'منحنى الإنجاز'), L('Cumulative planned and earned % of every P6 update (report sources), and the current cut-off.', 'النسبة التراكمية المخططة والمكتسبة لكل تحديث P6 (مصادر التقرير)، وتاريخ القطع الحالي.'))}><div class="tt"><span>${L('Progress trend', 'منحنى الإنجاز')}</span><em><i class="pl"></i>${T('planned')}</em><em><i class="ac"></i>${L('Actual', 'الفعلي')}</em></div><div class="dbch" data-trend></div></div>
-      <div class="dbst"${tip(T('activities'), L('Status after the team entries (as sent to P6).', 'الحالة بعد إدخالات الفريق (كما تُرسل إلى P6).'))}><div class="sb">${sp(sm.comp, 'c')}${sp(sm.inprog, 'i')}${sp(sm.ns, 'n')}</div><div class="lg"><span><i class="c"></i>${T('completed')} <b>${fmtN(sm.comp)}</b></span><span><i class="i"></i>${T('in_progress')} <b>${fmtN(sm.inprog)}</b></span><span><i class="n"></i>${T('not_started')} <b>${fmtN(sm.ns)}</b></span><span class="beh">${T('behind')} <b>${fmtN(sm.behind)}</b></span></div></div>`;
+    const hs = `<div class="hst"${tip(L('Actual progress', 'نسبة الإنجاز الفعلية'), L('Σ weight × % sent to P6 (higher of P6 % and contractor %), weighted by the P6 budgeted cost.', 'مجموع (الوزن × النسبة المرسلة إلى P6، الأعلى بين نسبة P6 والمقاول)، مرجّحة بتكلفة P6.'), [L('Cut-off', 'تاريخ القطع'), D.fmt(sm.cdate)])}><div><b class="ac">${pct(sm.ctr)}</b><span>${L('Actual', 'الفعلي')}</span></div><div><b class="pl">${pct(sm.planned)}</b><span>${T('planned')}</span></div><div><b class="${sm.ctr >= sm.planned ? 'ok' : 'bad'}">${pp(sm.ctr - sm.planned)}</b><span>${L('vs plan', 'عن الخطة')}</span></div>${spi === null ? '' : `<div><b class="${sev(spi)}">${spi.toFixed(2)}</b><span>SPI</span></div>`}</div>`;
+    pg = `${hs}<div class="dbtr"${tip(L('Progress trend', 'منحنى الإنجاز'), L('Cumulative planned and earned % of every P6 update (report sources), and the current cut-off.', 'النسبة التراكمية المخططة والمكتسبة لكل تحديث P6 (مصادر التقرير)، وتاريخ القطع الحالي.'))}><div class="tt"><span>${L('Progress trend', 'منحنى الإنجاز')}</span><em><i class="pl"></i>${T('planned')}</em><em><i class="ac"></i>${L('Actual', 'الفعلي')}</em></div><div class="dbch" data-trend></div></div>
+    <div class="dbrs">${bar(T('planned'), sm.planned, 'pl', L('At the cut-off date, on the baseline dates.', 'في تاريخ القطع على تواريخ البرنامج الأساسي.'))}${bar(T('contractor_act'), sm.ctr, '', L('% sent to P6 (higher of P6 % and contractor %).', 'النسبة المرسلة إلى P6 (الأعلى بين نسبة P6 والمقاول).'))}${bar(T('consultant_rev'), sm.cons, 'co', L('Consultant review; P6 % where not reviewed.', 'مراجعة الاستشاري؛ ونسبة P6 لغير المراجَع.'))}${sm.own > 0 ? bar(T('owner_rev'), sm.own, 'ow', L('Owner entries only; an activity without one counts 0.', 'مدخلات المالك فقط؛ النشاط بدون إدخال يُحتسب صفراً.')) : ''}</div>
+    <div class="dbst"${tip(T('activities'), L('Status after the team entries (as sent to P6).', 'الحالة بعد إدخالات الفريق (كما تُرسل إلى P6).'))}><div class="sb">${sp(sm.comp, 'c')}${sp(sm.inprog, 'i')}${sp(sm.ns, 'n')}</div><div class="lg"><span><i class="c"></i>${T('completed')} <b>${fmtN(sm.comp)}</b></span><span><i class="i"></i>${T('in_progress')} <b>${fmtN(sm.inprog)}</b></span><span><i class="n"></i>${T('not_started')} <b>${fmtN(sm.ns)}</b></span><span class="beh">${T('behind')} <b>${fmtN(sm.behind)}</b></span></div></div>`;
   }
 
   /* ---- owner finance: earned → invoiced → received on one scale ---- */
@@ -6738,20 +6767,18 @@ PAGES.home = v => {
     <div class="dbal">${alerts.slice(0, TOP).map(alRow).join('') || `<div class="alok">${ic('ok')}${L('Every page is up to date – nothing missing.', 'كل الصفحات محدّثة – لا توجد معلومات ناقصة.')}</div>`}</div>
     ${alerts.length > TOP ? `<button class="btn sm dball" data-all>${L('All alerts', 'كل التنبيهات')} (${fmtN(alerts.length)}) ›</button>` : ''}`;
 
-  v.innerHTML = `<div class="dbx d178">
-    <div class="dbh"><div><b>${h(p.name || '')}</b><span><bdi>${h(reportCode())}</bdi> · ${T('report_date')} ${D.fmt(rd)}${pc ? ` · ${T('cutoff')} ${D.fmt(pc.date)}${cut ? '' : ` (${L('closed', 'مغلق')})`}` : ''}</span></div><button class="btn sm" data-pr>${ic('print')}${T('print')}</button></div>
+  const hero = vP && card('chart', L('Progress & earned value', 'الإنجاز والقيمة المكتسبة'), 'progress', pg, 'c-pg b-hero', sm ? `<span class="chip">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span>` : '');
+  const sbC = vS ? card('building', L('Subcontractors', 'مقاولو الباطن'), 'subinv', subC, 'c-sb b-sub') : '';
+  v.innerHTML = `<div class="dbx d178 d198">
+    <div class="dbh"><div><span><b>${h(p.name || '')}</b> · <bdi>${h(reportCode())}</bdi> · ${T('report_date')} ${D.fmt(rd)}${pc ? ` · ${T('cutoff')} ${D.fmt(pc.date)}${cut ? '' : ` (${L('closed', 'مغلق')})`}` : ''}</span></div><button class="btn sm" data-pr>${ic('print')}${T('print')}</button></div>
     ${stat}
-    <div class="dbks" style="grid-template-columns:repeat(${Math.max(1, kp.length)},minmax(0,1fr))">${kp.join('')}</div>
-    <div class="dbg">
-      ${card('chart', L('Progress & earned value', 'الإنجاز والقيمة المكتسبة'), 'progress', pg, 'c-pg', sm ? `<span class="chip">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span>` : '')}
-      <div class="dbcol c2">
-        ${card('cash', L('Owner finance', 'الموقف المالي – المالك'), 'invoices', finC, 'c-fn')}
-        ${vS ? card('building', L('Subcontractors', 'مقاولو الباطن'), 'subinv', subC, 'c-sb') : ''}
-      </div>
-      <div class="dbcol c3">
-        ${card('cube', L('Site status', 'حالة الموقع'), '', `<div class="dbls">${site}</div>`, 'c-st')}
-        ${card('warn', L('Data-entry check', 'اختبار المدخلات'), '', alC, 'c-al', `<span class="chip ${nB ? 'bad' : nW ? 'warn' : 'ok'}">${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}</span>`)}
-      </div>
+    <div class="bento${hero ? '' : ' nh'}${sbC ? '' : ' ns'}">
+      ${hero || ''}
+      ${(hero ? kp.slice(1) : kp).join('')}
+      ${card('cube', L('Site status', 'حالة الموقع'), '', `<div class="dbls">${site}</div>`, 'c-st b-site')}
+      ${card('cash', L('Owner finance', 'الموقف المالي – المالك'), 'invoices', finC, 'c-fn b-fin')}
+      ${sbC}
+      ${card('warn', L('Data-entry check', 'اختبار المدخلات'), '', alC, 'c-al b-al', `<span class="chip ${nB ? 'bad' : nW ? 'warn' : 'ok'}">${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}</span>`)}
     </div></div>`;
   // progress trend drawn at the size of its box
   const trendPts = () => {
@@ -6770,7 +6797,7 @@ PAGES.home = v => {
         const area = `M${x(P[0].d).toFixed(1)},${y(0).toFixed(1)} ${P.map(q => `L${x(q.d).toFixed(1)},${y(q.a).toFixed(1)}`).join(' ')} L${x(lastP.d).toFixed(1)},${y(0).toFixed(1)} Z`;
         tb.innerHTML = `<svg width="${W}" height="${Hh}" dir="ltr">${ticks}${mo.map(d => `<text x="${x(d)}" y="${Hh - 3}" text-anchor="middle">${D.MON[+d.slice(5, 7) - 1]}</text>`).join('')}<path d="${area}" class="ar"/><path d="${line('p')}" class="lp"/><path d="${line('a')}" class="la"/><circle cx="${x(lastP.d)}" cy="${y(lastP.a)}" r="3.4" class="pa"/><text x="${x(lastP.d) + 5}" y="${y(lastP.p) + (lastP.p > lastP.a ? -2 : 9)}" class="vp">${(lastP.p * 100).toFixed(1)}</text><text x="${x(lastP.d) + 5}" y="${y(lastP.a) + (lastP.a >= lastP.p ? -2 : 9)}" class="va">${(lastP.a * 100).toFixed(1)}</text></svg>`; } }
   };
-  const fit = () => { const box = v.querySelector('.dbx'); if (!box) return; const vw = document.getElementById('view'); const cs = getComputedStyle(vw); const avail = vw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2; box.style.height = Math.max(560, avail) + 'px'; draw(); };
+  const fit = () => { const box = v.querySelector('.dbx'); if (!box) return; const vw = document.getElementById('view'); const cs = getComputedStyle(vw); const avail = vw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2; box.style.minHeight = Math.max(560, avail) + 'px'; draw(); };
   requestAnimationFrame(fit);
   if (!PAGES.home._rs) { PAGES.home._rs = 1; addEventListener('resize', () => { if (S.page === 'home' && S.portal !== 'rp' && document.querySelector('#view .dbx')) { clearTimeout(PAGES.home._t); PAGES.home._t = setTimeout(() => requestAnimationFrame(() => PAGES.home(document.getElementById('view'))), 150); } }); }
   v.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { e.stopPropagation(); go(b.dataset.go); });

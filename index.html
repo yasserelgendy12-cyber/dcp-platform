@@ -3636,6 +3636,91 @@ html.thm-gl.thm-rt #side{background:var(--gside)}
   #view table{font-size:12px}
 }
 
+/* ===== DESIGN A – COMMAND CENTER (16-Dec-2026, decision 198) – frame of the Data Collection portal: top bar + icon rail ===== */
+html.cmd #app{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:60px minmax(0,1fr)}
+html.cmd #main{grid-column:2;grid-row:2;min-height:0}
+html.cmd #side{grid-column:1;grid-row:2;min-height:0}
+#ctb{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--card);border-bottom:1px solid var(--line);min-width:0;z-index:6;color:var(--ink)}
+#ctb button{border:0;background:transparent;cursor:pointer;color:inherit;font:inherit}
+.cm-id{display:flex;align-items:center;gap:10px;min-width:0;flex:none}
+.cm-lg{width:38px;height:38px;border-radius:11px;background:var(--gac);color:#fff;display:grid;place-items:center;font:700 13px Inter,sans-serif;flex:none;overflow:hidden}
+.cm-lg.im{background:#fff;border:1px solid var(--line)}.cm-lg img{width:100%;height:100%;object-fit:contain}
+.cm-nm{display:flex;flex-direction:column;min-width:0;max-width:220px;line-height:1.25}
+.cm-nm b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm-nm small{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ctb .cm-pj{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:4px 10px 4px 5px;line-height:1.2;flex:none;margin-inline-start:6px}
+#ctb .cm-pj.st{cursor:default}
+#ctb .cm-pj:not(.st):hover{border-color:var(--gac)}
+.cm-pjt{width:30px;height:30px;border-radius:8px;object-fit:cover;display:grid;place-items:center;font:700 10px Inter,sans-serif;background:color-mix(in srgb,var(--gac) 14%,var(--card));color:var(--gac);flex:none}
+.cm-pj small{display:block;font-size:10.5px;color:var(--ink3)}.cm-pj b{font-size:12.5px}
+.cm-seg{display:flex;gap:2px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:12px;padding:3px;flex:none}
+#ctb .cm-seg button{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9px;font-size:12.5px;color:var(--ink2);white-space:nowrap;transition:background .15s,color .15s}
+#ctb .cm-seg button:hover{color:var(--ink)}
+#ctb .cm-seg button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(10,20,40,.12)}
+.cm-seg svg{width:15px;height:15px}.cm-seg .on svg{color:var(--gac)}
+#ctb .cm-q{margin-inline-start:auto;display:flex;align-items:center;gap:8px;width:300px;min-width:0;height:38px;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:0 12px;color:var(--ink3);font-size:12.5px}
+#ctb .cm-q:hover{border-color:var(--gac)}
+.cm-q svg{width:16px;height:16px;flex:none}.cm-q span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-q kbd{margin-inline-start:auto;font:600 10px Inter,sans-serif;border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--card);flex:none}
+#ctb .cm-ib{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;position:relative;color:var(--ink2);flex:none}
+#ctb .cm-ib:hover,#ctb .cm-me:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.cm-ib svg{width:19px;height:19px}
+.cm-ib em{position:absolute;top:3px;inset-inline-end:1px;background:var(--gac);color:#fff;font:700 10px Inter,sans-serif;border-radius:10px;padding:1px 5px;font-style:normal;border:2px solid var(--card)}
+#ctb .cm-me{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 6px;border-radius:12px;flex:none;min-width:0}
+.cm-av{width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--gac) 15%,var(--card));color:var(--gac);display:grid;place-items:center;font:700 12px Inter,'IBM Plex Sans Arabic',sans-serif;flex:none}
+.cm-mn{display:flex;flex-direction:column;line-height:1.25;text-align:start;max-width:150px}
+.cm-mn b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm-mn small{font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-menu{position:fixed;z-index:320;min-width:230px}
+.cm-menu button svg,.cm-menu button .thm-ico{width:16px;height:16px}
+
+/* ---------- the side bar as an icon rail ---------- */
+html.cmd #side{width:86px;flex-basis:86px;background:var(--card);color:var(--ink2);border-inline-end:1px solid var(--line);box-shadow:none}
+html.cmd #side .brand,html.cmd #side .side-ptw,html.cmd #side .foot{display:none!important}
+html.cmd #side .cm-rt{margin:10px auto 2px;width:44px;height:32px;border-radius:9px;border:0;background:transparent;color:var(--ink3);display:grid;place-items:center;cursor:pointer;flex:none}
+html.cmd #side .cm-rt:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+html.cmd #side .cm-rt svg{width:18px;height:18px}
+html.cmd:not(.cmd-wide) #side nav{padding:4px 6px 14px;scrollbar-width:none}
+html.cmd:not(.cmd-wide) #side nav::-webkit-scrollbar{display:none}
+html.cmd:not(.cmd-wide) #side .grp,html.cmd:not(.cmd-wide) #side .nv .nvp,html.cmd:not(.cmd-wide) #side .nv .lock{display:none!important}
+html.cmd:not(.cmd-wide) #side .gi,html.cmd:not(.cmd-wide) #side .gi.cl{display:block!important;max-height:none!important;overflow:visible!important}
+html.cmd:not(.cmd-wide) #side .gw+.gw,html.cmd:not(.cmd-wide) #side .gpinw+.gw{border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+html.cmd:not(.cmd-wide) #side .nv{flex-direction:column;justify-content:center;gap:3px;padding:8px 2px;margin:2px 0;border-radius:12px;font-size:10.3px;line-height:1.2;text-align:center;color:var(--ink2);position:relative}
+html.cmd:not(.cmd-wide) #side .nv span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:74px;white-space:normal}
+html.cmd:not(.cmd-wide) #side .nv svg{width:20px;height:20px;flex:none;opacity:.9}
+html.cmd:not(.cmd-wide) #side .nv .cnt{position:absolute;top:4px;inset-inline-end:10px;margin:0;font-size:9.5px;padding:0 5px;background:var(--gac)}
+html.cmd #side .nv:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+html.cmd #side .nv.on{background:color-mix(in srgb,var(--gac) 11%,var(--card))!important;color:var(--gac)!important;font-weight:600;box-shadow:none!important}
+html.cmd #side .nv.on::before,html.cmd #side .nv.on::after{display:none}
+/* the full menu (rail button): same light side bar with groups */
+html.cmd.cmd-wide #side{width:256px;flex-basis:256px}
+html.cmd.cmd-wide #side .cm-rt{margin-inline:12px auto}
+html.cmd.cmd-wide #side .grp{color:var(--ink3)}
+html.cmd.cmd-wide #side .grp em{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink2)}
+html.cmd.cmd-wide #side .nv{color:var(--ink2)}
+html.cmd.cmd-wide #side .nvp{color:var(--ink3)}
+/* the page bar under the top bar */
+html.cmd #top{background:transparent;border-bottom:1px solid transparent;padding:0 22px;height:56px;flex-basis:56px}
+html.cmd #top .ttl{font-size:19px;letter-spacing:-.01em}
+html.cmd.thm-gl #top{border-bottom-color:transparent}
+html.cmd #view{padding-top:6px}
+@media print{#ctb{display:none!important}html.cmd #app{display:block}}
+/* screen sizes */
+@media (max-width:1500px){.cm-nm{max-width:150px}#ctb .cm-q{width:220px}.cm-mn{display:none}}
+@media (max-width:1250px){.cm-nm,.cm-seg button span,.cm-q span{display:none}#ctb .cm-q{width:auto}#ctb .cm-seg button{padding:7px 10px}}
+@media (max-width:1100px){html.cmd #side{width:72px;flex-basis:72px}html.cmd #side .nv span{display:none!important}}
+@media (max-width:640px){
+  html.cmd #app{grid-template-columns:minmax(0,1fr);grid-template-rows:54px minmax(0,1fr)}
+  html.cmd #main{grid-column:1}
+  #ctb{padding:0 10px;gap:6px}
+  .cm-lg{width:32px;height:32px}.cm-pj small,.cm-q kbd,#ctb .cm-pj .pu-cv,#ctb .cm-me .pu-cv{display:none}
+  #ctb .cm-pj{padding:3px 8px 3px 4px;margin:0}.cm-pjt{width:26px;height:26px}
+  #ctb .cm-q{margin-inline-start:auto;border:0;background:transparent;padding:0 6px}
+  .cm-av{width:32px;height:32px}
+  html.cmd #side.thm-open{width:280px!important}
+  html.cmd #side.thm-open .nv{flex-direction:row!important;justify-content:flex-start!important;text-align:start!important;font-size:13px!important;padding:9px 12px!important}
+  html.cmd #side.thm-open .nv span{display:block!important;max-width:none}
+  html.cmd #side.thm-open .grp{display:flex!important}
+}
+
 </style>
 </head>
 <body>
@@ -23348,12 +23433,12 @@ const THM_TOK = ["b061a1f", "b082f37", "b0a3a43", "b0a3c46", "b0b1220", "b0b1c21
      command palette (type a page name). Respects "reduce motion".
    - Screen sizes: theme.css – icon rail ≤1100 px, phone ≤640 px: bottom bar (main pages + menu) and the side bar as a drawer. */
 const THM = {
-  K: 'dcp-look',
+  K: 'dcp-look-a',   // decision 198: new key (the glass default of decision 197 is not carried over)
   MODES: [['auto', 'Automatic', 'تلقائي'], ['light', 'Light', 'فاتح'], ['dark', 'Dark', 'داكن'], ['dim', 'Dim grey', 'رمادي مريح'], ['warm', 'Warm', 'دافئ'], ['contrast', 'High contrast', 'تباين عالٍ']],
   SW: { auto: 'linear-gradient(135deg,#F3F5F9 50%,#151a21 50%)', light: '#F3F5F9', dark: '#11151b', dim: '#262b32', warm: '#F3EEE5', contrast: 'linear-gradient(135deg,#fff 50%,#000 50%)' },
   FONTS: [['plex', 'IBM Plex + Inter', '"IBM Plex Sans Arabic","Inter"', ''], ['readex', 'Readex Pro', '"Readex Pro"', 'Readex+Pro:wght@300..700'], ['kufi', 'Noto Kufi', '"Noto Kufi Arabic","Inter"', 'Noto+Kufi+Arabic:wght@400..700'], ['tajawal', 'Tajawal', '"Tajawal","Inter"', 'Tajawal:wght@400;500;700']],
   SIZES: [['s', 'S', .93], ['m', 'M', 1], ['l', 'L', 1.08], ['xl', 'XL', 1.16]],
-  D: { mode: 'auto', font: 'plex', size: 'm', glass: true },
+  D: { mode: 'auto', font: 'plex', size: 'm', glass: false, rail: true },   // decision 198: design A (Command Center) – solid surfaces by default, glass is an option
   _all() { try { return JSON.parse(localStorage.getItem(THM.K) || '{}'); } catch (e) { return {}; } },
   who() { const m = typeof PU !== 'undefined' && PU.me && PU.me(); return m ? 'pu:' + (m._id || m.name) : S && S.user ? 'u:' + S.user.name : ''; },
   get() { const a = THM._all(), w = THM.who(); return Object.assign({}, THM.D, a._last || {}, (w && a[w]) || {}); },
@@ -23408,7 +23493,7 @@ const THM = {
     const p = THM.get(), m = THM.mode(p), bc = THM.brand(), de = document.documentElement;
     let B = null; if (bc) { B = THM.lch(bc); B.red = (B[2] < 40 || B[2] > 340) && B[1] > .08; }
     const sz = (THM.SIZES.find(x => x[0] === p.size) || THM.SIZES[1])[2], fn = THM.FONTS.find(x => x[0] === p.font) || THM.FONTS[0];
-    de.dataset.thm = m; de.classList.toggle('thm-gl', true); de.classList.toggle('thm-rt', !p.glass);
+    de.dataset.thm = m; de.classList.toggle('thm-gl', !!p.glass); de.classList.toggle('thm-rt', false);
     de.style.setProperty('--gz', sz);
     if (fn[3] && !document.getElementById('thmF-' + fn[0])) { const l = document.createElement('link'); l.id = 'thmF-' + fn[0]; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${fn[3]}&display=swap`; document.head.appendChild(l); }
     let fs = document.getElementById('thmFont'); if (!fs) { fs = document.createElement('style'); fs.id = 'thmFont'; document.head.appendChild(fs); }
@@ -23435,7 +23520,7 @@ const THM = {
       <div class="thm-s">${L2('Theme', 'الثيم')}</div><div class="thm-g">${THM.MODES.map(x => `<button class="thm-o ${p.mode === x[0] ? 'on' : ''}" data-k="mode" data-v="${x[0]}"><i class="thm-sw" style="background:${THM.SW[x[0]]}"></i>${L2(x[1], x[2])}</button>`).join('')}</div>
       <div class="thm-s">${L2('Font', 'الخط')}</div><div class="thm-g f2">${THM.FONTS.map(x => `<button class="thm-o ${p.font === x[0] ? 'on' : ''}" data-k="font" data-v="${x[0]}" style="font-family:${x[2]},sans-serif"><b style="font-size:15px">أبجد Abc</b>${x[1]}</button>`).join('')}</div>
       <div class="thm-s">${L2('Text size', 'حجم الخط')}</div><div class="thm-g f4">${THM.SIZES.map((x, i) => `<button class="thm-o ${p.size === x[0] ? 'on' : ''}" data-k="size" data-v="${x[0]}"><b style="font-size:${12 + i * 2}px">${ar ? 'أ' : 'A'}</b>${x[1]}</button>`).join('')}</div>
-      <label class="thm-row"><input type="checkbox" data-glass ${p.glass ? 'checked' : ''}>${L2('Glass effect (turn off on a slow device)', 'تأثير الزجاج (أوقفه على الأجهزة البطيئة)')}</label>
+      <label class="thm-row"><input type="checkbox" data-glass ${p.glass ? 'checked' : ''}>${L2('Glass effect (translucent surfaces – needs a fast device)', 'تأثير الزجاج (أسطح شفافة – يحتاج جهازًا سريعًا)')}</label>
       <div class="thm-br">${bc ? `<i style="background:${bc}"></i>${L2('Company colour – read from the company logo', 'لون الشركة – مقروء من شعار الشركة')}` : L2('No company logo yet – the platform colours are used', 'لا يوجد شعار للشركة بعد – تُستخدم ألوان المنصة')}</div>
       <div class="thm-ft">Ctrl + K – ${L2('go to any page', 'انتقال سريع لأي صفحة')}</div>`;
     document.body.appendChild(el);
@@ -23514,8 +23599,81 @@ if (typeof PU !== 'undefined' && PU.meMenu) { const m0 = PU.meMenu; PU.meMenu = 
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'k' || e.key === 'K' || e.code === 'KeyK')) { if (S.db && S.user) { e.preventDefault(); THM.kOpen(); } } });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (THM.get().mode === 'auto') { THM._key = ''; THM.apply(); } });
 addEventListener('resize', () => { if (innerWidth > 640) THM.drawer(false); });
-try { if ((navigator.hardwareConcurrency || 8) <= 2 && !THM._all()._last) THM.D.glass = false; } catch (e) { }
 THM.apply();
+
+/* ===== DESIGN A – COMMAND CENTER (16-Dec-2026, decision 198, stage 1: the frame of Data Collection) =====
+   Chosen by Yasser from the 4 full designs (A Command Center · B Workspace · C Mission Control · D Executive Story).
+   Frame of the Data Collection portal:
+   - Top bar across the screen: company identity (logo / initials + name), project switch (PJ.menu when the account has several projects),
+     portal switch (Data Collection | Reports & 4D – stays signed in), Portals screen, search box (= Ctrl+K command palette),
+     data-check alerts (bell → Data checks page), account button (appearance, language, my PIN, update, sign out).
+   - Side bar = icon rail with short page names (every page, groups separated by a line); the button at the top of the rail opens the full
+     menu (groups, pins) and the choice is kept per user (THM prefs 'rail').
+   - The page bar (#top: page name, cut-off, P6 data date, undo/redo, print, page settings, users/log, online/sync, logos) stays under it.
+   The old side-bar blocks (project, Portals button, user + buttons) stay in the page but hidden; the top bar reuses their buttons, so every
+   existing hook (pwa reload, PIN, sign-out chain, project switch) keeps working. Phones: theme.css drawer + bottom bar. */
+const CMD = {
+  on: () => !!(S.db && S.user) && S.portal !== 'rp',
+  wide: () => THM.get().rail === false,
+  ini: n => (typeof ENT !== 'undefined' && ENT.ini) ? ENT.ini(n) : String(n || 'P').slice(0, 2),
+  acc: () => typeof PU !== 'undefined' && S.user && S.user.pu ? PU.get(S.user.pu) : null,
+  rpUser() { const me = CMD.acc(); try { return me ? PU.user(S.db, 'rp', me) : null; } catch (e) { return null; } },
+  async portal(g) {
+    if (g === S.portal) return; const me = CMD.acc(); if (!me) return;
+    const u = PU.user(S.db, g, me); if (!u) return toast(LBL('Your account has no access to this portal of the project.', 'ليس لحسابك وصول لهذه البوابة في هذا المشروع.'), 'bad');
+    document.querySelectorAll('[data-cmpt]').forEach(b => b.disabled = true);
+    await PJ.leave(); if (g === 'rp') S.ui.rpPage = null; await ptEnter(S.db, u, 'sign in', g, true);
+  },
+  bar() {
+    const p = S.db.project, id = IDENT(S.db), ar = S.lang === 'ar', nm = (ar && id.nameAr) || id.name || p.contractor || '', rp = CMD.rpUser(), acc = !!CMD.acc();
+    const cnt = S.ui.checkCount || 0, chk = typeof canSee === 'function' && canSee('checks');
+    const pj = `<button class="cm-pj ${PJ.can() ? '' : 'st'}" ${PJ.can() ? 'data-cmpj' : 'tabindex="-1"'} title="${h(PJ.can() ? LBL('Project – move to another project of your account', 'المشروع – الانتقال لمشروع آخر من مشاريع حسابك') : projTitle(p))}">${coverHTML(p, 'cm-pjt')}<span><small>${LBL('Project', 'المشروع')}</small><b><bdi dir="ltr">${h(p.number || '')}${p.code ? ' · ' + h(p.code) : ''}</bdi></b></span>${PJ.can() ? '<i class="pu-cv"></i>' : ''}</button>`;
+    const seg = `<div class="cm-seg" role="tablist"><button class="on" role="tab" aria-selected="true">${ic('grid')}<span>${LBL('Data Collection', 'جمع البيانات')}</span></button>${rp ? `<button role="tab" data-cmpt="rp">${ic('chart')}<span>${LBL('Reports & 4D', 'التقارير و4D')}</span></button>` : ''}${acc && typeof SCR !== 'undefined' && SCR.inAcc() ? `<button data-cmps title="${h(LBL('Back to the portals screen – you stay signed in', 'العودة لشاشة البوابات – مع بقاء الدخول'))}">${ic('home')}<span>${LBL('Portals', 'البوابات')}</span></button>` : ''}</div>`;
+    return `<header id="ctb" dir="${ar ? 'rtl' : 'ltr'}"><div class="cm-id">${id.logo ? `<span class="cm-lg im"><img src="${id.logo}" alt=""></span>` : `<span class="cm-lg">${h(CMD.ini(nm || p.name))}</span>`}<span class="cm-nm"><b dir="auto">${h(nm || LBL('Contracting company', 'شركة المقاولات'))}</b><small>${LBL('Projects & Operations Control Platform', 'منصة التحكم بالمشاريع والعمليات')}</small></span></div>
+      ${pj}${seg}
+      <button class="cm-q" data-cmq title="Ctrl + K">${ic('search')}<span>${LBL('Search a page or go to…', 'ابحث عن صفحة أو انتقل إلى…')}</span><kbd>Ctrl K</kbd></button>
+      ${chk ? `<button class="cm-ib" data-cmchk title="${h(T('checks'))}">${ic('bell')}${cnt ? `<em>${cnt > 99 ? '99+' : cnt}</em>` : ''}</button>` : ''}
+      <button class="cm-me" data-cmme title="${h(S.user.name)}"><span class="cm-av">${h(CMD.ini(S.user.name))}</span><span class="cm-mn"><b dir="auto">${h(S.user.name)}</b><small dir="auto">${h(userLabel())}</small></span><i class="pu-cv"></i></button></header>`;
+  },
+  menu(anchor) {
+    CMD.close(); THM.close(); const ar = S.lang === 'ar', m = document.createElement('div'); m.id = 'cmmenu'; m.className = 'pu-menu cm-menu'; m.dir = ar ? 'rtl' : 'ltr';
+    const f = s => document.querySelector('#side .foot ' + s);
+    const it = [['thm', THM.ICO, LBL('Appearance', 'المظهر')], ['lang', ic('globe'), T('switch_lang')], f('[data-mypin]') ? ['pin', ic('key'), T('u_change_mine')] : null, ['rel', ic('reload'), LBL('Update the platform', 'تحديث المنصة')], ['out', ic('out'), T('signout')]].filter(Boolean);
+    m.innerHTML = `<div class="pu-mh"><b dir="auto">${h(S.user.name)}</b><span dir="auto">${h(userLabel())}</span></div>${it.map(x => `<button data-cm="${x[0]}">${x[1]}${x[2]}</button>`).join('')}`;
+    document.body.appendChild(m); const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gz')) || 1, r = anchor.getBoundingClientRect(), w = m.offsetWidth * z;
+    m.style.top = (r.bottom + 6) / z + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - w - 8, ar ? r.left : r.right - w)) / z + 'px';
+    m.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { const a = b.dataset.cm; CMD.close();
+      if (a === 'thm') THM.pop(anchor); else { const t = f({ lang: '[data-lang]', pin: '[data-mypin]', rel: '[data-reload]', out: '[data-out]' }[a]); if (t) t.click(); } });
+    setTimeout(() => { CMD._out = e => { if (!m.contains(e.target) && !anchor.contains(e.target)) CMD.close(); }; document.addEventListener('mousedown', CMD._out, true); }, 0);
+  },
+  close() { const m = document.getElementById('cmmenu'); if (m) m.remove(); if (CMD._out) document.removeEventListener('mousedown', CMD._out, true); CMD._out = null; },
+  wire(bar) {
+    const q = s => bar.querySelector(s);
+    if (q('[data-cmpj]')) q('[data-cmpj]').onclick = e => PJ.menu(e.currentTarget);
+    bar.querySelectorAll('[data-cmpt]').forEach(b => b.onclick = () => CMD.portal(b.dataset.cmpt));
+    if (q('[data-cmps]')) q('[data-cmps]').onclick = () => SCR.portals();
+    q('[data-cmq]').onclick = () => THM.kOpen();
+    if (q('[data-cmchk]')) q('[data-cmchk]').onclick = () => go('checks');
+    q('[data-cmme]').onclick = e => CMD.menu(e.currentTarget);
+  },
+  rail() {
+    const side = document.getElementById('side'); if (!side) return;
+    side.querySelectorAll('[data-nav]').forEach(a => { const s = a.querySelector('span'); if (s && !a.title) a.title = s.textContent; });
+    if (!side.querySelector('.cm-rt')) { const b = document.createElement('button'); b.className = 'cm-rt'; b.type = 'button';
+      b.title = CMD.wide() ? LBL('Icon rail', 'شريط الأيقونات') : LBL('Full menu', 'القائمة الكاملة'); b.innerHTML = ic(CMD.wide() ? 'chev' : 'menu');
+      b.onclick = () => { THM.set('rail', CMD.wide()); render(true); }; side.insertBefore(b, side.querySelector('nav')); }
+  },
+  apply() {
+    const de = document.documentElement, on = CMD.on(); de.classList.toggle('cmd', on); de.classList.toggle('cmd-wide', on && CMD.wide());
+    if (!on) return; const app = document.getElementById('app'); if (!app || !document.getElementById('side')) return;
+    const old = document.getElementById('ctb'); if (old) old.remove();
+    app.insertAdjacentHTML('afterbegin', CMD.bar()); CMD.wire(document.getElementById('ctb')); CMD.rail();
+  }
+};
+Object.assign(IC, { search: IC.search || '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', menu: IC.menu || '<path d="M4 7h16M4 12h16M4 17h16"/>', bell: IC.bell || '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>' });
+{ const r0 = renderShell; renderShell = function () { r0.apply(this, arguments); CMD.apply(); }; }
+if (typeof RP !== 'undefined') { const rr = RP.render; RP.render = function () { document.documentElement.classList.remove('cmd', 'cmd-wide'); return rr.apply(this, arguments); }; }
+{ const sl = showLogin; showLogin = function () { document.documentElement.classList.remove('cmd', 'cmd-wide'); CMD.close(); return sl.apply(this, arguments); }; }
 
 </script>
 </body>

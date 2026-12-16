@@ -3515,6 +3515,16 @@ html[dir=rtl] #side .grp.gx{font-size:12.5px}
 #side .nv span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;overflow-wrap:anywhere}
 #side .nv .nvp{width:22px;height:22px;flex:0 0 22px;margin-inline-start:2px}
 #side .nv.on::before{inset-inline-start:-7px}
+/* decision 196 – navigation between the screens: sign-out on the portals screen, Portals button inside the project portals, resume, sign-in busy / wrong password */
+.pt-so{border-color:rgba(232,90,90,.55)}.pt-so:hover{background:rgba(232,90,90,.16)}html[dir=rtl] .pt-so svg{transform:scaleX(-1)}
+.side-ptw{padding:8px 12px 2px}.side-pt{width:100%;justify-content:center;gap:7px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.side-pt:hover{background:rgba(255,255,255,.16)}.side-pt svg{width:15px;height:15px}
+.pgw-rs{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(232,163,61,.55);background:rgba(232,163,61,.12);color:#fff;font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer;margin-inline-end:12px}
+.pgw-rs:hover{background:rgba(232,163,61,.22)}.pgw-rs svg{width:16px;height:16px;color:#E8A33D}.pgw-rs span{color:#E8C58A}.pgw-rs b{font-weight:700}
+.lgx-in.bad{border-color:#D71920;background:#FFF5F5;animation:lgxShake .3s}
+@keyframes lgxShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.lgx-go.busy{opacity:.75;cursor:progress}
+@media(max-width:780px){#side .side-pt span{display:none}}
 
 </style>
 </head>
@@ -5735,9 +5745,9 @@ function renderShell() {
     return `<div class="gw ${act ? 'act' : ''}"><button class="grp gx ${cl ? 'cl' : ''}" data-g="${g.g}" aria-expanded="${!cl}"><span>${T(g.g)}</span><em>${its.length}</em>${ic('chev', 'nvch')}</button><div class="gi ${cl ? 'cl' : ''}">${its.map(navA).join('')}</div></div>`; }).join('');
   document.getElementById('app').innerHTML = `
   <aside id="side"><div class="brand" title="${h(p.number)} · ${h(p.code)}"><div class="t1" dir="ltr">${h(p.name || `${p.number} · ${p.code}`)}</div><div class="t2">${h(S.lang === 'ar' && p.nameAr ? p.nameAr : `${p.number} · ${p.code}`)}</div></div>
-    <nav>${nav}</nav>
+    ${typeof SCR !== 'undefined' && SCR.inAcc() ? `<div class="side-ptw">${SCR.inBtn('side')}</div>` : ''}<nav>${nav}</nav>
     <div class="foot"><div class="who">${h(S.user.name)}</div><div class="x2" style="color:#8FA6C4">${h(userLabel())}</div>
-      <div style="display:flex;gap:6px;margin-top:8px"><button class="btn sm ghost" style="color:#C9D6E8" data-reload title="${PWA.tip()}">${ic('reload')}</button><button class="btn sm ghost" style="color:#C9D6E8" data-lang>${ic('globe')}${T('switch_lang')}</button>${S.user.id ? `<button class="btn sm ghost" style="color:#C9D6E8" data-mypin title="${T('u_change_mine')}">${ic('key')}</button>` : ''}<button class="btn sm ghost" style="color:#C9D6E8" data-out>${ic('out')}</button></div></div></aside>
+      <div style="display:flex;gap:6px;margin-top:8px"><button class="btn sm ghost" style="color:#C9D6E8" data-reload title="${PWA.tip()}">${ic('reload')}</button><button class="btn sm ghost" style="color:#C9D6E8" data-lang>${ic('globe')}${T('switch_lang')}</button>${S.user.id ? `<button class="btn sm ghost" style="color:#C9D6E8" data-mypin title="${T('u_change_mine')}">${ic('key')}</button>` : ''}<button class="btn sm ghost" style="color:#C9D6E8" data-out title="${h(T('signout'))}">${ic('out')}</button></div></div></aside>
   <main id="main"><header id="top"><div class="ttl">${T(S.page)}</div>
     <div class="tb-g tb-info">${CUTM.chip()}${SCH() ? `<span class="chip tb-dd">${ic('p6')}<span>${T('data_date')}</span><b dir="ltr">${D.fmt(SCH().dataDate)}</b></span>` : ''}</div><span class="sp"></span>
     <div class="tb-g box tb-tools"><button class="btn sm" data-print title="${T('print_rpt')}">${ic('print')}<span class="tbl">${T('print_rpt')}</span></button>${PSET.has(S.page) ? PSET.btn() : ''}</div>
@@ -5755,14 +5765,16 @@ function renderShell() {
   CUTM.wire(document.getElementById('main'));
   const mp_ = document.querySelector('[data-mypin]'); if (mp_) mp_.onclick = changeMyPin;
   document.querySelector('[data-out]').onclick = signOut;
+  if (typeof SCR !== 'undefined') SCR.wireIn(document.getElementById('app'));
   setSync(S.sync.state, S.sync.msg); presRefresh();
 }
-async function signOut() { // record the sign-out for the presence register, push it to the shared database (max 6 s), then leave
-  const b = document.querySelector('[data-out]'); if (b) b.disabled = true;
+async function leavePortal() { // leaving a project portal (sign-out or back to the portals): record it for the presence register, push it to the shared database (max 6 s), then clear the portal
+  document.querySelectorAll('[data-out],[data-tops]').forEach(b => b.disabled = true);
   try { PRES.stamp('out'); audit('sign out', S.user.name); clearTimeout(saveTimer); clearTimeout(syncTimer); await IDB.put('projects', S.db.id, S.db); S.ui.cloudDirty = true;
     await Promise.race([S.cloud ? syncCloud(false) : S.dir ? syncFolder(false) : 0, new Promise(r => setTimeout(r, 6000))]); } catch (e) { }
-  S.user = null; S.db = null; S.dir = null; S.cloud = null; S.portal = null; S.ui.vcut = null; S.ui.pendingDir = null; showLogin();   // back to the sign-in of the same gate
+  S.user = null; S.db = null; S.dir = null; S.cloud = null; S.portal = null; S.ui.vcut = null; S.ui.pendingDir = null;
 }
+async function signOut() { await leavePortal(); showLogin(); }   // the account sign-out is added by plat.js / ent.js / nav.js (back to the sign-in)
 function go(page) { const ag = { p6: 'p6', database: 'db' }[page]; if (ag) S.ui.io = Object.assign(S.ui.io || { tab: '' }, { grp: ag }); page = PAGE_ALIAS[page] || page;   // old links p6 / database open their group of Sources & outputs
   if (NAV_DD.includes(page)) { S.ui.dd = canSee(page) ? page : null; return render(true); }   // decision 191: drop-down panel, the page underneath stays
   if (!canSee(page)) page = 'home'; fitBox._f = null; S.page = page; const pe = S.db && (S.db.presence || {})[PRES.key()]; if (pe) pe.page = page; render(); document.getElementById('view').scrollTop = 0; }
@@ -14366,13 +14378,14 @@ PU.front0 = async projs => {
 };
 PU.front = ctx => {
   const { lg, seldb } = ctx, me = PU.me(), any = PU.list().length > 0, lang = lg.querySelector('.pt-h .pt-lang'); if (!lang) return;
-  const x = me ? `<div class="pu-me"><button class="pt-rl pu-mb" data-pume aria-haspopup="menu">${ic('user')}<b dir="auto">${h(me.name)}</b>${me.pman ? `<em>${PUL.pm()}</em>` : ''}<i class="pu-cv"></i></button></div>${me.pman ? `<button class="pt-rl pu-in" data-puusr>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button>` : ''}`
+  const x = me ? `<div class="pu-me"><button class="pt-rl pu-mb" data-pume aria-haspopup="menu">${ic('user')}<b dir="auto">${h(me.name)}</b>${me.pman ? `<em>${PUL.pm()}</em>` : ''}<i class="pu-cv"></i></button></div>${me.pman ? `<button class="pt-rl pu-in" data-puusr>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button>` : ''}<button class="pt-rl pt-so" data-puout${TIP.a(LBL('Sign out', 'تسجيل الخروج'), LBL('Back to the sign-in screen – to sign in with another user.', 'العودة لشاشة تسجيل الدخول – للدخول بمستخدم آخر.'))}>${ic('out')}${LBL('Sign out', 'تسجيل الخروج')}</button>`
     : any ? `<button class="pt-rl pu-in" data-puusr${TIP.a(LBL('Platform users', 'مستخدمو المنصة'), LBL('For the platform manager: every user of the platform, the projects and portals of each one, add and change users.', 'لمدير المنصة: كل مستخدمي المنصة، ومشاريع وبوابات كل منهم، وإضافة المستخدمين وتعديلهم.'))}>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button><button class="pt-rl" data-puin>${ic('user')}${LBL('Sign in', 'تسجيل الدخول')}</button>`
     : seldb ? `<button class="pt-rl" data-puboot${TIP.a(LBL('Platform users', 'مستخدمو المنصة'), LBL('Define every user once – name and one PIN – and give access to the portals and projects. The first account is the platform manager (master Planner PIN of the project shown).', 'عرّف كل مستخدم مرة واحدة – الاسم ورقم سري واحد – وامنحه الوصول للبوابات والمشاريع. أول حساب هو مدير المنصة (بالرمز الرئيسي للتخطيط للمشروع المعروض).'))}>${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button>` : '';
   lang.insertAdjacentHTML('beforebegin', x);
   const mb = lg.querySelector('[data-pume]'); if (mb) mb.onclick = () => PU.meMenu(mb);
+  const ob = lg.querySelector('[data-puout]'); if (ob) ob.onclick = () => SCR.signOut();
   const ib = lg.querySelector('[data-puin]'); if (ib) ib.onclick = () => PU.signInDialog();
-  const ub = lg.querySelector('[data-puusr]'); if (ub) ub.onclick = () => { const m = PU.me(); if (m && m.pman) { S.ui.front = 'users'; return showLogin(); } PU.signInDialog(u => { if (!u.pman) { toast(LBL('Only the platform manager opens the platform users.', 'مستخدمو المنصة لمدير المنصة فقط.'), 'warn'); return showLogin(); } S.ui.front = 'users'; showLogin(); }, true); };
+  const ub = lg.querySelector('[data-puusr]'); if (ub) ub.onclick = () => { const m = PU.me(); if (m && m.pman) return SCR.to('users'); PU.signInDialog(u => { if (!u.pman) { toast(LBL('Only the platform manager opens the platform users.', 'مستخدمو المنصة لمدير المنصة فقط.'), 'warn'); return showLogin(); } SCR.to('users'); }, true); };
   const bb = lg.querySelector('[data-puboot]'); if (bb) bb.onclick = () => PU.bootDialog(seldb);
   if (me && seldb) lg.querySelectorAll('.pt-gate[data-gate]').forEach(b => { const s = PU.state(seldb, b.dataset.gate, me), f = b.querySelector('.gfor');
     if (s.st === 'none') { b.disabled = true; b.title = LBL('You have no access to this portal of this project', 'ليس لديك وصول لهذه البوابة في هذا المشروع'); }
@@ -14381,9 +14394,9 @@ PU.front = ctx => {
 PU.meMenu = anchor => {
   const me = PU.me(); if (!me) return; PU.closeMenu();
   const m = document.createElement('div'); m.id = 'pumenu'; m.className = 'pu-menu'; m.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
-  m.innerHTML = `<div class="pu-mh"><b dir="auto">${h(me.name)}</b><span dir="ltr">${h(me.email || '')}</span></div>${me.pman ? `<button data-m="users">${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button><button data-m="pdbs">${ic('db')}${LBL('Portal databases', 'قواعد بيانات البوابات')}</button>` : ''}<button data-m="pin">${ic('key')}${LBL('Change my PIN', 'تغيير الرقم السري')}</button><button data-m="out">${ic('out')}${LBL('Sign out', 'تسجيل الخروج')}</button>`;
+  m.innerHTML = `<div class="pu-mh"><b dir="auto">${h(me.name)}</b><span dir="ltr">${h(me.email || '')}</span></div>${me.pman ? `<button data-m="users">${ic('users')}${LBL('Platform users', 'مستخدمو المنصة')}</button><button data-m="pdbs">${ic('db')}${LBL('Portal databases', 'قواعد بيانات البوابات')}</button>` : ''}<button data-m="pin">${ic('key')}${LBL('Change my PIN', 'تغيير الرقم السري')}</button><button data-m="out">${ic('out')}${LBL('Sign out / switch user', 'تسجيل الخروج / تبديل المستخدم')}</button>`;
   document.body.appendChild(m); const r = anchor.getBoundingClientRect(); m.style.top = (r.bottom + 6) + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - m.offsetWidth - 8, S.lang === 'ar' ? r.left : r.right - m.offsetWidth)) + 'px';
-  m.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { PU.closeMenu(); const a = b.dataset.m; if (a === 'users') { S.ui.front = 'users'; showLogin(); } if (a === 'pdbs') { S.ui.co = null; S.ui.front = 'pdbs'; showLogin(); } if (a === 'pin') PU.pinDialog(); if (a === 'out') { PU.setSess(null); S.ui.front = null; showLogin(); } });
+  m.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { PU.closeMenu(); const a = b.dataset.m; if (a === 'users' || a === 'pdbs') SCR.to(a); if (a === 'pin') PU.pinDialog(); if (a === 'out') SCR.signOut(); });
   setTimeout(() => { PU._out = e => { if (!m.contains(e.target)) PU.closeMenu(); }; document.addEventListener('mousedown', PU._out, true); }, 0);
 };
 PU.closeMenu = () => { const m = document.getElementById('pumenu'); if (m) m.remove(); if (PU._out) document.removeEventListener('mousedown', PU._out, true); PU._out = null; };
@@ -14899,8 +14912,10 @@ const ENT = {
     if (!v) return toast(LBL('Select your name first.', 'اختر اسمك أولاً.'), 'warn');
     if (!pin) return toast(LBL('Enter your password.', 'اكتب كلمة المرور.'), 'warn');
     if (v.startsWith('pu:')) {
-      const u = await PU.signIn(v.slice(3), pin);
-      if (!u) { const x = PU.get(v.slice(3)); return toast(x && x.active === false ? LBL('This account is stopped – ask the platform manager.', 'هذا الحساب موقوف – راجع مدير المنصة.') : LBL('Wrong password – it is case-sensitive (capital / small letters).', 'كلمة المرور غير صحيحة – تفرّق بين الحروف الكبيرة والصغيرة.'), 'bad'); }
+      const gb = lg.querySelector('[data-ego]'), t0 = gb ? gb.innerHTML : ''; if (gb) { gb.disabled = true; gb.classList.add('busy'); gb.textContent = LBL('Signing in…', 'جارٍ الدخول…'); }
+      const u = await PU.signIn(v.slice(3), pin).catch(() => null);
+      if (gb) { gb.disabled = false; gb.classList.remove('busy'); gb.innerHTML = t0; }
+      if (!u) { const pf = lg.querySelector('[data-enp]'); if (pf) { pf.select(); pf.closest('.lgx-in').classList.add('bad'); pf.oninput = () => pf.closest('.lgx-in').classList.remove('bad'); } const x = PU.get(v.slice(3)); return toast(x && x.active === false ? LBL('This account is stopped – ask the platform manager.', 'هذا الحساب موقوف – راجع مدير المنصة.') : LBL('Wrong password – it is case-sensitive (capital / small letters).', 'كلمة المرور غير صحيحة – تفرّق بين الحروف الكبيرة والصغيرة.'), 'bad'); }
       S.ui.classic = false; S.ui.co = null; S.ui.gate = null; toast(`${LBL('Welcome', 'أهلاً')} ${u.name}`, 'ok'); return showLogin();
     }
     const [, pid, g, uid_] = v.split(':'), db = migrate(await IDB.get('projects', pid));   // portal-only user (not linked to an account yet): the PIN of his portal, straight into it
@@ -14946,7 +14961,7 @@ const ENT = {
     m.insertAdjacentHTML('beforeend', `<section class="pt-cos"><div class="pt-sh"><b>${LBL('Company portals', 'بوابات الشركة')}</b><span>${LBL('company-wide – under development', 'على مستوى الشركة – قيد التطوير')}</span>${me.pman ? `<span class="sp"></span><button class="pt-rl" data-enusr>${ic('users')}${LBL('Users & portal access', 'المستخدمون وصلاحيات البوابات')}</button>` : ''}</div>
       <div class="pt-cog">${mine.map(p => `<button class="pt-cp" data-cp="${p.k}" style="--c:${p.c}"><span class="cpi">${gateIc(p.k)}</span><span class="cpt"><em dir="ltr">PORTAL 0${p.n}</em><b>${ENT.nm(p)}</b><span dir="auto">${ENT.alt(p)}</span></span></button>`).join('')}</div></section>`);
     lg.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { S.ui.co = b.dataset.cp; showLogin(); });
-    const us = lg.querySelector('[data-enusr]'); if (us) us.onclick = () => { S.ui.front = 'users'; showLogin(); };
+    const us = lg.querySelector('[data-enusr]'); if (us) us.onclick = () => SCR.to('users');
   },
 
   /* ---------- a company portal (shell): its general concept, the base it is built on ---------- */
@@ -14968,7 +14983,7 @@ const ENT = {
         </div></div></main>
       <footer class="pt-f">${sigHTML(true)}</footer></div>`;
     ptCommon({ lg });
-    lg.querySelector('[data-back]').onclick = () => { S.ui.co = null; showLogin(); };
+    lg.querySelector('[data-back]').onclick = () => SCR.to('portals');
   },
   /* decision 168 (14-Dec-2026) replaces step 2–3 below: each company portal has its own database file on OneDrive (src/pdb.js – PDB, DAL);
      the one company database comes later on Supabase, loaded from the merged export (DAL.bundle / DAL.SQL).
@@ -15164,7 +15179,7 @@ const PDB = {
       <footer class="pt-f">${sigHTML(true)}</footer></div>`;
     ptCommon({ lg });
     const q = s => lg.querySelector(s), redraw = () => { if (S.ui.front === 'pdbs') PDB.screen(lg); };
-    q('[data-back]').onclick = () => { S.ui.front = null; showLogin(); };
+    q('[data-back]').onclick = () => SCR.to('portals');
     const cd = q('[data-code]'); cd.onchange = async () => { const v = cd.value.trim(); if (!v || v.toUpperCase() === c.code) return; await PDB.setCode(v); toast(T('saved'), 'ok'); redraw(); };
     q('[data-lkall]').onclick = () => PDB.linkDialog(null, redraw);
     lg.querySelectorAll('[data-lk]').forEach(b => b.onclick = () => PDB.linkDialog(b.dataset.lk, redraw));
@@ -15267,7 +15282,7 @@ alter table scopes enable row level security; alter table docs enable row level 
 { const f0 = ptFront; ptFront = function (ctx) { f0(ctx); PDB.front(ctx); }; }
 PDB.front = async ctx => {
   const { lg } = ctx, me = PU.me(); if (!me) return;
-  if (me.pman) { const a = lg.querySelector('[data-puusr]'); if (a && !lg.querySelector('[data-pdbs]')) { a.insertAdjacentHTML('afterend', `<button class="pt-rl pu-in" data-pdbs${TIP.a(LBL('Portal databases', 'قواعد بيانات البوابات'), LBL('Where the database of each portal is kept (OneDrive) – link, sync, export.', 'أين تُحفظ قاعدة بيانات كل بوابة (OneDrive) – ربط ومزامنة وتصدير.'))}>${ic('db')}${LBL('Databases', 'قواعد البيانات')}</button>`); lg.querySelector('[data-pdbs]').onclick = () => { S.ui.front = 'pdbs'; showLogin(); }; } }
+  if (me.pman) { const a = lg.querySelector('[data-puusr]'); if (a && !lg.querySelector('[data-pdbs]')) { a.insertAdjacentHTML('afterend', `<button class="pt-rl pu-in" data-pdbs${TIP.a(LBL('Portal databases', 'قواعد بيانات البوابات'), LBL('Where the database of each portal is kept (OneDrive) – link, sync, export.', 'أين تُحفظ قاعدة بيانات كل بوابة (OneDrive) – ربط ومزامنة وتصدير.'))}>${ic('db')}${LBL('Databases', 'قواعد البيانات')}</button>`); lg.querySelector('[data-pdbs]').onclick = () => SCR.to('pdbs'); } }
   for (const b of lg.querySelectorAll('.pt-cp[data-cp]')) { const st = await PDB.state(b.dataset.cp), l = PDB.SL[st.s]; b.insertAdjacentHTML('beforeend', `<span class="pdb-dot ${l[2]}" title="${h(LBL('Database', 'قاعدة البيانات') + ': ' + LBL(l[0], l[1]))}"></span>`); }
 };
 { const p0 = ENT.portal; ENT.portal = function (lg, k) { p0.call(ENT, lg, k); const g = lg.querySelector('.cpg'); if (!g || !PDB.PC[k]) return;
@@ -15303,7 +15318,7 @@ const PFR = {
     lg.className = 'ptm';
     lg.innerHTML = `<div class="pt pgw-root">${ptHead(seldb || ENT.identDb(), ptLang())}
       <main class="pgw-m">
-        <div class="pgw-t"><div><h1>${T('pt_title')}</h1><span dir="auto">${T('pt_title_alt')}</span></div><span class="sp"></span><span class="pgw-hi">${LBL('Welcome', 'أهلاً')} <b dir="auto">${h(me.name)}</b>${pm ? ` · ${PUL.pm()}` : me.title ? ` · ${h(me.title)}` : ''}</span></div>
+        <div class="pgw-t"><div><h1>${T('pt_title')}</h1><span dir="auto">${T('pt_title_alt')}</span></div><span class="sp"></span>${SCR.resume(me, projs)}<span class="pgw-hi">${LBL('Welcome', 'أهلاً')} <b dir="auto">${h(me.name)}</b>${pm ? ` · ${PUL.pm()}` : me.title ? ` · ${h(me.title)}` : ''}</span></div>
         ${anyProj ? `<section class="pgw-s"><div class="pgw-sh2"><h2>${LBL('Project portals', 'بوابات المشاريع')}</h2><span>${LBL('one database per project, in the project folder', 'قاعدة بيانات واحدة لكل مشروع في فولدر المشروع')}</span><span class="sp"></span>
             <label class="pgw-pj">${ic('building')}<select data-pjsel ${projs.length ? '' : 'disabled'}>${projs.length ? projs.map(({ id, p }) => `<option value="${h(id)}" ${id === sel ? 'selected' : ''}>${h(p.number || id)} · ${h(projTitle(p))}</option>`).join('') : `<option>${T('pt_none')}</option>`}</select></label></div>
           ${G.length ? `<div class="pgw-g2">${G.map(gate).join('')}</div>` : ''}
@@ -15317,8 +15332,8 @@ const PFR = {
     ptCommon(ctx);
     const q = s => lg.querySelector(s), on = (s, f) => { const e = q(s); if (e) e.onclick = f; };
     const ps = q('[data-pjsel]'); if (ps) ps.onchange = () => { S.ui.lproj = ps.value; showLogin(); };
-    lg.querySelectorAll('[data-gate]').forEach(b => b.onclick = () => { if (!sel) return toast(T('pt_pick_first'), 'warn'); S.ui.gate = b.dataset.gate; showLogin(); });
-    lg.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => { S.ui.co = b.dataset.cp; showLogin(); });
+    lg.querySelectorAll('[data-gate]').forEach(b => b.onclick = () => { if (!sel) return toast(T('pt_pick_first'), 'warn'); SCR.to('gate:' + b.dataset.gate); });
+    lg.querySelectorAll('[data-cp]').forEach(b => b.onclick = () => SCR.to('co:' + b.dataset.cp));
     on('[data-pjsy]', () => ptRefresh(ctx));
     on('[data-pjlk]', () => cloudLinkDialog(sel, id => { S.ui.lproj = id; showLogin(); }));
     on('[data-cl]', () => cloudLinkDialog(null, id => { S.ui.lproj = id; showLogin(); }));
@@ -15327,8 +15342,9 @@ const PFR = {
     const of = q('[data-of]'); on('[data-od]', () => of.click()); if (of) of.onchange = () => ENT.openFile(of);
     lg.querySelectorAll('[data-cosy]').forEach(b => b.onclick = async () => { b.disabled = true; try { await PDB.sync(b.dataset.cosy, true); toast(T('sync_shared'), 'ok'); } catch (e) { toast(cloudMsg(e), 'bad'); } showLogin(); });
     lg.querySelectorAll('[data-colk]').forEach(b => b.onclick = () => PDB.linkDialog(b.dataset.colk, () => showLogin()));
-    on('[data-pdbs2]', () => { S.ui.front = 'pdbs'; showLogin(); });
-    on('[data-enusr]', () => { S.ui.front = 'users'; showLogin(); });
+    on('[data-pdbs2]', () => SCR.to('pdbs'));
+    on('[data-enusr]', () => SCR.to('users'));
+    SCR.resumeWire(lg, ctx);
     PU.front(ctx);   // header: account menu, Platform users (Portal databases: section button + account menu)
   }
 };
@@ -15477,7 +15493,7 @@ const RP = {
         <div class="rh-g rh-act">${cfg ? tb('data-rvedit', 'eyeoff', 'Hide mode', 'وضع الإخفاء', LBL('Hide mode – hide any information of the report (cards, items, table columns and rows, chart series) from the view, presentation and print; nothing is deleted', 'وضع الإخفاء – إخفاء أي معلومة في التقرير (كروت، عناصر، أعمدة وصفوف الجداول، سلاسل الرسوم) من العرض والتقديم والطباعة؛ لا يُحذف شيء'), edit ? 'on' : '') : ''}${tb('data-rppres', 'play', 'Present', 'عرض تقديمي', LBL('Presentation mode – choose the pages to show', 'وضع العرض – اختر الصفحات التي تُعرض'), 'pres')}${prn ? tb('data-rpprint', 'print', 'Print', 'طباعة', LBL('Print / PDF – this page as it is set now (the whole report: button “Print report” on the cover)', 'طباعة / PDF – هذه الصفحة بحالتها الحالية (التقرير كاملاً: زر "طباعة التقرير" في الغلاف)')) : ''}</div>
         ${tools.length ? `<div class="rh-g rh-tools" role="group" aria-label="${LBL('Portal tools', 'أدوات البوابة')}">${tools.map(x => `<button class="rh-i ${x.k === S.ui.rpPage ? 'on' : ''}" data-rp="${x.k}" data-tool="${x.k}" title="${rpLbl(x)}" aria-label="${rpLbl(x)}">${ic(x.i || 'folder')}</button>`).join('')}</div>` : ''}
         ${S.user.id ? `<button class="rh-u" data-mypin title="${h(T('u_change_mine'))}">${ic('user')}<b dir="auto">${h(S.user.name)}</b>${ic('key', 'k')}</button>` : `<span class="rh-u" title="${h(S.user.name)}">${ic('user')}<b dir="auto">${h(S.user.name)}</b></span>`}
-        <div class="rh-g rh-ut"><button class="rh-i" data-reload title="${PWA.tip()}">${ic('reload')}</button><button class="rh-i rh-lg" data-lang title="${T('switch_lang')}">${S.lang === 'ar' ? 'EN' : 'ع'}</button><button class="rh-i" data-out title="${LBL('Sign out', 'خروج')}">${ic('out')}</button></div></header>
+        <div class="rh-g rh-ut">${typeof SCR !== 'undefined' ? SCR.inBtn('rp') : ''}<button class="rh-i" data-reload title="${PWA.tip()}">${ic('reload')}</button><button class="rh-i rh-lg" data-lang title="${T('switch_lang')}">${S.lang === 'ar' ? 'EN' : 'ع'}</button><button class="rh-i" data-out title="${LBL('Sign out', 'خروج')}">${ic('out')}</button></div></header>
       <nav class="rp-nav2 fit" aria-label="${LBL('Report pages', 'صفحات التقرير')}"><button class="rp-ar" data-prev ${mi <= 0 ? 'disabled' : ''} aria-label="${LBL('Previous page', 'الصفحة السابقة')}">‹</button><div class="rp-tb">${main.map((x, m) => `<button class="rp-tab2 ${x.k === S.ui.rpPage ? 'on' : ''}" data-rp="${x.k}" title="${String(m + 1).padStart(2, '0')} · ${rpLbl(x)}${RPG.tip()}"><span><i dir="ltr">${String(m + 1).padStart(2, '0')}</i><em>${LBL(...x.t)}</em></span></button>`).join('')}</div>${g4.length ? `<div class="rp-g4" role="group" aria-label="4D"><span class="rp-g4s" aria-hidden="true"></span>${g4.map(x => `<button class="rp-tab2 g4 ${x.k === S.ui.rpPage ? 'on' : ''}" data-rp="${x.k}" title="${rpLbl(x)}${RPG.tip()}"><span>${ic(x.k === 'sim4d' ? 'cube' : 'layers')}<em>${LBL(...x.t)}</em></span></button>`).join('')}</div>` : ''}${RPG.badge()}<span class="rp-cnt" dir="ltr">${pg && !onTool ? (pg.grp ? `${n}` : `${n} / ${main.length}`) : ''}</span><button class="rp-ar" data-next ${mi < 0 || mi >= mn.length - 1 ? 'disabled' : ''} aria-label="${LBL('Next page', 'الصفحة التالية')}">›</button></nav>
       ${edit ? RV.bar(pg) : ''}
       <div class="rp-stage" id="rpStage"><div class="rp-page" id="rpPage">${pg ? RP.frame(pg, onTool ? 0 : n, pg.grp || onTool ? 0 : main.length) : ''}</div></div>
@@ -15489,6 +15505,7 @@ const RP = {
     app.querySelector('[data-lang]').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; savePrefs(); RP.render(); };
     const mp = app.querySelector('[data-mypin]'); if (mp) mp.onclick = RP.changeMyPin;
     app.querySelector('[data-out]').onclick = () => { S.ui.pres = null; S.ui.rvEdit = false; signOut(); };
+    if (typeof SCR !== 'undefined') SCR.wireIn(app);
     const pp = app.querySelector('[data-rpprint]'); if (pp) pp.onclick = () => RP.print();
     app.querySelector('[data-rppres]').onclick = () => RP.presDialog();
     const ce = app.querySelector('[data-rvedit]'); if (ce) ce.onclick = () => { S.ui.rvEdit = !S.ui.rvEdit; RP.render(); };
@@ -22905,6 +22922,112 @@ const PWA = {
   }
 };
 PWA.init();
+
+/* ===== NAVIGATION BETWEEN THE SCREENS (16-Dec-2026, decision 196) =====
+   One place for moving between the screens of the platform:
+     sign-in → portals → project portal (Data Collection / Reports & 4D) · company portal · Platform users · Portal databases
+   - SCR.to(screen)  : open a screen outside the project portals – 'portals', 'users', 'pdbs', 'co:<k>', 'gate:<dc|rp>'. Every button of the
+                       portals screen, the account menu and the back buttons goes through it (no more scattered S.ui.front / co / gate edits).
+   - SCR.portals()   : from inside a project portal back to the portals screen; the account stays signed in (the portal data is saved
+                       and pushed first, exactly as on sign-out). Button "Portals" in the Data Collection side bar and the Reports top bar.
+   - SCR.signOut()   : sign out of the account → the sign-in screen with the same name already chosen (button on the portals screen).
+   - Resume          : the portals screen offers the last portal + project the account entered on this device (one click back to work).
+   - History (NAVH)  : the browser / mouse Back and Forward buttons move between the screens and between the pages of a portal; Back from a
+                       portal returns to the portals screen (still signed in); after sign-out Back never re-opens a portal. */
+Object.assign(IC, { grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>' });
+
+const SCR = {
+  acc: () => typeof PU !== 'undefined' && !!PU.me(),
+  inAcc: () => !!(S.db && S.user && S.user.pu) && SCR.acc(),   // inside a project portal with a platform account (the portals screen can be reached)
+  clear() { S.ui.front = null; S.ui.co = null; S.ui.gate = null; S.ui.puBoot = false; },
+  to(k) {
+    SCR.clear(); k = k || 'portals';
+    if (k === 'users' || k === 'pdbs') S.ui.front = k;
+    else if (k.startsWith('co:')) S.ui.co = k.slice(3);
+    else if (k.startsWith('gate:')) S.ui.gate = k.slice(5);
+    return showLogin();
+  },
+  async portals() {
+    if (!(S.db && S.user)) return SCR.to('portals');
+    if (typeof PJ !== 'undefined') PJ.close();
+    S.ui.pres = null; S.ui.rvEdit = false;
+    await leavePortal(); S.ui.pf = null; SCR.clear();
+    return showLogin();
+  },
+  signOut: () => signOut(),
+  /* the "Portals" button inside a project portal */
+  inBtn(kind) {
+    if (!SCR.inAcc()) return '';
+    const t = h(LBL('Back to the portals screen – you stay signed in', 'العودة لشاشة البوابات – مع بقاء الدخول'));
+    return kind === 'rp' ? `<button class="rh-i" data-tops title="${t}" aria-label="${t}">${ic('grid')}</button>`
+      : `<button class="btn sm side-pt" data-tops title="${t}">${ic('grid')}<span>${LBL('Portals', 'البوابات')}</span></button>`;
+  },
+  wireIn(root) { (root || document).querySelectorAll('[data-tops]').forEach(b => b.onclick = () => SCR.portals()); },
+  /* resume: the last portal + project entered by the account on this device */
+  LK: 'dcp-last-go',
+  lastGo(uid) { try { return (JSON.parse(localStorage.getItem(SCR.LK) || '{}') || {})[uid] || null; } catch (e) { return null; } },
+  keepGo(uid, g, pid) { try { const o = JSON.parse(localStorage.getItem(SCR.LK) || '{}') || {}; o[uid] = { g, pid, at: nowISO() }; localStorage.setItem(SCR.LK, JSON.stringify(o)); } catch (e) { /* storage full / blocked */ } },
+  resumeOf(me, projs) {
+    const x = me && SCR.lastGo(me._id); if (!x || !(projs || []).some(p => p.id === x.pid)) return null;
+    const pj = PU.projs.find(p => p.id === x.pid); if (!pj || !(me.pman || PU.state(pj.db, x.g, me).st === 'ok')) return null;
+    return { g: x.g, pid: x.pid, p: pj.p || {} };
+  },
+  resume(me, projs) {
+    const r = SCR.resumeOf(me, projs); if (!r) return '';
+    return `<button class="pgw-rs" data-resume${TIP.a(LBL('Continue', 'متابعة'), LBL('Open the last portal you used on this device', 'فتح آخر بوابة استخدمتها على هذا الجهاز'))}>${gateIc(r.g)}<span>${LBL('Continue', 'متابعة')}</span><b dir="auto">${T('pt_gate_' + r.g)} · <bdi dir="ltr">${h(r.p.number || r.pid)}</bdi></b></button>`;
+  },
+  resumeWire(lg, ctx) {
+    const b = lg.querySelector('[data-resume]'); if (!b) return;
+    b.onclick = () => { const r = SCR.resumeOf(PU.me(), ctx.projs); if (!r) return showLogin(); S.ui.lproj = r.pid; SCR.to('gate:' + r.g); };
+  }
+};
+
+/* ---------- history: Back / Forward of the browser (and of the mouse) ---------- */
+const NAVH = {
+  busy: false,
+  key() {
+    if (S.db && S.user) return S.portal === 'rp' ? 'rp:' + (S.ui.rpPage || '') : 'dc:' + (S.page || 'home');
+    if (typeof ENT !== 'undefined' && ENT.need()) return 'signin';
+    if (S.ui.front === 'users' || S.ui.front === 'pdbs') return S.ui.front;
+    if (S.ui.co) return 'co:' + S.ui.co;
+    if (S.ui.gate) return 'gate:' + S.ui.gate;
+    return 'portals';
+  },
+  cur: () => history.state && history.state.dcp ? history.state.k : null,
+  put(k, rep) { try { history[rep ? 'replaceState' : 'pushState']({ dcp: 1, k }, ''); } catch (e) { /* history not available (file preview) */ } },
+  mark() {
+    if (NAVH.busy) return; const k = NAVH.key(), c = NAVH.cur(); if (k === c) return;
+    // replace instead of add: the first screen, the sign-in (in and out), and the short "opening the portal" step of a gate
+    NAVH.put(k, !c || k === 'signin' || c === 'signin' || (c.startsWith('gate:') && /^(dc|rp):/.test(k)));
+  },
+  async pop(e) {
+    const st = e.state; if (!st || !st.dcp) return;
+    const t = st.k, cur = NAVH.key(); if (t === cur) return;
+    if (NAVH.busy || document.querySelector('.ov')) return NAVH.put(cur, true);   // a dialog is open or a move is running: stay (no form is lost)
+    if (cur === 'signin') return NAVH.put('signin', true);                       // signed out: Back never re-opens a portal
+    NAVH.busy = true;
+    try {
+      if (S.db && S.user) {
+        const i = t.indexOf(':'), p = i > 0 ? t.slice(0, i) : t, pg = i > 0 ? t.slice(i + 1) : '';
+        if (p === (S.portal === 'rp' ? 'rp' : 'dc')) { if (p === 'rp') { if (pg && pg !== S.ui.rpPage) RP.go(pg); } else go(pg || 'home'); }
+        else if (SCR.inAcc()) await SCR.portals();
+        else NAVH.put(cur, true);
+      } else if (t === 'signin' || /^(dc|rp):/.test(t)) NAVH.put(cur, true);   // a portal is opened from its button, not from the history
+      else await SCR.to(t);
+    } finally { NAVH.busy = false; NAVH.mark(); }
+  }
+};
+addEventListener('popstate', e => { NAVH.pop(e); });
+
+/* ---------- hooks ---------- */
+{ const s0 = showLogin; showLogin = async function () { const r = await s0.apply(this, arguments); NAVH.mark(); return r; }; }
+{ const r0 = render; render = function () { const r = r0.apply(this, arguments); NAVH.mark(); return r; }; }
+if (typeof RP !== 'undefined') { const r0 = RP.render; RP.render = (...a) => { const r = r0(...a); NAVH.mark(); return r; }; }
+{ const e0 = ptEnter; ptEnter = async function (db, user, act, portal) { if (user && user.pu && db) SCR.keepGo(user.pu, portal === 'rp' ? 'rp' : 'dc', db.id); return e0.apply(this, arguments); }; }
+/* sign-out (portal or portals screen): every screen state cleared, a short confirmation on the sign-in */
+{ const so = signOut; signOut = async function () { const n = (SCR.acc() && PU.me().name) || (S.user && S.user.name) || ''; SCR.clear(); const r = await so.apply(this, arguments); if (n) toast(LBL('Signed out – ' + n, 'تم تسجيل الخروج – ' + n), 'ok'); return r; }; }
+/* the project filter's "Front screen" = the same move as the Portals button */
+if (typeof PJ !== 'undefined') PJ.front = () => SCR.portals();
 
 /* ---------- Undo / Redo on every page of the Data Collection portal (12-Dec-2026) ----------
    One mechanism for all pages, no page code changed: every change of the database already ends in touch(action, detail);

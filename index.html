@@ -3749,6 +3749,65 @@ html.cmd #view{padding-top:6px}
 @media (max-width:1250px){.d198 .bento{grid-template-columns:repeat(2,minmax(0,1fr))}.d198 .b-site,.d198 .bento.ns .b-fin{grid-row:auto}}
 @media (max-width:640px){.d198 .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto}.d198 .b-hero,.d198 .b-site,.d198 .b-fin,.d198 .b-sub,.d198 .b-al{grid-column:1/-1;grid-row:auto}.d198 .dbrs{grid-template-columns:1fr}.d198 .hst{gap:6px 18px}.d198 .hst b{font-size:24px}.d198 .bento>.dbk .v{font-size:19px}.d198 .bento>.dbk{padding:10px 12px}.d198 .dbh h2{font-size:18px}}
 
+/* ---- decision 198 stage 3: progress page – activity details beside the table ---- */
+.pgsp{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.pgsp.on{grid-template-columns:minmax(0,1fr) 340px}
+.pgdet{display:none}.pgdet>*{flex:0 0 auto}
+.pgsp.on .pgdet{display:flex;flex-direction:column;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 16px;overflow:auto;position:sticky;top:0;box-shadow:0 6px 22px rgba(16,24,40,.08);color:var(--ink);animation:pdIn .22s ease-out}
+@keyframes pdIn{from{opacity:0;transform:translateX(calc(var(--pdx,1) * 14px))}to{opacity:1;transform:none}}
+html[dir=rtl] .pgdet{--pdx:-1}
+.pgdet header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pgdet .pd-id{font:600 12px Inter,sans-serif;color:var(--ink3)}
+.pgdet .pd-late{font-size:11px;font-weight:700;color:var(--bad);background:var(--bad-l);border-radius:20px;padding:2px 9px}
+.pgdet .pd-x{margin-inline-start:auto;border:0;background:transparent;color:var(--ink3);font-size:15px;cursor:pointer;width:28px;height:28px;border-radius:8px}.pgdet .pd-x:hover{background:var(--line2)}
+.pgdet h3{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink)}.pgdet h3 .ms{font-style:normal;color:var(--gac,var(--pri));margin-inline-end:5px}
+.pgdet .pd-c{font-size:12px;color:var(--ink3);margin-top:-6px}
+.pgdet .pd-p{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;color:var(--ink3);margin-top:4px}.pgdet .pd-p b{font:800 24px Inter,sans-serif;color:var(--gac,var(--pri))}
+.pgdet .pd-bar{position:relative;height:9px;border-radius:6px;background:var(--line2)}.pgdet .pd-bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:6px;background:var(--gac,var(--pri))}
+.pgdet .pd-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-inline-start:-1px;background:var(--ink2);border-radius:1px}
+.pgdet .pd-g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pgdet .pd-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pgdet .pd-b{background:var(--bg);border-radius:10px;padding:7px 9px;min-width:0}.pgdet .pd-b span{display:block;font-size:10.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pgdet .pd-b b{font-size:13px;color:var(--ink)}
+.pgdet .pd-b.bad b{color:var(--bad)}.pgdet .pd-b.warn{box-shadow:inset 0 0 0 1px var(--warn)}
+.pgdet .pd-s{font-size:12px;font-weight:700;color:var(--ink2);margin-top:2px;border-top:1px solid var(--line2);padding-top:10px}
+.pgdet .pd-t span{font-size:11px;color:var(--ink3)}.pgdet .pd-t p{margin:2px 0 0;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
+.pgdet .pd-i{font-size:12px;border-radius:8px;padding:6px 9px;background:var(--warn-l);color:var(--warn)}.pgdet .pd-i.bad{background:var(--bad-l);color:var(--bad)}
+.pgdet .pd-l{font-size:11.5px;color:var(--ink3)}
+.pgdet .pd-go{align-self:stretch;justify-content:center}
+html.cmd table.t.pgt td.acn,html.cmd table.t.pgt td.p6,html.cmd table.t.pgt td.pl,html.cmd table.t.pgt td.px{cursor:pointer}
+html.cmd table.t.pgt tr.cur>td{background:color-mix(in srgb,var(--gac,var(--pri)) 8%,var(--card))}
+html.cmd table.t.pgt tr.cur>td.acn{box-shadow:inset calc(var(--pdx,1) * 3px) 0 0 var(--gac,var(--pri))}
+html[dir=rtl].cmd table.t.pgt tr.cur>td.acn{box-shadow:inset -3px 0 0 var(--gac,var(--pri))}
+@media (max-width:1250px){.pgsp.on{grid-template-columns:minmax(0,1fr) 300px}.pgdet .pd-g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.pgsp.on{grid-template-columns:minmax(0,1fr)}.pgsp.on .pgdet{position:fixed;inset-inline:0;bottom:0;top:auto;max-height:72vh!important;border-radius:18px 18px 0 0;z-index:70;box-shadow:0 -10px 40px rgba(0,0,0,.25)}}
+@media (max-width:640px){.pgsp.on .pgdet{bottom:58px}}
+@media print{.pgdet{display:none!important}.pgsp.on{grid-template-columns:1fr}}
+
+/* ---- decision 198 stage 4: Reports & 4D – report pages as a list beside the page (wide screens) ---- */
+.rp-h .cm-seg{margin-inline:4px}
+@media (min-width:1101px){
+html.cmd-rp .rpo:not(.pres){display:grid;grid-template-columns:212px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+html.cmd-rp .rpo.rv-ed:not(.pres){grid-template-rows:auto auto minmax(0,1fr) auto}
+html.cmd-rp .rpo:not(.pres)>*{grid-column:1/-1}
+html.cmd-rp .rpo:not(.pres)>.rp-nav2{grid-column:1;flex-direction:column;align-items:stretch;gap:4px;padding:12px 10px;overflow-y:auto;min-height:0;background:var(--card);border-inline-end:1px solid var(--line)}
+html.cmd-rp .rpo:not(.pres)>.rp-stage{grid-column:2}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-ar,html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-g4s{display:none}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tb,html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-g4{flex-direction:column;align-items:stretch;flex:0 0 auto;padding:0;gap:2px;overflow:visible}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-g4{border-top:1px solid var(--line2);margin-top:6px;padding-top:6px}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2,html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2.g4{transform:none;flex:0 0 auto;width:auto;min-height:36px;background:transparent;box-shadow:none;border-radius:10px}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2>span{transform:none;flex-direction:row;justify-content:flex-start;gap:9px;padding:7px 10px;color:var(--ink2);text-align:start;white-space:normal;height:auto}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2 i{flex:0 0 22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--bg);color:var(--ink3);font-size:10px;font-family:Inter,sans-serif}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2 em{font-style:normal;font-size:12.5px;font-weight:500;-webkit-line-clamp:2}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2 svg{color:var(--ink3)}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2:hover{background:var(--bg)}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2.on{background:color-mix(in srgb,var(--gac,var(--pri)) 11%,var(--card));box-shadow:inset calc(var(--rdx,1) * 3px) 0 0 var(--gac,var(--pri))}
+html.cmd-rp[dir=rtl] .rpo:not(.pres) .rp-nav2 .rp-tab2.on{--rdx:-1}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2.on>span,html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2.on svg{color:var(--gac,var(--pri))}html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2.on em{font-weight:700}
+html.cmd-rp .rpo:not(.pres) .rp-nav2 .rp-tab2.on i{background:var(--gac,var(--pri));color:#fff}
+html.cmd-rp .rpo:not(.pres) .rp-nav2>*:not(.rp-tb):not(.rp-g4):not(.rp-ar){align-self:stretch}
+}
+@media (max-width:640px){.rp-h .cm-seg span{display:none}}
+.thm-pop{max-height:calc(100vh / var(--gz,1) - 16px);overflow-y:auto}
+
 </style>
 </head>
 <body>
@@ -6723,9 +6782,10 @@ PAGES.home = v => {
     const bar = (lbl, val, cls, t) => `<div class="dbr"${tip(lbl, t)}><span>${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.min(100, val * 100)}%"></i></div><b>${pct(val)}</b></div>`;
     const n = sm.n || 1, sp = (x, c) => `<i class="${c}" style="width:${x / n * 100}%"></i>`;
     const hs = `<div class="hst"${tip(L('Actual progress', 'نسبة الإنجاز الفعلية'), L('Σ weight × % sent to P6 (higher of P6 % and contractor %), weighted by the P6 budgeted cost.', 'مجموع (الوزن × النسبة المرسلة إلى P6، الأعلى بين نسبة P6 والمقاول)، مرجّحة بتكلفة P6.'), [L('Cut-off', 'تاريخ القطع'), D.fmt(sm.cdate)])}><div><b class="ac">${pct(sm.ctr)}</b><span>${L('Actual', 'الفعلي')}</span></div><div><b class="pl">${pct(sm.planned)}</b><span>${T('planned')}</span></div><div><b class="${sm.ctr >= sm.planned ? 'ok' : 'bad'}">${pp(sm.ctr - sm.planned)}</b><span>${L('vs plan', 'عن الخطة')}</span></div>${spi === null ? '' : `<div><b class="${sev(spi)}">${spi.toFixed(2)}</b><span>SPI</span></div>`}</div>`;
-    pg = `${hs}<div class="dbtr"${tip(L('Progress trend', 'منحنى الإنجاز'), L('Cumulative planned and earned % of every P6 update (report sources), and the current cut-off.', 'النسبة التراكمية المخططة والمكتسبة لكل تحديث P6 (مصادر التقرير)، وتاريخ القطع الحالي.'))}><div class="tt"><span>${L('Progress trend', 'منحنى الإنجاز')}</span><em><i class="pl"></i>${T('planned')}</em><em><i class="ac"></i>${L('Actual', 'الفعلي')}</em></div><div class="dbch" data-trend></div></div>
-    <div class="dbrs">${bar(T('planned'), sm.planned, 'pl', L('At the cut-off date, on the baseline dates.', 'في تاريخ القطع على تواريخ البرنامج الأساسي.'))}${bar(T('contractor_act'), sm.ctr, '', L('% sent to P6 (higher of P6 % and contractor %).', 'النسبة المرسلة إلى P6 (الأعلى بين نسبة P6 والمقاول).'))}${bar(T('consultant_rev'), sm.cons, 'co', L('Consultant review; P6 % where not reviewed.', 'مراجعة الاستشاري؛ ونسبة P6 لغير المراجَع.'))}${sm.own > 0 ? bar(T('owner_rev'), sm.own, 'ow', L('Owner entries only; an activity without one counts 0.', 'مدخلات المالك فقط؛ النشاط بدون إدخال يُحتسب صفراً.')) : ''}</div>
-    <div class="dbst"${tip(T('activities'), L('Status after the team entries (as sent to P6).', 'الحالة بعد إدخالات الفريق (كما تُرسل إلى P6).'))}><div class="sb">${sp(sm.comp, 'c')}${sp(sm.inprog, 'i')}${sp(sm.ns, 'n')}</div><div class="lg"><span><i class="c"></i>${T('completed')} <b>${fmtN(sm.comp)}</b></span><span><i class="i"></i>${T('in_progress')} <b>${fmtN(sm.inprog)}</b></span><span><i class="n"></i>${T('not_started')} <b>${fmtN(sm.ns)}</b></span><span class="beh">${T('behind')} <b>${fmtN(sm.behind)}</b></span></div></div>`;
+    const tr_ = `<div class="dbtr"${tip(L('Progress trend', 'منحنى الإنجاز'), L('Cumulative planned and earned % of every P6 update (report sources), and the current cut-off.', 'النسبة التراكمية المخططة والمكتسبة لكل تحديث P6 (مصادر التقرير)، وتاريخ القطع الحالي.'))}><div class="tt"><span>${L('Progress trend', 'منحنى الإنجاز')}</span><em><i class="pl"></i>${T('planned')}</em><em><i class="ac"></i>${L('Actual', 'الفعلي')}</em></div><div class="dbch" data-trend></div></div>`;
+    const br_ = `<div class="dbrs">${bar(T('planned'), sm.planned, 'pl', L('At the cut-off date, on the baseline dates.', 'في تاريخ القطع على تواريخ البرنامج الأساسي.'))}${bar(T('contractor_act'), sm.ctr, '', L('% sent to P6 (higher of P6 % and contractor %).', 'النسبة المرسلة إلى P6 (الأعلى بين نسبة P6 والمقاول).'))}${bar(T('consultant_rev'), sm.cons, 'co', L('Consultant review; P6 % where not reviewed.', 'مراجعة الاستشاري؛ ونسبة P6 لغير المراجَع.'))}${sm.own > 0 ? bar(T('owner_rev'), sm.own, 'ow', L('Owner entries only; an activity without one counts 0.', 'مدخلات المالك فقط؛ النشاط بدون إدخال يُحتسب صفراً.')) : ''}</div>`;
+    const st_ = `<div class="dbst"${tip(T('activities'), L('Status after the team entries (as sent to P6).', 'الحالة بعد إدخالات الفريق (كما تُرسل إلى P6).'))}><div class="sb">${sp(sm.comp, 'c')}${sp(sm.inprog, 'i')}${sp(sm.ns, 'n')}</div><div class="lg"><span><i class="c"></i>${T('completed')} <b>${fmtN(sm.comp)}</b></span><span><i class="i"></i>${T('in_progress')} <b>${fmtN(sm.inprog)}</b></span><span><i class="n"></i>${T('not_started')} <b>${fmtN(sm.ns)}</b></span><span class="beh">${T('behind')} <b>${fmtN(sm.behind)}</b></span></div></div>`;
+    pg = LAYA() ? hs + tr_ + br_ + st_ : br_ + tr_ + st_;   // classic layout (decision 198 option): the bars first, as before
   }
 
   /* ---- owner finance: earned → invoiced → received on one scale ---- */
@@ -6769,7 +6829,22 @@ PAGES.home = v => {
 
   const hero = vP && card('chart', L('Progress & earned value', 'الإنجاز والقيمة المكتسبة'), 'progress', pg, 'c-pg b-hero', sm ? `<span class="chip">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span>` : '');
   const sbC = vS ? card('building', L('Subcontractors', 'مقاولو الباطن'), 'subinv', subC, 'c-sb b-sub') : '';
-  v.innerHTML = `<div class="dbx d178 d198">
+  if (!LAYA()) v.innerHTML = `<div class="dbx d178">
+    <div class="dbh"><div><b>${h(p.name || '')}</b><span><bdi>${h(reportCode())}</bdi> · ${T('report_date')} ${D.fmt(rd)}${pc ? ` · ${T('cutoff')} ${D.fmt(pc.date)}${cut ? '' : ` (${L('closed', 'مغلق')})`}` : ''}</span></div><button class="btn sm" data-pr>${ic('print')}${T('print')}</button></div>
+    ${stat}
+    <div class="dbks" style="grid-template-columns:repeat(${Math.max(1, kp.length)},minmax(0,1fr))">${kp.join('')}</div>
+    <div class="dbg">
+      ${card('chart', L('Progress & earned value', 'الإنجاز والقيمة المكتسبة'), 'progress', pg, 'c-pg', sm ? `<span class="chip">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span>` : '')}
+      <div class="dbcol c2">
+        ${card('cash', L('Owner finance', 'الموقف المالي – المالك'), 'invoices', finC, 'c-fn')}
+        ${vS ? card('building', L('Subcontractors', 'مقاولو الباطن'), 'subinv', subC, 'c-sb') : ''}
+      </div>
+      <div class="dbcol c3">
+        ${card('cube', L('Site status', 'حالة الموقع'), '', `<div class="dbls">${site}</div>`, 'c-st')}
+        ${card('warn', L('Data-entry check', 'اختبار المدخلات'), '', alC, 'c-al', `<span class="chip ${nB ? 'bad' : nW ? 'warn' : 'ok'}">${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}</span>`)}
+      </div>
+    </div></div>`;
+  else v.innerHTML = `<div class="dbx d178 d198">
     <div class="dbh"><div><span><b>${h(p.name || '')}</b> · <bdi>${h(reportCode())}</bdi> · ${T('report_date')} ${D.fmt(rd)}${pc ? ` · ${T('cutoff')} ${D.fmt(pc.date)}${cut ? '' : ` (${L('closed', 'مغلق')})`}` : ''}</span></div><button class="btn sm" data-pr>${ic('print')}${T('print')}</button></div>
     ${stat}
     <div class="bento${hero ? '' : ' nh'}${sbC ? '' : ' ns'}">
@@ -6797,7 +6872,7 @@ PAGES.home = v => {
         const area = `M${x(P[0].d).toFixed(1)},${y(0).toFixed(1)} ${P.map(q => `L${x(q.d).toFixed(1)},${y(q.a).toFixed(1)}`).join(' ')} L${x(lastP.d).toFixed(1)},${y(0).toFixed(1)} Z`;
         tb.innerHTML = `<svg width="${W}" height="${Hh}" dir="ltr">${ticks}${mo.map(d => `<text x="${x(d)}" y="${Hh - 3}" text-anchor="middle">${D.MON[+d.slice(5, 7) - 1]}</text>`).join('')}<path d="${area}" class="ar"/><path d="${line('p')}" class="lp"/><path d="${line('a')}" class="la"/><circle cx="${x(lastP.d)}" cy="${y(lastP.a)}" r="3.4" class="pa"/><text x="${x(lastP.d) + 5}" y="${y(lastP.p) + (lastP.p > lastP.a ? -2 : 9)}" class="vp">${(lastP.p * 100).toFixed(1)}</text><text x="${x(lastP.d) + 5}" y="${y(lastP.a) + (lastP.a >= lastP.p ? -2 : 9)}" class="va">${(lastP.a * 100).toFixed(1)}</text></svg>`; } }
   };
-  const fit = () => { const box = v.querySelector('.dbx'); if (!box) return; const vw = document.getElementById('view'); const cs = getComputedStyle(vw); const avail = vw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2; box.style.minHeight = Math.max(560, avail) + 'px'; draw(); };
+  const fit = () => { const box = v.querySelector('.dbx'); if (!box) return; const vw = document.getElementById('view'); const cs = getComputedStyle(vw); const avail = vw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2; box.style[LAYA() ? 'minHeight' : 'height'] = Math.max(560, avail) + 'px'; draw(); };
   requestAnimationFrame(fit);
   if (!PAGES.home._rs) { PAGES.home._rs = 1; addEventListener('resize', () => { if (S.page === 'home' && S.portal !== 'rp' && document.querySelector('#view .dbx')) { clearTimeout(PAGES.home._t); PAGES.home._t = setTimeout(() => requestAnimationFrame(() => PAGES.home(document.getElementById('view'))), 150); } }); }
   v.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { e.stopPropagation(); go(b.dataset.go); });
@@ -6809,6 +6884,7 @@ PAGES.home = v => {
 function lastClosedBefore(cut) { return live(S.db.cutoffs).filter(c => c.status === 'closed' && c.date < cut.date).sort((a, b) => b.date.localeCompare(a.date))[0]; }
 
 /* ---------- PROGRESS (rebuilt 17-Nov-2026: compact cards, one filter panel, a table that fits the page width, bookmarks) ---------- */
+const LAYA = () => typeof CMD === 'undefined' || !CMD.classic();   // decision 198: design A, unless the user keeps the classic layout
 const PG_ST = { 'Completed': 'cp', 'In Progress': 'ip', 'Not Started': 'ns' };
 const pgSt = s => s === 'Completed' ? LBL('Completed', 'مكتمل') : s === 'In Progress' ? LBL('In progress', 'جارٍ') : s === 'Not Started' ? LBL('Not started', 'لم يبدأ') : E(s);
 const pgPct = x => isNum(x) ? `${fmtN(N(x), N(x) % 1 ? 1 : 0)}%` : '';
@@ -6856,7 +6932,7 @@ PAGES.progress = v => {
       <div class="r1"><input class="in search" placeholder="${h(LBL('Search activity name or ID', 'بحث باسم النشاط أو الكود'))}" value="${h(st.q)}" data-q${TIP.a(LBL('Search', 'بحث'), LBL('Activity name or ID (the baseline name is searched too).', 'اسم النشاط أو الكود (ويشمل اسم البرنامج الأساسي).'))}>${codeKeys.map(k => `<span class="fslot" data-cs="${h(k)}"></span>`).join('')}</div>
       <div class="r2">${FG.map(([g, gl, items]) => `<div class="fseg ${g}" ${g === 'fs-sh' ? 'data-fc' : g === 'fs-is' ? 'data-fi' : 'data-uf'}><span class="fl"${g === 'fs-up' ? TIP.a(LBL('Updated in this cut-off by', 'تم تحديثه في هذا القطع من'), LBL('Activities with an entry of that party in the open cut-off.', 'أنشطة بها إدخال من هذه الجهة في تاريخ القطع المفتوح.'), MTIP) : TIP.a(gl, MTIP)}>${gl}</span>${items.map(it => it === '|' ? '<span class="fsp"></span>' : `<button type="button" class="fo ${it[0] === 'all' ? (st.focus.length ? '' : 'on') : st.focus.includes(it[0]) ? 'on' : ''} ${['behind', 'due'].includes(it[0]) || GRP[it[0]] === 'iss' ? 'at' : ''}" data-fo="${it[0]}"${TIP.a(...FTIP[it[0]], MTIP)}>${it[1]} <b data-n="${it[0]}">0</b></button>${it[0] === 'due' ? `<label class="lad" dir="ltr"${TIP.a(LBL('Look-ahead window', 'نافذة الأيام القادمة'), LBL('Days from the cut-off date used by "Due within".', 'عدد الأيام من تاريخ القطع لفلتر «مطلوب خلال».'))}><input class="in" type="number" min="0" value="${st.la}" data-la><i>${LBL('days', 'يوم')}</i></label>` : ''}`).join('')}</div>`).join('')}<button class="btn sm" data-clr>${ic('x')}${T('clear_filters')}</button></div>
     </div>
-    <div data-g></div><div data-bulk></div>`;
+    <div class="pgsp${st.det && LAYA() ? ' on' : ''}"><div data-g></div><aside class="pgdet" data-det></aside></div><div data-bulk></div>`;
 
   /* ---- cards: compact, each with a bookmark that says how its figure is calculated ---- */
   // 16-Dec-2026 (decision 187): earned value beside the actual – BAC × contractor actual % (same figure as the dashboard and Owner invoices); full value on hover
@@ -6992,6 +7068,34 @@ PAGES.progress = v => {
     }
     return null;
   };
+  // 16-Dec-2026 (decision 198, design A): click an activity (name, P6, plan or To P6 cell) → its details in a panel beside the table
+  const detHtml = id => { const r = rowOf(id), a = r.a, u = r.u || {}, e = r.e, b = PROG.blDates(a), d = x => x ? D.fmt(x) : '—', ms = PROG.isMs(a);
+    const codes = codeKeys.map(k => a.codes[k] ? CODE.val(k, a.codes[k]) : '').filter(Boolean).join(' · ');
+    const pv = x => isNum(x) ? pgPct(x) : '—';
+    const box = (k, val, cls) => `<div class="pd-b ${cls || ''}"><span>${k}</span><b>${val}</b></div>`;
+    const txt = (k, t) => t ? `<div class="pd-t"><span>${k}</span><p>${h(t)}</p></div>` : '';
+    const lt = Object.values(u._t || {}).filter(Boolean).sort().pop();
+    return `<header><span class="pd-id">${h(a.id)}</span><span class="ps ${PG_ST[e.status] || ''}">${pgSt(e.status)}</span>${r.behind ? `<span class="pd-late">${LBL('Behind', 'متأخر')} <bdi dir="ltr">${(r.pl - e.pct).toFixed(0)} pp</bdi></span>` : ''}<button type="button" class="pd-x" data-detx aria-label="${h(LBL('Close', 'إغلاق'))}">✕</button></header>
+      <h3>${ms ? '<i class="ms">◆</i>' : ''}${h(a.bl ? a.bl.name : a.name)}</h3>${codes || a.wbs ? `<div class="pd-c">${h(codes || a.wbs)}</div>` : ''}
+      <div class="pd-p"><span>${LBL('Sent to P6', 'المرسل إلى P6')}</span><b>${pgPct(e.pctR) || '0%'}</b></div>
+      <div class="pd-bar"><i style="width:${Math.min(100, N(e.pctR))}%"></i>${r.pl !== null ? `<u style="inset-inline-start:${Math.min(100, r.pl)}%"></u>` : ''}</div>
+      <div class="pd-g4">${box('P6', pgPct(Math.round(a.pct)) || '0%')}${box(T('c_plan'), r.pl === null ? '—' : pgPct(Math.round(r.pl)), r.behind ? 'bad' : '')}${box(LBL('Contractor', 'المقاول'), pv(u.ctr))}${box(LBL('Consultant', 'الاستشاري'), pv(u.cons))}</div>
+      <div class="pd-g2">${box(LBL('Baseline start', 'بدء الأساسي'), d(b ? b.s : a.ps))}${box(LBL('Baseline finish', 'انتهاء الأساسي'), d(b ? b.f : a.pf))}${box(T('c_as'), d(e.as), r.iss.some(i => i.f === 'as') ? 'warn' : '')}${box(T('c_af'), d(e.af), r.iss.some(i => i.f === 'af') ? 'warn' : '')}${box(LBL('Finish in the update', 'الانتهاء في التحديث'), d(a.pf))}${box(LBL('Remaining duration', 'المدة المتبقية'), ms || e.status === 'Completed' ? '—' : `${fmtN(e.rd)} ${LBL('d', 'يوم')}`)}</div>
+      ${u.causedBy || u.reason || u.mitigation ? `<div class="pd-s">${LBL('Delay', 'التأخير')}</div>${u.causedBy ? box(T('c_cb'), E(u.causedBy)) : ''}${txt(T('c_rsn'), u.reason)}${txt(T('c_mit'), u.mitigation)}` : r.behind ? `<div class="pd-i warn">? ${LBL('Behind plan – the delay reason is not entered.', 'متأخر عن الخطة – لم يُسجَّل سبب التأخير.')}</div>` : ''}
+      ${r.iss.length ? `<div class="pd-s">${LBL('To P6', 'إلى P6')}</div>${r.iss.map(i => `<div class="pd-i ${i.sev === 'bad' ? 'bad' : 'warn'}">${i.sev === 'bad' ? '!' : '?'} ${h(T(i.k))}</div>`).join('')}` : ''}
+      ${u._by || lt ? `<div class="pd-l">${LBL('Last entry', 'آخر إدخال')}: ${h((u._by || '').split(' (')[0])}${lt ? ` · <bdi dir="ltr">${TS(lt, 16)}</bdi>` : ''}</div>` : ''}
+      ${canC || canCo || canO ? `<button type="button" class="btn sm pd-go" data-detgo>${ic('edit')}${LBL('Enter the progress of this activity', 'إدخال تقدم هذا النشاط')}</button>` : ''}`; };
+  const showDet = id => {
+    const sp = v.querySelector('.pgsp'), el = v.querySelector('[data-det]'); if (!sp || !el) return;
+    if (id && !sch.byId.get(id)) id = null;
+    st.det = id || null; sp.classList.toggle('on', !!id);
+    v.querySelectorAll('[data-g] tr.cur').forEach(t => t.classList.remove('cur'));
+    if (!id) { el.innerHTML = ''; return; }
+    const tr = v.querySelector(`[data-g] tr[data-a="${CSS.escape(id)}"]`); if (tr) tr.classList.add('cur');
+    el.innerHTML = detHtml(id); const tw = v.querySelector('[data-g] .tw'); if (tw) el.style.maxHeight = tw.style.maxHeight;
+    el.querySelector('[data-detx]').onclick = () => showDet(null);
+    const gb = el.querySelector('[data-detgo]'); if (gb) gb.onclick = () => { const t = v.querySelector(`[data-g] tr[data-a="${CSS.escape(id)}"]`); if (!t) return; t.scrollIntoView({ block: 'center' }); const i = t.querySelector('[data-u]:not(:disabled)'); if (i) i.focus(); if (matchMedia('(max-width:640px)').matches) showDet(null); };
+  };
   const CH = 150;   // rows drawn at once; the rest follow in the background and while scrolling (decision 187: one list, no pages)
   const fit = after => requestAnimationFrame(() => { const tw = v.querySelector('[data-g] .tw'); if (!tw) return; const vw = document.getElementById('view'); const vb = vw ? vw.getBoundingClientRect().bottom : innerHeight; const below = (v.querySelector('[data-g] .pg') || {}).offsetHeight || 0; tw.style.maxHeight = Math.max(300, vb - tw.getBoundingClientRect().top - below - 34 + (vw ? vw.scrollTop : 0)) + 'px'; if (after) after(tw); });
   const rowTr = r => `<tr data-a="${h(r.a.id)}" class="${r.behind ? 'beh' : ''} ${st.sel.has(r.a.id) ? 'sel' : ''}">${rowHtml(r)}</tr>`;
@@ -7011,7 +7115,7 @@ PAGES.progress = v => {
     const bg = () => setTimeout(() => { if (tok === st.tok && tw.isConnected && more(300)) bg(); }, 60);   // the rest of the list, in the background
     tw.addEventListener('scroll', () => { if (tw.scrollTop + tw.clientHeight > tw.scrollHeight - 900) more(); }, { passive: true });
     g.querySelector('[data-all]').onchange = e => { rows.forEach(r => e.target.checked ? st.sel.add(r.a.id) : st.sel.delete(r.a.id)); draw(); };
-    drawBulk(); fit(t => { if (keep) { t.scrollTop = keep.sy; t.scrollLeft = keep.sx; } if (st.nr < rows.length) bg(); });
+    drawBulk(); fit(t => { if (keep) { t.scrollTop = keep.sy; t.scrollLeft = keep.sx; } if (st.nr < rows.length) bg(); if (st.det) showDet(LAYA() ? st.det : null); });
   };
   const refreshRow = tr => {
     const r = rowOf(tr.dataset.a), a = r.a, u = r.u;
@@ -7042,6 +7146,7 @@ PAGES.progress = v => {
   g.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-u]')) e.target._dirty = 1; });   // typed and not saved yet: kept if the page is drawn again
   g.addEventListener('wheel', () => { const a = document.activeElement; if (a && a.type === 'number' && g.contains(a)) a.blur(); }, { passive: true });   // the mouse wheel never changes a % while scrolling
   g.addEventListener('click', e => { const t = e.target;
+    const dc = LAYA() && t.closest && t.closest('td.acn,td.p6,td.pl,td.px'); if (dc) { const tr0 = dc.closest('tr[data-a]'); if (tr0) { showDet(tr0.dataset.a); return; } }
     const ub = t.closest && t.closest('[data-unl]'); if (ub && mgr) { const tr = ub.closest('tr[data-a]'), f = ub.dataset.unl; st.unl.add(tr.dataset.a + '|' + f); const r = rowOf(tr.dataset.a), op = openFor(r.a, r.u, r.e), nd = needFor(r.a, r.u, r.e);
       const td = ub.closest('td'); td.innerHTML = cell(r, f, 'dt', 'date', op[f], nd[f]); const i = td.querySelector('input'); if (i && !i.disabled) i.focus(); } });
   g.addEventListener('change', e => {
@@ -7060,7 +7165,7 @@ PAGES.progress = v => {
     const wasCf = PROG.locked(PROG.um(cid, tr.dataset.a), f);
     setUpd(cid, tr.dataset.a, f, val); if (wasCf) { st.unl.delete(tr.dataset.a + '|' + f); audit('edit carried date', `${tr.dataset.a} · ${f} → ${val || '—'}`); }
     if (wasCf) { const td = t.closest('td'), r0 = rowOf(tr.dataset.a); td.innerHTML = cell(r0, f, 'dt', 'date', openFor(r0.a, r0.u, r0.e)[f], needFor(r0.a, r0.u, r0.e)[f]); }
-    const r = refreshRow(tr); all = PROG.rows(cid); kpis(PROG.summary(cid)); drawFilters();
+    const r = refreshRow(tr); all = PROG.rows(cid); kpis(PROG.summary(cid)); drawFilters(); if (st.det === tr.dataset.a) showDet(st.det);
     if (f === 'ctr') { const u = r.u || {}; if (u.af && r.e.pct < 100) toast(T('e_af_100'), 'bad'); else if (u.as && r.e.pct <= 0) toast(T('e_as_0'), 'bad'); }   // lowering the % left a date that is no longer allowed
   });
   const pick = (p, add) => { const k = p.dataset.fo, s = fsel(); st.focus = k === 'all' ? [] : add ? (s.includes(k) ? s.filter(x => x !== k) : [...s, k]) : [k]; draw(true); };
@@ -23544,8 +23649,9 @@ const THM = {
     const el = document.createElement('div'); el.className = 'thm-pop'; el.id = 'thmPop'; el.dir = ar ? 'rtl' : 'ltr';
     const bc = THM.brand();
     el.innerHTML = `<h4>${L2('Appearance', 'المظهر')}</h4><div class="small" style="opacity:.7">${L2('Your choice, on this device', 'اختيارك أنت، على هذا الجهاز')}</div>
+      <div class="thm-s">${L2('Layout', 'التصميم')}</div><div class="thm-g f2">${[['a', 'Command center', 'مركز القيادة', 'new', 'الجديد'], ['classic', 'Classic', 'الكلاسيكي', 'previous layout', 'الشكل السابق']].map(x => `<button class="thm-o ${(p.lay === 'classic') === (x[0] === 'classic') ? 'on' : ''}" data-lay="${x[0]}"><b style="font-size:13px">${L2(x[1], x[2])}</b>${L2(x[3], x[4])}</button>`).join('')}</div>
       <div class="thm-s">${L2('Theme', 'الثيم')}</div><div class="thm-g">${THM.MODES.map(x => `<button class="thm-o ${p.mode === x[0] ? 'on' : ''}" data-k="mode" data-v="${x[0]}"><i class="thm-sw" style="background:${THM.SW[x[0]]}"></i>${L2(x[1], x[2])}</button>`).join('')}</div>
-      <div class="thm-s">${L2('Font', 'الخط')}</div><div class="thm-g f2">${THM.FONTS.map(x => `<button class="thm-o ${p.font === x[0] ? 'on' : ''}" data-k="font" data-v="${x[0]}" style="font-family:${x[2]},sans-serif"><b style="font-size:15px">أبجد Abc</b>${x[1]}</button>`).join('')}</div>
+      <div class="thm-s">${L2('Font', 'الخط')}</div><div class="thm-g f2">${THM.FONTS.map(x => `<button class="thm-o ${p.font === x[0] ? 'on' : ''}" data-k="font" data-v="${x[0]}" style="font-family:${x[2].replace(/"/g, '\'')},sans-serif"><b style="font-size:15px">أبجد Abc</b>${x[1]}</button>`).join('')}</div>
       <div class="thm-s">${L2('Text size', 'حجم الخط')}</div><div class="thm-g f4">${THM.SIZES.map((x, i) => `<button class="thm-o ${p.size === x[0] ? 'on' : ''}" data-k="size" data-v="${x[0]}"><b style="font-size:${12 + i * 2}px">${ar ? 'أ' : 'A'}</b>${x[1]}</button>`).join('')}</div>
       <label class="thm-row"><input type="checkbox" data-glass ${p.glass ? 'checked' : ''}>${L2('Glass effect (translucent surfaces – needs a fast device)', 'تأثير الزجاج (أسطح شفافة – يحتاج جهازًا سريعًا)')}</label>
       <div class="thm-br">${bc ? `<i style="background:${bc}"></i>${L2('Company colour – read from the company logo', 'لون الشركة – مقروء من شعار الشركة')}` : L2('No company logo yet – the platform colours are used', 'لا يوجد شعار للشركة بعد – تُستخدم ألوان المنصة')}</div>
@@ -23556,6 +23662,7 @@ const THM = {
     const top = r.top > innerHeight / 2 ? r.top - hh - 6 : Math.min(innerHeight - hh - 10, r.bottom + 6), left = ar ? r.left : r.right - w;
     el.style.top = Math.max(8, top) / z + 'px'; el.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) / z + 'px';
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { THM.set(b.dataset.k, b.dataset.v); el.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('on', x === b)); });
+    el.querySelectorAll('[data-lay]').forEach(b => b.onclick = () => { if ((THM.get().lay === 'classic') === (b.dataset.lay === 'classic')) return; THM.set('lay', b.dataset.lay); THM.close(); if (!S.db) return; if (S.portal === 'rp') RP.render(); else if (typeof render === 'function') render(true); });
     el.querySelector('[data-glass]').onchange = e => THM.set('glass', e.target.checked);
     setTimeout(() => { THM._out = e => { if (!el.contains(e.target) && !e.target.closest('[data-thm]')) THM.close(); }; document.addEventListener('mousedown', THM._out, true); }, 0);
   },
@@ -23640,7 +23747,8 @@ THM.apply();
    The old side-bar blocks (project, Portals button, user + buttons) stay in the page but hidden; the top bar reuses their buttons, so every
    existing hook (pwa reload, PIN, sign-out chain, project switch) keeps working. Phones: theme.css drawer + bottom bar. */
 const CMD = {
-  on: () => !!(S.db && S.user) && S.portal !== 'rp',
+  classic: () => typeof THM !== 'undefined' && THM.get().lay === 'classic',   // the user kept the previous layout (Appearance › Layout)
+  on: () => !!(S.db && S.user) && S.portal !== 'rp' && !CMD.classic(),
   wide: () => THM.get().rail === false,
   ini: n => (typeof ENT !== 'undefined' && ENT.ini) ? ENT.ini(n) : String(n || 'P').slice(0, 2),
   acc: () => typeof PU !== 'undefined' && S.user && S.user.pu ? PU.get(S.user.pu) : null,
@@ -23650,6 +23758,13 @@ const CMD = {
     const u = PU.user(S.db, g, me); if (!u) return toast(LBL('Your account has no access to this portal of the project.', 'ليس لحسابك وصول لهذه البوابة في هذا المشروع.'), 'bad');
     document.querySelectorAll('[data-cmpt]').forEach(b => b.disabled = true);
     await PJ.leave(); if (g === 'rp') S.ui.rpPage = null; await ptEnter(S.db, u, 'sign in', g, true);
+  },
+  // decision 198 stage 4: the same portal switch in the Reports & 4D top bar (accounts with Data Collection too)
+  rpSeg() {
+    const h0 = document.querySelector('.rpo:not(.pres) .rp-h'); if (!h0 || CMD.classic() || h0.querySelector('.cm-seg')) return; const me = CMD.acc(); if (!me || !PU.user(S.db, 'dc', me)) return;
+    const d = document.createElement('div'); d.className = 'cm-seg'; d.setAttribute('role', 'tablist');
+    d.innerHTML = `<button role="tab" data-cmpt="dc">${ic('grid')}<span>${LBL('Data Collection', 'جمع البيانات')}</span></button><button class="on" role="tab" aria-selected="true">${ic('chart')}<span>${LBL('Reports & 4D', 'التقارير و4D')}</span></button>`;
+    d.querySelector('[data-cmpt]').onclick = () => CMD.portal('dc'); const m = h0.querySelector('.rh-meta'); h0.insertBefore(d, m ? m.nextSibling : null);
   },
   bar() {
     const p = S.db.project, id = IDENT(S.db), ar = S.lang === 'ar', nm = (ar && id.nameAr) || id.name || p.contractor || '', rp = CMD.rpUser(), acc = !!CMD.acc();
@@ -23691,7 +23806,7 @@ const CMD = {
       b.onclick = () => { THM.set('rail', CMD.wide()); render(true); }; side.insertBefore(b, side.querySelector('nav')); }
   },
   apply() {
-    const de = document.documentElement, on = CMD.on(); de.classList.toggle('cmd', on); de.classList.toggle('cmd-wide', on && CMD.wide());
+    const de = document.documentElement, on = CMD.on(); if (S.portal !== 'rp') de.classList.remove('cmd-rp'); de.classList.toggle('cmd', on); de.classList.toggle('cmd-wide', on && CMD.wide());
     if (!on) return; const app = document.getElementById('app'); if (!app || !document.getElementById('side')) return;
     const old = document.getElementById('ctb'); if (old) old.remove();
     app.insertAdjacentHTML('afterbegin', CMD.bar()); CMD.wire(document.getElementById('ctb')); CMD.rail();
@@ -23699,8 +23814,8 @@ const CMD = {
 };
 Object.assign(IC, { search: IC.search || '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', menu: IC.menu || '<path d="M4 7h16M4 12h16M4 17h16"/>', bell: IC.bell || '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>' });
 { const r0 = renderShell; renderShell = function () { r0.apply(this, arguments); CMD.apply(); }; }
-if (typeof RP !== 'undefined') { const rr = RP.render; RP.render = function () { document.documentElement.classList.remove('cmd', 'cmd-wide'); return rr.apply(this, arguments); }; }
-{ const sl = showLogin; showLogin = function () { document.documentElement.classList.remove('cmd', 'cmd-wide'); CMD.close(); return sl.apply(this, arguments); }; }
+if (typeof RP !== 'undefined') { const rr = RP.render; RP.render = function () { const de = document.documentElement; de.classList.remove('cmd', 'cmd-wide'); const r = rr.apply(this, arguments); de.classList.toggle('cmd-rp', !CMD.classic() && S.portal === 'rp'); CMD.rpSeg(); return r; }; }
+{ const sl = showLogin; showLogin = function () { document.documentElement.classList.remove('cmd', 'cmd-wide', 'cmd-rp'); CMD.close(); return sl.apply(this, arguments); }; }
 
 </script>
 </body>

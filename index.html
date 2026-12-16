@@ -3416,6 +3416,53 @@ label.f.req>:first-child::after,.f.req>span:first-child::after{content:" *";colo
 .sg-b.ok{background:#e6f6ec;color:#17804a}.sg-b.wt{background:#fff3df;color:#b26b00}
 .sg-vw .sg-if{width:100%;height:72vh;border:0;border-radius:8px;background:#f4f5f7}.sg-vw .sg-im{text-align:center}.sg-vw .sg-im img{max-width:100%;max-height:72vh}
 .sg-bk .sg-bt select{max-width:280px}.sg-bk tr.sg-no td{background:#fff7ec}
+/* ===== decisions 188–193 (16-Dec-2026): partial payments, page settings, side menu groups + pins, top-bar drop-down panel, purchase orders, site store ===== */
+.ivpt{font-weight:700;color:#B26A00;white-space:nowrap}
+.ivpl{display:grid;gap:3px;margin:6px 0;padding:6px 8px;background:#F6F8FB;border-radius:8px;font-size:12px}
+.ivpl>div,.ivpr{display:grid;grid-template-columns:22px 92px 1fr auto auto;gap:8px;align-items:center}
+.ivpl span,.ivpr>span{color:var(--muted);font-size:11px}.ivpl em,.ivpr em{font-style:normal;font-weight:700;text-align:end}.ivpl i,.ivpr i{font-style:normal;color:var(--muted);font-size:11px}
+.ivpk{margin-top:6px}.ivpb{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.ivpb h4{margin:0 0 6px;font-size:12.5px}
+.ivpr{font-size:12px;padding:3px 0;border-bottom:1px solid #EEF2F7}.ivpr.tot{border-bottom:0;font-weight:700}
+.pset-b{border-color:#C9D6E8}.pset .notice{margin-bottom:10px}
+.pset-s{margin-bottom:14px}.pset-s h4{margin:0 0 8px;font-size:13px;color:var(--navy)}
+.pset-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.pset-in{display:flex;align-items:center;gap:6px}.pset-in .in{flex:1}.pset-in em{font-style:normal;color:var(--muted);font-weight:700}
+.pset-ls{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:10px}
+.pset-lh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.pset-lh .btn{margin-inline-start:auto}
+.pset-t td{padding:3px 4px}.pset-t .in{min-width:70px;padding:5px 7px;font-size:12.5px}
+.pset-ap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px}.pset-ap .btn{margin-inline-start:auto}
+.pset-f{margin-top:6px}
+#side .grp.gx{display:flex;align-items:center;gap:6px;width:calc(100% - 20px);background:none;border:0;cursor:pointer;font:inherit;font-size:10.5px;color:#6F87A8;padding:0;text-align:start}
+#side .grp.gx:hover{color:#C9D6E8}#side .grp .gch{width:13px;height:13px;margin-inline-start:auto;transition:transform .15s}
+#side .grp.gx.cl .gch{transform:rotate(-90deg)}html[dir=rtl] #side .grp.gx.cl .gch{transform:rotate(90deg)}
+#side .gi.cl{display:none}
+#side .grp.gpin{display:flex;align-items:center;gap:6px;color:#E8C35A}#side .grp.gpin svg{width:12px;height:12px}
+#side .nv{position:relative}#side .nv .nvp{margin-inline-start:auto;background:none;border:0;padding:2px;color:#8FA6C4;cursor:pointer;opacity:0;display:flex}
+#side .nv .nvp svg{width:13px;height:13px;flex:0 0 13px}#side .nv:hover .nvp,#side .nv .nvp.on{opacity:1}#side .nv .nvp.on{color:#E8C35A}
+#side .nv .cnt+.nvp,#side .nv .lock+.nvp{margin-inline-start:4px}
+.hdd{padding:5px 8px}.hdd svg{width:16px;height:16px;margin:0}.hdd.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+#main{position:relative}
+.ddp{position:absolute;inset-inline:12px;top:64px;bottom:12px;z-index:40;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(16,42,80,.25);display:flex;flex-direction:column;animation:ddIn .16s ease-out}
+@keyframes ddIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.ddh{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}.ddh svg{width:17px;height:17px;color:var(--navy)}
+#ddv{flex:1;overflow:auto;padding:12px 16px}
+.prc-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.pf-s{display:flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:22px;background:#fff;font-size:12px}
+.pf-s i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px}.pf-s span{color:var(--muted);font-size:11px}
+.pf-a{color:#9AAAC0;font-weight:700}html[dir=ltr] .pf-a{transform:scaleX(-1)}
+.prc-k{margin-bottom:12px}.prc-f button em{font-style:normal;opacity:.65;font-size:11px;margin-inline-start:3px}
+.prc .tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.prc .tbar .search{max-width:300px}
+.prc-t td,.sto-t td{vertical-align:middle}.prc-t td.bad{color:var(--bad);font-weight:700}
+.prc-g{grid-template-columns:repeat(3,minmax(0,1fr))}.prc-g .s2{grid-column:span 2}.prc-g .s3{grid-column:1/-1}
+.prc-e h4,.prc-v h4{margin:12px 0 6px;font-size:13px}.prc-lt .in{padding:5px 7px;font-size:12.5px}.prc-lt td{padding:3px 5px}
+.prc-vh{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}.prc-vt{font-size:15px;font-weight:700;margin:3px 0}
+.prc-sr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px;border:1px solid #BFD7F2;background:#F3F8FE;border-radius:10px}.prc-sr .in{max-width:240px}
+.prc-sr b{display:flex;align-items:center;gap:6px}.prc-sr svg{width:16px;height:16px}
+.prc-done{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px 10px;border-radius:10px;background:#EEF7F0;font-size:12.5px}.prc-done.pr{background:#EEF1F8}.prc-done svg{width:16px;height:16px}
+.prc-done em{font-style:normal;color:var(--muted)}
+.sto-low td{background:#FFF6F5}.sto-cat{max-width:200px}
+.prc .empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px;color:var(--muted)}.prc .empty svg{width:34px;height:34px;opacity:.5}
+@media(max-width:1750px){.pset-b .l{display:none}}
 
 </style>
 </head>
@@ -3726,7 +3773,7 @@ const ENUM_AR = {
   'Outgoing': 'صادر', 'Incoming': 'وارد', 'Document': 'مستند', 'In Progress': 'جارٍ', 'Replied': 'تم الرد', 'Info Only': 'للعلم فقط', 'Under Review': 'قيد المراجعة', 'Overdue': 'متأخر',
   'Design Drawing': 'مخطط تصميمي', 'Shop Drawing': 'مخطط تنفيذي', 'As-Built Drawing': 'مخطط كما نُفّذ', 'Not Submitted': 'لم يُقدَّم', 'Late - Not Submitted': 'متأخر - لم يُقدَّم',
   'Overdue Review': 'مراجعة متأخرة', 'Check Code': 'تحقق من الكود', 'Approved': 'معتمد', 'Approved as Noted': 'معتمد مع ملاحظات', 'Revise & Resubmit': 'يُعدَّل ويُعاد تقديمه', 'Rejected': 'مرفوض', 'Closed': 'مغلق',
-  'Paid': 'مدفوع', 'Paid Late': 'مدفوع متأخراً', 'Awaiting Approval': 'بانتظار الاعتماد', 'Consultant Review': 'بمراجعة الاستشاري', 'Client Review': 'بمراجعة المالك', 'Awaiting Tax Invoice': 'بانتظار الفاتورة الضريبية', 'Unpaid - Not Due': 'غير مدفوع - لم يستحق',
+  'Paid': 'مدفوع', 'Paid Late': 'مدفوع متأخراً', 'Partially Paid': 'مدفوع جزئياً', 'Awaiting Approval': 'بانتظار الاعتماد', 'Consultant Review': 'بمراجعة الاستشاري', 'Client Review': 'بمراجعة المالك', 'Awaiting Tax Invoice': 'بانتظار الفاتورة الضريبية', 'Unpaid - Not Due': 'غير مدفوع - لم يستحق',
   'Submittal Date': 'تاريخ التقديم', 'Consultant Approval Date': 'تاريخ اعتماد الاستشاري', 'Client Approval Date': 'تاريخ اعتماد المالك', 'Tax Invoice Date': 'تاريخ الفاتورة الضريبية',
   'Not Started': 'لم يبدأ', 'Completed': 'مكتمل', 'Contractor': 'المقاول', 'Consultant': 'الاستشاري', 'Client': 'المالك', 'Concurrent': 'متزامن',
   'Direct': 'مباشر', 'Indirect': 'غير مباشر', 'Equipment': 'معدات', 'Labor': 'عمالة', 'Yes': 'نعم', 'No': 'لا', 'Open': 'مفتوح',
@@ -3745,6 +3792,10 @@ Object.assign(I18N.ar, { nav_g_time: 'الزمن والإنجاز', nav_g_docs: 
 /* decisions 171–173 (14-Dec-2026): subcontractor invoices page + activity dictionary */
 Object.assign(I18N.en, { subinv: 'Subcontractor Invoices', adict: 'Activity Dictionary' });
 Object.assign(I18N.ar, { subinv: 'مستخلصات مقاولي الباطن', adict: 'قاموس الأنشطة' });
+
+// decisions 188–193 (16-Dec-2026): data centres, pinned pages, purchase orders, site store
+Object.assign(I18N.en, { nav_g_hub: 'Project data centre', nav_g_gen: 'General data centre', nav_g_supply: 'Procurement & stores', nav_pinned: 'Pinned', po: 'Purchase Orders', store: 'Site Store' });
+Object.assign(I18N.ar, { nav_g_hub: 'مركز بيانات المشروع', nav_g_gen: 'مركز البيانات العامة', nav_g_supply: 'المشتريات والمخازن', nav_pinned: 'المثبتة', po: 'أوامر الشراء', store: 'مخزن المشروع' });
 
 /* ===== XER PARSER (Primavera P6) ===== */
 const XER = (() => {
@@ -4204,7 +4255,7 @@ const IDB = (() => {
 })();
 
 /* ---------- DB model ---------- */
-const COLLS = ['hse', 'dc', 'manpower', 'drawings', 'targets', 'invoices', 'cutoffs', 'users', 'rusers', 'ractions', 'rsums', 'pdocs', 'nods', 'pusers', 'dreps', 'rphc', 'pdbs', 'adict', 'subs', 'scons', 'sinvs'];   // adict, subs, scons, sinvs (decisions 171–173, 14-Dec-2026): activity dictionary, subcontractors, subcontracts, subcontractor invoices   // pusers = platform users (01-Dec-2026): one account (email + PIN) for every project and portal, a copy in each project database it reaches   // rusers = report-portal users (separate from the data-collection users), ractions = report decisions & actions, rsums = delay summaries EN / AR (merged per record)
+const COLLS = ['hse', 'dc', 'manpower', 'drawings', 'targets', 'invoices', 'cutoffs', 'users', 'rusers', 'ractions', 'rsums', 'pdocs', 'nods', 'pusers', 'dreps', 'rphc', 'pdbs', 'adict', 'subs', 'scons', 'sinvs', 'uprefs', 'pos', 'mats', 'stx', 'mirs'];   // decisions 190–193: uprefs = menu pins per user, pos = purchase orders, mats = site-store materials, stx = stock movements, mirs = issue requests   // adict, subs, scons, sinvs (decisions 171–173, 14-Dec-2026): activity dictionary, subcontractors, subcontracts, subcontractor invoices   // pusers = platform users (01-Dec-2026): one account (email + PIN) for every project and portal, a copy in each project database it reaches   // rusers = report-portal users (separate from the data-collection users), ractions = report decisions & actions, rsums = delay summaries EN / AR (merged per record)
 function emptyDB(p) {
   return {
     schema: DB_SCHEMA, id: `${p.number}-${p.code}`, createdAt: nowISO(), _at: nowISO(),
@@ -5063,7 +5114,7 @@ const MOD = {
       F('dueDate', 'Payment Due Date', 'تاريخ استحقاق الدفع', 'calc', { ft: 'date', tbl: 1, sec: 2, calc: r => { const b = MOD.invoices.F.basisDate.calc(r), d = MOD.invoices.F.payDays.calc(r); return (b && d !== '') ? D.add(b, d) : ''; } }),
       F('delayDays', 'Payment Delay Days', 'أيام تأخير الدفع', 'calc', { ft: 'int', tbl: 1, sec: 2, calc: r => { const due = MOD.invoices.F.dueDate.calc(r); return due ? Math.max(0, D.diff(r.releaseDate || INV.dlEnd(), due)) : ''; } }),
       F('status', 'Status', 'الحالة', 'calc', { badge: 1, tbl: 1, sec: 2, calc: r => INV.status(r) }),
-      F('releasedAmt', 'Released Amount', 'المبلغ المصروف', 'calc', { ft: 'money', sec: 2, tot: 1, calc: r => r.releaseDate ? MOD.invoices.F.net.calc(r) : 0 }),
+      F('releasedAmt', 'Released Amount', 'المبلغ المصروف', 'calc', { ft: 'money', sec: 2, tot: 1, calc: r => INV.paid(r) }),   // decision 188: Σ of the payments received (partial payments)
       F('outstandingAmt', 'Outstanding Amount', 'المبلغ المتبقي', 'calc', { ft: 'money', tbl: 1, sec: 2, tot: 1, calc: r => isNum(r.amount) ? MOD.invoices.F.net.calc(r) - MOD.invoices.F.releasedAmt.calc(r) : 0 }),
       F('consDays', 'Consultant Review Days', 'أيام مراجعة الاستشاري', 'calc', { ft: 'int', sec: 2, calc: r => (r.submittal && r.consApproval) ? D.diff(r.consApproval, r.submittal) : '' }),
       F('clientDays', 'Client Review Days', 'أيام مراجعة المالك', 'calc', { ft: 'int', sec: 2, calc: r => { if (!r.clientApproval) return ''; const from = r.type === 'Advance Payment' ? r.submittal : r.consApproval; return from ? D.diff(r.clientApproval, from) : ''; } }),
@@ -5126,6 +5177,8 @@ const INV = {
       if (!p[1]) add(k, `record the ${INV.lbl(p[0])} first.`, `سجّل ${INV.lbl(p[0])} أولاً.`);
       else if (r[k] < p[1]) add(k, `cannot be before the ${INV.lbl(p[0])} (${D.fmt(p[1])}).`, `لا يمكن أن يسبق ${INV.lbl(p[0])} (${D.fmt(p[1])}).`); });
     if (r.taxDate) { if (!r.submittal) add('taxDate', `record the ${INV.lbl('submittal')} first.`, `سجّل ${INV.lbl('submittal')} أولاً.`); else if (r.taxDate < r.submittal) add('taxDate', `cannot be before the ${INV.lbl('submittal')} (${D.fmt(r.submittal)}).`, `لا يمكن أن يسبق ${INV.lbl('submittal')} (${D.fmt(r.submittal)}).`); }
+    (r.pays || []).forEach(p => { if (!p || !p.d) return; if (!r.clientApproval) add('releaseDate', `record the ${INV.lbl('clientApproval')} first.`, `سجّل ${INV.lbl('clientApproval')} أولاً.`); else if (p.d < r.clientApproval) add('releaseDate', `a payment (${D.fmt(p.d)}) cannot be before the ${INV.lbl('clientApproval')} (${D.fmt(r.clientApproval)}).`, `دفعة (${D.fmt(p.d)}) لا يمكن أن تسبق ${INV.lbl('clientApproval')} (${D.fmt(r.clientApproval)}).`); if (p.d > today) add('releaseDate', `a payment cannot be after today.`, `لا يمكن أن تكون الدفعة بعد اليوم.`); });
+    if (r.pays && r.pays.length && isNum(r.amount) && sum(r.pays, p => N(p.a)) - MOD.invoices.F.net.calc(r) > 0.01) add('releaseDate', 'the payments are more than the net amount.', 'الدفعات أكبر من صافي المستخلص.');
     INV.DATES.forEach(k => { if (r[k] && r[k] > today) add(k, `cannot be after today (${D.fmt(today)}).`, `لا يمكن أن يكون بعد اليوم (${D.fmt(today)}).`); });
     return out;
   },
@@ -5133,13 +5186,22 @@ const INV = {
   status(r) {
     if (!isNum(r.amount)) return ''; const F = MOD.invoices.F, due = F.dueDate.calc(r);
     if (r.releaseDate) return N(F.delayDays.calc(r)) > 0 ? 'Paid Late' : 'Paid';
+    if (INV.part(r)) return 'Partially Paid';   // decision 188: part of the net received, the rest outstanding
     if (!r.submittal) return 'Not Submitted';
     if (due && INV.dlEnd() > due) return 'Overdue';
     if (!r.clientApproval) return !r.consApproval && !INV.consOpt(r) ? 'Consultant Review' : 'Client Review';
     if (!due) return F.basis.calc(r) === 'Tax Invoice Date' ? 'Awaiting Tax Invoice' : 'Awaiting Approval';
     return 'Unpaid - Not Due';
   },
-  ORDER: ['Not Submitted', 'Consultant Review', 'Client Review', 'Awaiting Tax Invoice', 'Awaiting Approval', 'Unpaid - Not Due', 'Overdue', 'Paid Late', 'Paid'],
+  ORDER: ['Not Submitted', 'Consultant Review', 'Client Review', 'Awaiting Tax Invoice', 'Awaiting Approval', 'Unpaid - Not Due', 'Overdue', 'Partially Paid', 'Paid Late', 'Paid'],
+  /* decision 188 (16-Dec-2026): partial payments – r.pays = [{id, d, a, ref, note, by, at}]; releaseDate = the date the invoice became fully paid.
+     An invoice paid before (releaseDate, no pays) counts as one payment of its net amount. */
+  pays(r) { const L = (r.pays || []).filter(p => p && p.d && N(p.a) > 0), n = isNum(r.amount) ? MOD.invoices.F.net.calc(r) : 0, s = sum(L, p => N(p.a));
+    return r.releaseDate && n - s > 0.004 ? [...L, { d: r.releaseDate, a: n - s, old: 1 }] : L; },   // fully paid (releaseDate) = the rest on that date
+  paid: r => sum(INV.pays(r), p => N(p.a)),
+  rest: r => isNum(r.amount) ? Math.max(0, MOD.invoices.F.net.calc(r) - INV.paid(r)) : 0,
+  part: r => !r.releaseDate && INV.paid(r) > 0.004,
+  share: r => { const n = MOD.invoices.F.net.calc(r); return r.releaseDate ? 1 : n > 0 ? Math.min(1, INV.paid(r) / n) : 0; },
   // the next step to record (null = paid): submittal → consultant → owner → payment; tax invoice when the due date waits for it
   next(r) { if (r.releaseDate) return null; if (!r.submittal) return 'submittal'; if (!r.consApproval && !r.clientApproval && !INV.consOpt(r)) return 'consApproval'; if (!r.clientApproval) return 'clientApproval'; return 'releaseDate'; },
   needTax: r => !r.taxDate && MOD.invoices.F.basis.calc(r) === 'Tax Invoice Date' && !r.releaseDate,
@@ -5150,14 +5212,14 @@ const INV = {
     try { if (cut && SCH()) { const sm = PROG.summary(cut._id); act = sm.ctr; plan = sm.planned; } } catch (e) { }
     const W = sub.filter(r => INV.kind(r) === 'work'), net = r => F.net.calc(r), st = r => F.status.calc(r);
     const o = { bac, cv: N(p.contractValue), vo: N(p.totalVO), act, plan, cut: cut ? cut.date : reportDate(), ev: act === null ? null : bac * act, pv: plan === null ? null : bac * plan };
-    o.inv = sum(W, r => r.amount); o.nInv = W.length; o.invPaid = sum(W.filter(r => r.releaseDate), r => r.amount);
+    o.inv = sum(W, r => r.amount); o.nInv = W.length; o.invPaid = sum(W, r => N(r.amount) * INV.share(r));
     o.unbilled = o.ev === null ? null : o.ev - o.inv;
-    o.net = sum(sub, net); o.rec = sum(sub.filter(r => r.releaseDate), net); o.recv = sum(sub.filter(r => r.clientApproval && !r.releaseDate), net);
-    const od = sub.filter(r => st(r) === 'Overdue'); o.over = sum(od, net); o.nOver = od.length;
+    o.net = sum(sub, net); o.rec = sum(sub, INV.paid); o.recv = sum(sub.filter(r => r.clientApproval && !r.releaseDate), INV.rest); o.nPart = sub.filter(INV.part).length; o.part = sum(sub.filter(INV.part), INV.rest);
+    const od = sub.filter(r => { const d = F.dueDate.calc(r); return !r.releaseDate && d && INV.dlEnd() > d; }); o.over = sum(od, INV.rest); o.nOver = od.length;
     const pend = sub.filter(r => !r.clientApproval); o.pend = sum(pend, r => r.amount); o.nPend = pend.length; o.nCons = pend.filter(r => st(r) === 'Consultant Review').length; o.nClient = o.nPend - o.nCons;
-    o.ret = sum(W, r => F.retention.calc(r)) - sum(sub.filter(r => INV.kind(r) === 'ret' && r.releaseDate), r => r.amount);
+    o.ret = sum(W, r => F.retention.calc(r)) - sum(sub.filter(r => INV.kind(r) === 'ret'), r => N(r.amount) * INV.share(r));
     o.adv = sum(sub.filter(r => INV.kind(r) === 'adv'), r => r.amount); o.advRec = sum(W, r => F.advRec.calc(r)); o.advBal = o.adv - o.advRec;
-    o.due30 = sum(sub.filter(r => { const d = F.dueDate.calc(r), t = INV.dlEnd(); return !r.releaseDate && d && d >= t && d <= D.add(t, 30); }), net); o.dlEnd = INV.dlEnd();
+    o.due30 = sum(sub.filter(r => { const d = F.dueDate.calc(r), t = INV.dlEnd(); return !r.releaseDate && d && d >= t && d <= D.add(t, 30); }), INV.rest); o.dlEnd = INV.dlEnd();
     o.draft = I.length - sub.length;
     const dl = sub.map(INV.delay).filter(x => x && x.cal > 0); o.wd = INV.wdays(); o.dCal = sum(dl, x => x.cal); o.dWork = sum(dl, x => x.work); o.nLate = dl.length; o.nLateOpen = dl.filter(x => x.open).length;
     return o;
@@ -5483,15 +5545,15 @@ const PAGE_PERMS = ['cut', 'p6', 'database', 'rsrc', 'm4d', 'project', 'lists', 
 // record management per data page (decision 94a, 26-Nov-2026): edit / delete any saved record of that page – given per page; the portal manager ('users') holds all
 const RM_PAGES = ['progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'drep', 'subinv'];
 const RM_PERMS = RM_PAGES.map(p => 'rm_' + p);
-const DATA_PERMS = ['ctr', 'cons', 'own', 'hse', 'dc', 'manpower', 'drawings', 'invoices', 'inv_step', 'cdocs', 'nod', 'drep', 'sinv', 'scon'];
+const DATA_PERMS = ['ctr', 'cons', 'own', 'hse', 'dc', 'manpower', 'drawings', 'invoices', 'inv_step', 'cdocs', 'nod', 'drep', 'sinv', 'scon', 'po', 'po_st', 'store', 'mir'];
 const IMP_PAGES = ['drep', 'progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'subinv'];   // Excel import of a page
 const IMP_PERMS = IMP_PAGES.map(p => 'imp_' + p);
-const VIEW_PAGES = ['drep', 'progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'checks', 'subinv'];   // the page shows in the menu (Dashboard: always)
+const VIEW_PAGES = ['drep', 'progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'checks', 'subinv', 'po', 'store'];   // the page shows in the menu (Dashboard: always)
 const VIEW_PERMS = VIEW_PAGES.map(p => 'v_' + p);
 const PORTAL_PERMS = ['users', 'ulog', 'upres'];
 const ALL_PERMS = [...PORTAL_PERMS, ...PAGE_PERMS, ...DATA_PERMS, ...IMP_PERMS, ...RM_PERMS, ...VIEW_PERMS];   // portal manager / platform manager: everything
 const PV = 'pv2';
-const PERM_NEW172 = ['v_subinv', 'sinv', 'scon', 'imp_subinv', 'rm_subinv'];   // decision 172: subcontractor invoices – granted by hand only (never by a migration); left out when a role template is recognised   // marks a permission list in the decision-165 keys (a list without it is migrated: PERMX.up)
+const PERM_NEW172 = ['v_subinv', 'sinv', 'scon', 'imp_subinv', 'rm_subinv', 'v_po', 'po', 'po_st', 'v_store', 'store', 'mir'];   // + decisions 192–193 (purchase orders, site store): by hand only too   // decision 172: subcontractor invoices – granted by hand only (never by a migration); left out when a role template is recognised   // marks a permission list in the decision-165 keys (a list without it is migrated: PERMX.up)
 const PERMX = {
   // old keys (before decision 165) → the new keys that give exactly the same rights; every existing user keeps seeing every page
   up(ps) {
@@ -5529,11 +5591,29 @@ const NAV = [
   { g: 'nav_g_docs', items: [{ k: 'dc', i: 'doc', v: 1, a: ['dc'] }, { k: 'drawings', i: 'layers', v: 1, a: ['drawings'] }] },
   { g: 'nav_g_safety', items: [{ k: 'hse', i: 'shield', v: 1, a: ['hse'] }] },
   { g: 'nav_g_fin', items: [{ k: 'invoices', i: 'cash', v: 1, a: ['invoices'] }, { k: 'subinv', i: 'doc', v: 1, a: ['sinv', 'scon'] }] },
+  // decision 192–193 (16-Dec-2026): purchase orders and the site store
+  { g: 'nav_g_supply', items: [{ k: 'po', i: 'cart', v: 1, a: ['po', 'po_st'] }, { k: 'store', i: 'box', v: 1, a: ['store', 'mir'] }] },
   { g: 'nav_g_quality', items: [{ k: 'checks', i: 'check', v: 1 }] },
-  { g: 'nav_g_hub', items: [{ k: 'sources', i: 'link', a: ['cut', 'p6', 'database', 'rsrc', 'm4d'], hide: true }, { k: 'project', i: 'building', a: ['project'], hide: true }, { k: 'ai', i: 'ai', a: ['ai', 'm4d', 'database', 'users'], hide: true }] },
-  { g: 'nav_g_lists', items: [{ k: 'lists', i: 'list', a: ['lists'], hide: true }, { k: 'adict', i: 'layers', a: ['lists'], hide: true }, { k: 'codes', i: 'p6', a: ['codes'], hide: true }] },
-  { g: 'nav_g_admin', items: [{ k: 'users', i: 'user', a: ['users'], hide: true }, { k: 'actlog', i: 'sync', a: ['users', 'ulog'], hide: true }] }
+  // decision 191: two data centres – the project (its sources, setup, P6 activity codes, AI) and the general data of the platform (lists, activity dictionary, later the materials);
+  // users & permissions and the activity log moved to icons of the top bar (drop-down panel)
+  { g: 'nav_g_hub', items: [{ k: 'sources', i: 'link', a: ['cut', 'p6', 'database', 'rsrc', 'm4d'], hide: true }, { k: 'project', i: 'building', a: ['project'], hide: true }, { k: 'codes', i: 'p6', a: ['codes'], hide: true }, { k: 'ai', i: 'ai', a: ['ai', 'm4d', 'database', 'users'], hide: true }] },
+  { g: 'nav_g_gen', items: [{ k: 'lists', i: 'list', a: ['lists'], hide: true }, { k: 'adict', i: 'layers', a: ['lists'], hide: true }] }
 ];
+const NAV_DD = ['users', 'actlog'];   // pages shown as a drop-down panel under the top bar (decision 191)
+Object.assign(IC, { pin: '<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/>', chev: '<path d="M6 9l6 6 6-6"/>', cart: '<path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>', box: '<path d="M3 7.5L12 3l9 4.5v9L12 21l-9-4.5zM3 7.5l9 4.5 9-4.5M12 12v9"/>' });
+/* decision 190 (16-Dec-2026): the side menu – groups open / close from their title (kept on this device), and each user pins the pages he uses most:
+   they show first, under "Pinned". The pins are kept per user in the project database (db.uprefs, one record per user, merged per record). */
+const NAVX = {
+  who: () => S.user ? String(S.user.id || S.user.name || 'x') : 'x',
+  rec: () => live((S.db && S.db.uprefs) || []).find(r => r._id === 'up:' + NAVX.who()),
+  pins() { const r = NAVX.rec(); if (r) return r.pins || []; try { return JSON.parse(localStorage.getItem('dcp-pins|' + NAVX.who()) || '[]'); } catch (e) { return []; } },
+  pin(k) { const L = NAVX.pins().filter(x => x !== k); if (!NAVX.pins().includes(k)) L.push(k);
+    try { localStorage.setItem('dcp-pins|' + NAVX.who(), JSON.stringify(L)); } catch (e) { }
+    if (S.user && S.user.id) { S.db.uprefs = S.db.uprefs || []; const i = S.db.uprefs.findIndex(r => r._id === 'up:' + NAVX.who()); const r = stamp(Object.assign(i >= 0 ? clone(S.db.uprefs[i]) : { _id: 'up:' + NAVX.who() }, { pins: L })); if (i >= 0) S.db.uprefs[i] = r; else S.db.uprefs.push(r); touch(); }
+    render(true); },
+  shut() { try { return JSON.parse(localStorage.getItem('dcp-navc|' + NAVX.who()) || '[]'); } catch (e) { return []; } },
+  tog(g) { const L = NAVX.shut(), i = L.indexOf(g); if (i >= 0) L.splice(i, 1); else L.push(g); try { localStorage.setItem('dcp-navc|' + NAVX.who(), JSON.stringify(L)); } catch (e) { } }
+};
 /* one-screen pages: the box takes the free height of the view (no page scroll); its parts scroll inside when needed */
 function fitBox(box, min) {
   const f = () => { if (!box || !box.isConnected) return; const vw = document.getElementById('view'); if (!vw) return; const cs = getComputedStyle(vw); box.style.height = Math.max(min || 520, vw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2) + 'px'; };
@@ -5564,7 +5644,7 @@ function confirmBox(msg, okLabel, danger) {
   });
 }
 const badgeCls = v => ({ 'Replied': 'ok', 'Paid': 'ok', 'Approved': 'ok', 'Completed': 'ok', 'Closed': 'ok', 'Working': 'ok', 'OK': 'ok', 'open': 'info', 'closed': 'ok',
-  'Overdue': 'bad', 'Late - Not Submitted': 'bad', 'Overdue Review': 'bad', 'Rejected': 'bad', 'Paid Late': 'warn', 'Check Code': 'bad', 'Not in list': 'bad', 'REVIEW': 'warn', 'Behind': 'bad',
+  'Overdue': 'bad', 'Late - Not Submitted': 'bad', 'Overdue Review': 'bad', 'Rejected': 'bad', 'Paid Late': 'warn', 'Partially Paid': 'warn', 'Check Code': 'bad', 'Not in list': 'bad', 'REVIEW': 'warn', 'Behind': 'bad',
   'Under Review': 'warn', 'Awaiting Approval': 'warn', 'Consultant Review': 'warn', 'Client Review': 'warn', 'Awaiting Tax Invoice': 'warn', 'Unpaid - Not Due': 'info', 'In Progress': 'info', 'Approved as Noted': 'ok', 'Revise & Resubmit': 'warn', 'Not Submitted': '', 'Info Only': '', 'Opening Balance': 'navy' }[v] || '');
 const bdg = v => v ? `<span class="bdg ${badgeCls(v)}">${h(E(v))}</span>` : '';
 // a document link (OneDrive / SharePoint / Drive …): opens in a new tab; only http(s) links are made clickable
@@ -5593,11 +5673,12 @@ const sigHTML = dark => `<div class="sigbar${dark ? ' dk' : ''}" data-sig><span 
 function renderShell() {
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
   const p = S.db.project, cut = activeCutoff();
-  const nav = NAV.map(g => { const its = g.items.filter(it => (!it.v || canView(it.k)) && (!it.hide || userPerms().some(p => it.a.includes(p)))); return !its.length ? '' : `<div class="grp">${T(g.g)}</div>` + its.map(it => {
-    const locked = it.a && !it.a.some(a => can(a));
-    const cnt = it.k === 'checks' ? (S.ui.checkCount || 0) : 0;
-    return `<a class="nv ${S.page === it.k ? 'on' : ''}" data-nav="${it.k}">${ic(it.i)}<span>${T(it.k)}</span>${cnt ? `<em class="cnt">${cnt}</em>` : ''}${locked ? ic('lock', 'lock') : ''}</a>`;
-  }).join(''); }).join('');
+  const okIt = it => (!it.v || canView(it.k)) && (!it.hide || userPerms().some(p => it.a.includes(p))), pins = NAVX.pins(), shut = NAVX.shut();
+  const navA = it => { const locked = it.a && !it.a.some(a => can(a)), cnt = it.k === 'checks' ? (S.ui.checkCount || 0) : 0, pn = pins.includes(it.k);
+    return `<a class="nv ${S.page === it.k ? 'on' : ''}" data-nav="${it.k}">${ic(it.i)}<span>${T(it.k)}</span>${cnt ? `<em class="cnt">${cnt}</em>` : ''}${locked ? ic('lock', 'lock') : ''}<button class="nvp ${pn ? 'on' : ''}" data-pin="${it.k}" title="${h(pn ? LBL('Unpin', 'إلغاء التثبيت') : LBL('Pin to the top of the menu', 'تثبيت أعلى القائمة'))}">${ic('pin')}</button></a>`; };
+  const allIt = NAV.flatMap(g => g.items).filter(okIt), pinIt = pins.map(k => allIt.find(it => it.k === k)).filter(Boolean);
+  const nav = (pinIt.length ? `<div class="grp gpin">${ic('pin')}${T('nav_pinned')}</div><div class="gi">${pinIt.map(navA).join('')}</div>` : '') + NAV.map(g => { const its = g.items.filter(okIt); if (!its.length) return ''; const cl = shut.includes(g.g) && !its.some(it => it.k === S.page);
+    return `<button class="grp gx ${cl ? 'cl' : ''}" data-g="${g.g}" aria-expanded="${!cl}">${T(g.g)}${ic('chev', 'gch')}</button><div class="gi ${cl ? 'cl' : ''}">${its.map(navA).join('')}</div>`; }).join('');
   document.getElementById('app').innerHTML = `
   <aside id="side"><div class="brand" title="${h(p.number)} · ${h(p.code)}"><div class="t1" dir="ltr">${h(p.name || `${p.number} · ${p.code}`)}</div><div class="t2">${h(S.lang === 'ar' && p.nameAr ? p.nameAr : `${p.number} · ${p.code}`)}</div></div>
     <nav>${nav}</nav>
@@ -5606,8 +5687,13 @@ function renderShell() {
   <main id="main"><header id="top"><div class="ttl">${T(S.page)}</div><span class="sp"></span>
     ${CUTM.chip()}
     ${SCH() ? `<span class="chip">${T('data_date')}: <b>${D.fmt(SCH().dataDate)}</b></span>` : ''}
-    <button class="btn sm" data-print title="${T('print_rpt')}">${ic('print')}${T('print_rpt')}</button>${canPres() ? `<span class="chip" id="presChip" style="cursor:pointer" title="${T('pr_title')}"></span>` : ''}<span class="chip" id="syncChip"></span><div class="logos">${['owner', 'consultant', 'contractor'].map(k => p.logos && p.logos[k] ? `<img src="${p.logos[k]}" alt="${k}">` : '').join('')}</div></header>
-  ${CUTM.bar()}<section id="view"></section><footer id="sig">${sigHTML(false)}</footer></main>`;
+    ${PSET.has(S.page) ? PSET.btn() : ''}<button class="btn sm" data-print title="${T('print_rpt')}">${ic('print')}${T('print_rpt')}</button>${NAV_DD.filter(canSee).map(k => `<button class="btn sm hdd ${S.ui.dd === k ? 'on' : ''}" data-dd="${k}" title="${h(T(k))}" aria-label="${h(T(k))}">${ic(k === 'users' ? 'user' : 'sync')}</button>`).join('')}${canPres() ? `<span class="chip" id="presChip" style="cursor:pointer" title="${T('pr_title')}"></span>` : ''}<span class="chip" id="syncChip"></span><div class="logos">${['owner', 'consultant', 'contractor'].map(k => p.logos && p.logos[k] ? `<img src="${p.logos[k]}" alt="${k}">` : '').join('')}</div></header>
+  ${CUTM.bar()}<section id="view"></section>${S.ui.dd ? `<div id="ddp" class="ddp"><div class="ddh">${ic(S.ui.dd === 'users' ? 'user' : 'sync')}<b>${T(S.ui.dd)}</b><span class="sp"></span><button class="btn sm ghost" data-ddx title="${h(T('close'))}">${ic('x')}</button></div><div id="ddv"></div></div>` : ''}<footer id="sig">${sigHTML(false)}</footer></main>`;
+  document.querySelectorAll('[data-pin]').forEach(b => b.onclick = e => { e.stopPropagation(); e.preventDefault(); NAVX.pin(b.dataset.pin); });
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { NAVX.tog(b.dataset.g); b.classList.toggle('cl'); b.setAttribute('aria-expanded', !b.classList.contains('cl')); const gi = b.nextElementSibling; if (gi) gi.classList.toggle('cl', b.classList.contains('cl')); });
+  const ps_ = document.querySelector('[data-pset]'); if (ps_) ps_.onclick = () => PSET.open(S.page);
+  document.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => { S.ui.dd = S.ui.dd === b.dataset.dd ? null : b.dataset.dd; render(true); });
+  const ddx = document.querySelector('[data-ddx]'); if (ddx) ddx.onclick = () => { S.ui.dd = null; render(true); };
   document.querySelectorAll('[data-nav]').forEach(a => a.onclick = () => { if (a.dataset.nav === 'progress' && S.ui.prog) { S.ui.prog.focus = 'all'; S.ui.prog.page = 0; } go(a.dataset.nav); });
   document.querySelector('[data-lang]').onclick = () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; savePrefs(); render(); };
   document.querySelector('[data-print]').onclick = () => RPT.print(S.page);
@@ -5623,6 +5709,7 @@ async function signOut() { // record the sign-out for the presence register, pus
   S.user = null; S.db = null; S.dir = null; S.cloud = null; S.portal = null; S.ui.vcut = null; S.ui.pendingDir = null; showLogin();   // back to the sign-in of the same gate
 }
 function go(page) { const ag = { p6: 'p6', database: 'db' }[page]; if (ag) S.ui.io = Object.assign(S.ui.io || { tab: '' }, { grp: ag }); page = PAGE_ALIAS[page] || page;   // old links p6 / database open their group of Sources & outputs
+  if (NAV_DD.includes(page)) { S.ui.dd = canSee(page) ? page : null; return render(true); }   // decision 191: drop-down panel, the page underneath stays
   if (!canSee(page)) page = 'home'; fitBox._f = null; S.page = page; const pe = S.db && (S.db.presence || {})[PRES.key()]; if (pe) pe.page = page; render(); document.getElementById('view').scrollTop = 0; }
 function render(keepScroll) {
   document.querySelectorAll('.mspop').forEach(p => p.remove());
@@ -5631,11 +5718,12 @@ function render(keepScroll) {
   _tgtCache = null;
   const sc = keepScroll && document.getElementById('view') ? document.getElementById('view').scrollTop : 0;
   try { S.ui.checkCount = runChecks().filter(c => c.v !== 0 && c.v !== 'n/a').length; } catch (e) { S.ui.checkCount = 0; }
-  S.page = PAGE_ALIAS[S.page] || S.page; if (!canSee(S.page)) S.page = 'home';
+  S.page = PAGE_ALIAS[S.page] || S.page; if (NAV_DD.includes(S.page)) { S.ui.dd = S.page; S.page = 'home'; } if (!canSee(S.page)) S.page = 'home'; if (S.ui.dd && !canSee(S.ui.dd)) S.ui.dd = null;
   const kp = keepScroll && PAGES[S.page] && PAGES[S.page].keep ? PAGES[S.page].keep() : null;
   fitBox._f = null; renderShell();
   const v = document.getElementById('view');
   try { (PAGES[S.page] || PAGES.home)(v); if (kp) kp(); } catch (e) { console.error(e); v.innerHTML = `<div class="notice bad">${ic('warn')}<div>${h(e.stack || e.message)}</div></div>`; }
+  const dv = document.getElementById('ddv'); if (dv) { const f0 = fitBox._f; try { PAGES[S.ui.dd](dv); } catch (e) { console.error(e); dv.innerHTML = `<div class="notice bad">${ic('warn')}<div>${h(e.message)}</div></div>`; } if (f0) fitBox._f = f0; }
   if (keepScroll) v.scrollTop = sc;
 }
 const pageHead = (title, desc, actions) => `<div class="page-h"><div><h1>${title}</h1>${desc ? `<div class="desc">${desc}</div>` : ''}</div><div class="act">${actions || ''}</div></div>`;
@@ -7673,7 +7761,10 @@ const LIST_DEF = {
   reviewCodes: { en: 'Review codes & credits', ar: 'أكواد المراجعة والأوزان', cols: [['v', 'Review Code', 'كود المراجعة'], ['status', 'Review Status', 'حالة المراجعة'], ['shop', 'Shop Credit', 'وزن التنفيذي', 'n'], ['design', 'Design Credit', 'وزن التصميمي', 'n']] },
   disciplines: { en: 'Disciplines', ar: 'التخصصات', cols: [['v', 'Discipline', 'التخصص'], ['ar', 'Arabic name', 'الاسم العربي']] },
   contractors: { en: 'Contractors', ar: 'المقاولون', cols: [['v', 'Contractor', 'المقاول'], ['ar', 'Arabic name', 'الاسم العربي']] },
-  elements: { en: 'Drawing elements', ar: 'عناصر المخططات', cols: [['v', 'Element', 'العنصر'], ['ar', 'Arabic name', 'الاسم العربي']] }
+  elements: { en: 'Drawing elements', ar: 'عناصر المخططات', cols: [['v', 'Element', 'العنصر'], ['ar', 'Arabic name', 'الاسم العربي']] },
+  // decisions 192–193: purchase orders and the site store (until the company materials catalogue is added to the General data centre)
+  stUnits: { en: 'Units of measure (stores & purchasing)', ar: 'وحدات القياس (المخازن والمشتريات)', cols: [['v', 'Unit', 'الوحدة'], ['ar', 'Arabic name', 'الاسم العربي']] },
+  stCats: { en: 'Material categories', ar: 'فئات المواد', cols: [['v', 'Category', 'الفئة'], ['ar', 'Arabic name', 'الاسم العربي']] }
 };   // phases and buildings / zones come from the P6 codes (LISTS in core.js, decision 93)
 /* PAGES.lists: src/lists.js (rebuilt 18-Nov-2026) */
 
@@ -8173,6 +8264,7 @@ const IV_SHOW = () => [
   ['pay', LBL('Approved – awaiting payment', 'معتمد – بانتظار الصرف'), r => !!r.clientApproval && !r.releaseDate],
   ['due30', LBL('Payment due in 30 days', 'دفعة مستحقة خلال 30 يوم'), r => { const d = MOD.invoices.F.dueDate.calc(r); const t = INV.dlEnd(); return !r.releaseDate && !!d && d >= t && d <= D.add(t, 30); }],
   ['over', LBL('Overdue payment', 'دفعة متأخرة'), r => INV.status(r) === 'Overdue'],
+  ['part', LBL('Partially paid', 'مدفوع جزئياً'), r => INV.part(r)],   // decision 188
   ['paid', LBL('Paid', 'مدفوع'), r => !!r.releaseDate],
   ['err', LBL('Date errors', 'أخطاء في التواريخ'), r => INV.check(r).length > 0]
 ];
@@ -8202,9 +8294,9 @@ function ivCards(o) {
     [ub !== null && ub < 0 ? LBL('Invoiced ahead of EV', 'مُفوتر أكثر من المكتسب') : LBL('Earned – not invoiced', 'منفذ – لم يُفوتر'), ub === null ? '—' : M(Math.abs(ub)), ub === null ? '' : `${pc(Math.abs(ub), o.ev)} ${LBL('of EV', 'من المكتسب')}${ub > 0 ? ' · ' + LBL('to invoice', 'للفوترة') : ''}`, ub === null ? '' : ub < 0 ? 'bad' : ub > 0 ? 'warn' : 'ok',
       [LBL('Earned value − invoiced work: work done that is not in an invoice yet. Below zero = invoiced ahead of the progress.', 'القيمة المكتسبة − المُفوتر من الأعمال: أعمال منفذة لم تدخل مستخلصاً بعد. أقل من صفر = فوترة أكبر من الإنجاز.')]],
     [LBL('Received', 'المُحصَّل'), M(o.rec), `${pc(o.rec, o.net)} ${LBL('of net invoiced', 'من صافي المُفوتر')}`, 'ok',
-      [LBL('Σ net amount of the invoices with a payment date (advance payment included).', 'مجموع صافي المستخلصات التي لها تاريخ صرف (تشمل الدفعة المقدمة).'), [LBL('Net invoiced', 'صافي المُفوتر'), IVM(o.net)]]],
+      [LBL('Σ of the payments received – full and partial (advance payment included).', 'مجموع الدفعات المستلمة – الكاملة والجزئية (تشمل الدفعة المقدمة).'), [LBL('Net invoiced', 'صافي المُفوتر'), IVM(o.net)], o.nPart ? [LBL('Partially paid – outstanding', 'مدفوع جزئياً – المتبقي'), `${IVM(o.part)} (${fmtN(o.nPart)})`] : '']],
     [LBL('Receivable', 'المستحق للتحصيل'), M(o.recv), o.nOver ? `${LBL('overdue', 'متأخر')} ${M(o.over)} (${fmtN(o.nOver)})` : LBL('none overdue', 'لا يوجد متأخر'), o.nOver ? 'bad' : '',
-      [LBL('Σ net amount approved by the owner and not paid yet.', 'مجموع صافي ما اعتمده المالك ولم يُصرف بعد.'), LBL('Overdue = past the payment due date.', 'المتأخر = تجاوز تاريخ استحقاق الدفع.'), [LBL('Due in 30 days', 'مستحق خلال 30 يوم'), IVM(o.due30)]]],
+      [LBL('Σ net amount approved by the owner and not paid yet (the rest of a partially paid invoice).', 'مجموع صافي ما اعتمده المالك ولم يُصرف بعد (ومتبقي المستخلص المدفوع جزئياً).'), LBL('Overdue = past the payment due date.', 'المتأخر = تجاوز تاريخ استحقاق الدفع.'), [LBL('Due in 30 days', 'مستحق خلال 30 يوم'), IVM(o.due30)]]],
     [LBL('Payment delay – days', 'أيام تأخير الصرف'), `${fmtN(o.dCal)} <span class="ivsl">/</span> ${fmtN(o.dWork)}`, `${LBL('calendar / working', 'تقويمي / عمل')} · ${LBL('to today', 'حتى اليوم')} ${D.fmt(o.dlEnd)}`, o.dCal ? 'warn' : 'ok',
       [LBL(`Σ days from the payment due date to the payment date (to today, ${D.fmt(o.dlEnd)}, for invoices still unpaid).`, `مجموع الأيام من تاريخ استحقاق الدفع إلى تاريخ الصرف (وإلى تاريخ اليوم ${D.fmt(o.dlEnd)} للمستخلصات غير المصروفة).`), [LBL('Calendar days (days off included)', 'أيام تقويمية (شاملة الإجازات)'), fmtN(o.dCal)], [LBL('Working days (days off excluded)', 'أيام عمل (بدون الإجازات)'), fmtN(o.dWork)], [LBL('Working days / week', 'أيام العمل / الأسبوع'), `${fmtN(o.wd)} · ${LBL('off', 'إجازة')}: ${INV.offDays(o.wd).map(ivDay).join('، ') || '—'}`], [LBL('Invoices paid late or overdue', 'مستخلصات مدفوعة متأخراً أو متأخرة'), `${fmtN(o.nLate)}${o.nLateOpen ? ` (${fmtN(o.nLateOpen)} ${LBL('unpaid', 'غير مصروف')})` : ''}`], { how: LBL('⚙ on the card sets the working days per week (record manager).', '⚙ على الكارت يحدد أيام العمل في الأسبوع (مدير السجلات).') }], 'wd'],
     [LBL('Under approval', 'تحت الاعتماد'), M(o.pend), `${LBL('consultant', 'استشاري')} ${fmtN(o.nCons)} · ${LBL('owner', 'مالك')} ${fmtN(o.nClient)}`, o.nPend ? 'warn' : '',
@@ -8273,6 +8365,8 @@ function ivCols(o) {
       if (r.clientApproval && INV.needTax(r)) return `<span class="ivsub warn"${tip}>${LBL('after tax inv.', 'بعد الفاتورة')}</span>`;
       return `<span class="muted"${tip}>—</span>`; } },
     { k: 'releaseDate', h: LBL('Paid on', 'تاريخ الصرف'), w: 96, wn: 82, s: r => r.releaseDate || '', cls: 'dt', v: r => {
+      if (!r.releaseDate && INV.part(r)) { const pd = INV.paid(r), n = F.net.calc(r), L = INV.pays(r);
+        return `<span class="ivpt"${TIP.a(LBL('Partially paid', 'مدفوع جزئياً'), ...L.map(x => [D.fmt(x.d), IVM(x.a)]), [LBL('Received', 'المُحصَّل'), IVM(pd)], [LBL('Outstanding', 'المتبقي'), IVM(n - pd)])}>${LBL('Partial', 'جزئي')} ${fmtP(n ? pd / n : 0, 0)}</span><div class="ivsub warn">${LBL('rest', 'متبقي')} ${fmtM(n - pd)}</div>`; }
       if (!r.releaseDate) return dc('releaseDate')(r); const d = F.dueDate.calc(r), dl = d ? D.diff(r.releaseDate, d) : 0;
       const dy = INV.delay(r); const dt = dy && dy.cal ? TIP.a(LBL('Payment delay', 'تأخير الصرف'), [LBL('Calendar days', 'أيام تقويمية'), fmtN(dy.cal)], [LBL('Working days', 'أيام عمل'), fmtN(dy.work)]) : '';
       return `<span class="nw">${ivD(r.releaseDate)}</span>${d ? `<div class="ivsub ${dl > 0 ? 'warn' : 'ok'}"${dt}>${dl > 0 ? ivDays(dl, 'd late', 'يوم تأخير') : dl < 0 ? ivDays(dl, 'd early', 'يوم مبكراً') : LBL('on the due date', 'في تاريخ الاستحقاق')}</div>` : ''}`; } },
@@ -8309,7 +8403,7 @@ PAGES.invoices = v => {
     colTip: x => { const d = IV_COLTIP[x.k]; return d ? TIP.a(x.h === '#' ? LBL('Invoice no', 'رقم المستخلص') : x.h, S.lang === 'ar' ? d[1] : d[0]) : ''; },
     rowCls: r => INV.status(r) === 'Overdue' ? 'ivod' : '',
     open: (r, adm2) => INVF.open(r, { edit: adm2 }),
-    foot: (rs) => `<td colspan="2">${T('total')} (${fmtN(rs.length)})</td>${[r => N(r.amount), r => F.retention.calc(r) + F.advRec.calc(r), r => F.net.calc(r)].map(fn => `<td class="mn">${IVM(sum(rs, fn))}</td>`).join('')}<td colspan="7" class="ivft">${LBL('Received', 'المُحصَّل')} <b>${IVM(sum(rs.filter(r => r.releaseDate), r => F.net.calc(r)))}</b> · ${LBL('Outstanding', 'المتبقي')} <b>${IVM(sum(rs.filter(r => r.submittal && !r.releaseDate), r => F.net.calc(r)))}</b></td>`
+    foot: (rs) => `<td colspan="2">${T('total')} (${fmtN(rs.length)})</td>${[r => N(r.amount), r => F.retention.calc(r) + F.advRec.calc(r), r => F.net.calc(r)].map(fn => `<td class="mn">${IVM(sum(rs, fn))}</td>`).join('')}<td colspan="7" class="ivft">${LBL('Received', 'المُحصَّل')} <b>${IVM(sum(rs, INV.paid))}</b> · ${LBL('Outstanding', 'المتبقي')} <b>${IVM(sum(rs.filter(r => r.submittal), INV.rest))}</b></td>`
   }), rows, { adm, tbar: NODV.strip() + gp, act: (k, r) => INVF.step(r, k) });
   v.querySelector('[data-tc]').addEventListener('click', e => { if (e.target.closest('[data-ndgo]')) { S.ui.ivTab = 'nod'; render(true); } });
 };
@@ -8359,10 +8453,14 @@ const INVF = {
             <div class="rw"><span>${LBL('Status', 'الحالة')}</span>${bdg(s.st) || '—'}</div>
             <div class="rw"><span>${LBL('Payment due', 'استحقاق الدفع')}</span><b>${D.fmt(s.due) || '—'}</b></div>
             ${fin.ev !== null ? `<div class="ivctx"><div>${LBL('Earned value', 'القيمة المكتسبة')} <b>${fmtM(fin.ev)}</b></div><div>${LBL('Invoiced – work', 'المُفوتر – أعمال')} <b>${fmtM(after !== null ? after : fin.inv)}</b>${after !== null ? ` <span class="tiny muted">${LBL('with this invoice', 'مع هذا المستخلص')}</span>` : ''}</div><div>${LBL('Earned – not invoiced', 'منفذ – لم يُفوتر')} <b>${fmtM(fin.ev - (after !== null ? after : fin.inv))}</b></div></div>` : ''}
+            ${isNew ? '' : INVF.payBox(rec)}
             <div class="tiny muted ivhint">${LBL('Dates follow the chain: submission → consultant → owner → payment; the tax invoice is not before the submission; no date after today.', 'التواريخ تتبع الترتيب: تقديم ← استشاري ← مالك ← صرف؛ والفاتورة الضريبية لا تسبق التقديم؛ ولا تاريخ بعد اليوم.')}</div></div>`;
           return e;
         };
         el.querySelectorAll('[data-k]').forEach(i => { i.oninput = upd; i.onchange = upd; }); upd();
+        el.querySelector('[data-sm]').addEventListener('click', async e => { const b = e.target.closest('[data-pdel]'); if (!b) return;   // decision 188: delete a payment (record manager)
+          if (!(await confirmBox(LBL('Delete this payment? The invoice goes back to partially paid / awaiting payment.', 'حذف هذه الدفعة؟ يعود المستخلص مدفوعاً جزئياً / بانتظار الصرف.'), T('del'), true))) return;
+          const x = clone(rec); x.pays = (x.pays || []).filter(p => p.id !== b.dataset.pdel); delete x.releaseDate; const i = S.db.invoices.findIndex(y => y._id === rec._id); S.db.invoices[i] = stamp(x); touch('edit', `invoices: ${INV.label(rec)} – payment deleted`); toast(T('saved'), 'ok'); close(); render(true); });
         el.querySelector('[data-c]').onclick = close;
         const nx = el.querySelector('[data-nx]'); if (nx) nx.onclick = () => { close(); INVF.step(rec, nxt); };
         const sv = el.querySelector('[data-sv]');
@@ -8377,6 +8475,45 @@ const INVF = {
         const dl = el.querySelector('[data-del]');
         if (dl) dl.onclick = async () => { if (!(await confirmBox(`${T('confirm_del')}<div class="tiny muted" style="margin-top:6px">${h(IV_CFG.name(rec))}</div>`, T('del'), true))) return; close(); RG.del('invoices', [rec], IV_CFG.name(rec)); };
       } });
+  },
+  /* decision 188 (16-Dec-2026): record a payment – all of the outstanding amount or part of it. A part keeps the invoice open ("Partially paid");
+     the payment that completes the net amount sets the payment date (releaseDate). Each payment: date, amount, bank reference, note. */
+  pay(rec) {
+    const F = MOD.invoices.F, net = F.net.calc(rec), paid = INV.paid(rec), rest = Math.max(0, net - paid), L = INV.pays(rec), today = todayISO();
+    const mn = [rec.clientApproval, ...L.map(x => x.d)].filter(Boolean).sort().pop() || '';
+    modal({ title: `${LBL('Payment received', 'استلام دفعة')} — ${h(INV.label(rec))}`, size: 'sm',
+      body: `<div class="ivsd">${rec.name ? `<div class="tiny muted">${h(rec.name)}</div>` : ''}
+        <div class="ivsdv"><span>${LBL('Net', 'الصافي')} <b>${IVM(net)}</b></span><span>${LBL('Received', 'المُحصَّل')} <b>${IVM(paid)}</b></span><span>${LBL('Outstanding', 'المتبقي')} <b>${IVM(rest)}</b></span></div>
+        ${L.length ? `<div class="ivpl">${L.map((x, i) => `<div><span>${i + 1}</span><b>${D.fmt(x.d)}</b><em>${IVM(x.a)}</em>${x.ref ? `<i>${h(x.ref)}</i>` : ''}</div>`).join('')}</div>` : ''}
+        <div class="tiny muted" style="margin:4px 0 8px">${LBL('Record the amount actually received (bank advice). Less than the outstanding amount = a partial payment: the invoice stays open with its rest; the payment that completes the net amount closes it.', 'سجّل المبلغ المستلم فعلاً (إشعار البنك). أقل من المتبقي = دفعة جزئية: يبقى المستخلص مفتوحاً بمتبقيه، والدفعة التي تكمل الصافي تغلقه.')}</div>
+        <div class="fgrid"><label class="f"><span class="fll">${LBL('Payment date', 'تاريخ الدفعة')} <span class="req">*</span></span><input class="in" type="date" data-d max="${today}" ${mn ? `min="${mn}"` : ''}><div class="ive" data-ed></div></label>
+          <label class="f"><span class="fll">${LBL('Amount received', 'المبلغ المستلم')} <span class="req">*</span></span><input class="in num" type="number" min="0" step="any" data-a value="${rest ? +rest.toFixed(2) : ''}"><div class="ive" data-ea></div></label>
+          <label class="f"><span class="fll">${LBL('Bank reference', 'مرجع البنك / الإشعار')}</span><input class="in" data-r dir="auto"></label>
+          <label class="f"><span class="fll">${LBL('Note', 'ملاحظة')}</span><input class="in" data-n dir="auto"></label></div>
+        <div class="ivpk" data-k></div></div>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-sv>${T('save')}</button>`,
+      onMount: (el, close) => {
+        const di = el.querySelector('[data-d]'), ai = el.querySelector('[data-a]');
+        const chk = () => { const d = di.value, a = N(ai.value), e = {}; if (d && mn && d < mn) e.d = LBL(`on or after ${D.fmt(mn)}`, `في ${D.fmt(mn)} أو بعده`); if (d && d > today) e.d = LBL('not after today', 'لا يتجاوز اليوم');
+          if (ai.value !== '' && !(a > 0)) e.a = LBL('above 0', 'أكبر من صفر'); else if (a - rest > 0.01) e.a = LBL(`not more than the outstanding ${IVM(rest)}`, `لا يزيد عن المتبقي ${IVM(rest)}`);
+          el.querySelector('[data-ed]').textContent = e.d || ''; el.querySelector('[data-ea]').textContent = e.a || ''; di.classList.toggle('err', !!e.d); ai.classList.toggle('err', !!e.a);
+          const full = a > 0 && rest - a <= 0.01; el.querySelector('[data-k]').innerHTML = a > 0 && !e.a ? (full ? `<span class="bdg ok">${LBL('Completes the net amount – the invoice becomes Paid', 'تكمل صافي المستخلص – يصبح المستخلص مدفوعاً')}</span>` : `<span class="bdg warn">${LBL('Partial payment', 'دفعة جزئية')} · ${LBL('rest', 'المتبقي')} ${IVM(rest - a)}</span>`) : ''; return { e, full, d, a }; };
+        di.oninput = di.onchange = ai.oninput = chk; chk();
+        el.querySelector('[data-c]').onclick = close;
+        el.querySelector('[data-sv]').onclick = () => { const x = chk(); if (!x.d) { di.classList.add('err'); return toast(`${LBL('Payment date', 'تاريخ الدفعة')}: ${T('required')}`, 'bad'); } if (!(x.a > 0)) { ai.classList.add('err'); return toast(`${LBL('Amount received', 'المبلغ المستلم')}: ${T('required')}`, 'bad'); }
+          if (x.e.d || x.e.a) return toast(x.e.d || x.e.a, 'bad');
+          const r = clone(rec); r.pays = (r.pays || []).slice(); if (!r.pays.length && L.length && L[0].old) r.pays.push(...L.map(({ d, a }) => ({ id: uid(), d, a })));
+          r.pays.push({ id: uid(), d: x.d, a: +x.a.toFixed(2), ref: el.querySelector('[data-r]').value.trim(), note: el.querySelector('[data-n]').value.trim(), by: S.user.name, at: nowISO() });
+          if (x.full) r.releaseDate = x.d; else delete r.releaseDate;
+          const i = S.db.invoices.findIndex(y => y._id === rec._id); S.db.invoices[i] = stamp(r); touch('edit', `invoices: ${INV.label(rec)} – ${x.full ? 'paid' : 'partial payment'} ${IVM(x.a)} on ${x.d}`); toast(T('saved'), 'ok'); close(); render(true); };
+      } });
+  },
+  // the payments of an invoice (view): list + delete one (record manager)
+  payBox(rec, el, close) {
+    const L = INV.pays(rec); if (!L.length) return '';
+    const mgr = canRM('invoices');
+    return `<div class="ivpb"><h4>${LBL('Payments received', 'الدفعات المستلمة')}</h4>${L.map((x, i) => `<div class="ivpr"><span>${i + 1}</span><b>${D.fmt(x.d)}</b><em>${IVM(x.a)}</em>${x.ref ? `<i title="${h(x.note || '')}">${h(x.ref)}</i>` : x.note ? `<i>${h(x.note)}</i>` : ''}${mgr && x.id ? `<button class="btn sm ghost" data-pdel="${h(x.id)}" title="${h(LBL('Delete this payment', 'حذف هذه الدفعة'))}">${ic('trash')}</button>` : ''}</div>`).join('')}
+      <div class="ivpr tot"><span></span><b>${LBL('Received', 'المُحصَّل')}</b><em>${IVM(INV.paid(rec))}</em><i>${LBL('Outstanding', 'المتبقي')} ${IVM(INV.rest(rec))}</i></div></div>`;
   },
   // working days per week for the payment delay (record manager; others see the setting)
   wd(mgr) {
@@ -8393,6 +8530,7 @@ const INVF = {
   },
   // one step of the chain on a saved invoice (users of the page): only these dates change
   step(rec, k) {
+    if (k === 'releaseDate') return INVF.pay(rec);   // decision 188: a payment can be part of the net amount
     const m = MOD.invoices, r = clone(rec), today = todayISO(), F = m.F, keys = [k];
     if (k === 'clientApproval' && INV.needTax(rec)) keys.push('taxDate');   // the payment term counts from the tax invoice
     const s = INVF.sum(rec), pv = k === 'taxDate' ? ['submittal', rec.submittal] : INV.prev(rec, k);
@@ -11114,6 +11252,7 @@ PAGES.subinv = v => {
    building, LISTS() in core.js). */
 const LS_GROUPS = () => [
   [LBL('Lists of the pages', 'قوائم الصفحات'), ['resources', 'docTypes', 'invTypes', 'reviewCodes', 'disciplines', 'contractors', 'elements']],
+  [LBL('Stores & purchasing', 'المخازن والمشتريات'), ['stUnits', 'stCats']],
   [LBL('Settings', 'الإعدادات'), ['params']]
 ];   // 26-Nov-2026: the P6 activity codes have their own page (PAGES.codes); the access PINs moved to Users & permissions
 const LS_PAGE = { hse: 'hse', dc: 'dc', manpower: 'manpower', drawings: 'drawings', targets: 'drawings', invoices: 'invoices' };
@@ -11424,6 +11563,8 @@ const PERM_AREAS = [
   { k: 'v_drawings', g: 'v', en: 'Drawings – see the page and its register', ar: 'المخططات – ظهور الصفحة وسجلها' },
   { k: 'v_invoices', g: 'v', en: 'Invoices – see the page, the invoices and the financial position', ar: 'المستخلصات – ظهور الصفحة والمستخلصات والموقف المالي' },
   { k: 'v_subinv', g: 'v', en: 'Subcontractor invoices – see the page, the subcontracts, the invoices and approve the steps he is assigned to', ar: 'مستخلصات مقاولي الباطن – ظهور الصفحة والعقود والمستخلصات وتعميد الخطوات المعيّن عليها' },
+  { k: 'v_po', g: 'v', en: 'Purchase orders – see the page and the purchase orders of the project', ar: 'أوامر الشراء – ظهور الصفحة وأوامر الشراء في المشروع' },
+  { k: 'v_store', g: 'v', en: 'Site store – see the page, the stock, the receipts and the issues', ar: 'مخزن المشروع – ظهور الصفحة والمخزون والوارد والمنصرف' },
   { k: 'v_checks', g: 'v', en: 'Data checks – see the page of the data checks', ar: 'فحص البيانات – ظهور صفحة فحص البيانات' },
   { k: 'drep', g: 'e', en: 'Daily report – prepare and edit the daily report (and delete the reports he prepared)', ar: 'التقرير اليومي – إعداد وتعديل التقرير اليومي (وحذف التقارير التي أعدّها)' },
   { k: 'ctr', g: 'e', en: 'Progress – contractor %, actual dates, remaining duration, delay reasons', ar: 'الإنجاز – نسبة المقاول، التواريخ الفعلية، المدة المتبقية، أسباب التأخير' },
@@ -11433,6 +11574,8 @@ const PERM_AREAS = [
   { k: 'drawings', g: 'e', en: 'Drawings – register, submissions, reviews and targets', ar: 'المخططات – السجل والتقديمات والمراجعات والمستهدفات' },
   { k: 'invoices', g: 'e', en: 'Invoices – add new invoices', ar: 'المستخلصات – إضافة مستخلصات جديدة' },
   { k: 'sinv', g: 'e', en: 'Subcontractor invoices – prepare and edit subcontractor invoices', ar: 'مستخلصات مقاولي الباطن – إعداد وتعديل المستخلصات' },
+  { k: 'po', g: 'e', en: 'Purchase orders – raise and edit purchase orders (site engineers); the project manager approves on the approval path', ar: 'أوامر الشراء – رفع وتعديل أوامر الشراء (مهندسو المواقع)؛ ويعمدها مدير المشروع على مسار الاعتماد' },
+  { k: 'store', g: 'e', en: 'Site store – store keeper: materials, receipts, issues against approved issue requests, stock count', ar: 'مخزن المشروع – أمين المخزن: المواد، الوارد، الصرف بإذن صرف معتمد، الجرد' },
   { k: 'imp_drep', g: 'i', en: 'Daily report – import the Excel update template', ar: 'التقرير اليومي – استيراد قالب Excel للتحديث' },
   { k: 'imp_progress', g: 'i', en: 'Progress – import Excel (only the columns he may edit)', ar: 'الإنجاز – استيراد Excel (الأعمدة التي يملك تعديلها فقط)' },
   { k: 'imp_manpower', g: 'i', en: 'Manpower & equipment – import Excel', ar: 'العمالة والمعدات – استيراد Excel' },
@@ -11454,12 +11597,14 @@ const PERM_AREAS = [
   { k: 'cdocs', g: 'x', en: 'Contract documents – view the contract, BOQ and the other contract documents on Document Control', ar: 'المستندات التعاقدية – الاطلاع على العقد والمقايسة وباقي المستندات التعاقدية في التحكم بالوثائق' },
   { k: 'inv_step', g: 'x', en: 'Invoices – record the approval and payment steps (submission → consultant → owner → payment)', ar: 'المستخلصات – تسجيل خطوات الاعتماد والصرف (التقديم ← الاستشاري ← المالك ← الصرف)' },
   { k: 'scon', g: 'x', en: 'Subcontracts – prepare and edit the subcontracts and the subcontractors register', ar: 'عقود مقاولي الباطن – إعداد وتعديل العقود وسجل مقاولي الباطن' },
+  { k: 'po_st', g: 'x', en: 'Purchase orders – stores review: confirm what the company stores can supply (transfer) and send the rest to procurement', ar: 'أوامر الشراء – مراجعة المخازن: تأكيد ما يتوفر في مخازن الشركة (تحويل) وإرسال الباقي للمشتريات' },
+  { k: 'mir', g: 'x', en: 'Site store – raise issue requests (engineer / project manager) to the project store', ar: 'مخزن المشروع – رفع أذون الصرف (المهندس / مدير المشروع) إلى مخزن المشروع' },
   { k: 'nod', g: 'x', en: 'Notices of delay – prepare, print, export and record the submission of notices of delay (invoices, documents, drawings)', ar: 'إخطارات التأخير – إعداد وطباعة وتصدير وتسجيل تقديم إخطارات التأخير (المستخلصات، المستندات، المخططات)' }
 ];
 const PERM_SHORT = { users: ['Portal manager', 'مدير البوابة'], ulog: ['Activity log', 'سجل النشاط'], upres: ['Who is online', 'المتواجدون الآن'],
   cut: ['Cut-off', 'تاريخ القطع'], p6: ['P6 files', 'ملفات P6'], database: ['Database', 'قاعدة البيانات'], rsrc: ['Report sources & files', 'مصادر التقرير والملفات'], m4d: ['4D model', 'موديل 4D'], project: ['Project setup', 'إعداد المشروع'], lists: ['General lists', 'القوائم العامة'], codes: ['P6 activity codes', 'أكواد أنشطة P6'], ai: ['AI assistant', 'مساعد AI'],
-  ctr: ['Contractor %', 'المقاول %'], cons: ['Consultant %', 'الاستشاري %'], own: ['Owner %', 'المالك %'], hse: ['HSE', 'السلامة'], dc: ['DC', 'الوثائق'], manpower: ['Manpower', 'العمالة'], drawings: ['Drawings', 'المخططات'], invoices: ['Invoices', 'المستخلصات'], cdocs: ['Contract docs', 'المستندات التعاقدية'], inv_step: ['Approval steps', 'خطوات الاعتماد'], nod: ['Notices of delay', 'إخطارات التأخير'], drep: ['Daily report', 'التقرير اليومي'], sinv: ['Subcontractor invoices', 'مستخلصات الباطن'], scon: ['Subcontracts', 'عقود الباطن'] };
-[['drep', 'Daily report', 'التقرير اليومي'], ['progress', 'Progress', 'الإنجاز'], ['manpower', 'Manpower', 'العمالة'], ['hse', 'HSE', 'السلامة'], ['dc', 'DC', 'الوثائق'], ['drawings', 'Drawings', 'المخططات'], ['invoices', 'Invoices', 'المستخلصات'], ['checks', 'Data checks', 'فحص البيانات'], ['subinv', 'Subcontractor invoices', 'مستخلصات الباطن']].forEach(([k, en, ar]) => { PERM_SHORT['v_' + k] = [en, ar]; PERM_SHORT['imp_' + k] = [en, ar]; PERM_SHORT['rm_' + k] = [en, ar]; });
+  ctr: ['Contractor %', 'المقاول %'], cons: ['Consultant %', 'الاستشاري %'], own: ['Owner %', 'المالك %'], hse: ['HSE', 'السلامة'], dc: ['DC', 'الوثائق'], manpower: ['Manpower', 'العمالة'], drawings: ['Drawings', 'المخططات'], invoices: ['Invoices', 'المستخلصات'], cdocs: ['Contract docs', 'المستندات التعاقدية'], inv_step: ['Approval steps', 'خطوات الاعتماد'], nod: ['Notices of delay', 'إخطارات التأخير'], drep: ['Daily report', 'التقرير اليومي'], sinv: ['Subcontractor invoices', 'مستخلصات الباطن'], scon: ['Subcontracts', 'عقود الباطن'], po: ['Purchase orders', 'أوامر الشراء'], po_st: ['Stores review', 'مراجعة المخازن'], store: ['Store keeper', 'أمين المخزن'], mir: ['Issue requests', 'أذون الصرف'] };
+[['drep', 'Daily report', 'التقرير اليومي'], ['progress', 'Progress', 'الإنجاز'], ['manpower', 'Manpower', 'العمالة'], ['hse', 'HSE', 'السلامة'], ['dc', 'DC', 'الوثائق'], ['drawings', 'Drawings', 'المخططات'], ['invoices', 'Invoices', 'المستخلصات'], ['checks', 'Data checks', 'فحص البيانات'], ['subinv', 'Subcontractor invoices', 'مستخلصات الباطن'], ['po', 'Purchase orders', 'أوامر الشراء'], ['store', 'Site store', 'مخزن المشروع']].forEach(([k, en, ar]) => { PERM_SHORT['v_' + k] = [en, ar]; PERM_SHORT['imp_' + k] = [en, ar]; PERM_SHORT['rm_' + k] = [en, ar]; });
 // the matrix of the data pages: page → its keys per column (v view · e enter / edit · i import · r manage records · x page-specific)
 const PERM_ROWS = [
   { pg: 'drep', i0: 'file', v: 'v_drep', e: 'drep', i: 'imp_drep', r: 'rm_drep' },
@@ -11470,6 +11615,8 @@ const PERM_ROWS = [
   { pg: 'drawings', i0: 'layers', v: 'v_drawings', e: 'drawings', i: 'imp_drawings', r: 'rm_drawings' },
   { pg: 'invoices', i0: 'cash', v: 'v_invoices', e: 'invoices', i: 'imp_invoices', r: 'rm_invoices', x: ['inv_step'] },
   { pg: 'subinv', i0: 'doc', v: 'v_subinv', e: 'sinv', i: 'imp_subinv', r: 'rm_subinv', x: ['scon'] },
+  { pg: 'po', i0: 'cart', v: 'v_po', e: 'po', x: ['po_st'] },
+  { pg: 'store', i0: 'box', v: 'v_store', e: 'store', x: ['mir'] },
   { pg: 'nod', i0: 'warn', x: ['nod'] },
   { pg: 'checks', i0: 'check', v: 'v_checks' }
 ];
@@ -11763,6 +11910,358 @@ function changeMyPin() {
       };
     } });
 }
+
+/* ---------- PAGE SETTINGS (decision 189, 16-Dec-2026) ----------
+   Every data page edits the project inputs its calculations depend on from inside the page: a "Page settings" button in the top bar
+   opens the settings of that page only (project values such as the advance payment % and retention %, the lists with their terms such
+   as the invoice types – deductions, payment basis date and payment days –, the parameters and the approval paths).
+   The values are the same ones as Project setup / General lists: one store, so a change here shows on every page and in the reports.
+   A new project is still built the usual way (Project setup + General lists). Rights: project values = 'project', lists and parameters = 'lists',
+   approval paths = the platform manager; anyone who sees the page sees its settings read-only. */
+const PSET = {
+  // project values: [key, en, ar, kind] – kind pct (stored as a fraction, typed as %), n (number), int
+  PJ: { dpPct: ['Advance payment % (recovered from each work invoice)', 'نسبة الدفعة المقدمة (تُسترد من كل مستخلص أعمال)', 'pct'], retPct: ['Retention %', 'نسبة المحتجزات', 'pct'],
+    contractValue: ['Contract value (SAR)', 'قيمة العقد (ريال)', 'n'], totalVO: ['Total variation orders (SAR)', 'إجمالي الأوامر التغييرية (ريال)', 'n'],
+    workDays: ['Working days per week (payment delay)', 'أيام العمل في الأسبوع (تأخير الصرف)', 'int'],
+    stdHours: ['Hours per man-day – day shift', 'ساعات اليوم – الوردية النهارية', 'n'], nightHours: ['Hours per man-day – night shift', 'ساعات اليوم – الوردية الليلية', 'n'] },
+  PR: { designWeight: ['Design drawings weight in engineering progress', 'وزن المخططات التصميمية في الإنجاز الهندسي'], shopWeight: ['Shop drawings weight in engineering progress', 'وزن المخططات التنفيذية في الإنجاز الهندسي'],
+    creditURShop: ['Credit – shop drawing submitted, review pending', 'نسبة احتساب المخطط التنفيذي المقدم قيد المراجعة'], creditURDesign: ['Credit – design drawing submitted', 'نسبة احتساب المخطط التصميمي المقدم'],
+    drwReviewDays: ['Drawing review period (calendar days)', 'مدة مراجعة المخططات (يوم تقويمي)'], lookahead: ['Progress look-ahead window (days)', 'نافذة النظرة المستقبلية للإنجاز (يوم)'] },
+  // page → its settings: pj project values, pr parameters, ls lists, apv approval paths, x extra tools
+  DEF: {
+    invoices: { pj: ['dpPct', 'retPct', 'workDays', 'contractValue', 'totalVO'], ls: ['invTypes'], note: ['Payment due date = the basis date of the type (submission / consultant approval / owner approval / tax invoice) + its payment days. Deductions per type: retention and advance recovery.', 'تاريخ استحقاق الدفع = تاريخ أساس النوع (التقديم / اعتماد الاستشاري / اعتماد المالك / الفاتورة الضريبية) + مدة الدفع. الاستقطاعات حسب النوع: المحتجزات واسترداد الدفعة المقدمة.'] },
+    drawings: { pr: ['designWeight', 'shopWeight', 'creditURShop', 'creditURDesign', 'drwReviewDays'], ls: ['reviewCodes', 'elements', 'disciplines'] },
+    dc: { ls: ['docTypes', 'disciplines'] },
+    manpower: { pj: ['stdHours', 'nightHours'], ls: ['resources', 'contractors'] },
+    hse: { ls: ['contractors'] },
+    drep: { pj: ['stdHours', 'nightHours'], ls: ['resources'] },
+    progress: { pr: ['lookahead', 'planBasis'] },
+    subinv: { apv: ['scon', 'sinv'] },
+    po: { apv: ['po'], ls: ['stUnits'] },
+    store: { apv: ['mir'], ls: ['stUnits', 'stCats'] }
+  },
+  has: pg => !!PSET.DEF[pg],
+  btn: () => `<button class="btn sm pset-b" data-pset title="${h(LBL('The project inputs this page calculates with – edit them here', 'مدخلات المشروع التي تحسب بها هذه الصفحة – عدّلها من هنا'))}">${ic('gear')}<span class="l">${LBL('Page settings', 'إعدادات الصفحة')}</span></button>`,
+  lname: k => LIST_DEF[k] ? LBL(LIST_DEF[k].en, LIST_DEF[k].ar) : k,
+  open(pg) {
+    const D0 = PSET.DEF[pg]; if (!D0) return;
+    const P = clone(S.db.project), PR = clone(S.db.params || {}), L = {}; (D0.ls || []).forEach(k => { const c = (S.db.lists || {})[k] || []; L[k] = clone(c.length ? c : (typeof STO !== 'undefined' && STO.SEED[k]) || []); });
+    const edP = hasPerm('project'), edL = hasPerm('lists'), dP = edP ? '' : 'disabled', dL = edL ? '' : 'disabled';
+    const pjF = k => { const [en, ar, kd] = PSET.PJ[k], v = P[k]; const val = v === '' || v == null ? '' : kd === 'pct' ? +(N(v) * 100).toFixed(4) : v;
+      return `<label class="f"><span class="fll">${LBL(en, ar)}</span><div class="pset-in"><input class="in num" type="number" step="any" min="0" data-pj="${k}" value="${h(val)}" ${dP}>${kd === 'pct' ? '<em>%</em>' : ''}</div></label>`; };
+    const prF = k => k === 'planBasis' ? `<label class="f"><span class="fll">${T('pl_basis')}</span><select class="in" data-pr="planBasis" ${dL}><option value="bl" ${PR.planBasis !== 'upd' ? 'selected' : ''}>${T('pl_basis_bl')}</option><option value="upd" ${PR.planBasis === 'upd' ? 'selected' : ''}>${T('pl_basis_upd')}</option></select></label>`
+      : `<label class="f"><span class="fll">${LBL(...PSET.PR[k])}</span><input class="in num" type="number" step="any" data-pr="${k}" value="${h(PR[k] ?? '')}" ${dL}></label>`;
+    const lsT = k => { const def = LIST_DEF[k]; if (!def) return ''; const U = typeof lsUse === 'function' ? lsUse(k) : new Map();
+      return `<div class="pset-ls" data-ls="${k}"><div class="pset-lh"><b>${h(PSET.lname(k))}</b><span class="tiny muted">${fmtN(L[k].length)}</span>${edL ? `<button class="btn sm" data-lad="${k}">${ic('plus')}${LBL('Add row', 'إضافة صف')}</button>` : ''}</div>
+        <div class="tw"><table class="t pset-t"><thead><tr>${def.cols.map(c => `<th>${LBL(c[1], c[2])}</th>`).join('')}<th></th></tr></thead><tbody>${L[k].map((it, i) => `<tr data-i="${i}">${def.cols.map(c => { const v = it[c[0]] ?? '', o = c[3];
+          return `<td>${Array.isArray(o) ? `<select class="in" data-c="${c[0]}" ${dL}><option value=""></option>${o.map(x => `<option value="${h(x)}" ${x === v ? 'selected' : ''}>${h(E(x))}</option>`).join('')}</select>` : `<input class="in ${o === 'n' ? 'num' : ''}" ${o === 'n' ? 'type="number" step="any"' : 'dir="auto"'} data-c="${c[0]}" value="${h(v)}" ${dL || (c[0] === 'v' && U.has(it.v) ? 'readonly title="' + h(LBL('Used by records – the value stays; edit the other columns', 'مستخدم في السجلات – تبقى القيمة وتُعدّل باقي الأعمدة')) + '"' : '')}>`}</td>`; }).join('')}
+          <td>${edL && !U.has(it.v) ? `<button class="btn sm ghost" data-ldel="${i}" title="${h(T('del'))}">${ic('trash')}</button>` : U.has(it.v) ? `<span class="tiny muted" title="${h(LBL('Used by records', 'مستخدم في السجلات'))}">${fmtN(U.get(it.v).n)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div></div>`; };
+    const apvB = k => APV.KINDS[k] ? `<div class="pset-ap"><b>${h(LBL(...APV.KINDS[k]))}</b><span class="tiny muted">${APV.chain(k).map(APV.sname).map(h).join(' ← ')}</span>${APV.canCfg() ? `<button class="btn sm" data-apv="${k}">${ic('gear')}${LBL('Approval path', 'مسار الاعتماد')}</button>` : ''}</div>` : '';
+    const sec = (t, body) => body ? `<section class="pset-s"><h4>${t}</h4>${body}</section>` : '';
+    const body = () => `<div class="pset">${D0.note ? `<div class="notice info">${ic('info')}<div>${LBL(...D0.note)}</div></div>` : ''}
+      ${sec(LBL('Project values', 'قيم المشروع'), (D0.pj || []).length ? `<div class="fgrid pset-g">${D0.pj.map(pjF).join('')}</div>${edP ? '' : `<div class="tiny muted">${ic('lock')}${LBL('Changed by users with the Project setup right.', 'يعدّلها من لديه صلاحية إعداد المشروع.')}</div>`}` : '')}
+      ${sec(LBL('Parameters', 'المعايير'), (D0.pr || []).length ? `<div class="fgrid pset-g">${D0.pr.map(prF).join('')}</div>` : '')}
+      ${sec(LBL('Lists & terms', 'القوائم والشروط'), (D0.ls || []).filter(k => LIST_DEF[k]).map(lsT).join('') + ((D0.ls || []).length && !edL ? `<div class="tiny muted">${ic('lock')}${LBL('Changed by users with the General lists right.', 'يعدّلها من لديه صلاحية القوائم العامة.')}</div>` : ''))}
+      ${sec(LBL('Approval paths', 'مسارات الاعتماد'), (D0.apv || []).map(apvB).join(''))}
+      <div class="tiny muted pset-f">${LBL('The same values as Project setup and General lists – a change here applies to every page and report of this project.', 'نفس قيم إعداد المشروع والقوائم العامة – التعديل هنا يسري على كل صفحات وتقارير هذا المشروع.')}</div></div>`;
+    modal({ title: `${LBL('Page settings', 'إعدادات الصفحة')} — ${h(T(pg))}`, size: 'lg', body: `<div data-pb>${body()}</div>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T(edP || edL ? 'cancel' : 'close')}</button>${edP || edL ? `<button class="btn pri" data-sv>${T('save')}</button>` : ''}`,
+      onMount: (el, close) => {
+        const box = el.querySelector('[data-pb]');
+        const read = () => { box.querySelectorAll('[data-ls]').forEach(t => { const k = t.dataset.ls; t.querySelectorAll('tr[data-i]').forEach(tr => { const it = L[k][+tr.dataset.i]; tr.querySelectorAll('[data-c]').forEach(i => { const c = LIST_DEF[k].cols.find(x => x[0] === i.dataset.c); it[i.dataset.c] = c && c[3] === 'n' ? (i.value === '' ? '' : Number(i.value)) : i.value.trim(); }); }); });
+          box.querySelectorAll('[data-pj]').forEach(i => { const kd = PSET.PJ[i.dataset.pj][2]; P[i.dataset.pj] = i.value === '' ? '' : kd === 'pct' ? Number(i.value) / 100 : Number(i.value); });
+          box.querySelectorAll('[data-pr]').forEach(i => { PR[i.dataset.pr] = i.dataset.pr === 'planBasis' ? i.value : (i.value === '' ? '' : Number(i.value)); }); };
+        const wire = () => {
+          box.querySelectorAll('[data-lad]').forEach(b => b.onclick = () => { read(); L[b.dataset.lad].push({ v: '' }); box.innerHTML = body(); wire(); const t = box.querySelector(`[data-ls="${b.dataset.lad}"] tr:last-child [data-c="v"]`); if (t) t.focus(); });
+          box.querySelectorAll('[data-ldel]').forEach(b => b.onclick = () => { read(); L[b.closest('[data-ls]').dataset.ls].splice(+b.dataset.ldel, 1); box.innerHTML = body(); wire(); });
+          box.querySelectorAll('[data-apv]').forEach(b => b.onclick = () => { close(); APV.cfg(b.dataset.apv); });
+        };
+        wire();
+        el.querySelector('[data-c]').onclick = close;
+        const sv = el.querySelector('[data-sv]'); if (sv) sv.onclick = () => {
+          read(); const chg = [];
+          const bad = [...box.querySelectorAll('[data-pj]')].find(i => i.value !== '' && !(Number(i.value) >= 0)); if (bad) { bad.classList.add('err'); return toast(LBL('Enter a value of 0 or more', 'أدخل قيمة صفر أو أكثر'), 'bad'); }
+          const wd = P.workDays; if (wd !== undefined && wd !== '' && !(wd >= 1 && wd <= 7)) return toast(LBL('Working days per week: 1–7', 'أيام العمل في الأسبوع: 1–7'), 'bad');
+          if (edP && (D0.pj || []).some(k => String(P[k] ?? '') !== String(S.db.project[k] ?? ''))) { S.db.project = stamp(P); chg.push('project'); }
+          if (edL && (D0.pr || []).some(k => String(PR[k] ?? '') !== String((S.db.params || {})[k] ?? ''))) { S.db.params = stamp(PR); chg.push('parameters'); }
+          if (edL && (D0.ls || []).length) { const NL = clone(S.db.lists); let n = 0;
+            for (const k of D0.ls) { if (!LIST_DEF[k]) continue; const items = L[k].filter(x => String(x.v || '').trim()).map(x => { Object.keys(x).forEach(c => { if (x[c] === '') delete x[c]; }); x.v = String(x.v).trim(); return x; });
+              if (new Set(items.map(x => x.v)).size !== items.length) return toast(`${PSET.lname(k)}: ${LBL('a value is repeated', 'قيمة مكررة')}`, 'bad');
+              if (JSON.stringify(items) !== JSON.stringify(NL[k] || [])) { NL[k] = items; n++; } }
+            if (n) { S.db.lists = stamp(NL); chg.push('lists'); } }
+          if (chg.length) { touch('page settings', `${pg}: ${chg.join(', ')}`); toast(T('saved'), 'ok'); } close(); render(true); };
+      } });
+  }
+};
+
+/* ---------- PURCHASE ORDERS + SITE STORE (decisions 192–193, 16-Dec-2026) – first version, to be refined with Yasser ----------
+   Purchase orders (db.pos): raised by the site engineers (right 'po') → approved by the project manager on the approval path 'po'
+   (APV, same mechanism as the subcontracts) → sent to the Stores portal: the stores review ('po_st') confirms, line by line, the quantity
+   the company stores can supply (a transfer to the site) → the rest goes straight to the Procurement portal. Each step is mirrored into the
+   portal databases (PDB: st › pos, pr › pos) so the portals see it.
+   Site store (db.mats materials, db.stx movements, db.mirs issue requests): the store keeper ('store') records the receipts (supplier delivery,
+   transfer from the company stores, linked to a purchase order) and issues materials only against an issue request raised by the engineer /
+   project manager ('mir', approval path 'mir'); the stock follows every receipt / issue / count automatically and is mirrored to the Stores
+   portal (st › stores, one record per project) for the periodic review of the project stores.
+   Records: pos {_id, no, date, need, title, loc, just, lines [{id, d, m, u, q, sp, avl}], apv, str {by, n, at, note}, prc {at, n}}
+            mats {_id, code, name, u, cat, min, note} · stx {_id, no, kind in|out|adj, date, src sup|co, po, mir, party, ref, lines [{m, q}], note}
+            mirs {_id, no, date, for, lines [{id, m, q}], note, apv, cxl} */
+const STO = {
+  SEED: {
+    stUnits: [['m³', 'م³'], ['m²', 'م²'], ['m', 'م.ط'], ['ton', 'طن'], ['kg', 'كجم'], ['pcs', 'قطعة'], ['bag', 'كيس'], ['roll', 'لفة'], ['sheet', 'لوح'], ['L', 'لتر'], ['set', 'طقم'], ['box', 'كرتونة'], ['drum', 'برميل'], ['lot', 'مقطوعية']].map(([v, ar]) => ({ v, ar })),
+    stCats: [['Concrete & cement', 'خرسانة وأسمنت'], ['Steel & rebar', 'حديد وتسليح'], ['Blocks & masonry', 'بلوك ومباني'], ['Formwork & timber', 'شدات وأخشاب'], ['Waterproofing & insulation', 'عزل مائي وحراري'], ['Finishes', 'تشطيبات'], ['Plumbing', 'سباكة'], ['Electrical', 'كهرباء'], ['HVAC', 'تكييف'], ['Tools & consumables', 'عدد ومستهلكات'], ['Safety (PPE)', 'أدوات سلامة'], ['Other', 'أخرى']].map(([v, ar]) => ({ v, ar }))
+  },
+  list: k => { const L = (S.db.lists || {})[k]; return L && L.length ? L : STO.SEED[k]; },
+  uOpts: sel => STO.list('stUnits').map(x => `<option value="${h(x.v)}" ${x.v === sel ? 'selected' : ''}>${h(LV(x))}</option>`).join(''),
+  cOpts: sel => `<option value=""></option>` + STO.list('stCats').map(x => `<option value="${h(x.v)}" ${x.v === sel ? 'selected' : ''}>${h(LV(x))}</option>`).join(''),
+  uName: v => { const x = STO.list('stUnits').find(y => y.v === v); return x ? LV(x) : v || ''; },
+  cName: v => { const x = STO.list('stCats').find(y => y.v === v); return x ? LV(x) : v || ''; },
+  mats: () => live(S.db.mats || []).sort((a, b) => String(a.code).localeCompare(String(b.code))),
+  mat: id => (S.db.mats || []).find(m => m._id === id),
+  mName: id => { const m = STO.mat(id); return m ? m.name : ''; },
+  next(coll, pfx, w) { const n = Math.max(0, ...live(S.db[coll] || []).map(r => String(r.no || r.code || '')).filter(x => x.startsWith(pfx + '-')).map(x => N(x.slice(pfx.length + 1)))) + 1; return `${pfx}-${String(n).padStart(w || 3, '0')}`; },
+  // stock of a material from the movements: in +, out −, adj ± (signed)
+  bal() { const B = new Map(); live(S.db.stx || []).forEach(x => (x.lines || []).forEach(l => { const s = x.kind === 'out' ? -1 : 1, b = B.get(l.m) || { in: 0, out: 0, adj: 0 }; if (x.kind === 'in') b.in += N(l.q); else if (x.kind === 'out') b.out += N(l.q); else b.adj += N(l.q); B.set(l.m, b); })); B.forEach(b => b.bal = b.in - b.out + b.adj); return B; },
+  qty: (B, id) => (B.get(id) || { bal: 0 }).bal,
+  save(coll, r, act) { S.db[coll] = S.db[coll] || []; const i = S.db[coll].findIndex(x => x._id === r._id); stamp(r); if (i >= 0) S.db[coll][i] = r; else S.db[coll].push(r); touch(act || 'edit', `${coll}: ${r.no || r.code || ''}`); },
+  // a material by name + unit: found, or added to the store list
+  matOf(name, u, cat) { name = String(name || '').trim(); if (!name) return null; const f = STO.mats().find(m => m.name.trim().toLowerCase() === name.toLowerCase() && (!u || m.u === u)); if (f) return f._id;
+    const m = { _id: uid(), code: STO.next('mats', 'M', 4), name, u: u || 'pcs', cat: cat || '' }; STO.save('mats', m, 'add'); return m._id; },
+  /* the portal databases see the project: the record goes into the portal copy on this device (PDB), synced when the portal database is linked */
+  async mirror(k, coll, rec) { try { if (typeof PDB === 'undefined' || !ENT || !PDB.PC[k]) return; const d = await PDB.get(k); d.colls = d.colls || {}; const L = d.colls[coll] = d.colls[coll] || [];
+    const r = Object.assign(clone(rec), { _id: `${S.db.id}:${rec._id}`, proj: { id: S.db.id, number: S.db.project.number, code: S.db.project.code, name: S.db.project.name }, _at: nowISO(), _by: S.user ? S.user.name : '' });
+    const i = L.findIndex(x => x._id === r._id); if (i >= 0) L[i] = r; else L.push(r); await PDB.save(k, d, `${coll} from ${S.db.project.code}`, rec.no || ''); } catch (e) { console.warn('portal mirror', e); } },
+  stockSnap() { const B = STO.bal(); STO.mirror('st', 'stores', { _id: 'stock', at: nowISO(), items: STO.mats().map(m => ({ code: m.code, name: m.name, u: m.u, cat: m.cat || '', min: N(m.min), bal: STO.qty(B, m._id) })) }); },
+  xl: async (name, rows, w) => saveOutput(FN.name(name, 'xlsx'), await XLSXW.build([{ name: name.slice(0, 30), rows, styles: { headerRows: [0] }, widths: w || rows[0].map(() => 18), freeze: 'A2', autoFilter: 1 }]), 'Exports')
+};
+APV.KINDS.po = ['Purchase orders', 'أوامر الشراء']; APV.KINDS.mir = ['Issue requests', 'أذون الصرف'];
+APV.DEF.po = [['prep', 'Raised – site engineer', 'الرفع – مهندس الموقع'], ['pm', 'Project manager', 'مدير المشروع']];
+APV.DEF.mir = [['prep', 'Raised – engineer / project manager', 'الرفع – المهندس / مدير المشروع']];
+{ const e0 = APV.editK; APV.editK = kind => kind === 'po' ? 'po' : kind === 'mir' ? 'mir' : e0(kind); }
+
+/* ================= PURCHASE ORDERS ================= */
+const PO = {
+  // stage of a purchase order: draft · ret (returned) · apv (in approval) · st (at the stores) · prc (at procurement) · done (all from the stores) · cxl
+  stage(r) { if (r.cxl) return 'cxl'; const s = APV.state(r, 'po').st; if (s !== 'ok') return s === 'sub' ? 'apv' : s; if (!r.str) return 'st'; return (r.lines || []).some(l => N(l.q) - N(l.avl) > 0.0001) ? 'prc' : 'done'; },
+  SN: { draft: ['Draft', 'مسودة', ''], ret: ['Returned', 'معاد للتعديل', 'bad'], apv: ['Awaiting PM approval', 'بانتظار تعميد مدير المشروع', 'warn'], st: ['At the stores (review)', 'لدى المخازن (مراجعة)', 'info'], prc: ['At procurement', 'لدى المشتريات', 'navy'], done: ['Supplied from the stores', 'مورّد من المخازن', 'ok'], cxl: ['Cancelled', 'ملغي', ''] },
+  sb: k => `<span class="bdg ${PO.SN[k][2]}">${h(LBL(PO.SN[k][0], PO.SN[k][1]))}</span>`,
+  // received on the site against the order (receipts linked to it), per line by material
+  recv(r) { const M = new Map(); live(S.db.stx || []).filter(x => x.kind === 'in' && x.po === r._id).forEach(x => (x.lines || []).forEach(l => M.set(l.pl || l.m, (M.get(l.pl || l.m) || 0) + N(l.q)))); return M; },
+  rPct(r) { const M = PO.recv(r), q = sum(r.lines || [], l => N(l.q)); return q ? Math.min(1, sum(r.lines || [], l => Math.min(N(l.q), M.get(l.id) || 0)) / q) : 0; },
+  canEd: r => can('po') && !r.cxl && ['draft', 'ret', 'apv'].includes(PO.stage(r)),
+  save(r, act) { STO.save('pos', r, act); const s = PO.stage(r); if (s === 'st' || s === 'prc' || s === 'done') STO.mirror('st', 'pos', PO.snap(r)); if (s === 'prc') STO.mirror('pr', 'pos', PO.snap(r)); toast(T('saved'), 'ok'); render(true); },
+  snap: r => ({ _id: r._id, no: r.no, date: r.date, need: r.need || '', title: r.title || '', loc: r.loc || '', stage: PO.stage(r), lines: (r.lines || []).map(l => ({ d: l.d, u: l.u, q: N(l.q), avl: N(l.avl), buy: Math.max(0, N(l.q) - N(l.avl)), sp: l.sp || '' })), pm: ((r.apv || {}).t || {}).pm || null, str: r.str || null })
+};
+PAGES.po = v => {
+  const st = S.ui.po = S.ui.po || { f: 'all', q: '' }, all = live(S.db.pos || []).sort((a, b) => String(b.no).localeCompare(String(a.no)));
+  const cnt = k => all.filter(r => PO.stage(r) === k).length, F = [['all', LBL('All', 'الكل'), all.length], ...['draft', 'ret', 'apv', 'st', 'prc', 'done', 'cxl'].map(k => [k, LBL(PO.SN[k][0], PO.SN[k][1]), cnt(k)])];
+  const q = st.q.trim().toLowerCase(), rows = all.filter(r => (st.f === 'all' || PO.stage(r) === st.f) && (!q || [r.no, r.title, r.loc, r.just, ...(r.lines || []).map(l => l.d)].join(' ').toLowerCase().includes(q)));
+  const k = (t, val, s, cls) => `<div class="kpi ${cls || ''}"><div class="k">${t}</div><div class="v">${val}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+  v.innerHTML = `<div class="prc">${pageHead(T('po'), LBL('Purchase orders of the site: raised by the site engineers, approved by the project manager, reviewed by the stores (what the company stores can supply is transferred) and the rest sent to procurement.', 'أوامر الشراء للموقع: يرفعها مهندسو المواقع، ويعمدها مدير المشروع، وتراجعها المخازن (ما يتوفر في مخازن الشركة يُحوّل للموقع) ويُرسل الباقي للمشتريات.'),
+      `${can('po') ? `<button class="btn pri" data-new>${ic('plus')}${LBL('New purchase order', 'أمر شراء جديد')}</button>` : ''}<button class="btn" data-xl>${ic('dl')}${T('export_xlsx')}</button>`)}
+    <div class="prc-flow">${[['po', LBL('Raised', 'الرفع'), LBL('site engineer', 'مهندس الموقع')], ['pm', LBL('Approved', 'التعميد'), LBL('project manager', 'مدير المشروع')], ['st', LBL('Stores review', 'مراجعة المخازن'), LBL('Stores portal', 'بوابة المخازن')], ['pr', LBL('Purchasing', 'الشراء'), LBL('Procurement portal', 'بوابة المشتريات')], ['in', LBL('Received on site', 'الاستلام بالموقع'), LBL('site store', 'مخزن المشروع')]].map(([c, a, b], i) => `<div class="pf-s"><i>${i + 1}</i><b>${a}</b><span>${b}</span></div>`).join('<span class="pf-a">‹</span>')}</div>
+    <div class="grid g5 prc-k">${k(LBL('Purchase orders', 'أوامر الشراء'), fmtN(all.length), `${fmtN(cnt('draft') + cnt('ret'))} ${LBL('drafts / returned', 'مسودة / معاد')}`)}${k(LBL('Awaiting PM approval', 'بانتظار تعميد المدير'), fmtN(cnt('apv')), '', cnt('apv') ? 'warn' : '')}${k(LBL('At the stores', 'لدى المخازن'), fmtN(cnt('st')), LBL('review of availability', 'مراجعة التوفر'), cnt('st') ? 'info' : '')}${k(LBL('At procurement', 'لدى المشتريات'), fmtN(cnt('prc')), '')}${k(LBL('Received on site', 'المستلم بالموقع'), fmtP(all.filter(r => ['prc', 'done'].includes(PO.stage(r))).length ? sum(all.filter(r => ['prc', 'done'].includes(PO.stage(r))), PO.rPct) / all.filter(r => ['prc', 'done'].includes(PO.stage(r))).length : 0, 0), LBL('of the approved quantities', 'من الكميات المعمدة'), 'ok')}</div>
+    <div class="tbar"><input class="in search" data-q placeholder="${h(LBL('Search no, title, location, item…', 'بحث بالرقم، العنوان، الموقع، الصنف…'))}" value="${h(st.q)}"><div class="seg prc-f">${F.map(([k2, l, n]) => `<button class="${st.f === k2 ? 'on' : ''}" data-f="${k2}">${l} <em>${n}</em></button>`).join('')}</div></div>
+    ${rows.length ? `<div class="tw"><table class="t prc-t"><thead><tr><th>${LBL('No.', 'الرقم')}</th><th>${LBL('Date', 'التاريخ')}</th><th>${LBL('Title · location', 'العنوان · الموقع')}</th><th class="n">${LBL('Items', 'الأصناف')}</th><th>${LBL('Required by', 'مطلوب في')}</th><th>${LBL('Approval', 'الاعتماد')}</th><th>${LBL('Stage', 'المرحلة')}</th><th class="n">${LBL('Received', 'المستلم')}</th></tr></thead>
+      <tbody>${rows.map(r => { const s = PO.stage(r), late = r.need && r.need < todayISO() && !['done', 'cxl'].includes(s) && PO.rPct(r) < 1; return `<tr class="cl" data-id="${r._id}"><td><b>${h(r.no)}</b>${r.rev ? ` <span class="bdg navy">Rev ${r.rev}</span>` : ''}</td><td class="nw">${D.fmt(r.date)}</td><td><div>${h(r.title || '')}</div>${r.loc ? `<div class="tiny muted">${h(r.loc)}</div>` : ''}</td><td class="n">${fmtN((r.lines || []).length)}</td><td class="nw ${late ? 'bad' : ''}">${D.fmt(r.need) || '—'}</td><td>${APV.line(r, 'po', { mini: 1 })}</td><td>${PO.sb(s)}</td><td class="n">${['prc', 'done'].includes(s) ? fmtP(PO.rPct(r), 0) : '—'}</td></tr>`; }).join('')}</tbody></table></div>`
+      : `<div class="empty">${ic('cart')}<div>${all.length ? LBL('No purchase order matches the filter.', 'لا يوجد أمر شراء يطابق الفلتر.') : LBL('No purchase orders yet.', 'لا توجد أوامر شراء بعد.')}</div></div>`}</div>`;
+  const qi = v.querySelector('[data-q]'); qi.oninput = () => { st.q = qi.value; clearTimeout(PO._t); PO._t = setTimeout(() => { render(true); const x = document.querySelector('.prc [data-q]'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 300); };
+  v.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { st.f = b.dataset.f; render(true); });
+  v.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => PO.open(all.find(r => r._id === tr.dataset.id)));
+  const nb = v.querySelector('[data-new]'); if (nb) nb.onclick = () => PO.edit(null);
+  v.querySelector('[data-xl]').onclick = () => STO.xl('Purchase Orders', [['PO No', 'Date', 'Title', 'Location', 'Required by', 'Stage', 'Item', 'Unit', 'Qty', 'From company stores', 'To procure', 'Specification'], ...all.flatMap(r => (r.lines || []).map(l => [r.no, r.date, r.title || '', r.loc || '', r.need || '', LBL(...PO.SN[PO.stage(r)].slice(0, 2)), l.d, STO.uName(l.u), N(l.q), r.str ? N(l.avl) : null, r.str ? Math.max(0, N(l.q) - N(l.avl)) : null, l.sp || '']))]);
+};
+PO.edit = function (rec) {
+  const isNew = !rec, r = isNew ? { _id: uid(), no: STO.next('pos', 'PO'), date: todayISO(), lines: [{ id: uid(), d: '', u: 'pcs', q: '' }] } : clone(rec);
+  const mats = STO.mats();
+  const line = (l, i) => `<tr data-i="${i}"><td class="c">${i + 1}</td><td><input class="in" data-l="d" list="po-mats" value="${h(l.d || '')}" dir="auto" placeholder="${h(LBL('Material / item', 'المادة / الصنف'))}"></td><td><select class="in" data-l="u">${STO.uOpts(l.u)}</select></td><td><input class="in num" type="number" min="0" step="any" data-l="q" value="${h(l.q ?? '')}"></td><td><input class="in" data-l="sp" value="${h(l.sp || '')}" dir="auto" placeholder="${h(LBL('Specification / brand / size', 'المواصفة / الماركة / المقاس'))}"></td><td><button class="btn sm ghost" data-ldel="${i}">${ic('trash')}</button></td></tr>`;
+  modal({ title: `${T('po')} — ${isNew ? LBL('New', 'جديد') : h(r.no)}`, size: 'lg', body: `<div class="prc-e"><div class="fgrid prc-g">
+      <label class="f"><span class="fll">${LBL('PO No.', 'رقم أمر الشراء')}</span><input class="in" data-k="no" value="${h(r.no)}" dir="ltr"></label>
+      <label class="f"><span class="fll">${LBL('Date', 'التاريخ')} <span class="req">*</span></span><input class="in" type="date" data-k="date" value="${h(r.date || '')}"></label>
+      <label class="f"><span class="fll">${LBL('Required on site by', 'مطلوب بالموقع في')}</span><input class="in" type="date" data-k="need" value="${h(r.need || '')}"></label>
+      <label class="f s2"><span class="fll">${LBL('Title', 'العنوان')} <span class="req">*</span></span><input class="in" data-k="title" value="${h(r.title || '')}" dir="auto" placeholder="${h(LBL('e.g. Rebar for the 3rd floor slab', 'مثال: حديد تسليح سقف الدور الثالث'))}"></label>
+      <label class="f"><span class="fll">${LBL('Location / activity', 'الموقع / النشاط')}</span><input class="in" data-k="loc" value="${h(r.loc || '')}" dir="auto"></label>
+      <label class="f s3"><span class="fll">${LBL('Justification', 'المبرر')}</span><input class="in" data-k="just" value="${h(r.just || '')}" dir="auto"></label></div>
+    <h4>${LBL('Items', 'الأصناف')}</h4><div class="tw"><table class="t prc-lt"><thead><tr><th>#</th><th>${LBL('Material / item', 'المادة / الصنف')}</th><th>${LBL('Unit', 'الوحدة')}</th><th>${LBL('Quantity', 'الكمية')}</th><th>${LBL('Specification', 'المواصفة')}</th><th></th></tr></thead><tbody data-lb></tbody></table></div>
+    <button class="btn sm" data-lad>${ic('plus')}${LBL('Add item', 'إضافة صنف')}</button><datalist id="po-mats">${mats.map(m => `<option value="${h(m.name)}">${h(m.code)} · ${h(STO.uName(m.u))}</option>`).join('')}</datalist>
+    ${!isNew && APV.state(rec, 'po').done ? `<div class="notice warn">${ic('warn')}<div>${LBL('Saving a change closes the approvals of this order: it is approved again from the first step.', 'حفظ أي تعديل يغلق اعتمادات هذا الأمر: ويُعمد من جديد من الخطوة الأولى.')}</div></div>` : ''}</div>`,
+    foot: `${!isNew && can('po') ? `<button class="btn danger" data-cxl>${ic('x')}${LBL('Cancel the order', 'إلغاء الأمر')}</button>` : ''}<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn" data-sv>${T('save')}</button><button class="btn pri" data-ss>${ic('ok')}${LBL('Save & send for approval', 'حفظ وإرسال للتعميد')}</button>`,
+    onMount: (el, close) => {
+      const lb = el.querySelector('[data-lb]');
+      const read = () => { el.querySelectorAll('[data-k]').forEach(i => { r[i.dataset.k] = i.value.trim(); }); lb.querySelectorAll('tr').forEach(tr => { const l = r.lines[+tr.dataset.i]; tr.querySelectorAll('[data-l]').forEach(i => { l[i.dataset.l] = i.dataset.l === 'q' ? (i.value === '' ? '' : Number(i.value)) : i.value.trim(); }); const m = mats.find(x => x.name === l.d); l.m = m ? m._id : ''; }); };
+      const draw = () => { lb.innerHTML = r.lines.map(line).join('');
+        lb.querySelectorAll('[data-l="d"]').forEach(i => i.onchange = () => { const m = mats.find(x => x.name === i.value.trim()); if (m) { const u = i.closest('tr').querySelector('[data-l="u"]'); u.value = m.u; } });
+        lb.querySelectorAll('[data-ldel]').forEach(b => b.onclick = () => { read(); if (r.lines.length > 1) r.lines.splice(+b.dataset.ldel, 1); draw(); }); };
+      draw();
+      el.querySelector('[data-lad]').onclick = () => { read(); r.lines.push({ id: uid(), d: '', u: 'pcs', q: '' }); draw(); const x = [...lb.querySelectorAll('[data-l="d"]')].pop(); if (x) x.focus(); };
+      el.querySelector('[data-c]').onclick = close;
+      const go = send => { read(); r.lines = r.lines.filter(l => l.d || N(l.q)); r.lines.forEach(l => { l.id = l.id || uid(); });
+        if (!r.date || !r.title) return toast(`${T('required')}: ${[!r.date && LBL('Date', 'التاريخ'), !r.title && LBL('Title', 'العنوان')].filter(Boolean).join('، ')}`, 'bad');
+        if (!r.lines.length || r.lines.some(l => !l.d || !(N(l.q) > 0))) return toast(LBL('Each item needs a name and a quantity above 0', 'كل صنف يحتاج اسماً وكمية أكبر من صفر'), 'bad');
+        if (!r.no || live(S.db.pos || []).some(x => x.no === r.no && x._id !== r._id)) return toast(LBL('The PO number is empty or already used', 'رقم أمر الشراء فارغ أو مستخدم'), 'bad');
+        if (!isNew && JSON.stringify(rec) !== JSON.stringify(Object.assign(clone(rec), r))) APV.reopen(r, 'po');
+        if (send && !APV.state(r, 'po').t.prep) APV.tick(r, 'po', 'prep', '');
+        close(); PO.save(r, isNew ? 'add' : 'edit'); };
+      el.querySelector('[data-sv]').onclick = () => go(false); el.querySelector('[data-ss]').onclick = () => go(true);
+      const cx = el.querySelector('[data-cxl]'); if (cx) cx.onclick = async () => { if (!(await confirmBox(LBL('Cancel this purchase order? It stays in the register as cancelled.', 'إلغاء أمر الشراء؟ يبقى في السجل كملغي.'), LBL('Cancel the order', 'إلغاء الأمر'), true))) return; const x = clone(rec); x.cxl = { at: nowISO(), n: S.user.name }; close(); PO.save(x, 'cancel'); };
+    } });
+};
+PO.open = function (rec) {
+  const r = clone(rec), s = PO.stage(r), M = PO.recv(r), stRev = s === 'st' && (can('po_st') || hasPerm('users')), B = STO.bal();
+  const avlIn = l => { const m = l.m || (STO.mats().find(x => x.name === l.d) || {})._id; const site = m ? STO.qty(B, m) : null; return `<input class="in num" type="number" min="0" max="${N(l.q)}" step="any" data-avl="${h(l.id)}" value="${h(l.avl ?? 0)}">${site ? `<div class="tiny muted">${LBL('site store', 'مخزن الموقع')}: ${fmtN(site)}</div>` : ''}`; };
+  const body = () => `<div class="prc-v"><div class="prc-vh"><div><b>${h(r.no)}</b> ${PO.sb(PO.stage(r))}${r.rev ? ` <span class="bdg navy">Rev ${r.rev}</span>` : ''}<div class="prc-vt" dir="auto">${h(r.title || '')}</div><div class="tiny muted">${[D.fmt(r.date), r.loc, r.need ? `${LBL('required by', 'مطلوب في')} ${D.fmt(r.need)}` : '', r.just].filter(Boolean).map(h).join(' · ')}</div></div></div>
+    ${APV.line(r, 'po')}
+    <div class="tw"><table class="t prc-lt"><thead><tr><th>#</th><th>${LBL('Material / item', 'المادة / الصنف')}</th><th>${LBL('Unit', 'الوحدة')}</th><th class="n">${LBL('Requested', 'المطلوب')}</th><th class="n">${LBL('From company stores', 'من مخازن الشركة')}</th><th class="n">${LBL('To procure', 'للشراء')}</th><th class="n">${LBL('Received', 'المستلم')}</th><th>${LBL('Specification', 'المواصفة')}</th></tr></thead>
+      <tbody>${(r.lines || []).map((l, i) => `<tr><td class="c">${i + 1}</td><td dir="auto">${h(l.d)}</td><td>${h(STO.uName(l.u))}</td><td class="n">${fmtN(l.q)}</td><td class="n">${stRev ? avlIn(l) : r.str ? fmtN(l.avl || 0) : '—'}</td><td class="n">${r.str ? `<b>${fmtN(Math.max(0, N(l.q) - N(l.avl)))}</b>` : '—'}</td><td class="n">${M.get(l.id) ? fmtN(M.get(l.id)) : '—'}</td><td class="tiny" dir="auto">${h(l.sp || '')}</td></tr>`).join('')}</tbody></table></div>
+    ${stRev ? `<div class="prc-sr"><b>${ic('box')}${LBL('Stores review', 'مراجعة المخازن')}</b><span class="tiny muted">${LBL('Enter for each item the quantity the company stores can supply now (transfer to the site). The rest goes to the Procurement portal when you confirm.', 'أدخل لكل صنف الكمية المتوفرة الآن في مخازن الشركة (تحويل للموقع). ويُرسل الباقي لبوابة المشتريات عند التأكيد.')}</span><input class="in" data-stn placeholder="${h(LBL('Note of the stores (optional)', 'ملاحظة المخازن (اختياري)'))}" dir="auto"><button class="btn pri" data-str>${ic('ok')}${LBL('Confirm the review', 'تأكيد المراجعة')}</button></div>` : ''}
+    ${r.str ? `<div class="prc-done">${ic('box')}<span>${LBL('Stores review', 'مراجعة المخازن')}: <b>${h(r.str.n)}</b> <em dir="ltr">${h(TS(r.str.at, 16))}</em>${r.str.note ? ` – ${h(r.str.note)}` : ''}</span></div>` : ''}
+    ${r.prc ? `<div class="prc-done pr">${ic('cart')}<span>${LBL('Sent to the Procurement portal', 'أُرسل لبوابة المشتريات')} <em dir="ltr">${h(TS(r.prc.at, 16))}</em></span></div>` : ''}
+    ${r.cxl ? `<div class="notice">${ic('x')}<div>${LBL('Cancelled by', 'ألغاه')} ${h(r.cxl.n)} · ${h(TS(r.cxl.at, 16))}</div></div>` : `<div data-ap></div>`}</div>`;
+  modal({ title: `${T('po')} — ${h(r.no)}`, size: 'lg', body: `<div data-b>${body()}</div>`,
+    foot: `<span class="sp"></span>${PO.canEd(rec) ? `<button class="btn" data-ed>${ic('pen')}${T('edit')}</button>` : ''}<button class="btn" data-c>${T('close')}</button>`,
+    onMount: (el, close) => {
+      const wire = () => { const ap = el.querySelector('[data-ap]'); if (ap) { ap.innerHTML = APV.panel(r, 'po', null, { ro: !!r.cxl }); APV.wire(ap, r, 'po', (d, act) => { close(); PO.save(d, act); }); }
+        const sb = el.querySelector('[data-str]'); if (sb) sb.onclick = async () => { const L = r.lines.map(l => { const i = el.querySelector(`[data-avl="${l.id}"]`); return Object.assign(l, { avl: Math.max(0, Math.min(N(l.q), N(i ? i.value : 0))) }); }); const buy = L.filter(l => N(l.q) - N(l.avl) > 0.0001).length;
+          if (!(await confirmBox(buy ? LBL(`Confirm: ${L.filter(l => N(l.avl) > 0).length} item(s) from the company stores, ${buy} item(s) sent to the Procurement portal.`, `تأكيد: ${L.filter(l => N(l.avl) > 0).length} صنف من مخازن الشركة، و${buy} صنف يُرسل لبوابة المشتريات.`) : LBL('Confirm: every item is supplied from the company stores.', 'تأكيد: كل الأصناف تُورّد من مخازن الشركة.'), LBL('Confirm', 'تأكيد')))) return;
+          const n = el.querySelector('[data-stn]'); r.str = { by: S.user.id || '', n: S.user.name, at: nowISO(), note: n ? n.value.trim() : '' }; if (buy) r.prc = { at: nowISO(), n: S.user.name }; close(); PO.save(r, 'stores review'); }; };
+      wire();
+      el.querySelector('[data-c]').onclick = close;
+      const ed = el.querySelector('[data-ed]'); if (ed) ed.onclick = () => { close(); PO.edit(rec); };
+    } });
+};
+
+/* ================= SITE STORE ================= */
+const STR = {
+  mirSt(r) { if (r.cxl) return 'cxl'; const s = APV.state(r, 'mir').st; if (s !== 'ok') return s === 'sub' ? 'apv' : s; const I = STR.issued(r), q = sum(r.lines || [], l => N(l.q)), d = sum(r.lines || [], l => Math.min(N(l.q), I.get(l.id) || 0)); return d <= 0 ? 'open' : d < q - 0.0001 ? 'part' : 'done'; },
+  MN: { draft: ['Draft', 'مسودة', ''], ret: ['Returned', 'معاد للتعديل', 'bad'], apv: ['In approval', 'قيد الاعتماد', 'warn'], open: ['At the store – to issue', 'لدى المخزن – للصرف', 'info'], part: ['Partly issued', 'صُرف جزئياً', 'warn'], done: ['Issued', 'تم الصرف', 'ok'], cxl: ['Cancelled', 'ملغي', ''] },
+  mb: k => `<span class="bdg ${STR.MN[k][2]}">${h(LBL(STR.MN[k][0], STR.MN[k][1]))}</span>`,
+  issued(r) { const M = new Map(); live(S.db.stx || []).filter(x => x.kind === 'out' && x.mir === r._id).forEach(x => (x.lines || []).forEach(l => M.set(l.ml, (M.get(l.ml) || 0) + N(l.q)))); return M; },
+  KN: { in: ['Receipt', 'وارد', 'ok'], out: ['Issue', 'صرف', 'warn'], adj: ['Stock count', 'جرد / تسوية', 'info'] },
+  after(act) { STO.stockSnap(); toast(T('saved'), 'ok'); render(true); }
+};
+PAGES.store = v => {
+  const st = S.ui.sto = S.ui.sto || { t: 'stock', q: '', cat: '' }, B = STO.bal(), mats = STO.mats(), X = live(S.db.stx || []).sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.no).localeCompare(String(a.no))), R = live(S.db.mirs || []).sort((a, b) => String(b.no).localeCompare(String(a.no)));
+  const isK = can('store'), isM = can('mir'), low = mats.filter(m => N(m.min) > 0 && STO.qty(B, m._id) < N(m.min));
+  const toIssue = R.filter(r => ['open', 'part'].includes(STR.mirSt(r)));
+  const k = (t, val, s, cls) => `<div class="kpi ${cls || ''}"><div class="k">${t}</div><div class="v">${val}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+  const T0 = [['stock', LBL('Stock balance', 'رصيد المخزون'), mats.length], ['mir', LBL('Issue requests', 'أذون الصرف'), toIssue.length], ['in', LBL('Receipts', 'الوارد'), X.filter(x => x.kind === 'in').length], ['out', LBL('Issues', 'المنصرف'), X.filter(x => x.kind === 'out').length], ['mov', LBL('All movements', 'كل الحركات'), X.length]];
+  const q = st.q.trim().toLowerCase(), hit = s => !q || String(s).toLowerCase().includes(q);
+  let tbl = '';
+  if (st.t === 'stock') { const L = mats.filter(m => (!st.cat || m.cat === st.cat) && hit([m.code, m.name, m.cat, m.note].join(' ')));
+    tbl = L.length ? `<div class="tw"><table class="t sto-t"><thead><tr><th>${LBL('Code', 'الكود')}</th><th>${LBL('Material', 'المادة')}</th><th>${LBL('Category', 'الفئة')}</th><th>${LBL('Unit', 'الوحدة')}</th><th class="n">${LBL('Received', 'الوارد')}</th><th class="n">${LBL('Issued', 'المنصرف')}</th><th class="n">${LBL('Count adj.', 'تسوية الجرد')}</th><th class="n">${LBL('Balance', 'الرصيد')}</th><th class="n">${LBL('Minimum', 'حد الطلب')}</th><th></th></tr></thead>
+      <tbody>${L.map(m => { const b = B.get(m._id) || { in: 0, out: 0, adj: 0, bal: 0 }, lw = N(m.min) > 0 && b.bal < N(m.min); return `<tr class="${lw ? 'sto-low' : ''}"><td class="mono">${h(m.code)}</td><td dir="auto"><b>${h(m.name)}</b>${m.note ? `<div class="tiny muted">${h(m.note)}</div>` : ''}</td><td>${h(STO.cName(m.cat))}</td><td>${h(STO.uName(m.u))}</td><td class="n">${fmtN(b.in)}</td><td class="n">${fmtN(b.out)}</td><td class="n">${b.adj ? fmtN(b.adj) : '—'}</td><td class="n"><b>${fmtN(b.bal)}</b>${lw ? ` <span class="bdg bad">${LBL('low', 'منخفض')}</span>` : ''}</td><td class="n">${N(m.min) ? fmtN(m.min) : '—'}</td><td class="nw">${isK ? `<button class="btn sm ghost" data-me="${m._id}" title="${h(T('edit'))}">${ic('pen')}</button><button class="btn sm ghost" data-adj="${m._id}" title="${h(LBL('Stock count', 'جرد'))}">${ic('check')}</button>` : ''}<button class="btn sm ghost" data-card="${m._id}" title="${h(LBL('Item card', 'كارت الصنف'))}">${ic('list')}</button></td></tr>`; }).join('')}</tbody></table></div>`
+      : `<div class="empty">${ic('box')}<div>${mats.length ? LBL('No material matches.', 'لا توجد مادة مطابقة.') : LBL('No materials yet – add them, or receive a delivery (new materials are added from it).', 'لا توجد مواد بعد – أضفها أو سجّل وارداً (تُضاف المواد الجديدة منه).')}</div></div>`; }
+  else if (st.t === 'mir') { const L = R.filter(r => hit([r.no, r.for, r.note, ...(r.lines || []).map(l => STO.mName(l.m))].join(' ')));
+    tbl = L.length ? `<div class="tw"><table class="t sto-t"><thead><tr><th>${LBL('No.', 'الرقم')}</th><th>${LBL('Date', 'التاريخ')}</th><th>${LBL('For (activity / location)', 'لصالح (النشاط / الموقع)')}</th><th>${LBL('Raised by', 'رفعه')}</th><th class="n">${LBL('Items', 'الأصناف')}</th><th>${LBL('Approval', 'الاعتماد')}</th><th>${LBL('Status', 'الحالة')}</th></tr></thead><tbody>${L.map(r => `<tr class="cl" data-mir="${r._id}"><td><b>${h(r.no)}</b></td><td class="nw">${D.fmt(r.date)}</td><td dir="auto">${h(r.for || '')}</td><td>${h(((r.apv || {}).t || {}).prep ? r.apv.t.prep.n : (r._by || '').split(' (')[0])}</td><td class="n">${fmtN((r.lines || []).length)}</td><td>${APV.line(r, 'mir', { mini: 1 })}</td><td>${STR.mb(STR.mirSt(r))}</td></tr>`).join('')}</tbody></table></div>`
+      : `<div class="empty">${ic('doc')}<div>${LBL('No issue requests.', 'لا توجد أذون صرف.')}</div></div>`; }
+  else { const L = X.filter(x => (st.t === 'mov' || x.kind === st.t) && hit([x.no, x.party, x.ref, ...(x.lines || []).map(l => STO.mName(l.m))].join(' ')));
+    tbl = L.length ? `<div class="tw"><table class="t sto-t"><thead><tr><th>${LBL('No.', 'الرقم')}</th><th>${LBL('Date', 'التاريخ')}</th><th>${LBL('Kind', 'النوع')}</th><th>${LBL('From / to', 'من / إلى')}</th><th>${LBL('Reference', 'المرجع')}</th><th>${LBL('Materials', 'المواد')}</th><th>${LBL('By', 'بواسطة')}</th></tr></thead><tbody>${L.map(x => { const po = x.po && (S.db.pos || []).find(p => p._id === x.po), mr = x.mir && (S.db.mirs || []).find(p => p._id === x.mir);
+      return `<tr><td><b>${h(x.no)}</b></td><td class="nw">${D.fmt(x.date)}</td><td><span class="bdg ${STR.KN[x.kind][2]}">${h(LBL(STR.KN[x.kind][0], STR.KN[x.kind][1]))}</span>${x.kind === 'in' ? `<div class="tiny muted">${x.src === 'co' ? LBL('company stores', 'مخازن الشركة') : LBL('supplier', 'مورد')}</div>` : ''}</td><td dir="auto">${h(x.party || '')}</td><td class="tiny">${[x.ref, po ? po.no : '', mr ? mr.no : ''].filter(Boolean).map(h).join(' · ')}</td><td class="tiny" dir="auto">${(x.lines || []).map(l => `${h(STO.mName(l.m))} <b>${fmtN(l.q)}</b> ${h(STO.uName((STO.mat(l.m) || {}).u))}`).join('<br>')}</td><td class="tiny muted">${h((x._by || '').split(' (')[0])}</td></tr>`; }).join('')}</tbody></table></div>`
+      : `<div class="empty">${ic('list')}<div>${LBL('No movements.', 'لا توجد حركات.')}</div></div>`; }
+  v.innerHTML = `<div class="prc sto">${pageHead(T('store'), LBL('The project store: the stock of each material follows every receipt (supplier or company stores), every issue against an approved issue request and every stock count – and is shared with the Stores portal.', 'مخزن المشروع: رصيد كل مادة يتحدث تلقائياً مع كل وارد (مورد أو مخازن الشركة) وكل صرف بإذن صرف معتمد وكل جرد – ويظهر في بوابة المخازن.'),
+      `${isM ? `<button class="btn pri" data-nmir>${ic('plus')}${LBL('Issue request', 'إذن صرف')}</button>` : ''}${isK ? `<button class="btn" data-rcv>${ic('dl')}${LBL('Receive materials', 'استلام وارد')}</button><button class="btn" data-nmat>${ic('plus')}${LBL('Material', 'مادة')}</button>` : ''}<button class="btn" data-xl>${ic('dl')}${T('export_xlsx')}</button>`)}
+    <div class="grid g5 prc-k">${k(LBL('Materials in the store', 'المواد بالمخزن'), fmtN(mats.filter(m => STO.qty(B, m._id) > 0).length), `${fmtN(mats.length)} ${LBL('registered', 'مسجلة')}`)}${k(LBL('Below minimum', 'أقل من حد الطلب'), fmtN(low.length), low.slice(0, 2).map(m => h(m.name)).join('، '), low.length ? 'bad' : 'ok')}${k(LBL('Issue requests to issue', 'أذون صرف بانتظار الصرف'), fmtN(toIssue.length), '', toIssue.length ? 'warn' : '')}${k(LBL('Receipts this month', 'وارد هذا الشهر'), fmtN(X.filter(x => x.kind === 'in' && (x.date || '').slice(0, 7) === todayISO().slice(0, 7)).length), '')}${k(LBL('Issues this month', 'صرف هذا الشهر'), fmtN(X.filter(x => x.kind === 'out' && (x.date || '').slice(0, 7) === todayISO().slice(0, 7)).length), '')}</div>
+    <div class="tbar"><div class="seg prc-f">${T0.map(([k2, l, n]) => `<button class="${st.t === k2 ? 'on' : ''}" data-t="${k2}">${l} <em>${n}</em></button>`).join('')}</div><input class="in search" data-q placeholder="${h(LBL('Search…', 'بحث…'))}" value="${h(st.q)}">${st.t === 'stock' ? `<select class="in sto-cat" data-cat>${STO.cOpts(st.cat).replace('<option value=""></option>', `<option value="">${LBL('All categories', 'كل الفئات')}</option>`)}</select>` : ''}</div>${tbl}</div>`;
+  v.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { st.t = b.dataset.t; render(true); });
+  const qi = v.querySelector('[data-q]'); qi.oninput = () => { st.q = qi.value; clearTimeout(STR._t); STR._t = setTimeout(() => { render(true); const x = document.querySelector('.sto [data-q]'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 300); };
+  const ct = v.querySelector('[data-cat]'); if (ct) ct.onchange = () => { st.cat = ct.value; render(true); };
+  const on = (s, f) => v.querySelectorAll(s).forEach(b => b.onclick = e => { e.stopPropagation(); f(b); });
+  on('[data-nmat]', () => STR.matDlg(null)); on('[data-me]', b => STR.matDlg(STO.mat(b.dataset.me))); on('[data-adj]', b => STR.adj(STO.mat(b.dataset.adj))); on('[data-card]', b => STR.card(STO.mat(b.dataset.card)));
+  on('[data-rcv]', () => STR.rcv()); on('[data-nmir]', () => STR.mirEdit(null)); on('[data-mir]', b => STR.mirOpen(R.find(r => r._id === b.dataset.mir)));
+  v.querySelector('[data-xl]').onclick = () => STO.xl('Site Store', [['Code', 'Material', 'Category', 'Unit', 'Received', 'Issued', 'Count adj.', 'Balance', 'Minimum'], ...mats.map(m => { const b = B.get(m._id) || { in: 0, out: 0, adj: 0, bal: 0 }; return [m.code, m.name, STO.cName(m.cat), STO.uName(m.u), b.in, b.out, b.adj, b.bal, N(m.min) || null]; })]);
+};
+STR.matDlg = function (m0) {
+  const m = m0 ? clone(m0) : { _id: uid(), code: STO.next('mats', 'M', 4), u: 'pcs' };
+  modal({ title: `${LBL('Material', 'مادة')} — ${h(m.code)}`, size: 'sm', body: `<div class="fgrid"><label class="f"><span class="fll">${LBL('Code', 'الكود')}</span><input class="in" data-k="code" value="${h(m.code)}" dir="ltr"></label><label class="f"><span class="fll">${LBL('Unit', 'الوحدة')}</span><select class="in" data-k="u">${STO.uOpts(m.u)}</select></label>
+    <label class="f" style="grid-column:1/-1"><span class="fll">${LBL('Material name', 'اسم المادة')} <span class="req">*</span></span><input class="in" data-k="name" value="${h(m.name || '')}" dir="auto"></label>
+    <label class="f"><span class="fll">${LBL('Category', 'الفئة')}</span><select class="in" data-k="cat">${STO.cOpts(m.cat)}</select></label><label class="f"><span class="fll">${LBL('Minimum stock (reorder level)', 'حد الطلب (الحد الأدنى)')}</span><input class="in num" type="number" min="0" step="any" data-k="min" value="${h(m.min ?? '')}"></label>
+    <label class="f" style="grid-column:1/-1"><span class="fll">${LBL('Note', 'ملاحظة')}</span><input class="in" data-k="note" value="${h(m.note || '')}" dir="auto"></label></div>`,
+    foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-sv>${T('save')}</button>`,
+    onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; el.querySelector('[data-sv]').onclick = () => { el.querySelectorAll('[data-k]').forEach(i => { m[i.dataset.k] = i.dataset.k === 'min' ? (i.value === '' ? '' : Number(i.value)) : i.value.trim(); });
+      if (!m.name) return toast(`${LBL('Material name', 'اسم المادة')}: ${T('required')}`, 'bad'); if (STO.mats().some(x => x._id !== m._id && (x.code === m.code || (x.name.toLowerCase() === m.name.toLowerCase() && x.u === m.u)))) return toast(LBL('The code or the material (same unit) is already registered', 'الكود أو المادة (بنفس الوحدة) مسجلة من قبل'), 'bad');
+      close(); STO.save('mats', m, m0 ? 'edit' : 'add'); STR.after(); }; } });
+};
+// receipt: supplier delivery or transfer from the company stores, optionally against a purchase order (its lines fill the receipt)
+STR.rcv = function () {
+  const POs = live(S.db.pos || []).filter(p => ['st', 'prc', 'done'].includes(PO.stage(p)) && PO.rPct(p) < 1), mats = STO.mats();
+  const x = { _id: uid(), no: STO.next('stx', 'R'), kind: 'in', date: todayISO(), src: 'sup', lines: [{ d: '', u: 'pcs', q: '' }] };
+  const line = (l, i) => `<tr data-i="${i}"><td class="c">${i + 1}</td><td><input class="in" data-l="d" list="sto-mats" value="${h(l.d || '')}" dir="auto"></td><td><select class="in" data-l="u">${STO.uOpts(l.u)}</select></td><td><input class="in num" type="number" min="0" step="any" data-l="q" value="${h(l.q ?? '')}"></td><td><button class="btn sm ghost" data-ldel="${i}">${ic('trash')}</button></td></tr>`;
+  modal({ title: `${LBL('Receive materials', 'استلام وارد')} — ${h(x.no)}`, size: 'lg', body: `<div class="fgrid prc-g"><label class="f"><span class="fll">${LBL('Date', 'التاريخ')} <span class="req">*</span></span><input class="in" type="date" data-k="date" value="${x.date}" max="${todayISO()}"></label>
+      <label class="f"><span class="fll">${LBL('Source', 'المصدر')}</span><select class="in" data-k="src"><option value="sup">${LBL('Supplier delivery', 'توريد من مورد')}</option><option value="co">${LBL('Transfer from the company stores', 'تحويل من مخازن الشركة')}</option></select></label>
+      <label class="f"><span class="fll">${LBL('Against purchase order', 'مقابل أمر الشراء')}</span><select class="in" data-k="po"><option value="">—</option>${POs.map(p => `<option value="${p._id}">${h(p.no)} · ${h(p.title || '')}</option>`).join('')}</select></label>
+      <label class="f"><span class="fll">${LBL('Supplier / from', 'المورد / من')}</span><input class="in" data-k="party" dir="auto"></label><label class="f"><span class="fll">${LBL('Delivery note No.', 'رقم إذن التسليم')}</span><input class="in" data-k="ref" dir="auto"></label><label class="f"><span class="fll">${LBL('Note', 'ملاحظة')}</span><input class="in" data-k="note" dir="auto"></label></div>
+    <h4>${LBL('Materials received', 'المواد المستلمة')}</h4><div class="tw"><table class="t prc-lt"><thead><tr><th>#</th><th>${LBL('Material', 'المادة')}</th><th>${LBL('Unit', 'الوحدة')}</th><th>${LBL('Quantity received', 'الكمية المستلمة')}</th><th></th></tr></thead><tbody data-lb></tbody></table></div>
+    <button class="btn sm" data-lad>${ic('plus')}${LBL('Add material', 'إضافة مادة')}</button><div class="tiny muted" style="margin-top:6px">${LBL('A material not in the store list is added to it with this name and unit.', 'المادة غير المسجلة تُضاف لقائمة المخزن بهذا الاسم والوحدة.')}</div><datalist id="sto-mats">${mats.map(m => `<option value="${h(m.name)}">${h(m.code)} · ${h(STO.uName(m.u))}</option>`).join('')}</datalist>`,
+    foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-sv>${T('save')}</button>`,
+    onMount: (el, close) => {
+      const lb = el.querySelector('[data-lb]'), read = () => { el.querySelectorAll('[data-k]').forEach(i => x[i.dataset.k] = i.value.trim()); lb.querySelectorAll('tr').forEach(tr => { const l = x.lines[+tr.dataset.i]; tr.querySelectorAll('[data-l]').forEach(i => l[i.dataset.l] = i.dataset.l === 'q' ? (i.value === '' ? '' : Number(i.value)) : i.value.trim()); }); };
+      const draw = () => { lb.innerHTML = x.lines.map(line).join(''); lb.querySelectorAll('[data-l="d"]').forEach(i => i.onchange = () => { const m = mats.find(y => y.name === i.value.trim()); if (m) i.closest('tr').querySelector('[data-l="u"]').value = m.u; }); lb.querySelectorAll('[data-ldel]').forEach(b => b.onclick = () => { read(); if (x.lines.length > 1) x.lines.splice(+b.dataset.ldel, 1); draw(); }); };
+      draw();
+      el.querySelector('[data-k="po"]').onchange = e => { read(); const p = POs.find(y => y._id === e.target.value); if (!p) return; const M = PO.recv(p), co = x.src === 'co';
+        x.lines = (p.lines || []).map(l => ({ pl: l.id, d: l.d, u: l.u, q: Math.max(0, (co ? N(l.avl) : N(l.q) - N(l.avl)) - (M.get(l.id) || 0)) || '' })).filter(l => l.q !== ''); if (!x.lines.length) x.lines = [{ d: '', u: 'pcs', q: '' }];
+        if (co && !x.party) x.party = LBL('Company stores', 'مخازن الشركة'); el.querySelector('[data-k="party"]').value = x.party || ''; draw(); };
+      el.querySelector('[data-lad]').onclick = () => { read(); x.lines.push({ d: '', u: 'pcs', q: '' }); draw(); };
+      el.querySelector('[data-c]').onclick = close;
+      el.querySelector('[data-sv]').onclick = () => { read(); const L = x.lines.filter(l => l.d && N(l.q) > 0); if (!x.date) return toast(`${LBL('Date', 'التاريخ')}: ${T('required')}`, 'bad'); if (!L.length) return toast(LBL('Enter at least one material with a quantity', 'أدخل مادة واحدة على الأقل بكمية'), 'bad');
+        const r = { _id: x._id, no: x.no, kind: 'in', date: x.date, src: x.src, po: x.po || '', party: x.party, ref: x.ref, note: x.note, lines: L.map(l => ({ m: STO.matOf(l.d, l.u), q: N(l.q), ...(l.pl ? { pl: l.pl } : {}) })) };
+        close(); STO.save('stx', r, 'receipt'); STO.mirror('st', 'receipts', r); if (r.po) { const p = (S.db.pos || []).find(y => y._id === r.po); if (p) STO.mirror('st', 'pos', PO.snap(p)); } STR.after(); };
+    } });
+};
+// stock count of one material: the counted quantity → an adjustment of the difference
+STR.adj = function (m) {
+  const b = STO.qty(STO.bal(), m._id);
+  modal({ title: `${LBL('Stock count', 'جرد')} — ${h(m.name)}`, size: 'sm', body: `<div class="ivsdv"><span>${LBL('Balance on the platform', 'الرصيد بالمنصة')} <b>${fmtN(b)} ${h(STO.uName(m.u))}</b></span></div><div class="fgrid"><label class="f"><span class="fll">${LBL('Counted quantity', 'الكمية الفعلية بالجرد')} <span class="req">*</span></span><input class="in num" type="number" min="0" step="any" data-q></label><label class="f"><span class="fll">${LBL('Date', 'التاريخ')}</span><input class="in" type="date" data-d value="${todayISO()}" max="${todayISO()}"></label><label class="f" style="grid-column:1/-1"><span class="fll">${LBL('Reason of the difference', 'سبب الفرق')}</span><input class="in" data-n dir="auto"></label></div>`,
+    foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-sv>${T('save')}</button>`,
+    onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; el.querySelector('[data-sv]').onclick = () => { const qv = el.querySelector('[data-q]').value; if (qv === '' || !(Number(qv) >= 0)) return toast(`${LBL('Counted quantity', 'الكمية الفعلية بالجرد')}: ${T('required')}`, 'bad');
+      const d = Number(qv) - b; if (Math.abs(d) < 0.0001) { close(); return toast(LBL('No difference – nothing recorded', 'لا يوجد فرق – لم يُسجل شيء'), 'ok'); }
+      close(); STO.save('stx', { _id: uid(), no: STO.next('stx', 'A'), kind: 'adj', date: el.querySelector('[data-d]').value || todayISO(), note: el.querySelector('[data-n]').value.trim(), party: LBL('Stock count', 'جرد'), lines: [{ m: m._id, q: +d.toFixed(4) }] }, 'stock count'); STR.after(); }; } });
+};
+// item card: every movement of one material with the running balance
+STR.card = function (m) {
+  let run = 0; const L = live(S.db.stx || []).filter(x => (x.lines || []).some(l => l.m === m._id)).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a._at || '').localeCompare(b._at || ''));
+  const rows = L.map(x => { const q = sum(x.lines.filter(l => l.m === m._id), l => N(l.q)) * (x.kind === 'out' ? -1 : 1); run += q; return `<tr><td class="nw">${D.fmt(x.date)}</td><td>${h(x.no)}</td><td>${h(LBL(STR.KN[x.kind][0], STR.KN[x.kind][1]))}</td><td dir="auto">${h(x.party || '')}</td><td class="n ${q < 0 ? 'bad' : ''}">${fmtN(q)}</td><td class="n"><b>${fmtN(run)}</b></td></tr>`; }).join('');
+  modal({ title: `${LBL('Item card', 'كارت الصنف')} — ${h(m.code)} · ${h(m.name)}`, body: rows ? `<div class="tw"><table class="t"><thead><tr><th>${LBL('Date', 'التاريخ')}</th><th>${LBL('No.', 'الرقم')}</th><th>${LBL('Kind', 'النوع')}</th><th>${LBL('From / to', 'من / إلى')}</th><th class="n">${LBL('Quantity', 'الكمية')}</th><th class="n">${LBL('Balance', 'الرصيد')}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="muted">${LBL('No movements.', 'لا توجد حركات.')}</div>`, foot: `<span class="sp"></span><button class="btn" data-c>${T('close')}</button>`, onMount: (el, close) => el.querySelector('[data-c]').onclick = close });
+};
+// issue request: raised by the engineer / project manager to the project store (approval path 'mir')
+STR.mirEdit = function (rec) {
+  const isNew = !rec, r = isNew ? { _id: uid(), no: STO.next('mirs', 'MIR'), date: todayISO(), lines: [{ id: uid(), m: '', q: '' }] } : clone(rec), B = STO.bal(), mats = STO.mats().filter(m => STO.qty(B, m._id) > 0 || (r.lines || []).some(l => l.m === m._id));
+  const line = (l, i) => `<tr data-i="${i}"><td class="c">${i + 1}</td><td><select class="in" data-l="m"><option value=""></option>${mats.map(m => `<option value="${m._id}" ${m._id === l.m ? 'selected' : ''}>${h(m.code)} · ${h(m.name)} (${fmtN(STO.qty(B, m._id))} ${h(STO.uName(m.u))})</option>`).join('')}</select></td><td><input class="in num" type="number" min="0" step="any" data-l="q" value="${h(l.q ?? '')}"></td><td><button class="btn sm ghost" data-ldel="${i}">${ic('trash')}</button></td></tr>`;
+  modal({ title: `${LBL('Issue request', 'إذن صرف')} — ${h(r.no)}`, size: 'lg', body: `<div class="fgrid prc-g"><label class="f"><span class="fll">${LBL('Date', 'التاريخ')} <span class="req">*</span></span><input class="in" type="date" data-k="date" value="${h(r.date)}"></label><label class="f s2"><span class="fll">${LBL('For (activity / location)', 'لصالح (النشاط / الموقع)')} <span class="req">*</span></span><input class="in" data-k="for" value="${h(r.for || '')}" dir="auto"></label><label class="f s3"><span class="fll">${LBL('Note', 'ملاحظة')}</span><input class="in" data-k="note" value="${h(r.note || '')}" dir="auto"></label></div>
+    <h4>${LBL('Materials requested', 'المواد المطلوبة')}</h4><div class="tw"><table class="t prc-lt"><thead><tr><th>#</th><th>${LBL('Material (balance in the store)', 'المادة (الرصيد بالمخزن)')}</th><th>${LBL('Quantity', 'الكمية')}</th><th></th></tr></thead><tbody data-lb></tbody></table></div><button class="btn sm" data-lad>${ic('plus')}${LBL('Add material', 'إضافة مادة')}</button>
+    ${mats.length ? '' : `<div class="notice warn">${ic('warn')}<div>${LBL('The store has no material in stock yet.', 'لا توجد مواد برصيد في المخزن بعد.')}</div></div>`}`,
+    foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn" data-sv>${T('save')}</button><button class="btn pri" data-ss>${ic('ok')}${LBL('Save & send to the store', 'حفظ وإرسال للمخزن')}</button>`,
+    onMount: (el, close) => {
+      const lb = el.querySelector('[data-lb]'), read = () => { el.querySelectorAll('[data-k]').forEach(i => r[i.dataset.k] = i.value.trim()); lb.querySelectorAll('tr').forEach(tr => { const l = r.lines[+tr.dataset.i]; l.m = tr.querySelector('[data-l="m"]').value; const q0 = tr.querySelector('[data-l="q"]').value; l.q = q0 === '' ? '' : Number(q0); }); };
+      const draw = () => { lb.innerHTML = r.lines.map(line).join(''); lb.querySelectorAll('[data-ldel]').forEach(b => b.onclick = () => { read(); if (r.lines.length > 1) r.lines.splice(+b.dataset.ldel, 1); draw(); }); }; draw();
+      el.querySelector('[data-lad]').onclick = () => { read(); r.lines.push({ id: uid(), m: '', q: '' }); draw(); };
+      el.querySelector('[data-c]').onclick = close;
+      const go = send => { read(); r.lines = r.lines.filter(l => l.m || N(l.q)); r.lines.forEach(l => l.id = l.id || uid());
+        if (!r.date || !r.for) return toast(`${T('required')}: ${[!r.date && LBL('Date', 'التاريخ'), !r.for && LBL('For', 'لصالح')].filter(Boolean).join('، ')}`, 'bad');
+        if (!r.lines.length || r.lines.some(l => !l.m || !(N(l.q) > 0))) return toast(LBL('Each line needs a material and a quantity above 0', 'كل سطر يحتاج مادة وكمية أكبر من صفر'), 'bad');
+        if (!isNew) APV.reopen(r, 'mir'); if (send && !APV.state(r, 'mir').t.prep) APV.tick(r, 'mir', 'prep', ''); close(); STO.save('mirs', r, isNew ? 'add' : 'edit'); STR.after(); };
+      el.querySelector('[data-sv]').onclick = () => go(false); el.querySelector('[data-ss]').onclick = () => go(true);
+    } });
+};
+STR.mirOpen = function (rec) {
+  const r = clone(rec), s = STR.mirSt(r), I = STR.issued(r), B = STO.bal(), canIss = can('store') && ['open', 'part'].includes(s);
+  const body = `<div class="prc-v"><div class="prc-vh"><div><b>${h(r.no)}</b> ${STR.mb(s)}<div class="prc-vt" dir="auto">${h(r.for || '')}</div><div class="tiny muted">${[D.fmt(r.date), r.note].filter(Boolean).map(h).join(' · ')}</div></div></div>${APV.line(r, 'mir')}
+    <div class="tw"><table class="t prc-lt"><thead><tr><th>#</th><th>${LBL('Material', 'المادة')}</th><th>${LBL('Unit', 'الوحدة')}</th><th class="n">${LBL('Requested', 'المطلوب')}</th><th class="n">${LBL('Issued', 'المنصرف')}</th><th class="n">${LBL('Balance in store', 'الرصيد بالمخزن')}</th>${canIss ? `<th class="n">${LBL('Issue now', 'صرف الآن')}</th>` : ''}</tr></thead>
+    <tbody>${(r.lines || []).map((l, i) => { const m = STO.mat(l.m) || {}, rest = Math.max(0, N(l.q) - (I.get(l.id) || 0)), bal = STO.qty(B, l.m); return `<tr><td class="c">${i + 1}</td><td dir="auto">${h(m.name || '')}</td><td>${h(STO.uName(m.u))}</td><td class="n">${fmtN(l.q)}</td><td class="n">${fmtN(I.get(l.id) || 0)}</td><td class="n ${bal < rest ? 'bad' : ''}">${fmtN(bal)}</td>${canIss ? `<td class="n"><input class="in num" type="number" min="0" step="any" data-iq="${h(l.id)}" data-mx="${Math.max(0, Math.min(rest, bal))}" value="${+Math.max(0, Math.min(rest, bal)).toFixed(4)}"></td>` : ''}</tr>`; }).join('')}</tbody></table></div>
+    ${canIss ? `<div class="prc-sr"><b>${ic('box')}${LBL('Issue from the store', 'الصرف من المخزن')}</b><input class="in" data-rcv placeholder="${h(LBL('Received by (name)', 'المستلم (الاسم)'))}" dir="auto"><input class="in" type="date" data-dt value="${todayISO()}" max="${todayISO()}"><button class="btn pri" data-iss>${ic('ok')}${LBL('Issue', 'صرف')}</button></div>` : ''}
+    ${r.cxl ? '' : `<div data-ap></div>`}</div>`;
+  modal({ title: `${LBL('Issue request', 'إذن صرف')} — ${h(r.no)}`, size: 'lg', body,
+    foot: `${can('mir') && ['draft', 'ret', 'apv'].includes(s) ? `<button class="btn danger" data-cxl>${ic('x')}${LBL('Cancel', 'إلغاء الإذن')}</button>` : ''}<span class="sp"></span>${can('mir') && ['draft', 'ret', 'apv'].includes(s) ? `<button class="btn" data-ed>${ic('pen')}${T('edit')}</button>` : ''}<button class="btn" data-c>${T('close')}</button>`,
+    onMount: (el, close) => {
+      const ap = el.querySelector('[data-ap]'); if (ap) { ap.innerHTML = APV.panel(r, 'mir', null, {}); APV.wire(ap, r, 'mir', (d, act) => { close(); STO.save('mirs', d, act); STR.after(); }); }
+      el.querySelector('[data-c]').onclick = close;
+      const ed = el.querySelector('[data-ed]'); if (ed) ed.onclick = () => { close(); STR.mirEdit(rec); };
+      const cx = el.querySelector('[data-cxl]'); if (cx) cx.onclick = async () => { if (!(await confirmBox(LBL('Cancel this issue request?', 'إلغاء إذن الصرف؟'), LBL('Cancel', 'إلغاء'), true))) return; r.cxl = { at: nowISO(), n: S.user.name }; close(); STO.save('mirs', r, 'cancel'); STR.after(); };
+      const is = el.querySelector('[data-iss]'); if (is) is.onclick = () => { const L = r.lines.map(l => { const i = el.querySelector(`[data-iq="${l.id}"]`); const q = i ? Math.min(N(i.value), N(i.dataset.mx)) : 0; return { m: l.m, ml: l.id, q }; }).filter(l => l.q > 0);
+        if (!L.length) return toast(LBL('Nothing to issue (quantity or balance is 0)', 'لا يوجد ما يُصرف (الكمية أو الرصيد صفر)'), 'bad'); const rc = el.querySelector('[data-rcv]').value.trim(); if (!rc) { el.querySelector('[data-rcv]').classList.add('err'); return toast(`${LBL('Received by', 'المستلم')}: ${T('required')}`, 'bad'); }
+        const x = { _id: uid(), no: STO.next('stx', 'I'), kind: 'out', date: el.querySelector('[data-dt]').value || todayISO(), mir: r._id, party: rc, ref: r.no, note: r.for || '', lines: L };
+        close(); STO.save('stx', x, 'issue'); STO.mirror('st', 'issues', x); STR.after(); };
+    } });
+};
 
 /* ===== ACTIVITY LOG rebuilt (03-Dec-2026, phase 2 of the Data Collection expansion) =====
    What the users really did on the platform, in a form that reads at a glance: a period (today / 7 / 30 days / all), five figures, and three views –
@@ -15282,8 +15781,8 @@ RP.P.delays = (el, pg) => {
 RP.P.cost = (el, pg) => {
   const p = S.db.project, I = live(S.db.invoices).sort((a, b) => N(a.no) - N(b.no)), f = MOD.invoices.F, st = invStats();
   const bac = N(p.contractValue) + N(p.totalVO), H = (S.db.xhist || {}).updates || [];
-  const mk = [...new Set([...I.map(r => monthKey(r.submittal)), ...I.map(r => monthKey(r.releaseDate)), ...H.map(u => monthKey(u.dd))].filter(Boolean))].sort();
-  let ci = 0, cr = 0; const inv = mk.map(k => (ci += sum(I.filter(r => monthKey(r.submittal) === k), r => f.net.calc(r)))), rel = mk.map(k => (cr += sum(I.filter(r => monthKey(r.releaseDate) === k), r => f.releasedAmt.calc(r))));
+  const mk = [...new Set([...I.map(r => monthKey(r.submittal)), ...I.flatMap(r => INV.pays(r).map(x => monthKey(x.d))), ...H.map(u => monthKey(u.dd))].filter(Boolean))].sort();
+  let ci = 0, cr = 0; const inv = mk.map(k => (ci += sum(I.filter(r => monthKey(r.submittal) === k), r => f.net.calc(r)))), rel = mk.map(k => (cr += sum(I, r => sum(INV.pays(r).filter(x => monthKey(x.d) === k), x => N(x.a)))));
   const HE = H.filter(x => N(x.ev) > 0), ev = mk.map(k => { const u = [...HE].reverse().find(x => monthKey(x.dd) <= k); return u ? u.ev * bac : null; });   // earned value only from the first P6 update read (no zero line before it)
   el.innerHTML = `<div class="up">${rpHead(LBL('Cost & invoices', 'التكلفة والمستخلصات'), `${LBL('Contract value', 'قيمة العقد')} <b dir="ltr">${rpM(bac)}</b> SAR`)}
     <div class="up-kpis">${rpK(LBL('Net invoiced', 'صافي المستخلصات'), rpM(st.net), `${fmtN(st.n)} ${LBL('invoices', 'مستخلص')}`)}${rpK(LBL('Released', 'المصروف'), rpM(st.rel), st.net ? fmtPct(st.rel / st.net) : '')}${rpK(LBL('Outstanding', 'المتبقي'), rpM(st.out), `${LBL('due in 30 days', 'مستحق خلال 30 يوم')} ${rpM(st.due30)}`)}${rpK(LBL('Overdue', 'متأخر الدفع'), fmtN(st.overdue), '', st.overdue ? 'bad' : 'ok')}${rpK(LBL('Down payment', 'الدفعة المقدمة'), rpM(N(p.contractValue) * N(p.dpPct)), p.dpPct ? fmtPct(p.dpPct, 0) : '')}${rpK(LBL('Retention', 'المحتجزات'), rpM(sum(I, r => f.retention.calc(r))), p.retPct ? fmtPct(p.retPct, 0) : '')}</div>
@@ -18361,8 +18860,8 @@ const D_fmt = d => d ? D.fmt(d) : '—';
 RP.P.rescost = (el, pg) => {
   const C = rpManCalc(false), p = S.db.project, I = live(S.db.invoices).sort((a, b) => N(a.no) - N(b.no)), f = MOD.invoices.F, st = invStats(), Hh = ((S.db.xhist || {}).updates || []).filter(u => N(u.ev) > 0);
   const bac = N(p.contractValue) + N(p.totalVO) || sum(((S.db.baseline || S.db.schedule || {}).activities || []), a => N(a.cost));
-  const mk = [...new Set([...I.map(r => monthKey(r.submittal)), ...I.map(r => monthKey(r.releaseDate)), ...Hh.map(u => monthKey(u.dd))].filter(Boolean))].sort();
-  let ci = 0, cr = 0; const inv = mk.map(k => (ci += sum(I.filter(r => monthKey(r.submittal) === k), r => f.net.calc(r)))), rel = mk.map(k => (cr += sum(I.filter(r => monthKey(r.releaseDate) === k), r => f.releasedAmt.calc(r)))), ev = mk.map(k => { const u = [...Hh].reverse().find(x => monthKey(x.dd) <= k); return u ? u.ev * bac : null; });
+  const mk = [...new Set([...I.map(r => monthKey(r.submittal)), ...I.flatMap(r => INV.pays(r).map(x => monthKey(x.d))), ...Hh.map(u => monthKey(u.dd))].filter(Boolean))].sort();
+  let ci = 0, cr = 0; const inv = mk.map(k => (ci += sum(I.filter(r => monthKey(r.submittal) === k), r => f.net.calc(r)))), rel = mk.map(k => (cr += sum(I, r => sum(INV.pays(r).filter(x => monthKey(x.d) === k), x => N(x.a))))), ev = mk.map(k => { const u = [...Hh].reverse().find(x => monthKey(x.dd) <= k); return u ? u.ev * bac : null; });
   const idx = C ? C.wks.map((_, i) => i).filter(i => i % Math.max(1, Math.ceil(C.wks.length / 30)) === 0) : [];
   const PAL = ['#0E4A55', '#1E88C7', '#E8A33D', '#5BA89B', '#B5653F', '#7B8C99', '#9C6B98', '#A9B8C4'];
   el.innerHTML = `<div class="xs"><div class="xs-r xs-k">${C ? xk('k1', LBL('Labour units', 'وحدات العمالة'), fmtN(C.luTot), LBL('man-days (baseline)', 'يوم-عامل (أساسي)')) + xk('k2', LBL('Planned to date', 'المخطط حتى تاريخه'), fmtN(C.plTD), LBL('man-days', 'يوم-عامل')) + xk('k3', LBL('Actual direct to date', 'المباشر الفعلي حتى تاريخه'), fmtN(C.acTD), C.plTD ? `${C.acTD >= C.plTD ? '+' : '−'}${Math.abs((C.acTD / C.plTD - 1) * 100).toFixed(1)}% ${LBL('vs plan', 'مقابل المخطط')}` : '', C.acTD + 0.5 < C.plTD * 0.95 ? 'bad' : 'ok') + xk('k4', LBL('Peak actual direct', 'أعلى مباشر فعلي'), fmtN(C.peakA), `${LBL('planned peak', 'أعلى مخطط')} ${fmtN(C.peakP)}`) : ''}${xk('k5', LBL('Net invoiced', 'صافي المستخلصات'), rpM(st.net), `${fmtN(st.n)} ${LBL('invoices', 'مستخلص')}`)}${xk('k6', LBL('Released', 'المصروف'), rpM(st.rel), st.net ? fmtPct(st.rel / st.net) : '')}${xk('k7', LBL('Outstanding', 'المتبقي'), rpM(st.out), st.overdue ? `${fmtN(st.overdue)} ${LBL('overdue', 'متأخر')}` : '', st.overdue ? 'bad' : '')}</div>

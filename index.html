@@ -6545,7 +6545,7 @@ PAGES.progress = v => {
     comp: [T('f_comp'), LBL('Status after the team entries: 100 %.', 'الحالة بعد إدخالات الفريق: 100%.')],
     behind: [T('f_behind'), LBL('Not completed, and the planned % at the cut-off is above the actual %.', 'غير مكتمل، والمخطط في تاريخ القطع أعلى من الفعلي.')],
     issues: [T('f_issues'), LBL('Every activity with an error (!) or a warning (?) in the "To P6" column.', 'كل نشاط به خطأ (!) أو تنبيه (?) في عمود «إلى P6».')],
-    noDt: [LBL('No dates', 'بدون تواريخ'), LBL('Started without an actual start date, or completed without an actual finish date.', 'بدأ بدون تاريخ بدء فعلي، أو اكتمل بدون تاريخ انتهاء فعلي.')],
+    noDt: [LBL('No dates', 'بدون تواريخ'), LBL('Every activity whose actual start (above 0 %) or actual finish (100 %) is not entered on the platform – the green boxes – even where the P6 file has the date.', 'كل نشاط لم يُسجَّل له على المنصة تاريخ البدء الفعلي (أكبر من 0%) أو تاريخ الانتهاء الفعلي (100%) – الخانات الخضراء – حتى لو كان التاريخ موجوداً في ملف P6.')],
     noRd: [LBL('No remaining', 'بدون المتبقي'), LBL('In progress and the remaining duration is not entered (P6 then takes the calculated grey value).', 'جارٍ ولم تُسجَّل مدته المتبقية (يأخذ P6 القيمة المحسوبة الرمادية).')],
     noRsn: [LBL('No delay reason', 'بدون سبب التأخير'), LBL('Behind plan and the reason for delay or the caused-by is not entered.', 'متأخر عن الخطة ولم يُسجَّل سبب التأخير أو المتسبب.')],
     due: [LBL('Due within', 'مطلوب خلال'), LBL('Work of the next days from the cut-off: in progress, planned to start or finish in the window, or updated in this cut-off.', 'أعمال الأيام القادمة من تاريخ القطع: الجارية، أو المخطط بدؤها أو انتهاؤها خلال الفترة، أو المحدَّثة في هذا القطع.'), { how: LBL('Type the number of days in the box.', 'اكتب عدد الأيام في الخانة.') }],
@@ -6595,7 +6595,7 @@ PAGES.progress = v => {
     switch (f) {
       case 'inprog': return e.status === 'In Progress'; case 'ns': return e.status === 'Not Started'; case 'comp': return e.status === 'Completed';
       case 'behind': return r.behind; case 'issues': return r.iss.length > 0;
-      case 'noDt': return r.iss.some(i => i.k === 'v_as' || i.k === 'v_af');
+      case 'noDt': { const u = r.u || {}; return (e.pct > 0 && a.type !== 'TT_FinMile' && !u.as) || (e.pct >= 100 && a.type !== 'TT_Mile' && !u.af) || r.iss.some(i => i.k === 'v_as' || i.k === 'v_af'); }   // 16-Dec: every green (required, not entered) date box, also where the P6 file has the date
       case 'noRd': return e.status === 'In Progress' && !PROG.isMs(a) && !isNum((r.u || {}).rd);
       case 'noRsn': return r.iss.some(i => i.k === 'v_reason');
       case 'updC': return PROG.byC(r.uo); case 'updCo': return PROG.byCo(r.uo); case 'updO': return PROG.byO(r.uo);

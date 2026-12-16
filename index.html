@@ -1038,7 +1038,17 @@ html[lang=ar] #dtip,#dtip[dir=rtl]{font-size:13px;line-height:1.65}
 .pk .kpi.main{padding:5px 12px}.pk .kpi.main .v{font-size:25px;line-height:1.1}.kpi.main .k{font-size:11px}
 .pk .kpi.pl2 .plr{margin-top:1px;line-height:1.3}.pk .kpi.pl2 .plr b{font-size:15px}.pk .kpi.pl2 .plr+.plr{padding-top:1px;margin-top:1px}
 .pk .revs{gap:4px}.pk .kpi.mini{padding:2px 10px}.pk .kpi.mini .k,.pk .kpi.mini .s{line-height:1.3}.pk .kpi.mini .v{font-size:14.5px}
-@media(max-width:1250px){.pk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* decision 187: EV card beside the actual (7 cards) */
+.pk{grid-template-columns:.8fr 1.3fr 1.05fr 1fr 1.2fr .75fr .75fr}
+.pk .kpi.evk{display:flex;flex-direction:column;justify-content:center}.pk .kpi.evk .v{color:var(--navy);font-variant-numeric:tabular-nums}.pk .kpi.evk .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1250px){.pk{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* decision 187: date boxes of the progress table – layer written with the box, typed as day-month-year, picker from the calendar icon or a double click */
+.dtx.dtl{display:block}
+table.t.pgt .dtx.dtl>.dtv{font-size:12.5px;padding-inline:5px;justify-content:center}
+table.t.pgt .in.dt.dtk:not(:disabled){cursor:text}
+table.t.pgt .in.dt.dtk:not(:disabled)::-webkit-calendar-picker-indicator{display:block;cursor:pointer;opacity:.45;width:12px;height:12px;margin:0;padding:0}
+table.t.pgt .in.dt.dtk:not(:disabled):hover::-webkit-calendar-picker-indicator{opacity:.9}
+.dtx.dtk-on>.dtv{color:var(--ink)!important;opacity:1!important}.dtx.dtk-on>.dtv b{font-weight:700}.dtx.dtk-on>.dtv i{font-style:normal;color:var(--ink3);opacity:.55;font-weight:400}
 .pgf{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:8px 10px;margin-bottom:10px}
 .pgf .r1{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .pgf .r1 .search{min-width:180px;flex:0 1 230px;height:32px}
@@ -5622,9 +5632,10 @@ function render(keepScroll) {
   const sc = keepScroll && document.getElementById('view') ? document.getElementById('view').scrollTop : 0;
   try { S.ui.checkCount = runChecks().filter(c => c.v !== 0 && c.v !== 'n/a').length; } catch (e) { S.ui.checkCount = 0; }
   S.page = PAGE_ALIAS[S.page] || S.page; if (!canSee(S.page)) S.page = 'home';
+  const kp = keepScroll && PAGES[S.page] && PAGES[S.page].keep ? PAGES[S.page].keep() : null;
   fitBox._f = null; renderShell();
   const v = document.getElementById('view');
-  try { (PAGES[S.page] || PAGES.home)(v); } catch (e) { console.error(e); v.innerHTML = `<div class="notice bad">${ic('warn')}<div>${h(e.stack || e.message)}</div></div>`; }
+  try { (PAGES[S.page] || PAGES.home)(v); if (kp) kp(); } catch (e) { console.error(e); v.innerHTML = `<div class="notice bad">${ic('warn')}<div>${h(e.stack || e.message)}</div></div>`; }
   if (keepScroll) v.scrollTop = sc;
 }
 const pageHead = (title, desc, actions) => `<div class="page-h"><div><h1>${title}</h1>${desc ? `<div class="desc">${desc}</div>` : ''}</div><div class="act">${actions || ''}</div></div>`;
@@ -5776,9 +5787,13 @@ function openRecordWith(mk, preset, after) { const m = MOD[mk]; const save = m.d
    before, the value stays ISO; the native text shows again only while the user types the date with the keyboard. */
 const DTX = {
   place(i) { const v = i._dtv; if (!v || !i.offsetWidth) return; v.style.left = i.offsetLeft + 'px'; v.style.top = i.offsetTop + 'px'; v.style.width = i.offsetWidth + 'px'; v.style.height = i.offsetHeight + 'px'; },   // the text covers the box exactly (the wrapper may be wider)
-  upd(i) { const v = i._dtv; if (!v) return; const val = i.value; v.textContent = val ? D.fmt(val) : 'dd-mmm-yy'; v.classList.toggle('dtph', !val); i.classList.toggle('dtx-on', true); DTX.place(i); },
+  upd(i) { const v = i._dtv; if (!v) return; const val = i.value; v.textContent = val ? D.fmt(val) : 'dd-mmm-yy'; v.classList.toggle('dtph', !val); i.classList.toggle('dtx-on', true); if (!i._lite) DTX.place(i); },
+  hook(i) { const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');   // values set by the code (a refused entry put back) update the text too
+    Object.defineProperty(i, 'value', { configurable: true, get() { return d.get.call(this); }, set(x) { d.set.call(this, x); DTX.upd(this); } });
+    i.addEventListener('input', () => DTX.upd(i)); i.addEventListener('change', () => DTX.upd(i)); },
   wrap(i) {
     if (i._dtv || !i.isConnected || !i.parentElement) return;
+    if (i.parentElement.classList.contains('dtl') && i.nextElementSibling) { i._dtv = i.nextElementSibling; i._lite = 1; DTX.hook(i); return; }   // decision 187: layer written with the box (big tables) – nothing to measure
     const cs = getComputedStyle(i), par = i.parentElement, pcs = getComputedStyle(par);
     const cw = par.clientWidth - parseFloat(pcs.paddingLeft || 0) - parseFloat(pcs.paddingRight || 0);
     const full = cs.display === 'block' || (i.offsetWidth > 0 && Math.abs(i.offsetWidth - cw) <= 2);
@@ -5788,9 +5803,7 @@ const DTX = {
     v.style.fontSize = cs.fontSize; v.style.fontWeight = cs.fontWeight; v.style.paddingInline = `${parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth)}px`;
     v.style.justifyContent = cs.textAlign === 'center' ? 'center' : 'flex-start';   // the date sits where the browser draws it (the picker icon is on the other side)
     w.appendChild(v); i._dtv = v;
-    const d = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');   // values set by the code (a refused entry put back) update the text too
-    Object.defineProperty(i, 'value', { configurable: true, get() { return d.get.call(this); }, set(x) { d.set.call(this, x); DTX.upd(this); } });
-    i.addEventListener('input', () => DTX.upd(i)); i.addEventListener('change', () => DTX.upd(i));
+    DTX.hook(i);
     i.addEventListener('keydown', e => { if (!['Tab', 'Enter', 'Escape', 'Shift'].includes(e.key)) w.classList.add('typing'); });
     i.addEventListener('blur', () => { w.classList.remove('typing'); DTX.upd(i); });
     if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => DTX.place(i)).observe(i);
@@ -5800,6 +5813,43 @@ const DTX = {
   start() { if (DTX._mo || typeof MutationObserver === 'undefined') return; DTX._mo = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) DTX.scan(n); }))); DTX._mo.observe(document.body, { childList: true, subtree: true }); DTX.scan(document.body); }
 };
 if (document.body) DTX.start(); else document.addEventListener('DOMContentLoaded', DTX.start);
+/* ---------- a date typed with the keyboard as day-month-year (decision 187, date boxes with class dtk) ----------
+   digits only; the dashes come by themselves; day 1–31, month 1–12 (a first digit that cannot start a day / month gets its 0), year open (4 digits,
+   or 2 digits = 20yy on Enter / Tab). 4 digits of the year save the date; the box then fires change like the picker, so every rule of the page applies. */
+const DTK = {
+  MASK: 'dd-mm-yyyy',
+  fmt: b => b.slice(0, 2) + (b.length >= 2 ? '-' + b.slice(2, 4) : '') + (b.length >= 4 ? '-' + b.slice(4) : ''),
+  push(b, c) { const n = b.length;
+    if (n === 0) return c > '3' ? '0' + c : c;
+    if (n === 1) { const x = +(b + c); return x >= 1 && x <= 31 ? b + c : null; }
+    if (n === 2) return c > '1' ? b + '0' + c : b + c;
+    if (n === 3) { const x = +(b.slice(2) + c); return x >= 1 && x <= 12 ? b + c : null; }
+    return n < 8 ? b + c : null; },
+  pad(b) { if (b.length === 1) return b === '0' ? null : '0' + b; if (b.length === 3) return b[2] === '0' ? null : b.slice(0, 2) + '0' + b[2]; return null; },   // a dash / slash typed after one digit
+  iso(b) { if (b.length < 6) return null; let y = b.slice(4); if (y.length === 2) y = '20' + y; else if (y.length !== 4) return null;
+    const d = +b.slice(0, 2), m = +b.slice(2, 4), t = new Date(Date.UTC(+y, m - 1, d)); if (+y < 1000 || t.getUTCMonth() !== m - 1 || t.getUTCDate() !== d) return false;
+    return `${y}-${b.slice(2, 4)}-${b.slice(0, 2)}`; },
+  show(i, b) { i._kb = b; const w = i.parentElement, v = i._dtv; if (w) w.classList.add('dtk-on'); if (!v) return; const f = DTK.fmt(b); v.classList.remove('dtph'); v.innerHTML = `<b>${f}</b><i>${DTK.MASK.slice(f.length)}</i>`; },
+  off(i) { i._kb = null; if (i.parentElement) i.parentElement.classList.remove('dtk-on'); DTX.upd(i); },
+  commit(i) { const b = i._kb; if (b === null || b === undefined) return; if (!b) return DTK.off(i);
+    const x = DTK.iso(b); DTK.off(i);
+    if (!x) return toast(x === false ? LBL('This date does not exist in the calendar.', 'هذا التاريخ غير موجود في التقويم.') : LBL('Type the whole date: day-month-year.', 'اكتب التاريخ كاملاً: يوم-شهر-سنة.'), 'bad');
+    if (x !== i.value) { i.value = x; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); } },
+  key(e) { const i = e.target; if (!i || !i.classList || !i.classList.contains('dtk') || i.disabled || e.altKey || e.ctrlKey || e.metaKey) return;
+    const k = e.key, b = i._kb, on = b !== null && b !== undefined;
+    if (/^[0-9]$/.test(k)) { const nb = DTK.push(on ? b : '', k); if (nb !== null) { DTK.show(i, nb); if (nb.length === 8) DTK.commit(i); } }
+    else if (['-', '/', '.'].includes(k)) { const nb = on && DTK.pad(b); if (nb) DTK.show(i, nb); }
+    else if (k === 'Backspace' || k === 'Delete') { if (on) DTK.show(i, b.slice(0, -1)); else if (i.value) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); } }
+    else if (k === 'Enter') { if (on) DTK.commit(i); }
+    else if (k === 'Escape') { if (!on) return; DTK.off(i); }
+    else if (k === 'Tab') { if (on) DTK.commit(i); return; }
+    else if (k.length !== 1 && !/^Arrow/.test(k)) return;
+    e.preventDefault(); e.stopPropagation(); },
+  start() { document.addEventListener('keydown', DTK.key, true);
+    document.addEventListener('focusin', e => { const i = e.target; if (i && i.classList && i.classList.contains('dtk') && !i.value && i._dtv && !i._kb) i._dtv.textContent = DTK.MASK; }, true);
+    document.addEventListener('focusout', e => { const i = e.target; if (!i || !i.classList || !i.classList.contains('dtk') || i._hold) return; if (i._kb !== null && i._kb !== undefined) DTK.commit(i); else DTX.upd(i); }, true); }
+};
+DTK.start();
 
 /* ---------- Bookmarks: short hover cards on the Data Collection portal ----------
    They explain a figure, a column or an entry field in the interface language (Arabic / English).
@@ -6397,7 +6447,8 @@ PAGES.progress = v => {
   if (st.focus === 'updated') st.focus = 'updC';
   const codeLabel = k => CODE.short(k);   // display name of the code (P6 activity codes page)
   // one focus at a time: status · needs attention (one segment "Show") and updated in this cut-off by (second segment)
-  const FG = [['fs-sh', LBL('Show', 'عرض'), [['all', LBL('All', 'الكل')], ['inprog', T('f_inprog')], ['ns', T('f_ns')], ['comp', T('f_comp')], '|', ['behind', T('f_behind')], ['issues', T('f_issues')], ['due', LBL('Due within', 'مطلوب خلال')]]],
+  const FG = [['fs-sh', LBL('Show', 'عرض'), [['all', LBL('All', 'الكل')], ['inprog', T('f_inprog')], ['ns', T('f_ns')], ['comp', T('f_comp')], '|', ['behind', T('f_behind')], ['due', LBL('Due within', 'مطلوب خلال')]]],
+    ['fs-is', LBL('Notes', 'الملاحظات'), [['issues', T('f_issues')], ['noDt', LBL('No dates', 'بدون تواريخ')], ['noRd', LBL('No remaining', 'بدون المتبقي')], ['noRsn', LBL('No delay reason', 'بدون سبب التأخير')]]],
     ['fs-up', LBL('Updated by', 'تم تحديثه من'), [['updC', T('r_ctr_s')], ['updCo', T('r_cons_s')], ['updO', T('r_own_s')]]]];
   const FTIP = {
     all: [LBL('All', 'الكل'), LBL('Every activity of the schedule.', 'كل أنشطة البرنامج.')],
@@ -6405,12 +6456,20 @@ PAGES.progress = v => {
     ns: [T('f_ns'), LBL('Status after the team entries: 0 %.', 'الحالة بعد إدخالات الفريق: 0%.')],
     comp: [T('f_comp'), LBL('Status after the team entries: 100 %.', 'الحالة بعد إدخالات الفريق: 100%.')],
     behind: [T('f_behind'), LBL('Not completed, and the planned % at the cut-off is above the actual %.', 'غير مكتمل، والمخطط في تاريخ القطع أعلى من الفعلي.')],
-    issues: [T('f_issues'), LBL('An error (!) or a warning (?) in the "To P6" column.', 'خطأ (!) أو تنبيه (?) في عمود «إلى P6».')],
+    issues: [T('f_issues'), LBL('Every activity with an error (!) or a warning (?) in the "To P6" column.', 'كل نشاط به خطأ (!) أو تنبيه (?) في عمود «إلى P6».')],
+    noDt: [LBL('No dates', 'بدون تواريخ'), LBL('Started without an actual start date, or completed without an actual finish date.', 'بدأ بدون تاريخ بدء فعلي، أو اكتمل بدون تاريخ انتهاء فعلي.')],
+    noRd: [LBL('No remaining', 'بدون المتبقي'), LBL('In progress and the remaining duration is not entered (P6 then takes the calculated grey value).', 'جارٍ ولم تُسجَّل مدته المتبقية (يأخذ P6 القيمة المحسوبة الرمادية).')],
+    noRsn: [LBL('No delay reason', 'بدون سبب التأخير'), LBL('Behind plan and the reason for delay or the caused-by is not entered.', 'متأخر عن الخطة ولم يُسجَّل سبب التأخير أو المتسبب.')],
     due: [LBL('Due within', 'مطلوب خلال'), LBL('Work of the next days from the cut-off: in progress, planned to start or finish in the window, or updated in this cut-off.', 'أعمال الأيام القادمة من تاريخ القطع: الجارية، أو المخطط بدؤها أو انتهاؤها خلال الفترة، أو المحدَّثة في هذا القطع.'), { how: LBL('Type the number of days in the box.', 'اكتب عدد الأيام في الخانة.') }],
     updC: [T('r_ctr_s'), LBL('Activities the contractor updated in this cut-off (%, dates, remaining duration or delay fields).', 'أنشطة حدّثها المقاول في هذا القطع (النسبة أو التواريخ أو المتبقي أو بيانات التأخير).')],
     updCo: [T('r_cons_s'), LBL('Activities the consultant reviewed in this cut-off.', 'أنشطة راجعها الاستشاري في هذا القطع.')],
     updO: [T('r_own_s'), LBL('Activities the owner assessed in this cut-off.', 'أنشطة قيّمها المالك في هذا القطع.')]
   };
+  // 16-Dec-2026 (decision 187): several filters at once – Ctrl (⌘ on Mac) + click adds / removes one; inside a group = any of them, between groups = all of them
+  const GRP = { inprog: 'st', ns: 'st', comp: 'st', behind: 'beh', due: 'due', issues: 'iss', noDt: 'iss', noRd: 'iss', noRsn: 'iss', updC: 'upd', updCo: 'upd', updO: 'upd' };
+  const MTIP = { how: LBL('Click = this filter only. Ctrl + click (⌘ + click on Mac) = add or remove it, to see several at once: in the same group any of them, between groups all of them.', 'النقر = هذا الفلتر وحده. Ctrl + نقر (⌘ + نقر على ماك) = إضافته أو إزالته لعرض أكثر من فلتر معاً: داخل نفس المجموعة أيٌّ منها، وبين المجموعات كلها معاً.') };
+  const fsel = () => { const s = [...new Set(A_(st.focus).map(k => k === 'updated' ? 'updC' : k).filter(k => GRP[k]))]; st.focus = s; return s; };
+  fsel();
   v.innerHTML = pageHead(T('progress'), '', `${cut && (canC || canCo || canO) && canImp('progress') ? `<button class="btn" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn" data-xl>${ic('dl')}${T('export_xlsx')}</button>`) +
     (!cut && !CUTM.view() ? `<div class="notice warn">${ic('warn')}<div>${T('no_open_cutoff')}</div></div>` : '') +   // viewing another cut-off: the top banner says it (decision 150)
     (!sch.upd ? `<div class="notice info">${ic('info')}<div>${T('xer_upd_none')}</div></div>` : '') +
@@ -6418,11 +6477,15 @@ PAGES.progress = v => {
     `<div class="pk" data-k></div>
     <div class="pgf">
       <div class="r1"><input class="in search" placeholder="${h(LBL('Search activity name or ID', 'بحث باسم النشاط أو الكود'))}" value="${h(st.q)}" data-q${TIP.a(LBL('Search', 'بحث'), LBL('Activity name or ID (the baseline name is searched too).', 'اسم النشاط أو الكود (ويشمل اسم البرنامج الأساسي).'))}>${codeKeys.map(k => `<span class="fslot" data-cs="${h(k)}"></span>`).join('')}</div>
-      <div class="r2">${FG.map(([g, gl, items]) => `<div class="fseg ${g}" ${g === 'fs-sh' ? 'data-fc' : 'data-uf'}><span class="fl"${g === 'fs-up' ? TIP.a(LBL('Updated in this cut-off by', 'تم تحديثه في هذا القطع من'), LBL('Activities with an entry of that party in the open cut-off.', 'أنشطة بها إدخال من هذه الجهة في تاريخ القطع المفتوح.')) : ''}>${gl}</span>${items.map(it => it === '|' ? '<span class="fsp"></span>' : `<button type="button" class="fo ${st.focus === it[0] ? 'on' : ''} ${['behind', 'issues', 'due'].includes(it[0]) ? 'at' : ''}" data-fo="${it[0]}"${TIP.a(...FTIP[it[0]])}>${it[1]} <b data-n="${it[0]}">0</b></button>${it[0] === 'due' ? `<label class="lad" dir="ltr"${TIP.a(LBL('Look-ahead window', 'نافذة الأيام القادمة'), LBL('Days from the cut-off date used by "Due within".', 'عدد الأيام من تاريخ القطع لفلتر «مطلوب خلال».'))}><input class="in" type="number" min="0" value="${st.la}" data-la><i>${LBL('days', 'يوم')}</i></label>` : ''}`).join('')}</div>`).join('')}<button class="btn sm" data-clr>${ic('x')}${T('clear_filters')}</button></div>
+      <div class="r2">${FG.map(([g, gl, items]) => `<div class="fseg ${g}" ${g === 'fs-sh' ? 'data-fc' : g === 'fs-is' ? 'data-fi' : 'data-uf'}><span class="fl"${g === 'fs-up' ? TIP.a(LBL('Updated in this cut-off by', 'تم تحديثه في هذا القطع من'), LBL('Activities with an entry of that party in the open cut-off.', 'أنشطة بها إدخال من هذه الجهة في تاريخ القطع المفتوح.'), MTIP) : TIP.a(gl, MTIP)}>${gl}</span>${items.map(it => it === '|' ? '<span class="fsp"></span>' : `<button type="button" class="fo ${it[0] === 'all' ? (st.focus.length ? '' : 'on') : st.focus.includes(it[0]) ? 'on' : ''} ${['behind', 'due'].includes(it[0]) || GRP[it[0]] === 'iss' ? 'at' : ''}" data-fo="${it[0]}"${TIP.a(...FTIP[it[0]], MTIP)}>${it[1]} <b data-n="${it[0]}">0</b></button>${it[0] === 'due' ? `<label class="lad" dir="ltr"${TIP.a(LBL('Look-ahead window', 'نافذة الأيام القادمة'), LBL('Days from the cut-off date used by "Due within".', 'عدد الأيام من تاريخ القطع لفلتر «مطلوب خلال».'))}><input class="in" type="number" min="0" value="${st.la}" data-la><i>${LBL('days', 'يوم')}</i></label>` : ''}`).join('')}</div>`).join('')}<button class="btn sm" data-clr>${ic('x')}${T('clear_filters')}</button></div>
     </div>
     <div data-g></div><div data-bulk></div>`;
 
   /* ---- cards: compact, each with a bookmark that says how its figure is calculated ---- */
+  // 16-Dec-2026 (decision 187): earned value beside the actual – BAC × contractor actual % (same figure as the dashboard and Owner invoices); full value on hover
+  const evK = sm => { const p = S.db.project, bac = N(p.contractValue) + N(p.totalVO), ev = bac * sm.ctr, pv = bac * sm.planned, spi = pv > 0 ? ev / pv : null;
+    return `<div class="kpi evk ${!bac ? '' : spi === null || spi >= 0.95 ? 'ok' : 'warn'}" data-evk${TIP.a(LBL('Earned value (EV)', 'القيمة المكتسبة (EV)'), LBL('Value of the work done = BAC × contractor actual %.', 'قيمة الأعمال المنفذة = قيمة العقد × نسبة الإنجاز الفعلية للمقاول.'), bac ? [LBL('BAC (contract + variations)', 'قيمة العقد (العقد + التغييرات)'), fmtM(bac)] : { warn: LBL('Enter the contract value in Project setup.', 'أدخل قيمة العقد في إعداد المشروع.') }, bac ? [LBL('Planned value (PV)', 'القيمة المخططة (PV)'), fmtM(pv)] : '', bac ? [LBL('EV − PV', 'المكتسب − المخطط'), fmtM(ev - pv)] : '', spi !== null ? ['SPI', spi.toFixed(2)] : '')}>
+      <div class="k">${LBL('Earned value (EV)', 'القيمة المكتسبة (EV)')}</div><div class="v">${bac ? fmtM(ev) : '—'}</div><div class="s">${bac ? `PV ${fmtM(pv)}${spi !== null ? ` · SPI ${spi.toFixed(2)}` : ''}` : LBL('no contract value', 'لا توجد قيمة عقد')}</div></div>`; };
   const kpis = sm => {
     const gap = x => `<span dir="ltr">${x >= 0 ? '+' : ''}${(x * 100).toFixed(1)} pp</span> ${LBL('vs plan', 'عن المخطط')}`;
     const plRow = (val, lbl, date) => `<div class="plr"><b>${(val * 100).toFixed(2)}%</b><span>${lbl} · ${D.fmt(date)}</span></div>`;
@@ -6431,7 +6494,7 @@ PAGES.progress = v => {
     v.querySelector('[data-k]').innerHTML =
       `<div class="kpi"${TIP.a(T('activities'), LBL('Activities of the latest P6 update XER.', 'أنشطة آخر تحديث XER من P6.'), LBL('Completed / in progress = status after the team entries, as sent to P6.', 'مكتمل / جارٍ = الحالة بعد إدخالات الفريق كما تُرسل إلى P6.'))}><div class="k">${T('activities')}</div><div class="v">${fmtN(sm.n)}</div><div class="s">${T('completed')} ${fmtN(sm.comp)} · ${T('in_progress')} ${fmtN(sm.inprog)}</div></div>` +
       `<div class="kpi pl2" data-plk${TIP.a(T('planned'), LBL('Σ activity weight × planned share.', 'مجموع (وزن النشاط × النسبة المخططة).'), LBL('Planned share = days elapsed ÷ duration, on the baseline dates (as P6 Schedule % Complete). Weight = budgeted cost ÷ total cost.', 'النسبة المخططة = الأيام المنقضية ÷ المدة على تواريخ البرنامج الأساسي (مثل Schedule % Complete في P6). الوزن = التكلفة المخططة ÷ إجمالي التكلفة.'), [LBL('Upper', 'الأعلى'), LBL('at the P6 data date (= P6)', 'في تاريخ بيانات P6 (= P6)')], [LBL('Lower', 'الأسفل'), LBL('at the cut-off date – compared with the actual', 'في تاريخ القطع – للمقارنة بالفعلي')])}><div class="k">${T('planned')} <span class="bas">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span></div>${sm.plannedDD !== null && sch.upd ? plRow(sm.plannedDD, T('pl_at_dd'), sm.ddate) : ''}${plRow(sm.planned, T('pl_at_cut'), sm.cdate)}</div>` +
-      `<div class="kpi main ${sm.ctr >= sm.planned ? 'ok' : 'warn'}" data-ctrk${TIP.a(T('contractor_act'), LBL('Σ activity weight × % sent to P6 (the higher of the P6 % and the contractor %).', 'مجموع (وزن النشاط × النسبة المرسلة إلى P6، وهي الأعلى بين نسبة P6 ونسبة المقاول).'), LBL('Variance = actual − planned at the cut-off, in percentage points.', 'الفرق = الفعلي − المخطط في تاريخ القطع، بالنقاط المئوية.'))}><div class="k">${T('contractor_act')}</div><div class="v">${fmtP(sm.ctr)}</div><div class="s">${gap(sm.ctr - sm.planned)}</div></div>` +
+      `<div class="kpi main ${sm.ctr >= sm.planned ? 'ok' : 'warn'}" data-ctrk${TIP.a(T('contractor_act'), LBL('Σ activity weight × % sent to P6 (the higher of the P6 % and the contractor %).', 'مجموع (وزن النشاط × النسبة المرسلة إلى P6، وهي الأعلى بين نسبة P6 ونسبة المقاول).'), LBL('Variance = actual − planned at the cut-off, in percentage points.', 'الفرق = الفعلي − المخطط في تاريخ القطع، بالنقاط المئوية.'))}><div class="k">${T('contractor_act')}</div><div class="v">${fmtP(sm.ctr)}</div><div class="s">${gap(sm.ctr - sm.planned)}</div></div>` + evK(sm) +
       `<div class="revs">${rev(T('consultant_rev'), sm.cons, sm.updCo, LBL('No reviews yet', 'لا توجد مراجعات بعد'), TIP.a(T('consultant_rev'), LBL('Σ activity weight × consultant %; the P6 % where the consultant has not reviewed.', 'مجموع (وزن النشاط × نسبة الاستشاري)، ونسبة P6 للأنشطة غير المراجَعة.')))}${rev(T('owner_rev'), sm.own, sm.updO, LBL('No entries yet', 'لا توجد إدخالات بعد'), TIP.a(T('owner_rev'), LBL('Σ activity weight × owner %; an activity without an owner entry counts 0.', 'مجموع (وزن النشاط × نسبة المالك)، والنشاط بدون إدخال من المالك يُحتسب صفراً.')))}</div>` +
       `<div class="kpi ${sm.behind ? 'warn' : 'ok'}"${TIP.a(T('behind'), LBL('Activities not completed whose planned % at the cut-off is above the actual %.', 'أنشطة غير مكتملة نسبتها المخططة في تاريخ القطع أعلى من الفعلية.'), LBL('Sub-line: of them without a reason for delay.', 'السطر السفلي: منها بدون سبب تأخير.'))}><div class="k">${T('behind')}</div><div class="v">${fmtN(sm.behind)}</div><div class="s">${sm.behindNoReason} ${LBL('without reason', 'بدون سبب')}</div></div>` +
       `<div class="kpi ${sm.bad ? 'bad' : nIss ? 'warn' : 'ok'}"${TIP.a(T('f_issues'), LBL('Activities with an error (!) or a warning (?) in the "To P6" column.', 'أنشطة بها خطأ (!) أو تنبيه (?) في عمود «إلى P6».'), LBL('Errors must be fixed before the P6 file is generated.', 'يجب تصحيح الأخطاء قبل إنشاء ملف P6.'))}><div class="k">${T('f_issues')}</div><div class="v">${fmtN(nIss)}</div><div class="s">${fmtN(sm.bad)} ${LBL('with errors', 'بها أخطاء')}</div></div>`;
@@ -6444,24 +6507,29 @@ PAGES.progress = v => {
     switch (f) {
       case 'inprog': return e.status === 'In Progress'; case 'ns': return e.status === 'Not Started'; case 'comp': return e.status === 'Completed';
       case 'behind': return r.behind; case 'issues': return r.iss.length > 0;
+      case 'noDt': return r.iss.some(i => i.k === 'v_as' || i.k === 'v_af');
+      case 'noRd': return e.status === 'In Progress' && !PROG.isMs(a) && !isNum((r.u || {}).rd);
+      case 'noRsn': return r.iss.some(i => i.k === 'v_reason');
       case 'updC': return PROG.byC(r.uo); case 'updCo': return PROG.byCo(r.uo); case 'updO': return PROG.byO(r.uo);
       case 'due': { const upd = r.uo && Object.keys(r.uo).some(k => !k.startsWith('_')); return upd || e.status === 'In Progress' || (e.status === 'Not Started' && a.ps && a.ps <= la) || (e.status !== 'Completed' && a.pf && a.pf <= la) || (a.es && a.es <= la && e.status !== 'Completed'); }
       default: return true; } };
+  const passSel = (r, la, sel, skipG) => { const by = {}; sel.forEach(k => { if (GRP[k] !== skipG) (by[GRP[k]] = by[GRP[k]] || []).push(k); }); for (const g in by) if (!by[g].some(k => passFocus(r, k, la))) return false; return true; };
   let all = [];
   const filtered = () => {
     const la = D.add(cdate, N(st.la)); all = PROG.rows(cid);
-    return all.filter(r => passQ(r) && passCodes(r) && passFocus(r, st.focus, la)).sort((x, y) => (x.a.ps || '9').localeCompare(y.a.ps || '9') || x.a.id.localeCompare(y.a.id));
+    const sel = fsel(); return all.filter(r => passQ(r) && passCodes(r) && passSel(r, la, sel)).sort((x, y) => (x.a.ps || '9').localeCompare(y.a.ps || '9') || x.a.id.localeCompare(y.a.id));
   };
   const drawFilters = () => {
-    const la = D.add(cdate, N(st.la)); const qc = all.filter(r => passQ(r) && passCodes(r));
-    v.querySelectorAll('[data-n]').forEach(b => { b.textContent = fmtN(qc.filter(r => passFocus(r, b.dataset.n, la)).length); });
+    const la = D.add(cdate, N(st.la)); const qc = all.filter(r => passQ(r) && passCodes(r)), sel = fsel();
+    v.querySelectorAll('[data-n]').forEach(b => { const k = b.dataset.n; b.textContent = fmtN(k === 'all' ? qc.length : qc.filter(r => passFocus(r, k, la) && passSel(r, la, sel, GRP[k])).length); });   // each count = with the selected filters of the other groups
+    v.querySelectorAll('[data-fo]').forEach(x => x.classList.toggle('on', x.dataset.fo === 'all' ? !sel.length : sel.includes(x.dataset.fo)));
     v.querySelectorAll('[data-cs]').forEach(slot => {   // cascading: each list shows the values present under the other filters, with counts
-      const k = slot.dataset.cs, base = all.filter(r => passQ(r) && passFocus(r, st.focus, la) && passCodes(r, k));
+      const k = slot.dataset.cs, base = all.filter(r => passQ(r) && passSel(r, la, sel) && passCodes(r, k));
       const opts = MSEL.opts(base, r => r.a.codes[k], v => CODE.val(k, v), (a, b) => String(a.v).localeCompare(String(b.v), 'en', { numeric: true }));
       A_(st.codes[k]).forEach(x => { if (!opts.some(o => o.v === x)) opts.unshift({ v: x, l: CODE.val(k, x), n: 0 }); });
       slot.innerHTML = MSEL.btn(k, codeLabel(k), opts, st.codes[k]);
       const b = slot.querySelector('.msel'); if (b) { b.removeAttribute('title'); b.setAttribute('data-tip', JSON.stringify([codeLabel(k), LBL(`Activity code "${k}" of the P6 schedule.`, `كود النشاط «${k}» في برنامج P6.`), LBL('Choose one or more values; the other lists show only what remains.', 'اختر قيمة أو أكثر؛ تعرض باقي القوائم ما يتبقى فقط.'), A_(st.codes[k]).length ? [LBL('Selected', 'المحدد'), A_(st.codes[k]).join(' · ')] : ''])); }
-      MSEL.wire(slot, k, opts, st.codes[k], vals => { st.codes[k] = vals; st.page = 0; draw(); });
+      MSEL.wire(slot, k, opts, st.codes[k], vals => { st.codes[k] = vals; draw(true); });
     });
   };
 
@@ -6481,11 +6549,13 @@ PAGES.progress = v => {
     const cf = u._cf && u._cf[f];   // value carried from an earlier cut-off
     const ec = `${isErr ? 'err' : isW ? 'wrn' : ''} ${need && en && !isErr ? 'need' : ''} ${cf ? 'cf' : ''}`;
     if (cf && PROG.LOCK.includes(f)) { const l = lk(r.a, u, f);   // carried date: locked box with a padlock; ✎ for the record manager
-      return `<div class="cfw ${l ? 'lkd' : 'unl'}"><input class="in ${cls} ${ec}" type="date" max="${cdate}" data-u="${f}" value="${h(val)}" ${en && !l ? '' : 'disabled'}>${l ? (mgr ? `<button type="button" class="cfe" data-unl="${f}" aria-label="${h(LBL('Edit the date (record manager)', 'تعديل التاريخ (مدير السجلات)'))}">${ic('pen')}</button>` : `<i class="cfl" aria-hidden="true">${ic('lock')}</i>`) : ''}</div>`; }
+      return `<div class="cfw ${l ? 'lkd' : 'unl'}">${dtIn(`class="in ${cls} ${ec}" max="${cdate}" data-u="${f}"`, val, en && !l)}${l ? (mgr ? `<button type="button" class="cfe" data-unl="${f}" aria-label="${h(LBL('Edit the date (record manager)', 'تعديل التاريخ (مدير السجلات)'))}">${ic('pen')}</button>` : `<i class="cfl" aria-hidden="true">${ic('lock')}</i>`) : ''}</div>`; }
     if (type === 'sel') return `<select class="in ${ec}" data-u="${f}" ${en ? '' : 'disabled'}><option value=""></option>${CB.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${E(o)}</option>`).join('')}</select>`;
     if (type === 'area') return TRB.wrap(`<textarea class="in tx ${ec}" rows="2" data-u="${f}" ${en ? '' : 'disabled'}>${h(val)}</textarea>`, val, f === 'reason' ? 'reason' : 'action');   // decision 149: translation bookmark
+    if (type === 'date') return dtIn(`class="in ${cls} ${ec}" max="${cdate}" data-u="${f}"`, val, en);
     const pc = ['ctr', 'cons', 'own'].includes(f);
     return `<input class="in ${cls} ${ec}" type="${type}" ${type === 'number' ? `min="0" ${pc ? 'max="100"' : ''} step="any"` : ''} ${type === 'date' ? `max="${cdate}"` : ''} data-u="${f}" value="${h(val)}" ${en ? '' : 'disabled'} ${f === 'rd' && r.e.status === 'In Progress' && !isNum(u.rd) ? `placeholder="${r.e.rd}"` : ''} ${pc && !isNum(val) ? `placeholder="${f === 'ctr' ? Math.round(r.a.pct) : ''}"` : ''}>`; };
+  const dtIn = (at, val, en) => `<span class="dtx dtl"><input type="date" ${at.replace('class="in ', 'class="in dtk dtx-on ')} value="${h(val)}" ${en ? '' : 'disabled'}><span class="dtv${val ? '' : ' dtph'}" dir="ltr" aria-hidden="true">${val ? D.fmt(val) : 'dd-mmm-yy'}</span></span>`;
   const NA = '<span class="na" aria-hidden="true">—</span>';   // milestones: one date only (start milestone → actual start, finish milestone → actual finish), no remaining duration
   const pvCell = (pct, status, extra) => `<div class="pv"><b>${pct}%</b>${extra || ''}</div><span class="ps ${PG_ST[status] || ''}">${pgSt(status)}</span>`;
   const xCell = r => { const bad = r.iss.filter(i => i.sev === 'bad').length, wn = r.iss.length - bad;
@@ -6545,18 +6615,26 @@ PAGES.progress = v => {
     }
     return null;
   };
-  const PS = 50;
-  const fit = () => requestAnimationFrame(() => { const tw = v.querySelector('[data-g] .tw'); if (!tw) return; const vw = document.getElementById('view'); const vb = vw ? vw.getBoundingClientRect().bottom : innerHeight; const below = (v.querySelector('[data-g] .pg') || {}).offsetHeight || 0; tw.style.maxHeight = Math.max(300, vb - tw.getBoundingClientRect().top - below - 34 + (vw ? vw.scrollTop : 0)) + 'px'; });
-  const draw = () => {
-    const rows = filtered(); kpis(PROG.summary(cid)); st.view = rows; drawFilters(); const pages = Math.max(1, Math.ceil(rows.length / PS)); if (st.page >= pages) st.page = pages - 1;
-    const pr = rows.slice(st.page * PS, st.page * PS + PS);
-    v.querySelector('[data-g]').innerHTML = `<div class="tw pgw"><table class="t egrid pgt"><colgroup>${COLS.map(([k]) => `<col class="c-${k}">`).join('')}</colgroup><thead><tr>${COLS.map(([k, l]) => k === 'sl' ? `<th class="sl"><input type="checkbox" data-all aria-label="${h(LBL('Select all', 'تحديد الكل'))}"></th>` : `<th class="h-${k}"${TIP.a(...HTIP[k])}><span class="hl">${h(l)}</span></th>`).join('')}</tr></thead>
-      <tbody>${pr.map(r => `<tr data-a="${h(r.a.id)}" class="${r.behind ? 'beh' : ''} ${st.sel.has(r.a.id) ? 'sel' : ''}">${rowHtml(r)}</tr>`).join('') || `<tr><td colspan="${COLS.length}" class="empty">${T('none')}</td></tr>`}</tbody></table></div>
-      <div class="pg">${fmtN(rows.length)} ${T('rows')} ${pages > 1 ? `· <button class="btn sm" data-pp ${st.page ? '' : 'disabled'}>${T('prev')}</button> ${T('page')} ${st.page + 1} ${T('of')} ${pages} <button class="btn sm" data-pn ${st.page < pages - 1 ? '' : 'disabled'}>${T('next')}</button>` : ''}</div>`;
-    const g = v.querySelector('[data-g]');
-    const pp = g.querySelector('[data-pp]'), pn = g.querySelector('[data-pn]'); if (pp) pp.onclick = () => { st.page--; draw(); }; if (pn) pn.onclick = () => { st.page++; draw(); };
-    g.querySelector('[data-all]').onchange = e => { pr.forEach(r => e.target.checked ? st.sel.add(r.a.id) : st.sel.delete(r.a.id)); draw(); };
-    drawBulk(); fit();
+  const CH = 150;   // rows drawn at once; the rest follow in the background and while scrolling (decision 187: one list, no pages)
+  const fit = after => requestAnimationFrame(() => { const tw = v.querySelector('[data-g] .tw'); if (!tw) return; const vw = document.getElementById('view'); const vb = vw ? vw.getBoundingClientRect().bottom : innerHeight; const below = (v.querySelector('[data-g] .pg') || {}).offsetHeight || 0; tw.style.maxHeight = Math.max(300, vb - tw.getBoundingClientRect().top - below - 34 + (vw ? vw.scrollTop : 0)) + 'px'; if (after) after(tw); });
+  const rowTr = r => `<tr data-a="${h(r.a.id)}" class="${r.behind ? 'beh' : ''} ${st.sel.has(r.a.id) ? 'sel' : ''}">${rowHtml(r)}</tr>`;
+  let more = () => { };
+  const draw = reset => {   // reset = the filters changed: back to the first row; otherwise the table stays where the user is
+    const tw0 = v.querySelector('[data-g] .tw');
+    const keep = reset ? null : st._rs || (tw0 ? { sy: tw0.scrollTop, sx: tw0.scrollLeft, n: st.nr || 0 } : null); st._rs = null;
+    const rows = filtered(); kpis(PROG.summary(cid)); st.view = rows; drawFilters();
+    const tok = st.tok = (st.tok || 0) + 1;
+    st.nr = Math.min(rows.length, Math.max(CH, keep ? keep.n : 0));
+    const allSel = rows.length && rows.every(r => st.sel.has(r.a.id));
+    v.querySelector('[data-g]').innerHTML = `<div class="tw pgw"><table class="t egrid pgt"><colgroup>${COLS.map(([k]) => `<col class="c-${k}">`).join('')}</colgroup><thead><tr>${COLS.map(([k, l]) => k === 'sl' ? `<th class="sl"><input type="checkbox" data-all ${allSel ? 'checked' : ''} aria-label="${h(LBL('Select all', 'تحديد الكل'))}"></th>` : `<th class="h-${k}"${TIP.a(...HTIP[k])}><span class="hl">${h(l)}</span></th>`).join('')}</tr></thead>
+      <tbody>${rows.slice(0, st.nr).map(rowTr).join('') || `<tr><td colspan="${COLS.length}" class="empty">${T('none')}</td></tr>`}</tbody></table></div>
+      <div class="pg"><span data-pgn>${fmtN(rows.length)} ${T('rows')}</span></div>`;
+    const g = v.querySelector('[data-g]'), tw = g.querySelector('.tw'), tb = tw.querySelector('tbody');
+    more = n => { if (tok !== st.tok || st.nr >= rows.length) return false; const add = rows.slice(st.nr, st.nr + (n || CH)); tb.insertAdjacentHTML('beforeend', add.map(rowTr).join('')); st.nr += add.length; return st.nr < rows.length; };
+    const bg = () => setTimeout(() => { if (tok === st.tok && tw.isConnected && more(300)) bg(); }, 60);   // the rest of the list, in the background
+    tw.addEventListener('scroll', () => { if (tw.scrollTop + tw.clientHeight > tw.scrollHeight - 900) more(); }, { passive: true });
+    g.querySelector('[data-all]').onchange = e => { rows.forEach(r => e.target.checked ? st.sel.add(r.a.id) : st.sel.delete(r.a.id)); draw(); };
+    drawBulk(); fit(t => { if (keep) { t.scrollTop = keep.sy; t.scrollLeft = keep.sx; } if (st.nr < rows.length) bg(); });
   };
   const refreshRow = tr => {
     const r = rowOf(tr.dataset.a), a = r.a, u = r.u;
@@ -6583,9 +6661,12 @@ PAGES.progress = v => {
     b.querySelector('[data-bc]').onclick = async () => { if (!(await confirmBox(`${T('bulk_clear')} (${st.sel.size})?`, T('clear'), true))) return; st.sel.forEach(id => { const um = PROG.um(cid, id); ['ctr', 'as', 'af', 'rd', 'causedBy', 'reason', 'mitigation'].forEach(f => { if (mgr || !PROG.locked(um, f)) setUpd(cid, id, f, '', true); }); }); touch('bulk clear', `${st.sel.size} activities`); draw(); };
   };
   const g = v.querySelector('[data-g]');
-  g.addEventListener('click', e => { const t = e.target; if (t.matches && t.matches('input.dt:not(:disabled)') && t.showPicker) { try { t.showPicker(); } catch (x) { } }
+  g.addEventListener('dblclick', e => { const t = e.target; if (t.matches && t.matches('input.dt:not(:disabled)') && t.showPicker) { try { t.showPicker(); } catch (x) { } } });
+  g.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-u]')) e.target._dirty = 1; });   // typed and not saved yet: kept if the page is drawn again
+  g.addEventListener('wheel', () => { const a = document.activeElement; if (a && a.type === 'number' && g.contains(a)) a.blur(); }, { passive: true });   // the mouse wheel never changes a % while scrolling
+  g.addEventListener('click', e => { const t = e.target;
     const ub = t.closest && t.closest('[data-unl]'); if (ub && mgr) { const tr = ub.closest('tr[data-a]'), f = ub.dataset.unl; st.unl.add(tr.dataset.a + '|' + f); const r = rowOf(tr.dataset.a), op = openFor(r.a, r.u, r.e), nd = needFor(r.a, r.u, r.e);
-      const td = ub.closest('td'); td.innerHTML = cell(r, f, 'dt', 'date', op[f], nd[f]); const i = td.querySelector('input'); if (i && !i.disabled) { i.focus(); if (i.showPicker) { try { i.showPicker(); } catch (x) { } } } } });
+      const td = ub.closest('td'); td.innerHTML = cell(r, f, 'dt', 'date', op[f], nd[f]); const i = td.querySelector('input'); if (i && !i.disabled) i.focus(); } });
   g.addEventListener('change', e => {
     const t = e.target; const tr = t.closest('tr[data-a]'); if (!tr) return;
     if (t.matches('[data-sel]')) { t.checked ? st.sel.add(tr.dataset.a) : st.sel.delete(tr.dataset.a); tr.classList.toggle('sel', t.checked); drawBulk(); return; }
@@ -6605,10 +6686,12 @@ PAGES.progress = v => {
     const r = refreshRow(tr); all = PROG.rows(cid); kpis(PROG.summary(cid)); drawFilters();
     if (f === 'ctr') { const u = r.u || {}; if (u.af && r.e.pct < 100) toast(T('e_af_100'), 'bad'); else if (u.as && r.e.pct <= 0) toast(T('e_as_0'), 'bad'); }   // lowering the % left a date that is no longer allowed
   });
-  v.querySelectorAll('[data-fo]').forEach(p => p.onclick = () => { st.focus = p.dataset.fo; st.page = 0; v.querySelectorAll('[data-fo]').forEach(x => x.classList.toggle('on', x === p)); draw(); });
-  v.querySelector('[data-q]').oninput = e => { st.q = e.target.value; st.page = 0; draw(); };
-  v.querySelector('[data-clr]').onclick = () => { st.focus = 'all'; st.q = ''; st.codes = {}; st.page = 0; st.sel.clear(); render(true); };
-  v.querySelector('[data-la]').onchange = e => { st.la = N(e.target.value); draw(); };
+  const pick = (p, add) => { const k = p.dataset.fo, s = fsel(); st.focus = k === 'all' ? [] : add ? (s.includes(k) ? s.filter(x => x !== k) : [...s, k]) : [k]; draw(true); };
+  v.querySelectorAll('[data-fo]').forEach(p => { p.onclick = e => pick(p, e.ctrlKey || e.metaKey);
+    p.oncontextmenu = e => { if (e.ctrlKey) { e.preventDefault(); pick(p, true); } }; });   // Mac: Control + click arrives as a right click
+  v.querySelector('[data-q]').oninput = e => { st.q = e.target.value; draw(true); };
+  v.querySelector('[data-clr]').onclick = () => { st.focus = []; st.q = ''; st.codes = {}; st.sel.clear(); st._rs = null; render(true); };
+  v.querySelector('[data-la]').onchange = e => { st.la = N(e.target.value); draw(true); };
   const ipb = v.querySelector('[data-imp]'); if (ipb) ipb.onclick = () => IMP.open('progress', null, { rows: filtered().map(r => r.a), after: () => render(true) });
   v.querySelector('[data-xl]').onclick = async () => {
     const rows = filtered(); const head = ['Activity ID', 'Activity Name', 'WBS Code', ...codeKeys, 'BL Start', 'BL Finish', 'Planned Start', 'Planned Finish', 'P6 Status', 'P6 %', 'Plan % @ cut-off', 'By Contractor (%)', 'By Consultant (%)', 'By Owner (%)', 'Actual Start', 'Actual Finish', 'Remaining Duration', 'Caused By', 'Reasons For Delay', 'Mitigation', 'Export Status', 'Export %', 'Issues', 'Updated By'];
@@ -6616,6 +6699,16 @@ PAGES.progress = v => {
     saveOutput(FN.name('progress', 'xlsx'), await XLSXW.build([{ name: 'Progress', rows: [head, ...data], styles: { headerRows: [0] }, freeze: 'C2', autoFilter: 1 }]), 'Exports');
   };
   draw();
+};
+// 16-Dec-2026 (decision 187): the page drawn again after a sync with the other users keeps the rows on screen, the scroll and the box being typed in
+PAGES.progress.keep = () => {
+  const st = S.ui.prog, v = document.getElementById('view'), tw = v && v.querySelector('[data-g] .tw'); if (!st || !tw) return null;
+  st._rs = { sy: tw.scrollTop, sx: tw.scrollLeft, n: st.nr || 0 };
+  const a = document.activeElement, tr = a && tw.contains(a) && a.dataset && a.dataset.u ? a.closest('tr[data-a]') : null; if (!tr) return null;
+  a._hold = 1; const f = { id: tr.dataset.a, u: a.dataset.u, val: a.value, d: a._dirty, kb: a._kb };
+  return () => { const r = document.querySelector(`#view tr[data-a="${CSS.escape(f.id)}"]`), i = r && r.querySelector(`[data-u="${f.u}"]`); if (!i || i.disabled) return;
+    if (f.d && i.value !== f.val) { i.value = f.val; i._dirty = 1; } i.focus({ preventScroll: true });
+    if (f.kb !== null && f.kb !== undefined) DTK.show(i, f.kb); };
 };
 function setUpd(cid, id, f, val, silent) {
   const U = S.db.updates[cid] = S.db.updates[cid] || {};

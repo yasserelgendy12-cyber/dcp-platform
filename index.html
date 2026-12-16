@@ -5397,11 +5397,12 @@ const PROG = {
 /* ===== P6 EXPORT ===== */
 async function buildP6Workbook(cid, onlyChanged) {
   const rows = PROG.rows(cid).filter(r => !onlyChanged || r.e.changed);
-  const head1 = ['task_code', 'status_code', 'wbs_id', 'task_name', 'complete_pct', 'act_start_date', 'act_end_date', 'remain_drtn_hr_cnt', 'delete_record_flag'];
-  const head2 = ['Activity ID', 'Activity Status', 'WBS Code', 'Activity Name', 'Activity % Complete(%)', 'Actual Start', 'Actual Finish', 'Remaining Duration(d)', 'Delete This Row'];
-  const data = rows.map(r => [r.a.id, r.e.status, r.a.wbs, r.a.name, String(r.e.pctR), r.e.as ? { d: r.e.as } : null, r.e.af ? { d: r.e.af } : null, String(r.e.rd), null]);
+  // 16-Dec-2026 (decision 194): no WBS Code column – P6 finds each activity by its Activity ID and keeps it in its own WBS, whatever version of the project is open in P6
+  const head1 = ['task_code', 'status_code', 'task_name', 'complete_pct', 'act_start_date', 'act_end_date', 'remain_drtn_hr_cnt', 'delete_record_flag'];
+  const head2 = ['Activity ID', 'Activity Status', 'Activity Name', 'Activity % Complete(%)', 'Actual Start', 'Actual Finish', 'Remaining Duration(d)', 'Delete This Row'];
+  const data = rows.map(r => [r.a.id, r.e.status, r.a.name, String(r.e.pctR), r.e.as ? { d: r.e.as } : null, r.e.af ? { d: r.e.af } : null, String(r.e.rd), null]);
   return { count: rows.length, blob: await XLSXW.build([
-    { name: 'TASK', rows: [head1, head2, ...data], styles: { yellowRow: 0, headerRows: [1], headerStyle: 6 }, widths: [26, 16, 34, 60, 14, 14, 14, 14, 10], freeze: 'A3' },
+    { name: 'TASK', rows: [head1, head2, ...data], styles: { yellowRow: 0, headerRows: [1], headerStyle: 6 }, widths: [26, 16, 60, 14, 14, 14, 14, 10], freeze: 'A3' },
     { name: 'USERDATA', rows: [['user_data'], ['UserSettings Do Not Edit'], ['DurationQtyType=QT_Day\nShowAsPercentage=0\nSmallScaleQtyType=QT_Day\nDateFormat=dd/mm/yyyy\nCurrencyFormat=Riyal']], widths: [60] }
   ]) };
 }
@@ -8073,6 +8074,12 @@ PAGES.sources = v => {
   const fx = pane.querySelector('[data-fix]'); if (fx) fx.onclick = () => { S.ui.prog = S.ui.prog || { q: '', codes: {}, page: 0, sel: new Set(), la: 14 }; S.ui.prog.focus = 'issues'; go('progress'); };
   const gb = pane.querySelector('[data-gen]'); if (gb) gb.onclick = async () => {
     if (blockers.length && !(await confirmBox(`${blockers.length} × ${T('p6_blockers')}`, T('p6_export_anyway'), true))) return;
+    { // decision 194: say which P6 update the file is built on, so it is imported into the same version open in P6
+      const sc = SCH() || {}, u = sc.upd, lc = lastClosedBefore(cut), old = !u || (lc && u.dataDate < lc.date);
+      const msg = `<div class="notice ${old ? 'warn' : 'info'}" style="margin-bottom:10px">${ic(old ? 'warn' : 'info')}<div>${old ? (u ? LBL(`The update XER is older than the last closed cut-off (${D.fmt(lc.date)}). Load the latest P6 update in Sources & outputs first.`, `ملف XER التحديث أقدم من آخر تاريخ قطع مغلق (${D.fmt(lc.date)}). حمّل آخر تحديث من P6 في المصادر والمخرجات أولاً.`) : T('xer_upd_none')) : LBL('Import it into this same version of the project in P6.', 'استورده في نفس نسخة المشروع هذه على P6.')}</div></div>
+        ${u ? `<div style="display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px"><span class="muted">${LBL('P6 update file (XER)', 'ملف تحديث P6 (XER)')}</span><b dir="ltr">${h(u.fileName || '—')}</b><span class="muted">${LBL('Project ID in P6', 'كود المشروع في P6')}</span><b dir="ltr">${h(u.projShort || sc.projShort || '—')}</b><span class="muted">${LBL('Data date', 'تاريخ البيانات')}</span><b>${D.fmt(u.dataDate || sc.dataDate)}</b><span class="muted">${T('cutoff')}</span><b>${D.fmt(cut.date)}</b></div>` : ''}
+        <div class="small muted" style="margin-top:10px;line-height:1.6">${LBL('The file has no WBS Code column: P6 updates each activity by its Activity ID and leaves it in its own WBS.', 'الملف بدون عمود WBS Code: يحدّث P6 كل نشاط بكود النشاط ويتركه في مكانه في الـWBS.')}</div>`;
+      if (!(await confirmBox(msg, old ? T('p6_export_anyway') : LBL('Generate the file', 'إنشاء الملف'), old))) return; }
     const only = pane.querySelector('input[name=p6o]:checked').value === 'chg';
     const { blob, count } = await buildP6Workbook(cut._id, only); const name = p6FileName(cut);
     const where = await saveOutput(name, blob, 'root'); if (!where) return;   // save cancelled: nothing exported

@@ -3508,6 +3508,13 @@ html[dir=rtl] #side .grp.gx{font-size:12.5px}
 @media(max-width:1500px){#top .tbl,#top .pset-b .l{display:none}#top [data-print]{font-size:12.5px;padding:0 9px}}
 @media(max-width:1300px){#top .tb-dd span{display:none}#top .logos img{height:28px;max-width:64px}}
 #side{width:264px;flex-basis:264px}
+/* 16-Dec-2026: page names always shown in full – they wrap to a second line instead of being cut */
+#side{width:272px;flex-basis:272px}
+#side .gi{margin-inline-start:10px;padding-inline-start:6px}
+#side .nv{gap:9px;padding:8px 8px;align-items:center}
+#side .nv span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35;overflow-wrap:anywhere}
+#side .nv .nvp{width:22px;height:22px;flex:0 0 22px;margin-inline-start:2px}
+#side .nv.on::before{inset-inline-start:-7px}
 
 </style>
 </head>

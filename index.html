@@ -3553,13 +3553,13 @@ html.thm-gl.thm-rt #side{background:var(--gside)}
 @media print{html.thm-gl body{background:#fff!important}html.thm-gl #side{margin:0}}
 
 /* ---------- page slide (Shared Axis) + top progress line ---------- */
-.thm-in{animation:thmIn .45s cubic-bezier(.22,.8,.25,1) both}
+.thm-in{animation:thmIn .62s cubic-bezier(.16,1,.3,1) both}   /* decision 201: calmer slide – starts at once, settles slowly */
 .thm-in.bk{animation-name:thmInB}
-@keyframes thmIn{from{opacity:0;transform:translateX(24px)}}
-@keyframes thmInB{from{opacity:0;transform:translateX(-24px)}}
+@keyframes thmIn{from{opacity:0;transform:translateX(14px)}}
+@keyframes thmInB{from{opacity:0;transform:translateX(-14px)}}
 [dir=rtl] .thm-in{animation-name:thmInB}[dir=rtl] .thm-in.bk{animation-name:thmIn}
 .thm-pb{position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:0;background:var(--gac);opacity:0;z-index:5;pointer-events:none}
-.thm-pb.go{animation:thmPb .55s cubic-bezier(.2,.8,.2,1) forwards}
+.thm-pb.go{animation:thmPb .7s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes thmPb{0%{width:0;opacity:1}70%{width:85%;opacity:1}100%{width:100%;opacity:0}}
 @media (prefers-reduced-motion:reduce){.thm-in,.thm-pb.go{animation:none!important}}
 @media print{.thm-in{animation:none!important}}
@@ -4053,6 +4053,175 @@ html.cmd-rp .rp-h{box-shadow:inset 0 -3px 0 var(--pc)}
 .pt-co-pg .pt-h{box-shadow:inset 0 -3px 0 var(--c)}
 .pt-co-pg .pt-h .pt-back svg,.pt-cpm .cpw :is(h2,h3)>svg{color:var(--c)}
 
+/* ===== DECISION 201 (17-Dec-2026) – calm look, Reports portal on the Data Collection frame, trial-preview strip, phone view ===== */
+/* one accent colour for the whole platform (no colour per portal); status colours only where they carry a status */
+html{--acc:#1F4C80;--acc-l:#E9EFF7}
+html[data-thm=dark]{--acc:#8DB4E8;--acc-l:rgba(141,180,232,.14)}
+html[data-thm].cmd,html[data-thm].cmd-rp,html[data-thm] .pt,html[data-thm] .pgw-root{--pc:var(--acc)!important}
+.pgw-root [class*=pgw-],[style*="--c:"]{--c:var(--acc)!important}
+html.cmd #side .nv:not(.on) svg{color:var(--ink3)!important;opacity:.95}
+html.cmd #side .nv.on,html.cmd #side .nv.on svg{color:var(--acc)!important}
+html.cmd #side .nv.on{background:var(--acc-l)!important;box-shadow:none!important}
+.cm-av,.cm-pjt{background:var(--acc-l)!important;color:var(--acc)!important}
+.cm-lg:not(.im){background:var(--acc)!important}
+.cm-seg .on svg{color:var(--acc)!important}
+
+/* ---------- under development – trial preview ---------- */
+.devb{display:flex;align-items:center;gap:8px;margin:6px 22px 4px;padding:7px 14px;border-radius:10px;background:#FEF3C7;border:1px solid #F3C34E;color:#6B4A00;font-size:12.5px;line-height:1.35;flex:none}
+.devb svg{width:16px;height:16px;flex:none;color:#B7791F}.devb b{font-weight:700;white-space:nowrap}
+html[data-thm=dark] .devb{background:rgba(250,204,21,.12);border-color:rgba(250,204,21,.45);color:#FDE68A}html[data-thm=dark] .devb svg{color:#FACC15}
+.devb.co{margin:10px 24px 0}.devb.rp{margin:0 22px 6px}
+.rpi .devb{margin:0 0 14px}
+.pgw-dev,.cpst{color:#6B4A00!important;background:#FEF3C7;border:1px solid #F3C34E!important;border-radius:999px;padding:2px 10px}
+html[data-thm=dark] .pgw-dev,html[data-thm=dark] .cpst{color:#FDE68A!important;background:rgba(250,204,21,.12)}
+.devd{width:7px;height:7px;border-radius:50%;background:#F2B705;flex:none;margin-inline-start:auto;box-shadow:0 0 0 2px color-mix(in srgb,#F2B705 25%,transparent)}
+html.cmd:not(.cmd-wide) #side .devd{position:absolute;top:7px;inset-inline-end:12px;margin:0}
+@media print{.devb,.devd{display:none!important}}
+
+/* ---------- calmer moves: soft fade when the screen or portal changes ---------- */
+.scr-in{animation:scrIn .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes scrIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.scr-in{animation:none!important}}
+
+/* ---------- Reports & 4D on the Command Center frame ---------- */
+html.cmd.cmd-rp #app>.rpo:not(.pres){grid-column:2;grid-row:2;display:flex!important;flex-direction:column;height:auto!important;min-height:0;min-width:0;background:transparent}
+html.cmd.cmd-rp .rpo:not(.pres)>*{grid-column:auto!important}
+html.cmd.cmd-rp .rpo:not(.pres)>.rp-stage{flex:1 1 auto;min-height:0}
+html.cmd.cmd-rp[data-thm] .rpo .rp-h{background:transparent!important;box-shadow:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;height:56px;min-height:56px;flex:none;padding:0 22px;color:var(--ink);position:relative}
+html.cmd.cmd-rp .rp-h :is(.rp-logo,.rh-u,.rh-ut,.rp-pt){display:none!important}
+html.cmd.cmd-rp .rp-h .ttl{font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%;margin-inline-end:12px;flex:0 1 auto;min-width:0}
+html.cmd.cmd-rp[data-thm=dark] .rp-h .rh-b:not(.pres){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#E6EAF0}
+html.cmd.cmd-rp .rp-h .rh-b.pres,html.cmd.cmd-rp .rp-h .rh-c.co,html.cmd.cmd-rp .rp-h .rh-tools .rh-i.on{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
+html.cmd.cmd-rp[data-thm=dark] .rp-h .rh-b.pres,html.cmd.cmd-rp[data-thm=dark] .rp-h .rh-c.co{color:#0B1220!important}
+html.cmd.cmd-rp[data-thm=dark] .rp-h .rh-c.co b{color:#0B1220!important}
+#ctb .cm-pgs{display:none;width:38px;height:38px;border-radius:10px;place-items:center;color:var(--ink2);flex:none}
+#ctb .cm-pgs svg{width:20px;height:20px}
+#ctb .rp-pt.cm-rpj{display:flex;flex-direction:row;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:11px;padding:4px 12px;line-height:1.25;max-width:320px;min-width:0;color:var(--ink);text-align:start;margin-inline-start:6px;flex:0 1 auto;cursor:pointer;font:inherit}
+#ctb .rp-pt.cm-rpj:hover{border-color:var(--acc)}
+#ctb .rp-pt.cm-rpj b{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#ctb .rp-pt.cm-rpj span{font-size:10.5px;color:var(--ink3)}
+#ctb .rp-pt.cm-rpj :is(.pj-tx,div){display:flex;flex-direction:column;min-width:0}
+#ctb .rp-pt.cm-rpj.pf{background:var(--acc-l);border-color:var(--acc)}#ctb .rp-pt.cm-rpj.pf b{color:var(--acc)}
+#ctb div.rp-pt.cm-rpj{cursor:default}
+/* the report side menu (same classes as the Data Collection menu) */
+#side.rpside .gw{position:relative}
+#side.rpside .grp span{white-space:normal;text-align:start;line-height:1.3}
+html.cmd.cmd-rp[data-thm=dark] .rp-h .rh-tools .rh-i{border-color:rgba(255,255,255,.18)!important;color:#C9D1DC!important}
+#side.rpside .rpn{display:none;font:600 10.5px Inter,sans-serif;color:var(--ink3);margin-inline-start:auto;font-style:normal}
+html.cmd.cmd-wide #side.rpside .rpn{display:block}
+html.cmd.cmd-wide #side.rpside .nv .devd{margin-inline-start:6px}
+html.cmd.cmd-wide #side.rpside .nv:has(.devd) .rpn{margin-inline-start:auto}
+#side.rpside .nv.dpb{box-shadow:inset 0 2px 0 var(--acc)!important}#side.rpside .nv.dpa{box-shadow:inset 0 -2px 0 var(--acc)!important}
+#side.rpside .nv.drg{opacity:.45}
+#side.rpside .rps-ft{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px 10px;border-top:1px solid var(--line);flex:none;font:600 11px Inter,sans-serif;color:var(--ink3);flex-wrap:wrap}
+#side.rpside .rps-ar{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer;font-size:16px;line-height:1}
+#side.rpside .rps-ar:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}#side.rpside .rps-ar:disabled{opacity:.35;cursor:default}
+#side.rpside .rp-hid{border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:8px;height:28px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font:inherit}
+#side.rpside .rp-hid svg{width:14px;height:14px}
+html.cmd:not(.cmd-wide) #side.rpside .rps-ft>span{display:none}
+/* internal report pages (placeholders until each report is built) – inside the report page, on the colours of the issued report */
+.rpi{padding:26px 34px;display:flex;flex-direction:column;height:100%;box-sizing:border-box;color:#12202B}
+.rpi-h{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;background:linear-gradient(120deg,#0E4A55,#0F2A4A);color:#fff}
+.rpi-ic{width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}.rpi-ic svg{width:28px;height:28px;color:#E8A33D}
+.rpi-h em{font:600 10.5px Inter,sans-serif;letter-spacing:2px;color:#E8A33D;font-style:normal}.rpi-h h2{margin:2px 0 4px;font-size:24px;color:#fff}.rpi-h span{font-size:12.5px;color:#C9DDE1}
+.rpi-g{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:16px;flex:1;min-height:0}
+.rpi-g section{border:1px solid #DCE6F0;border-radius:14px;padding:14px 18px;background:#fff}.rpi-g section.w{grid-row:span 2}
+.rpi-g h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14.5px;color:#0F2A4A}.rpi-g h3 svg{width:17px;height:17px;color:#0E4A55}
+.rpi-g ol,.rpi-g ul{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;line-height:1.45;color:#2B3A4A}
+.rpi-g ol li::marker{color:#0E4A55;font-weight:700}.rpi-g p{margin:0;font-size:13px;line-height:1.55;color:#4A5668}
+
+/* ---------- phone view (html.ph – also chosen on a computer: shown in a phone-width frame) ---------- */
+html.ph-emu{background:#C9D1DC}
+html.ph-emu{overflow:hidden}
+html.ph-emu body{clip-path:inset(0);width:430px;max-width:430px;margin:0 auto;transform:translateZ(0);height:100vh;overflow:hidden;box-shadow:0 0 0 1px rgba(10,20,40,.1),0 24px 70px rgba(10,20,40,.28)}
+html.ph .cm-nm,html.ph .cm-seg button span,html.ph .cm-q span,html.ph .cm-mn,html.ph .cm-q kbd{display:none!important}
+html.ph #ctb .cm-q{width:auto;margin-inline-start:auto;border:0;background:transparent;padding:0 6px}
+html.ph #ctb .cm-seg button{padding:7px 9px}
+html.ph #ctb .rp-pt.cm-rpj{max-width:130px;padding:3px 8px;margin:0}
+html.ph #ctb .rp-pt.cm-rpj span{display:none}
+html.ph.cmd-rp #ctb .cm-pgs{display:grid}
+html.ph.cmd-rp #ctb .cm-id{display:none}
+html.ph.cmd.cmd-rp #app{grid-template-columns:minmax(0,1fr)!important}
+html.ph.cmd.cmd-rp #app>.rpo:not(.pres){grid-column:1!important}
+html.ph.cmd.cmd-rp[data-thm] .rpo .rp-h{height:auto;min-height:48px;padding:6px 10px;flex-wrap:wrap;gap:6px}
+html.ph.cmd-rp .rp-h .ttl{flex:1 1 100%;max-width:none;font-size:15px;margin:0}
+html.ph.cmd-rp .rp-h :is(.rh-meta .dd,.rh-tools,.rh-b span,.rh-sy,[data-rvedit]){display:none!important}
+html.ph.cmd-rp .rp-stage{overflow:auto;touch-action:pan-x pan-y pinch-zoom;position:relative}
+html.ph.cmd-rp .rp-f{display:none}
+.rps-rot{display:none}
+html.ph .rps-rot{display:flex;align-items:center;gap:8px;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:color-mix(in srgb,var(--gsurf) 92%,transparent);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11.5px;color:var(--ink2);white-space:nowrap;box-shadow:0 6px 18px rgba(10,20,40,.12);pointer-events:none}
+html.ph .rps-rot svg{width:16px;height:16px;color:var(--acc)}
+@media (orientation:landscape){html.ph .rps-rot{display:none}}
+html.ph #side.rpside{background:var(--gsurf)!important}
+html.ph #side.rpside.thm-open .rpn{display:block}
+html.ph .devb{margin:6px 10px 4px;font-size:11.5px;padding:6px 10px}html.ph .devb span{display:none}
+html.ph .thm-pop{max-width:calc(100% - 16px)}
+html.ph #view .card,html.ph #view .tbl-wrap,html.ph #view .tw{max-width:100%;overflow-x:auto}
+/* appearance panel */
+.thm-pop .thm-o svg{width:22px;height:22px;color:var(--acc)}
+.thm-nt{opacity:.7;margin-top:10px}
+
+/* decision 201: phone view */
+html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
+html.ph[dir=ltr] #side{transform:translateX(-110%)}
+html.ph #side.thm-open{transform:none!important}
+html.ph #side.thm-open .grp,html.ph #side.thm-open .nv span,html.ph #side.thm-open .nv .cnt,html.ph #side.thm-open .foot .who,html.ph #side.thm-open .foot .x2,html.ph #side.thm-open .side-pt span{display:initial!important}
+html.ph #side.thm-open .nv{justify-content:flex-start;padding:9px 10px}
+html.ph #side.thm-open .brand .t1{font-size:14px}
+html.ph #side.thm-open .foot>div{flex-direction:row}
+html.ph #thmScr.on{display:block;position:fixed;inset:0;background:rgba(8,14,26,.4);z-index:110}
+html.ph #main{padding-bottom:62px}
+html.ph #top{padding:0 10px;gap:6px;height:52px;flex-basis:52px}
+html.ph #top .ttl{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html.ph #top .tb-info,html.ph #top .logos,html.ph #top .tb-sep,html.ph #top .tb-adm,html.ph #top .tbl,html.ph #top .thm-kbtn kbd,html.ph #top .tb-st,html.ph #top .tb-tools>:not(.thm-kbtn):not([data-print]){display:none!important}
+html.ph #view{padding:12px!important}
+html.ph #sig{display:none}
+html.ph #thmBn{display:flex;position:fixed;bottom:0;inset-inline:0;height:62px;z-index:100;background:color-mix(in srgb,var(--gsurf) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--gline);padding-bottom:env(safe-area-inset-bottom)}
+html.ph #thmBn button{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:10.5px;color:var(--Tf7b8698,#7B8698);position:relative;cursor:pointer;min-width:0}
+html.ph #thmBn button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+html.ph #thmBn button svg{width:21px;height:21px}
+html.ph #thmBn button.on{color:var(--gac);font-weight:600}
+html.ph #thmBn button.on::before{content:"";position:absolute;top:6px;width:46px;height:28px;border-radius:14px;background:color-mix(in srgb,var(--gac) 14%,transparent);z-index:-1}
+html.ph .rh .rp-logo,html.ph .rh-meta,html.ph .rh-tools{display:none!important}
+html.ph /* page grids: one column (cards) / two columns (key figures) */
+  #view :is(.dbg,html.ph .g2,html.ph .g3,html.ph .g4,html.ph .g5,html.ph .g6,html.ph .hbg,html.ph .lsw,html.ph .ivf,html.ph .iog,html.ph .psg,html.ph .dqg,html.ph .pcgg,html.ph .lsroles){grid-template-columns:1fr!important}
+html.ph #view :is(.dbks,html.ph .mpk,html.ph .pk,html.ph .hbks){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.ph #view .dbg>*{grid-column:auto!important}
+html.ph #view :is(.dbx,html.ph .dq,html.ph .ps,html.ph .dbg,html.ph .dbc,html.ph .dbc .bd){height:auto!important;max-height:none!important;min-height:0;flex:none!important;overflow:visible}
+html.ph #view .dbg{grid-template-rows:none!important}
+html.ph #view table{font-size:12px}
+html.ph.cmd #app{grid-template-columns:minmax(0,1fr);grid-template-rows:54px minmax(0,1fr)}
+html.ph.cmd #main{grid-column:1}
+html.ph #ctb{padding:0 10px;gap:6px}
+html.ph .cm-lg{width:32px;height:32px}
+html.ph .cm-pj small,html.ph .cm-q kbd,html.ph #ctb .cm-pj .pu-cv,html.ph #ctb .cm-me .pu-cv{display:none}
+html.ph #ctb .cm-pj{padding:3px 8px 3px 4px;margin:0}
+html.ph .cm-pjt{width:26px;height:26px}
+html.ph #ctb .cm-q{margin-inline-start:auto;border:0;background:transparent;padding:0 6px}
+html.ph .cm-av{width:32px;height:32px}
+html.ph.cmd #side.thm-open{width:280px!important}
+html.ph.cmd #side.thm-open .nv{flex-direction:row!important;justify-content:flex-start!important;text-align:start!important;font-size:13px!important;padding:9px 12px!important}
+html.ph.cmd #side.thm-open .nv span{display:block!important;max-width:none}
+html.ph.cmd #side.thm-open .grp{display:flex!important}
+html.ph .d198 .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto}
+html.ph .d198 .b-hero,html.ph .d198 .b-site,html.ph .d198 .b-fin,html.ph .d198 .b-sub,html.ph .d198 .b-al{grid-column:1/-1;grid-row:auto}
+html.ph .d198 .dbrs{grid-template-columns:1fr}
+html.ph .d198 .hst{gap:6px 18px}
+html.ph .d198 .hst b{font-size:24px}
+html.ph .d198 .bento>.dbk .v{font-size:19px}
+html.ph .d198 .bento>.dbk{padding:10px 12px}
+html.ph .d198 .dbh h2{font-size:18px}
+html.ph .pgsp.on .pgdet{bottom:58px}
+html.ph .rp-h .cm-seg span{display:none}
+html.ph .pgw-root .pgw-g2,html.ph .pgw-root .pgx-c .pgw-g3{grid-template-columns:minmax(0,1fr)}
+html.ph .pgw-root .pgx{padding:12px 14px}
+html.ph .pgw-root .pgw-pj{min-width:0;width:100%}
+html.ph .lgx-g .lgx-htop{padding:12px 14px;flex-wrap:wrap}
+html.ph .lgx-g .lgx-hpm span{display:none}
+html.ph .lgx-gw{padding:8px 14px 18px}
+html.ph .lgx-g .lgx-gc .lgx-hbd{padding:22px 18px 16px}
+html.ph .lgx-gpn{display:none}
+html.ph .pt .pt-h{flex-wrap:wrap;padding-inline:12px;row-gap:8px}
 </style>
 </head>
 <body>
@@ -21453,7 +21622,7 @@ PF.R.end = el => {
   return o.replace('<div class="pb-t">', `${one}<div class="pb-t">`); }; }
 { const r0 = RP.render; RP.render = (...a) => { const r = r0(...a); const b = document.querySelector('.rp-h [data-pjsw]'); if (b) b.onclick = () => PJ.menu(b);
   if (PF.on()) { const m = document.querySelector('.rh-meta'), L = PF.list(); if (m) { const dd = L.map(x => { try { return PF.m(x).dd; } catch (e) { return ''; } }).filter(Boolean).sort(); m.innerHTML = `<span class="rh-c co">${ic('layers')}${LBL('Combined', 'مجمع')} <b dir="ltr">${L.length}</b></span>${dd.length ? `<span class="rh-c dd" title="${h(LBL('Data dates of the projects', 'تواريخ بيانات المشاريع'))}">${LBL('Data dates', 'تواريخ البيانات')} <b dir="ltr">${D.fmt(dd[0])}${dd[dd.length - 1] !== dd[0] ? ' → ' + D.fmt(dd[dd.length - 1]) : ''}</b></span>` : ''}<span class="chip rh-sy" id="syncChip"></span>`; setSync(S.sync.state, S.sync.msg); } }
-  document.querySelectorAll('#rpPage [data-pfe]').forEach(e => e.onclick = ev => { ev.stopPropagation(); const t = document.querySelector('.rp-h [data-pjsw]'); if (t) PJ.menu(t); });
+  document.querySelectorAll('#rpPage [data-pfe]').forEach(e => e.onclick = ev => { ev.stopPropagation(); const t = document.querySelector('.rp-h [data-pjsw]') || document.querySelector('#ctb [data-pjsw]'); if (t) PJ.menu(t); });
   return r; }; }
 { const h0 = RP.shHead; RP.shHead = o => { const s = h0(o); if (!PF.on()) return s; const p = S.db.project; return s.replace(`${h(projTitle(p))} · <bdi dir="ltr">${h(p.number || '')}</bdi>`, `${LBL('Combined', 'مجمع')} · <bdi dir="ltr">${h(PF.list().map(x => x.p.number || x.id).join(' · '))}</bdi>`); }; }
 { const f0 = RP.shFoot; RP.shFoot = () => { const s = f0(); if (!PF.on()) return s; return s.replace(`<span dir="auto">${h(projTitle(S.db.project))}</span>`, `<span dir="auto">${LBL('Combined', 'مجمع')} · ${h(PF.list().map(x => x.p.number || x.id).join(' · '))}</span>`); }; }
@@ -23821,7 +23990,7 @@ const THM_TOK = ["b061a1f", "b082f37", "b0a3a43", "b0a3c46", "b0b1220", "b0b1c21
    - Screen sizes: theme.css – icon rail ≤1100 px, phone ≤640 px: bottom bar (main pages + menu) and the side bar as a drawer. */
 const THM = {
   K: 'dcp-look-b',   // decision 199: new key – Glass Command + three themes for everyone (layout choice of 198 carried over below)
-  MODES: [['light', 'White', 'أبيض'], ['dark', 'Black', 'أسود'], ['red', 'Red', 'أحمر']],   // 16-Dec-2026 (Yasser): three themes only
+  MODES: [['light', 'White', 'أبيض'], ['dark', 'Black', 'أسود']],   // 17-Dec-2026 (decision 201, Yasser): white and black only – the red theme removed
   SW: { light: 'linear-gradient(135deg,#ffffff,#EEF1F5)', dark: 'linear-gradient(135deg,#1c2027,#07090c)', red: 'linear-gradient(135deg,var(--gred,#C8102E),color-mix(in srgb,var(--gred,#C8102E) 55%,#000))' },
   FONTS: [['plex', 'IBM Plex + Inter', '"IBM Plex Sans Arabic","Inter"', ''], ['readex', 'Readex Pro', '"Readex Pro"', 'Readex+Pro:wght@300..700'], ['kufi', 'Noto Kufi', '"Noto Kufi Arabic","Inter"', 'Noto+Kufi+Arabic:wght@400..700'], ['tajawal', 'Tajawal', '"Tajawal","Inter"', 'Tajawal:wght@400;500;700']],
   SIZES: [['s', 'S', .93], ['m', 'M', 1], ['l', 'L', 1.08], ['xl', 'XL', 1.16]],
@@ -23830,7 +23999,9 @@ const THM = {
       const o = JSON.parse(localStorage.getItem('dcp-look-a') || '{}'), n = {};   // carried from decision 198: layout, menu, font and size (theme and glass start fresh)
       Object.keys(o).forEach(k => { const x = o[k] || {}, y = {}; ['lay', 'rail', 'font', 'size'].forEach(f => { if (f in x) y[f] = x[f]; }); n[k] = y; }); return n; } catch (e) { return {}; } },
   who() { const m = typeof PU !== 'undefined' && PU.me && PU.me(); return m ? 'pu:' + (m._id || m.name) : S && S.user ? 'u:' + S.user.name : ''; },
-  get() { const a = THM._all(), w = THM.who(), p = Object.assign({}, THM.D, a._last || {}, (w && a[w]) || {}); if (!THM.MODES.some(x => x[0] === p.mode)) p.mode = p.mode === 'dim' ? 'dark' : p.mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; return p; },
+  get() { const a = THM._all(), w = THM.who(), p = Object.assign({}, THM.D, a._last || {}, (w && a[w]) || {}); if (!THM.MODES.some(x => x[0] === p.mode)) p.mode = p.mode === 'dim' ? 'dark' : p.mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (p.lmode && !THM.MODES.some(x => x[0] === p.lmode)) p.lmode = 'light';
+    p.lay = 'a'; p.font = 'plex'; p.glass = true; p.size = 'auto'; return p; },   // decision 201: the design is fixed for everyone (Command Center + Glass Command, IBM Plex + Inter, size follows the screen) – a user chooses only white / black and computer / phone
   set(k, v) { const a = THM._all(), w = THM.who(), p = Object.assign(THM.get(), { [k]: v }); a._last = p; if (w) a[w] = p; try { localStorage.setItem(THM.K, JSON.stringify(a)); } catch (e) { } THM.apply(); },
   /* ---------- colour maths (OKLCH) ---------- */
   rgb: x => { x = x.replace('#', ''); if (x.length === 3) x = x.replace(/./g, c => c + c); return [0, 2, 4].map(i => parseInt(x.substr(i, 2), 16) / 255); },
@@ -23857,8 +24028,13 @@ const THM = {
   },
   keep(c) { try { localStorage.setItem('dcp-look-brand', c); } catch (e) { } return c; },
   /* ---------- one colour for one role in one theme ---------- */
+  /* decision 201: a calm, limited palette – every decorative colour (teal, cyan, blue, indigo, purple, magenta, lime) becomes one deep blue,
+     only the status colours keep their own hue (green = done / on time, amber–orange = attention, red = late / error); grey stays grey.
+     Not used inside the report pages (they keep the colours of the issued report, see .rp-page in THM.apply) */
+  calm(L, C, H) { if (C < .035) return [L, C, H]; const st = H < 100 || H > 345 || (H >= 135 && H <= 175); return st ? [L, C, H] : [L, Math.min(C, .13), 257]; },
+  autoZ() { if (document.documentElement.classList.contains('ph')) return 1; const w = innerWidth || 1440; return Math.round(Math.max(.9, Math.min(1.15, w / 1600)) * 100) / 100; },   // decision 201: text size follows the screen (no size choice)
   val(hex, role, mode, B) {
-    let [L, C, H] = THM.lch(hex);
+    let [L, C, H] = THM.lch(hex); [L, C, H] = THM.calm(L, C, H);
     const fm = B && THM.fam(L, C, H);
     if (fm) { H = B[2]; C = C * Math.min(2.2, Math.max(.55, B[1] / .09)); }
     else if (B && B.red && C > .12 && H >= 18 && H <= 34) { H = 358; }   // company colour is red: the "late / error" reds move to crimson so they never read as the brand
@@ -23875,16 +24051,16 @@ const THM = {
   R0: { navy: '#0F2A4A', navy2: '#163A63', navy3: '#1F4C80', pri: '#1D5FA8', 'pri-l': '#E8F0FA', ink: '#16202E', ink2: '#4A5668', ink3: '#7B8698', line: '#E1E6EE', line2: '#EEF1F6', bg: '#F3F5F9', card: '#ffffff', ok: '#0E8A5F', 'ok-l': '#E3F5EE', warn: '#B76E00', 'warn-l': '#FFF3DC', bad: '#C62828', 'bad-l': '#FDE8E8', info: '#2F6FB5', 'info-l': '#E6F0FB', input: '#0B7A4B', calc: '#F4F6F9' },
   _key: '',
   apply() {
-    const p = THM.get(), m = THM.mode(p), bc = THM.brand(), de = document.documentElement;
-    let B = null; if (bc) { B = THM.lch(bc); B.red = (B[2] < 40 || B[2] > 340) && B[1] > .08; }
-    const sz = (THM.SIZES.find(x => x[0] === p.size) || THM.SIZES[1])[2], fn = THM.FONTS.find(x => x[0] === p.font) || THM.FONTS[0];
+    const p = THM.get(), m = THM.mode(p), bc = null, de = document.documentElement;   // decision 201: no company colour on the platform – one calm palette (THM.calm)
+    let B = null;
+    const sz = THM.autoZ(), fn = THM.FONTS.find(x => x[0] === p.font) || THM.FONTS[0];
     de.dataset.thm = m; de.classList.toggle('thm-gl', !!p.glass); de.classList.toggle('thm-rt', false);
     de.style.setProperty('--gz', sz);
     if (fn[3] && !document.getElementById('thmF-' + fn[0])) { const l = document.createElement('link'); l.id = 'thmF-' + fn[0]; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${fn[3]}&display=swap`; document.head.appendChild(l); }
     let fs = document.getElementById('thmFont'); if (!fs) { fs = document.createElement('style'); fs.id = 'thmFont'; document.head.appendChild(fs); }
     fs.textContent = p.font === 'plex' ? '' : `html body,html[dir=rtl] body,button,input,select,textarea{font-family:${fn[2]},"Segoe UI",Tahoma,sans-serif!important}`;
     de.dataset.scope = THM._scope || 'app';
-    const key = m + '|' + bc; if (key === THM._key) return; THM._key = key;
+    const key = m + '|calm201'; if (key === THM._key) return; THM._key = key;
     const tok = typeof THM_TOK !== 'undefined' ? THM_TOK : [], A = [], P = [];
     tok.forEach(t => { const r = t[0], hx = '#' + t.slice(1), v = THM.val(hx, r, m, B), lv = B || m !== 'light' ? THM.val(hx, r, 'light', B) : hx;
       if (v.toLowerCase() !== hx) A.push(`--T${t}:${v}`); if (lv.toLowerCase() !== hx || v.toLowerCase() !== hx) P.push(`--T${t}:${lv}!important`); });
@@ -23892,24 +24068,22 @@ const THM = {
     const g = k => THM.val(k[0], k[1], m, B), dark = m === 'dark' || m === 'dim';
     const gac = g(['#1D5FA8', 'b']);
     A.push(`--gbrand:${bc && !dark ? bc : g(['#1F4C80', 'b'])}`, `--gbrand2:${g(['#0E4A55', 'b'])}`, `--gbg:${g(['#F3F5F9', 'b'])}`, `--gsurf:${g(['#ffffff', 'b'])}`, `--gac:${dark ? (B ? THM.hex(.7, Math.min(B[1], .15), B[2]) : '#6FA3E8') : gac}`,
-      `--gred:${B && B.red ? bc : '#C8102E'}`, `--gred2:${B && B.red ? THM.hex(Math.max(.28, B[0] * .62), Math.min(B[1], .16), B[2]) : '#7A0A1C'}`,
+      `--gred:#1F4C80`, `--gred2:#0F2A4A`,   // decision 201: the former red identity colour is the platform blue (no red in the frame)
       `--gside:${dark ? (B ? THM.hex(.2, Math.min(B[1], .045), B[2]) : '#141c28') : THM.val('#0B2240', 'b', 'light', B)}`, `--gline:${dark ? 'rgba(255,255,255,.08)' : 'rgba(15,30,60,.09)'}`);
     let st = document.getElementById('thmVars'); if (!st) { st = document.createElement('style'); st.id = 'thmVars'; document.head.appendChild(st); }
-    st.textContent = `:root{${A.join(';')}}@media print{:root{${P.join(';')}}}`;
+    // decision 201: the report pages keep the colours of the issued report (PDF) in every theme – every token falls back to its original colour there
+    const RPS = '.rp-page,#rpPrint', RA = tok.map(t => `--T${t}:initial`).concat(Object.keys(THM.R0).map(k => `--${k}:${THM.R0[k]}`));
+    st.textContent = `:root{${A.join(';')}}@media print{:root{${P.join(';')}}}${RPS}{${RA.join(';')}}`;
     const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.content = THM.val('#0E4A55', 'b', m, B);
   },
   /* ---------- appearance panel ---------- */
   pop(anchor) {
     THM.close(); const p = THM.get(), ar = S.lang === 'ar', L2 = (e, a) => ar ? a : e;
     const el = document.createElement('div'); el.className = 'thm-pop'; el.id = 'thmPop'; el.dir = ar ? 'rtl' : 'ltr';
-    const bc = THM.brand();
     el.innerHTML = `<button type="button" class="thm-x" data-thmx aria-label="${L2('Close', 'إغلاق')}">✕</button><h4>${L2('Appearance', 'المظهر')}</h4><div class="small" style="opacity:.7">${L2('Your choice, on this device', 'اختيارك أنت، على هذا الجهاز')}</div>
-      <div class="thm-s">${L2('Layout', 'التصميم')}</div><div class="thm-g f2">${[['a', 'Command center', 'مركز القيادة', 'new', 'الجديد'], ['classic', 'Classic', 'الكلاسيكي', 'previous layout', 'الشكل السابق']].map(x => `<button class="thm-o ${(p.lay === 'classic') === (x[0] === 'classic') ? 'on' : ''}" data-lay="${x[0]}"><b style="font-size:13px">${L2(x[1], x[2])}</b>${L2(x[3], x[4])}</button>`).join('')}</div>
-      <div class="thm-s">${L2('Theme', 'الثيم')}</div><div class="thm-g">${THM.MODES.map(x => `<button class="thm-o ${p.mode === x[0] ? 'on' : ''}" data-k="mode" data-v="${x[0]}"><i class="thm-sw" style="background:${THM.SW[x[0]]}"></i>${L2(x[1], x[2])}</button>`).join('')}</div>
-      <div class="thm-s">${L2('Font', 'الخط')}</div><div class="thm-g f2">${THM.FONTS.map(x => `<button class="thm-o ${p.font === x[0] ? 'on' : ''}" data-k="font" data-v="${x[0]}" style="font-family:${x[2].replace(/"/g, '\'')},sans-serif"><b style="font-size:15px">أبجد Abc</b>${x[1]}</button>`).join('')}</div>
-      <div class="thm-s">${L2('Text size', 'حجم الخط')}</div><div class="thm-g f4">${THM.SIZES.map((x, i) => `<button class="thm-o ${p.size === x[0] ? 'on' : ''}" data-k="size" data-v="${x[0]}"><b style="font-size:${12 + i * 2}px">${ar ? 'أ' : 'A'}</b>${x[1]}</button>`).join('')}</div>
-      <label class="thm-row"><input type="checkbox" data-glass ${p.glass ? 'checked' : ''}>${L2('Glass Command (translucent glass surfaces)', 'Glass Command (أسطح زجاجية شفافة)')}</label>
-      <div class="thm-br">${bc ? `<i style="background:${bc}"></i>${L2('Company colour – read from the company logo', 'لون الشركة – مقروء من شعار الشركة')}` : L2('No company logo yet – the platform colours are used', 'لا يوجد شعار للشركة بعد – تُستخدم ألوان المنصة')}</div>
+      <div class="thm-s">${L2('Theme', 'الثيم')}</div><div class="thm-g f2">${THM.MODES.map(x => `<button class="thm-o ${p.mode === x[0] ? 'on' : ''}" data-k="mode" data-v="${x[0]}"><i class="thm-sw" style="background:${THM.SW[x[0]]}"></i>${L2(x[1], x[2])}</button>`).join('')}</div>
+      <div class="thm-s">${L2('View', 'طريقة العرض')}</div><div class="thm-g f2">${[['pc', 'Computer', 'كمبيوتر', 'monitor'], ['ph', 'Phone', 'هاتف', 'phone']].map(x => `<button class="thm-o ${DEVC.cur() === x[0] ? 'on' : ''}" data-dev="${x[0]}">${DEVC.ico(x[0])}${L2(x[1], x[2])}</button>`).join('')}</div>
+      <div class="small thm-nt">${L2('Text and page size follow your screen automatically.', 'حجم الخط والصفحات يتناسب مع شاشتك تلقائياً.')}</div>
       <div class="thm-ft">Ctrl + K – ${L2('go to any page', 'انتقال سريع لأي صفحة')}</div>`;
     document.body.appendChild(el);
     // the body is zoomed (text size): the anchor box is in screen pixels, the panel is placed in page pixels (÷ zoom)
@@ -23917,9 +24091,8 @@ const THM = {
     const top = r.top > innerHeight / 2 ? r.top - hh - 6 : Math.min(innerHeight - hh - 10, r.bottom + 6), left = ar ? r.left : r.right - w;
     el.style.top = Math.max(8, top) / z + 'px'; el.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) / z + 'px';
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { THM.set(b.dataset.k, b.dataset.v); el.querySelectorAll(`[data-k="${b.dataset.k}"]`).forEach(x => x.classList.toggle('on', x === b)); });
-    el.querySelectorAll('[data-lay]').forEach(b => b.onclick = () => { if ((THM.get().lay === 'classic') === (b.dataset.lay === 'classic')) return; THM.set('lay', b.dataset.lay); THM.close(); if (!S.db) return; if (S.portal === 'rp') RP.render(); else if (typeof render === 'function') render(true); });
+    el.querySelectorAll('[data-dev]').forEach(b => b.onclick = () => { THM.close(); DEVC.set(b.dataset.dev); });
     el.querySelector('[data-thmx]').onclick = () => THM.close();
-    el.querySelector('[data-glass]').onchange = e => THM.set('glass', e.target.checked);
     setTimeout(() => { THM._out = e => { if (!el.contains(e.target) && !e.target.closest('[data-thm]')) THM.close(); }; document.addEventListener('mousedown', THM._out, true); }, 0);
   },
   close() { const e = document.getElementById('thmPop'); if (e) e.remove(); if (THM._out) document.removeEventListener('mousedown', THM._out, true); THM._out = null; },
@@ -23953,7 +24126,7 @@ const THM = {
   },
   /* ---------- page slide ---------- */
   slide(el, back) { if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; el.classList.remove('thm-in', 'bk'); void el.offsetWidth; el.classList.add('thm-in'); if (back) el.classList.add('bk');
-    clearTimeout(el._thm); el._thm = setTimeout(() => el.classList.remove('thm-in', 'bk'), 360);
+    clearTimeout(el._thm); el._thm = setTimeout(() => el.classList.remove('thm-in', 'bk'), 700);
     const pb = document.querySelector('.thm-pb'); if (pb) { pb.classList.remove('go'); void pb.offsetWidth; pb.classList.add('go'); } },
   order: () => NAV.flatMap(g => g.items.map(it => it.k)),
   /* ---------- phone: bottom bar + drawer ---------- */
@@ -23963,7 +24136,7 @@ const THM = {
     if (!bn) { bn = document.createElement('nav'); bn.id = 'thmBn'; document.body.appendChild(bn); }
     if (!document.getElementById('thmScr')) { const sc = document.createElement('div'); sc.id = 'thmScr'; document.body.appendChild(sc); sc.onclick = () => THM.drawer(false); }
     const vis = [...side.querySelectorAll('[data-nav]')].map(a => a.dataset.nav), pins = typeof NAVX !== 'undefined' ? NAVX.pins() : [];
-    const keys = [...new Set(['home', ...pins, 'drep', 'progress', 'invoices'].filter(k => vis.includes(k)))].slice(0, 4);
+    const keys = [...new Set(['home', 'drep', 'progress', 'checks', ...pins, 'invoices'].filter(k => vis.includes(k)))].slice(0, 4);   // decision 201: the phone tasks first (home, daily report, progress, data checks)
     const lab = k => { const a = side.querySelector(`[data-nav="${k}"] span`); return a ? a.textContent : k; }, svg = k => (side.querySelector(`[data-nav="${k}"] svg`) || {}).outerHTML || '';
     bn.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
     bn.innerHTML = keys.map(k => `<button data-bn="${k}" class="${S.page === k ? 'on' : ''}">${svg(k)}<span>${h(lab(k))}</span></button>`).join('') + `<button data-bnm><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>${S.lang === 'ar' ? 'القائمة' : 'Menu'}</span></button>`;
@@ -23983,7 +24156,7 @@ const THM = {
 { const g0 = go; go = function (page) { const o = THM.order(), a = o.indexOf(S.page), was = S.page; g0.apply(this, arguments); if (S.page !== was) THM.slide(document.getElementById('view'), o.indexOf(S.page) < a); const bn = document.getElementById('thmBn'); if (bn) bn.querySelectorAll('[data-bn]').forEach(b => b.classList.toggle('on', b.dataset.bn === S.page)); }; }
 if (typeof RP !== 'undefined') {
   const rr = RP.render; RP.render = function () { const r = rr.apply(this, arguments); THM.apply(); THM.btnRP(); THM.bottom(); return r; };
-  if (RP.go) { const rg = RP.go; RP.go = function (k) { const was = S.ui.rpPage, ks = [...document.querySelectorAll('.rpo [data-rp]')].map(b => b.dataset.rp), a = ks.indexOf(was); const r = rg.apply(this, arguments); if (S.ui.rpPage !== was) THM.slide(document.getElementById('rpPage'), ks.indexOf(S.ui.rpPage) < a); return r; }; }
+  if (RP.go) { const rg = RP.go; RP.go = function (k) { const was = S.ui.rpPage, ks = [...document.querySelectorAll('#side [data-rp], .rpo [data-rp]')].map(b => b.dataset.rp), a = ks.indexOf(was); const r = rg.apply(this, arguments); if (S.ui.rpPage !== was) THM.slide(document.getElementById('rpPage'), ks.indexOf(S.ui.rpPage) < a); return r; }; }
 }
 if (typeof PU !== 'undefined' && PU.meMenu) { const m0 = PU.meMenu; PU.meMenu = function (anchor) { m0.apply(this, arguments); const m = document.getElementById('pumenu'); if (!m) return; const b = document.createElement('button'); b.dataset.thm = '1'; b.innerHTML = THM.ICO + (S.lang === 'ar' ? 'المظهر' : 'Appearance'); b.onclick = () => { PU.closeMenu(); THM.pop(anchor); }; const o = m.querySelector('[data-m="out"]'); m.insertBefore(b, o || null); }; }
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'k' || e.key === 'K' || e.code === 'KeyK')) { if (S.db && S.user) { e.preventDefault(); THM.kOpen(); } } });
@@ -24027,7 +24200,7 @@ if (typeof RP !== 'undefined') { const r1 = RP.render; RP.render = function () {
    The old side-bar blocks (project, Portals button, user + buttons) stay in the page but hidden; the top bar reuses their buttons, so every
    existing hook (pwa reload, PIN, sign-out chain, project switch) keeps working. Phones: theme.css drawer + bottom bar. */
 const CMD = {
-  classic: () => typeof THM !== 'undefined' && THM.get().lay === 'classic',   // the user kept the previous layout (Appearance › Layout)
+  classic: () => false,   // decision 201: the Command Center is the one design of the platform (the Classic choice removed)
   on: () => !!(S.db && S.user) && S.portal !== 'rp' && !CMD.classic(),
   wide: () => THM.get().rail === false,
   ini: n => (typeof ENT !== 'undefined' && ENT.ini) ? ENT.ini(n) : String(n || 'P').slice(0, 2),
@@ -24059,7 +24232,7 @@ const CMD = {
   },
   menu(anchor) {
     CMD.close(); THM.close(); const ar = S.lang === 'ar', m = document.createElement('div'); m.id = 'cmmenu'; m.className = 'pu-menu cm-menu'; m.dir = ar ? 'rtl' : 'ltr';
-    const f = s => document.querySelector('#side .foot ' + s);
+    const f = s => document.querySelector('#side .foot ' + s) || document.querySelector('.rp-h ' + s);   // decision 201: also the Reports & 4D portal (its hidden header buttons)
     const it = [['thm', THM.ICO, LBL('Appearance', 'المظهر')], ['lang', ic('globe'), T('switch_lang')], f('[data-mypin]') ? ['pin', ic('key'), T('u_change_mine')] : null, ['rel', ic('reload'), LBL('Update the platform', 'تحديث المنصة')], ['out', ic('out'), T('signout')]].filter(Boolean);
     m.innerHTML = `<div class="pu-mh"><b dir="auto">${h(S.user.name)}</b><span dir="auto">${h(userLabel())}</span></div>${it.map(x => `<button data-cm="${x[0]}">${x[1]}${x[2]}</button>`).join('')}`;
     document.body.appendChild(m); const z = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gz')) || 1, r = anchor.getBoundingClientRect(), w = m.offsetWidth * z;
@@ -24098,6 +24271,176 @@ if (typeof RP !== 'undefined') { const rr = RP.render; RP.render = function () {
 { const sl = showLogin; showLogin = function () { document.documentElement.classList.remove('cmd', 'cmd-wide', 'cmd-rp'); CMD.close(); return sl.apply(this, arguments); }; }
 
 { const m0 = CMD.menu; CMD.menu = function () { if (POP._just && Date.now() - POP._just < 400) { POP._just = 0; return; } return m0.apply(this, arguments); }; }   // decision 199: a second click on the account closes its menu
+
+/* ===== DECISION 201 (17-Dec-2026) – Reports portal on the Data Collection frame, report branches, calm look, trial-preview strip, computer / phone view =====
+   Requested by Yasser (17-Dec-2026):
+   - Reports & 4D: the same frame as Data Collection – top bar (company, project / project filter, portal switch, search, account) and the side menu
+     (icon rail or full menu, groups, icons); the report pages keep the colours of the issued report (PDF: deep teal, navy, blue, green, amber) in
+     every theme (THM.apply: .rp-page resets the theme tokens).
+   - The portal is ready for more reports: branch 1 = the project report for the owner and the consultant (pages 01–14 + 4D), branch 2 = internal
+     reports for the management of the contracting company (financial report of all projects, performance of the departments – stores,
+     procurement); the internal reports are set up as branches now and built one by one later (portal manager only until then).
+   - Pages and portals still being built carry a yellow strip "Under development – trial preview" (DEVP below – remove a key when it is approved).
+   - Calmer moves: page slide 0.62 s ease-out (theme.css), a soft fade when the screen / portal changes.
+   - Appearance: white / black only; text size follows the screen; a user chooses Computer or Phone view (DEVC). The phone view keeps defined tasks
+     on the phone screen: bottom bar (home, daily report, progress, data checks, menu), report pages from a drawer, portals in one column.
+     A computer showing the phone view shows it in a phone-width frame (preview). */
+Object.assign(IC, {
+  book: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+  trend: '<path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  route: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  ruler: '<path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2m1-5 2 2m1-5 2 2"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  mobile: '<rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/>',
+  brief: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/>',
+  rotate: '<rect x="3" y="8" width="18" height="11" rx="2"/><path d="M8 4.5 10 3l2 1.5M10 3c4 0 7 2 8 5"/>'
+});
+
+/* ---------- pages and portals still being built: yellow strip "Under development – trial preview" ---------- */
+const DEVP = {
+  dc: ['po', 'store', 'subinv'],   // Data Collection pages (decisions 170–193, under Yasser's review)
+  rp: () => RPI.map(x => x.k),     // the internal report branches (set up, built later)
+  co: () => true,                  // the six company portals (concept shells)
+  txt: () => LBL('Under development – this page is in the trial preview stage', 'قيد التطوير – هذه الصفحة في مرحلة المعاينة التجريبية'),
+  bar: (x = '') => `<div class="devb ${x}" role="note">${ic('warn')}<b>${LBL('Under development', 'قيد التطوير')}</b><span>${DEVP.txt().split(' – ')[1] || ''}</span></div>`,
+  dcSync() {   // Data Collection: the strip under the page bar of the pages in the list
+    const top = document.getElementById('top'); if (!top) return; let s = document.getElementById('devStrip'); const on = DEVP.dc.includes(S.page);
+    if (!on) { if (s) s.remove(); return; } if (s) return; top.insertAdjacentHTML('afterend', DEVP.bar('dc')); document.querySelector('.devb.dc').id = 'devStrip';
+  }
+};
+
+/* ---------- branch 2 of the Reports portal: internal reports for the management of the contracting company ---------- */
+const RPI = [
+  { k: 'ifin', i: 'cash', en: 'Financial Report – All Projects', ar: 'التقرير المالي – جميع المشاريع', t: ['Financial – all projects', 'المالي – كل المشاريع'],
+    aud: ['General Manager · Finance Manager · Projects Director', 'المدير العام · المدير المالي · مدير المشاريع'],
+    show: [['Contract value, variations and revised value of every project', 'قيمة العقد والتغييرات والقيمة المعدلة لكل مشروع'], ['Owner invoices: submitted, certified, paid, outstanding and ageing', 'مستخلصات المالك: المقدم والمعتمد والمحصّل والمتبقي وأعمار الديون'],
+      ['Subcontractor invoices and payments against their subcontracts', 'مستخلصات ومدفوعات مقاولي الباطن مقابل عقودهم'], ['Committed cost: purchase orders and subcontracts', 'التكلفة الملتزم بها: أوامر الشراء وعقود الباطن'],
+      ['Cash flow – planned against actual, all projects together and per project', 'التدفق النقدي – المخطط مقابل الفعلي لكل المشاريع ولكل مشروع'], ['Earned value and margin indicators per project', 'مؤشرات القيمة المكتسبة والهامش لكل مشروع']],
+    src: [['Owner invoices of every project (Data Collection)', 'مستخلصات المالك لكل مشروع (جمع البيانات)'], ['Subcontractor invoices and subcontracts', 'مستخلصات وعقود مقاولي الباطن'], ['Purchase orders', 'أوامر الشراء'], ['Finance portal database', 'قاعدة بيانات بوابة المالية']] },
+  { k: 'ideps', i: 'brief', en: 'Departments Performance – Overview', ar: 'أداء الإدارات – نظرة عامة', t: ['Departments overview', 'أداء الإدارات'],
+    aud: ['General Manager · Top management', 'المدير العام · الإدارة العليا'],
+    show: [['One score card per department: workload, response time, backlog, approvals cycle', 'بطاقة أداء لكل إدارة: حجم العمل، زمن الاستجابة، المتأخرات، دورة الاعتماد'], ['Monthly trend of every indicator', 'الاتجاه الشهري لكل مؤشر'],
+      ['Requests from the projects served on time and late, per department', 'طلبات المشاريع المنجزة في الوقت والمتأخرة لكل إدارة'], ['Notes and actions for the management meeting', 'ملاحظات وإجراءات لاجتماع الإدارة']],
+    src: [['Procurement, Stores, Finance, Pricing, Tenders and HR portals', 'بوابات المشتريات والمخازن والمالية والتسعير والمناقصات والموارد البشرية'], ['Requests raised from the project portals', 'الطلبات الصادرة من بوابات المشاريع']] },
+  { k: 'istore', i: 'box', en: 'Stores Department Performance', ar: 'أداء إدارة المخازن', t: ['Stores', 'المخازن'],
+    aud: ['General Manager · Projects Director · Stores Manager', 'المدير العام · مدير المشاريع · مدير المخازن'],
+    show: [['Stock value per site and per main material', 'قيمة المخزون لكل موقع ولكل مادة رئيسية'], ['Goods received against purchase orders (quantity, date, condition)', 'المواد المستلمة مقابل أوامر الشراء (الكمية، التاريخ، الحالة)'],
+      ['Material issue requests – time from request to issue', 'طلبات صرف المواد – الزمن من الطلب حتى الصرف'], ['Shortages, stock-outs and slow-moving items', 'النواقص ونفاد المخزون والأصناف الراكدة'], ['Stock count results and variances', 'نتائج الجرد والفروقات']],
+    src: [['Site Store pages of the projects', 'صفحات مخزن الموقع في المشاريع'], ['Stores portal database', 'قاعدة بيانات بوابة المخازن'], ['Purchase orders', 'أوامر الشراء']] },
+  { k: 'iproc', i: 'cart', en: 'Procurement Department Performance', ar: 'أداء إدارة المشتريات', t: ['Procurement', 'المشتريات'],
+    aud: ['General Manager · Projects Director · Procurement Manager', 'المدير العام · مدير المشاريع · مدير المشتريات'],
+    show: [['Requests to purchase orders – cycle time', 'من طلب الشراء إلى أمر الشراء – زمن الدورة'], ['Deliveries on time and late, per project and per supplier', 'التوريدات في موعدها والمتأخرة لكل مشروع ولكل مورد'],
+      ['Supplier performance: quality, price, delivery', 'أداء الموردين: الجودة والسعر والتسليم'], ['Purchase value against budget and savings', 'قيمة المشتريات مقابل الميزانية والوفر'], ['Open purchase orders and urgent purchases', 'أوامر الشراء المفتوحة والمشتريات العاجلة']],
+    src: [['Purchase Orders pages of the projects', 'صفحات أوامر الشراء في المشاريع'], ['Procurement portal database', 'قاعدة بيانات بوابة المشتريات']] }
+].map(x => Object.assign(x, { tool: 1, internal: 1, dev: 1 }));
+RPI.forEach(x => { RP.P[x.k] = el => {
+  const L2 = a => LBL(a[0], a[1]);
+  el.innerHTML = `<div class="rpi">
+    <div class="rpi-h"><span class="rpi-ic">${ic(x.i)}</span><div><em dir="ltr">${LBL('INTERNAL REPORT · COMPANY MANAGEMENT', 'تقرير داخلي · إدارة الشركة')}</em><h2>${h(rpLbl(x))}</h2><span>${LBL('For', 'موجه إلى')}: ${h(L2(x.aud))}</span></div></div>
+    <div class="rpi-g"><section class="w"><h3>${ic('list')}${LBL('What the report will show', 'ما سيعرضه التقرير')}</h3><ol>${x.show.map(s => `<li>${h(L2(s))}</li>`).join('')}</ol></section>
+      <section><h3>${ic('db')}${LBL('Data sources', 'مصادر البيانات')}</h3><ul>${x.src.map(s => `<li>${h(L2(s))}</li>`).join('')}</ul></section>
+      <section><h3>${ic('lock')}${LBL('Access', 'الوصول')}</h3><p>${LBL('Internal – for the contracting company only. Never shown to the owner or the consultant, never part of the project report, its presentation or its print.', 'داخلي – لشركة المقاولات فقط. لا يظهر للمالك أو الاستشاري، وليس جزءاً من تقرير المشروع أو عرضه أو طباعته.')}</p></section></div></div>`;
+}; });
+{ const p0 = RP.pages; RP.pages = () => [...p0(), ...RPI.filter(x => rpCan(x.k))]; }   // internal reports: the portal manager (holds every page) until they are built and given their own permission
+
+/* ---------- the Reports & 4D frame (Command Center, same as Data Collection) ---------- */
+const RPS = {
+  ICO: { cover: 'book', layout: 'building', baseline: 'flag', update: 'trend', critical: 'route', delays: 'clock', lookahead: 'cal', sim4d: 'cube', playout: 'layers', manres: 'users', finance: 'cash', drawings: 'ruler', qhse: 'shield', documents: 'folder', photos: 'image', end: 'ok' },
+  K: 'dcp-rps-shut',
+  shut() { try { return JSON.parse(localStorage.getItem(RPS.K) || '[]'); } catch (e) { return []; } },
+  tog(g) { const s = RPS.shut(), i = s.indexOf(g); if (i < 0) s.push(g); else s.splice(i, 1); try { localStorage.setItem(RPS.K, JSON.stringify(s)); } catch (e) { } },
+  bar() {
+    const p = S.db.project, id = IDENT(S.db), ar = S.lang === 'ar', nm = (ar && id.nameAr) || id.name || p.contractor || '', u = S.user || {};
+    return `<header id="ctb" dir="${ar ? 'rtl' : 'ltr'}"><button class="cm-pgs" data-rpdr title="${h(LBL('Report pages', 'صفحات التقرير'))}">${ic('menu')}</button><div class="cm-id">${id.logo ? `<span class="cm-lg im"><img src="${id.logo}" alt=""></span>` : `<span class="cm-lg">${h(CMD.ini(nm || p.name))}</span>`}<span class="cm-nm"><b dir="auto">${h(nm || LBL('Contracting company', 'شركة المقاولات'))}</b><small>${LBL('Projects & Operations Control Platform', 'منصة التحكم بالمشاريع والعمليات')}</small></span></div>
+      <span class="cm-pjw"></span><span class="cm-segw"></span>
+      <button class="cm-q" data-cmq title="Ctrl + K">${ic('search')}<span>${LBL('Search a page or go to…', 'ابحث عن صفحة أو انتقل إلى…')}</span><kbd>Ctrl K</kbd></button>
+      <button class="cm-me" data-cmme title="${h(u.name || '')}"><span class="cm-av">${h(CMD.ini(u.name))}</span><span class="cm-mn"><b dir="auto">${h(u.name || '')}</b><small>${LBL('Reports & 4D', 'التقارير و4D')}</small></span><i class="pu-cv"></i></button></header>`;
+  },
+  side() {
+    const cur = S.ui.rpPage, main = RP.num(), g4 = RP.grp('4d'), intl = RPI.filter(x => rpCan(x.k)), shut = RPS.shut(), wide = CMD.wide();
+    const it = (x, no, d) => `<a class="nv ${x.k === cur ? 'on' : ''}" data-rp="${x.k}" data-rpd="${d}" tabindex="0" title="${h((no ? no + ' · ' : '') + rpLbl(x))}">${ic(x.i || RPS.ICO[x.k] || 'file')}<span>${h(wide ? rpLbl(x) : LBL(...x.t))}</span>${no ? `<i class="rpn" dir="ltr">${no}</i>` : ''}${x.dev ? `<i class="devd" title="${h(LBL('Under development', 'قيد التطوير'))}"></i>` : ''}</a>`;
+    const grp = (g, tl, its, d, num) => { if (!its.length) return ''; const act = its.some(x => x.k === cur), cl = shut.includes(g) && !act;
+      return `<div class="gw ${act ? 'act' : ''} rps-${g}"><button class="grp gx ${cl ? 'cl' : ''}" data-rg="${g}" aria-expanded="${!cl}"><span>${tl}</span><em>${its.length}</em>${ic('chev', 'nvch')}</button><div class="gi ${cl ? 'cl' : ''}">${its.map((x, i) => it(x, num ? String(i + 1).padStart(2, '0') : '', d)).join('')}</div></div>`; };
+    const mn = RP.main(), mi = mn.findIndex(x => x.k === cur), n = main.findIndex(x => x.k === cur);
+    return `<aside id="side" class="rpside" dir="${S.lang === 'ar' ? 'rtl' : 'ltr'}"><button class="cm-rt" type="button" data-rprt title="${h(wide ? LBL('Icon rail', 'شريط الأيقونات') : LBL('Full menu', 'القائمة الكاملة'))}">${ic(wide ? 'chev' : 'menu')}</button>
+      <nav>${grp('prj', LBL('Project report – Owner & Consultant', 'تقرير المشروع – المالك والاستشاري'), main, 'n', 1)}${grp('4d', LBL('4D & progress layout', 'محاكاة 4D والتقدم الرأسي'), g4, 'g4')}${grp('int', LBL('Internal reports – Company management', 'التقارير الداخلية – إدارة الشركة'), intl, 'in')}</nav>
+      <div class="rps-ft">${RPG.badge()}<button class="rps-ar" data-rpsp ${mi <= 0 ? 'disabled' : ''} aria-label="${h(LBL('Previous page', 'الصفحة السابقة'))}">‹</button><span dir="ltr">${n >= 0 ? `${n + 1} / ${main.length}` : ''}</span><button class="rps-ar" data-rpsn ${mi < 0 || mi >= mn.length - 1 ? 'disabled' : ''} aria-label="${h(LBL('Next page', 'الصفحة التالية'))}">›</button></div></aside>`;
+  },
+  wireSide(sd) {
+    sd.querySelectorAll('[data-rp]').forEach(a => { a.onclick = () => { THM.drawer(false); if (a.dataset.rp !== S.ui.rpPage) RP.go(a.dataset.rp); }; a.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } }; });
+    sd.querySelectorAll('[data-rg]').forEach(b => b.onclick = () => { RPS.tog(b.dataset.rg); b.classList.toggle('cl'); b.setAttribute('aria-expanded', !b.classList.contains('cl')); const gi = b.nextElementSibling; if (gi) gi.classList.toggle('cl', b.classList.contains('cl')); });
+    sd.querySelector('[data-rprt]').onclick = () => { THM.set('rail', CMD.wide()); RP.render(); };
+    sd.querySelector('[data-rpsp]').onclick = () => RP.step(-1); sd.querySelector('[data-rpsn]').onclick = () => RP.step(1);
+    const hb = sd.querySelector('[data-rphid]'); if (hb) hb.onclick = () => { const r = hb.getBoundingClientRect(); RPG.menu({ clientX: r.left, clientY: r.top - 10 }, ''); };
+    if (!RPG.can()) return;
+    sd.querySelectorAll('.nv[data-rpd="n"],.nv[data-rpd="g4"]').forEach(b => {   // the portal manager: rename (double-click), menu (right-click), order (drag) – as on the former tabs
+      const k = b.dataset.rp, g = b.dataset.rpd === 'g4' ? 'g4' : 'n', after = e => { const r = b.getBoundingClientRect(); return e.clientY > r.top + r.height / 2; };
+      b.addEventListener('dblclick', e => { e.preventDefault(); RPG.dialog(k); });
+      b.addEventListener('contextmenu', e => { e.preventDefault(); RPG.menu(e, k); });
+      if (k !== 'cover') { b.draggable = true; b.addEventListener('dragstart', e => { RPG.drag = { k, g }; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', k); } catch (x) { } b.classList.add('drg'); });
+        b.addEventListener('dragend', () => { RPG.drag = null; sd.querySelectorAll('.drg,.dpa,.dpb').forEach(x => x.classList.remove('drg', 'dpa', 'dpb')); }); }
+      const ok = (e, a) => { const d = RPG.drag; return d && d.g === g && d.k !== k && !(k === 'cover' && !a); };
+      b.addEventListener('dragover', e => { const a = after(e); if (!ok(e, a)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; b.classList.toggle('dpa', a); b.classList.toggle('dpb', !a); });
+      b.addEventListener('dragleave', () => b.classList.remove('dpa', 'dpb'));
+      b.addEventListener('drop', e => { const a = after(e); if (!ok(e, a)) return; e.preventDefault(); const d = RPG.drag; RPG.drag = null; RPG.move(d.k, k, a); });
+    });
+  },
+  apply() {
+    const de = document.documentElement, app = document.getElementById('app'), rpo = app && app.querySelector(':scope > .rpo');
+    if (!rpo || rpo.classList.contains('pres') || !S.db || !S.user) { de.classList.remove('cmd', 'cmd-wide'); return; }
+    de.classList.add('cmd', 'cmd-rp'); de.classList.toggle('cmd-wide', CMD.wide());
+    const hd = rpo.querySelector('.rp-h'), nav = rpo.querySelector(':scope > .rp-nav2'), pg = RP.pages().find(x => x.k === S.ui.rpPage);
+    app.insertAdjacentHTML('afterbegin', RPS.bar()); const ctb = document.getElementById('ctb');
+    const pt = hd && hd.querySelector('.rp-pt'); ctb.querySelector('.cm-pjw').replaceWith(pt || document.createTextNode(''));
+    if (pt) pt.classList.add('cm-rpj');
+    let seg = hd && hd.querySelector('.cm-seg');
+    if (!seg && typeof SCR !== 'undefined' && SCR.inAcc()) { seg = document.createElement('div'); seg.className = 'cm-seg'; seg.innerHTML = `<button class="on" role="tab" aria-selected="true">${ic('chart')}<span>${LBL('Reports & 4D', 'التقارير و4D')}</span></button>`; }
+    if (seg && typeof SCR !== 'undefined' && SCR.inAcc() && !seg.querySelector('[data-cmps]')) { seg.insertAdjacentHTML('beforeend', `<button data-cmps title="${h(LBL('Back to the portals screen – you stay signed in', 'العودة لشاشة البوابات – مع بقاء الدخول'))}">${ic('home')}<span>${LBL('Portals', 'البوابات')}</span></button>`); seg.querySelector('[data-cmps]').onclick = () => SCR.portals(); }
+    ctb.querySelector('.cm-segw').replaceWith(seg || document.createTextNode(''));
+    ctb.querySelector('[data-cmq]').onclick = () => THM.kOpen(); ctb.querySelector('[data-cmme]').onclick = e => CMD.menu(e.currentTarget);
+    ctb.querySelector('[data-rpdr]').onclick = () => THM.drawer(true);
+    if (nav) nav.remove();
+    rpo.insertAdjacentHTML('beforebegin', RPS.side()); RPS.wireSide(document.getElementById('side'));
+    if (!document.getElementById('thmScr')) { const sc = document.createElement('div'); sc.id = 'thmScr'; document.body.appendChild(sc); sc.onclick = () => THM.drawer(false); }
+    if (hd) { hd.insertAdjacentHTML('afterbegin', `<div class="ttl" dir="auto">${pg ? h(rpLbl(pg)) : ''}</div>`); if (!hd.querySelector('.thm-pb')) hd.insertAdjacentHTML('beforeend', '<div class="thm-pb"></div>'); }
+    if (pg && pg.dev && hd) hd.insertAdjacentHTML('afterend', DEVP.bar('rp'));
+    if (de.classList.contains('ph') && !document.querySelector('.rps-rot')) rpo.querySelector('.rp-stage').insertAdjacentHTML('beforeend', `<div class="rps-rot">${ic('rotate')}${LBL('Turn the phone sideways for a bigger page · pinch to zoom', 'أدر الهاتف أفقياً لصفحة أكبر · كبّر بإصبعين')}</div>`);
+    RP.fit();
+  }
+};
+{ const r0 = RP.render; RP.render = function () {
+    const nv = document.querySelector('#side.rpside nav'), sc = nv ? nv.scrollTop : 0, was = DEVC._scr, now = 'rp:' + (S.db && S.db.id);
+    const r = r0.apply(this, arguments); RPS.apply(); const n2 = document.querySelector('#side.rpside nav'); if (n2) { n2.scrollTop = sc; const on = n2.querySelector('.nv.on'); if (on) on.scrollIntoView({ block: 'nearest' }); }
+    if (was !== now) { DEVC._scr = now; DEVC.enter(document.getElementById('app')); } return r; }; }
+{ const t0 = THM.items; THM.items = function () { const out = t0.apply(this, arguments), seen = new Set(out.map(x => x.k));
+    document.querySelectorAll('#side.rpside [data-rp]').forEach(a => { const k = 'r:' + a.dataset.rp; if (seen.has(k)) return; seen.add(k); out.push({ k, t: (a.getAttribute('title') || '').replace(/^\d+ · /, ''), el: a, grp: ((a.closest('.gw') || {}).querySelector ? a.closest('.gw').querySelector('.grp span').textContent : '') }); });
+    return out; }; }
+
+/* ---------- computer / phone view + text size that follows the screen ---------- */
+const DEVC = {
+  _scr: '',
+  phoneDev: () => matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) <= 600,
+  cur() { const v = THM.get().dev; return v === 'pc' || v === 'ph' ? v : (DEVC.phoneDev() || matchMedia('(max-width:640px)').matches ? 'ph' : 'pc'); },
+  ico: k => ic(k === 'ph' ? 'mobile' : 'monitor'),
+  set(v) { THM.set('dev', v); DEVC.apply(); if (!S.db || !S.user) return; if (S.portal === 'rp') RP.render(); else if (typeof render === 'function') render(true); },
+  apply() {
+    const de = document.documentElement, ph = DEVC.cur() === 'ph', pdev = DEVC.phoneDev();
+    de.classList.toggle('ph', ph); de.classList.toggle('ph-emu', ph && !pdev && innerWidth > 700);
+    const mv = document.querySelector('meta[name="viewport"]'), want = !ph && pdev ? 'width=1280' : 'width=device-width,initial-scale=1';
+    if (mv && mv.content !== want) mv.content = want;   // a phone that asked for the computer view gets the full computer page (zoom with two fingers)
+    THM.apply();
+  },
+  enter(el) { if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; el.classList.remove('scr-in'); void el.offsetWidth; el.classList.add('scr-in'); clearTimeout(el._scr); el._scr = setTimeout(() => el.classList.remove('scr-in'), 700); }
+};
+{ const r0 = renderShell; renderShell = function () { const r = r0.apply(this, arguments); DEVP.dcSync(); const now = 'dc:' + (S.db && S.db.id); if (DEVC._scr !== now) { DEVC._scr = now; DEVC.enter(document.getElementById('app')); } return r; }; }
+{ const g0 = go; go = function () { const r = g0.apply(this, arguments); DEVP.dcSync(); return r; }; }
+{ const s0 = showLogin; showLogin = function () { DEVC._scr = 'login'; const r = s0.apply(this, arguments); DEVC.enter(document.getElementById('login')); return r; }; }
+if (typeof ENT !== 'undefined' && ENT.portal) { const p0 = ENT.portal; ENT.portal = function (lg) { const r = p0.apply(this, arguments); const hd = lg && lg.querySelector('.pt-co-pg > .pt-h'); if (hd && DEVP.co()) hd.insertAdjacentHTML('afterend', DEVP.bar('co')); DEVC.enter(lg); return r; }; }
+addEventListener('resize', () => { clearTimeout(DEVC._rz); DEVC._rz = setTimeout(() => { const was = document.documentElement.classList.contains('ph'); DEVC.apply(); if (was !== document.documentElement.classList.contains('ph') && S.db && S.user) { if (S.portal === 'rp') RP.render(); else if (typeof render === 'function') render(true); } }, 150); });
+DEVC.apply();
 
 </script>
 </body>

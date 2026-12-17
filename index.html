@@ -4084,7 +4084,7 @@ html[data-thm=dark] .pgw-root .pgw-c .pgw-go{background:color-mix(in srgb,var(--
 html.cmd #side .nv:not(.on) svg{color:var(--ink3)!important;opacity:.95}
 html.cmd #side .nv.on,html.cmd #side .nv.on svg{color:var(--acc)!important}
 html.cmd #side .nv.on{background:var(--acc-l)!important;box-shadow:none!important}
-.cm-av,.cm-pjt{background:var(--acc-l)!important;color:var(--acc)!important}
+.cm-av,.cm-pjt.none{background:var(--acc-l)!important;color:var(--acc)!important}
 .cm-lg:not(.im){background:var(--acc)!important}
 .cm-seg .on svg{color:var(--acc)!important}
 
@@ -4202,6 +4202,18 @@ html.ph .fz-c{display:none}html.ph .dv-b span{display:none}html.ph .dv-b{padding
 html.ph-emu :is(.thm-pop,.cm-menu,#pumenu,#pjmenu){left:8px!important;right:8px!important;top:58px!important;width:auto!important;max-width:none!important;max-height:calc((100vh / var(--gz,1)) - 80px);overflow:auto}
 /* report page content scaled (text size / fit without scrolling) */
 #rpPage .pb-main.rpz{overflow:auto}
+/* decision 204: full project name + project photo in the top bar on every page */
+#ctb .cm-pj,#ctb .rp-pt.cm-rpj{flex:0 1 auto;min-width:0;max-width:min(460px,36vw);padding:4px 12px 4px 5px;gap:9px}
+#ctb .cm-pjt{width:48px;height:34px;border-radius:8px;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--line)}
+#ctb .cm-pjx{display:flex;flex-direction:column;min-width:0;text-align:start}
+#ctb .cm-pj .cm-pjx b{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#ctb .cm-pj .cm-pjx small{display:block;font-size:10.5px;color:var(--ink3)}
+#ctb .rp-pt.cm-rpj b{font-size:13px;font-weight:700}
+#ctb .rp-pt.cm-rpj span.pj-tx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgw-root .pgw-pj .cm-pjt{width:42px;height:28px;border-radius:6px;object-fit:cover;flex:none}
+html.ph #ctb .cm-pj,html.ph #ctb .rp-pt.cm-rpj{max-width:170px;padding:3px 8px 3px 3px;gap:6px}
+html.ph #ctb .cm-pjt{width:34px;height:26px}
+html.ph #ctb .cm-pj .cm-pjx b,html.ph #ctb .rp-pt.cm-rpj b{font-size:11.5px}
 
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
@@ -14829,7 +14841,8 @@ Object.assign(I18N.ar, {
 });
 const IDENT = db => { const p = (db && db.project) || {}; return { name: p.companyName || p.contractor || '', nameAr: p.companyNameAr || '', logo: p.companyLogo || (p.logos || {}).contractor || '' }; };
 const projTitle = p => (S.lang === 'ar' && p.nameAr) ? p.nameAr : (p.name || `${p.number} · ${p.code}`);
-const coverHTML = (p, cls) => p && p.cover ? `<img class="${cls}" src="${p.cover}" alt="">` : `<span class="${cls} none">${h(String((p && p.code) || '').slice(0, 3))}</span>`;
+const PIMG = (p, db) => { if (!p) return ''; if (p.cover) return p.cover; db = db || (S.db && S.db.project === p ? S.db : typeof PU !== 'undefined' ? (PU.projs.find(x => x.p === p) || {}).db : null); const rc = db && db.rcover; return (rc && !rc.removed && rc.img) || ''; };   // project image = settings image, else the report cover image (decision 204)
+const coverHTML = (p, cls) => PIMG(p) ? `<img class="${cls}" src="${PIMG(p)}" alt="">` : `<span class="${cls} none">${h(String((p && p.code) || '').slice(0, 3))}</span>`;
 function ptHead(db, right) {
   const id = IDENT(db), ar = S.lang === 'ar';
   const pri = ar ? (id.nameAr || id.name) : (id.name || id.nameAr), sec = ar ? (id.nameAr && id.name ? id.name : '') : (id.name && id.nameAr ? id.nameAr : '');
@@ -15473,7 +15486,8 @@ PJ.rpHead = p => {   // identity block of the report top bar = the project filte
   const pf = typeof PF !== 'undefined' && PF.on(), L = pf ? PF.list() : [];
   const t = pf ? `<b dir="auto" title="${h(L.map(x => `${x.p.number} · ${projTitle(x.p)}`).join('\n'))}">${LBL('Combined', 'مجمع')} · ${fmtN(L.length)} ${LBL('projects', 'مشاريع')}</b><span dir="ltr">${h(L.map(x => x.p.number || x.id).join(' · '))}</span>`
     : `<b dir="auto" title="${h(projTitle(p))}">${h(projTitle(p))}</b><span><bdi>${h(p.number)} · ${h(p.code)}</bdi> · ${LBL('Reports & 4D', 'التقارير و4D')}</span>`;
-  return PJ.can() ? `<button class="rp-pt pjsw-rp ${pf ? 'pf' : ''}" data-pjsw aria-haspopup="listbox" title="${h(LBL('Project filter – one project or several projects combined', 'فلتر المشاريع – مشروع واحد أو عدة مشاريع مجمعة'))}">${pf ? `<span class="pj-st">${ic('layers')}</span>` : ''}<span class="pj-tx">${t}</span><i class="pu-cv"></i></button>` : `<div class="rp-pt">${t}</div>`;
+  const im = pf ? `<span class="pj-st">${ic('layers')}</span>` : coverHTML(p, 'cm-pjt');   // project photo beside the full name (decision 204)
+  return PJ.can() ? `<button class="rp-pt pjsw-rp ${pf ? 'pf' : ''}" data-pjsw aria-haspopup="listbox" title="${h(LBL('Project filter – one project or several projects combined', 'فلتر المشاريع – مشروع واحد أو عدة مشاريع مجمعة'))}">${im}<span class="pj-tx">${t}</span><i class="pu-cv"></i></button>` : `<div class="rp-pt">${im}<span class="pj-tx">${t}</span></div>`;
 };
 
 /* ===== ENTRY SIGN-IN + COMPANY PORTALS (10-Dec-2026, decision 163) =====
@@ -16115,7 +16129,7 @@ const PFR = {
         <div class="pgw-t"><div><h1>${T('pt_title')}</h1><span dir="auto">${T('pt_title_alt')}</span></div></div>
         <div class="pgx-b">
         ${anyProj ? `<section class="pgw-s pgx-p"><div class="pgw-sh2"><h2>${ic('building')}${LBL('Project portals', 'بوابات المشاريع')}</h2><span>${LBL('one database per project, in the project folder', 'قاعدة بيانات واحدة لكل مشروع في فولدر المشروع')}</span><span class="sp"></span>
-            <label class="pgw-pj">${ic('building')}<select data-pjsel ${projs.length ? '' : 'disabled'}>${projs.length ? projs.map(({ id, p }) => `<option value="${h(id)}" ${id === sel ? 'selected' : ''}>${h(p.number || id)} · ${h(projTitle(p))}</option>`).join('') : `<option>${T('pt_none')}</option>`}</select></label>${add}</div>
+            <label class="pgw-pj">${(x => x ? coverHTML(x.p, 'cm-pjt') : ic('building'))(projs.find(x => x.id === sel))}<select data-pjsel ${projs.length ? '' : 'disabled'}>${projs.length ? projs.map(({ id, p }) => `<option value="${h(id)}" ${id === sel ? 'selected' : ''}>${h(p.number || id)} · ${h(projTitle(p))}</option>`).join('') : `<option>${T('pt_none')}</option>`}</select></label>${add}</div>
           ${G.length ? `<div class="pgw-g2">${G.map(gate).join('')}</div>` : ''}</section>` : ''}
         ${C.length ? `<section class="pgw-s pgx-c"><div class="pgw-sh2"><h2>${ic('grid')}${LBL('Company portals – general', 'البوابات العامة للشركة')}</h2><span>${LBL('company-wide – each portal has its own database', 'على مستوى الشركة – لكل بوابة قاعدة بيانات مستقلة')}</span><span class="sp"></span>
             ${pm ? `<button class="pgw-ab" data-pdbs2>${ic('db')}${LBL('Portal databases', 'قواعد بيانات البوابات')}</button><button class="pgw-ab" data-enusr>${ic('users')}${LBL('Users & portal access', 'المستخدمون وصلاحيات البوابات')}</button>` : ''}</div>
@@ -24267,7 +24281,7 @@ const CMD = {
   bar() {
     const p = S.db.project, id = IDENT(S.db), ar = S.lang === 'ar', nm = (ar && id.nameAr) || id.name || p.contractor || '', rp = CMD.rpUser(), acc = !!CMD.acc();
     const cnt = S.ui.checkCount || 0, chk = typeof canSee === 'function' && canSee('checks');
-    const pj = `<button class="cm-pj ${PJ.can() ? '' : 'st'}" ${PJ.can() ? 'data-cmpj' : 'tabindex="-1"'} title="${h(PJ.can() ? LBL('Project – move to another project of your account', 'المشروع – الانتقال لمشروع آخر من مشاريع حسابك') : projTitle(p))}">${coverHTML(p, 'cm-pjt')}<span><small>${LBL('Project', 'المشروع')}</small><b><bdi dir="ltr">${h(p.number || '')}${p.code ? ' · ' + h(p.code) : ''}</bdi></b></span>${PJ.can() ? '<i class="pu-cv"></i>' : ''}</button>`;
+    const pj = `<button class="cm-pj ${PJ.can() ? '' : 'st'}" ${PJ.can() ? 'data-cmpj' : 'tabindex="-1"'} title="${h(projTitle(p) + (PJ.can() ? '\n' + LBL('Move to another project of your account', 'الانتقال لمشروع آخر من مشاريع حسابك') : ''))}">${coverHTML(p, 'cm-pjt')}<span class="cm-pjx"><b dir="auto">${h(projTitle(p))}</b><small><bdi dir="ltr">${h(p.number || '')}${p.code ? ' · ' + h(p.code) : ''}</bdi></small></span>${PJ.can() ? '<i class="pu-cv"></i>' : ''}</button>`;
     const seg = `<div class="cm-seg" role="tablist"><button class="on" role="tab" aria-selected="true">${ic('grid')}<span>${LBL('Data Collection', 'جمع البيانات')}</span></button>${rp ? `<button role="tab" data-cmpt="rp">${ic('chart')}<span>${LBL('Reports & 4D', 'التقارير و4D')}</span></button>` : ''}${acc && typeof SCR !== 'undefined' && SCR.inAcc() ? `<button data-cmps title="${h(LBL('Back to the portals screen – you stay signed in', 'العودة لشاشة البوابات – مع بقاء الدخول'))}">${ic('home')}<span>${LBL('Portals', 'البوابات')}</span></button>` : ''}</div>`;
     return `<header id="ctb" dir="${ar ? 'rtl' : 'ltr'}"><div class="cm-id">${id.logo ? `<span class="cm-lg im"><img src="${id.logo}" alt=""></span>` : `<span class="cm-lg">${h(CMD.ini(nm || p.name))}</span>`}<span class="cm-nm"><b dir="auto">${h(nm || LBL('Contracting company', 'شركة المقاولات'))}</b><small>${LBL('Projects & Operations Control Platform', 'منصة التحكم بالمشاريع والعمليات')}</small></span></div>
       ${pj}${seg}

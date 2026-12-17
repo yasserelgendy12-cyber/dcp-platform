@@ -4183,6 +4183,26 @@ html.ph #view .card,html.ph #view .tbl-wrap,html.ph #view .tw{max-width:100%;ove
 .thm-pop .thm-o svg{width:22px;height:22px;color:var(--acc)}
 .thm-nt{opacity:.7;margin-top:10px}
 
+/* ---------- decision 203: text size + computer / phone switch in the top bar ---------- */
+.tbx{display:inline-flex;align-items:center;gap:8px;flex:none}
+.fz-c{display:inline-flex;align-items:center;height:32px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.pt .fz-c{border-color:var(--p-line);background:var(--p-btn)}
+.fz-c button{border:0;background:transparent;color:var(--ink2);height:100%;padding:0 9px;cursor:pointer;font:700 12px Inter,sans-serif}
+.pt .fz-c button,.pt .fz-c b{color:var(--p-ink)}
+.fz-c button:hover{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.fz-c b{font:600 11.5px Inter,sans-serif;color:var(--ink);min-width:40px;text-align:center;border-inline:1px solid var(--line);line-height:30px}
+.dv-b{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:10px;border:1px solid var(--line)!important;background:var(--bg)!important;color:var(--ink)!important;cursor:pointer;font:600 12px inherit;white-space:nowrap}
+.pt .dv-b{border-color:var(--p-line)!important;background:var(--p-btn)!important;color:var(--p-ink)!important}
+.dv-b svg{width:16px;height:16px;color:var(--acc)}
+.dv-b:hover{border-color:var(--acc)!important}
+.dv-l{margin:8px 0 0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.55}
+@media (max-width:1500px){#ctb .dv-b span{display:none}}
+html.ph .fz-c{display:none}html.ph .dv-b span{display:none}html.ph .dv-b{padding:0 8px;background:var(--acc)!important;border-color:var(--acc)!important}html.ph .dv-b svg{color:#fff}
+/* a computer showing the phone view: floating panels stay inside the phone frame */
+html.ph-emu :is(.thm-pop,.cm-menu,#pumenu,#pjmenu){left:8px!important;right:8px!important;top:58px!important;width:auto!important;max-width:none!important;max-height:calc((100vh / var(--gz,1)) - 80px);overflow:auto}
+/* report page content scaled (text size / fit without scrolling) */
+#rpPage .pb-main.rpz{overflow:auto}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -24466,6 +24486,52 @@ const DEVC = {
 if (typeof ENT !== 'undefined' && ENT.portal) { const p0 = ENT.portal; ENT.portal = function (lg) { const r = p0.apply(this, arguments); const hd = lg && lg.querySelector('.pt-co-pg > .pt-h'); if (hd && DEVP.co()) hd.insertAdjacentHTML('afterend', DEVP.bar('co')); DEVC.enter(lg); return r; }; }
 addEventListener('resize', () => { clearTimeout(DEVC._rz); DEVC._rz = setTimeout(() => { const was = document.documentElement.classList.contains('ph'); DEVC.apply(); if (was !== document.documentElement.classList.contains('ph') && S.db && S.user) { if (S.portal === 'rp') RP.render(); else if (typeof render === 'function') render(true); } }, 150); });
 DEVC.apply();
+
+/* ===== DECISION 203 (17-Dec-2026, Yasser) =====
+   - Computer / Phone switch in the top bar of every screen (Data Collection, Reports, portals screen), with a short explanation of each view
+     before the switch (a computer in the phone view could not reach the Appearance panel to come back).
+   - Text size control (A− 100% A+, steps of 10 %, 70–140 %) in the top bar: Data Collection and the portals screen = the whole screen;
+     Reports = the content of the report page. The report pages are a little smaller by default (90 %) and every report page is fitted to its
+     frame without scrolling where possible (down to 74 %); the 3D / 4D pages are not scaled; a larger text size may scroll. */
+const FZ = {
+  get() { const v = +THM.get().fz; return v >= 70 && v <= 140 ? v : 100; },
+  set(v) { THM.set('fz', Math.max(70, Math.min(140, v))); FZ.sync(); if (!S.db || !S.user) return PFR && PFR.fit ? PFR.fit(document.getElementById('login')) : 0; if (S.portal === 'rp') RPZ.fit(); else if (typeof render === 'function') render(true); },
+  ctl: () => `<div class="fz-c" role="group" aria-label="${h(LBL('Text size', 'حجم الخط'))}"><button type="button" data-fz="-1" title="${h(LBL('Smaller text', 'تصغير الخط'))}">A−</button><b data-fzv dir="ltr" title="${h(LBL('Text size', 'حجم الخط'))}">${FZ.get()}%</b><button type="button" data-fz="1" title="${h(LBL('Larger text', 'تكبير الخط'))}">A+</button></div>`,
+  sync() { document.querySelectorAll('[data-fzv]').forEach(b => { b.textContent = FZ.get() + '%'; }); },
+  wire(root) { root.querySelectorAll('[data-fz]').forEach(b => b.onclick = e => { e.stopPropagation(); FZ.set(FZ.get() + 10 * (+b.dataset.fz)); }); }
+};
+{ const a0 = THM.autoZ; THM.autoZ = function () { const z = a0.apply(this, arguments); return S && S.portal === 'rp' && S.db ? z : Math.round(z * FZ.get()) / 100; }; }
+const RPZ = {
+  skip: (el, pg) => !pg || pg.bare || pg.o4d || ['lookahead', 'playout', 'sim4d', 'end'].includes(pg.k) || !!el.querySelector('iframe,canvas[data-engine]'),
+  over(el) {   // 1 = fits; otherwise the smallest share of a scrolling box that is visible (a long list stays a list that scrolls)
+    let r = 1; const ck = x => { if (x.scrollHeight > x.clientHeight + 3) r = Math.min(r, x.clientHeight / x.scrollHeight); if (x.scrollWidth > x.clientWidth + 3) r = Math.min(r, x.clientWidth / x.scrollWidth); };
+    ck(el); for (const x of el.querySelectorAll('*')) { if (x.scrollHeight > x.clientHeight + 3 || x.scrollWidth > x.clientWidth + 3) { const cs = getComputedStyle(x); if (/auto|scroll/.test(cs.overflowY + cs.overflowX)) ck(x); } } return r; },
+  fit() {
+    const el = document.querySelector('#rpPage .pb-main'), pg = RP.pages().find(x => x.k === S.ui.rpPage); if (!el) return;
+    if (RPZ.skip(el, pg)) { el.style.zoom = ''; el.classList.remove('rpz'); return; }
+    const f = FZ.get() / 100; let z = +(0.9 * f).toFixed(3); el.style.zoom = z; el.classList.add('rpz');
+    if (f <= 1 && RPZ.over(el) >= .72) { let n = 0; while (z > 0.745 && n++ < 6 && RPZ.over(el) < 1) { z = +(z - 0.04).toFixed(3); el.style.zoom = z; } }   // a little too big: fitted; a long table: kept at 90 % and scrolls
+    RP.rechart(el);
+  }
+};
+{ const s0 = RP.show; RP.show = function () { const r = s0.apply(this, arguments); requestAnimationFrame(() => RPZ.fit()); clearTimeout(RPZ._t); RPZ._t = setTimeout(() => RPZ.fit(), 1300); return r; }; }
+DEVC.btn = () => { const ph = DEVC.cur() === 'ph'; return `<button type="button" class="dv-b" data-dvt title="${h(ph ? LBL('Back to the computer view', 'العودة لعرض الكمبيوتر') : LBL('Phone view', 'عرض الهاتف'))}">${ic(ph ? 'monitor' : 'mobile')}<span>${ph ? LBL('Computer view', 'عرض الكمبيوتر') : LBL('Phone view', 'عرض الهاتف')}</span></button>`; };
+DEVC.ask = async () => {
+  const to = DEVC.cur() === 'ph' ? 'pc' : 'ph';
+  const msg = to === 'ph'
+    ? `<b>${LBL('Phone view', 'عرض الهاتف')}</b><ul class="dv-l"><li>${LBL('The platform takes the width of a phone screen: a bottom bar with the phone tasks (dashboard, daily report, progress update, data checks, menu); the report pages open from the pages button at the top.', 'تأخذ المنصة عرض شاشة الهاتف: شريط سفلي لمهام الهاتف (لوحة المعلومات، التقرير اليومي، تحديث الإنجاز، فحص البيانات، القائمة)، وصفحات التقرير تُفتح من زر الصفحات أعلى الشاشة.')}</li><li>${LBL('On a computer it is shown in a phone-size frame (preview).', 'على الكمبيوتر يظهر داخل إطار بحجم الهاتف (معاينة).')}</li><li>${LBL('To come back: the “Computer view” button in the top bar.', 'للعودة: زر «عرض الكمبيوتر» في الشريط العلوي.')}</li></ul>`
+    : `<b>${LBL('Computer view', 'عرض الكمبيوتر')}</b><ul class="dv-l"><li>${LBL('The full platform: side menu, every page and tool, the report pages beside the menu.', 'المنصة كاملة: القائمة الجانبية وكل الصفحات والأدوات، وصفحات التقرير بجانب القائمة.')}</li><li>${LBL('On a phone the page keeps the computer width – zoom with two fingers.', 'على الهاتف تبقى الصفحة بعرض الكمبيوتر – كبّر بإصبعين.')}</li><li>${LBL('To go back to the phone view: the “Phone view” button in the top bar.', 'للعودة لعرض الهاتف: زر «عرض الهاتف» في الشريط العلوي.')}</li></ul>`;
+  if (await confirmBox(msg, to === 'ph' ? LBL('Switch to phone view', 'التحويل لعرض الهاتف') : LBL('Switch to computer view', 'التحويل لعرض الكمبيوتر'))) { DEVC.set(to); if (!S.db || !S.user) showLogin(); }
+};
+const TBX = {   // the two controls in the top bar of every screen
+  html: () => `<span class="tbx">${FZ.ctl()}${DEVC.btn()}</span>`,
+  put(host, before) { if (!host || host.querySelector('.tbx')) return; const d = document.createElement('span'); d.innerHTML = TBX.html(); const n = d.firstChild; host.insertBefore(n, before && before.parentNode === host ? before : null); FZ.wire(n); n.querySelector('[data-dvt]').onclick = () => DEVC.ask(); }
+};
+{ const r0 = renderShell; renderShell = function () { const r = r0.apply(this, arguments); const c = document.getElementById('ctb'); if (c) TBX.put(c, c.querySelector('.cm-me')); return r; }; }
+{ const r0 = RP.render; RP.render = function () { const r = r0.apply(this, arguments); const c = document.getElementById('ctb'); if (c) TBX.put(c, c.querySelector('.cm-me')); return r; }; }
+{ const s0 = showLogin; showLogin = function () { const r = s0.apply(this, arguments); const put = () => { const hd = document.querySelector('#login .pt .pt-h'); if (hd) TBX.put(hd, hd.querySelector('.pt-lang') || hd.querySelector('.sp') && hd.querySelector('.sp').nextSibling); };
+    if (r && r.then) r.then(put); else put(); return r; }; }
+if (typeof ENT !== 'undefined' && ENT.portal) { const p1 = ENT.portal; ENT.portal = function (lg) { const r = p1.apply(this, arguments); const hd = lg && lg.querySelector('.pt-h'); if (hd) TBX.put(hd, hd.querySelector('.pt-lang')); return r; }; }
 
 </script>
 </body>

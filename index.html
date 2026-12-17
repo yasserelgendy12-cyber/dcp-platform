@@ -3595,6 +3595,16 @@ table.t.si-ft tbody td.nw,table.t.scp-rt tbody td.sv-ac{overflow:visible;text-ov
 .sx-xb{border:1px solid var(--Tlf3d6b5,#F3D6B5);background:var(--Tbfff9f2,#FFF9F2);border-radius:10px;padding:8px 10px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px}.sx-xb.ok{border-color:var(--Tlcbe7de,#CBE7DE);background:var(--Tbf3fbf8,#F3FBF8)}
 .sx-xh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sx-xh b{display:inline-flex;align-items:center;gap:5px;color:var(--Tf9a3412,#9A3412)}.sx-xb.ok .sx-xh b{color:var(--Tf0e7c66,#0E7C66)}.sx-xh svg{width:14px;height:14px}
 .sx-xr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--Tlead9c4,#EAD9C4)}.sx-xr>div{flex:1;min-width:160px;display:flex;flex-direction:column}
+/* decision 207: project filter as a drop-down list */
+.sx-dd{position:relative}
+.sx-db{display:inline-flex;align-items:center;gap:8px;height:30px;min-width:260px;max-width:460px;padding:0 10px;border:1px solid var(--Tlc9d6e6,#C9D6E6);border-radius:8px;background:var(--Tbffffff,#fff);color:var(--Tf16202e,var(--ink));font:500 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+.sx-db b{font-size:12px;color:var(--Tf1d5fa8,var(--pri))}.sx-db span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}.sx-cv{font-style:normal;color:var(--Tf7b8698,var(--ink3))}
+.sx-dl{position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:60;min-width:340px;max-width:480px;background:var(--Tbffffff,#fff);border:1px solid var(--Tle1e6ee,var(--line));border-radius:10px;box-shadow:0 10px 28px rgba(15,42,74,.18);padding:8px;display:flex;flex-direction:column;gap:6px}
+.sx-dl[hidden]{display:none}
+.sx-li{max-height:280px;overflow:auto;display:flex;flex-direction:column}
+.sx-it{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:12.5px}.sx-it:hover{background:var(--Tbf3f6fa,#F3F6FA)}
+.sx-it b{font-size:11.5px;color:var(--Tf1d5fa8,var(--pri));min-width:42px}.sx-it span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sx-it em{font-style:normal;font-size:10.5px;color:var(--Tf7b8698,var(--ink3))}
+.sx-lf{display:flex;align-items:center;gap:10px;border-top:1px solid var(--Tle1e6ee,var(--line));padding-top:6px}.sx-lf .sp{flex:1}
 
 /* ===== PLATFORM LOOK (16-Dec-2026, decision 197) – Glass Command · company colour · user themes · moving between pages =====
    The colours of style.css are role tokens (build.py); theme.js fills them per theme and company colour. This file adds:
@@ -12333,17 +12343,27 @@ const SXP = {
   code: P => (P.p && (P.p.code || P.p.number)) || P.id,
   /* each picked project once, its own models (fn runs inside the project) */
   each(fn) { const out = []; SXP.list().filter(P => P.ok).forEach(P => SXP.with(P.db, () => fn(P).forEach(m => { m.pj = P; out.push(m); }))); return out; },
+  /* decision 207 (his ask): the filter is a drop-down list – one button with the projects picked, a list with ticks, Apply */
   bar() {
-    const O = SXP.opts(), sel = new Set(SXP.ids()), L = SXP.list(), off = L.filter(P => !P.ok);
+    const O = SXP.opts(), sel = new Set(SXP.ids()), L = SXP.list(), off = L.filter(P => !P.ok), P0 = O.filter(x => sel.has(x.id));
+    const lab = P0.length === 1 ? `<b dir="ltr">${h(P0[0].p.code || P0[0].p.number || P0[0].id)}</b><span dir="auto">${h(projTitle(P0[0].p))}</span>` : `<b>${fmtN(P0.length)}</b><span>${LBL('projects', 'مشاريع')}: ${h(P0.map(x => x.p.code || x.p.number || x.id).join('، '))}</span>`;
     return `<div class="sx-pf" role="group" aria-label="${h(LBL('Projects of this page', 'مشاريع هذه الصفحة'))}"><span class="sx-l">${ic('layers')}${LBL('Projects', 'المشاريع')}</span>
-      <div class="sx-ch">${O.map(x => `<button class="sx-p ${sel.has(x.id) ? 'on' : ''} ${x.id === S.db.id ? 'cur' : ''}" data-sxp="${h(x.id)}" aria-pressed="${sel.has(x.id)}" title="${h(`${x.p.number || ''} · ${projTitle(x.p)}${x.id === S.db.id ? ` (${LBL('open now', 'المفتوح الآن')})` : ''}`)}"><i>${sel.has(x.id) ? '✓' : ''}</i><b dir="ltr">${h(x.p.code || x.p.number || x.id)}</b><span dir="auto">${h(projTitle(x.p))}</span></button>`).join('')}</div>
-      ${O.length > 1 ? `<button class="lnk sx-a" data-sxa>${sel.size === O.length ? LBL('Only this project', 'هذا المشروع فقط') : LBL('All projects', 'كل المشاريع')}</button>` : `<span class="tiny muted">${LBL('Only one project of your account is on this device', 'مشروع واحد فقط من مشاريع حسابك على هذا الجهاز')}</span>`}
+      <div class="sx-dd"><button class="sx-db" data-sxd aria-haspopup="listbox" aria-expanded="false">${lab}<i class="sx-cv">▾</i></button>
+        <div class="sx-dl" data-sxl hidden role="listbox" aria-multiselectable="true">${O.length > 6 ? `<input class="in sm" data-sxq placeholder="${h(LBL('Search…', 'بحث…'))}">` : ''}
+          <div class="sx-li">${O.map(x => `<label class="sx-it" data-sxi="${h(x.id)}"><input type="checkbox" value="${h(x.id)}" ${sel.has(x.id) ? 'checked' : ''}><b dir="ltr">${h(x.p.code || x.p.number || x.id)}</b><span dir="auto">${h(projTitle(x.p))}</span>${x.id === S.db.id ? `<em>${LBL('open now', 'المفتوح الآن')}</em>` : ''}</label>`).join('')}</div>
+          <div class="sx-lf"><button class="lnk" data-sxa="1">${LBL('All', 'الكل')}</button><button class="lnk" data-sxa="0">${LBL('This project only', 'هذا المشروع فقط')}</button><span class="sp"></span><button class="btn sm pri" data-sxo>${LBL('Apply', 'تطبيق')}</button></div></div></div>
+      ${O.length > 1 ? '' : `<span class="tiny muted">${LBL('Only one project of your account is on this device', 'مشروع واحد فقط من مشاريع حسابك على هذا الجهاز')}</span>`}
       ${off.length ? `<span class="tiny bad">${off.map(P => h(SXP.code(P))).join('، ')}: ${LBL('no access to this page', 'لا صلاحية على هذه الصفحة')}</span>` : ''}
-      <span class="tiny muted sx-h">${LBL('this page only · several projects: click more than one', 'لهذه الصفحة فقط · لعدة مشاريع اضغط أكثر من مشروع')}</span></div>`;
+      <span class="tiny muted sx-h">${LBL('this page only · tick one project or more', 'لهذه الصفحة فقط · اختر مشروعاً أو أكثر')}</span></div>`;
   },
   wire(box) {
-    box.querySelectorAll('[data-sxp]').forEach(b => b.onclick = () => { const a = new Set(SXP.ids()), id = b.dataset.sxp; if (a.has(id)) { if (a.size > 1) a.delete(id); } else a.add(id); const L = [...a]; SXP.save(L); render(true); SXP.refresh(L); });
-    const al = box.querySelector('[data-sxa]'); if (al) al.onclick = () => { const O = SXP.opts().map(x => x.id), L = SXP.ids().length === O.length ? [S.db.id] : O; SXP.save(L); render(true); SXP.refresh(L); };
+    const b = box.querySelector('[data-sxd]'), l = box.querySelector('[data-sxl]'); if (!b || !l) return;
+    const close = () => { l.hidden = true; b.setAttribute('aria-expanded', 'false'); document.removeEventListener('mousedown', out, true); document.removeEventListener('keydown', esc, true); };
+    const out = e => { if (!l.contains(e.target) && !b.contains(e.target)) close(); }, esc = e => { if (e.key === 'Escape') close(); };
+    b.onclick = () => { if (!l.hidden) return close(); l.hidden = false; b.setAttribute('aria-expanded', 'true'); document.addEventListener('mousedown', out, true); document.addEventListener('keydown', esc, true); const q = l.querySelector('[data-sxq]'); if (q) q.focus(); };
+    const q = l.querySelector('[data-sxq]'); if (q) q.oninput = () => l.querySelectorAll('[data-sxi]').forEach(x => { x.hidden = !!q.value && !x.textContent.toLowerCase().includes(q.value.toLowerCase()); });
+    l.querySelectorAll('[data-sxa]').forEach(a => a.onclick = () => l.querySelectorAll('[data-sxi] input').forEach(c => { c.checked = a.dataset.sxa === '1' || c.value === S.db.id; }));
+    l.querySelector('[data-sxo]').onclick = () => { const L = [...l.querySelectorAll('[data-sxi] input:checked')].map(c => c.value); if (!L.length) return toast(LBL('Tick at least one project', 'اختر مشروعاً واحداً على الأقل'), 'bad'); close(); SXP.save(L); render(true); SXP.refresh(L); };
   },
   /* the latest copy of the other projects (their OneDrive link / data folder), quietly; redraw when one changed */
   async refresh(ids) { let ch = false; for (const id of ids || []) { if (id === S.db.id) continue; const x = (PU.projs || []).find(q => q.id === id); if (!x) continue; const before = x.db._at;

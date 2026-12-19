@@ -4795,6 +4795,59 @@ html[data-thm=dark] .lgx-g .lgx-go{color:#0B1220}
   .pgw-root .pgw-ct b,.pgw-root .pgw-co .pgw-ct b{font-size:14.5px}
 }
 
+/* ===== Decision 215 (19-Dec-2026) – unified dark top bar inside portals,
+   centred sign-in logo, password eye on the right in Arabic; look only =====
+   Why the bars differed: 213 coloured the sign-in and portals bars dark
+   (--gside), while the bar inside the portals (#ctb, Data Collection and
+   Reports & 4D) kept the light 212 surface. 215 gives #ctb the same --gside
+   background and the same ghost controls as the portals bar, so the colour
+   matches in light, dark and red themes. Same controls, order and handlers. */
+#ctb,html.cmd.thm-gl #ctb,html[data-thm=red] #ctb{background:var(--gside)!important;color:#E7EEF6;
+  border-bottom:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#ctb .cm-nm b{color:#fff}
+#ctb .cm-nm small,#ctb .cm-mn small,#ctb .cm-pj small{color:#AFC2D8}
+#ctb .cm-lg.im{background:#fff;border-color:rgba(255,255,255,.35)}
+#ctb .cm-pj,#ctb .cm-q{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#E7EEF6}
+#ctb .cm-pj:not(.st):hover,#ctb .cm-q:hover{border-color:rgba(255,255,255,.45)}
+#ctb .cm-pj b{color:#fff}
+#ctb .cm-pjt{background:rgba(255,255,255,.16);color:#fff}
+#ctb .cm-q{color:#C8D3E0}
+#ctb .cm-q kbd{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);color:#E7EEF6}
+#ctb .cm-seg{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+#ctb .cm-seg button{color:#C8D3E0}
+#ctb .cm-seg button:hover{color:#fff}
+#ctb .cm-seg button.on{background:#fff;color:#0F2A4A;box-shadow:none}
+#ctb .cm-seg button.on svg{color:var(--acc)}
+#ctb .cm-ib,#ctb .cm-pgs{color:#E7EEF6}
+#ctb .cm-ib:hover,#ctb .cm-me:hover,#ctb .cm-pgs:hover{background:rgba(255,255,255,.14)}
+#ctb .cm-ib em{border-color:var(--gside)}
+#ctb .cm-mn b{color:#fff}
+#ctb .cm-av{background:rgba(255,255,255,.16);color:#fff}
+#ctb .pu-cv{color:#AFC2D8}
+#ctb .tbx{color:#C8D3E0}
+#ctb .fz-c{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
+#ctb .fz-c button,#ctb .fz-c b{color:#E7EEF6}
+#ctb .fz-c b{border-inline-color:rgba(255,255,255,.22)}
+#ctb .fz-c button:hover{background:rgba(255,255,255,.14);color:#fff}
+#ctb .dv-b{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.22)!important;color:#E7EEF6!important}
+#ctb .dv-b svg{color:#E7EEF6}
+#ctb .dv-b:hover{border-color:rgba(255,255,255,.45)!important}
+#ctb :focus-visible{outline:2px solid #fff;outline-offset:1px}
+
+/* sign-in identity panel: company logo centred horizontally in the panel,
+   in line with the company/platform names below it (desktop and phone) */
+.lgx-gs .lgx-glogo{align-self:center;margin-inline:auto}
+
+/* Arabic (RTL): show/hide password eye on the right of the password field,
+   clear of the lock icon and the typed text; LTR keeps its usual side */
+[dir=rtl] .lgx-in .lgx-eye{order:-1}
+#ctb .rp-pt.cm-rpj{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:#E7EEF6}
+#ctb .rp-pt.cm-rpj:hover{border-color:rgba(255,255,255,.45)}
+#ctb .rp-pt.cm-rpj b{color:#fff}
+#ctb .rp-pt.cm-rpj span{color:#AFC2D8}
+#ctb .rp-pt.cm-rpj.pf{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+#ctb .rp-pt.cm-rpj.pf b{color:#fff}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}

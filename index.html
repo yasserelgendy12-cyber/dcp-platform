@@ -4765,6 +4765,36 @@ html[data-thm=dark] .lgx-g .lgx-go{color:#0B1220}
 /* 213 (Claude review PR #11): the launcher scrolls, so cancel PFR.fit() screen-fit zoom */
 .pgw-root.l213 .pgx{zoom:1!important}
 
+/* ===== Decision 214 (19-Dec-2026) – compact portal tiles, look only =====
+   Yasser asked for smaller portal cards after 213 was published: less padding,
+   smaller icon/figure/database row/Enter button, tighter gaps, so more of the
+   portals screen fits with less scrolling. Same elements, order, words, KPI
+   figures and buttons; tile title stays >=14px and screen-fit zoom stays off. */
+.pgw-root .pgw-m{max-width:1200px;padding:14px 22px 16px;gap:10px}
+.pgw-root .pgw-t h1{font-size:19px}
+.pgw-root .pgx-b{gap:10px}
+.pgw-root .pgw-sh2{padding:6px 12px}
+.pgw-root .pgw-c{padding:10px 12px 9px;gap:5px}
+.pgw-root .pgw-c .pgw-ic,.pgw-root .pgw-c.pgw-co .pgw-ic{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+.pgw-root .pgw-c .pgw-ic svg,.pgw-root .pgw-c.pgw-co .pgw-ic svg{width:18px;height:18px}
+.pgw-root .pgw-ct b,.pgw-root .pgw-co .pgw-ct b{font-size:14.5px}
+.pgw-root .pgw-ct span{font-size:11.5px}
+.pgw-root .pgw-c p.l212-desc{font-size:11.5px;line-height:1.4}
+.pgw-root .l212-kpi{padding-top:6px;gap:6px}
+.pgw-root .l212-kpi b{font-size:16px}
+.pgw-root .l212-kpi span,.pgw-root .l212-kpi small{font-size:11px}
+.pgw-root .pgw-db{padding:5px 8px}
+.pgw-root .pgw-dbf .mono{font-size:11.5px}
+.pgw-root .pgw-nt{font-size:11px}
+.pgw-root .pgw-go{padding:6px 12px;font-size:13px}
+.pgw-root .pgw-c .pgw-dev,.pgw-root .pgw-c .pgw-acc{padding:0 7px}
+@media (max-width:640px){
+  .pgw-root .pgw-m{padding:12px 10px 14px}
+  .pgw-root .pgw-c{padding:10px 10px 9px;gap:5px}
+  .pgw-root .pgw-c .pgw-ic,.pgw-root .pgw-c.pgw-co .pgw-ic{width:36px;height:36px;flex-basis:36px}
+  .pgw-root .pgw-ct b,.pgw-root .pgw-co .pgw-ct b{font-size:14.5px}
+}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -4849,6 +4879,10 @@ html.ph .lgx-gw{margin:14px 12px;padding:18px;max-width:none}
 html.ph .lgx-gs{margin:-18px -18px 16px;padding:20px 18px}
 html.ph [dir=rtl] .lgx-gs{margin:-18px -18px 16px}
 html.ph .lgx-gs h2{font-size:21px}
+html.ph .pgw-root .pgw-m{padding:12px 10px 14px}
+html.ph .pgw-root .pgw-c{padding:10px 10px 9px;gap:5px}
+html.ph .pgw-root .pgw-c .pgw-ic,html.ph .pgw-root .pgw-c.pgw-co .pgw-ic{width:36px;height:36px;flex-basis:36px}
+html.ph .pgw-root .pgw-ct b,html.ph .pgw-root .pgw-co .pgw-ct b{font-size:14.5px}
 </style>
 </head>
 <body>

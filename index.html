@@ -4579,6 +4579,192 @@ html.ph #thmBn{background:var(--gsurf)}
   table.t td{padding:6px 10px}
 }
 
+/* ===== Decision 213 (19-Dec-2026, Issue #10) – app-launcher entry + portals, look only =====
+   Odoo-spirit app launcher, approved by Claude on Issue #10: a dark slim top bar, one
+   unified launcher grid for all 8 portals with a search box, neutral tiles with the
+   existing --acc for the action/focus only (no per-portal colours, no Odoo purple,
+   logo, icons or wording), and a calm corporate sign-in card. Re-arrangement is CSS
+   only (grid / order / display:contents) – no existing control is moved in the DOM,
+   so handlers, permissions, project selection, OneDrive linking and sync are untouched.
+   KPI figures are the 212b ones. Colours come from the theme tokens, so light/dark,
+   RTL/LTR and text size keep working. Removing this file from build.py (with
+   look213.js) returns the published 212 look exactly. */
+:root{--l213-r:8px;--l213-sh:0 1px 2px rgba(16,24,40,.07),0 4px 14px rgba(16,24,40,.05)}
+html[data-thm=dark]{--l213-sh:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3)}
+
+/* ================= portals screen: launcher ================= */
+/* dark slim top bar – same controls, ghost buttons */
+.pgw-root .pt-h{background:var(--gside);border-bottom:0;box-shadow:none;color:#E7EEF6;
+  padding-block:7px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pgw-root .pt-h .pt-co b{color:#fff}
+.pgw-root .pt-h .pt-co span{color:#AFC2D8}
+.pgw-root .pt-h :is(.pt-rl,.pt-back,.pt-so,.pwa-r,.pu-mb){
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#E7EEF6;border-radius:6px}
+.pgw-root .pt-h :is(.pt-rl,.pt-back,.pt-so,.pu-mb):hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+.pgw-root .pt-h .pu-mb em{background:rgba(255,255,255,.16);color:#fff}
+.pgw-root .pt-h .thm-sws{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
+.pgw-root .pt-h .thm-sws button.on{border-color:#fff}
+.pgw-root .pt-h .pt-lang{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);border-radius:6px}
+.pgw-root .pt-h .pt-lang button{color:#C8D3E0}
+.pgw-root .pt-h .pt-lang button.on{background:#fff;color:#0F2A4A}
+.pgw-root .pt-h .tbx{color:#C8D3E0}
+.pgw-root .pt-h .tbx button{color:#E7EEF6}
+.pgw-root .pt-h :focus-visible{outline:2px solid #fff;outline-offset:1px}
+
+/* title row + search */
+.pgw-root .pgw-m{max-width:1280px;padding:20px 28px 24px;gap:14px;min-height:0;overflow-y:auto}
+.pgw-root .pgw-t{align-items:center;gap:16px}
+.pgw-root .pgw-t h1{font-size:21px;color:var(--ink)}
+.pgw-root .pgw-t>div>span{font-size:12.5px;color:var(--ink2)}
+.l213-tools{margin-inline-start:auto}
+.l213-sbox{display:flex;align-items:center;background:var(--gsurf);border:1px solid var(--line);
+  border-radius:var(--l213-r);box-shadow:var(--l213-sh);padding:0 12px;height:38px;min-width:280px}
+.l213-sbox:focus-within{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent)}
+.l213-search{border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;width:100%}
+.l213-search::placeholder{color:var(--ink2)}
+.l213-none{padding:26px;text-align:center;color:var(--ink2);font-size:13.5px;background:var(--card);
+  border:1px dashed var(--line);border-radius:var(--l213-r)}
+
+/* one launcher grid: the two sections and their grids flatten into it.
+   Project toolbar, project tiles, company admin toolbar, then company tiles.
+   The grid sizes to its content and the portals screen scrolls (Claude review
+   on PR #11): no fixed tile height, so Enter buttons are never clipped. */
+.pgw-root .pgx-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;
+  flex:none;min-height:0}
+.pgw-root .pgw-s,.pgw-root .pgw-g2,.pgw-root .pgw-g3{display:contents}
+.pgw-root .l213-hp{order:1;grid-column:1/-1}
+.pgw-root .l213-tile{order:2}
+.pgw-root .l213-hc{order:3;grid-column:1/-1}
+.pgw-root .l213-tile.pgw-co{order:4}
+.pgw-root .pgw-sh2{background:var(--card);border:1px solid var(--line);border-radius:var(--l213-r);
+  box-shadow:var(--l213-sh);padding:9px 14px}
+.pgw-root .pgw-sh2 h2{font-size:13.5px;color:var(--ink)}
+.pgw-root .pgw-sh2>span:not(.sp){font-size:12px;color:var(--ink2)}
+.pgw-root .pgw-pj{background:var(--gbg);border:1px solid var(--line);border-radius:6px;height:36px;min-width:300px}
+.pgw-root .pgw-pj svg{color:var(--acc)}
+.pgw-root .pgw-pj select{color:var(--ink);height:34px}
+.pgw-root .pgw-pj select option{background:var(--gsurf);color:var(--ink)}
+.pgw-root .pgw-add{color:var(--ink2)}
+.pgw-root .pgw-ab{background:var(--gsurf);border:1px solid var(--line);color:var(--ink);border-radius:6px}
+.pgw-root .pgw-ab:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line));color:var(--acc);background:var(--gsurf)}
+
+/* neutral app tiles: icon, name, status, description, figure, database, Enter */
+.pgw-root .pgw-c{--c:var(--acc);--k:var(--acc)!important;--kt:var(--acc)!important;background:var(--card);border:1px solid var(--line);border-top:1px solid var(--line);
+  border-radius:var(--l213-r);box-shadow:var(--l213-sh);padding:18px 16px 14px;gap:9px;height:auto;min-height:0;overflow:visible;box-sizing:border-box;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.pgw-root .pgw-c::before{display:none}
+.pgw-root .pgw-c:hover{transform:none;border-color:color-mix(in srgb,var(--acc) 45%,var(--line));
+  box-shadow:0 2px 4px rgba(16,24,40,.08),0 10px 24px rgba(16,24,40,.09)}
+.pgw-root .pgw-ch{display:contents}
+.pgw-root .pgw-c .pgw-ic{order:1;width:52px;height:52px;flex-basis:52px;border-radius:12px;
+  background:var(--acc-l)!important;color:var(--acc)!important;box-shadow:none!important}
+.pgw-root .pgw-c .pgw-ic svg{width:26px;height:26px}
+.pgw-root .pgw-c.pgw-co .pgw-ic{width:52px;height:52px;flex-basis:52px;border-radius:12px}
+.pgw-root .pgw-c.pgw-co .pgw-ic svg{width:26px;height:26px}
+.pgw-root .pgw-ct{order:2;flex:none}
+.pgw-root .pgw-ct em{color:var(--ink2);letter-spacing:1.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pgw-root .pgw-ct b{font-size:16px;color:var(--ink)}
+.pgw-root .pgw-co .pgw-ct b{font-size:16px}
+.pgw-root .pgw-ct span{color:var(--ink2)}
+.pgw-root .pgw-c p{order:3;color:var(--ink2)}
+.pgw-root .pgw-c p.l212-desc{font-size:12.5px}
+.pgw-root .l212-kpi{order:4;flex-wrap:wrap;row-gap:2px}
+.pgw-root .l212-kpi small{flex-basis:100%}
+.pgw-root .pgw-c p{display:block;-webkit-line-clamp:none;overflow:visible}
+.pgw-root .pgw-c p.l212-desc{display:block;-webkit-line-clamp:none;overflow:visible}
+.pgw-root .pgw-db{order:5;background:var(--gbg);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+.pgw-root .pgw-db>svg{color:var(--ink2)}
+.pgw-root .pgw-dbf .mono{color:var(--ink)}
+.pgw-root .pgw-nt{order:6;color:var(--ink2);font-size:11.5px}
+.pgw-root .pgw-go{order:7;margin-top:auto;justify-content:center;width:100%;box-sizing:border-box;
+  background:var(--gsurf)!important;border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line))!important;color:var(--acc)!important;
+  border-radius:6px;padding:9px 14px;box-shadow:none!important}
+.pgw-root .pgw-go:hover:not(:disabled){background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important}
+html[data-thm=dark] .pgw-root .pgw-go:hover:not(:disabled){color:#0B1220!important}
+html[data-thm=dark] .pgw-root .pgw-c .pgw-go{background:color-mix(in srgb,var(--acc) 16%,transparent)!important}
+.pgw-root .pgw-go:disabled{opacity:.45}
+.pgw-root .pgw-ib{background:var(--gsurf);border:1px solid var(--line);color:var(--ink2);border-radius:6px}
+.pgw-root .pgw-ib:hover{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 50%,var(--line));background:var(--gsurf)}
+/* status chips: calm neutral, same words */
+.pgw-root .pgw-c .pgw-dev,.pgw-root .pgw-c .pgw-acc{background:var(--gbg);border:1px solid var(--line);color:var(--ink2);
+  border-radius:999px;padding:1px 8px;font-size:10.5px;letter-spacing:0}
+.pgw-root .l213-hide{display:none!important}
+.pgw-root .pt-f{color:var(--ink2)}
+.pgw-root .pgw-hi{color:var(--ink2)}
+.pgw-root .pgw-hi b{color:var(--ink)}
+
+/* ================= sign-in: calm corporate card ================= */
+.lgx-g{background:var(--gbg)}
+.lgx-gbg{display:none}
+.lgx-g .lgx-htop{background:var(--gside);color:#E7EEF6;padding:8px 28px;min-height:48px;box-sizing:border-box}
+.lgx-g .lgx-hpm{color:#fff;font-weight:700;font-size:14px}
+.lgx-g .lgx-hpm span{color:#fff}
+.lgx-g .lgx-htop .thm-sws{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22)}
+.lgx-g .lgx-htop .thm-sws button.on{border-color:#fff}
+.lgx-g .lgx-lang{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);border-radius:6px}
+.lgx-g .lgx-lang button{color:#C8D3E0}
+.lgx-g .lgx-lang button.on{background:#fff;color:#0F2A4A}
+.lgx-g .lgx-htop :focus-visible{outline:2px solid #fff;outline-offset:1px}
+/* one card: identity panel + form, same fields and order */
+.lgx-gw{max-width:920px;grid-template-columns:minmax(0,1fr) 420px;gap:0;padding:28px 24px;
+  background:var(--gsurf);border:1px solid var(--line);border-radius:12px;box-shadow:var(--l213-sh);
+  margin-top:28px;margin-bottom:28px;align-items:stretch;overflow:hidden}
+.lgx-gs{background:var(--gside);color:#E7EEF6;margin:-28px 0 -28px -24px;padding:36px 34px;justify-content:center}
+[dir=rtl] .lgx-gs{margin:-28px -24px -28px 0}
+.lgx-gs h2{color:#fff;font-size:26px}
+.lgx-gsa{color:#AFC2D8}
+.lgx-gpn b{color:#fff}
+.lgx-gpn span{color:#AFC2D8}
+.lgx-gs li{color:#C8D3E0}
+.lgx-gs li svg{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;border-radius:8px}
+.lgx-glogo{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;box-shadow:none}
+.lgx-gs .lgx-glogo.mono{color:#fff}
+.lgx-g .lgx-gc{background:transparent;border:0;border-radius:0;box-shadow:none;animation:none;display:flex;align-items:center}
+.lgx-g .lgx-gc .lgx-hbd{width:100%;box-sizing:border-box}
+.lgx-g .lgx-gc .lgx-hbd{padding:10px 6px 10px 34px}
+[dir=rtl] .lgx-g .lgx-gc .lgx-hbd{padding:10px 34px 10px 6px}
+.lgx-g .lgx-ht h1{color:var(--ink);font-size:21px}
+.lgx-g .lgx-gc .lgx-ht span,.lgx-g .lgx-gc .lgx-f>span{color:var(--ink2)}
+.lgx-g .lgx-gc .lgx-in{background:var(--gsurf);border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.lgx-g .lgx-gc .lgx-in:focus-within{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent)}
+.lgx-g .lgx-gc .lgx-in :is(select,input){color:var(--ink)}
+.lgx-g .lgx-gc .lgx-in>svg,.lgx-g .lgx-gc .lgx-eye{color:var(--ink2)}
+.lgx-g .lgx-go{background:var(--acc);border-radius:6px;box-shadow:none;color:#fff}
+html[data-thm=dark] .lgx-g .lgx-go{color:#0B1220}
+.lgx-g .lgx-gc .lgx-lk a,.lgx-g .lgx-gc .lgx-cf a{color:var(--acc)}
+.lgx-g .lgx-hft{color:var(--ink2);padding:0 28px 14px}
+.lgx-g .lgx-hft .lgx-hcn{color:var(--ink2)}
+
+/* ================= phone: launcher 2 columns, sign-in full width ================= */
+@media (max-width:1100px){
+  .pgw-root .pgx-b{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .lgx-gw{grid-template-columns:minmax(0,1fr);max-width:520px;padding:22px}
+  .lgx-gs{margin:-22px -22px 18px;padding:24px 22px;align-items:center;text-align:center}
+  [dir=rtl] .lgx-gs{margin:-22px -22px 18px}
+  .lgx-g .lgx-gc .lgx-hbd,[dir=rtl] .lgx-g .lgx-gc .lgx-hbd{padding:4px 2px}
+}
+@media (max-width:640px){
+  .pgw-root .pgx-b{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pgw-root .pgw-m{padding:14px 12px 18px}
+  .pgw-root .pgw-t h1{font-size:18px}
+  .l213-tools{margin-inline-start:0;width:100%}
+  .l213-sbox{min-width:0;width:100%;box-sizing:border-box}
+  .pgw-root .pgw-c{padding:14px 12px 12px}
+  .pgw-root .pgw-c .pgw-ic,.pgw-root .pgw-c.pgw-co .pgw-ic{width:44px;height:44px;flex-basis:44px}
+  .pgw-root .pgw-ct b,.pgw-root .pgw-co .pgw-ct b{font-size:14.5px}
+  .pgw-root .pgw-pj{min-width:0;width:100%}
+  .lgx-g .lgx-htop{padding:8px 14px}
+  .lgx-gw{margin:14px 12px;padding:18px;max-width:none}
+  .lgx-gs{margin:-18px -18px 16px;padding:20px 18px}
+  [dir=rtl] .lgx-gs{margin:-18px -18px 16px}
+  .lgx-gs h2{font-size:21px}
+}
+
+/* 213 (Claude review PR #11): the launcher scrolls, so cancel PFR.fit() screen-fit zoom */
+.pgw-root.l213 .pgx{zoom:1!important}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -4649,6 +4835,20 @@ html.ph #thmBn{background:var(--gsurf);-webkit-backdrop-filter:none;backdrop-fil
 html.ph #thmBn button.on::before{border-radius:var(--l212-r);background:var(--acc-l)}
 html.ph.cmd #view{padding:12px}
 html.ph .tbar{padding:6px 8px}
+html.ph .pgw-root .pgx-b{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+html.ph .pgw-root .pgw-m{padding:14px 12px 18px}
+html.ph .pgw-root .pgw-t h1{font-size:18px}
+html.ph .l213-tools{margin-inline-start:0;width:100%}
+html.ph .l213-sbox{min-width:0;width:100%;box-sizing:border-box}
+html.ph .pgw-root .pgw-c{padding:14px 12px 12px}
+html.ph .pgw-root .pgw-c .pgw-ic,html.ph .pgw-root .pgw-c.pgw-co .pgw-ic{width:44px;height:44px;flex-basis:44px}
+html.ph .pgw-root .pgw-ct b,html.ph .pgw-root .pgw-co .pgw-ct b{font-size:14.5px}
+html.ph .pgw-root .pgw-pj{min-width:0;width:100%}
+html.ph .lgx-g .lgx-htop{padding:8px 14px}
+html.ph .lgx-gw{margin:14px 12px;padding:18px;max-width:none}
+html.ph .lgx-gs{margin:-18px -18px 16px;padding:20px 18px}
+html.ph [dir=rtl] .lgx-gs{margin:-18px -18px 16px}
+html.ph .lgx-gs h2{font-size:21px}
 </style>
 </head>
 <body>
@@ -25666,6 +25866,88 @@ if (typeof ENT !== 'undefined' && ENT.portal) { const p1 = ENT.portal; ENT.porta
       const dbRow = tile.querySelector('.pgw-db');
       if (dbRow) dbRow.before(figures[gate]); else tile.appendChild(figures[gate]);
     }
+    if (typeof PFR !== 'undefined' && PFR.fit) PFR.fit(ctx.lg);
+  };
+
+  const front0 = ptFront;
+  ptFront = async ctx => {
+    const out = await front0(ctx);
+    try { paint(ctx); } catch (e) { /* look only: never block the portals screen */ }
+    return out;
+  };
+})();
+
+/* ===== Decision 213 (19-Dec-2026, Issue #10) – app-launcher entry + portals, look only =====
+   Odoo-spirit app launcher for the sign-in screen and the portals screen, approved by
+   Claude on Issue #10. This file only ADDS classes and display-only elements: the portal
+   search box and its "no results" line. It never moves, clones, removes or re-creates an
+   existing control – every re-arrangement is CSS (grid / order / display:contents in
+   look213.css), so the delegated handlers on the current containers keep working.
+   KPI figures stay exactly the 212b ones (look212.js, loaded before this file); nothing
+   here reads, writes, times or requests anything. Removing the two 213 lines from
+   build.py returns the published 212 look exactly. */
+(() => {
+  if (typeof ptFront !== 'function') return;
+
+  const paint = ctx => {
+    const root = ctx && ctx.lg && ctx.lg.querySelector('.pgw-root');
+    if (!root || root.querySelector('.l213-search')) return;
+    root.classList.add('l213');
+
+    // Classes only, so CSS can order the two section toolbars around one launcher grid.
+    const hp = root.querySelector('.pgx-p .pgw-sh2');
+    const hc = root.querySelector('.pgx-c .pgw-sh2');
+    if (hp) hp.classList.add('l213-hp');
+    if (hc) hc.classList.add('l213-hc');
+    const tiles = [...root.querySelectorAll('.pgw-c')];
+    tiles.forEach(t => t.classList.add('l213-tile'));
+
+    const title = root.querySelector('.pgw-t');
+    if (!title || !tiles.length) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'l213-tools';
+    const box = document.createElement('label');
+    box.className = 'l213-sbox';
+    const input = document.createElement('input');
+    input.type = 'search';
+    input.className = 'l213-search';
+    input.placeholder = LBL('Search portals…', 'ابحث عن بوابة…');
+    input.setAttribute('aria-label', LBL('Search portals', 'البحث عن بوابة'));
+    input.autocomplete = 'off';
+    box.appendChild(input);
+    wrap.appendChild(box);
+    title.appendChild(wrap);
+
+    const none = document.createElement('div');
+    none.className = 'l213-none';
+    none.hidden = true;
+    none.textContent = LBL('No portal matches your search.', 'لا توجد بوابة مطابقة لبحثك.');
+    const body = root.querySelector('.pgx-b');
+    if (body) body.after(none);
+
+    const norm = s => (s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const apply = () => {
+      const q = norm(input.value);
+      let shown = 0;
+      tiles.forEach(t => {
+        const hit = !q || norm(t.textContent).includes(q);
+        t.classList.toggle('l213-hide', !hit);
+        if (hit) shown++;
+      });
+      none.hidden = shown > 0;
+      if (typeof PFR !== 'undefined' && PFR.fit) PFR.fit(ctx.lg);
+    };
+    input.addEventListener('input', apply);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && input.value) { input.value = ''; apply(); return; }
+      if (e.key !== 'Enter') return;
+      // Enter opens the first visible portal through its own existing Enter button.
+      const first = tiles.find(t => !t.classList.contains('l213-hide'));
+      const go = first && first.querySelector('.pgw-go:not([disabled])');
+      if (go) { e.preventDefault(); go.click(); }
+    });
+
     if (typeof PFR !== 'undefined' && PFR.fit) PFR.fit(ctx.lg);
   };
 

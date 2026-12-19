@@ -4876,6 +4876,67 @@ html[data-thm=dark] .lgx-g .lgx-go{color:#0B1220}
   #ctb .cm-lg{width:46px;height:30px;flex-basis:46px;padding:2px 4px}
 }
 
+/* ===== Decision 217 (19-Dec-2026) – Update button on every portal page +
+   clear save/sync indicators and faint-text fixes; look only =====
+   1) .l217-upd: the same labelled Update button as the portals screen, in the
+      fixed inner top bar of Data Collection and Reports & 4D (injected by
+      look213.js, same data-reload / PWA.reload). Icon only on phones.
+   2) Save/sync chip: the pending state ("Saving… · OneDrive") used the old
+      .rp-h .chip pale-cyan-on-translucent rule written for a dark report
+      header; on the light page bar it was almost invisible (Yasser's
+      screenshot). Every state now has an explicit readable colour pair.
+   3) Faint secondary text: --ink3 (#7B8698, ~3.4:1 on the page background)
+      is darkened one step in light themes and lightened in dark, which
+      clears the muted labels/subtitles/badges on all pages at once. Report
+      pages keep their issued colours except this same muted step.
+   4) Portals-screen font-size / phone-view controls were dark text on the
+      dark portals bar (the 215 fix covered #ctb only). */
+#ctb .l217-upd{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;flex:0 0 auto;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.30);color:#E7EEF6;border-radius:6px;
+  font:600 12.5px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+#ctb .l217-upd:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
+#ctb .l217-upd svg{width:15px;height:15px}
+#ctb .l217-upd:disabled{opacity:.55;cursor:default}
+@media (max-width:640px){
+  #ctb .l217-upd{padding:0 8px}
+  #ctb .l217-upd span{display:none}
+}
+/* save / sync / presence indicators: explicit readable states everywhere */
+#syncChip,#presChip{font-weight:600;border:1px solid var(--line);background:var(--gsurf);color:var(--ink2)}
+#syncChip.sync-ok{background:#E3F5EE;color:#0B6B4A;border-color:#B5DEC7}
+#syncChip.sync-no{background:#FFF3DC;color:#8A5A00;border-color:#E8C77A}
+#syncChip.sync-err{background:#FDE8E8;color:#A61C1C;border-color:#F3B8B8}
+#syncChip:not(.sync-ok):not(.sync-no):not(.sync-err){background:#E6F0FB;color:#1D4E79;border-color:#B9D2EE}
+html[data-thm=dark] #syncChip,html[data-thm=dark] #presChip{background:#1B2735;color:#C8D3E0;border-color:rgba(255,255,255,.18)}
+html[data-thm=dark] #syncChip.sync-ok{background:#12352A;color:#7FE3BC;border-color:#1F5C46}
+html[data-thm=dark] #syncChip.sync-no{background:#3A2E12;color:#FFD98A;border-color:#6B5518}
+html[data-thm=dark] #syncChip.sync-err{background:#3D1A1A;color:#FFB3B3;border-color:#6E2B2B}
+html[data-thm=dark] #syncChip:not(.sync-ok):not(.sync-no):not(.sync-err){background:#16283D;color:#A9CCF5;border-color:#2A4A73}
+.pu-sy{background:var(--gsurf);color:var(--ink2)}
+.pu-sy.busy{color:#1D4E79;border-color:#B9D2EE;background:#E6F0FB}
+html[data-thm=dark] .pu-sy.busy{color:#A9CCF5;background:#16283D;border-color:#2A4A73}
+.pgw-root .pdb-s{color:var(--ink2)}
+.pgw-root .pdb-s em{color:var(--ink2)}
+/* faint secondary text, one step clearer in both themes */
+html:root{--ink3:#55637A!important}
+html:root[data-thm=dark]{--ink3:#A8B6C8!important}
+.rp-page,#rpPrint{--ink3:#55637A}
+.sigcp{color:var(--ink2)}
+/* portals bar: font-size and phone-view controls readable on the dark bar */
+.pgw-root .pt-h .fz-c{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.30)}
+.pgw-root .pt-h .fz-c button,.pgw-root .pt-h .fz-c b{color:#E7EEF6}
+.pgw-root .pt-h .fz-c b{border-inline-color:rgba(255,255,255,.30)}
+.pgw-root .pt-h .dv-b{background:rgba(255,255,255,.09)!important;border-color:rgba(255,255,255,.30)!important;color:#E7EEF6!important}
+.pgw-root .pt-h .dv-b svg{color:#E7EEF6}
+/* 217 audit follow-ups: report-page muted text is hard-coded #7B8C99 in places
+   (card subtitles, empty states), the signature line on dark footers, and
+   report table headers (dark teal head, grey text) */
+.rp-page .xk em,.rp-page .xc>em,.rp-page .xc-t .xsub,.rp-page .la-th .xsub,
+.rp-page .empty,.rp-page .muted{color:#4E5D73}
+.sigbar.dk .sigcp{color:#B9CBDE}
+.rpo .ust table.t th{color:#fff}
+.rp-page .cc small,.rp-page .cmp-h span,.rp-page .fd-r em,.rp-page .d3s-h u,.rp-page .d3s-r u{color:#4E5D73}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -4966,6 +5027,8 @@ html.ph .pgw-root .pgw-c .pgw-ic,html.ph .pgw-root .pgw-c.pgw-co .pgw-ic{width:3
 html.ph .pgw-root .pgw-ct b,html.ph .pgw-root .pgw-co .pgw-ct b{font-size:14.5px}
 html.ph #ctb{gap:4px;padding:0 8px}
 html.ph #ctb .cm-lg{width:46px;height:30px;flex-basis:46px;padding:2px 4px}
+html.ph #ctb .l217-upd{padding:0 8px}
+html.ph #ctb .l217-upd span{display:none}
 </style>
 </head>
 <body>
@@ -26074,6 +26137,35 @@ if (typeof ENT !== 'undefined' && ENT.portal) { const p1 = ENT.portal; ENT.porta
     try { paint(ctx); } catch (e) { /* look only: never block the portals screen */ }
     return out;
   };
+})();
+
+/* ===== Decision 217 (19-Dec-2026) – visible Update button on every portal page =====
+   The labelled "Update" button (PWA.rbtn: save + sync the open project, load the
+   newest platform version, reopen) existed on the sign-in / portals / company
+   portal screens (ptLang), but inside Data Collection and Reports & 4D it was
+   only an unlabelled icon in the hidden sidebar foot / report header and an
+   item in the account menu – users could not find it on the page. 217 adds the
+   same button, with the same data-reload hook (so PWA.reload runs unchanged:
+   same save, same sync, same merge), into the fixed inner top bar (#ctb) of
+   both portals, before the account button. The bar is rebuilt on every page
+   render, so the button is present on every page; the guard below keeps it to
+   exactly one. Phone: icon only, still visible. */
+(() => {
+  const add = () => {
+    const bar = document.getElementById('ctb');
+    if (!bar || bar.querySelector('.l217-upd') || typeof PWA === 'undefined') return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'l217-upd';
+    b.setAttribute('data-reload', '');
+    b.title = PWA.tip();
+    b.setAttribute('aria-label', PWA.tip());
+    b.innerHTML = ic('reload') + '<span>' + PWA.L('Update', 'تحديث') + '</span>';
+    const me = bar.querySelector('.cm-me');
+    if (me) bar.insertBefore(b, me); else bar.appendChild(b);
+  };
+  if (typeof renderShell === 'function') { const r0 = renderShell; renderShell = function () { const r = r0.apply(this, arguments); try { add(); } catch (e) { } return r; }; }
+  if (typeof RP !== 'undefined' && RP.render) { const r1 = RP.render; RP.render = function () { const r = r1.apply(this, arguments); try { add(); } catch (e) { } return r; }; }
 })();
 
 </script>

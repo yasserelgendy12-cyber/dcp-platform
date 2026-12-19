@@ -4404,6 +4404,181 @@ html.ph #ctb .cm-pj,html.ph #ctb .rp-pt.cm-rpj{max-width:170px;padding:3px 8px 3
 html.ph #ctb .cm-pjt{width:34px;height:26px}
 html.ph #ctb .cm-pj .cm-pjx b,html.ph #ctb .rp-pt.cm-rpj b{font-size:11.5px}
 
+/* ===== Decision 212a (19-Dec-2026) – construction-platform frame (direction 4), look only =====
+   A removable layer loaded after rps.css: dark fixed side bar, light thin top bar, one accent
+   (the existing --acc token), one card radius/border/shadow, compact filters, denser tables.
+   No data entry, column, permission, sync or flow change. Removing this file from build.py
+   returns the previous look exactly. Colours come from the theme tokens, so light/dark,
+   computer/phone, text size, RTL/LTR and print keep working. */
+:root{--l212-r:6px;--l212-sh:0 1px 2px rgba(16,24,40,.06)}
+html[data-thm=dark]{--l212-sh:0 1px 2px rgba(0,0,0,.35)}
+
+/* solid work surface – no brand glow, no glass */
+html.thm-gl body,body{background:var(--gbg)}
+html.thm-gl :is(#ctb,#top,.card,.kpi,.tw,.hsec,.pdc,.pgf,.dbk,.dbc,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc,.rp-h,.pgdet){
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ---------- top bar: light and thin (≈48px), same controls ---------- */
+html.cmd #app{grid-template-rows:48px minmax(0,1fr)}
+#ctb{padding:0 14px;gap:10px;background:var(--gsurf);border-bottom:1px solid var(--gline);box-shadow:none}
+html.cmd.thm-gl #ctb{background:var(--gsurf)}
+.cm-lg{width:32px;height:32px;border-radius:var(--l212-r);background:var(--acc)}
+.cm-nm b{font-size:13px}.cm-nm small{font-size:10.5px}
+#ctb .cm-pj,#ctb .rp-pt.cm-rpj{border-radius:var(--l212-r);padding:2px 10px 2px 3px}
+#ctb .cm-pjt{width:40px;height:28px;border-radius:4px}
+.cm-seg{border-radius:var(--l212-r);padding:2px}
+#ctb .cm-seg button{padding:5px 10px;border-radius:4px}
+#ctb .cm-seg button.on{box-shadow:none;border:1px solid var(--gline)}
+#ctb .cm-q{height:34px;border-radius:var(--l212-r);background:var(--gbg)}
+#ctb .cm-ib{width:34px;height:34px;border-radius:var(--l212-r)}
+#ctb .cm-me{border-radius:var(--l212-r);padding:2px 6px 2px 4px}
+.cm-av{width:30px;height:30px}
+.fz-c,.dv-b{height:30px;border-radius:var(--l212-r)}
+html.cmd #top{height:48px;flex-basis:48px;padding:0 18px;background:transparent}
+html.cmd #top .ttl{font-size:16.5px;font-weight:700}
+html.cmd.cmd-rp[data-thm] .rpo .rp-h{height:48px;min-height:48px;padding:0 18px}
+html.cmd #view{padding:14px 18px 32px}
+.page-h{margin-bottom:12px}.page-h h1{font-size:18px;color:var(--ink)}
+.page-h .desc{font-size:12px}
+
+/* ---------- side bar: dark, fixed, all navigation (same items/order/groups) ---------- */
+#side,html.cmd #side,html.cmd.thm-gl #side{
+  margin:0;height:auto;align-self:stretch;border-radius:0;border:0;box-shadow:none;
+  background:var(--gside);color:#C8D3E0;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.cmd #side{width:88px;flex-basis:88px}
+html.cmd.cmd-wide #side{width:240px;flex-basis:240px}
+#side .brand{border-bottom:1px solid rgba(255,255,255,.1)}
+#side .brand .t2{color:#93A9C4}
+#side .grp,html.cmd.cmd-wide #side .grp{color:#93A9C4;font-size:10.5px}
+html.cmd.cmd-wide #side .grp em{background:rgba(255,255,255,.1);color:#C8D3E0}
+#side .nv{color:#C8D3E0;border-inline-start:3px solid transparent;border-radius:4px}
+html.cmd:not(.cmd-wide) #side .nv{padding:7px 2px;margin:1px 0;border-radius:4px}
+html.cmd.cmd-wide #side .nv{padding:7px 10px;color:#C8D3E0}
+html.cmd:not(.cmd-wide) #side .nv,html.cmd.cmd-wide #side .nv{color:#C8D3E0}
+html.cmd.cmd-wide #side .nvp{color:#93A9C4}
+#side .nv:hover,html.cmd #side .nv:hover{background:rgba(255,255,255,.07);color:#fff}
+#side .nv svg,html.cmd #side .nv:not(.on) svg{color:#AFC2D8!important;opacity:1}
+#side .nv.on,html.cmd #side .nv.on,html.cmd.thm-gl #side .nv.on,html.cmd:not([data-thm=red]) #side .nv.on{
+  background:color-mix(in srgb,var(--acc) 34%,transparent)!important;color:#fff!important;
+  border-inline-start-color:color-mix(in srgb,var(--acc) 45%,#fff);font-weight:600;box-shadow:none!important}
+#side .nv.on svg,html.cmd #side .nv.on svg{color:#fff!important}
+#side .nv .cnt,html.cmd:not(.cmd-wide) #side .nv .cnt{background:var(--acc);color:#fff}
+html[data-thm=dark] #side .nv .cnt{color:#0B1220}
+html.cmd #side .cm-rt{color:#AFC2D8;border-radius:4px}
+html.cmd #side .cm-rt:hover{background:rgba(255,255,255,.07);color:#fff}
+html.cmd:not(.cmd-wide) #side .gw+.gw,html.cmd:not(.cmd-wide) #side .gpinw+.gw{border-top-color:rgba(255,255,255,.1)}
+#side .foot{border-top:1px solid rgba(255,255,255,.1)}
+#side.rpside .rps-ft{border-top-color:rgba(255,255,255,.1);color:#93A9C4}
+#side.rpside .rpn{color:#93A9C4}
+#side.rpside .rp-hid{border-color:rgba(255,255,255,.22);color:#C8D3E0;border-radius:4px}
+#side.rpside .rps-ar{border-color:rgba(255,255,255,.22);color:#C8D3E0;border-radius:4px}
+#side nav{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+
+/* ---------- cards: one radius, one border, one shadow level ---------- */
+.card,.kpi,.tw,.fsec,.hsec,.pdc,.pgf,.dbc,.dbk,.d198 .bento>.dbk,.d198 .bento>.dbc,.pgdet{
+  border-radius:var(--l212-r);border:1px solid var(--line);box-shadow:var(--l212-sh)}
+html.thm-gl :is(.card,.kpi,.tw,.hsec,.pdc,.pgf,.tbar,.dbk,.dbc){background-color:var(--card)!important;border-color:var(--line)!important;box-shadow:var(--l212-sh)}
+.card .ch{padding:10px 14px}.card .cb{padding:12px 14px}
+.card .ch h3,.dbc>header h3,.hsec h4{color:var(--ink)}
+.kpi{padding:11px 14px}.kpi .v{font-size:20px;color:var(--ink)}
+.dbk{border-top:1px solid var(--line)}.dbk .v{color:var(--ink)}
+.dbk.ok{box-shadow:inset 0 2px 0 var(--ok)}.dbk.warn{box-shadow:inset 0 2px 0 #E0A21B}.dbk.bad{box-shadow:inset 0 2px 0 var(--bad)}
+.d198 .dbh h2{font-size:20px}
+.d198 .bento>.dbk::before{border-radius:0}
+.pgdet{box-shadow:0 4px 18px rgba(16,24,40,.12)}
+.chip{border-radius:4px}
+.devb{border-radius:var(--l212-r)}
+
+/* ---------- buttons and inputs: one accent, small radius ---------- */
+.btn{border-radius:var(--l212-r);padding:6px 12px;box-shadow:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc);filter:brightness(.94)}
+html[data-thm=dark] .btn.pri{color:#0B1220}
+html.thm-gl .btn.pri{box-shadow:none}
+.in,select.in,textarea.in{border-radius:5px}
+.in:focus{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#side .nv:focus-visible{outline-color:#fff}
+
+/* ---------- filters: one compact row, same controls ---------- */
+.tbar{background:var(--card);border:1px solid var(--line);border-radius:var(--l212-r);
+  padding:7px 9px;gap:6px;margin-bottom:10px;box-shadow:var(--l212-sh)}
+.tbar .in,.tbar .msel{height:30px}
+.pgf{padding:7px 9px;box-shadow:var(--l212-sh)}
+.msel{border-radius:5px}
+.msel.on{border-color:var(--acc);background:var(--acc-l);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 22%,transparent)}
+.msel.on b{color:var(--acc)}
+
+/* ---------- tables: sticky light header, zebra, denser rows, same columns ---------- */
+.tw{box-shadow:var(--l212-sh)}
+table.t{font-size:12.5px}
+table.t th{background:var(--bg);color:var(--ink2);padding:7px 10px;font-size:11.5px;font-weight:700;
+  border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line2)}
+table.t th.stk{background:var(--bg)}
+table.t td{padding:5px 10px;border-bottom:1px solid var(--line2)}
+table.t tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ink) 4%,var(--card))}
+table.t tbody tr:hover td{background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+table.t tr.sel td{background:var(--acc-l)}
+table.t td.stk{background:var(--card)}
+table.t tbody tr:nth-child(even) td.stk{background:color-mix(in srgb,var(--ink) 4%,var(--card))}
+table.t tfoot td{background:var(--bg)}
+table.egrid td{padding:3px 5px}
+
+/* ---------- sign-in and portals screens: solid surface, calm tiles (KPI tiles are 212b) ---------- */
+#login.ptm:has(.pt),#login.lgx-mh:has(.lgx-g),.pt,.lgx-h.lgx-g{background:var(--gbg)}
+.lgx-gbg{display:none}
+.pt .pt-h{background:var(--gsurf);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.pgw-root .pgw-s{border-radius:var(--l212-r);background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--l212-sh)}
+html[data-thm=red] .pgw-root .pgw-s{background:var(--card)}
+.pgw-root .pgw-c{border-radius:var(--l212-r);background:var(--card);box-shadow:var(--l212-sh);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.pgw-root .pgw-c::before{height:2px}
+.pgw-root .pgw-c:hover{transform:none;box-shadow:var(--l212-sh);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.pgw-root .pgw-ic{border-radius:var(--l212-r);box-shadow:none}
+.pgw-root .pgw-go{border-radius:var(--l212-r);box-shadow:none}
+.pgw-root .pgw-db{border-radius:var(--l212-r)}
+.lgx-g .lgx-gc{border-radius:8px;background:var(--gsurf);box-shadow:0 4px 20px rgba(16,24,40,.12);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.lgx-glogo{border-radius:8px;box-shadow:none;border:1px solid var(--line)}
+.lgx-g .lgx-go{border-radius:var(--l212-r);box-shadow:none}
+.lgx-gs li svg{border-radius:var(--l212-r)}
+.pt-cpm .cpw .cph,.pt-cpm .cpw .cpc{border-radius:var(--l212-r);background:var(--card);box-shadow:var(--l212-sh);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ---------- decision 212b: KPI tiles on the portals screen (direction 2) ---------- */
+.pgw-root .pgw-c p.l212-desc{margin:0;font-size:12.5px;line-height:1.55;color:var(--ink2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.l212-kpi{display:flex;align-items:baseline;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.l212-kpi span{font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.l212-kpi b{margin-inline-start:auto;font-size:20px;line-height:1.15;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.l212-kpi small{font-size:11.5px;color:var(--ink2);white-space:nowrap}
+@media (max-height:820px){.pgw-root .pgw-c p.l212-desc{display:-webkit-box}}
+@media (max-width:640px){.l212-kpi{flex-wrap:wrap}.l212-kpi small{flex-basis:100%}}
+
+/* ---------- phone: existing drawer / bottom bar, solid surfaces ---------- */
+@media (max-width:640px){
+  html.cmd #app{grid-template-rows:48px minmax(0,1fr)}
+  #ctb{padding:0 10px}
+  #side{border-radius:0}
+  #thmBn{background:var(--gsurf);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #thmBn button.on::before{border-radius:var(--l212-r);background:var(--acc-l)}
+  html.cmd #view{padding:12px}
+  .tbar{padding:6px 8px}
+}
+html.ph #side.rpside{background:var(--gside)!important}
+html.ph #thmBn{background:var(--gsurf)}
+
+/* ---------- print stays as today (light values, no frame) ---------- */
+@media print{
+  #ctb,#side,#thmBn{display:none!important}
+  body{background:#fff}
+  .card,.kpi,.tw,.fsec,.hsec,.pdc,.pgf,.dbc,.dbk{box-shadow:none}
+  table.t th{background:#0F2A4A!important;color:#fff!important}
+  table.t tbody tr:nth-child(even) td{background:#fff}
+  table.t td{padding:6px 10px}
+}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -4465,6 +4640,15 @@ html.ph .lgx-gw{padding:8px 14px 18px}
 html.ph .lgx-g .lgx-gc .lgx-hbd{padding:22px 18px 16px}
 html.ph .lgx-gpn{display:none}
 html.ph .pt .pt-h{flex-wrap:wrap;padding-inline:12px;row-gap:8px}
+html.ph .l212-kpi{flex-wrap:wrap}
+html.ph .l212-kpi small{flex-basis:100%}
+html.ph.cmd #app{grid-template-rows:48px minmax(0,1fr)}
+html.ph #ctb{padding:0 10px}
+html.ph #side{border-radius:0}
+html.ph #thmBn{background:var(--gsurf);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ph #thmBn button.on::before{border-radius:var(--l212-r);background:var(--acc-l)}
+html.ph.cmd #view{padding:12px}
+html.ph .tbar{padding:6px 8px}
 </style>
 </head>
 <body>
@@ -25389,6 +25573,109 @@ const TBX = {   // the two controls in the top bar of every screen
 { const s0 = showLogin; showLogin = function () { const r = s0.apply(this, arguments); const put = () => { const hd = document.querySelector('#login .pt .pt-h'); if (hd) TBX.put(hd, hd.querySelector('.pt-lang') || hd.querySelector('.sp') && hd.querySelector('.sp').nextSibling); };
     if (r && r.then) r.then(put); else put(); return r; }; }
 if (typeof ENT !== 'undefined' && ENT.portal) { const p1 = ENT.portal; ENT.portal = function (lg) { const r = p1.apply(this, arguments); const hd = lg && lg.querySelector('.pt-h'); if (hd) TBX.put(hd, hd.querySelector('.pt-lang')); return r; }; }
+
+/* ===== Decision 212b (19-Dec-2026) – KPI tiles on the portals screen, look only =====
+   Direction 2 tiles inside the direction 4 frame: every portal keeps its name and a short
+   description visible; the two project portals add ONE live figure read from the project
+   database already loaded for this screen (ctx.seldb) – Data Collection: actual / planned %,
+   Reports & 4D: last cut-off date. Read-only: no new DB fields, reads, writes or network.
+   No data, or no access to that portal, hides the figure. Company concept portals get the
+   description only, never a figure. Removing this file from build.py returns the 212a look. */
+(() => {
+  if (typeof ptFront !== 'function') return;
+
+  const DESC = {
+    pr: ['Suppliers, purchase orders and delivery follow-up.', 'الموردون وأوامر الشراء ومتابعة التوريد.'],
+    st: ['Stock, goods receipt, issues and balances.', 'المخزون واستلام المواد والصرف والأرصدة.'],
+    fn: ['Invoices, payments, project cost and cash flow.', 'المستخلصات والسداد وتكلفة المشاريع والتدفق النقدي.'],
+    es: ['Price library, rate analysis and BOQ pricing.', 'مكتبة الأسعار وتحليل البنود وتسعير جداول الكميات.'],
+    td: ['Tenders, documents, proposals and results.', 'المناقصات والمستندات والعروض والنتائج.'],
+    hr: ['Employees, documents, attendance and assignment.', 'الموظفون والوثائق والحضور والتوزيع على المشاريع.']
+  };
+
+  const newestCutoff = db => live((db && db.cutoffs) || []).filter(c => c && c.date)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] || null;
+  const openCutoff = db => live((db && db.cutoffs) || []).filter(c => c && c.date && c.status === 'open')
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)))[0] || null;
+
+  /* Actual / planned % from the platform's own progress summary, computed on the database
+     already in memory for this screen, exactly as loaded. S.db is swapped only for the
+     synchronous call and restored with its caches, so nothing is read, written or synced.
+     The progress cache is cleared after the swap: it is keyed by cut-off id only, so a
+     matching id from another project must never supply this tile's figures. */
+  const summary = (db, cut) => {
+    const src = db && (db.schedule || db.baseline);
+    if (!db || !cut || !src || !(src.activities || []).length) return null;
+    const oldDb = S.db, oldCache = PROG._pc;
+    try {
+      S.db = db;
+      PROG._pc = null;
+      if (typeof WT !== 'undefined' && WT._reset) WT._reset();
+      const sm = PROG.summary(cut._id);
+      return sm && sm.n && isFinite(sm.ctr) && isFinite(sm.planned) ? sm : null;
+    } catch (e) {
+      return null;
+    } finally {
+      S.db = oldDb;
+      PROG._pc = oldCache;
+      if (typeof WT !== 'undefined' && WT._reset) WT._reset();
+    }
+  };
+
+  const pct = x => `${(Math.max(0, Math.min(1, x)) * 100).toFixed(1)}%`;
+  const kpi = (gate, label, value, sub) => {
+    const el = document.createElement('div');
+    el.className = 'l212-kpi';
+    el.dataset.kpi = gate;
+    el.innerHTML = `<span>${h(label)}</span><b dir="ltr">${h(value)}</b>${sub ? `<small>${h(sub)}</small>` : ''}`;
+    return el;
+  };
+
+  const paint = ctx => {
+    const root = ctx && ctx.lg && ctx.lg.querySelector('.pgw-root');
+    if (!root) return;
+    root.querySelectorAll('.l212-kpi, .l212-desc').forEach(el => el.remove());
+
+    // Company concept portals: short description visible, no figure (decision 212b).
+    root.querySelectorAll('.pgw-co[data-k]').forEach(tile => {
+      const d = DESC[tile.dataset.k];
+      if (!d || tile.querySelector('p')) return;
+      const p = document.createElement('p');
+      p.className = 'l212-desc';
+      p.textContent = LBL(d[0], d[1]);
+      const head = tile.querySelector('.pgw-ch');
+      if (head) head.after(p); else tile.appendChild(p);
+    });
+
+    const db = ctx.seldb;
+    if (!db) return;
+    const last = newestCutoff(db);
+    const figures = {};
+    const dcCut = openCutoff(db) || last;
+    const sm = dcCut ? summary(db, dcCut) : null;
+    if (sm) figures.dc = kpi('dc', LBL('Actual / planned', 'الفعلي / المخطط'),
+      `${pct(sm.ctr)} / ${pct(sm.planned)}`, `${LBL('Cut-off', 'تاريخ القطع')} ${D.fmt(dcCut.date)}`);
+    if (last) figures.rp = kpi('rp', LBL('Last cut-off', 'آخر تاريخ قطع'), D.fmt(last.date),
+      last.reportNo ? `${LBL('Report', 'تقرير')} ${last.reportNo}` : '');
+
+    // Same permissions as today: a figure shows only on a portal the account may enter.
+    for (const gate of ['dc', 'rp']) {
+      const tile = root.querySelector(`.pgw-${gate}`);
+      const enter = tile && tile.querySelector(`[data-gate="${gate}"]`);
+      if (!tile || !enter || enter.disabled || !figures[gate]) continue;
+      const dbRow = tile.querySelector('.pgw-db');
+      if (dbRow) dbRow.before(figures[gate]); else tile.appendChild(figures[gate]);
+    }
+    if (typeof PFR !== 'undefined' && PFR.fit) PFR.fit(ctx.lg);
+  };
+
+  const front0 = ptFront;
+  ptFront = async ctx => {
+    const out = await front0(ctx);
+    try { paint(ctx); } catch (e) { /* look only: never block the portals screen */ }
+    return out;
+  };
+})();
 
 </script>
 </body>

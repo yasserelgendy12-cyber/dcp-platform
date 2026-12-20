@@ -4939,6 +4939,95 @@ html:root[data-thm=dark]{--ink3:#A8B6C8!important}
 .rpo .ust table.t th{color:#fff}
 .rp-page .cc small,.rp-page .cmp-h span,.rp-page .fd-r em,.rp-page .d3s-h u,.rp-page .d3s-r u{color:#4E5D73}
 
+/* decision 221a (Issue #23): subcontractor-invoices workspace structure – top menu, control panel,
+   colours are theme variables only (Claude PR #24 review: dark mode), never fixed light fills;
+   breadcrumb, KPI strip (.kst, replaces the KPI cards), bookmarks, contract/interim forms.
+   Display and navigation only; no calculation, approval or data change. */
+.sw-wrap{position:relative;padding-inline-end:26px;display:flex;flex-direction:column;min-height:0;flex:1}
+.sw-menu{display:flex;align-items:center;gap:2px;padding:0 10px;background:var(--navy,#0F2A4A);border-radius:10px 10px 0 0;flex-wrap:wrap}
+.sw-menu button{background:none;border:0;color:#CFD8EA;padding:10px 14px;font:inherit;font-size:13.5px;cursor:pointer;border-radius:6px 6px 0 0}
+.sw-menu button:hover{color:#fff}
+.sw-menu button.on{color:#fff;background:rgba(255,255,255,.12);font-weight:700}
+.sw-menu .sp{flex:1}
+.sw-menu .sw-mine{color:#FFD79A;font-weight:600}
+.sw-menu .sw-mine b{background:var(--bad,#C62828);color:#fff;border-radius:999px;padding:0 7px;font-size:12px}
+.sw-cp{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line,#DCE3EC);border-top:0;background:var(--card,#fff);flex-wrap:wrap}
+.sw-crumb{font-size:15px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sw-crumb a{color:var(--pri,#1D5FA8);cursor:pointer;text-decoration:none}
+.sw-crumb a:hover{text-decoration:underline}
+.sw-crumb .s{color:var(--ink3,#7B8698)}
+.sw-cp .search{min-width:180px;flex:0 1 280px}
+.sw-facet{background:var(--pri-l,#E8F0FA);border:1px solid var(--line,#DCE3EC);border-radius:999px;padding:2px 10px;font-size:12.5px;display:inline-flex;gap:6px;align-items:center}
+.sw-facet button{border:0;background:none;cursor:pointer;font:inherit;padding:0}
+.sw-vsw{display:inline-flex;border:1px solid var(--line,#DCE3EC);border-radius:8px;overflow:hidden}
+.sw-vsw span{padding:5px 10px;font-size:12.5px}
+.sw-vsw span.on{background:var(--pri-l,#E8F0FA);font-weight:700}
+.sw-vsw span.off{opacity:.55}
+.sw-body{border:1px solid var(--line,#DCE3EC);border-top:0;border-radius:0 0 10px 10px;background:var(--card,#fff);padding:10px 12px;overflow:auto;min-height:0}
+.kst{display:flex;border:1px solid var(--line,#DCE3EC);border-radius:8px;margin:0 0 10px;background:var(--calc,#F4F6F9);overflow-x:auto;min-height:44px}
+.kst>div{flex:1;padding:6px 12px;border-inline-start:1px solid var(--line,#DCE3EC);display:flex;flex-direction:column;gap:1px;min-width:110px;justify-content:center}
+.kst>div:first-child{border-inline-start:0}
+.kst span{font-size:11px;color:var(--ink2,#4A5668);white-space:nowrap}
+.kst b{font-size:13.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kst b.rd{color:var(--bad,#C62828)}.kst b.gr{color:var(--ok,#0E8A5F)}
+.kst>div[data-sw]{cursor:pointer}
+.sw-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.sw-quick .si-q{border:1px solid var(--line,#DCE3EC);background:var(--card,#fff);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.sw-quick .si-q.on{background:var(--navy,#0F2A4A);color:#fff;border-color:#0F2A4A;font-weight:700}
+.sw-quick .si-q b{font-variant-numeric:tabular-nums}
+.sw-grp td{background:var(--line2,#EEF1F6);font-weight:700;font-size:12.5px}
+.sw-bar{height:8px;background:var(--line,#E1E6EE);border-radius:99px;overflow:hidden;min-width:90px}
+.sw-bar i{display:block;height:100%;background:var(--ok,#0E8A5F)}
+.sw-fhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.sw-stbar{display:flex;margin-inline-start:auto;flex-wrap:wrap}
+.sw-stbar span{padding:6px 12px;font-size:12px;background:var(--line2,#EEF1F6);color:var(--ink2,#4A5668);white-space:nowrap;border:1px solid var(--line,#DCE3EC);border-inline-start:0}
+.sw-stbar span:first-child{border-inline-start:1px solid var(--line,#DCE3EC);border-radius:6px 0 0 6px}
+[dir="rtl"] .sw-stbar span:first-child{border-radius:0 6px 6px 0}
+.sw-stbar span:last-child{border-radius:0 6px 6px 0}
+[dir="rtl"] .sw-stbar span:last-child{border-radius:6px 0 0 6px}
+.sw-stbar span.d{background:var(--ok-l,#E3F5EE);color:var(--ok,#0E8A5F)}
+.sw-stbar span.on{background:var(--navy3,#1F4C80);color:#fff;font-weight:700}
+.sw-id{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.sw-id h3{margin:2px 0;font-size:19px}
+.sw-smart{display:flex;border:1px solid var(--line,#DCE3EC);border-radius:8px;overflow:hidden;margin-inline-start:auto;flex-wrap:wrap}
+.sw-smart>div{padding:7px 14px;border-inline-start:1px solid var(--line,#DCE3EC);font-size:12px;color:var(--ink2,#4A5668);cursor:pointer;min-width:92px;background:var(--card,#fff)}
+.sw-smart>div:first-child{border-inline-start:0}
+.sw-smart b{display:block;color:inherit;font-size:14px}
+.sw-smart>div:hover{background:var(--pri-l,#E8F0FA)}
+.sw-ws{display:grid;grid-template-columns:210px minmax(0,1fr) 300px;gap:0;border:1px solid var(--line,#DCE3EC);border-radius:10px;overflow:hidden}
+.sw-snav{border-inline-end:1px solid var(--line,#DCE3EC);padding:10px 8px;background:var(--calc,#F4F6F9)}
+.sw-snav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:start;background:none;border:0;padding:9px 12px;border-radius:8px;font:inherit;font-size:13.5px;cursor:pointer;color:var(--ink2,#4A5668)}
+.sw-snav button.on{background:var(--pri-l,#E8F0FA);color:var(--pri,#1D5FA8);font-weight:700}
+.sw-snav em{font-style:normal;font-size:11.5px;background:var(--line2,#EEF1F6);border-radius:999px;padding:0 7px;color:var(--ink2,#4A5668)}
+.sw-snav .dot{width:8px;height:8px;border-radius:50%;background:var(--bad,#C62828);display:inline-block}
+.sw-snav .okc{color:var(--ok,#0E8A5F);font-weight:700}
+.sw-main{padding:12px 14px;min-width:0;overflow-x:auto}
+.sw-log{border-inline-start:1px solid var(--line,#DCE3EC);padding:12px;background:var(--calc,#F4F6F9);font-size:12.5px;overflow:auto;max-height:70vh}
+.sw-log h4{margin:0 0 8px;font-size:13.5px}
+.sw-msg{border-bottom:1px solid var(--line,#DCE3EC);padding:7px 0}
+.sw-msg .w{color:var(--ink3,#7B8698);font-size:11.5px}
+.sw-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line,#DCE3EC);flex-wrap:wrap;margin-bottom:10px}
+.sw-tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.sw-tabs button.on{font-weight:700;border-bottom-color:var(--bad,#C62828)}
+.sw-bmr{position:absolute;inset-inline-end:0;top:120px;display:flex;flex-direction:column;gap:4px;z-index:6}
+.sw-bmt{writing-mode:vertical-rl;background:var(--navy,#0F2A4A);color:#fff;font-size:11.5px;padding:10px 5px;border-radius:6px 0 0 6px;cursor:pointer;opacity:.88;border:0;font-family:inherit}
+[dir="rtl"] .sw-bmt{transform:rotate(180deg);border-radius:0 6px 6px 0}
+.sw-bmt:hover,.sw-bmt.on{opacity:1;background:var(--navy3,#1F4C80)}
+.sw-bmp{position:absolute;inset-inline-end:34px;top:120px;width:300px;max-width:calc(100vw - 60px);background:var(--card,#fff);border:1px solid var(--line,#DCE3EC);border-radius:10px;box-shadow:0 10px 30px rgba(20,40,75,.18);z-index:7;padding:12px 14px;font-size:12.5px}
+.sw-bmh{display:flex;justify-content:space-between;align-items:center}
+.sw-bmp ol{margin:6px 0 8px;padding-inline-start:18px;line-height:1.75}
+.sw-bmn{background:var(--warn-l,#FFF3DC);border:1px solid var(--line,#E1E6EE);border-radius:8px;padding:8px 10px;line-height:1.7}
+.sw-rules{border:1px solid var(--line,#DCE3EC);border-radius:10px;padding:12px 14px;margin-top:12px;background:var(--calc,#F4F6F9);line-height:1.9;font-size:13px}
+.sw-pager{display:inline-flex;gap:4px;align-items:center}
+@media(max-width:1100px){.sw-ws{grid-template-columns:180px minmax(0,1fr)}.sw-log{grid-column:1/-1;border-inline-start:0;border-top:1px solid var(--line,#DCE3EC);max-height:none}}
+@media(max-width:640px){.sw-ws{grid-template-columns:minmax(0,1fr)}.sw-snav{display:flex;flex-wrap:wrap;border-inline-end:0;border-bottom:1px solid var(--line,#DCE3EC)}.sw-snav button{width:auto}.sw-menu button{padding:8px 9px;font-size:12.5px}.kst>div{min-width:96px;padding:6px 8px}}
+.sw-hl{outline:2px solid var(--pri,#1D5FA8);outline-offset:3px;border-radius:10px;transition:outline-color .4s}
+/* Claude PR #24 review: dark mode – secondary text inside the workspace stays clearly readable */
+html[data-thm=dark] .kst span,html[data-thm=dark] .kst b:not(.rd):not(.gr),html[data-thm=dark] .sw-quick .si-q:not(.on),html[data-thm=dark] .sw-stbar span:not(.on):not(.d),html[data-thm=dark] .sw-smart>div,html[data-thm=dark] .sw-snav button:not(.on),html[data-thm=dark] .sw-snav em,html[data-thm=dark] .sw-crumb .s,html[data-thm=dark] .sw-msg .w{color:#D7DEE8}
+html[data-thm=dark] .sw-body th{color:#D7DEE8}
+html[data-thm=dark] .sw-body .tiny,html[data-thm=dark] .sw-body .muted,html[data-thm=dark] .sw-cp .tiny,html[data-thm=dark] .sw-cp .muted{color:#C9D4E2}
+html[data-thm=dark] .sw-body .scp-co{color:#C9D4E2}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -12358,7 +12447,7 @@ const SOPT = {
 /* ---- the guide (bookmark on the side of the page) ---- */
 const SGUIDE = {
   T: () => [
-    [LBL('Build a subcontract', 'بناء عقد مقاول باطن'), [LBL('Contracts tab › Subcontractors: add the subcontractor once (CR, VAT No., bank).', 'تبويب العقود › مقاولو الباطن: أضف المقاول مرة واحدة (السجل، الرقم الضريبي، البنك).'), LBL('New subcontract: choose the subcontractor, the works, the category and the type.', 'عقد جديد: اختر المقاول والأعمال والتصنيف ونوع العقد.'), LBL('Choose the terms from the lists: retention, advance, VAT, payment days, defects period.', 'اختر الشروط من القوائم: المحتجز، الدفعة المقدمة، الضريبة، مدة الصرف، فترة الضمان.'), LBL('Fill the schedule: unit from the list, quantity, rate, payment % and the activity of every row. Or import it from Word / Excel.', 'املأ جدول الكميات: الوحدة من القائمة والكمية والسعر ونسبة الصرف ونشاط كل بند، أو استورده من Word / Excel.'), LBL('Watch the contract form on the right while you edit, then Save.', 'تابع نموذج العقد على اليمين أثناء التعديل ثم احفظ.'), LBL('Approvers tick in order on the approval path; the approved copy is used by the invoices and its PDF is kept on OneDrive.', 'يعمّد المعتمدون بالترتيب على مسار الاعتماد؛ تستخدم المستخلصات النسخة المعتمدة ويُحفظ PDF في OneDrive.')]],
+    [LBL('Build a subcontract', 'بناء عقد مقاول باطن'), [LBL('Subcontractors (top menu): add the subcontractor once (CR, VAT No., bank).', 'مقاولو الباطن (القائمة العلوية): أضف المقاول مرة واحدة (السجل، الرقم الضريبي، البنك).'), LBL('New subcontract: choose the subcontractor, the works, the category and the type.', 'عقد جديد: اختر المقاول والأعمال والتصنيف ونوع العقد.'), LBL('Choose the terms from the lists: retention, advance, VAT, payment days, defects period.', 'اختر الشروط من القوائم: المحتجز، الدفعة المقدمة، الضريبة، مدة الصرف، فترة الضمان.'), LBL('Fill the schedule: unit from the list, quantity, rate, payment % and the activity of every row. Or import it from Word / Excel.', 'املأ جدول الكميات: الوحدة من القائمة والكمية والسعر ونسبة الصرف ونشاط كل بند، أو استورده من Word / Excel.'), LBL('Watch the contract form on the right while you edit, then Save.', 'تابع نموذج العقد على اليمين أثناء التعديل ثم احفظ.'), LBL('Approvers tick in order on the approval path; the approved copy is used by the invoices and its PDF is kept on OneDrive.', 'يعمّد المعتمدون بالترتيب على مسار الاعتماد؛ تستخدم المستخلصات النسخة المعتمدة ويُحفظ PDF في OneDrive.')]],
     [LBL('Prepare an invoice', 'إعداد مستخلص'), [LBL('Invoices › open the invoice of the subcontract › button Interim No. n (tick Final for the last one). Or New interim › choose the subcontract.', 'المستخلصات › افتح مستخلص العقد › زر «جاري رقم …» (وعلّم «ختامي» للأخير)، أو جاري جديد › اختر العقد.'), LBL('Rows and rates come from the contract; previous quantities from the earlier invoices.', 'البنود والأسعار من العقد، والكميات السابقة من المستخلصات السابقة.'), LBL('Enter the current quantity (or a measurement sheet by location), additional rows and deductions.', 'أدخل الكمية الحالية (أو حصر حسب الموقع) والبنود الإضافية والاستقطاعات.'), LBL('Save – the interim waits for the first approval. Any edit later cancels the approvals and starts the path again. Excel: fill outside and upload in the editor.', 'احفظ – ينتظر الجاري أول تعميد. أي تعديل لاحق يلغي الاعتمادات ويعيد المسار من البداية. Excel: عبّئ خارجياً وارفعه من شاشة التعديل.')]],
     [LBL('Approve and send to finance', 'الاعتماد والإرسال للمالية'), [LBL('Each approver ticks his step in order; name, date and time are kept.', 'كل معتمد يضع علامة ✓ على خطوته بالترتيب، ويُسجل الاسم والتاريخ والوقت.'), LBL('Return for correction with a note sends it back to the site.', 'الإرجاع للتعديل مع ملاحظة يعيده للموقع.'), LBL('After the last approval: Send to finance (beside it). The approved PDF is kept.', 'بعد آخر تعميد: زر إرسال للمالية بجواره، ويُحفظ PDF المعتمد.'), LBL('An edit after approval makes a new revision and opens the approvals again.', 'أي تعديل بعد الاعتماد يُنشئ إصداراً جديداً ويعيد فتح الاعتمادات.')]],
     [LBL('Find, select and act', 'البحث والتحديد والإجراءات'), [LBL('The small buttons above the list filter at once: awaiting me, awaiting each approval step, returned, approved – to send, sent to finance.', 'الأزرار الصغيرة أعلى الجدول تفلتر مباشرة: بانتظاري، بانتظار كل خطوة اعتماد، المعادة، المعتمدة بانتظار الإرسال، المرسلة للمالية.'), LBL('Tick invoices (or all) › download a zip (Excel + PDF of the last interim), send the approved ones to finance in one transmittal, or delete / archive.', 'حدّد مستخلصاً أو الكل › تنزيل ملف مضغوط (Excel و PDF لآخر جاري)، أو إرسال المعتمد منها للمالية بكشف تحويل واحد، أو الحذف / الأرشفة.'), LBL('Only the last interim not yet approved can be deleted, with a reason; approved interims are revised, never deleted.', 'يُحذف فقط آخر جاري لم يكتمل اعتماده مع ذكر السبب؛ الجاري المعتمد يُعدّل بإصدار جديد ولا يُحذف.')]],
@@ -12378,7 +12467,7 @@ const SGUIDE = {
         [LBL('Current · Due', 'الحالي · المستحق'), LBL('work and due of the last interim.', 'أعمال ومستحق آخر جاري.')],
         [LBL('Stage', 'المرحلة'), LBL('where the last interim stands; ⚠ = quantity above the contract.', 'أين يقف آخر جاري؛ ⚠ = كمية تتجاوز العقد.')],
         [LBL('Awaiting you', 'بانتظارك'), LBL('the next step is yours.', 'الخطوة التالية عندك.')],
-        [LBL('Side panel', 'اللوحة الجانبية'), LBL('click a row: approval stages, actions by state, summary, checks, measurement & attachments, log & notes.', 'اضغط الصف: مراحل الاعتماد، إجراءات حسب الحالة، الملخص، الفحوصات، الحصر والمرفقات، السجل والملاحظات.')]]],
+        [LBL('Interim form', 'نموذج الجاري'), LBL('click a row: approval stages, actions by state, checks, measurement & attachments, log & notes.', 'اضغط الصف: مراحل الاعتماد، إجراءات حسب الحالة، الفحوصات، الحصر والمرفقات، السجل والملاحظات.')]]],
       [LBL('Selected invoices', 'عند تحديد مستخلصات'), [
         [LBL('Download zip', 'تنزيل مضغوط'), LBL('Excel + PDF of the last interim of each.', 'Excel و PDF لآخر جاري في كل مستخلص.')],
         [LBL('Send to finance', 'إرسال للمالية'), LBL('approved, not yet sent – one transmittal No. + Excel.', 'المعتمد غير المرسل فقط – بكشف تحويل واحد برقم وملف Excel.')],
@@ -12702,8 +12791,8 @@ SINV.tab = box => {
   const items = new Map(); F.forEach(m => m.its.forEach((n, k) => items.set(k, n)));
   const cats = [...new Map(F.filter(m => m.cat).map(m => [m.cat, m.catN]))], subs = [...new Map(F.map(m => [m.sub, m.subN + (multi ? ` (${SXP.code(m.pj)})` : '')]))].sort((a, b) => a[1].localeCompare(b[1]));
   const nArch = A.filter(m => m.arch).length;
-  const kpi = (label, val, cls) => `<div class="si-kpi ${cls || ''}"><span>${label}</span><b>${val}</b></div>`;
-  box.innerHTML = `${SINV.css218}<div class="si-kpis">${kpi(LBL('Awaiting me', 'بانتظاري'), fmtN(cnt(STG.mine)), 'me')}${kpi(LBL('In approval', 'قيد الاعتماد'), fmtN(cnt(m => /^step:/.test(m.g.k) && !m.g.draft)))}${kpi(LBL('Approved – not sent to finance', 'معتمد ولم يُرسل للمالية'), fmtN(cnt(STG.send)), 'ok')}${kpi(LBL('Sent to finance this month', 'أُرسل للمالية هذا الشهر'), `${fmtN(sum(N0, m => m.sentMN))} · ${fmtN(sum(N0, m => m.sentMV), 0)} ${LBL('SAR', 'ريال')}`, 'fin')}${kpi(LBL('Open quantity overruns', 'تجاوزات كمية مفتوحة'), fmtN(cnt(m => m.overOpen)), cnt(m => m.overOpen) ? 'bad' : '')}</div>
+  const kpi = (label, val, cls) => `<div><span>${label}</span><b class="${cls === 'me' || cls === 'bad' ? 'rd' : cls === 'ok' ? 'gr' : ''}" title="${h(String(val))}">${val}</b></div>`;   // decision 221a: .kst strip instead of KPI cards
+  box.innerHTML = `${SINV.css218}<div class="kst">${kpi(LBL('Awaiting me', 'بانتظاري'), fmtN(cnt(STG.mine)), 'me')}${kpi(LBL('In approval', 'قيد الاعتماد'), fmtN(cnt(m => /^step:/.test(m.g.k) && !m.g.draft)))}${kpi(LBL('Approved – not sent to finance', 'معتمد ولم يُرسل للمالية'), fmtN(cnt(STG.send)), 'ok')}${kpi(LBL('Sent to finance this month', 'أُرسل للمالية هذا الشهر'), `${fmtN(sum(N0, m => m.sentMN))} · ${fmtN(sum(N0, m => m.sentMV), 0)} ${LBL('SAR', 'ريال')}`, 'fin')}${kpi(LBL('Open quantity overruns', 'تجاوزات كمية مفتوحة'), fmtN(cnt(m => m.overOpen)), cnt(m => m.overOpen) ? 'bad' : '')}</div>
   <div class="si-top">
     <div class="si-tb">${ed ? `<button class="btn pri si-new" data-new>${ic('plus')}${LBL('New interim', 'جاري جديد')}</button>` : ''}
       <input class="in search" data-q value="${h(st.q)}" placeholder="${h(LBL('Search subcontractor, works, contract, invoice No.…', 'بحث بالمقاول أو الأعمال أو العقد أو رقم المستخلص…'))}">
@@ -13441,6 +13530,563 @@ const SXM = {
   /* apply(key, values): every value ticked = [] (all) */
   wire(box, apply) { box.querySelectorAll('[data-sxs]').forEach(w => { const k = w.dataset.sxs; if (k === 'sxp' || !SXM._o[k]) return; const opts = SXM._o[k];
     MSEL.wire(w, k, opts, SXM._s[k] || [], L => apply(k, L.length === opts.length ? [] : L)); }); }
+};
+
+/* ---------- decision 221a (Issue #23): subcontractor-invoices workspace structure ----------
+   Display and navigation only: top menu instead of the two tabs, control panel, breadcrumb + pager,
+   the .kst KPI strip instead of KPI cards, bookmarks, contract workspace, interim form shell and the
+   permissions screen. No calculation, approval path, control or database field changes: figures come
+   from SINV.fig / SINV.fileOf / SLNK, actions reuse SINV.next/edit/file, SCON.edit/addDlg/print,
+   APV.panel, SPERM.tab and the 179 bulk actions. The Excel sheet is 221b; removing the old two-tab
+   code is 221c. */
+const SWS = {
+  _bm: null,
+  st() { const st = S.ui.sws = S.ui.sws || { scr: 'reg', sec: 'inv', tab: 'sheet', grp: 'st' };
+    const tb = S.ui.subinv && S.ui.subinv.tab;
+    if (tb && tb !== st._tab) { st.scr = tb === 'inv' ? 'invl' : 'reg'; }   // simp/spkg still set the old tab
+    st._tab = tb; return st; },
+  go(scr, o) { const st = SWS.st(); st.scr = scr; Object.assign(st, o || {});
+    S.ui.subinv = Object.assign(S.ui.subinv || {}, { tab: scr === 'invl' || scr === 'int' ? 'inv' : 'con' }); st._tab = S.ui.subinv.tab; render(true); },
+  mineN() { return sum(SXP.list().filter(P => P.ok), P => SXP.with(P.db, () => SINV.files().filter(f => !f.arch && SINV.mineF(f)).length)); },
+  strip(items) { return `<div class="kst">${items.map(([l, v, cls, act]) => `<div ${act ? `data-sw="${act}" role="button" tabindex="0"` : ''}><span>${l}</span><b class="${cls || ''}" title="${h(String(v))}">${v}</b></div>`).join('')}</div>`; },
+  /* bookmarks: approved preview text verbatim (Arabic) + English counterpart; panel closes only by ✕ or the tab itself; no state is saved */
+  BM: [
+    ['apv', 'Approval', 'التعميد',
+      ['Open “Awaiting me” or the interim from inside its contract.', 'Review the Checks tab; an item outside the contract must be approved by the project manager first.', 'Press “Approve”, or “Return” with the reason written.'],
+      ['افتح «بانتظاري» أو الجاري من داخل العقد.', 'راجع تبويب الفحوصات؛ البند خارج العقد يجب أن يعمّده مدير المشروع أولاً.', 'اضغط «اعتماد»، أو «إرجاع» مع كتابة السبب.'],
+      'Your name and time are recorded and nobody else removes it. One person approves only one step in the same interim.',
+      'يُسجَّل اسمك ووقتك ولا يزيله غيرك. الشخص الواحد يعمّد خطوة واحدة فقط في الجاري.'],
+    ['con', 'New contract', 'عقد جديد',
+      ['Contracts › “+ New contract”, or import Word / Excel.', 'Complete the eight steps; a red dot = an incomplete step.', '“Submit for approval” at 8/8: Preparation ← Project Manager ← Projects Manager.'],
+      ['العقود › «+ عقد جديد»، أو استيراد Word / Excel.', 'أكمل المراحل الثماني؛ النقطة الحمراء = مرحلة ناقصة.', '«تقديم للاعتماد» عند 8/8: الإعداد ← مدير المشروع ← مدير المشروعات.'],
+      'The approved version is frozen; any change = a new Rev that is approved again.',
+      'النسخة المعتمدة مجمّدة؛ أي تعديل = Rev جديد يُعاد اعتماده.'],
+    ['inv', 'New interim', 'جاري جديد',
+      ['Open the contract › “+ New interim”.', 'Write the current quantity in the yellow cells only; the other columns are calculated.', 'Item outside the contract: “+ Item” (approved by the project manager).', '“Send for approval”.'],
+      ['افتح العقد › «+ جاري جديد».', 'اكتب الكمية الحالية في الخلايا الصفراء فقط؛ باقي الأعمدة محسوبة.', 'بند خارج العقد: «+ بند» (يعمّده مدير المشروع).', '«إرسال للاعتماد».'],
+      'A quantity above the contract quantity needs an approved change-order number.',
+      'الكمية فوق كمية العقد تحتاج رقم أمر تغيير معتمد.'],
+    ['fin', 'Finance', 'المالية',
+      ['Interims › filter “Approved – to send”.', 'Select the interims › “Send to finance” = one transmittal.'],
+      ['المستخلصات › فلتر «معتمد – للإرسال».', 'حدّد الجواري › «إرسال للمالية» = كشف تحويل واحد.'],
+      'Deletion is for the last unapproved interim only, with the reason; an approved interim is never deleted, it is revised.',
+      'الحذف لآخر جاري غير معتمد فقط ومع السبب؛ المعتمد لا يُحذف بل يُعدّل بإصدار.'],
+    ['perm', 'Permissions', 'الصلاحيات',
+      ['Top menu › Permissions.', 'Set who views, who prepares, who approves each step and who sends to finance.'],
+      ['القائمة العلوية › الصلاحيات.', 'حدّد من يرى ومن يُعد ومن يعمّد كل خطوة ومن يرسل للمالية.'],
+      'A step without names: preparation = everyone with the preparation right, the other steps = the platform manager.',
+      'خطوة بلا أسماء: الإعداد = كل من له صلاحية الإعداد، وباقي الخطوات = مدير المنصة.']
+  ],
+  bookmarks() { const ar = S.lang === 'ar', b = SWS.BM.find(x => x[0] === SWS._bm);
+    return `<div class="sw-bmr">${SWS.BM.map(x => `<button class="sw-bmt ${SWS._bm === x[0] ? 'on' : ''}" data-bm="${x[0]}">${h(ar ? x[2] : x[1])}</button>`).join('')}</div>` +
+      (b ? `<div class="sw-bmp" data-bmp><div class="sw-bmh"><b>${h(ar ? b[2] : b[1])}</b><button class="btn sm ghost" data-bmx aria-label="close">✕</button></div><ol>${(ar ? b[4] : b[3]).map(s => `<li>${h(s)}</li>`).join('')}</ol><div class="sw-bmn">${h(ar ? b[6] : b[5])}</div></div>` : ''); },
+  menu(scr) { const on = k => (scr === k || (k === 'reg' && ['ws', 'build'].includes(scr)) || (k === 'invl' && scr === 'int')) ? 'on' : '';
+    return `<div class="sw-menu" role="navigation">
+      <button class="${on('reg')}" data-sw="reg">${LBL('Contracts', 'العقود')}</button>
+      <button class="${on('invl')}" data-sw="invl">${LBL('Interims', 'المستخلصات')}</button>
+      <button class="${on('subs')}" data-sw="subs">${LBL('Subcontractors', 'مقاولو الباطن')}</button>
+      <button class="${on('gc')}" data-sw="gc">${LBL('Condition templates', 'نماذج الشروط')}</button>
+      <button class="${on('perm')}" data-sw="perm">${LBL('Permissions', 'الصلاحيات')}</button>
+      <span class="sp"></span>${SDEMO.on ? `<button data-sw="dx">${LBL('End the demo', 'إنهاء التجربة')}</button>` : ''}
+      <button data-sw="guide" title="${h(LBL('Page guide', 'دليل الصفحة'))}">⚙ ${LBL('Guide', 'الدليل')}</button>
+      <button class="sw-mine" data-sw="mine">${LBL('Awaiting me', 'بانتظاري')} <b>${fmtN(SWS.mineN())}</b></button></div>`; },
+  cp(crumb, extra) { return `<div class="sw-cp"><div class="sw-crumb">${crumb}</div>${extra || ''}<span class="sp"></span>${SXP.bar()}
+    <span class="sw-vsw"><span class="on">${LBL('List', 'قائمة')}</span><span class="off" title="${h(LBL('Under development', 'قيد التطوير'))}">${LBL('Kanban', 'كانبان')} · ${LBL('under development', 'قيد التطوير')}</span></span></div>`; },
+  pager(i, n, act) { return `<span class="sw-pager"><span class="tiny muted">${fmtN(i + 1)} / ${fmtN(n)}</span>
+    <button class="btn sm" data-sw="${act}:-1" ${i <= 0 ? 'disabled' : ''} aria-label="previous">${S.lang === 'ar' ? '›' : '‹'}</button>
+    <button class="btn sm" data-sw="${act}:1" ${i >= n - 1 ? 'disabled' : ''} aria-label="next">${S.lang === 'ar' ? '‹' : '›'}</button></span>`; },
+  favKey: scr => `dcp-sws-fav|${scr}|${(S.user && (S.user.pu || S.user.name)) || ''}`,
+  fav(scr, get, set) { let cur = null; try { cur = JSON.parse(localStorage.getItem(SWS.favKey(scr)) || 'null'); } catch (e) { cur = null; }
+    return { html: `<button class="btn sm" data-fav title="${h(LBL('Save the current filter as favourite / apply it', 'حفظ الفلتر الحالي كمفضلة / تطبيقها'))}">★ ${LBL('Favourite', 'المفضلة')}${cur ? ' ✓' : ''}</button>`,
+      wire(box) { const b = box.querySelector('[data-fav]'); if (!b) return; b.onclick = () => { const now = get();
+        if (cur && JSON.stringify(cur) !== JSON.stringify(now)) { set(cur); } else { try { localStorage.setItem(SWS.favKey(scr), JSON.stringify(now)); } catch (e) { /* storage off */ } toast(T('saved'), 'ok'); }
+        render(true); }; } }; }
+};
+
+/* ---- contracts register: contract + state, subcontractor/works/department, adjusted value,
+   approved executed % with bar and remaining, last interim + due, next action ---- */
+SWS.reg = box => {
+  const st = S.ui.scon = S.ui.scon || { q: '' }, ed = can('scon'), multi = SXP.multi(), sw = SWS.st();
+  const C = APV.chain('scon');
+  const F = [['', LBL('All contracts', 'كل العقود')], ['ok', LBL('Approved – in force', 'معتمدة – سارية')], ['ret', LBL('Returned', 'معادة للتعديل')],
+    ['inc', LBL('Incomplete drafts', 'مسودات غير مكتملة')], ['add', LBL('Addenda in approval', 'ملاحق قيد الاعتماد')],
+    ['ind', LBL('Individuals', 'عقود أشخاص')], ['sg', LBL('Awaiting signed copy', 'بانتظار النسخة الموقّعة')],
+    ...C.map(s => [`s:${s.k}`, `${LBL('Awaiting', 'بانتظار')}: ${APV.sname(s)}`])];
+  const A = SXP.each(P => { const C1 = APV.chain('scon');
+    return SCON.list().map(c => { const x = APV.state(c, 'scon'), ok = SCON.isOk(c), f = SINV.fileOf(c), s = SCON.sub(c.subId);
+      const fl = { '': 1, ok, ret: x.st === 'ret', inc: !ok && !x.done && SCON.miss(c).length > 0, add: SCON.addL(c).some(a => !SCON.addOk(a)), ind: SCON.isInd(c), sg: SGN.wait(c) };
+      if (x.st !== 'ok' && x.st !== 'ret' && x.next >= 0 && C1[x.next]) fl['s:' + C1[x.next].k] = 1;
+      const its = new Map(); SCON.itemsOf(c).forEach(k => { const r = ADICT.rows().find(y => y.item === k); its.set(k, r ? ADICT.lv(r, 'item') : k); });
+      const lastX = f.last ? f.X.get(f.last._id) : null, okX = f.lastOk ? f.X.get(f.lastOk._id) : null;
+      return { c, f, id: c._id, cur: P.cur, fl, ok, dep: c.cat || '', depN: c.cat ? ADICT.catName(c.cat) : LBL('Not set', 'غير محدد'),
+        sub: s ? `${P.id}|${s._id}` : '', subN: SCON.subName(s), its, val: f.val, billed: f.work, pct: f.pct,
+        retHeld: okX ? okX.prevRet + okX.ret : 0, last: f.last, lastDue: lastX ? lastX.due : 0, mine: SINV.mineF(f),
+        q: [c.no, c.title, SCON.subName(s), c.cat, ADICT.catName(c.cat), P.p.code, P.p.number, ...(c.items || []).map(y => y.desc)].join(' ').toLowerCase() }; }); });
+  const deps = [...new Map(A.map(m => [m.dep, m.depN]))].sort((a, b) => a[0].localeCompare(b[0])), items = new Map();
+  A.forEach(m => m.its.forEach((n, k) => { if (!items.has(k)) items.set(k, n); }));
+  const subs = [...new Map(A.filter(m => m.sub).map(m => [m.sub, m.subN + (multi ? ` (${SXP.code(m.pj)})` : '')]))].sort((a, b) => a[1].localeCompare(b[1]));
+  ['dep', 'rsb', 'rit'].forEach(k => { st[k] = SXM.arr(st[k]); });
+  const base = m => (!st.dep.length || st.dep.includes(m.dep)) && (!st.rsb.length || st.rsb.includes(m.sub)) &&
+    (!st.rit.length || st.rit.some(k => m.its.has(k))) && (!st.q || m.q.includes(st.q.toLowerCase()));
+  const act = A.filter(m => m.ok), fav = SWS.fav('reg', () => ({ q: st.q || '', fs: st.fs || '' }), o => { st.q = o.q; st.fs = o.fs; });
+  box.innerHTML = SWS.cp(`<b>${LBL('Contracts', 'العقود')}</b>`,
+      `${ed ? `<button class="btn sm pri" data-new>${ic('plus')}${LBL('New contract', 'عقد جديد')}</button>` : ''}
+       <input class="in search" data-q value="${h(st.q || '')}" placeholder="${h(LBL('Search: subcontractor, contract, works, no.…', 'بحث: مقاول، عقد، أعمال، رقم...'))}">
+       ${SXM.html('dep', LBL('Department', 'القسم'), deps, st.dep)}${SXM.html('rsb', LBL('Subcontractor', 'المقاول'), subs, st.rsb)}${SXM.html('rit', LBL('Work item', 'البند'), [...items].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => [k, `${k} · ${n}`]), st.rit)}
+       <label class="tiny muted">${LBL('Group by', 'تجميع حسب')} <select class="in" data-grp>
+         <option value="" ${!sw.grp ? 'selected' : ''}>${LBL('None', 'بدون')}</option>
+         <option value="st" ${sw.grp === 'st' ? 'selected' : ''}>${LBL('Status', 'الحالة')}</option>
+         <option value="dep" ${sw.grp === 'dep' ? 'selected' : ''}>${LBL('Department', 'القسم')}</option></select></label>${fav.html}
+       <button class="btn sm ghost" data-clr title="${h(LBL('Clear the filters', 'مسح الفلاتر'))}">${ic('x')}</button>`) +
+    `<div class="sw-body">` + SWS.strip([
+      [LBL('Awaiting me', 'بانتظاري'), fmtN(A.filter(m => m.mine).length), 'rd', 'mine'],
+      [LBL('Contracts in force', 'عقود سارية'), fmtN(act.length)],
+      [LBL('Their adjusted value', 'قيمتها المعدلة'), fmtN(sum(act, m => m.val), 0)],
+      [LBL('Approved executed', 'المنفذ المعتمد'), fmtN(sum(A, m => m.billed), 0), 'gr'],
+      [LBL('Retention held', 'المحتجز'), fmtN(sum(A, m => m.retHeld), 0)],
+      [LBL('Drafts', 'مسودات'), fmtN(A.filter(m => m.fl.inc).length)]]) +
+    `<div class="sw-quick" data-quick></div>
+     <div class="tw sv-tw sx-tw" data-t></div>
+     <div class="tiny muted" style="margin-top:6px">${SPKG.ok() ? `<button class="btn sm" data-pkg>${ic('up')}${LBL('Load existing contracts', 'تحميل العقود السابقة')}</button>` : ''}
+     ${SGN.can() ? `<button class="btn sm" data-sgb>${ic('up')}${LBL('Upload signed files', 'رفع الملفات الموقّعة')}</button>` : ''}
+     ${APV.canCfg() ? `<button class="btn sm" data-pc>${ic('gear')}${LBL('Edit the approval path', 'تعديل مسار الاعتماد')}</button>` : ''}</div></div>`;
+  const stateOf = m => m.ok ? LBL('In force', 'ساري') : m.fl.ret ? LBL('Returned', 'معاد للتعديل') : m.fl.inc ? LBL('Draft – incomplete', 'مسودة غير مكتملة') : LBL('In approval', 'قيد الاعتماد');
+  const nextOf = m => { const c = m.c;
+    if (m.fl.inc) { const S0 = SCON.STEPS(); return `<span class="bdg warn">${LBL('Complete the build', 'استكمال البناء')} ${fmtN(S0.filter(s => s.ok(c)).length)}/${fmtN(S0.length)}</span>`; }
+    if (m.fl.add) return `<span class="bdg info">${LBL('Addendum in approval', 'ملحق قيد الاعتماد')}</span>`;
+    if (m.mine && m.last) return `<span class="bdg bad">${LBL('Approve interim', 'تعميد الجاري')} ${fmtN(m.last.no)} – ${LBL('awaiting you', 'بانتظارك')}</span>`;
+    if (!SCON.ok(c) && c.ap) return `<span class="bdg warn">${LBL('Revision in approval', 'إصدار قيد الاعتماد')}</span>`;
+    if (!m.ok) { const x = APV.state(c, 'scon'); return `<span class="bdg warn">${LBL('Awaiting', 'بانتظار')}: ${h(x.next >= 0 ? APV.sname(APV.chain('scon')[x.next]) : '')}</span>`; }
+    if (!m.last) return `<span class="bdg ok">${LBL('Ready for the first interim', 'جاهز لأول جاري')}</span>`;
+    return SINV.badge(m.last); };
+  const draw = () => {
+    const B = A.filter(base), fk = st.fs || '';
+    box.querySelector('[data-quick]').innerHTML = F.map(([k, t]) => { const n = B.filter(m => m.fl[k]).length;
+      return `<button class="si-q ${fk === k ? 'on' : ''}" data-fk="${h(k)}" ${n || !k ? '' : 'disabled'}>${h(t)} <b>${fmtN(n)}</b></button>`; }).join('') +
+      `<span class="tiny muted">${fmtN(B.filter(m => m.fl[fk]).length)} ${LBL('contracts', 'عقد')}</span>`;
+    let R = B.filter(m => m.fl[fk]);
+    const row = m => { const c = m.c;
+      return `<tr class="clk" data-o="${h(m.id)}" data-pj="${h(m.pj.id)}">${multi ? `<td><span class="sx-cd" title="${h(projTitle(m.pj.p))}" dir="ltr">${h(SXP.code(m.pj))}</span></td>` : ''}
+      <td><b dir="ltr">${h(c.no)}</b>${c.rev ? ` <span class="bdg navy">Rev ${fmtN(c.rev)}</span>` : ''}<div class="tiny muted">${h(stateOf(m))}</div></td>
+      <td title="${h(`${m.subN}\n${c.title || ''}`)}"><b dir="auto">${h(m.subN)}</b>${SCON.isInd(c) ? ` <span class="bdg info">${LBL('Individual', 'فرد')}</span>` : ''}<div class="tiny muted"><span dir="auto">${h(c.title || '')}</span> · ${h(m.depN)}</div></td>
+      <td class="n" title="${h(fmtN(m.val, 2))}"><b>${fmtN(m.val, 0)}</b></td>
+      <td><div style="display:flex;gap:8px;align-items:center"><div class="sw-bar"><i style="width:${Math.min(100, Math.max(0, m.pct))}%"></i></div><span class="tiny muted">${fmtN(m.pct, 1)}%</span></div>
+        <div class="tiny muted">${LBL('Remaining', 'المتبقي')} <span title="${h(fmtN(m.val - m.billed, 2))}">${fmtN(m.val - m.billed, 0)}</span></div></td>
+      <td>${m.last ? `${LBL('Interim', 'جاري')} ${fmtN(m.last.no)}<div class="tiny muted" title="${h(fmtN(m.lastDue, 2))}">${fmtN(m.lastDue, 0)} ${LBL('due', 'مستحق')}</div>` : '<span class="tiny muted">—</span>'}</td>
+      <td>${nextOf(m)}</td></tr>`; };
+    let body = '';
+    if (sw.grp) { const gk = m => sw.grp === 'dep' ? m.depN : stateOf(m), G = {};
+      R.forEach(m => { (G[gk(m)] = G[gk(m)] || []).push(m); });
+      body = Object.entries(G).map(([g, L]) => `<tr class="sw-grp"><td colspan="${multi ? 7 : 6}">▾ ${h(g)} (${fmtN(L.length)})</td></tr>` + L.map(row).join('')).join('');
+    } else body = R.map(row).join('');
+    box.querySelector('[data-t]').innerHTML = `<table class="t"><thead><tr>${multi ? `<th>${LBL('Project', 'المشروع')}</th>` : ''}
+      <th>${LBL('Contract', 'العقد')}</th><th>${LBL('Subcontractor / works / department', 'المقاول / الأعمال / القسم')}</th>
+      <th class="n">${LBL('Adjusted value', 'القيمة المعدلة')}</th><th>${LBL('Approved executed / remaining', 'المنفذ المعتمد / المتبقي')}</th>
+      <th>${LBL('Last interim', 'آخر جاري')}</th><th>${LBL('Next action', 'الإجراء التالي')}</th></tr></thead><tbody>${body}</tbody></table>` +
+      (R.length ? '' : `<div class="empty">${A.length ? LBL('No contract matches', 'لا يوجد عقد مطابق') : LBL('No contract yet. Start with “New contract”.', 'لا توجد عقود بعد. ابدأ من «عقد جديد».')}</div>`);
+    box.querySelectorAll('[data-fk]').forEach(b => b.onclick = () => { st.fs = (st.fs || '') === b.dataset.fk ? '' : b.dataset.fk; draw(); });
+    box.querySelectorAll('[data-o]').forEach(r => r.onclick = () => { const m = A.find(x => x.id === r.dataset.o && x.pj.id === r.dataset.pj); if (!m) return;
+      if (m.cur) SWS.go('ws', { cid: m.id }); else SXP.open(m.pj, () => SWS.go('ws', { cid: m.id })); });
+  };
+  const q = box.querySelector('[data-q]'); q.oninput = () => { st.q = q.value; draw(); };
+  SXM.wire(box, (k, L) => { st[k] = L; render(true); }); fav.wire(box);
+  box.querySelector('[data-grp]').onchange = e => { sw.grp = e.target.value; draw(); };
+  box.querySelector('[data-clr]').onclick = () => { Object.assign(st, { q: '', fs: '', dep: [], rsb: [], rit: [] }); render(true); };
+  const nb = box.querySelector('[data-new]'); if (nb) nb.onclick = () => { S.ui.scon = Object.assign(st, { v: 'new', cur: '', ps: 0 }); SWS.go('build'); };
+  const pk = box.querySelector('[data-pkg]'); if (pk) pk.onclick = () => SPKG.pick();
+  const sgb = box.querySelector('[data-sgb]'); if (sgb) sgb.onclick = () => SGN.bulk();
+  const pc = box.querySelector('[data-pc]'); if (pc) pc.onclick = () => APV.cfg('scon');
+  draw();
+};
+
+/* ---- interims list: every interim of every contract in one table, grouped by status;
+   the 179 bulk bar (finance transmittal, zip, delete/archive) acts on the selected files ---- */
+SWS.invl = box => {
+  const st = S.ui.sinv = Object.assign({ q: '', sub: [], cat: [], item: [], stg: '', over: false }, S.ui.sinv || {});
+  if (st.mine) { st.stg = 'mine'; delete st.mine; }
+  const sw = SWS.st(), multi = SXP.multi(), ed = SINV.canEdit(), sel = SWS.sel = SWS.sel || new Set();
+  const stageOf = (f, v) => { if (v.src === 'imp') return { k: 'imp', t: LBL('Past invoice imported', 'مستخلص سابق مستورد') };
+    const s = APV.state(v, 'sinv');
+    if (s.st === 'ok') return SINV.sent(v) ? { k: 'sent', t: LBL('Sent to finance', 'أُرسل للمالية') } : { k: 'send', t: LBL('Approved – to send', 'معتمد – للإرسال') };
+    if (s.st === 'ret') return { k: 'ret', t: LBL('Returned for correction', 'معاد للتعديل') };
+    return { k: 'step:' + s.C[s.next].k, t: `${LBL('Awaiting', 'بانتظار')}: ${APV.sname(s.C[s.next])}`, draft: s.st === 'draft' }; };
+  const M = SXP.each(P => SINV.files().flatMap(f => { const s = SCON.sub(f.c.subId) || {}, ym = todayISO().slice(0, 7);
+    const its = new Map(); SCON.itemsOf(f.c).forEach(k => { const r = ADICT.rows().find(y => y.item === k); its.set(k, r ? ADICT.lv(r, 'item') : k); });
+    return f.L.map(v => { const x = f.X.get(v._id) || {}, g = stageOf(f, v);
+      return { f, v, id: v._id, cid: f.c._id, cur: P.cur, arch: f.arch, sub: `${P.id}|${f.c.subId}`, subN: SCON.subName(s),
+        cat: f.c.cat || '', catN: f.c.cat ? ADICT.catName(f.c.cat) : '', its, g, x, isLast: f.last && v._id === f.last._id,
+        mine: v === f.last && SINV.mineF(f), overOpen: !!(x.over),
+        sentMN: f.L.filter(y => SINV.sent(y) && String((y.fin || {}).at || '').startsWith(ym)).length,
+        sentMV: sum(f.L.filter(y => SINV.sent(y) && String((y.fin || {}).at || '').startsWith(ym)), y => (f.X.get(y._id) || {}).due || 0),
+        q: [SCON.subName(s), f.c.title, f.c.no, SINV.ref(v), s.no, P.p.code, P.p.number].join(' ').toLowerCase() }; }); }));
+  const files = [...new Map(M.map(m => [`${m.pj.id}|${m.cid}`, m])).values()];
+  const N0 = files.filter(m => !m.arch), cntF = fn => N0.filter(fn).length;
+  const STG = { mine: m => m.mine, wait: m => /^step:/.test(m.g.k) && !m.g.draft, draft: m => /^step:/.test(m.g.k) && m.g.draft,
+    ret: m => m.g.k === 'ret', send: m => m.g.k === 'send', sent: m => m.g.k === 'sent' || m.g.k === 'imp' };
+  const test = (k, m) => !k ? true : k === 'arch' ? m.arch : !m.arch && (STG[k] ? STG[k](m) : true);
+  const cats = [...new Map(M.filter(m => m.cat).map(m => [m.cat, m.catN]))], subs = [...new Map(M.map(m => [m.sub, m.subN + (multi ? ` (${SXP.code(m.pj)})` : '')]))].sort((a, b) => a[1].localeCompare(b[1]));
+  const items = new Map(); M.forEach(m => m.its.forEach((n, k) => { if (!items.has(k)) items.set(k, n); }));
+  ['sub', 'cat', 'item'].forEach(k => { st[k] = SXM.arr(st[k]); });
+  const fav = SWS.fav('invl', () => ({ q: st.q || '', stg: st.stg || '' }), o => { st.q = o.q; st.stg = o.stg; });
+  const chip = (k, t, n) => `<button class="si-q ${st.stg === k ? 'on' : ''}" data-sg="${k}">${t} <b>${fmtN(n)}</b></button>`;
+  box.innerHTML = SWS.cp(`<b>${LBL('Interims', 'المستخلصات')}</b> <span class="tiny muted">· ${LBL('every interim of every contract', 'كل جواري كل العقود')}</span>` +
+      (st.stg === 'mine' ? ` <span class="sw-facet">${LBL('Awaiting me', 'بانتظاري')}<button data-unmine aria-label="clear">✕</button></span>` : ''),
+      `${ed ? `<button class="btn sm pri" data-new>${ic('plus')}${LBL('New interim', 'جاري جديد')}</button>` : ''}
+       <input class="in search" data-q value="${h(st.q)}" placeholder="${h(LBL('Search subcontractor, works, contract…', 'بحث بالمقاول أو الأعمال أو العقد…'))}">
+       ${SXM.html('sub', LBL('Subcontractor', 'المقاول'), subs, st.sub)}${SXM.html('cat', LBL('Category', 'القسم'), cats, st.cat)}${SXM.html('item', LBL('Work item', 'البند'), [...items].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => [k, `${k} · ${n}`]), st.item)}
+       <label class="chk tiny"><input type="checkbox" data-c="over" ${st.over ? 'checked' : ''}>${LBL('Above contract qty', 'تجاوز كمية العقد')}</label>
+       <label class="tiny muted">${LBL('Group by', 'تجميع حسب')} <select class="in" data-grp>
+         <option value="st" ${sw.grp === 'st' ? 'selected' : ''}>${LBL('Status', 'الحالة')}</option>
+         <option value="con" ${sw.grp === 'con' ? 'selected' : ''}>${LBL('Contract', 'العقد')}</option>
+         <option value="" ${!sw.grp ? 'selected' : ''}>${LBL('None', 'بدون')}</option></select></label>${fav.html}
+       <button class="btn sm ghost" data-clr title="${h(LBL('Clear the filters', 'مسح الفلاتر'))}">${ic('x')}</button>`) +
+    `<div class="sw-body">` + SWS.strip([
+      [LBL('Awaiting me', 'بانتظاري'), fmtN(cntF(m => m.mine)), 'rd', 'mine'],
+      [LBL('In approval', 'قيد الاعتماد'), fmtN(cntF(m => /^step:/.test(m.g.k) && !m.g.draft))],
+      [LBL('Approved – not sent to finance', 'معتمد ولم يُرسل للمالية'), fmtN(cntF(m => m.g.k === 'send')), 'gr'],
+      [LBL('Sent to finance this month', 'أُرسل للمالية هذا الشهر'), `${fmtN(sum(N0, m => m.sentMN))} · ${fmtN(sum(N0, m => m.sentMV), 0)} ${LBL('SAR', 'ريال')}`],
+      [LBL('Open quantity overruns', 'تجاوزات كمية مفتوحة'), fmtN(cntF(m => m.overOpen)), cntF(m => m.overOpen) ? 'rd' : '']]) +
+    `<div class="sw-quick">${chip('', LBL('All', 'الكل'), M.filter(m => !m.arch).length)}${chip('mine', LBL('Awaiting me', 'بانتظاري'), M.filter(m => test('mine', m)).length)}
+      ${chip('wait', LBL('In approval', 'قيد الاعتماد'), M.filter(m => test('wait', m)).length)}${chip('draft', LBL('Draft', 'مسودة'), M.filter(m => test('draft', m)).length)}
+      ${chip('ret', LBL('Returned', 'معاد للتعديل'), M.filter(m => test('ret', m)).length)}${chip('send', LBL('Approved – to send', 'معتمد – للإرسال'), M.filter(m => test('send', m)).length)}
+      ${chip('sent', LBL('Sent to finance', 'مرسل للمالية'), M.filter(m => test('sent', m)).length)}${chip('arch', LBL('Archived', 'مؤرشف'), M.filter(m => m.arch).length)}</div>
+     <div class="si-sb" data-sb></div><div class="tw sv-tw sx-tw" data-t></div></div>`;
+  let R = [];
+  const bar = () => { const S2 = [...new Map(R.filter(m => m.cur && sel.has(m.id)).map(m => [m.cid, m.f])).values()], el = box.querySelector('[data-sb]');
+    if (!S2.length) { el.innerHTML = ''; el.classList.remove('on'); return; }
+    const sendable = S2.filter(f => f.last && SINV.canSend(f.last)), delN = SINV.bulkPlan(S2);
+    el.classList.add('on'); el.innerHTML = `<b>${fmtN(S2.length)} ${LBL('selected', 'محدد')}</b><button class="btn sm" data-bz>${ic('dl')}${LBL('Download zip (Excel + PDF of the last interim)', 'تنزيل مضغوط (Excel و PDF لآخر جاري)')}</button>${sendable.length ? `<button class="btn sm pri" data-bf>${ic('cash')}${LBL('Send to finance', 'إرسال للمالية')} (${fmtN(sendable.length)})</button>` : `<span class="tiny muted">${LBL('none ready to send to finance', 'لا يوجد منها معتمد بانتظار الإرسال للمالية')}</span>`}${canRM('subinv') && (delN.del.length || delN.arch.length) ? `<button class="btn sm danger" data-bd>${ic('trash')}${LBL('Delete / archive', 'حذف / أرشفة')}</button>` : ''}${canRM('subinv') && S2.some(f => f.arch) ? `<button class="btn sm" data-bu>${LBL('Restore from archive', 'إلغاء الأرشفة')}</button>` : ''}<span class="sp"></span><button class="btn sm ghost" data-bx>${ic('x')}${LBL('Clear selection', 'إلغاء التحديد')}</button>`;
+    const on = (k, fn) => { const b = el.querySelector(k); if (b) b.onclick = fn; };
+    on('[data-bz]', () => SINV.zip(S2)); on('[data-bf]', () => SINV.sendBatch(sendable)); on('[data-bd]', () => SINV.bulkDel(S2));
+    on('[data-bu]', () => SINV.unarch(S2)); on('[data-bx]', () => { sel.clear(); draw(); }); };
+  const draw = () => { const q = st.q.toLowerCase();
+    R = M.filter(m => test(st.stg, m) && (!st.sub.length || st.sub.includes(m.sub)) && (!st.cat.length || st.cat.includes(m.cat)) &&
+      (!st.item.length || st.item.some(k => m.its.has(k))) && (!st.over || m.overOpen) && (!q || m.q.includes(q)));
+    const own = R.filter(m => m.cur && m.isLast), all = own.length && own.every(m => sel.has(m.id));
+    const row = m => `<tr class="clk" data-o="${h(m.id)}" data-pj="${h(m.pj.id)}">
+      <td class="c">${m.isLast && m.cur ? `<input type="checkbox" data-ck ${sel.has(m.id) ? 'checked' : ''}>` : ''}</td>
+      ${multi ? `<td><span class="sx-cd" title="${h(projTitle(m.pj.p))}" dir="ltr">${h(SXP.code(m.pj))}</span></td>` : ''}
+      <td><b>${h(SINV.nm(m.v))}</b><div class="tiny muted" dir="ltr">${h(SINV.ref(m.v))}</div></td>
+      <td><b dir="auto">${h(m.subN)}</b><div class="tiny muted"><span dir="ltr">${h(m.f.c.no)}</span> · <span dir="auto">${h(m.f.c.title || '')}</span></div></td>
+      <td class="tiny muted" dir="ltr">${h(m.v.from || '')} → ${h(m.v.to || '')}</td>
+      <td class="n" title="${h(fmtN(m.x.cur, 2))}">${fmtN(m.x.cur, 0)}</td>
+      <td class="n" title="${h(fmtN(m.x.due, 2))}"><b>${fmtN(m.x.due, 0)}</b></td>
+      <td><span class="bdg ${{ send: 'ok', sent: 'info', ret: 'bad', imp: 'info' }[m.g.k] || 'warn'}">${h(m.g.t)}</span>${m.mine ? ` <span class="bdg bad">${LBL('Awaiting you', 'بانتظارك')}</span>` : ''}${m.x.over ? ` <span class="bad" title="${h(LBL('Cumulative quantity above the subcontract quantity', 'كمية تراكمية فوق كمية العقد'))}">⚠</span>` : ''}</td></tr>`;
+    let body = '';
+    if (sw.grp) { const gk = m => sw.grp === 'con' ? `${m.f.c.no} · ${m.subN}` : (/^step:/.test(m.g.k) && !m.g.draft ? LBL('In approval', 'قيد الاعتماد') : m.g.t), G = {};
+      R.forEach(m => { (G[gk(m)] = G[gk(m)] || []).push(m); });
+      body = Object.entries(G).map(([g, L]) => `<tr class="sw-grp"><td colspan="${multi ? 8 : 7}">▾ ${h(g)} (${fmtN(L.length)})</td></tr>` + L.map(row).join('')).join('');
+    } else body = R.map(row).join('');
+    box.querySelector('[data-t]').innerHTML = `<table class="t"><thead><tr><th class="c" style="width:30px"><input type="checkbox" data-ca ${all ? 'checked' : ''}></th>
+      ${multi ? `<th>${LBL('Project', 'المشروع')}</th>` : ''}<th>${LBL('Interim', 'الجاري')}</th><th>${LBL('Subcontractor / contract', 'المقاول / العقد')}</th>
+      <th>${LBL('Period', 'الفترة')}</th><th class="n">${LBL('Current work', 'صافي الأعمال الحالي')}</th><th class="n">${LBL('Net due', 'صافي المستحق')}</th>
+      <th>${LBL('Stage', 'المرحلة')}</th></tr></thead><tbody>${body}</tbody></table>` +
+      (R.length ? '' : `<div class="empty">${LBL('No interim matches the filters', 'لا يوجد جاري مطابق للفلاتر')}</div>`);
+    box.querySelectorAll('[data-o]').forEach(r => r.onclick = e => { if (e.target.closest('[data-ck]')) return;
+      const m = M.find(x => x.id === r.dataset.o && x.pj.id === r.dataset.pj); if (!m) return;
+      if (m.cur) SWS.go('int', { cid: m.cid, vid: m.id }); else SXP.open(m.pj, () => SWS.go('int', { cid: m.cid, vid: m.id })); });
+    box.querySelectorAll('[data-ck]').forEach(c => c.onchange = () => { const id = c.closest('tr').dataset.o;
+      c.checked ? sel.add(id) : sel.delete(id); bar(); });
+    const ca = box.querySelector('[data-ca]'); if (ca) ca.onchange = () => { own.forEach(m => ca.checked ? sel.add(m.id) : sel.delete(m.id)); draw(); };
+    bar(); };
+  const q = box.querySelector('[data-q]'); q.oninput = () => { st.q = q.value; draw(); };
+  SXM.wire(box, (k, L) => { st[k] = L; render(true); }); fav.wire(box);
+  box.querySelector('[data-grp]').onchange = e => { sw.grp = e.target.value; draw(); };
+  box.querySelectorAll('[data-c]').forEach(c => c.onchange = () => { st[c.dataset.c] = c.checked; render(true); });
+  box.querySelectorAll('[data-sg]').forEach(b => b.onclick = () => { st.stg = st.stg === b.dataset.sg ? '' : b.dataset.sg; render(true); });
+  const um = box.querySelector('[data-unmine]'); if (um) um.onclick = () => { st.stg = ''; render(true); };
+  box.querySelector('[data-clr]').onclick = () => { S.ui.sinv = { q: '', sub: [], cat: [], item: [], stg: '', over: false }; render(true); };
+  const nb = box.querySelector('[data-new]'); if (nb) nb.onclick = () => SINV.newDlg();
+  draw();
+};
+
+/* ---- contract workspace: header actions + status bar, smart buttons, financial strip,
+   side sections, notes log from c.apv. A contract being built opens in the same form. ---- */
+SWS.log = (d, kind) => { const A = (d && d.apv) || {}, C = APV.chain(kind), ev = [];
+  (A.h || []).forEach(r => ev.push({ at: r.at, t: `${LBL('Round', 'جولة')} ${fmtN(r.r)} – ${r.end === 'ok' ? LBL('approved', 'اعتمدت') : r.end === 'ret' ? LBL('returned', 'أعيدت') : r.end === 'rev' ? LBL('new revision', 'إصدار جديد') : LBL('edited', 'عُدّلت')}${r.note ? ': ' + r.note : ''}`, n: r.by || '' }));
+  C.forEach(s => { const t = (A.t || {})[s.k]; if (t) ev.push({ at: t.at, t: `${APV.sname(s)} ✓${t.note ? ': ' + t.note : ''}`, n: t.n || '' }); });
+  if (A.ret) ev.push({ at: A.ret.at, t: `${LBL('Returned for correction', 'أعيد للتعديل')}: ${A.ret.note || ''}`, n: A.ret.n || '' });
+  (A.notes || []).forEach(n => ev.push({ at: n.at, t: n.txt || '', n: n.n || '' }));
+  ev.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  return `<h4>${LBL('Log & notes', 'السجل والملاحظات')}</h4>` + (ev.length ? ev.map(e =>
+    `<div class="sw-msg"><b>${h(e.n)}</b> <span class="w" dir="ltr">${h(TS(e.at, 16))}</span><div dir="auto">${h(e.t)}</div></div>`).join('')
+    : `<div class="tiny muted">${LBL('No entries yet', 'لا توجد إدخالات بعد')}</div>`); };
+SWS.ws = box => {
+  const sw = SWS.st(), c = SCON.byId(sw.cid); if (!c) { sw.scr = 'reg'; return SWS.reg(box); }
+  const s = SCON.sub(c.subId) || {}, f = SINV.fileOf(c), ed = can('scon'), ok = SCON.isOk(c), draft = !c.ap;
+  const L = SCON.list(), i = L.findIndex(x => x._id === c._id);
+  const t = SLNK.terms(c), okX = f.lastOk ? f.X.get(f.lastOk._id) : null;
+  const retHeld = okX ? okX.prevRet + okX.ret : 0, advBal = SLNK.advAmt(c) - (okX ? okX.prevAdv + okX.adv : 0);
+  const alerts = [...SLNK.checks(f).map(x => x.t), ...(SGN.wait(c) ? [LBL('Awaiting the signed copy', 'بانتظار النسخة الموقّعة')] : [])];
+  const signedN = (c.sgn ? 1 : 0) + (c.docs || []).length + f.L.filter(v => v.sgn).length;
+  const chain = APV.chain('scon'), stc = APV.state(c, 'scon');
+  const stb = [LBL('Draft', 'مسودة'), ...chain.slice(1).map(x => APV.sname(x)), f.closed ? LBL('Closed', 'مغلق') : LBL('In force', 'ساري')];
+  const cur = ok ? stb.length - 1 : stc.next <= 0 ? 0 : stc.next;
+  const S0 = SCON.STEPS(), doneN = S0.filter(x => x.ok(c)).length, miss = SCON.miss(c);
+  const acts = draft
+    ? `${ed ? `<button class="btn pri" data-a="regstep">${LBL('Register this step', 'تسجيل هذه المرحلة')}</button>
+       <button class="btn" data-a="submit" ${miss.length ? 'disabled' : ''} title="${h(miss.length ? LBL('Enabled when the eight steps are complete', 'يُفعّل عند اكتمال المراحل الثماني') + ': ' + miss.join('، ') : '')}">${LBL('Submit for approval', 'تقديم للاعتماد')} (${fmtN(doneN)}/${fmtN(S0.length)})</button>
+       <button class="btn" data-a="imp">${ic('up')}${LBL('Import Word / Excel', 'استيراد Word / Excel')}</button>` : ''}`
+    : `${SINV.canEdit() && c.ap && !f.closed ? `<button class="btn pri" data-a="nx">${ic('plus')}${LBL('New interim', 'جاري جديد')}</button>` : ''}
+       ${ed && ok ? `<button class="btn" data-a="add">${ic('plus')}${LBL('Addendum', 'ملحق')}</button>` : ''}
+       ${ed ? `<button class="btn" data-a="edit">${ic('pen')}${LBL('Edit (new Rev)', 'تعديل (Rev جديد)')}</button>` : ''}
+       <button class="btn" data-a="print">${ic('print')}${LBL('Print the contract', 'طباعة العقد')}</button>
+       <button class="btn" data-a="doc">${ic('up')}${LBL('Signed copy', 'النسخة الموقّعة')}</button>
+       <button class="btn ghost" data-a="full">${ic('eye')}${LBL('Full contract', 'العقد كاملا')}</button>`;
+  const secs = [['ov', LBL('Overview', 'نظرة عامة')], ['boq', LBL('Contract items', 'بنود العقد')],
+    ['add', LBL('Addenda', 'الملاحق'), SCON.addL(c).length], ['inv', LBL('Interims', 'المستخلصات'), f.L.length],
+    ['fin', LBL('Financial terms', 'الشروط المالية')], ['scope', LBL('Scope & clauses', 'النطاق والفقرات')],
+    ['doc', LBL('Signed documents', 'المستندات الموقّعة'), signedN], ['apv', LBL('Contract approvals', 'اعتمادات العقد')]];
+  if (!secs.some(x => x[0] === sw.sec)) sw.sec = 'inv';
+  const nav = draft
+    ? `<div class="tiny muted" style="padding:4px 12px 6px">${LBL('Contract build steps', 'مراحل بناء العقد')}</div>` +
+      S0.map((x, j) => `<button class="${(sw.stg || 0) === j ? 'on' : ''}" data-stg="${j}"><span>${fmtN(j + 1)}. ${h(x.t)}</span>${x.ok(c) ? '<span class="okc">✓</span>' : '<span class="dot"></span>'}</button>`).join('')
+    : secs.map(([k, t2, n]) => `<button class="${sw.sec === k ? 'on' : ''}" data-sec="${k}"><span>${h(t2)}</span>${n != null ? `<em>${fmtN(n)}</em>` : ''}</button>`).join('');
+  box.innerHTML = SWS.cp(`<a data-sw="reg">${LBL('Contracts', 'العقود')}</a><span class="s">›</span><b dir="ltr">${h(c.no)}</b>`,
+      SWS.pager(i, L.length, 'pgc')) +
+    `<div class="sw-body"><div class="sw-fhead">${acts}
+       <div class="sw-stbar">${stb.map((x, j) => `<span class="${j < cur ? 'd' : j === cur ? 'on' : ''}">${h(x)}${j === 0 && draft ? ` ${fmtN(doneN)}/${fmtN(S0.length)}` : ''}</span>`).join('')}</div></div>
+     <div class="sw-id"><div><span class="tiny muted">${LBL('Subcontract', 'عقد مقاولة باطن')} · ${h(c.cat ? ADICT.catName(c.cat) : '')} · ${draft ? LBL('Draft', 'مسودة') : 'Rev ' + fmtN(c.rev || 0)}</span>
+       <h3><span dir="auto">${h(SCON.subName(s))}</span> – <span dir="auto">${h(c.title || '')}</span></h3></div>
+       ${draft ? '' : `<div class="sw-smart">
+         <div data-sec="inv"><b>${fmtN(f.L.length)}</b>${LBL('Interims', 'جواري')}</div>
+         <div data-sec="add"><b>${fmtN(SCON.addL(c).length)}</b>${LBL('Addenda', 'ملاحق')}</div>
+         <div data-sec="doc"><b>${fmtN(signedN)}</b>${LBL('Signed attachments', 'مرفقات موقعة')}</div>
+         <div data-sec="ov"><b>${fmtN(alerts.length)}${alerts.length ? ' ⚠' : ''}</b>${LBL('Alerts', 'تنبيهات')}</div></div>`}</div>
+     ${draft ? '' : SWS.strip([
+       [LBL('Original value', 'القيمة الأصلية'), fmtN(t.orig, 0)],
+       [LBL('Addenda', 'الملاحق'), fmtN(f.val - t.orig, 0)],
+       [LBL('Adjusted value', 'القيمة المعدلة'), fmtN(f.val, 0)],
+       [LBL('Approved executed', 'المنفذ المعتمد'), `${fmtN(f.work, 0)} · ${fmtN(f.pct, 1)}%`, 'gr'],
+       [LBL('Retention held', 'المحتجز'), fmtN(retHeld, 0)],
+       [LBL('Advance balance', 'رصيد الدفعة المقدمة'), fmtN(advBal, 0)],
+       [LBL('Remaining', 'المتبقي'), fmtN(f.val - f.work, 0)]])}
+     <div class="sw-ws"><div class="sw-snav">${nav}</div><div class="sw-main" data-main></div>
+       <div class="sw-log">${SWS.log(c, 'scon')}</div></div></div>`;
+  const main = box.querySelector('[data-main]');
+  const kv = R => `<div class="sc-kv">${R.map(([k, v]) => `<div><span>${k}</span><b>${v == null || v === '' ? '—' : v}</b></div>`).join('')}</div>`;
+  if (draft) {
+    S.ui.scon = Object.assign(S.ui.scon || {}, { cur: c._id, ps: sw.stg || 0 });
+    SCON.stepPane(main, S0, Math.min(sw.stg || 0, S0.length - 1), c, S.ui.scon, ed);
+  } else if (sw.sec === 'ov') {
+    main.innerHTML = `<h4>${LBL('Overview', 'نظرة عامة')}</h4>` + kv([
+      [LBL('Subcontractor', 'المقاول'), `<span dir="auto">${h(SCON.subName(s))}</span> (${SCON.isInd(c) ? LBL('Individual', 'فرد') : LBL('Company', 'شركة')})`],
+      [LBL('Works', 'الأعمال'), `<span dir="auto">${h(c.title || '')}</span>`],
+      [LBL('Period', 'المدة'), `<span dir="ltr">${c.start ? D.fmt(c.start) : '—'} → ${c.end ? D.fmt(c.end) : '—'}</span>`],
+      [LBL('Retention', 'ضمان الأعمال'), `${fmtN(t.ret)}%`],
+      [LBL('Advance payment', 'الدفعة المقدمة'), `${fmtN(t.adv)}% = ${fmtN(SLNK.advAmt(c), 0)} · ${LBL('recovery', 'استرداد')} ${fmtN(t.advRec)}%`],
+      [LBL('Default VAT method', 'طريقة الضريبة الافتراضية'), h(SINV.vatMLabel(t.vatM))]]) +
+      `<h4>${LBL('Alerts', 'تنبيهات')}</h4>` + (alerts.length
+        ? alerts.map(a => `<div class="notice warn">${ic('warn')}<div dir="auto">${h(a)}</div></div>`).join('')
+        : `<div class="notice ok">${ic('ok')}<div>${LBL('No alerts', 'لا توجد تنبيهات')}</div></div>`);
+  } else if (sw.sec === 'boq') {
+    const items = (c.ap || c).items || [], exec = {};
+    f.ok.forEach(v => (v.rows || []).forEach(r => { if (!r.x) exec[r.k] = (exec[r.k] || 0) + N(r.q); }));
+    main.innerHTML = `<h4>${LBL('Contract items', 'بنود العقد')} (Rev ${fmtN((c.ap || c).rev || 0)} ${LBL('approved', 'المعتمد')})</h4>
+      <div class="tw"><table class="t"><thead><tr><th>${LBL('Item', 'البيان')}</th><th>${LBL('Unit', 'الوحدة')}</th>
+      <th class="n">${LBL('Contract qty', 'كمية العقد')}</th><th class="n">${LBL('Approved executed', 'المنفذ المعتمد')}</th>
+      <th>${LBL('Executed %', 'نسبة التنفيذ')}</th><th class="n">${LBL('Value', 'القيمة')}</th></tr></thead><tbody>
+      ${items.map(it => { const e = exec[it.k] || 0, p = N(it.qty) ? e / N(it.qty) * 100 : 0;
+        return `<tr><td dir="auto">${it.sec ? `<span class="tiny muted">${h(it.sec)} · </span>` : ''}${h(it.desc || '')}</td><td>${h(UNIT.nm(it.unit))}</td>
+        <td class="n">${fmtN(it.qty, 2)}</td><td class="n">${fmtN(e, 2)}</td>
+        <td><div style="display:flex;gap:8px;align-items:center"><div class="sw-bar"><i style="width:${Math.min(100, Math.max(0, p))}%"></i></div><span class="tiny muted">${fmtN(p, 1)}%</span></div></td>
+        <td class="n">${fmtN(SCON.amt(it), 0)}</td></tr>`; }).join('')}</tbody></table></div>`;
+  } else if (sw.sec === 'add') {
+    main.innerHTML = `<h4>${LBL('Addenda', 'الملاحق')}</h4><div data-adds>${SCON.addsBox(c) || `<div class="empty">${LBL('No addenda yet', 'لا توجد ملاحق بعد')}</div>`}</div>`;
+    main.querySelectorAll('[data-ao]').forEach(b => b.onclick = () => SCON.addOpen(c._id, b.dataset.ao));
+    const an = main.querySelector('[data-an]'); if (an) an.onclick = () => SCON.addDlg(c);
+  } else if (sw.sec === 'inv') {
+    main.innerHTML = `<h4>${LBL('Invoice', 'المستخلص')} <span dir="ltr">${h(SINV.fileRef(c))}</span> · ${LBL('all interims', 'كل الجواري')}
+      <span class="sp"></span>${f.last && SINV.canSend(f.last) ? `<button class="btn sm" data-a="sendfin">${ic('cash')}${LBL('Send the approved to finance', 'إرسال المعتمد للمالية')}</button>` : ''}
+      ${SINV.canEdit() && c.ap && !f.closed ? `<button class="btn sm pri" data-a="nx">${ic('plus')}${LBL('New interim', 'جاري جديد')}</button>` : ''}</h4>
+      <div class="tw"><table class="t"><thead><tr><th>${LBL('Interim', 'الجاري')}</th><th>${LBL('Period', 'الفترة')}</th>
+      <th class="n">${LBL('Current work', 'صافي الأعمال الحالي')}</th><th class="n">${LBL('Net due', 'صافي المستحق')}</th><th>${LBL('Stage', 'المرحلة')}</th></tr></thead><tbody>
+      ${[...f.L].reverse().map(v => { const x = f.X.get(v._id) || {};
+        return `<tr class="clk" data-v="${h(v._id)}"><td><b>${h(SINV.nm(v))}</b><div class="tiny muted" dir="ltr">${h(SINV.ref(v))}</div></td>
+        <td class="tiny muted" dir="ltr">${h(v.from || '')} → ${h(v.to || '')}</td>
+        <td class="n" title="${h(fmtN(x.cur, 2))}">${fmtN(x.cur, 0)}</td><td class="n" title="${h(fmtN(x.due, 2))}"><b>${fmtN(x.due, 0)}</b></td>
+        <td>${SINV.badge(v)}${v === f.last && SINV.mineF(f) ? ` <span class="bdg bad">${LBL('Awaiting you', 'بانتظارك')}</span>` : ''}</td></tr>`; }).join('')}
+      </tbody></table></div>${f.L.length ? '' : `<div class="empty">${LBL('No interim yet', 'لا توجد جواري بعد')}</div>`}`;
+    main.querySelectorAll('[data-v]').forEach(r => r.onclick = () => SWS.go('int', { cid: c._id, vid: r.dataset.v }));
+  } else if (sw.sec === 'fin') {
+    main.innerHTML = `<h4>${LBL('Financial terms', 'الشروط المالية')}</h4>${SLNK.strip(c, f)}` + kv([
+      [LBL('Retention', 'المحتجز'), `${fmtN(t.ret)}%`], [LBL('Advance / recovery', 'الدفعة المقدمة / الاسترداد'), `${fmtN(t.adv)}% / ${fmtN(t.advRec)}%`],
+      [LBL('Performance security', 'ضمان التنفيذ'), `${fmtN(c.perf ?? 10)}%`],
+      [LBL('VAT', 'الضريبة'), `${fmtN(t.vat)}% · ${h(SINV.vatMLabel(t.vatM))}`],
+      [LBL('Payment', 'الصرف'), `${fmtN(c.pay ?? 30)} ${LBL('days', 'يوم')}`],
+      [LBL('Defects period', 'فترة الضمان'), `${fmtN(c.dlp ?? 12)} ${LBL('months', 'شهر')}`]]);
+    SLNK.wire(main, c);
+  } else if (sw.sec === 'scope') {
+    main.innerHTML = `<h4>${LBL('Scope & clauses', 'النطاق والفقرات')}</h4>
+      ${c.scope ? `<div class="box" dir="auto" style="white-space:pre-wrap">${h(c.scope)}</div>` : ''}
+      ${c.part ? `<h4>${LBL('Particular conditions', 'الشروط الخاصة')}</h4><div class="box" dir="auto" style="white-space:pre-wrap">${h(c.part)}</div>` : ''}
+      <ol>${SCON.gcOf(c).map(x => `<li><b dir="auto">${h(S.lang === 'ar' ? x[1] : x[0])}</b><div dir="auto" class="tiny muted">${h(SCON.fill(S.lang === 'ar' ? x[3] : x[2], SCON.fields(c, S.lang)))}</div></li>`).join('')}</ol>`;
+  } else if (sw.sec === 'doc') {
+    main.innerHTML = `<h4>${LBL('Signed documents', 'المستندات الموقّعة')}</h4>
+      ${c.pdf ? `<div class="notice ok">${ic('file')}<div>${LBL('Approved PDF kept', 'النسخة المعتمدة PDF محفوظة')}: <a href="#" data-op>${h(c.pdf.name)}</a> · Rev ${fmtN(c.pdf.rev)} · <span dir="ltr">${h(TS(c.pdf.at, 16))}</span></div></div>` : ''}
+      <div data-sgw>${SGN.box(c, 'con')}</div>
+      ${f.L.filter(v => v.sgn).map(v => `<div class="tiny muted">${h(SINV.nm(v))}: <span dir="auto">${h(v.sgn.name)}</span></div>`).join('')}`;
+    SGN.wire(main.querySelector('[data-sgw]'), c, 'con', c, SGN.saveCon, () => render(true)); SGN.pre(c);
+    const op = main.querySelector('[data-op]'); if (op) op.onclick = e => { e.preventDefault(); SFILE.open(c.pdf); };
+  } else if (sw.sec === 'apv') {
+    main.innerHTML = `<h4>${LBL('Contract approvals', 'اعتمادات العقد')}</h4>${APV.line(c, 'scon')}<div data-apw></div>
+      <div class="tiny muted">${LBL('The approved version is frozen and used by the interims; any change = a new Rev that is approved again, and the interims continue on the last approved until the new one is approved.', 'النسخة المعتمدة مجمّدة وتستخدمها المستخلصات؛ أي تعديل = Rev جديد يُعاد اعتماده، وتستمر المستخلصات على آخر معتمد حتى اعتماد الجديد.')}</div>`;
+    SCON.apvBox(main.querySelector('[data-apw]'), clone(c), () => render(true), () => render(true));
+  }
+  box.querySelectorAll('[data-sec]').forEach(b => b.onclick = () => { sw.sec = b.dataset.sec; render(true); });
+  box.querySelectorAll('[data-stg]').forEach(b => b.onclick = () => { sw.stg = +b.dataset.stg; render(true); });
+  const on = (k, fn) => box.querySelectorAll(`[data-a="${k}"]`).forEach(b => b.onclick = fn);
+  on('nx', () => SINV.next(c)); on('add', () => SCON.addDlg(c)); on('edit', () => SCON.edit(c));
+  on('print', () => SCON.print(c)); on('full', () => SCON.open(c._id));
+  on('doc', () => { sw.sec = 'doc'; render(true); });
+  on('sendfin', () => SINV.sendBatch([f]));
+  on('regstep', () => { const x = S0[Math.min(sw.stg || 0, S0.length - 1)]; if (x && x.sec) SCON.edit(c, false, { sec: x.sec }); else { sw.stg = S0.findIndex(y => y.sec && !y.ok(c)); render(true); } });
+  on('submit', () => { if (miss.length) return; sw.stg = S0.length - 1; render(true); });
+  on('imp', () => SCON.importFile(null, x => SCON.edit(x, true, {})));
+};
+
+/* ---- interim form shell: approve button named by the step, return, print, Excel, stage bar,
+   smart buttons, financial strip, tabs. The sheet itself is 221b; the certificate tab shows the
+   current certificate and the existing editor. ---- */
+SWS.int = box => {
+  const sw = SWS.st(), v = SINV.byId(sw.vid), c = v && SINV.con(v);
+  if (!v || !c) { sw.scr = 'invl'; return SWS.invl(box); }
+  const f = SINV.fileOf(c), s = SCON.sub(c.subId) || {}, x = SINV.fig(v), i = f.L.findIndex(y => y._id === v._id);
+  const isLast = f.last && v._id === f.last._id, stv = APV.state(v, 'sinv');
+  const nextStep = stv.next >= 0 ? stv.C[stv.next] : null;
+  const mine = isLast && SINV.mineF(f), checks = SINV.checks218(f, v, x), warnN = checks.filter(k => k.k !== 'ok').length;
+  const meas = x.rows.filter(r => r.m && r.m.length);
+  const stb = [...APV.chain('sinv').map(y => APV.sname(y)), LBL('Finance', 'المالية')];
+  const cur = SINV.sent(v) ? stb.length - 1 : stv.st === 'ok' ? stb.length - 1 : Math.max(0, stv.next);
+  const tabs = [['sheet', LBL('Interim (sheet)', 'المستخلص (شيت)')], ['meas', LBL('Measurement & attachments', 'الحصر والمرفقات')],
+    ['chk', LBL('Checks', 'الفحوصات') + (warnN ? ` (${fmtN(warnN)})` : '')], ['log', LBL('Log & notes', 'السجل والملاحظات')]];
+  if (!tabs.some(t2 => t2[0] === sw.tab)) sw.tab = 'sheet';
+  box.innerHTML = SWS.cp(`<a data-sw="reg">${LBL('Contracts', 'العقود')}</a><span class="s">›</span>
+      <a data-sw="ws" dir="ltr">${h(c.no)}</a><span class="s">›</span><b>${h(SINV.nm(v))}</b>`,
+      SWS.pager(i, f.L.length, 'pgv')) +
+    `<div class="sw-body"><div class="sw-fhead">
+       ${mine && nextStep && SINV.st(v) !== 'ok' ? `<button class="btn pri" data-a="apv">${ic('check')}${LBL('Approve', 'تعميد')}: ${h(APV.sname(nextStep))}</button>
+         <button class="btn" data-a="ret">${LBL('Return', 'إرجاع')}</button>` : ''}
+       ${SINV.canSend(v) ? `<button class="btn pri" data-a="fin">${ic('cash')}${LBL('Send to finance', 'إرسال للمالية')}</button>` : ''}
+       ${SINV.canEdit() && isLast && v.src !== 'imp' ? `<button class="btn" data-a="edit">${ic('pen')}${LBL('Edit', 'تعديل')}</button>` : ''}
+       <button class="btn" data-a="pr">${ic('print')}${LBL('Print (company form)', 'طباعة (نموذج الشركة)')}</button>
+       <button class="btn" data-a="prd">${LBL('Detailed form', 'النموذج التفصيلي')}</button>
+       <button class="btn" data-a="xl">${ic('dl')}Excel</button>
+       ${SINV.st(v) === 'ok' && v.src !== 'imp' && !v._demo && (APV.isApprover('sinv') || S.user.pman) ? `<button class="btn" data-a="pdf">${ic('file')}${v.pdf && (v.pdf.rev || 0) === (v.rev || 0) ? LBL('Make the approved PDF again', 'إعادة إنشاء PDF المعتمد') : LBL('Make the approved PDF', 'إنشاء PDF المعتمد')}</button>` : ''}
+       ${SINV.canDel(v) && isLast ? `<button class="btn danger" data-a="del">${ic('trash')}${T('del')}</button>` : ''}
+       <div class="sw-stbar">${stb.map((y, j) => `<span class="${j < cur || (j === cur && SINV.sent(v)) ? 'd' : j === cur ? 'on' : ''}">${h(y)}</span>`).join('')}</div></div>
+     <div class="sw-id"><div><span class="tiny muted"><span dir="ltr">${h(SINV.ref(v))}</span> · ${LBL('Contract', 'العقد')} Rev ${fmtN((c.ap || c).rev || 0)} ·
+       ${LBL('Period', 'الفترة')} <span dir="ltr">${h(v.from || '')} → ${h(v.to || '')}</span>${v.final ? ' · ' + LBL('Final', 'ختامي') : ''}</span>
+       <h3>${h(SINV.nm(v))} – <span dir="auto">${h(SCON.subName(s))}</span></h3></div>
+       <div class="sw-smart">
+         <div data-sw="ws"><b dir="ltr">${h(c.no)}</b>${LBL('Contract', 'العقد')}</div>
+         <div data-a="prev"><b>${fmtN(i)}</b>${LBL('Earlier interims', 'جواري سابقة')}</div>
+         <div data-tab="chk"><b>${fmtN(warnN)}${warnN ? ' ⚠' : ''}</b>${LBL('Checks', 'فحوصات')}</div>
+         <div data-tab="meas"><b>${fmtN(meas.length)}</b>${LBL('Attachments', 'مرفقات')}</div></div></div>
+     ${SWS.strip([
+       [LBL('Adjusted contract value', 'قيمة العقد المعدلة'), fmtN(f.val, 0)],
+       [LBL('Work to date', 'الأعمال حتى تاريخه'), `${fmtN(x.tot, 0)} · ${fmtN(f.val ? x.tot / f.val * 100 : 0, 1)}%`],
+       [LBL('Net of this interim', 'صافي هذا الجاري'), fmtN(x.cur, 0)],
+       [LBL('Retention after it', 'المحتجز بعده'), fmtN(x.prevRet + x.ret, 0)],
+       [LBL('Advance balance after it', 'رصيد المقدمة بعده'), fmtN(x.advAmt - x.prevAdv - x.adv, 0)],
+       [LBL('Remaining of the contract', 'المتبقي من العقد'), fmtN(f.val - x.tot, 0)],
+       [LBL('Net due', 'صافي المستحق'), fmtN(x.due, 2), 'gr']])}
+     <div class="sw-tabs">${tabs.map(([k, t2]) => `<button class="${sw.tab === k ? 'on' : ''}" data-tab="${k}">${h(t2)}</button>`).join('')}</div>
+     <div data-main></div></div>`;
+  const main = box.querySelector('[data-main]');
+  if (sw.tab === 'sheet') {
+    main.innerHTML = `<div class="tiny muted" style="margin-bottom:6px">${LBL('The Excel-like sheet arrives in Decision 221b; until then the current certificate and editor are used.', 'الشيت بشكل Excel يأتي في القرار 221b؛ وحتى ذلك يُستخدم المستخلص والمحرر الحاليان.')}
+      ${SINV.canEdit() && isLast && v.src !== 'imp' ? `<button class="btn sm pri" data-a="edit">${ic('pen')}${LBL('Open the editor', 'فتح المحرر')}</button>` : ''}
+      <button class="btn sm" data-a="full">${ic('eye')}${LBL('Full invoice', 'المستخلص كاملا')}</button></div>
+      <iframe data-doc title="certificate" style="width:100%;height:70vh;border:1px solid var(--line,#DCE3EC);border-radius:8px;background:#fff"></iframe>`;
+    const fr = main.querySelector('[data-doc]'), d = fr.contentWindow.document;
+    d.open(); d.write(SINV.htmlCo ? SINV.htmlCo(v) : SINV.html(v)); d.close();
+  } else if (sw.tab === 'meas') {
+    main.innerHTML = (meas.length ? meas.map(r => `<div class="si-meas"><b>${h(r.no ? r.no + ' – ' : '')}<span dir="auto">${h(r.desc || '')}</span></b>${
+      r.m.map(m => `<div class="tiny muted"><span dir="auto">${h(m.loc || m.d || '')}</span> · ${fmtN(m.q, 2)}</div>`).join('')}</div>`).join('')
+      : `<div class="empty">${LBL('No measurement rows on this interim', 'لا توجد بنود حصر في هذا الجاري')}</div>`) +
+      `<div class="si-att"><b>${LBL('Attachments', 'المرفقات')}</b> <span class="bdg warn">${LBL('under development', 'قيد التطوير')}</span>
+       <div class="tiny muted">${LBL('Measurement files stay on OneDrive; uploading from here is outside this decision.', 'ملفات الحصر تبقى على OneDrive؛ الرفع من هنا خارج هذا القرار.')}</div></div>
+       ${v.sgn ? `<div class="tiny muted" style="margin-top:8px">${LBL('Signed copy', 'النسخة الموقعة')}: <span dir="auto">${h(v.sgn.name)}</span></div>` : ''}`;
+  } else if (sw.tab === 'chk') {
+    main.innerHTML = `<ul class="si-chk">${checks.map(k => `<li><i class="${k.k}">${k.k === 'ok' ? '✓' : k.k === 'bad' ? '✕' : '!'}</i><span dir="auto">${h(k.t)}</span></li>`).join('')}</ul>`;
+  } else {
+    main.innerHTML = `<div data-plog></div>`;
+    const log = main.querySelector('[data-plog]');
+    if (v.src === 'imp') log.innerHTML = `<div class="notice info">${ic('info')}<div>${LBL('Past invoice imported – no approval path.', 'مستخلص سابق مستورد – بلا مسار اعتماد.')}</div></div>`;
+    else { const d = clone(v);
+      log.innerHTML = (v._demo ? '' : `<div data-sgw>${SGN.box(d, 'inv')}</div>`) + SXR.box(d) + APV.panel(d, 'sinv', null, { fin: d });
+      const save = async (d2, what) => { const was = SINV.st(v) === 'ok'; SINV.save(d2, what); toast(T('saved'), 'ok'); render(true);
+        if (!was && SINV.st(d2) === 'ok' && !d2._demo) await SINV.makePdf(d2); };
+      if (!v._demo) { SGN.wire(log.querySelector('[data-sgw]'), d, 'inv', c, rec => SINV.save(rec, 'signed copy'), () => render(true)); SGN.pre(d); }
+      SXR.wire(log, d, save); APV.wire(log, d, 'sinv', save); }
+  }
+  box.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { sw.tab = b.dataset.tab; render(true); });
+  const on = (k, fn) => box.querySelectorAll(`[data-a="${k}"]`).forEach(b => b.onclick = fn);
+  const toApv = () => { sw.tab = 'log'; render(true);   // Claude PR #24 review: open the log tab, then scroll to and highlight the APV panel so the press is not read as the approval itself
+    requestAnimationFrame(() => { const ap = document.querySelector('[data-ap]'); if (!ap) return;
+      ap.scrollIntoView({ block: 'center', behavior: 'smooth' }); ap.classList.add('sw-hl');
+      setTimeout(() => ap.classList.remove('sw-hl'), 2400); }); };
+  on('apv', toApv);
+  on('ret', toApv);
+  on('edit', () => SINV.edit(clone(v)));
+  on('pr', () => SINV.printCo(v)); on('prd', () => SINV.printDet(v)); on('xl', () => SINV.xlsx(v));
+  on('full', () => SINV.file(c._id, v._id));
+  on('pdf', async () => { await SINV.makePdf(v, 1); render(true); });
+  on('prev', () => { sw.sec = 'inv'; SWS.go('ws', { cid: c._id }); });
+  on('del', async () => { if (await SINV.delOne(v)) SWS.go('ws', { cid: c._id, sec: 'inv' }); });
+  on('fin', async () => { if (!(await confirmBox(`${LBL('Send this approved invoice to finance?', 'إرسال هذا المستخلص المعتمد للمالية؟')}<br><b>${fmtN(x.due, 2)}</b>`, LBL('Send to finance', 'إرسال للمالية')))) return;
+    const d = clone(v); SINV.send(d, ''); SINV.save(d, 'sent to finance'); toast(T('saved'), 'ok'); render(true); });
+};
+
+/* ---- permissions screen: the same SPERM content as a page instead of a window;
+   saving is SPERM's own code, literally, so the database result is identical ---- */
+SWS.perm = box => {
+  const names = ids => (ids || []).map(APV.pname).filter(Boolean).join('، ') || `<span class="tiny muted">${LBL('no names – default rule', 'بلا أسماء – القاعدة الافتراضية')}</span>`;
+  const path = (kind, t) => `<h4>${t}</h4><ol>${APV.chain(kind).map(s2 =>
+    `<li><b>${h(APV.sname(s2))}</b> — ${names(s2.users)}</li>`).join('')}</ol>`;
+  box.innerHTML = SWS.cp(`<b>${LBL('Permissions', 'الصلاحيات')}</b> <span class="tiny muted">· ${LBL('this page only', 'هذه الصفحة فقط')}</span>`,
+      `<button class="btn sm" data-a="cfg">${ic('gear')}${LBL('Edit the paths', 'تعديل المسارات')}</button>`) +
+    `<div class="sw-body"><div data-perm></div>
+     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px">
+       <div>${path('sinv', LBL('Interims approval path', 'مسار تعميد المستخلصات'))}
+         <div><b>${LBL('Senders to finance', 'المرسلون للمالية')}</b> — ${names((S.db.apv && S.db.apv.fin) || [])}</div></div>
+       <div>${path('scon', LBL('Contracts approval path', 'مسار تعميد العقود'))}</div></div>
+     <div class="sw-rules"><b>${LBL('Fixed rules', 'قواعد ثابتة')}</b><br>
+       • ${LBL('One person approves only one step in the same interim.', 'الشخص الواحد يعمّد خطوة واحدة فقط في نفس الجاري.')}<br>
+       • ${LBL('A step without names: preparation = everyone with “Prepare / upload invoices”, the other steps = the platform manager.', 'خطوة بلا أسماء: الإعداد = كل من له «إعداد ورفع المستخلصات»، وباقي الخطوات = مدير المنصة.')}<br>
+       • ${LBL('Nobody removes another person’s approval; returning sends the interim back to preparation with the reason.', 'لا يستطيع أحد إزالة تعميد غيره؛ الإرجاع يعيد الجاري للإعداد مع السبب.')}<br>
+       • ${LBL('Any change after approval = a new revision (Rev) that reopens the approvals.', 'أي تعديل بعد التعميد = إصدار جديد (Rev) يعيد فتح التعميدات.')}</div></div>`;
+  SPERM.tab(box.querySelector('[data-perm]'));
+  box.querySelector('[data-a="cfg"]').onclick = () => APV.cfg();
+};
+
+/* ---- the page (221a): menu + screen + bookmarks; SXP/SXM filters keep their places in the control panel ---- */
+PAGES.subinv = v => {
+  const st = SWS.st();
+  v.innerHTML = `<div class="sv sx-v"><div class="sw-wrap">${SWS.menu(st.scr)}<div data-scr></div>${SWS.bookmarks()}</div></div>`;
+  const box = v.querySelector('[data-scr]');
+  ({ reg: SWS.reg, invl: SWS.invl, ws: SWS.ws, int: SWS.int, perm: SWS.perm,
+     subs: b => { b.innerHTML = SWS.cp(`<b>${LBL('Subcontractors', 'مقاولو الباطن')}</b>`) + `<div class="sw-body" data-p></div>`;
+       SCON.paneSubs(b.querySelector('[data-p]'), S.ui.scon = S.ui.scon || {}, can('scon')); },
+     gc: b => { b.innerHTML = SWS.cp(`<b>${LBL('Condition templates', 'نماذج الشروط')}</b>`) + `<div class="sw-body" data-p></div>`;
+       SCON.paneGC(b.querySelector('[data-p]'), S.ui.scon = S.ui.scon || {}); },
+     build: b => { b.innerHTML = SWS.cp(`<a data-sw="reg">${LBL('Contracts', 'العقود')}</a><span class="s">›</span><b>${LBL('Build a new contract', 'مسار بناء عقد جديد')}</b>`) + `<div class="sw-body" data-p></div>`;
+       SCON.paneNew(b.querySelector('[data-p]'), S.ui.scon = S.ui.scon || {}, can('scon')); }
+   }[st.scr] || SWS.reg)(box);
+  SXP.wire(v.querySelector('.sx-pf') || v);
+  v.querySelectorAll('[data-bm]').forEach(b => b.onclick = () => { SWS._bm = SWS._bm === b.dataset.bm ? null : b.dataset.bm; render(true); });
+  const bx = v.querySelector('[data-bmx]'); if (bx) bx.onclick = () => { SWS._bm = null; render(true); };
+  v.querySelectorAll('[data-sw]').forEach(b => b.onclick = () => { const a = b.dataset.sw;
+    if (a === 'mine') { S.ui.sinv = Object.assign(S.ui.sinv || {}, { stg: 'mine' }); return SWS.go('invl'); }
+    if (a === 'guide') return SGUIDE.open();
+    if (a === 'dx') return SDEMO.stop();
+    if (a === 'ws') return SWS.go('ws', { cid: st.cid });
+    if (a.startsWith('pgc:')) { const L = SCON.list(), i = L.findIndex(x => x._id === st.cid) + (+a.slice(4));
+      if (L[i]) SWS.go('ws', { cid: L[i]._id }); return; }
+    if (a.startsWith('pgv:')) { const f = SINV.fileOf(SCON.byId(st.cid)), i = f.L.findIndex(y => y._id === st.vid) + (+a.slice(4));
+      if (f.L[i]) SWS.go('int', { cid: st.cid, vid: f.L[i]._id }); return; }
+    SWS.go(a); });
 };
 
 /* ---------- LISTS & SETTINGS (rebuilt 18-Nov-2026, decision 93) ----------

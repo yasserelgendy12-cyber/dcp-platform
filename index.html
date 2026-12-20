@@ -12281,16 +12281,12 @@ const SGUIDE = {
         [LBL('Due to date', 'المستحق حتى تاريخه'), LBL('total due incl. VAT of the approved interims.', 'إجمالي المستحق شامل الضريبة للجواري المعتمدة.')]]],
       [LBL('Columns of the list', 'أعمدة الجدول'), [
         ['☐', LBL('select one or all invoices for the actions below.', 'تحديد مستخلص أو الكل للإجراءات الجماعية.')],
-        [LBL('Subcontractor', 'المقاول'), LBL('name and number (S01).', 'الاسم ورقمه (S01).')],
-        [LBL('Works · invoice No.', 'الأعمال · رقم المستخلص'), LBL('works of the subcontract, invoice No. project-subcontractor-invoice, category.', 'أعمال العقد، رقم المستخلص (المشروع-المقاول-المستخلص)، التصنيف.')],
-        [LBL('Interims', 'عدد الجواري'), LBL('all interims recorded; below it the last one.', 'كل الجواري المسجلة، وتحته آخر جاري.')],
-        [LBL('Sent to finance', 'المفوترة للمالية'), LBL('interims sent to finance.', 'عدد الجواري المرسلة للمالية.')],
-        [LBL('Last at finance', 'آخر فاتورة لدى المالية'), LBL('its number, sending date and transmittal No.', 'رقمها وتاريخ الإرسال ورقم كشف التحويل.')],
-        [LBL('Work to last approval', 'الأعمال حتى آخر اعتماد'), LBL('cumulative work value to the last approved interim.', 'القيمة التراكمية للأعمال حتى آخر جاري معتمد.')],
-        [LBL('Due incl. VAT', 'المستحق شامل الضريبة'), LBL('due of the approved interims to date.', 'مستحق الجواري المعتمدة حتى تاريخه.')],
-        [LBL('Progress', 'الإنجاز المالي'), LBL('work as % of the subcontract value; ⚠ = quantity above the contract.', 'الأعمال كنسبة من قيمة العقد؛ ⚠ = كمية تتجاوز العقد.')],
-        [LBL('Last interim', 'موقف آخر جاري'), LBL('approval path line and where it stands.', 'خط مسار الاعتماد وأين يقف الجاري.')],
-        [LBL('Contract · Open', 'العقد · فتح'), LBL('preview the subcontract / open the invoice with all its interims.', 'معاينة العقد / فتح المستخلص بجميع جواريه.')]]],
+        [LBL('Invoice / subcontract', 'المستخلص / العقد'), LBL('the last interim and the invoice / subcontract numbers.', 'آخر جاري ورقما المستخلص والعقد.')],
+        [LBL('Subcontractor / works', 'المقاول / الأعمال'), LBL('name and the works of the subcontract.', 'الاسم وأعمال العقد.')],
+        [LBL('Current · Due', 'الحالي · المستحق'), LBL('work and due of the last interim.', 'أعمال ومستحق آخر جاري.')],
+        [LBL('Stage', 'المرحلة'), LBL('where the last interim stands; ⚠ = quantity above the contract.', 'أين يقف آخر جاري؛ ⚠ = كمية تتجاوز العقد.')],
+        [LBL('Awaiting you', 'بانتظارك'), LBL('the next step is yours.', 'الخطوة التالية عندك.')],
+        [LBL('Side panel', 'اللوحة الجانبية'), LBL('click a row: approval stages, actions by state, summary, checks, measurement & attachments, log & notes.', 'اضغط الصف: مراحل الاعتماد، إجراءات حسب الحالة، الملخص، الفحوصات، الحصر والمرفقات، السجل والملاحظات.')]]],
       [LBL('Selected invoices', 'عند تحديد مستخلصات'), [
         [LBL('Download zip', 'تنزيل مضغوط'), LBL('Excel + PDF of the last interim of each.', 'Excel و PDF لآخر جاري في كل مستخلص.')],
         [LBL('Send to finance', 'إرسال للمالية'), LBL('approved, not yet sent – one transmittal No. + Excel.', 'المعتمد غير المرسل فقط – بكشف تحويل واحد برقم وملف Excel.')],
@@ -12601,7 +12597,10 @@ SINV.tab = box => {
   const C = APV.chain('sinv'), sh = x => String(APV.sname(x)).split(' – ')[0];
   // the models of every invoice of the projects picked (computed inside each project)
   const M = SXP.each(P => SINV.files().map(f => { const s = SCON.sub(f.c.subId) || {}, g = SINV.stage(f), its = new Map(); ((f.c.ap || f.c).items || []).forEach(it => { const p = ADICT.path(it.act); if (p && p.item) its.set(p.item, p.itemN); });
+    const lx = f.last ? f.X.get(f.last._id) : null, ym = todayISO().slice(0, 7);
+    const sentM = f.L.filter(v => SINV.sent(v) && String((v.fin || {}).at || '').startsWith(ym));
     const m = { f, id: f.c._id, cur: P.cur, arch: f.arch, sub: `${P.id}|${f.c.subId}`, subN: SCON.subName(s), cat: f.c.cat || '', catN: f.c.cat ? ADICT.catName(f.c.cat) : '', its, g, over: f.over, due: f.due, mine: SINV.mineF(f),
+      overOpen: !!(lx && lx.over), curV: lx ? lx.cur : 0, dueV: lx ? lx.due : 0, sentMN: sentM.length, sentMV: sum(sentM, v => (f.X.get(v._id) || {}).due || 0),
       q: [SCON.subName(s), f.c.title, f.c.no, SINV.fileRef(f.c), s.no, P.p.code, P.p.number].join(' ').toLowerCase(), ck: SLNK.checks(f).filter(x => !x.i) };
     m.cells = SINV.rowCells(f, s, g, m, P); return m; }));
   const A = M, N0 = A.filter(m => !m.arch), F = A.filter(m => st.stg === 'arch' ? m.arch : !m.arch), cnt = fn => N0.filter(fn).length;
@@ -12611,7 +12610,9 @@ SINV.tab = box => {
   const items = new Map(); F.forEach(m => m.its.forEach((n, k) => items.set(k, n)));
   const cats = [...new Map(F.filter(m => m.cat).map(m => [m.cat, m.catN]))], subs = [...new Map(F.map(m => [m.sub, m.subN + (multi ? ` (${SXP.code(m.pj)})` : '')]))].sort((a, b) => a[1].localeCompare(b[1]));
   const nArch = A.filter(m => m.arch).length;
-  box.innerHTML = `<div class="si-top">
+  const kpi = (label, val, cls) => `<div class="si-kpi ${cls || ''}"><span>${label}</span><b>${val}</b></div>`;
+  box.innerHTML = `${SINV.css218}<div class="si-kpis">${kpi(LBL('Awaiting me', 'بانتظاري'), fmtN(cnt(STG.mine)), 'me')}${kpi(LBL('In approval', 'قيد الاعتماد'), fmtN(cnt(m => /^step:/.test(m.g.k) && !m.g.draft)))}${kpi(LBL('Approved – not sent to finance', 'معتمد ولم يُرسل للمالية'), fmtN(cnt(STG.send)), 'ok')}${kpi(LBL('Sent to finance this month', 'أُرسل للمالية هذا الشهر'), `${fmtN(sum(N0, m => m.sentMN))} · ${fmtN(sum(N0, m => m.sentMV), 0)} ${LBL('SAR', 'ريال')}`, 'fin')}${kpi(LBL('Open quantity overruns', 'تجاوزات كمية مفتوحة'), fmtN(cnt(m => m.overOpen)), cnt(m => m.overOpen) ? 'bad' : '')}</div>
+  <div class="si-top">
     <div class="si-tb">${ed ? `<button class="btn pri si-new" data-new>${ic('plus')}${LBL('New interim', 'جاري جديد')}</button>` : ''}
       <input class="in search" data-q value="${h(st.q)}" placeholder="${h(LBL('Search subcontractor, works, contract, invoice No.…', 'بحث بالمقاول أو الأعمال أو العقد أو رقم المستخلص…'))}">
       ${SXM.html('sub', LBL('Subcontractor', 'المقاول'), subs, st.sub)}${SXM.html('cat', LBL('Category', 'التصنيف'), cats.map(([k, n]) => [k, `${k} · ${n}`]), st.cat)}${SXM.html('item', LBL('Work item', 'بند الأعمال'), [...items].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => [k, `${k} · ${n}`]), st.item)}
@@ -12622,7 +12623,7 @@ SINV.tab = box => {
       <div class="si-qg"><em>${LBL('Awaiting approval', 'بانتظار تعميد')}</em>${chip('wait', LBL('any step', 'أي مرحلة'), cnt(STG.wait), 'wt')}${C.map(x => chip('step:' + x.k, h(sh(x)), cnt(m => test('step:' + x.k, m)), 'wt')).join('')}</div>
       <div class="si-qg">${chip('draft', LBL('Draft', 'مسودة'), cnt(STG.draft))}${chip('ret', LBL('Returned', 'معادة'), cnt(STG.ret), 'bad')}${chip('send', LBL('Approved – to send', 'معتمدة – للإرسال'), cnt(STG.send), 'ok')}${chip('sent', LBL('Sent to finance', 'مرسلة للمالية'), cnt(STG.sent), 'fin')}${chip('final', LBL('Final – closed', 'ختامي مغلق'), cnt(STG.final))}${nArch ? chip('arch', LBL('Archived', 'مؤرشفة'), nArch) : ''}</div></div></div>
     <div class="si-sb" data-sb></div>
-    <div class="tw sv-tw sx-tw" data-t></div>`;
+    <div class="si-split" data-split><div class="tw sv-tw sx-tw" data-t></div><aside class="si-pan" data-pan hidden></aside></div>`;
   let R = [];
   const bar = () => { const S2 = R.filter(m => m.cur && sel.has(m.id)).map(m => m.f), el = box.querySelector('[data-sb]'); [...sel].forEach(id => { if (!R.some(m => m.cur && m.id === id)) sel.delete(id); });
     if (!S2.length) { el.innerHTML = ''; el.classList.remove('on'); return; }
@@ -12633,9 +12634,11 @@ SINV.tab = box => {
   const draw = () => { const q = st.q.toLowerCase();
     R = F.filter(m => (!st.sub.length || st.sub.includes(m.sub)) && (!st.cat.length || st.cat.includes(m.cat)) && (!st.item.length || st.item.some(k => m.its.has(k))) && test(st.stg, m) && (!st.over || m.over) && (!q || m.q.includes(q)));
     const own = R.filter(m => m.cur), all = own.length && own.every(m => sel.has(m.id));
-    box.querySelector('[data-t]').innerHTML = `<table class="t si-ft ${multi ? 'mp' : ''}"><colgroup><col class="w-ck">${multi ? '<col class="w-pj">' : ''}<col class="w-sb"><col><col class="w-in"><col class="w-tm"><col class="w-m"><col class="w-m"><col class="w-p"><col class="w-fn"><col class="w-ap"><col class="w-ac"></colgroup><thead><tr><th class="c"><input type="checkbox" data-ca ${all ? 'checked' : ''} title="${h(LBL('Select all (project open)', 'تحديد الكل (المشروع المفتوح)'))}"></th>${multi ? `<th>${LBL('Project', 'المشروع')}</th>` : ''}<th>${LBL('Subcontractor', 'المقاول')}</th><th>${LBL('Works · invoice No.', 'الأعمال · رقم المستخلص')}</th><th class="c">${LBL('Interims', 'الجواري')}</th><th>${LBL('Contract conditions', 'شروط العقد')}</th><th class="n">${LBL('Work to last approval', 'الأعمال حتى آخر اعتماد')}</th><th class="n">${LBL('Due incl. VAT', 'المستحق شامل الضريبة')}</th><th>${LBL('Progress', 'الإنجاز المالي')}</th><th>${LBL('Finance', 'المالية')}</th><th>${LBL('Last interim – approval', 'موقف آخر جاري')}</th><th></th></tr></thead><tbody>${R.map(m => `<tr class="clk ${m.mine ? 'me' : ''} ${m.cur && sel.has(m.id) ? 'sel' : ''} ${m.cur ? '' : 'xp'}" data-o="${h(m.id)}" data-pj="${h(m.pj.id)}"><td class="c">${m.cur ? `<input type="checkbox" data-ck ${sel.has(m.id) ? 'checked' : ''}>` : ''}</td>${multi ? `<td><span class="sx-cd" title="${h(projTitle(m.pj.p))}" dir="ltr">${h(SXP.code(m.pj))}</span></td>` : ''}${m.cells}</tr>`).join('')}</tbody></table>
+    box.querySelector('[data-t]').innerHTML = `<table class="t si-ft si-ft218 ${multi ? 'mp' : ''}"><thead><tr><th class="c"><input type="checkbox" data-ca ${all ? 'checked' : ''} title="${h(LBL('Select all (project open)', 'تحديد الكل (المشروع المفتوح)'))}"></th>${multi ? `<th>${LBL('Project', 'المشروع')}</th>` : ''}<th>${LBL('Invoice / subcontract', 'المستخلص / العقد')}</th><th>${LBL('Subcontractor / works', 'المقاول / الأعمال')}</th><th class="n">${LBL('Current', 'الحالي')}</th><th class="n">${LBL('Due', 'المستحق')}</th><th>${LBL('Stage', 'المرحلة')}</th><th>${LBL('Awaiting you', 'بانتظارك')}</th><th></th></tr></thead><tbody>${R.map(m => `<tr class="clk ${m.mine ? 'me' : ''} ${m.cur && sel.has(m.id) ? 'sel' : ''} ${st.selId === m.id && m.cur ? 'pan-on' : ''} ${m.cur ? '' : 'xp'}" data-o="${h(m.id)}" data-pj="${h(m.pj.id)}" tabindex="0"><td class="c">${m.cur ? `<input type="checkbox" data-ck ${sel.has(m.id) ? 'checked' : ''}>` : ''}</td>${multi ? `<td><span class="sx-cd" title="${h(projTitle(m.pj.p))}" dir="ltr">${h(SXP.code(m.pj))}</span></td>` : ''}${m.cells}</tr>`).join('')}</tbody></table>
       ${R.length ? '' : `<div class="empty sv-em">${F.length ? LBL('No invoice matches the filters', 'لا يوجد مستخلص مطابق للفلاتر') : LBL('No approved subcontract yet: prepare and approve one in the Subcontracts tab – its invoice appears here.', 'لا يوجد عقد معتمد بعد: جهّز عقداً واعتمده من تبويب العقود ليظهر مستخلصه هنا.')}</div>`}`;
+    box.querySelectorAll('[data-o]').forEach(r => r.onkeydown = e => { if (e.key === 'Enter' && !e.target.closest('input,button')) r.click(); });
     box.querySelectorAll('[data-o]').forEach(r => r.onclick = e => { if (e.target.closest('[data-ck]')) return; const b = e.target.closest('[data-a]'), m = R.find(x => x.id === r.dataset.o && x.pj.id === r.dataset.pj); if (!m) return;
+      if (m.cur && !(b && b.dataset.a === 'c')) { st.selId = m.id; draw(); SINV.panel218(box, m, st); return; }
       const run = () => (b && b.dataset.a === 'c') ? SCON.open(m.id) : SINV.file(m.id); if (m.cur) return run(); SXP.open(m.pj, run); });
     box.querySelectorAll('[data-ck]').forEach(c => c.onchange = () => { const id = c.closest('tr').dataset.o; if (c.checked) sel.add(id); else sel.delete(id); c.closest('tr').classList.toggle('sel', c.checked); const ca = box.querySelector('[data-ca]'); if (ca) ca.checked = own.every(m => sel.has(m.id)); bar(); });
     const ca = box.querySelector('[data-ca]'); if (ca) ca.onchange = () => { own.forEach(m => ca.checked ? sel.add(m.id) : sel.delete(m.id)); draw(); };
@@ -12647,18 +12650,16 @@ SINV.tab = box => {
   const cl = box.querySelector('[data-clr]'); if (cl) cl.onclick = () => { S.ui.sinv = { q: '', sub: [], cat: [], item: [], stg: '', over: false }; render(true); };
   const nb = box.querySelector('[data-new]'); if (nb) nb.onclick = () => SINV.newDlg();
   draw();
+  if (st.selId) { const m = M.find(x => x.cur && x.id === st.selId); if (m) SINV.panel218(box, m, st); }
 };
 // the cells of one invoice row (inside its project): one line each + one small line, the same height on every row
-SINV.rowCells = (f, s, g, m) => { const ls = SINV.lastSent(f), tm = SLNK.short(f.c), t = SLNK.terms(f.c), two = (a, b, cls) => `<div class="c1 ${cls || ''}">${a}</div><div class="c2">${b}</div>`;
-  const pct = t.byMeas ? `<span class="tiny muted" title="${h(LBL('Re-measured contract without quantities: paid by measurement', 'عقد إعادة قياس بدون كميات: يُصرف حسب الطبيعة'))}">${LBL('by measurement', 'حسب الطبيعة')}</span>` : `<div class="si-pb"><i style="width:${Math.min(100, f.pct).toFixed(1)}%"></i></div><span class="tiny ${f.pct > 100.05 ? 'bad' : ''}">${fmtN(f.pct, 1)}%</span>`;
-  return `<td title="${h(SCON.subName(s))}">${two(`<b dir="auto">${h(SCON.subName(s))}</b>`, `<span dir="ltr">${h(s.no || '—')}</span>${f.c._demo ? ` · <span class="bdg warn">${LBL('demo', 'تجريبي')}</span>` : ''}${f.arch ? ` · <span class="bdg">${LBL('archived', 'مؤرشف')}</span>` : ''}`)}</td>
-    <td title="${h(f.c.title || '')}">${two(`<span dir="auto">${h(f.c.title || '')}</span>`, `<span dir="ltr">${h(f.c.invNo ? SINV.fileRef(f.c) : f.c.no)}</span>${f.c.cat ? ` · ${h(ADICT.catName(f.c.cat))}` : ''}`)}</td>
-    <td class="c">${two(`<b class="si-cnt">${fmtN(f.L.length)}</b>`, f.last ? h(SINV.nm(f.last)) : '—')}</td>
-    <td class="sl-tc" title="${h([`${f.c.no} Rev ${t.rev}`, tm.l1, tm.l2, ...m.ck.map(x => '⚠ ' + x.t)].join('\n'))}">${two(`${m.ck.length ? `<span class="bad">${ic('warn')}</span>` : ''}<span>${h(tm.l1)}</span>`, `<span dir="ltr">${h(f.c.no)}${t.rev ? ` R${t.rev}` : ''}</span> · ${h(tm.l2)}`)}</td>
-    <td class="n">${fmtN(f.work, 2)}</td><td class="n"><b>${fmtN(f.due, 2)}</b></td>
-    <td><div class="si-pc">${pct}${f.over ? `<span class="bad" title="${h(LBL('Cumulative quantity above the subcontract quantity', 'كمية تراكمية أكبر من كمية العقد'))}">${ic('warn')}</span>` : ''}</div></td>
-    <td>${two(`<b class="si-cnt fin ${f.sentL.length ? '' : 'z'}">${fmtN(f.sentL.length)}</b>${ls ? ` <span dir="ltr" class="si-ref" title="${h(SINV.ref(ls))}">${h(FN.ref(SINV.ref(ls)))}</span>` : ''}`, ls ? `${h(D.fmt(String(ls.fin.at || '').slice(0, 10)))}${ls.fin.tr ? ` · ${h(ls.fin.tr)}` : ''}` : LBL('not sent yet', 'لم يُرسل بعد'))}</td>
-    <td>${f.last && f.last.src !== 'imp' ? APV.line(f.last, 'sinv', { mini: 1 }) : `<span class="tiny muted">${h(g.t)}</span>`}</td>
+SINV.rowCells = (f, s, g, m) => { const two = (a, b, cls) => `<div class="c1 ${cls || ''}">${a}</div><div class="c2">${b}</div>`;
+  const cls = { send: 'ok', sent: 'info', final: 'ok', ret: 'bad', imp: 'info' }[g.k] || (/^step:/.test(g.k) && !g.draft ? 'warn' : '');
+  return `<td>${two(`<b>${f.last ? h(SINV.nm(f.last)) : LBL('No interim yet', 'لا توجد جواري بعد')}</b>`, `<span dir="ltr">${h(f.c.invNo ? SINV.fileRef(f.c) : f.c.no)}</span> · ${h(f.c.no)}`)}</td>
+    <td title="${h(f.c.title || '')}">${two(`<b dir="auto">${h(SCON.subName(s))}</b>`, `<span dir="auto">${h(f.c.title || '')}</span>${f.c._demo ? ` · <span class="bdg warn">${LBL('demo', 'تجريبي')}</span>` : ''}${f.arch ? ` · <span class="bdg">${LBL('archived', 'مؤرشف')}</span>` : ''}`)}</td>
+    <td class="n">${f.last ? fmtN(m.curV, 2) : '—'}</td><td class="n"><b>${f.last ? fmtN(m.dueV, 2) : '—'}</b></td>
+    <td><span class="bdg ${cls}">${h(g.t)}</span>${f.over ? ` <span class="bad" title="${h(LBL('Cumulative quantity above the subcontract quantity', 'كمية تراكمية أكبر من كمية العقد'))}">${ic('warn')}</span>` : ''}</td>
+    <td>${m.mine ? `<span class="si-mine">${LBL('Awaiting you', 'بانتظارك')}</span>` : '<span class="tiny muted">—</span>'}</td>
     <td class="c nw"><button class="btn sm ghost" data-a="c" title="${h(LBL('View the subcontract', 'معاينة العقد'))}">${ic('doc')}</button><button class="btn sm" data-a="o">${ic('eye')}${LBL('Open', 'فتح')}</button></td>`; };
 
 /* ---- selection actions (decision 179): zip, one transmittal to finance, delete / archive under the agreed controls ---- */
@@ -12682,7 +12683,7 @@ SINV.zip = async L => { const V = L.map(f => f.last).filter(Boolean); if (!V.len
   const tb = toast(`${LBL('Preparing', 'جاري التجهيز')} ${fmtN(V.length)}…`, 'info'); void tb; const files = [], enc = async b => new Uint8Array(await b.arrayBuffer());
   for (const v of V) { const nm = FN.clean ? FN.clean(SINV.ref(v)) : SINV.ref(v);
     files.push({ name: `${nm}.xlsx`, data: await enc(await SINV.xlsxBlob(v)) });
-    try { files.push({ name: `${nm}${v.rev ? ' Rev ' + v.rev : ''}.pdf`, data: await enc(await PDFX.fromHTML(SINV.html(v, { pdf: 1 }), { landscape: true, title: SINV.ref(v), foot: `${FN.pfx()} · ${SINV.ref(v)}` })) }); } catch (e) { toast(`PDF ${SINV.ref(v)}: ${e.message}`, 'bad'); } }
+    try { files.push({ name: `${nm}${v.rev ? ' Rev ' + v.rev : ''}.pdf`, data: await enc(await PDFX.fromHTML(SINV.htmlCo(v, { pdf: 1 }), { landscape: false, title: SINV.ref(v), foot: `${FN.pfx()} · ${SINV.ref(v)}` })) }); } catch (e) { toast(`PDF ${SINV.ref(v)}: ${e.message}`, 'bad'); } }
   const z = await XLSXW.zip(files); saveOutput(FN.name('Subcontractor Invoices', 'zip'), new Blob([z], { type: 'application/zip' }), 'Exports'); };
 // one transmittal to finance for the approved interims not sent yet
 SINV.trNo = () => { const n = Math.max(0, ...SINV.invL().map(v => +((v.fin && v.fin.tr || '').match(/(\d+)$/) || [0, 0])[1])); return `${FN.pfx()}-TR-${String(n + 1).padStart(3, '0')}`; };
@@ -12725,7 +12726,7 @@ SINV.file = (conId, sel) => {
     <div class="fv-r2">${F.L.length ? `<div class="fv-tabs">${F.L.map(y => { const t = SINV.st(y); return `<button class="${v && y._id === v._id ? 'on' : ''} st-${t}" data-v="${y._id}"><i>${t === 'ok' ? '✓' : t === 'ret' ? '!' : '•'}</i>${h(SINV.nm(y))}${y.rev ? ` <small>Rev ${y.rev}</small>` : ''}</button>`; }).join('')}</div>` : ''}${v && v.src !== 'imp' ? APV.line(v, 'sinv', { sm: 1 }) : ''}</div>
     ${v ? `<div class="fv-m"><div class="fv-d">${v.fin && v.fin.st === 'held' ? `<div class="notice warn">${ic('warn')}<div>${LBL('Finance on hold – the edited interim awaits approval', 'التحويل للمالية موقوف – الجاري المعدّل بانتظار الاعتماد')}</div></div>` : ''}${v.pdf ? `<div class="fv-pdf">${ic('file')}<a href="#" data-op>${h(v.pdf.name)}</a> · ${h(v.pdf.kind === 'cloud' ? 'OneDrive' : LBL('data folder', 'مجلد البيانات'))}</div>` : ''}<iframe class="si-doc" data-doc></iframe></div><aside class="fv-ap" data-apw></aside></div>`
       : `<div class="empty sv-em">${LBL('No interim yet. Start with Interim No. 1.', 'لا توجد جواري بعد. ابدأ بجاري رقم 1.')}</div>`}`,
-    foot: v ? `${SINV.canDel(v) && isLast ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}<span class="sp"></span><button class="btn" data-xl>${ic('dl')}Excel</button><button class="btn" data-pr>${ic('print')}${LBL('Print', 'طباعة')}</button>${s === 'ok' && v.src !== 'imp' && !v._demo && (APV.isApprover('sinv') || S.user.pman) ? `<button class="btn" data-mk>${ic('file')}${v.pdf ? LBL('Make the approved PDF again', 'إعادة إنشاء PDF المعتمد') : LBL('Make the approved PDF', 'إنشاء PDF المعتمد')}</button>` : ''}${SINV.canEdit() && isLast && v.src !== 'imp' ? `<button class="btn pri" data-ed>${ic('pen')}${T('edit')}</button>` : ''}` : false,
+    foot: v ? `${SINV.canDel(v) && isLast ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}<span class="sp"></span><button class="btn" data-xl>${ic('dl')}Excel</button><button class="btn" data-pr>${ic('print')}${LBL('Print (company form)', 'طباعة نموذج الشركة')}</button><button class="btn" data-prd>${ic('print')}${LBL('Detailed form', 'النموذج التفصيلي')}</button>${s === 'ok' && v.src !== 'imp' && !v._demo && (APV.isApprover('sinv') || S.user.pman) ? `<button class="btn" data-mk>${ic('file')}${v.pdf && (v.pdf.rev || 0) === (v.rev || 0) ? LBL('Make the approved PDF again', 'إعادة إنشاء PDF المعتمد') : LBL('Make the approved PDF', 'إنشاء PDF المعتمد')}</button>` : ''}${SINV.canEdit() && isLast && v.src !== 'imp' ? `<button class="btn pri" data-ed>${ic('pen')}${T('edit')}</button>` : ''}` : false,
     onMount: (el, close) => {
       const re = id => { close(); render(true); SINV.file(conId, id); };
       el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => re(b.dataset.v));
@@ -12733,15 +12734,15 @@ SINV.file = (conId, sel) => {
       const nx = el.querySelector('[data-nx]'); if (nx) nx.onclick = () => { const fn = el.querySelector('[data-fn]').checked; close(); SINV.next(c, fn); };
       const go = el.querySelector('[data-go]'); if (go) go.onclick = () => { close(); SINV.edit(F.open); };
       if (!v) return;
-      const fr = el.querySelector('[data-doc]'); const d = fr.contentWindow.document; d.open(); d.write(SINV.html(v, { screen: 1 })); d.close();
+      const fr = el.querySelector('[data-doc]'); const d = fr.contentWindow.document; d.open(); d.write(SINV.htmlCo(v, { screen: 1 })); d.close();
       const w = el.querySelector('[data-apw]');
       if (v.src === 'imp') w.innerHTML = `<div class="notice info">${ic('info')}<div>${LBL('Past invoice imported as approved – the new interims continue from it.', 'مستخلص سابق مستورد كمعتمد – تُكمل الجواري الجديدة عليه.')}${v.imp ? `<br><span class="tiny">${h(v.imp.by || '')} · ${h(TS(v.imp.at, 16))}${v.imp.file ? ' · ' + h(v.imp.file) : ''}</span>` : ''}</div></div>`;
       else { w.innerHTML = SXR.box(v) + APV.panel(v, 'sinv', null, { fin: v }); SXR.wire(w, v, (d2, what) => { SINV.save(d2, what); toast(T('saved'), 'ok'); re(d2._id); }); APV.wire(w, v, 'sinv', async (d2, what) => { const was = SINV.st(v0) === 'ok'; SINV.save(d2, what); toast(T('saved'), 'ok'); close(); render(true);
         if (!was && SINV.st(d2) === 'ok' && !d2._demo) await SINV.makePdf(d2); SINV.file(conId, d2._id); }); }
       if (!v._demo) { w.insertAdjacentHTML('afterbegin', `<div data-sgw>${SGN.box(v, 'inv')}</div>`); SGN.wire(w.querySelector('[data-sgw]'), v, 'inv', SINV.con(v), SGN.saveInv, () => re(v._id)); }   // decision 186
-      el.querySelector('[data-pr]').onclick = () => SINV.print(v); el.querySelector('[data-xl]').onclick = () => SINV.xlsx(v);
+      el.querySelector('[data-pr]').onclick = () => SINV.printCo(v); el.querySelector('[data-prd]').onclick = () => SINV.printDet(v); el.querySelector('[data-xl]').onclick = () => SINV.xlsx(v);
       const op = el.querySelector('[data-op]'); if (op) op.onclick = e => { e.preventDefault(); SFILE.open(v.pdf); };
-      const mk = el.querySelector('[data-mk]'); if (mk) mk.onclick = async () => { mk.disabled = true; await SINV.makePdf(v); re(v._id); };
+      const mk = el.querySelector('[data-mk]'); if (mk) mk.onclick = async () => { mk.disabled = true; await SINV.makePdf(v, 1); re(v._id); };
       const e = el.querySelector('[data-ed]'); if (e) e.onclick = () => { close(); SINV.edit(v); };
       const dl = el.querySelector('[data-del]'); if (dl) dl.onclick = async () => { if (await SINV.delOne(v0)) { SINV.drDel(v0); close(); render(true); SINV.file(conId); } };
     } });
@@ -12877,6 +12878,146 @@ SINV.impPreview = (R, fname, apply) => modal({ title: `${LBL('Interim Excel', 'E
 
 /* ---- the page: two tabs; permissions in a window from the corner ---- */
 SPERM.open = () => modal({ title: LBL('Permissions of this page', 'صلاحيات هذه الصفحة'), size: 'lg sp-md', body: '<div data-pb></div>', foot: false, onMount: (el, close) => SPERM.tab(el.querySelector('[data-pb]'), close) });
+/* ---- decision 218 (Issue #19): KPI strip, simplified table and the side detail panel.
+   Display only: the editor, approval path, sending to finance and calculations are the
+   existing ones; the panel reads SINV.fig and reuses APV.panel / SXR.box for actions. ---- */
+SINV.css218 = `<style>
+.si-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+.si-kpi{border:1px solid var(--line,#DCE3EC);border-radius:8px;padding:8px 10px;background:var(--card,#fff)}
+.si-kpi span{display:block;font-size:12px;color:var(--ink2,#4A5668)}
+.si-kpi b{font-size:20px;font-variant-numeric:tabular-nums}
+.si-kpi.me{border-color:#D71920;box-shadow:inset 0 0 0 1px #D71920}.si-kpi.me b{color:#C62828}
+.si-kpi.ok b{color:#0E8A5F}.si-kpi.bad b{color:#C62828}.si-kpi.fin b{color:#1F5FAD}
+.si-split{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.si-split.has-pan{grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr)}
+.si-ft218{table-layout:auto}.si-ft218 td{white-space:normal}
+.si-ft218 .bdg{white-space:normal;line-height:1.35}
+.si-split.has-pan .si-ft218{font-size:12.5px}
+.si-split.has-pan .si-ft218 .btn{padding:2px 6px}
+.si-ft218 tr.pan-on td{background:#EAF1FB}
+.si-mine{color:#C62828;font-weight:700;font-size:12.5px}
+.si-pan{border:1px solid var(--line,#DCE3EC);border-radius:10px;overflow:hidden;background:var(--card,#fff);min-width:0}
+.si-pan-h{padding:10px 12px;border-bottom:1px solid var(--line,#DCE3EC);display:flex;gap:8px;align-items:flex-start}
+.si-pan-h b{font-size:15.5px}.si-pan-h .sub{font-size:12.5px;color:var(--ink2,#4A5668)}
+.si-pan .apl{padding:8px 10px 2px}
+.si-pan-a{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line,#DCE3EC)}
+.si-pan-a .btn{min-height:36px}
+.si-pan-t{display:flex;gap:2px;padding:0 8px;border-bottom:1px solid var(--line,#DCE3EC);flex-wrap:wrap}
+.si-pan-t button{background:none;border:0;border-bottom:2px solid transparent;padding:8px 10px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink2,#4A5668)}
+.si-pan-t button.on{color:inherit;font-weight:700;border-bottom-color:#D71920}
+.si-pan-b{padding:10px 12px}
+.si-lad{width:100%;border-collapse:collapse;font-size:13.5px}
+.si-lad th{text-align:start;font-weight:500;padding:5px 8px;border-bottom:1px dashed var(--line,#DCE3EC)}
+.si-lad td{text-align:end;padding:5px 8px;border-bottom:1px dashed var(--line,#DCE3EC);font-variant-numeric:tabular-nums;white-space:nowrap}
+.si-lad tr.rd th,.si-lad tr.rd td{color:#C62828}.si-lad tr.b th,.si-lad tr.b td{font-weight:700}
+.si-lad tr.tt th,.si-lad tr.tt td{font-weight:700;font-size:15px;border-top:2px solid #0F2A4A}
+.si-pan-b h4{margin:12px 0 4px;font-size:14px}
+.si-chk{list-style:none;margin:0;padding:0}
+.si-chk li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line,#DCE3EC);font-size:13.5px}
+.si-chk i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;color:#fff;font-style:normal;text-align:center;line-height:20px;font-size:12px}
+.si-chk i.ok{background:#0E8A5F}.si-chk i.warn{background:#B76E00}.si-chk i.bad{background:#C62828}
+.si-meas{font-size:13px}.si-meas b{display:block;margin-top:8px}
+.si-att{margin-top:12px;border:1px dashed var(--line,#DCE3EC);border-radius:8px;padding:10px}
+@media(max-width:900px){.si-split.has-pan{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.si-kpis{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.si-ft218{font-size:12.5px}.si-ft218 th,.si-ft218 td{padding:6px 4px}}
+</style>`;
+SINV.checks218 = (f, v, x) => {
+  const out = [], val = f.val;
+  const over = x.rows.filter(r => r.over);
+  out.push(over.length ? { k: 'bad', t: `${LBL('Cumulative quantity above the subcontract quantity', 'كمية تراكمية تتجاوز كمية العقد')}: ${over.map(r => `${r.no || ''} ${r.desc || ''} (${fmtN(r.tq, 2)} > ${fmtN(r.cq0, 2)})`).join('، ')}` }
+    : { k: 'ok', t: LBL('No cumulative quantity above the subcontract quantity', 'لا توجد كمية تراكمية تتجاوز كمية العقد') });
+  const neg = x.rows.filter(r => N(r.q) < 0);
+  out.push(neg.length ? { k: 'bad', t: `${LBL('Negative current quantity', 'كمية حالية سالبة')}: ${neg.map(r => `${r.no || ''} ${r.desc || ''} (${fmtN(r.q, 2)})`).join('، ')}` }
+    : { k: 'ok', t: LBL('No negative current quantity', 'لا توجد كمية حالية سالبة') });
+  const rem = val - x.prev;
+  out.push(val && x.cur > rem + 0.005 ? { k: 'warn', t: `${LBL('Current work exceeds the remaining subcontract value', 'الحالي يتجاوز المتبقي من قيمة العقد')} (${fmtN(x.cur, 2)} > ${fmtN(rem, 2)})` }
+    : { k: 'ok', t: LBL('Current work does not exceed the remaining subcontract value', 'الحالي لا يتجاوز المتبقي من قيمة العقد') });
+  const pend = typeof SXR !== 'undefined' ? SXR.pend(v) : [];
+  out.push(pend.length ? { k: 'warn', t: `${LBL('Rows not in the contract awaiting the project manager', 'بنود خارج العقد بلا تعميد مدير المشروع')}: ${pend.map(r => r.desc || '').join('، ')}` }
+    : { k: 'ok', t: LBL('No row outside the contract without approval', 'لا يوجد بند خارج العقد بلا تعميد') });
+  const prevBad = f.L.filter(o => N(o.no) < N(v.no) && SINV.st(o) !== 'ok');
+  out.push(prevBad.length ? { k: 'warn', t: `${LBL('An earlier interim is not approved yet', 'مستخلص سابق غير معتمد')}: ${prevBad.map(o => SINV.nm(o)).join('، ')}` }
+    : { k: 'ok', t: LBL('All earlier interims are approved', 'كل المستخلصات السابقة معتمدة') });
+  return out;
+};
+SINV.panel218 = (box, m, st) => {
+  const pan = box.querySelector('[data-pan]'), split = box.querySelector('[data-split]');
+  if (!pan) return;
+  const f = SINV.fileOf(m.f.c), c = f.c, sub = SCON.sub(c.subId) || {};
+  const v = (st.panV && f.L.find(y => y._id === st.panV)) || f.open || f.last;
+  split.classList.add('has-pan'); pan.hidden = false;
+  const close = () => { st.selId = ''; st.panV = ''; pan.hidden = true; split.classList.remove('has-pan'); box.querySelectorAll('tr.pan-on').forEach(r => r.classList.remove('pan-on')); };
+  if (!v) {
+    pan.innerHTML = `<div class="si-pan-h"><div><b>${h(SCON.subName(sub))}</b><div class="sub">${h(c.title || '')} · ${h(c.no)}</div></div><span class="sp"></span><button class="btn sm ghost" data-px>${ic('x')}</button></div>
+      <div class="si-pan-b"><div class="empty">${LBL('No interim yet. Start with Interim No. 1.', 'لا توجد جواري بعد. ابدأ بجاري رقم 1.')}</div>
+      ${SINV.canEdit() && c.ap && !f.closed ? `<button class="btn pri" data-pnx>${ic('plus')}${LBL('Interim No.', 'جاري رقم')} ${f.nextNo}</button>` : ''}</div>`;
+    pan.querySelector('[data-px]').onclick = close;
+    const nx = pan.querySelector('[data-pnx]'); if (nx) nx.onclick = () => SINV.next(c);
+    return;
+  }
+  const x = SINV.fig(v), s = SINV.st(v), isLast = f.last && v._id === f.last._id, ptab = st.ptab || 'sum';
+  const money = a => fmtN(a, 2);
+  const lad = lines => `<table class="si-lad">${lines.map(ln => `<tr class="${ln.tt ? 'tt' : ln.b ? 'b' : ln.rd ? 'rd' : ''}"><th>${ln.l}</th><td>${money(ln.a)}</td></tr>`).join('')}</table>`;
+  const pos = [
+    { l: LBL('Approved subcontract value', 'قيمة العقد المعتمدة'), a: f.val },
+    { l: LBL('Executed %', 'نسبة المنفذ'), a: null, t: `${fmtN(f.val ? x.tot / f.val * 100 : 0, 1)}%` },
+    { l: LBL('Retention held to date', 'المحتجز حتى تاريخه'), a: x.prevRet + x.ret },
+    ...(x.advAmt ? [{ l: LBL('Advance payment balance', 'رصيد الدفعة المقدمة'), a: x.advAmt - x.prevAdv - x.adv }] : []),
+    { l: LBL('Remaining of the subcontract', 'المتبقي من العقد'), a: f.val - x.tot, b: 1 }
+  ];
+  const meas = x.rows.filter(r => r.m && r.m.length);
+  const panes = {
+    sum: `${lad(SINV.coLines(v, x))}<h4>${LBL('Subcontract position', 'موقف العقد')}</h4><table class="si-lad">${pos.map(ln => `<tr class="${ln.b ? 'b' : ''}"><th>${ln.l}</th><td>${ln.t || money(ln.a)}</td></tr>`).join('')}</table>`,
+    chk: `<ul class="si-chk">${SINV.checks218(f, v, x).map(k => `<li><i class="${k.k}">${k.k === 'ok' ? '✓' : k.k === 'warn' ? '!' : '×'}</i><span>${h(k.t)}</span></li>`).join('')}</ul><div class="tiny muted" style="margin-top:6px">${LBL('Checks warn only; they do not block anything the current code does not block.', 'الفحوصات للعرض والتحذير فقط، ولا تمنع ما لا يمنعه الكود الحالي.')}</div>`,
+    meas: `${meas.length ? meas.map(r => `<div class="si-meas"><b>${h(r.no ? r.no + ' – ' : '')}${h(r.desc || '')} (${h(UNIT.nm(r.unit))})</b>${r.m.map(mm => `<div>${h(mm.loc || '')}: <b style="display:inline">${fmtN(mm.q, 2)}</b>${mm.n ? ` · ${h(mm.n)}` : ''}</div>`).join('')}<div class="tiny muted">${LBL('Total', 'الإجمالي')} ${fmtN(sum(r.m, mm => mm.q), 2)}</div></div>`).join('') : `<div class="empty">${LBL('No measurement sheet on this interim', 'لا يوجد حصر كميات في هذا المستخلص')}</div>`}
+      <div class="si-att"><b>${LBL('Attachments', 'المرفقات')}</b> <span class="bdg warn">${LBL('under development', 'قيد التطوير')}</span><div class="tiny muted">${LBL('Uploading attachments is outside decision 218.', 'رفع المرفقات خارج القرار 218.')}</div><button class="btn sm" disabled>${ic('plus')}${LBL('Add attachment', 'إضافة مرفق')}</button></div>`,
+    log: `<div data-plog></div>`
+  };
+  const acts = [];
+  if (SINV.canEdit() && isLast && v.src !== 'imp') acts.push(`<button class="btn ${s === 'ok' ? '' : 'pri'}" data-pa="edit">${ic('pen')}${s === 'ok' ? LBL('New revision (edit)', 'إصدار مراجعة (تعديل)') : LBL('Edit quantities', 'تعديل الكميات')}</button>`);
+  if (s !== 'ok' && v.src !== 'imp') acts.push(`<button class="btn" data-pa="apv">${ic('check')}${LBL('Approval / return', 'الاعتماد / الإرجاع')}</button>`);
+  if (SINV.canSend(v)) acts.push(`<button class="btn pri" data-pa="fin">${ic('cash')}${LBL('Send to finance', 'إرسال للمالية')}</button>`);
+  acts.push(`<button class="btn" data-pa="pr">${ic('print')}${LBL('Print (company form)', 'طباعة نموذج الشركة')}</button>`);
+  acts.push(`<button class="btn" data-pa="prd">${ic('print')}${LBL('Detailed form', 'النموذج التفصيلي')}</button>`);
+  if (s === 'ok' && v.src !== 'imp' && !v._demo && (APV.isApprover('sinv') || S.user.pman)) acts.push(`<button class="btn" data-pa="pdf">${ic('file')}${v.pdf && (v.pdf.rev || 0) === (v.rev || 0) ? LBL('Make the approved PDF again', 'إعادة إنشاء PDF المعتمد') : LBL('Make the approved PDF', 'إنشاء PDF المعتمد')}</button>`);
+  acts.push(`<button class="btn" data-pa="xl">${ic('dl')}Excel</button>`);
+  acts.push(`<button class="btn" data-pa="full">${ic('eye')}${LBL('Full invoice', 'المستخلص كاملاً')}</button>`);
+  pan.innerHTML = `<div class="si-pan-h"><div><b>${h(SINV.nm(v))} · ${h(c.no)}</b><div class="sub">${h(SCON.subName(sub))} · ${h(c.title || '')}${v.from || v.to ? ` · ${v.from ? D.fmt(v.from) : ''} → ${v.to ? D.fmt(v.to) : ''}` : ''}</div>
+      ${f.L.length > 1 ? `<div class="fv-tabs" style="margin-top:6px">${f.L.map(y => `<button class="${y._id === v._id ? 'on' : ''}" data-pv="${y._id}">${h(SINV.nm(y))}</button>`).join('')}</div>` : ''}</div>
+      <span class="sp"></span><button class="btn sm ghost" data-px>${ic('x')}</button></div>
+    ${v.src !== 'imp' ? APV.line(v, 'sinv') : `<div class="si-pan-b"><span class="bdg navy">${LBL('Past invoice (imported)', 'مستخلص سابق (مستورد)')}</span></div>`}
+    <div class="si-pan-a">${acts.join('')}</div>
+    <div class="si-pan-t">${[['sum', LBL('Summary', 'الملخص')], ['chk', LBL('Checks', 'الفحوصات')], ['meas', LBL('Measurement & attachments', 'الحصر والمرفقات')], ['log', LBL('Log & notes', 'السجل والملاحظات')]].map(([k, l]) => `<button class="${ptab === k ? 'on' : ''}" data-pt="${k}">${l}</button>`).join('')}</div>
+    <div class="si-pan-b">${panes[ptab] || panes.sum}</div>`;
+  pan.querySelector('[data-px]').onclick = close;
+  pan.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { st.panV = b.dataset.pv; SINV.panel218(box, m, st); });
+  pan.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => { st.ptab = b.dataset.pt; SINV.panel218(box, m, st); });
+  const on = (k, fn) => { const b = pan.querySelector(`[data-pa="${k}"]`); if (b) b.onclick = fn; };
+  on('edit', () => SINV.edit(clone(v)));
+  on('apv', () => { st.ptab = 'log'; SINV.panel218(box, m, st); });
+  on('pr', () => SINV.printCo(v));
+  on('prd', () => SINV.printDet(v));
+  on('xl', () => SINV.xlsx(v));
+  on('full', () => SINV.file(c._id, v._id));
+  on('pdf', async () => { await SINV.makePdf(v, 1); render(true); });
+  on('fin', async () => {
+    if (!(await confirmBox(`${LBL('Send this approved invoice to finance?', 'إرسال هذا المستخلص المعتمد للمالية؟')}<div class="tiny muted" style="margin-top:6px">${LBL('Your name, date and time are recorded.', 'يُسجل اسمك والتاريخ والوقت.')}</div>`, LBL('Send', 'إرسال')))) return;
+    const d = clone(v); SINV.send(d, ''); SINV.save(d, 'sent to finance'); toast(T('saved'), 'ok'); render(true);
+  });
+  const log = pan.querySelector('[data-plog]');
+  if (log) {
+    if (v.src === 'imp') log.innerHTML = `<div class="notice info">${ic('info')}<div>${LBL('Past invoice imported as approved – the new interims continue from it.', 'مستخلص سابق مستورد كمعتمد – تُكمل الجواري الجديدة عليه.')}</div></div>`;
+    else {
+      const d = clone(v);
+      log.innerHTML = SXR.box(d) + APV.panel(d, 'sinv', null, { fin: d });
+      const save = async (d2, what) => { const was = SINV.st(v) === 'ok'; SINV.save(d2, what); toast(T('saved'), 'ok'); render(true);
+        if (!was && SINV.st(d2) === 'ok' && !d2._demo) await SINV.makePdf(d2); };
+      SXR.wire(log, d, save);
+      APV.wire(log, d, 'sinv', save);
+    }
+  }
+};
+
 PAGES.subinv = v => {
   const st = S.ui.subinv = S.ui.subinv || { tab: 'inv' }; if (st.tab === 'sub') { st.tab = 'con'; S.ui.scon = Object.assign(S.ui.scon || {}, { v: 'subs' }); } if (!['inv', 'con'].includes(st.tab)) st.tab = 'inv';
   const pm = APV.canCfg(), P = SXP.list().filter(x => x.ok), nF = sum(P, x => SXP.with(x.db, () => SINV.files().length)), nC = sum(P, x => SXP.with(x.db, () => SCON.list().length));
@@ -12894,6 +13035,112 @@ PAGES.subinv = v => {
   ({ inv: SINV.tab, con: SCON.tabCon }[st.tab] || SINV.tab)(v.querySelector('[data-tc]'));
 };
 
+
+/* ---------- Company-form interim certificate (decision 218, 20-Dec-2026, Issue #19) ----------
+   SINV.htmlCo(v, o): the A4 portrait company form of a subcontractor interim, following the
+   approved preview (option B). It only reads SINV.fig(v) – the calculation, approval path,
+   permissions and sync are untouched; decision 219 will reorder the tax/retention ladder,
+   so the summary is built from a list of lines (SINV.coLines) that 219 can reorder.
+   This form is the default for printing and for the approved PDF of new interims;
+   SINV.html stays as the "detailed form" option. An interim that already has a kept
+   approved PDF (v.pdf) is never regenerated. */
+SINV.coLines = (v, x) => {
+  const ar = S.lang === 'ar', L = (en, a) => ar ? a : en;
+  const lines = [
+    { k: 'tot', l: L('Cumulative work to date', 'إجمالي الأعمال حتى تاريخه'), a: x.tot },
+    { k: 'prev', l: L('Less previous invoices', 'يُخصم إجمالي المستخلصات السابقة'), a: -x.prev, rd: 1 },
+    { k: 'cur', l: L('Work of this invoice', 'صافي أعمال المستخلص الحالي'), a: x.cur, b: 1 },
+    { k: 'ret', l: `${L('Less retention (works guarantee)', 'يُخصم ضمان الأعمال')} ${fmtN(x.retP)}% ${L('(rows with retention)', '(على البنود المحددة)')}`, a: -x.ret, rd: 1 }
+  ];
+  if (x.adv || x.advAmt) lines.push({ k: 'adv', l: `${L('Less advance payment recovery', 'يُخصم استرداد الدفعة المقدمة')} ${fmtN(x.recP)}%${x.advAmt ? ` (${L('balance after', 'الرصيد بعده')} ${fmtN(x.advAmt - x.prevAdv - x.adv, 2)})` : ''}`, a: -x.adv, rd: 1 });
+  (v.ded || []).forEach((d, i) => lines.push({ k: 'ded' + i, l: h(d.d || L('Deduction', 'خصم')), a: -N(d.a), rd: 1 }));
+  lines.push({ k: 'taxable', l: L('Taxable amount', 'الصافي الخاضع للضريبة'), a: x.taxable, b: 1 });
+  if (x.vatP) lines.push({ k: 'vat', l: `${L('VAT', 'ضريبة القيمة المضافة')} ${fmtN(x.vatP)}%`, a: x.vat });
+  lines.push({ k: 'due', l: L('Net due to the subcontractor', 'صافي المستحق للمقاول'), a: x.due, tt: 1 });
+  return lines;
+};
+SINV.htmlCo = (v, o = {}) => {
+  const ar = S.lang === 'ar', L = (en, a) => ar ? a : en, c = SINV.con(v) || {}, sub = SCON.sub(c.subId) || {}, x = SINV.fig(v), s = SINV.st(v), idn = IDENT(S.db), p = S.db.project || {}, A = APV.state(v, 'sinv');
+  const ind = sub.kind === 'ind', co = ar ? (idn.nameAr || idn.name) : (idn.name || idn.nameAr);
+  const money = a => fmtN(Math.abs(a) < 0.005 ? 0 : a, 2), q2 = a => fmtN(a, N(a) % 1 ? 2 : 0);
+  const proj = (ar ? (p.nameAr || p.name) : (p.name || p.nameAr)) || p.code || '';
+  const period = v.from || v.to ? `${v.from ? D.fmt(v.from) : ''} → ${v.to ? D.fmt(v.to) : ''}` : '';
+  const idRows = ind
+    ? [[L('ID / Iqama No.', 'رقم الهوية / الإقامة'), sub.idNo || ''], [L('Mobile', 'الجوال'), sub.phone || '']]
+    : [[L('Commercial register', 'السجل التجاري'), sub.cr || ''], [L('VAT No.', 'الرقم الضريبي'), sub.vat || ''], [L('Mobile', 'الجوال'), sub.phone || '']];
+  const infoL = [[L('Project', 'المشروع'), proj], [L('Subcontract', 'رقم العقد'), `${c.no || ''} · Rev ${(c.ap || {}).rev ?? 0}`], [L('Works', 'نوع العمل'), c.title || ''], [L('Period', 'الفترة'), period]];
+  const info = `<table class="info">${infoL.map((r, i) => `<tr><th>${r[0]}</th><td dir="auto">${h(r[1])}</td>${idRows[i] ? `<th>${idRows[i][0]}</th><td dir="ltr">${h(idRows[i][1])}</td>` : '<th></th><td></td>'}</tr>`).join('')}
+    <tr><th>${L('Subcontractor', 'المقاول')}</th><td dir="auto"><b>${h(SCON.subName(sub))}</b></td><th>${L('Invoice ref.', 'مرجع المستخلص')}</th><td dir="ltr"><b>${h(SINV.ref(v))}</b>${v.subRef ? ` · ${h(v.subRef)}` : ''}</td></tr></table>`;
+  let i = 0;
+  const rows = x.secs.map(g => `${g.s ? `<tr class="sg"><td colspan="10">${h(g.s)}</td></tr>` : ''}${g.rows.map(r => { i++;
+      return `<tr class="${r.x ? 'xr' : ''}"><td class="c">${i}</td><td class="ds">${h(r.no ? r.no + ' – ' : '')}${h(r.desc || '')}${r.vo ? `<small> · ${h(r.vo)}</small>` : ''}${r.ret === false ? `<small> · ${L('no retention', 'بدون محتجز')}</small>` : ''}${r.x ? `<small class="nx"> · ${L('not in the contract', 'خارج العقد')} · ${SXR.ok(r) ? (r.cf ? L('approved earlier by the project manager', 'معتمد سابقاً من مدير المشروع') : `${L('approved by the project manager', 'بتعميد مدير المشروع')} ${h(r.xa.n)}`) : L('awaiting the project manager', 'بانتظار تعميد مدير المشروع')}</small>` : ''}</td><td class="c">${h(UNIT.nm(r.unit))}</td><td class="n">${q2(r.pq)}</td><td class="n cur">${q2(r.q)}</td><td class="n ${r.over ? 'ov' : ''}">${q2(r.tq)}</td><td class="n">${money(r.rate)}</td><td class="n">${fmtN(r.pct ?? 100)}%</td><td class="n">${money(r.tv)}</td><td class="nt">${h(r.note || '')}</td></tr>`; }).join('')}
+    ${g.s ? `<tr class="ss"><td colspan="8">${L('Total', 'إجمالي')} ${h(g.s)}</td><td class="n">${money(sum(g.rows, r => r.tv))}</td><td></td></tr>` : ''}`).join('');
+  const summ = `<table class="sm">${SINV.coLines(v, x).map(ln => `<tr class="${ln.tt ? 'tt' : ln.b ? 'b' : ln.rd ? 'rd' : ''}"><th>${ln.l}</th><td class="n">${money(ln.a)}</td></tr>`).join('')}</table>
+    <div class="wd">${L('Amount in words', 'الإجمالي كتابةً')}: ${h(NW.sar(x.due))}</div>`;
+  const sig = (role, who, at, manual) => `<div class="${manual ? 'man' : who ? 'on' : ''}"><span>${role}</span>${manual ? `<b class="sgn">${L('Signature', 'التوقيع')}: ..................</b>` : who ? `<b>✓ ${h(who)}</b>` : '<b></b>'}<i dir="ltr">${at ? h(TS(at, 16)) : ''}</i></div>`;
+  const apv = v.src === 'imp' ? `<div class="imp">${L('Past invoice imported as approved', 'مستخلص سابق مستورد كمعتمد')}</div>`
+    : `<div class="ap">${sig(L('Subcontractor', 'المقاول'), '', '', 1)}${A.C.map(st => { const t = A.t[st.k]; return sig(h(APV.sname(st)), t && t.n, t && t.at); }).join('')}${sig(L('Finance department', 'الإدارة المالية'), '', '', 1)}${sig(L('General manager', 'المدير العام'), '', '', 1)}</div>`;
+  const meas = x.rows.filter(r => r.m && r.m.length);
+  const annex = meas.length ? `<h3 class="pb">${L('Annex – measurement sheets', 'ملحق – حصر الكميات')}</h3>${meas.map(r => `<table class="ms blk"><thead><tr><th colspan="3">${h(r.no ? r.no + ' – ' : '')}${h(r.desc || '')} (${h(UNIT.nm(r.unit))})</th></tr><tr><th>${L('Location', 'الموقع')}</th><th>${L('Qty', 'الكمية')}</th><th>${L('Note', 'ملاحظة')}</th></tr></thead><tbody>${r.m.map(m => `<tr><td>${h(m.loc || '')}</td><td class="n">${q2(m.q)}</td><td>${h(m.n || '')}</td></tr>`).join('')}<tr class="ss"><td>${L('Total = current qty of the item', 'الإجمالي = الكمية الحالية للبند')}</td><td class="n">${q2(sum(r.m, m => m.q))}</td><td></td></tr></tbody></table>`).join('')}` : '';
+  const state = s === 'ok' ? L('Approved copy', 'النسخة المعتمدة') : L('Draft – not approved', 'مسودة – غير معتمد');
+  const pg = `@page{size:A4 portrait;margin:10mm 10mm 12mm 10mm;@bottom-left{content:${JSON.stringify(`${SINV.ref(v)}${v.rev ? ' Rev ' + v.rev : ''} · ${state}`)};font:7pt Arial;color:#7B8698}@bottom-right{content:${JSON.stringify(L('Page ', 'صفحة '))} counter(page) " / " counter(pages);font:7.5pt Arial;color:#7B8698}}`;
+  return `<!DOCTYPE html><html lang="${S.lang}" dir="${ar ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${h(SINV.ref(v))}</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><style>${pg}${SINV.coCSS}${o.screen ? 'body{padding:12px;background:#fff}' : ''}</style></head><body>
+    ${s !== 'ok' ? `<div class="wm">${L('DRAFT – NOT APPROVED', 'مسودة – غير معتمد')}</div>` : ''}
+    <header class="hd blk"><div class="info-w">${info}</div><div class="t"><h1>${v.final ? L('Final certificate No.', 'مستخلص ختامي رقم') : L('Interim certificate No.', 'مستخلص جاري رقم')} (${v.no})${v.rev ? ` – Rev ${v.rev}` : ''}</h1><span dir="ltr">${v.final ? 'FINAL PAYMENT CERTIFICATE' : 'INTERIM PAYMENT CERTIFICATE'}</span><span>${v.date ? D.fmt(v.date) : ''} · <span dir="ltr">${h(SINV.ref(v))}</span>${s === 'ok' ? ` · <b class="okb">${L('APPROVED', 'معتمد')} ${h(TS((v.apv || {}).ok || '', 10))}</b>` : ''}</span></div>
+      <div class="lg">${idn.logo ? `<img src="${idn.logo}" alt="">` : ''}<b>${h(co || '')}</b></div></header>
+    <table class="rw"><thead><tr><th rowspan="2">${L('No.', 'م')}</th><th rowspan="2">${L('Description', 'البيان')}</th><th rowspan="2">${L('Unit', 'الوحدة')}</th><th colspan="3">${L('Work executed', 'الأعمال المنفذة')}</th><th rowspan="2">${L('Unit rate', 'سعر الوحدة')}</th><th rowspan="2">${L('Payment %', 'نسبة الصرف')}</th><th rowspan="2">${L('Value (cumulative)', 'القيمة (التراكمية)')}</th><th rowspan="2">${L('Notes', 'ملاحظات')}</th></tr>
+      <tr><th>${L('Previous', 'السابق')}</th><th>${L('Current', 'الحالي')}</th><th>${L('Total', 'الإجمالي')}</th></tr></thead>
+      <tbody>${rows}<tr class="gt"><td colspan="8">${L('Total work to date', 'إجمالي الأعمال حتى تاريخه')}</td><td class="n">${money(x.tot)}</td><td></td></tr></tbody></table>
+    ${summ}
+    <div class="sgb blk"><b class="sgt">${L('Approvals & signatures', 'الاعتمادات والتوقيعات')}</b>${apv}</div>${annex}
+    <footer class="ft2"><span dir="ltr">${h(SINV.ref(v))}${v.rev ? ` · Rev ${v.rev}` : ''}</span><span>${state}</span></footer>
+    <p class="ft">${h(sigLine())}</p></body></html>`;
+};
+SINV.coCSS = `*{box-sizing:border-box}body{font-family:"Inter","IBM Plex Sans Arabic",Arial,sans-serif;font-size:8.6pt;color:#16202E;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wm{position:fixed;top:38%;left:0;right:0;text-align:center;font-size:44pt;font-weight:700;color:rgba(198,40,40,.08);transform:rotate(-18deg);pointer-events:none}
+.hd{display:grid;grid-template-columns:1.9fr auto .6fr;gap:12px;align-items:center;border-bottom:2.5px solid #0F2A4A;padding-bottom:8px;margin-bottom:8px}
+.hd .t{text-align:center}.hd h1{margin:0 0 2px;font-size:15pt;color:#0F2A4A;white-space:nowrap}.hd .t span{display:block;color:#4A5668;font-size:8pt}.okb{color:#0E8A5F!important}
+.hd .lg{text-align:center}.hd .lg img{height:40px;display:block;margin:0 auto 2px}.hd .lg b{color:#0F2A4A;font-size:9.5pt}
+table{border-collapse:collapse;width:100%}.info th,.info td{border:1px solid #DCE3EC;padding:2.5px 6px;font-size:8pt;text-align:start}.info th{white-space:nowrap}.info th{background:#F3F6FA;color:#0F2A4A;font-weight:600;width:1%}
+.rw th{background:#0F2A4A;color:#fff;font-weight:600;padding:3px;font-size:7.8pt;border:1px solid #29466B}.rw td{border:1px solid #DCE3EC;padding:2.5px 4px;vertical-align:top;font-size:8.4pt}
+.rw .n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}.rw .c{text-align:center}.rw .ds{min-width:170px}.rw small{color:#B76E00}.rw small.nx{color:#9A3412;font-weight:600}
+.rw .cur{background:#FFF8E6;font-weight:600}.rw .ov{color:#C62828;font-weight:700}.rw .nt{font-size:7.4pt;color:#4A5668;max-width:110px}
+.rw .sg td{background:#E8F0FA;font-weight:700;color:#0F2A4A;text-align:center}.rw .ss td{background:#FFF8E6;font-weight:700}.rw .gt td{background:#0F2A4A;color:#fff;font-weight:700}
+.rw tr.xr td:first-child{border-inline-start:3px solid #9A3412}
+.sm{margin-top:8px}.sm th,.sm td{border:1px solid #DCE3EC;padding:3px 8px;font-size:8.8pt}.sm th{text-align:start;font-weight:500;background:#EEF4FB}.sm td{width:22%}
+.sm .n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}.sm .rd th,.sm .rd td{color:#C62828}.sm .b th,.sm .b td{font-weight:700;background:#F3F6FA}
+.sm .tt th,.sm .tt td{font-weight:700;background:#0F2A4A;color:#fff;font-size:9.6pt}
+.wd{margin-top:4px;padding:4px 8px;background:#FFF8E6;font-weight:600;font-size:8.6pt}
+.sgb{margin-top:10px}.sgt{display:block;color:#0F2A4A;margin-bottom:4px}.ap{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ap div{border:1px solid #DCE3EC;border-top:3px solid #B8C4D4;border-radius:4px;padding:4px 6px;min-height:17mm;display:flex;flex-direction:column}
+.ap div.on{border-top-color:#0E8A5F;background:#F3FBF7}.ap div.man{border-top-color:#0F2A4A}.ap span{font-size:7.4pt;color:#4A5668}.ap b{font-size:8.6pt;color:#0E8A5F;margin-top:3px}.ap b.sgn{color:#16202E;font-weight:500;font-size:8pt}
+.ap i{font-style:normal;font-size:7.2pt;color:#7B8698;margin-top:auto}
+.imp{padding:6px;border:1px dashed #0F2A4A;border-radius:4px;color:#0F2A4A;font-weight:600}
+h3{font-size:10.5pt;color:#0F2A4A;border-bottom:1px solid #DCE3EC;margin:10px 0 6px}.pb{break-before:page}
+.ms{width:70%;margin-bottom:8px}.ms th{background:#F3F6FA;color:#0F2A4A;border:1px solid #DCE3EC;padding:2px 5px;text-align:start}.ms td{border:1px solid #DCE3EC;padding:2px 5px}.ms .n{text-align:end}.ms .ss td{font-weight:700;background:#FFF8E6}
+.ft2{display:flex;justify-content:space-between;gap:10px;margin-top:10px;border-top:1px solid #DCE3EC;padding-top:4px;font-size:7.6pt;color:#7B8698}
+.ft{margin-top:6px;font-size:6.8pt;color:#7B8698;text-align:center}
+@media(max-width:600px){.hd{grid-template-columns:1fr}.ap{grid-template-columns:repeat(2,1fr)}}`;
+/* the company form is the default print; the detailed form stays one button away */
+SINV.printCo = v => { const fr = document.createElement('iframe'); fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden'; document.body.appendChild(fr);
+  const d = fr.contentWindow.document; d.open(); d.write(SINV.htmlCo(v)); d.close(); let done = false; FN.print('sinv', SINV.ref(v) + (v.rev ? ' Rev ' + v.rev : ''), d);
+  const fire = () => { if (done) return; done = true; setTimeout(() => { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast(e.message, 'bad'); } setTimeout(() => fr.remove(), 60000); }, 350); };
+  Promise.all(Array.from(d.images).map(i => i.complete ? 1 : new Promise(x => { i.onload = i.onerror = x; }))).then(() => d.fonts && d.fonts.ready ? d.fonts.ready : 0).then(fire); setTimeout(fire, 2500); };
+SINV.printDet = SINV.print;
+SINV.print = SINV.printCo;
+/* the approved PDF of a new interim is made from the company form (portrait);
+   a kept approved PDF blocks regeneration only for the same revision: after an
+   approved interim is edited (APV.reopen raises v.rev) and re-approved, a new
+   approved PDF is made for the new revision (Claude review, decision 218).
+   force = the manual "make again" button, as on main. */
+SINV.makePdfCo = async (v, force) => { if (v._demo || (!force && v.pdf && (v.pdf.rev || 0) === (v.rev || 0))) return;
+  const t = toast; t(LBL('Making the approved PDF…', 'جارٍ إنشاء PDF المعتمد…'), 'info');
+  try { const ref = await SFILE.approved(v, SINV.htmlCo(v, { pdf: 1 }), { landscape: false, file: SINV.fileName(v), path: SINV.fold(v), foot: `${FN.pfx()} · ${SINV.ref(v)}${v.rev ? ' Rev ' + v.rev : ''} · ${LBL('Approved copy', 'النسخة المعتمدة')}`, title: SINV.ref(v) });
+    if (ref) { const x = SINV.byId(v._id); x.pdf = ref; v.pdf = ref; stamp(x); touch('subcontractor invoice', `${SINV.ref(x)} approved PDF ${ref.name}`); t(`${LBL('Approved PDF kept on', 'حُفظت النسخة المعتمدة PDF في')} ${SFILE.where()}`, 'ok'); }
+    else t(LBL('The project is not linked to OneDrive or a data folder: the PDF was downloaded, not kept on the platform.', 'المشروع غير مرتبط بـ OneDrive أو مجلد بيانات: نُزّل الملف ولم يُحفظ على المنصة.'), 'bad');
+  } catch (e) { t(`PDF: ${e.message}`, 'bad'); }
+};
+SINV.makePdf = SINV.makePdfCo;
 
 /* ---------- Invoices linked to their subcontract and its addenda (decision 205, 17-Dec-2026) ----------
    Yasser: every subcontractor invoice must follow its contract in everything – the item names, the retention, the advance payment and its

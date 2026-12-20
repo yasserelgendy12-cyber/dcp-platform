@@ -5104,25 +5104,23 @@ html[data-thm=dark] .sw-tbar .bdg{color:#E6EDF6;background:#24344D}
 .sw-back{font-weight:600}
 .sw-dd{position:relative}
 .sw-srch{display:flex;align-items:center;gap:6px;flex:1 1 360px;max-width:560px;border:1px solid var(--line,#DCE3EC);border-radius:8px;padding:3px 6px;background:var(--card,#fff);flex-wrap:wrap}
-.sw-srch input{flex:1;min-width:120px;border:0;background:none;font:inherit;font-size:13px;color:inherit;outline:0;padding:3px 2px}
+.sw-srch>input{flex:1;min-width:120px;border:0;background:none;font:inherit;font-size:13px;color:inherit;outline:0;padding:3px 2px}
 .sw-si{color:var(--ink3,#7B8698)}
 .sw-ddm{position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;min-width:440px;background:var(--card,#fff);color:var(--ink,#16202E);border:1px solid var(--line,#DCE3EC);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:10px 14px}
 .sw-ddm[hidden]{display:none}
 .sw-ddm h6{margin:6px 0 4px;font-size:12px;color:var(--ink2,#4A5668)}
-.sw-ddm label{display:flex;gap:6px;align-items:center;padding:3px 0;font-size:13px;cursor:pointer}
-.sw-ddm em{font-style:normal;color:var(--ink3,#7B8698);font-size:11.5px;margin-inline-start:auto}
-.sw-ddm.sm{display:block;min-width:220px;inset-inline-start:auto;inset-inline-end:0}
-.sw-ddm.sm a{display:block;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:13px}
-.sw-ddm.sm a:hover{background:var(--pri-l,#E8F0FA)}
+.sw-ddm label{display:flex;gap:8px;align-items:center;justify-content:flex-start;padding:4px 2px;font-size:13px;cursor:pointer;white-space:nowrap;border-radius:5px}.sw-ddm label:hover{background:var(--pri-l,#E8F0FA)}
+.sw-ddm input[type=checkbox],.sw-ddm input[type=radio]{flex:0 0 auto;width:15px;height:15px;margin:0}
+.sw-ddm em{font-style:normal;color:var(--ink3,#7B8698);font-size:11.5px;margin-inline-start:auto;padding-inline-start:12px;font-variant-numeric:tabular-nums}
+.sw-ddm>div{min-width:0}.sw-ddm>div+div{border-inline-start:1px solid var(--line,#DCE3EC);padding-inline-start:16px}
+.sw-ddm.sw-ddl{display:block;min-width:230px;inset-inline-start:auto;inset-inline-end:0;padding:6px}
+.sw-ddm.sw-ddl a{display:block;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:13px}
+.sw-ddm.sw-ddl a:hover{background:var(--pri-l,#E8F0FA)}
 .sw-vsw button{border:0;background:none;padding:4px 10px;cursor:pointer;color:inherit;font:inherit}
 .sw-vsw button.on{background:var(--pri-l,#E8F0FA);font-weight:700}
 .sw-meb{background:var(--pri,#1D5FA8)!important;color:#fff!important}
 .sw-ls td{vertical-align:middle}
 .sw-gv{font-weight:600}
-.sw-kan{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.sw-kk{border:1px solid var(--line,#DCE3EC);border-radius:8px;padding:9px 11px;background:var(--card,#fff);cursor:pointer;display:flex;flex-direction:column;gap:4px}
-.sw-kk:hover{border-color:var(--pri,#1D5FA8)}
-.sw-kc h4{display:flex;justify-content:space-between;margin:0 0 6px;font-size:12.5px;color:var(--ink2,#4A5668)}
 .sw-cf{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}
 .sw-cm{min-width:0}
 .sw-cs{display:flex;flex-direction:column;gap:10px;position:sticky;top:6px}
@@ -5162,6 +5160,24 @@ html[data-thm=dark] .sw-tbar .bdg{color:#E6EDF6;background:#24344D}
 html[data-thm=dark] .sw-mpop small,html[data-thm=dark] .sw-mpop h5,html[data-thm=dark] .sw-ddm h6,html[data-thm=dark] .sw-ddm em,html[data-thm=dark] .sw-mno,html[data-thm=dark] .sw-subc span,html[data-thm=dark] .sw-steps button:not(.on),html[data-thm=dark] .sw-kc h4,html[data-thm=dark] .sw-si,html[data-thm=dark] .sw-seg button:not(.on),html[data-thm=dark] .sw-vsw button:not(.on),html[data-thm=dark] .sw-srch input{color:#D7DEE8}
 html[data-thm=dark] .sw-mpop,html[data-thm=dark] .sw-ddm{color:#E6EDF6}
 @media (max-width:900px){.sw-cf,.sw-bld{grid-template-columns:1fr}.sw-cs,.sw-bv{position:static}.sw-bdoc{height:70vh}.sw-ddm{grid-template-columns:1fr;min-width:0;width:min(92vw,440px)}}
+/* decision 222 follow-up: kanban in four fixed columns, project filter on the bar */
+.sw-pjf{display:inline-flex;align-items:center}
+.sw-pjf .sx-pf{margin:0}
+.sw-kan{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:12px;overflow-x:auto;align-items:start}
+.sw-kc{background:var(--calc,#F4F6F9);border:1px solid var(--line,#DCE3EC);border-top:3px solid var(--ink3,#7B8698);border-radius:10px;padding:8px;min-height:160px}
+.sw-kc.k-ap{border-top-color:#D99A1E}.sw-kc.k-ret{border-top-color:var(--bad,#C62828)}.sw-kc.k-ok{border-top-color:var(--ok,#0E8A5F)}
+.sw-kc h4{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-size:13px;color:var(--ink,#16202E)}
+.sw-kc h4 em{font-style:normal;font-size:11.5px;background:var(--card,#fff);border:1px solid var(--line,#DCE3EC);border-radius:999px;padding:0 8px;color:var(--ink2,#4A5668)}
+.sw-kc h4 small{margin-inline-start:auto;font-weight:600;font-size:12px;color:var(--ink2,#4A5668);font-variant-numeric:tabular-nums}
+.sw-kl{display:flex;flex-direction:column;gap:8px;max-height:calc((100vh / var(--gz,1)) - 290px);overflow-y:auto;padding:1px}
+.sw-kk{border:1px solid var(--line,#DCE3EC);border-radius:8px;padding:9px 11px;background:var(--card,#fff);cursor:pointer;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 2px rgba(15,42,74,.06)}
+.sw-kk:hover{border-color:var(--pri,#1D5FA8);box-shadow:0 3px 10px rgba(15,42,74,.12)}
+.sw-kt{display:flex;align-items:center;gap:6px}.sw-kt .sp{flex:1}.sw-kt .bdg{font-size:11px}
+.sw-kn{font-size:13.5px}
+.sw-kw{font-size:12px;color:var(--ink2,#4A5668);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-kf{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12.5px}.sw-kf .sw-bar{flex:1;min-width:40px}.sw-kf .n{font-weight:600;font-variant-numeric:tabular-nums}
+.sw-ke{font-size:12px;color:var(--ink3,#7B8698);text-align:center;padding:18px 0}
+html[data-thm=dark] .sw-kc h4,html[data-thm=dark] .sw-kc h4 em,html[data-thm=dark] .sw-kc h4 small,html[data-thm=dark] .sw-kw,html[data-thm=dark] .sw-ke{color:#D7DEE8}
 
 /* decision 223 (Issue #27): Platform users sheet – party field, party tabs, project chips, compact form; and the
    subcontractor-page permissions screen by approval path. Theme variables only (dark mode), no global rule. */
@@ -7434,7 +7450,7 @@ const PAGE_PERMS = ['cut', 'p6', 'database', 'rsrc', 'm4d', 'project', 'lists', 
 // record management per data page (decision 94a, 26-Nov-2026): edit / delete any saved record of that page – given per page; the portal manager ('users') holds all
 const RM_PAGES = ['progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'drep', 'subinv', 'po'];
 const RM_PERMS = RM_PAGES.map(p => 'rm_' + p);
-const DATA_PERMS = ['ctr', 'cons', 'own', 'hse', 'dc', 'manpower', 'drawings', 'invoices', 'inv_step', 'cdocs', 'nod', 'drep', 'sinv', 'scon', 'po', 'po_st', 'store', 'mir'];
+const DATA_PERMS = ['ctr', 'cons', 'own', 'hse', 'dc', 'manpower', 'drawings', 'invoices', 'inv_step', 'cdocs', 'nod', 'drep', 'sinv', 'scon', 'del_scon', 'del_sinv', 'po', 'po_st', 'store', 'mir'];   // + decision 222 follow-up: del_scon / del_sinv
 const IMP_PAGES = ['drep', 'progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'subinv'];   // Excel import of a page
 const IMP_PERMS = IMP_PAGES.map(p => 'imp_' + p);
 const VIEW_PAGES = ['drep', 'progress', 'manpower', 'hse', 'dc', 'drawings', 'invoices', 'checks', 'subinv', 'po', 'store'];   // the page shows in the menu (Dashboard: always)
@@ -7442,7 +7458,7 @@ const VIEW_PERMS = VIEW_PAGES.map(p => 'v_' + p);
 const PORTAL_PERMS = ['users', 'ulog', 'upres'];
 const ALL_PERMS = [...PORTAL_PERMS, ...PAGE_PERMS, ...DATA_PERMS, ...IMP_PERMS, ...RM_PERMS, ...VIEW_PERMS];   // portal manager / platform manager: everything
 const PV = 'pv2';
-const PERM_NEW172 = ['v_subinv', 'sinv', 'scon', 'imp_subinv', 'rm_subinv', 'v_po', 'po', 'po_st', 'v_store', 'store', 'mir', 'rm_po'];   // + decision 208: rm_po (cancel any purchase order); + decisions 192–193 (purchase orders, site store): by hand only too   // decision 172: subcontractor invoices – granted by hand only (never by a migration); left out when a role template is recognised   // marks a permission list in the decision-165 keys (a list without it is migrated: PERMX.up)
+const PERM_NEW172 = ['v_subinv', 'sinv', 'scon', 'del_scon', 'del_sinv', 'imp_subinv', 'rm_subinv', 'v_po', 'po', 'po_st', 'v_store', 'store', 'mir', 'rm_po'];   // + decision 208: rm_po (cancel any purchase order); + decisions 192–193 (purchase orders, site store): by hand only too   // decision 172: subcontractor invoices – granted by hand only (never by a migration); left out when a role template is recognised   // marks a permission list in the decision-165 keys (a list without it is migrated: PERMX.up)
 const PERMX = {
   // old keys (before decision 165) → the new keys that give exactly the same rights; every existing user keeps seeing every page
   up(ps) {
@@ -11435,7 +11451,7 @@ const SCON = {
   ok: c => APV.state(c, 'scon').st === 'ok',
   usable: c => !!(c && c.ap),   // an approved copy exists: the invoices use it
   canEdit: () => can('scon'),
-  canDel: c => canRM('subinv') || (can('scon') && !APV.state(c, 'scon').done && !(c.ap) && c._by && c._by.startsWith(S.user.name)),
+  canDel: c => canRM('subinv') || hasPerm('del_scon'),   // decision 222 follow-up: deleting a contract = its own right (a contract with interims is refused)
   invCount: c => SINV.invL().filter(v => v.con === c._id).length,
   // the approved copy: what the invoices read (rates, retention, advance, VAT + VAT method vatM, via TERMS keys)
   snap(c) { const x = {}; ['no', 'subId', 'title', 'cat', 'type', 'date', 'start', 'end', 'items', ...Object.keys(SCON.TERMS)].forEach(k => { if (c[k] !== undefined) x[k] = clone(c[k]); }); x.rev = c.rev || 0; x.at = (c.apv || {}).ok || nowISO(); return x; },
@@ -12132,7 +12148,7 @@ const SINV = {
   fig: v => SINV.chain(v.con).get(v._id) || SINV.calc(v),
   canEdit: () => can('sinv'),
   // decision 179 (agreed controls): only the last interim, not approved and never sent to finance, can be deleted (with a reason); approved interims are revised, never deleted
-  canDel: v => (can('sinv') || canRM('subinv')) && v.src !== 'imp' && SINV.st(v) !== 'ok' && !v.fin && !SINV.ofCon(v.con).some(x => x.no > v.no),
+  canDel: v => (hasPerm('del_sinv') || canRM('subinv')) && v.src !== 'imp' && SINV.st(v) !== 'ok' && !v.fin && !SINV.ofCon(v.con).some(x => x.no > v.no),
   // decision 175: approval no longer sends to finance by itself – "Send to finance" (SINV.send) beside the last approval; a sent invoice edited again is held
   save(v, what) { if (SINV.st(v) !== 'ok' && v.fin && v.fin.st === 'sent') v.fin = { st: 'held', at: nowISO(), rev: v.rev || 0 };
     if (v._demo) { SDEMO.put('sinvs', v); return; }
@@ -12709,7 +12725,7 @@ const SGUIDE = {
 
 /* ---- page permissions (platform manager): page rights + who approves each step + who sends to finance ---- */
 const SPERM = {
-  K: [['v_subinv', 'View the page', 'عرض الصفحة'], ['sinv', 'Prepare / upload invoices', 'إعداد ورفع المستخلصات'], ['scon', 'Prepare / edit contracts', 'إعداد وتعديل العقود'], ['imp_subinv', 'Import (past invoices, files)', 'الاستيراد (مستخلصات سابقة، ملفات)'], ['rm_subinv', 'Delete', 'الحذف']],
+  K: [['v_subinv', 'View the page', 'عرض الصفحة'], ['sinv', 'Prepare / upload invoices', 'إعداد ورفع المستخلصات'], ['scon', 'Prepare / edit contracts', 'إعداد وتعديل العقود'], ['imp_subinv', 'Import (past invoices, files)', 'الاستيراد (مستخلصات سابقة، ملفات)'], ['del_scon', 'Delete contracts', 'حذف العقود'], ['del_sinv', 'Delete interims', 'حذف المستخلصات'], ['rm_subinv', 'Manage records (all)', 'إدارة السجلات (الكل)']],
   /* the save – unchanged since 175/221a: page rights of the listed users (approvers get the view right), the two paths and the finance senders */
   commit(P, W, recOf, pmU) {
     const appr = new Set([...W.scon, ...W.sinv].flatMap(s => s.users || []).concat(W.fin)); let n = 0;
@@ -13429,7 +13445,7 @@ const SWS = {
       ${L ? `<span class="sw-mw"><button class="sw-mine" data-mine>${LBL('Awaiting me', 'بانتظاري')} <b>${fmtN(L.cons.length + L.invs.length)}</b></button>${SWS.minePop(L)}</span>` : ''}</div>`; },
   /* control panel: «Back» first (decision 222), breadcrumb, extras; o.bare = without the project filter (the contracts list has it in its search menu) */
   cp(crumb, extra, o = {}) { const st = SWS.st(), bk = (st.hist || []).length || st.scr !== 'reg';
-    return `<div class="sw-cp">${bk ? `<button class="btn sm sw-back" data-back title="${h(LBL('Back', 'رجوع'))}">${S.lang === 'ar' ? '→' : '←'} ${LBL('Back', 'رجوع')}</button>` : ''}<div class="sw-crumb">${crumb}</div>${extra || ''}<span class="sp"></span>${o.bare ? '' : SXP.bar()}</div>`; },
+    return `<div class="sw-cp">${bk ? `<button class="btn sm sw-back" data-back title="${h(LBL('Back', 'رجوع'))}">${S.lang === 'ar' ? '→' : '←'} ${LBL('Back', 'رجوع')}</button>` : ''}<div class="sw-crumb">${crumb}</div>${o.bare ? '' : `<span class="sw-pjf">${SXP.bar()}</span>`}${extra || ''}<span class="sp"></span></div>`; },
   pager(i, n, act) { return `<span class="sw-pager"><span class="tiny muted">${fmtN(i + 1)} / ${fmtN(n)}</span>
     <button class="btn sm" data-sw="${act}:-1" ${i <= 0 ? 'disabled' : ''} aria-label="previous">${S.lang === 'ar' ? '›' : '‹'}</button>
     <button class="btn sm" data-sw="${act}:1" ${i >= n - 1 ? 'disabled' : ''} aria-label="next">${S.lang === 'ar' ? '‹' : '›'}</button></span>`; },
@@ -13456,7 +13472,7 @@ SWS.reg = box => {
       dep: c.cat || '', depN: c.cat ? ADICT.catName(c.cat) : LBL('Not set', 'غير محدد'), subN: SCON.subName(s), val: f.val, billed: f.work, pct: f.pct,
       q: [c.no, c.title, SCON.subName(s), c.cat, ADICT.catName(c.cat), P.p.code, P.p.number, ...(c.items || []).map(y => y.desc)].join(' ').toLowerCase() }; }));
   const stName = m => ({ ok: LBL('In force', 'ساري'), ret: LBL('Returned for correction', 'مُرجع للتعديل'), ap: LBL('In approval', 'قيد الاعتماد'), dr: LBL('Draft', 'مسودة') })[m.stK];
-  const revB = m => m.x.st === 'sub' ? ` <span class="bdg ${m.meS ? 'sw-meb' : 'warn'}">Rev ${fmtN(m.c.rev || 0)} · ${m.meS ? LBL('awaiting me', 'بانتظاري') : h(APV.sname(m.x.C[m.x.next]))}</span>`
+  const revB = m => m.x.st === 'ok' || (m.x.st === 'draft' && (m.c.rev || 0) <= ((m.c.ap && m.c.ap.rev) || 0)) ? '' : m.x.st === 'sub' ? ` <span class="bdg ${m.meS ? 'sw-meb' : 'warn'}">Rev ${fmtN(m.c.rev || 0)} · ${m.meS ? LBL('awaiting me', 'بانتظاري') : h(APV.sname(m.x.C[m.x.next]))}</span>`
     : m.x.st !== 'ok' ? ` <span class="bdg">Rev ${fmtN(m.c.rev || 0)} · ${m.x.st === 'ret' ? LBL('returned', 'مُرجع') : LBL('draft', 'مسودة')}</span>` : '';
   const badge = m => m.stK === 'ok' ? `<span class="bdg ok">${stName(m)}</span>${revB(m)}` : m.stK === 'ret' ? `<span class="bdg bad">${stName(m)}</span>` : m.stK === 'dr' ? `<span class="bdg">${stName(m)}</span>`
     : `<span class="bdg ${m.meS ? 'sw-meb' : 'warn'}">${m.meS ? LBL('Awaiting me', 'بانتظاري') : LBL('Awaiting', 'بانتظار')} · ${h(APV.sname(m.x.C[m.x.next]))}</span>`;
@@ -13471,11 +13487,11 @@ SWS.reg = box => {
        <div class="sw-srch sw-dd"><span class="sw-si">⌕</span>${facets}<input data-q value="${h(st.q || '')}" placeholder="${h(LBL('Search: no., subcontractor, works, item…', 'بحث: رقم، مقاول، أعمال، بند…'))}">
          <button class="btn sm ghost" data-ddb aria-label="filters">▾</button>
          <div class="sw-ddm" data-ddm hidden><div><h6>${LBL('Filters', 'فلاتر')}</h6>${FL.map(([k, t]) => `<label><input type="checkbox" data-fl="${k}" ${st.fl.includes(k) ? 'checked' : ''}>${h(t)} <em>${fmtN(A.filter(m => m.fl[k]).length)}</em></label>`).join('')}
-           <h6>${LBL('Project', 'المشروع')}</h6>${SXP.bar()}</div>
+</div>
            <div><h6>${LBL('Group by', 'تجميع حسب')}</h6>${GR.map(([k, t]) => `<label><input type="radio" name="swg" data-g="${k}" ${(sw.grp || '') === k ? 'checked' : ''}>${h(t)}</label>`).join('')}</div></div></div>
        <span class="sp"></span><span class="tiny muted">${fmtN(R.length)} / ${fmtN(A.length)}</span>
        <span class="sw-vsw"><button class="${sw.kan ? '' : 'on'}" data-kan="0" title="${h(LBL('List', 'قائمة'))}">☰</button><button class="${sw.kan ? 'on' : ''}" data-kan="1" title="${h(LBL('Kanban', 'كانبان'))}">▦</button></span>
-       <span class="sw-dd sw-act"><button class="btn sm ghost" data-actb title="${h(LBL('Actions', 'إجراءات'))}">${ic('gear')}</button><div class="sw-ddm sm" data-actm hidden>${acts.map(([k, t]) => `<a data-act="${k}">${h(t)}</a>`).join('')}</div></span>`, { bare: 1 }) +
+       <span class="sw-dd sw-act"><button class="btn sm ghost" data-actb title="${h(LBL('Actions', 'إجراءات'))}">${ic('gear')}</button><div class="sw-ddm sw-ddl" data-actm hidden>${acts.map(([k, t]) => `<a data-act="${k}">${h(t)}</a>`).join('')}</div></span>`) +
     `<div class="sw-body" data-t></div>`;
   const row = m => { const c = m.c;
     return `<tr class="clk" data-o="${h(m.id)}" data-pj="${h(m.pj.id)}">${multi ? `<td><span class="sx-cd" title="${h(projTitle(m.pj.p))}" dir="ltr">${h(SXP.code(m.pj))}</span></td>` : ''}
@@ -13487,8 +13503,11 @@ SWS.reg = box => {
   const T0 = box.querySelector('[data-t]');
   if (sw.kan) {
     const K = [['dr', LBL('Draft', 'مسودة')], ['ap', LBL('In approval', 'قيد الاعتماد')], ['ret', LBL('Returned', 'مُرجع')], ['ok', LBL('In force', 'ساري')]];
-    T0.innerHTML = `<div class="sw-kan">${K.map(([k, t]) => { const L = R.filter(m => m.stK === k); return `<div class="sw-kc"><h4>${h(t)}<span>${fmtN(L.length)}</span></h4>${L.map(m =>
-      `<div class="sw-kk clk" data-o="${h(m.id)}" data-pj="${h(m.pj.id)}"><div><b dir="ltr">${h(m.c.no)}</b>${badge(m)}</div><b dir="auto">${h(m.subN)}</b><div class="tiny muted" dir="auto">${h(m.c.title || '')}</div><div class="n">${fmtN(m.val, 0)}</div></div>`).join('')}</div>`; }).join('')}</div>`;
+    /* decision 222 follow-up: four fixed columns, a coloured head with count + total value, cards = No. + badge / subcontractor / works / value + executed bar */
+    T0.innerHTML = `<div class="sw-kan">${K.map(([k, t]) => { const L = R.filter(m => m.stK === k); return `<div class="sw-kc k-${k}"><h4><span>${h(t)}</span><em>${fmtN(L.length)}</em><small title="${h(fmtN(sum(L, m => m.val), 2))}">${fmtN(sum(L, m => m.val), 0)}</small></h4><div class="sw-kl">${L.map(m =>
+      `<div class="sw-kk clk" data-o="${h(m.id)}" data-pj="${h(m.pj.id)}"><div class="sw-kt"><b dir="ltr">${h(m.c.no)}</b>${multi ? `<span class="sx-cd" dir="ltr">${h(SXP.code(m.pj))}</span>` : ''}<span class="sp"></span>${badge(m)}</div>
+        <b class="sw-kn" dir="auto">${h(m.subN)}</b><div class="sw-kw" dir="auto">${h(m.c.title || '')}</div>
+        <div class="sw-kf"><span class="n" title="${h(fmtN(m.val, 2))}">${fmtN(m.val, 0)}</span><span class="sw-bar"><i style="width:${Math.min(100, Math.max(0, m.pct || 0))}%"></i></span><span class="tiny">${fmtN(m.pct || 0, 0)}%</span></div></div>`).join('') || `<div class="sw-ke">${LBL('Nothing here', 'لا يوجد')}</div>`}</div></div>`; }).join('')}</div>`;
   } else {
     let body = '';
     if (gName) { const G = new Map(); R.forEach(m => { const g = gName(m); if (!G.has(g)) G.set(g, []); G.get(g).push(m); });
@@ -13636,11 +13655,13 @@ SWS.ws = box => {
   const s = SCON.sub(c.subId) || {}, f = SINV.fileOf(c), ed = can('scon'), ok = SCON.isOk(c), t = SLNK.terms(c);
   const L = SCON.list(), i = L.findIndex(x => x._id === c._id), chain = APV.chain('scon'), x = APV.state(c, 'scon');
   const stb = [LBL('Draft', 'مسودة'), ...chain.map(y => APV.sname(y)), f.closed ? LBL('Closed', 'مغلق') : LBL('In force', 'ساري')];
-  const cur = x.st === 'ok' ? stb.length - 1 : x.done ? x.next + 1 : 0;   // a new Rev of an approved contract shows its own stage
+  /* in force with nothing pending: approved, or an approved copy whose current Rev has not been reopened (imported contracts keep apv.t empty) */
+  const inF = x.st === 'ok' || (!!c.ap && x.st === 'draft' && (c.rev || 0) <= (c.ap.rev || 0));
+  const cur = inF ? stb.length - 1 : x.done ? x.next + 1 : 0;   // a new Rev of an approved contract shows its own stage
   const nx = x.next >= 0 ? chain[x.next] : null, myStep = x.st === 'sub' && nx && APV.mayStep('scon', nx);
   const canRet = x.st === 'sub' && (APV.isApprover('scon') || !!(S.user && S.user.pman) || chain.some(y => x.t[y.k] && x.t[y.k].by === (S.user && S.user.id)));
   const addN = SCON.addL(c).length;
-  const acts = x.st === 'ok'
+  const acts = inF
     ? `${SINV.canEdit() && !f.closed ? `<button class="btn pri" data-a="nx">${ic('plus')}${LBL('New interim', 'جاري جديد')}</button>` : ''}
        ${ed ? `<button class="btn" data-a="add">${ic('plus')}${LBL('Contract addendum', 'ملحق عقد')}</button>` : ''}
        <button class="btn" data-a="print">${ic('print')}${LBL('Print', 'طباعة')}</button>
@@ -13653,11 +13674,12 @@ SWS.ws = box => {
       : `${ed ? `<button class="btn pri" data-a="edit">${ic('pen')}${LBL('Continue the build', 'متابعة البناء')}${c.ap ? ` – Rev ${fmtN(c.rev || 0)}` : ''}</button>` : ''}
          ${c.ap && SINV.canEdit() && !f.closed ? `<button class="btn" data-a="nx">${ic('plus')}${LBL('New interim', 'جاري جديد')}</button>` : ''}
          <button class="btn" data-a="print">${ic('print')}${LBL('Print the draft', 'طباعة المسودة')}</button>`;
+  const delB = SCON.canDel(c) && !SCON.invCount(c) ? `<button class="btn ghost danger" data-a="del" title="${h(LBL('Delete this contract (it has no interims)', 'حذف هذا العقد (ليس له مستخلصات)'))}">${ic('trash')}${T('del')}</button>` : '';
   box.innerHTML = SWS.cp(`<a data-sw="reg">${LBL('Contracts', 'العقود')}</a><span class="s">›</span><b dir="ltr">${h(c.no)}</b>`, SWS.pager(i, L.length, 'pgc')) +
-    `<div class="sw-body"><div class="sw-fhead">${acts}
+    `<div class="sw-body"><div class="sw-fhead">${acts}${delB}
        <div class="sw-stbar">${stb.map((y, j) => `<span class="${j < cur ? 'd' : j === cur ? 'on' : ''}">${h(y)}</span>`).join('')}</div></div>
      <div class="sw-cf"><div class="sw-cm">
-       <div class="sw-sum"><div class="sw-id"><div><span class="tiny muted">${h(c.cat ? ADICT.catName(c.cat) : '')} · ${h(LBL(...SCON.TYPES[c.type || 'rm']))} · ${c.ap || ok ? 'Rev ' + fmtN(c.rev || 0) : LBL('Draft', 'مسودة')}${c.ap && x.st !== 'ok' ? ` · ${LBL('in force', 'الساري')} Rev ${fmtN(c.ap.rev || 0)}` : ''}${x.st === 'ret' ? ` · <span class="bad">${LBL('Returned for correction', 'مُرجع للتعديل')}</span>` : ''}</span>
+       <div class="sw-sum"><div class="sw-id"><div><span class="tiny muted">${h(c.cat ? ADICT.catName(c.cat) : '')} · ${h(LBL(...SCON.TYPES[c.type || 'rm']))} · ${c.ap || ok ? 'Rev ' + fmtN(c.rev || 0) : LBL('Draft', 'مسودة')}${c.ap && !inF ? ` · ${LBL('in force', 'الساري')} Rev ${fmtN(c.ap.rev || 0)}` : ''}${x.st === 'ret' ? ` · <span class="bad">${LBL('Returned for correction', 'مُرجع للتعديل')}</span>` : ''}</span>
          <h3><span dir="auto" class="sw-sn" data-a="sub" title="${h(LBL('Subcontractor card', 'بطاقة مقاول الباطن'))}">${h(SCON.subName(s))}</span> – <span dir="auto">${h(c.title || '')}</span></h3></div>
          <div class="sw-smart"><div data-a="invs"><b>${fmtN(f.L.length)}</b>${LBL('Interims', 'المستخلصات')}</div>
            <div data-a="adds"><b>${fmtN(addN)}</b>${LBL('Addenda', 'الملاحق')}</div>
@@ -13677,6 +13699,8 @@ SWS.ws = box => {
   const on = (k, fn) => box.querySelectorAll(`[data-a="${k}"]`).forEach(b => b.onclick = fn);
   on('nx', () => SINV.next(c)); on('add', () => SCON.addDlg(c)); on('edit', () => SCON.edit(c)); on('print', () => SCON.print(c));
   on('sub', () => { if (ed) SCON.subDlg(s, () => render(true)); });
+  on('del', async () => { if (!SCON.canDel(c) || SCON.invCount(c)) return; if (!(await confirmBox(`${T('del')} <b dir="ltr">${h(c.no)}</b> – ${h(SCON.subName(s))}?`, T('del'), true))) return;
+    const d = clone(c); d._del = true; SCON.save(d, 'deleted'); toast(T('saved'), 'ok'); SWS.st().hist = []; SWS.go('reg'); });
   on('invs', () => { S.ui.sinv = Object.assign(S.ui.sinv || {}, { q: c.no, stg: '' }); SWS.go('invl'); });
   on('sgn', () => { const b = box.querySelector('[data-sgbox]'); if (b) { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); b.classList.add('hl'); setTimeout(() => b.classList.remove('hl'), 1200); } });
   on('adds', () => modal({ title: `${LBL('Addenda', 'الملاحق')} — ${h(c.no)}`, size: 'lg', body: `<div data-adds>${SCON.addsBox(c) || `<div class="empty">${LBL('No addenda yet', 'لا توجد ملاحق بعد')}</div>`}</div>`,
@@ -14674,13 +14698,15 @@ const PERM_AREAS = [
   { k: 'cdocs', g: 'x', en: 'Contract documents – view the contract, BOQ and the other contract documents on Document Control', ar: 'المستندات التعاقدية – الاطلاع على العقد والمقايسة وباقي المستندات التعاقدية في التحكم بالوثائق' },
   { k: 'inv_step', g: 'x', en: 'Invoices – record the approval and payment steps (submission → consultant → owner → payment)', ar: 'المستخلصات – تسجيل خطوات الاعتماد والصرف (التقديم ← الاستشاري ← المالك ← الصرف)' },
   { k: 'scon', g: 'x', en: 'Subcontracts – prepare and edit the subcontracts and the subcontractors register', ar: 'عقود مقاولي الباطن – إعداد وتعديل العقود وسجل مقاولي الباطن' },
+  { k: 'del_scon', g: 'x', en: 'Subcontracts – delete a subcontract (one without interims)', ar: 'عقود مقاولي الباطن – حذف عقد (ليس له مستخلصات)' },
+  { k: 'del_sinv', g: 'x', en: 'Subcontractor invoices – delete the last interim not approved', ar: 'مستخلصات مقاولي الباطن – حذف آخر جاري غير معتمد' },
   { k: 'po_st', g: 'x', en: 'Purchase orders – stores review: confirm what the company stores can supply (transfer) and send the rest to procurement', ar: 'أوامر الشراء – مراجعة المخازن: تأكيد ما يتوفر في مخازن الشركة (تحويل) وإرسال الباقي للمشتريات' },
   { k: 'mir', g: 'x', en: 'Site store – raise issue requests (engineer / project manager) to the project store', ar: 'مخزن المشروع – رفع أذون الصرف (المهندس / مدير المشروع) إلى مخزن المشروع' },
   { k: 'nod', g: 'x', en: 'Notices of delay – prepare, print, export and record the submission of notices of delay (invoices, documents, drawings)', ar: 'إخطارات التأخير – إعداد وطباعة وتصدير وتسجيل تقديم إخطارات التأخير (المستخلصات، المستندات، المخططات)' }
 ];
 const PERM_SHORT = { users: ['Portal manager', 'مدير البوابة'], ulog: ['Activity log', 'سجل النشاط'], upres: ['Who is online', 'المتواجدون الآن'],
   cut: ['Cut-off', 'تاريخ القطع'], p6: ['P6 files', 'ملفات P6'], database: ['Database', 'قاعدة البيانات'], rsrc: ['Report sources & files', 'مصادر التقرير والملفات'], m4d: ['4D model', 'موديل 4D'], project: ['Project setup', 'إعداد المشروع'], lists: ['General lists', 'القوائم العامة'], codes: ['P6 activity codes', 'أكواد أنشطة P6'], ai: ['AI assistant', 'مساعد AI'],
-  ctr: ['Contractor %', 'المقاول %'], cons: ['Consultant %', 'الاستشاري %'], own: ['Owner %', 'المالك %'], hse: ['HSE', 'السلامة'], dc: ['DC', 'الوثائق'], manpower: ['Manpower', 'العمالة'], drawings: ['Drawings', 'المخططات'], invoices: ['Invoices', 'المستخلصات'], cdocs: ['Contract docs', 'المستندات التعاقدية'], inv_step: ['Approval steps', 'خطوات الاعتماد'], nod: ['Notices of delay', 'إخطارات التأخير'], drep: ['Daily report', 'التقرير اليومي'], sinv: ['Subcontractor invoices', 'مستخلصات الباطن'], scon: ['Subcontracts', 'عقود الباطن'], po: ['Purchase orders', 'أوامر الشراء'], po_st: ['Stores review', 'مراجعة المخازن'], store: ['Store keeper', 'أمين المخزن'], mir: ['Issue requests', 'أذون الصرف'] };
+  ctr: ['Contractor %', 'المقاول %'], cons: ['Consultant %', 'الاستشاري %'], own: ['Owner %', 'المالك %'], hse: ['HSE', 'السلامة'], dc: ['DC', 'الوثائق'], manpower: ['Manpower', 'العمالة'], drawings: ['Drawings', 'المخططات'], invoices: ['Invoices', 'المستخلصات'], cdocs: ['Contract docs', 'المستندات التعاقدية'], inv_step: ['Approval steps', 'خطوات الاعتماد'], nod: ['Notices of delay', 'إخطارات التأخير'], drep: ['Daily report', 'التقرير اليومي'], sinv: ['Subcontractor invoices', 'مستخلصات الباطن'], scon: ['Subcontracts', 'عقود الباطن'], del_scon: ['Delete contracts', 'حذف العقود'], del_sinv: ['Delete interims', 'حذف المستخلصات'], po: ['Purchase orders', 'أوامر الشراء'], po_st: ['Stores review', 'مراجعة المخازن'], store: ['Store keeper', 'أمين المخزن'], mir: ['Issue requests', 'أذون الصرف'] };
 [['drep', 'Daily report', 'التقرير اليومي'], ['progress', 'Progress', 'الإنجاز'], ['manpower', 'Manpower', 'العمالة'], ['hse', 'HSE', 'السلامة'], ['dc', 'DC', 'الوثائق'], ['drawings', 'Drawings', 'المخططات'], ['invoices', 'Invoices', 'المستخلصات'], ['checks', 'Data checks', 'فحص البيانات'], ['subinv', 'Subcontractor invoices', 'مستخلصات الباطن'], ['po', 'Purchase orders', 'أوامر الشراء'], ['store', 'Site store', 'مخزن المشروع']].forEach(([k, en, ar]) => { PERM_SHORT['v_' + k] = [en, ar]; PERM_SHORT['imp_' + k] = [en, ar]; PERM_SHORT['rm_' + k] = [en, ar]; });
 // the matrix of the data pages: page → its keys per column (v view · e enter / edit · i import · r manage records · x page-specific)
 const PERM_ROWS = [
@@ -14691,7 +14717,7 @@ const PERM_ROWS = [
   { pg: 'dc', i0: 'doc', v: 'v_dc', e: 'dc', i: 'imp_dc', r: 'rm_dc', x: ['cdocs'] },
   { pg: 'drawings', i0: 'layers', v: 'v_drawings', e: 'drawings', i: 'imp_drawings', r: 'rm_drawings' },
   { pg: 'invoices', i0: 'cash', v: 'v_invoices', e: 'invoices', i: 'imp_invoices', r: 'rm_invoices', x: ['inv_step'] },
-  { pg: 'subinv', i0: 'doc', v: 'v_subinv', e: 'sinv', i: 'imp_subinv', r: 'rm_subinv', x: ['scon'] },
+  { pg: 'subinv', i0: 'doc', v: 'v_subinv', e: 'sinv', i: 'imp_subinv', r: 'rm_subinv', x: ['scon', 'del_scon', 'del_sinv'] },
   { pg: 'po', i0: 'cart', v: 'v_po', e: 'po', r: 'rm_po', x: ['po_st'] },
   { pg: 'store', i0: 'box', v: 'v_store', e: 'store', x: ['mir'] },
   { pg: 'nod', i0: 'warn', x: ['nod'] },

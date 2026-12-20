@@ -4841,6 +4841,8 @@ html[data-thm=dark] .lgx-g .lgx-go{color:#0B1220}
 /* Arabic (RTL): show/hide password eye on the right of the password field,
    clear of the lock icon and the typed text; LTR keeps its usual side */
 [dir=rtl] .lgx-in .lgx-eye{order:-1}
+/* close-out 209–217: in Arabic the lock moves to the left so the eye (right) and lock never sit side by side */
+[dir=rtl] .lgx-in:has(.lgx-eye)>svg{order:2}
 #ctb .rp-pt.cm-rpj{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.22);color:#E7EEF6}
 #ctb .rp-pt.cm-rpj:hover{border-color:rgba(255,255,255,.45)}
 #ctb .rp-pt.cm-rpj b{color:#fff}

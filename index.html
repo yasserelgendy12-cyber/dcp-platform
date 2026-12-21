@@ -5360,7 +5360,7 @@ html[data-thm=dark] .p23p-ch span.x{background:#5A4410;color:#FFF3D6}
 .c-mpop{position:absolute;bottom:calc(100% + 10px);z-index:20;min-width:260px;background:var(--card,#fff);border:1px solid var(--line,#DCE3EC);border-radius:10px;box-shadow:0 8px 24px rgba(22,32,46,.16);padding:6px;display:flex;flex-direction:column;gap:2px}
 .c-mpop button{display:flex;gap:8px;align-items:center;border:0;background:none;text-align:start;padding:6px 8px;border-radius:6px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
 .c-mpop button:hover{background:var(--calc,#F4F6F9)}.c-mpop i{font-style:normal;font-size:10.5px;background:var(--line2,#EEF1F6);border-radius:4px;padding:0 6px}
-.c-act{display:inline-flex;align-items:center;gap:6px}
+div.c-act{display:inline-flex;align-items:center;gap:6px}
 .c224 .sw-miss{display:inline-flex}
 /* link picker + register refusal */
 .alk-m{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.alk-m .sw-seg small{font-weight:400;opacity:.8;margin-inline-start:3px}
@@ -5519,6 +5519,19 @@ html[data-thm=dark] tr.sw-hl td{background:rgba(255,214,102,.25)!important}
 .i-one td,.i-one th{padding-inline:6px}
 .i-xl .in{min-width:70px}.i-xl .alk-b{max-width:120px}.i-xr .i-xr8,.i-xr td select.in{width:70px}
 .i-one td.c:last-child,.i-one th:last-child{width:34px;padding-inline:2px}
+
+/* decision 228 (21-Dec-2026): table columns stay where their header is, on every page.
+   1) A <col>/<colgroup> is never anything but a table column: a page class that happens to share a column's name
+      (".c-act" of the contract builder hit <col class="c-act"> of Progress Updates) used to turn the column into a box,
+      so every column took the width of the next one and the headers no longer sat over their data.
+   2) Text written in the other language (an English name in Arabic, a code, a date) keeps the side of its column:
+      a cell or a line inside it with its own dir used to jump to the opposite side, under the neighbouring header. */
+col{display:table-column!important}
+colgroup{display:table-column-group!important}
+:where(table) :where(td,th):where([dir]),
+:where(table) :where(td,th) :where(div,p,b,strong,small,em,bdi,label,code,span,a)[dir]{text-align:-webkit-match-parent;text-align:match-parent}
+html[dir=rtl] table td.n[dir=ltr],html[dir=rtl] table th.n[dir=ltr]{text-align:left}
+html[dir=ltr] table td.n[dir=rtl],html[dir=ltr] table th.n[dir=rtl]{text-align:right}
 
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
@@ -14321,7 +14334,7 @@ SWS.inv = box => {
   const edOf = v => SINV.canEdit() && f.last && v._id === f.last._id && v.src !== 'imp' && SINV.st(v) !== 'ok';
   const rowH = v => { const x = f.X.get(v._id) || {}, gi = SWS.iStage(v), isL = f.last && v._id === f.last._id;
     return `<tr class="clk${isL && f.open ? ' i-cur' : ''}" data-v="${h(v._id)}"><td><b>${h(SINV.nm(v))}</b>${v.rev ? ` <span class="tiny muted">Rev ${fmtN(v.rev)}</span>` : ''}<div class="tiny muted" dir="ltr">${h(SINV.ref(v))}</div></td>
-      <td class="tiny muted"><span dir="ltr">${v.from ? D.fmt(v.from) : ''} → ${v.to ? D.fmt(v.to) : ''}</span></td>
+      <td class="tiny muted"><span dir="ltr">${v.from && v.to ? `${D.fmt(v.from)} → ${D.fmt(v.to)}` : v.to || v.from ? D.fmt(v.to || v.from) : '—'}</span></td>
       <td class="n" title="${h(fmtN(x.cur, 2))}">${fmtN(x.cur, 0)}</td><td class="n" title="${h(fmtN(x.tot, 2))}">${fmtN(x.tot, 0)}</td>
       <td class="n" title="${h(fmtN(x.due, 2))}"><b>${fmtN(x.due, 0)}</b></td>
       <td>${SWS.iBadge(gi, isL && mine)}${x.over ? ` <span class="bad">⚠</span>` : ''}</td>
@@ -14608,7 +14621,7 @@ SWS.int = box => {
     `<div class="sw-body"><div class="sw-fhead">${acts}
        <div class="sw-stbar">${stb.map((y, j) => `<span class="${j < cur ? 'd' : j === cur ? 'on' : ''}">${h(y)}</span>`).join('')}</div></div>
      <div class="sw-cf"><div class="sw-cm">
-       <div class="sw-sum"><div class="sw-id"><div><span class="tiny muted"><span dir="ltr">${h(SINV.ref(v))}</span>${v.rev ? ` · Rev ${fmtN(v.rev)}` : ''} · ${LBL('Period', 'الفترة')} <span dir="ltr">${v.from ? D.fmt(v.from) : ''} → ${v.to ? D.fmt(v.to) : ''}</span>${v.final ? ` · <b>${LBL('Final', 'ختامي')}</b>` : ''}${A.st === 'ret' ? ` · <span class="bad">${LBL('Returned for correction', 'مُرجع للتعديل')}${A.ret && A.ret.note ? ': ' + h(A.ret.note) : ''}</span>` : ''}</span>
+       <div class="sw-sum"><div class="sw-id"><div><span class="tiny muted"><span dir="ltr">${h(SINV.ref(v))}</span>${v.rev ? ` · Rev ${fmtN(v.rev)}` : ''} · ${LBL('Period', 'الفترة')} <span dir="ltr">${v.from && v.to ? `${D.fmt(v.from)} → ${D.fmt(v.to)}` : v.to || v.from ? D.fmt(v.to || v.from) : '—'}</span>${v.final ? ` · <b>${LBL('Final', 'ختامي')}</b>` : ''}${A.st === 'ret' ? ` · <span class="bad">${LBL('Returned for correction', 'مُرجع للتعديل')}${A.ret && A.ret.note ? ': ' + h(A.ret.note) : ''}</span>` : ''}</span>
          <h3>${h(SINV.nm(v))} – <span dir="auto" class="sw-sn">${h(SCON.subName(s))}</span></h3></div>
          <div class="sw-smart"><div data-a="con"><b dir="ltr">${h(c.no)}</b>${LBL('Contract', 'العقد')}</div>
            <div data-a="invs"><b>${fmtN(f.L.length)}</b>${LBL('Interims of the invoice', 'جواري المستخلص')}</div>

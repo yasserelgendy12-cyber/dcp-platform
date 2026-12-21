@@ -5386,6 +5386,14 @@ html[data-thm=dark] .c-sec>h4,html[data-thm=dark] .sw-pjb b{color:#8FB8E8}
 html[data-thm=dark] .c-chg .c-df{color:#F3D27A}
 html[data-thm=dark] .c-out button.ch{background:#3A3410}
 
+/* decision 225: «Awaiting me» = label + two counters (contracts | interims) */
+.sw-menu .sw-mg{display:inline-flex;align-items:center;gap:2px;border:1px solid rgba(255,215,154,.35);border-radius:8px;padding:2px 3px 2px 2px}
+.sw-menu .sw-mgl{display:inline-flex;align-items:center;gap:5px;color:#FFD79A;font-weight:700;font-size:12.5px;padding:0 8px}.sw-menu .sw-mgl svg{width:14px;height:14px}
+.sw-menu .sw-mg .sw-mw{position:relative}
+.sw-menu .sw-mg .sw-mine{color:#fff;font-weight:600;border-radius:6px;padding:4px 10px;background:rgba(255,255,255,.08)}
+.sw-menu .sw-mg .sw-mine:hover{background:rgba(255,255,255,.16)}
+.sw-menu .sw-mg .sw-mine.z{color:rgba(255,255,255,.6)}.sw-menu .sw-mg .sw-mine.z b{background:rgba(255,255,255,.18)}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -13656,9 +13664,11 @@ const SWS = {
     return { cons, invs }; },
   mineN() { const L = SWS.mineL(); return L.cons.length + L.invs.length; },
   ago: at => { if (!at) return ''; const d = Math.floor((Date.now() - new Date(at).getTime()) / 864e5); return d <= 0 ? LBL('today', 'اليوم') : `${LBL('since', 'منذ')} ${fmtN(d)} ${LBL('d', 'يوم')}`; },
-  minePop(L) { const row = (m, k) => `<a data-mo="${k}|${h(m.P.id)}|${h(m.cid)}|${h(m.vid || '')}"><span><b dir="ltr">${h(m.no)}</b> <span dir="auto">${h(m.sub)}</span></span><small>${h(m.step)} · ${h(SWS.ago(m.at))}</small></a>`;
-    return `<div class="sw-mpop" data-mpop hidden><h5>${LBL('Contracts awaiting my approval', 'عقود بانتظار اعتمادي')}</h5>${L.cons.map(m => row(m, 'c')).join('') || `<div class="sw-mno">${LBL('None', 'لا يوجد')}</div>`}
-      <h5>${LBL('Interims awaiting my approval', 'مستخلصات بانتظار اعتمادي')}</h5>${L.invs.map(m => row(m, 'v')).join('') || `<div class="sw-mno">${LBL('None', 'لا يوجد')}</div>`}</div>`; },
+  /* decision 225: «Awaiting me» split – one button for the contracts, one for the interims, each with its own list */
+  minePop(L, k) { const row = m => `<a data-mo="${k}|${h(m.P.id)}|${h(m.cid)}|${h(m.vid || '')}"><span><b dir="ltr">${h(m.no)}</b> <span dir="auto">${h(m.sub)}</span></span><small>${h(m.step)} · ${h(SWS.ago(m.at))}</small></a>`, A = k === 'c' ? L.cons : L.invs;
+    return `<div class="sw-mpop" data-mpop="${k}" hidden><h5>${k === 'c' ? LBL('Contracts awaiting my approval', 'عقود بانتظار اعتمادي') : LBL('Interims awaiting my approval', 'مستخلصات بانتظار اعتمادي')}</h5>${A.map(row).join('') || `<div class="sw-mno">${LBL('None', 'لا يوجد')}</div>`}</div>`; },
+  mineBtns(L) { const b = (k, t, n) => `<span class="sw-mw"><button class="sw-mine${n ? '' : ' z'}" data-mine="${k}" title="${h(t)}">${k === 'c' ? LBL('Contracts', 'العقود') : LBL('Interims', 'المستخلصات')} <b>${fmtN(n)}</b></button>${SWS.minePop(L, k)}</span>`;
+    return `<span class="sw-mg" role="group" aria-label="${h(LBL('Awaiting my approval', 'بانتظار اعتمادي'))}"><span class="sw-mgl">${ic('check')}${LBL('Awaiting me', 'بانتظاري')}</span>${b('c', LBL('Contracts awaiting my approval', 'عقود بانتظار اعتمادي'), L.cons.length)}${b('v', LBL('Interims awaiting my approval', 'مستخلصات بانتظار اعتمادي'), L.invs.length)}</span>`; },
   strip(items) { return `<div class="kst">${items.map(([l, v, cls, act]) => `<div ${act ? `data-sw="${act}" role="button" tabindex="0"` : ''}><span>${l}</span><b class="${cls || ''}" title="${h(String(v))}">${v}</b></div>`).join('')}</div>`; },
   /* bookmarks: approved preview text verbatim (Arabic) + English counterpart; panel closes only by ✕ or the tab itself; no state is saved */
   BM: [
@@ -13699,7 +13709,7 @@ const SWS = {
       <button class="sw-ib ${on('gc')}" data-sw="gc" title="${h(LBL('General conditions templates', 'نماذج الشروط العامة'))}">${ic('file')}${LBL('Condition templates', 'نماذج الشروط')}</button>
       <button class="sw-ib ${on('perm')}" data-sw="perm" title="${h(LBL('Permissions of this page', 'صلاحيات هذه الصفحة'))}">${ic('lock')}${LBL('Permissions', 'الصلاحيات')}</button>
       <span class="sp"></span>${SDEMO.on ? `<button data-sw="dx">${LBL('End the demo', 'إنهاء التجربة')}</button>` : ''}
-      ${L ? `<span class="sw-mw"><button class="sw-mine" data-mine>${LBL('Awaiting me', 'بانتظاري')} <b>${fmtN(L.cons.length + L.invs.length)}</b></button>${SWS.minePop(L)}</span>` : ''}</div>`; },
+      ${L ? SWS.mineBtns(L) : ''}</div>`; },
   /* control panel: «Back» first (decision 222), breadcrumb, extras; o.bare = without the project filter (the contracts list has it in its search menu) */
   cp(crumb, extra, o = {}) { const st = SWS.st(), bk = (st.hist || []).length || st.scr !== 'reg';
     return `<div class="sw-cp">${bk ? `<button class="btn sm sw-back" data-back title="${h(LBL('Back', 'رجوع'))}">${S.lang === 'ar' ? '→' : '←'} ${LBL('Back', 'رجوع')}</button>` : ''}<div class="sw-crumb">${crumb}</div>${o.bare ? '' : o.pj ? SWS.pjChip() : `<span class="sw-pjf">${SXP.bar()}</span>`}${extra || ''}<span class="sp"></span></div>`; },
@@ -14627,8 +14637,8 @@ PAGES.subinv = v => {
   v.querySelectorAll('[data-bm]').forEach(b => b.onclick = () => { SWS._bm = SWS._bm === b.dataset.bm ? null : b.dataset.bm; render(true); });
   const bx = v.querySelector('[data-bmx]'); if (bx) bx.onclick = () => { SWS._bm = null; render(true); };
   v.querySelectorAll('[data-back]').forEach(b => b.onclick = () => SWS.back());
-  const mb = v.querySelector('[data-mine]'), mp = v.querySelector('[data-mpop]');
-  if (mb && mp) mb.onclick = e => { e.stopPropagation(); mp.hidden = !mp.hidden; };
+  v.querySelectorAll('[data-mine]').forEach(mb => { const mp = v.querySelector(`.sw-menu [data-mpop="${mb.dataset.mine}"]`);
+    if (mp) mb.onclick = e => { e.stopPropagation(); v.querySelectorAll('.sw-menu [data-mpop]').forEach(o => { if (o !== mp) o.hidden = true; }); mp.hidden = !mp.hidden; }; });
   v.querySelectorAll('[data-mo]').forEach(a => a.onclick = () => { const [k, pid, cid, vid] = a.dataset.mo.split('|'),
       run = () => k === 'v' ? SWS.go('int', { cid, vid }) : SWS.go('ws', { cid }), P = SXP.list().find(x => x.id === pid);
     if (!P || P.cur) return run(); SXP.open(P, run); });

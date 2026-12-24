@@ -5706,6 +5706,44 @@ html[data-thm=dark] .pq-ib:hover,html[data-thm=dark] .pq-ib:focus-visible,html[d
   .dsh-s{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* decision 242: main table on a short screen – the page scrolls, the headings and the totals stay */
+html #view.vfit{padding-bottom:12px!important}
+#view .tw.fl{overflow:visible;max-height:none!important}
+#view .tw.fl thead th{top:0;z-index:4}
+#view.vfit{padding-top:0!important}
+#view.vfit::before{content:"";display:block;height:12px}
+#view .tw.fl tfoot td{bottom:-12px}
+/* status badges stay inside their column */
+#view table.t.mpt td>.bdg{white-space:normal;max-width:100%;line-height:1.3;box-sizing:border-box}
+/* phone: one page that scrolls, nothing wider than the screen, tables with a usable height */
+@media (max-width:640px){
+#view .fseg,#view .mpd,#view .ivfb .lgs{flex-wrap:wrap;height:auto;max-width:100%;box-sizing:border-box}
+#view .mpd .in{width:104px}
+#view .hse-e{grid-template-columns:minmax(0,1fr)}
+#view .btn.hsmp{white-space:normal;max-width:100%;height:auto}
+#view .dqt{flex-wrap:wrap}
+#view .dqt>*{min-width:0;max-width:100%}
+#view .dqk{flex:1 1 28%}
+#view .lsx,#view .pc,#view .hub,#view .adx,#view .dq{height:auto!important}
+#view .lsw,#view .pcw,#view .hbg,#view .adw{display:block}
+#view .lsw>*,#view .pcw>*,#view .hbg>*,#view .adw>*{margin-bottom:12px;overflow:visible}
+#view .lstw,#view .pcvt,#view .hbtw,#view .adtw{max-height:70vh!important;min-height:0;flex:none}
+#view .pgsp,#view .pgsp>div{min-width:0}
+}
+/* a rule of the report export (.up,.ph) also caught <html class="ph">: 60 px of a phone screen were lost and the top bar was cut */
+html.ph{height:auto;display:block;padding:0;gap:0}
+@media (max-width:640px){
+#view .ivfb{flex-wrap:wrap}
+}
+html.ph #ctb .cm-pj{overflow:hidden}
+html.ph #ctb .cm-pj bdi{display:none}
+/* company portals: data ready from the projects */
+.lnk-w{overflow-x:auto;margin-bottom:8px}
+.lnk-t{width:100%;font-size:12px}
+.lnk-t th{white-space:nowrap;text-align:start}
+.lnk-t td.n{text-align:center;font-weight:700}
+.lnk-t td.nw{white-space:nowrap}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -5801,6 +5839,19 @@ html.ph .dsh-b{gap:8px}
 html.ph .dsh-b b{font-size:17px}
 html.ph .dsh-p>div{grid-template-columns:78px minmax(0,1fr) 48px}
 html.ph .dsh-s{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+html.ph #view .fseg,html.ph #view .mpd,html.ph #view .ivfb .lgs{flex-wrap:wrap;height:auto;max-width:100%;box-sizing:border-box}
+html.ph #view .mpd .in{width:104px}
+html.ph #view .hse-e{grid-template-columns:minmax(0,1fr)}
+html.ph #view .btn.hsmp{white-space:normal;max-width:100%;height:auto}
+html.ph #view .dqt{flex-wrap:wrap}
+html.ph #view .dqt>*{min-width:0;max-width:100%}
+html.ph #view .dqk{flex:1 1 28%}
+html.ph #view .lsx,html.ph #view .pc,html.ph #view .hub,html.ph #view .adx,html.ph #view .dq{height:auto!important}
+html.ph #view .lsw,html.ph #view .pcw,html.ph #view .hbg,html.ph #view .adw{display:block}
+html.ph #view .lsw>*,html.ph #view .pcw>*,html.ph #view .hbg>*,html.ph #view .adw>*{margin-bottom:12px;overflow:visible}
+html.ph #view .lstw,html.ph #view .pcvt,html.ph #view .hbtw,html.ph #view .adtw{max-height:70vh!important;min-height:0;flex:none}
+html.ph #view .pgsp,html.ph #view .pgsp>div{min-width:0}
+html.ph #view .ivfb{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -6877,7 +6928,7 @@ async function syncFolder(verbose) {
     await IDB.put('projects', db.id, db); if (gone()) return;
     S.sync.at = nowISO(); setSync('shared');
     if (verbose) { toast(T('sync_shared'), 'ok'); }
-    if (changed) render(true); else presRefresh();
+    if (changed) KEEP.bg(); else presRefresh();
   } catch (e) { setSync('err', e.message); if (verbose) toast(T('sync_err') + ': ' + e.message, 'bad'); }
 }
 /* ---------- file names and saving (07-Dec-2026, decision 154) ----------
@@ -7167,7 +7218,7 @@ async function syncCloud(verbose, interactive, force) { // download → merge �
         catch (e) { if (e.code === 'conflict' && i < 4) { S.ui.cloudDirty = true; continue; } throw e; }
       } else cl.eTag = meta.eTag;
       await IDB.put('projects', merged.id, merged); if (gone()) return;
-      if (remote && coreSig(merged) !== before) render(true); else presRefresh();   // presence stamps alone never redraw the page
+      if (remote && coreSig(merged) !== before) KEEP.bg(); else presRefresh();   // presence stamps alone never redraw the page
       break;
     }
     S.sync.at = nowISO(); S.ui.cloudAuth = false; setSync('shared'); if (verbose) toast(T('sync_shared'), 'ok');
@@ -8928,7 +8979,7 @@ PAGES.progress = v => {
     const gb = el.querySelector('[data-detgo]'); if (gb) gb.onclick = () => { const t = v.querySelector(`[data-g] tr[data-a="${CSS.escape(id)}"]`); if (!t) return; t.scrollIntoView({ block: 'center' }); const i = t.querySelector('[data-u]:not(:disabled)'); if (i) i.focus(); if (matchMedia('(max-width:640px)').matches) showDet(null); };
   };
   const CH = 150;   // rows drawn at once; the rest follow in the background and while scrolling (decision 187: one list, no pages)
-  const fit = after => requestAnimationFrame(() => { const tw = v.querySelector('[data-g] .tw'); if (!tw) return; const vw = document.getElementById('view'); const vb = vw ? vw.getBoundingClientRect().bottom : innerHeight; const below = (v.querySelector('[data-g] .pg') || {}).offsetHeight || 0; tw.style.maxHeight = Math.max(300, vb - tw.getBoundingClientRect().top - below - 34 + (vw ? vw.scrollTop : 0)) + 'px'; if (after) after(tw); });
+  const fit = after => requestAnimationFrame(() => { const tw = v.querySelector('[data-g] .tw'); if (!tw) return; KEEP.fit(tw); if (after) after(tw); });
   const rowTr = r => `<tr data-a="${h(r.a.id)}" class="${r.behind ? 'beh' : ''} ${st.sel.has(r.a.id) ? 'sel' : ''}">${rowHtml(r)}</tr>`;
   let more = () => { };
   const draw = reset => {   // reset = the filters changed: back to the first row; otherwise the table stays where the user is
@@ -9311,8 +9362,8 @@ PAGES.drawings = v => {
       { k: 'no', h: LBL('Drawing no / rev', 'رقم المخطط / المراجعة'), w: 150, wn: 124, s: r => r.no || '', v: r => `<span class="mono">${h(r.no || '')}</span>${r.rev ? `<div class="tiny muted">${h(r.rev)}${N(r.resub) ? ` · ${LBL('resub.', 'إعادة')} ${fmtN(r.resub)}` : ''}</div>` : ''}` },
       { k: 'title', h: LBL('Drawing title', 'عنوان المخطط'), w: '', s: r => r.title || '', v: r => r.title ? TRB.wrap(`<div class="clamp"${TIP.t(r.title)}>${h(r.title)}</div>`, r.title, 'dwt') : '' },
       { k: 'cat', h: LBL('Category', 'الفئة'), w: 70, wn: 60, s: r => r.category || '', v: r => h(DW_CAT(r.category)) },
-      { k: 'ph', h: LBL('Phase', 'المرحلة'), w: 70, wn: 60, s: r => listVal('phases', r.phase), v: r => h(listVal('phases', r.phase)) },
-      { k: 'zone', h: LBL('Building / zone', 'المبنى / المنطقة'), w: 92, wn: 76, s: r => listVal('zones', r.zone), v: r => h(listVal('zones', r.zone)) },
+      { k: 'ph', h: LBL('Phase', 'المرحلة'), w: 104, wn: 88, s: r => listVal('phases', r.phase), v: r => h(listVal('phases', r.phase)) },
+      { k: 'zone', h: LBL('Building / zone', 'المبنى / المنطقة'), w: 98, wn: 82, s: r => listVal('zones', r.zone), v: r => h(listVal('zones', r.zone)) },
       { k: 'el', h: LBL('Element', 'العنصر'), w: 92, wn: 76, s: r => listVal('elements', r.element), v: r => h(listVal('elements', r.element)) },
       { k: 'pl', h: LBL('Planned submission', 'التقديم المخطط'), w: 84, wn: 76, s: r => r.plannedSub || '', v: r => D.fmt(r.plannedSub), cls: 'nw' },
       { k: 'date', h: LBL('Actual submission', 'التقديم الفعلي'), w: 84, wn: 76, d0: -1, s: r => r.actualSub || '', v: r => r.actualSub ? D.fmt(r.actualSub) + (r.transmittal ? `<div class="tiny muted">${h(r.transmittal)}</div>` : '') : (canAct ? `<button class="lnk" data-act="sub">＋ ${LBL('Submit', 'تقديم')}</button>` : ''), cls: 'nw' },
@@ -9693,7 +9744,7 @@ function mpSummary(c, s, rows, adm) {
   });
 }
 function mpFit(c) {   // the table takes the rest of the window: the page itself does not need to scroll
-  requestAnimationFrame(() => { const tw = c.querySelector('.tw.mpw'); if (!tw) return; const vw = document.getElementById('view'); const vb = vw ? vw.getBoundingClientRect().bottom : innerHeight; const below = (c.querySelector('.pg') || {}).offsetHeight || 0; tw.style.maxHeight = Math.max(240, vb - tw.getBoundingClientRect().top - below - 46 + (vw ? vw.scrollTop : 0)) + 'px'; });
+  requestAnimationFrame(() => { const tw = c.querySelector('.tw.mpw'); if (tw) KEEP.fit(tw); });   // decision 242: exact free height; on a short screen the page scrolls instead
 }
 function mpDelete(recs, what) {
   const ids = new Set(recs.map(r => r._id));
@@ -9805,7 +9856,8 @@ function mpEntry(c, ed) {
     S.ui.mpDirty = true; recalc(); show(); toast(`${T('copy_prev')}: ${D.fmt(prev)}`);
   };
   const sd = c.querySelector('[data-sd]');
-  if (sd) sd.onclick = () => {
+  if (sd) sd.onclick = async () => {
+    if (date > todayISO() && !(await confirmBox(`${LBL('The day', 'اليوم')} <b dir="ltr">${D.fmt(date)}</b> ${LBL('has not come yet. Save its manpower anyway?', 'لم يأتِ بعد. هل تريد حفظ عمالته؟')}`, T('save_day')))) return;   // decision 242
     let n = 0;
     c.querySelectorAll('tr[data-r]').forEach(tr => {   // every position, also the ones hidden by the quick filters
       const rs = tr.dataset.r; const vals = {}; ['day', 'night', 'idle'].forEach(k => { const x = tr.querySelector(`[data-f=${k}]`).value; if (x !== '') vals[k] = Number(x); });
@@ -9971,9 +10023,9 @@ PAGES.project = v => {
     const d = D.diff(g('completion'), g('commencement')); v.querySelector('[data-dur]').textContent = isFinite(d) && d ? `${fmtN(d + 1)} ${LBL('days', 'يوم')}` : '—'; };
   calc(); v.querySelectorAll('[data-p]').forEach(i => i.oninput = calc);
   v.querySelectorAll('[data-gosrc]').forEach(b => b.onclick = () => { S.ui.io = Object.assign(S.ui.io || {}, { grp: 'media' }); go('sources'); });
-  v.querySelectorAll('[data-pxr]').forEach(b => b.onclick = e => { e.preventDefault(); keep(); const k = b.dataset.pxr; PXER.reset(k); p[k] = S.db.project[k]; p.xsrc = S.db.project.xsrc; S.ui.psDraft = p; PAGES.project(v); toast(T('saved'), 'ok'); });
+  v.querySelectorAll('[data-pxr]').forEach(b => b.onclick = e => { e.preventDefault(); const k = b.dataset.pxr, i = v.querySelector(`[data-p="${k}"]`); PXER.reset(k); if (i) i.value = i.defaultValue; render(true); toast(T('saved'), 'ok'); });   // decision 242: only this field is re-read, the other typed ones stay (KEEP)
   function keep() { v.querySelectorAll('[data-p]').forEach(i => { p[i.dataset.p] = i.type === 'number' ? (i.value === '' ? '' : Number(i.value)) : i.value; }); }
-  const sv = v.querySelector('[data-sv]'); if (sv) sv.onclick = () => { keep();
+  const sv = v.querySelector('[data-sv]'); if (sv) sv.onclick = () => { keep(); KEEP.saved();
     if (X) { p.xsrc = Object.assign({}, p.xsrc || {}); PXER.KEYS.forEach(k => { if (X[k] === '' || X[k] == null) return; p.xsrc[k] = PXER.same(p[k], X[k], PXER.type(k)) ? 'xer' : 'man'; }); }
     S.db.project = stamp(p); touch('project setup'); toast(T('saved'), 'ok'); render(true); };
 };
@@ -14856,7 +14908,7 @@ PAGES.lists = v => {
   const pass = (txt, used) => (!st.q || txt.toLowerCase().includes(st.q.toLowerCase())) && (st.show === 'all' || (st.show === 'used') === !!used);
 
   if (LIST_DEF[tab]) {
-    const def = LIST_DEF[tab]; const items = clone(S.db.lists[tab] || []); const U = lsUse(tab);
+    const def = LIST_DEF[tab]; const items = KEEP.hold('lists:' + tab, S.db.lists[tab] || []); const U = lsUse(tab);
     c.innerHTML = `<div class="lsh"><h3>${h(lsTabName(tab))}</h3><span class="tiny muted">${LBL('Used on', 'تستخدمها')}: ${[...new Set(Object.keys(MOD).filter(mk => (MOD[mk].fields || []).some(f => f.list === tab)).map(mk => T(LS_PAGE[mk] || mk)))].join('، ') || '—'}</span></div>${bar(items.length, items.filter(x => U.has(x.v)).length)}<div data-lt></div>`;
     const t = c.querySelector('[data-lt]');
     const draw = () => {
@@ -14869,12 +14921,12 @@ PAGES.lists = v => {
       const ad = t.querySelector('[data-ad]'); if (ad) ad.onclick = () => { const o = {}; def.cols.forEach(x => o[x[0]] = Array.isArray(x[3]) ? x[3][0] : ''); items.push(o); st.q = ''; st.show = 'all'; draw(); t.querySelector('.tw').scrollTop = 1e6; };
     };
     wireBar(draw); draw();
-    if (sv) sv.onclick = () => { const L = clone(S.db.lists); L[tab] = items.filter(x => String(x.v || '').trim()).map(x => { Object.keys(x).forEach(k => { if (x[k] === '') delete x[k]; }); x.v = String(x.v).trim(); return x; }); S.db.lists = stamp(L); touch('lists', tab); toast(T('saved'), 'ok'); render(true); };
+    if (sv) sv.onclick = () => { KEEP.done('lists:' + tab); const L = clone(S.db.lists); L[tab] = items.filter(x => String(x.v || '').trim()).map(x => { Object.keys(x).forEach(k => { if (x[k] === '') delete x[k]; }); x.v = String(x.v).trim(); return x; }); S.db.lists = stamp(L); touch('lists', tab); toast(T('saved'), 'ok'); render(true); };
   } else {
     const P = S.db.params; const prm = [['designWeight', 'Design drawings weight in engineering progress', 'وزن المخططات التصميمية في الإنجاز الهندسي'], ['shopWeight', 'Shop drawings weight in engineering progress', 'وزن المخططات التنفيذية في الإنجاز الهندسي'], ['creditURShop', 'Credit – shop drawing submitted, review pending', 'نسبة احتساب المخطط التنفيذي المقدم قيد المراجعة'], ['creditURDesign', 'Credit – design drawing submitted', 'نسبة احتساب المخطط التصميمي المقدم'], ['drwReviewDays', 'Drawing review period (calendar days)', 'مدة مراجعة المخططات (يوم تقويمي)'], ['lookahead', 'Progress look-ahead window (days)', 'نافذة النظرة المستقبلية للإنجاز (يوم)']];
     c.innerHTML = `<div class="lsh"><h3>${T('params')}</h3></div><div class="fsec"><div class="fgrid">${prm.map(([k, en, ar]) => `<label class="f">${LBL(en, ar)}<input class="in" type="number" step="any" data-pp="${k}" value="${h(P[k] ?? '')}" ${dis}></label>`).join('')}
       <label class="f" style="grid-column:1/-1;max-width:560px">${T('pl_basis')}<select class="in" data-pb ${dis}><option value="bl" ${P.planBasis !== 'upd' ? 'selected' : ''}>${T('pl_basis_bl')}</option><option value="upd" ${P.planBasis === 'upd' ? 'selected' : ''}>${T('pl_basis_upd')}</option></select><span class="tiny muted">${T('pl_basis_d')}</span></label></div></div>`;
-    if (sv) sv.onclick = () => { const np = clone(P); c.querySelectorAll('[data-pp]').forEach(i => np[i.dataset.pp] = Number(i.value)); np.planBasis = c.querySelector('[data-pb]').value; S.db.params = stamp(np); touch('parameters'); toast(T('saved'), 'ok'); render(true); };
+    if (sv) sv.onclick = () => { KEEP.saved(); const np = clone(P); c.querySelectorAll('[data-pp]').forEach(i => np[i.dataset.pp] = Number(i.value)); np.planBasis = c.querySelector('[data-pb]').value; S.db.params = stamp(np); touch('parameters'); toast(T('saved'), 'ok'); render(true); };
   }
 };
 
@@ -14958,8 +15010,8 @@ const PCX = {
 PAGES.codes = v => {
   const ed = hasPerm('codes'), s = SCH(), dis = ed ? '' : 'disabled';
   if (!s) { v.innerHTML = pageHead(T('codes'), '') + `<div class="notice warn">${ic('warn')}<div>${LBL('Load the baseline or the update XER on Sources & outputs: the code values come from the XER files.', 'حمّل ملف XER الأساسي أو التحديث من صفحة المصادر والمخرجات: قيم الأكواد تُقرأ من ملفات XER.')} ${canSee('sources') ? `<button class="btn sm" data-go="sources">${T('go')} ›</button>` : ''}</div></div>`; const g = v.querySelector('[data-go]'); if (g) g.onclick = () => go('sources'); return; }
-  const cfg = clone(S.db.codeCfg || {}); cfg.names = cfg.names || {}; cfg.vals = cfg.vals || {}; cfg.roles = cfg.roles || {};
-  let filt = Array.isArray(cfg.filters) ? cfg.filters.slice() : s.filterKeys.slice();
+  const cfg = KEEP.hold('codes', S.db.codeCfg || {}); cfg.names = cfg.names || {}; cfg.vals = cfg.vals || {}; cfg.roles = cfg.roles || {};
+  let filt = cfg._flt ? cfg._flt.slice() : Array.isArray(cfg.filters) ? cfg.filters.slice() : s.filterKeys.slice();
   const ks = s.codeTypes, { M, other } = PCX.match(ks), AC = {}; ks.forEach(k => AC[k] = LSC.acts(k));
   const nAct = k => k ? sum([...AC[k].values()], x => x) : 0;
   const st = S.ui.pc = S.ui.pc || { k: null, q: '' };
@@ -15002,7 +15054,7 @@ PAGES.codes = v => {
         ${ed ? `<button class="btn sm" data-rep>${ic('sync')}${LBL('Replace in the records', 'استبدال في السجلات')}</button>` : ''}</div></details>` : ''}`;
     box.querySelector('[data-nm]').oninput = e => { const x = e.target.value.trim(); if (x) cfg.names[k] = x; else delete cfg.names[k]; };
     box.querySelector('[data-rl]').onchange = e => { CODE.ROLES.forEach(([r]) => { if (LSC.roleKey(cfg, r) === k) cfg.roles[r] = '-'; }); if (e.target.value) cfg.roles[e.target.value] = k; drawG(); drawD(); };
-    box.querySelector('[data-fl]').onchange = e => { filt = filt.filter(x => x !== k); if (e.target.checked) filt.push(k); filt.sort((a, b) => ks.indexOf(a) - ks.indexOf(b)); drawG(); };
+    box.querySelector('[data-fl]').onchange = e => { filt = filt.filter(x => x !== k); if (e.target.checked) filt.push(k); filt.sort((a, b) => ks.indexOf(a) - ks.indexOf(b)); cfg._flt = filt; drawG(); };
     box.querySelectorAll('[data-vn]').forEach(i => i.oninput = () => { const x = i.value.trim(); if (x) cfg.vals[k][i.dataset.vn] = x; else delete cfg.vals[k][i.dataset.vn]; });
     const vq = box.querySelector('[data-vq]'); vq.oninput = () => { st.q = vq.value; clearTimeout(PAGES.codes._t); PAGES.codes._t = setTimeout(() => { drawD(); const q2 = v.querySelector('[data-vq]'); q2.focus(); q2.setSelectionRange(q2.value.length, q2.value.length); }, 200); };
     const rb = box.querySelector('[data-rep]'); if (rb) rb.onclick = async () => {
@@ -15016,7 +15068,7 @@ PAGES.codes = v => {
   v.querySelectorAll('[data-rk]').forEach(b => b.onclick = () => { if (b.dataset.rk) { st.k = b.dataset.rk; drawG(); drawD(); } });
   v.querySelector('[data-pcx]').onclick = () => PCX.export(M);
   const pi = v.querySelector('[data-pci]'); if (pi) pi.onclick = () => LSX.import();
-  const sv = v.querySelector('[data-sv]'); if (sv) sv.onclick = () => {
+  const sv = v.querySelector('[data-sv]'); if (sv) sv.onclick = () => { KEEP.done('codes');
     const clean = o => { Object.keys(o).forEach(x => { if (o[x] && typeof o[x] === 'object') { clean(o[x]); if (!Object.keys(o[x]).length) delete o[x]; } else if (o[x] === '' || o[x] == null) delete o[x]; }); return o; };
     const nc = clean({ names: cfg.names, vals: cfg.vals, roles: cfg.roles }); const auto = s.filterKeys; const same = (S.db.codeCfg && Array.isArray(S.db.codeCfg.filters)) ? false : filt.length === auto.length && filt.every((k, i) => auto[i] === k);
     if (!same) nc.filters = filt;
@@ -18294,17 +18346,17 @@ html[dir=rtl] body{font-family:"IBM Plex Sans Arabic","Segoe UI","Tahoma",Arial,
 h2{font-size:10.5pt;color:#0F2A4A;margin:4mm 0 2mm;padding-bottom:1mm;border-bottom:1px solid #DCE3EC;break-after:avoid}
 .kp{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm;margin-bottom:2mm}
 .kp div{border:1px solid #DCE3EC;border-radius:2mm;padding:1.6mm 2.4mm;break-inside:avoid}
-.kp span{display:block;font-size:6.8pt;color:#7B8698;text-transform:uppercase}html[dir=rtl] .kp span{text-transform:none}
+.kp span{display:block;font-size:6.8pt;color:#7B8698;text-transform:uppercase}html[dir=rtl] .kp span{text-transform:none}.kp b span{display:inline;font-size:inherit;color:inherit}
 .kp b{font-size:12pt;color:#0F2A4A}.kp b.ok{color:#0E8A5F}.kp b.bad{color:#C62828}.kp b.warn{color:#B76E00}.kp i{display:block;font-style:normal;font-size:6.8pt;color:#7B8698}
 table{width:100%;border-collapse:collapse;font-size:7.4pt;margin-bottom:2mm}
 thead{display:table-header-group}tr{break-inside:avoid}
 th{background:#0F2A4A;color:#fff;font-weight:600;padding:1.4mm 1.5mm;text-align:start;border:1px solid #0F2A4A;vertical-align:bottom}
-td{padding:1.1mm 1.5mm;border:1px solid #DCE3EC;vertical-align:top;overflow-wrap:anywhere}
+td{padding:1.1mm 1.5mm;border:1px solid #DCE3EC;vertical-align:top;overflow-wrap:break-word}td .mono,td.mono,table.brk td,table.brk th{overflow-wrap:anywhere}
 tbody tr:nth-child(even) td{background:#F7F9FC}
 td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}td.nw{white-space:nowrap}td.w{min-width:30mm}table.wide td.w{min-width:62mm}
 table.fx{table-layout:fixed;font-size:6.9pt}table.fx td,table.fx th{white-space:normal;overflow-wrap:anywhere}table.fx td.nw{white-space:normal}
 table.wide{font-size:6.9pt}
-tfoot td{background:#E8EEF6;font-weight:700}
+table.brk th,table.brk th.n{white-space:normal;font-size:6.4pt}table.wide.brk td.w{min-width:36mm}tfoot{display:table-row-group}tfoot td{background:#E8EEF6;font-weight:700}
 .bdg{display:inline-block;padding:0 1.5mm;border-radius:2mm;font-weight:600;background:#EEF1F6;color:#4A5668;white-space:nowrap}
 .bdg.ok{background:#E3F5EE;color:#0E8A5F}.bdg.bad{background:#FDE8E8;color:#C62828}.bdg.warn{background:#FFF3DC;color:#B76E00}.bdg.info{background:#E6F0FB;color:#2F6FB5}.bdg.navy{background:#0F2A4A;color:#fff}
 .note{font-size:7.6pt;color:#4A5668;background:#F7F9FC;border-inline-start:2.5px solid #1D5FA8;padding:1.5mm 2.5mm;margin:1mm 0 3mm}
@@ -18362,7 +18414,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
     const st = S.ui.hsLog || {}; const byId = new Map(rows.map(r => [r._id, r])); const L = (S.ui.hsTab === 'log' && st.view) ? st.view.map(id => byId.get(id)).filter(Boolean) : rows.slice().reverse();
     const C = HS_LOGC().filter(x => x.k !== 'by');
     const log = table(C.map(x => ({ h: x.h + (x.mp ? ' ↺' : ''), n: x.n, cls: x.k === 'os' || x.k === 'rm' ? 'w' : (x.k === 'date' ? 'nw' : ''), v: r => x.k === 'os' ? esc(r.obsSummary || '') : x.k === 'rm' ? esc(r.remarks || '') : x.k === 'date' ? D.fmt(r.date) : x.v(r) })), L,
-      [`${T('total')} (${fmtN(L.length)})`, '', ...['ind', 'dir', 'mh', 'inc', 'nm', 'or', 'oc', 'sw', 'tbt', 'insp', 'pi'].map(k => fmtN(sum(L, r => C.find(x => x.k === k).s(r)))), '', ''], 'wide');
+      [`${T('total')} (${fmtN(L.length)})`, '', ...['ind', 'dir', 'mh', 'inc', 'nm', 'or', 'oc', 'sw', 'tbt', 'insp', 'pi'].map(k => fmtN(sum(L, r => C.find(x => x.k === k).s(r)))), '', ''], 'wide brk');
     const txt = rows.filter(r => String(r.obsSummary || r.incSummary || '').trim()).reverse();
     const sums = txt.length ? table([{ h: T('date'), cls: 'nw', v: r => D.fmt(r.date) }, { h: LBL('Incident summary', 'ملخص الحوادث'), cls: 'w', v: r => esc(r.incSummary || '') }, { h: LBL('Observation summary', 'ملخص ملاحظات السلامة'), cls: 'w', v: r => esc(r.obsSummary || '') }], txt) : '';
     return doc(T('hse'), LBL('HSE report', 'تقرير السلامة'), note + cards + sec(LBL('HSE statistics', 'إحصائيات السلامة'), stats) + sec(mode === 'month' ? LBL('Summary by month', 'الملخص حسب الشهر') : LBL('Summary by report week', 'الملخص حسب أسبوع التقرير'), per, P.list.length) + sec(LBL('Daily HSE log', 'سجل السلامة اليومي'), log, L.length) + (sums ? sec(LBL('Incident and observation summaries', 'ملخصات الحوادث والملاحظات'), sums, txt.length) : ''), 'landscape');
@@ -18439,7 +18491,8 @@ tfoot td{background:#E8EEF6;font-weight:700}
       { h: LBL('To P6', 'إلى P6'), v: r => `${bdg(r.e.status)} <b>${r.e.pctR}%</b>${r.behind ? ' ' + bdg('Behind') : ''}` },
       { h: T('c_cb'), v: r => esc(E((r.u || {}).causedBy || '')) }, { h: T('c_rsn'), v: r => esc((r.u || {}).reason || '') }, { h: T('c_mit'), v: r => esc((r.u || {}).mitigation || '') }];
     const cols = cols0.map((c, i) => Object.assign({}, c, { w: W[i] }));
-    const fl = []; if (st.focus && st.focus !== 'all') fl.push(T({ due: 'f_due', inprog: 'f_inprog', ns: 'f_ns', comp: 'f_comp', behind: 'f_behind', updated: 'f_updated', issues: 'f_issues', updC: 'upd_ctr', updCo: 'upd_cons', updO: 'upd_own' }[st.focus])); if (st.q) fl.push(`“${esc(st.q)}”`); Object.entries(st.codes || {}).forEach(([k, v]) => { if (A_(v).length) fl.push(`${esc(CODE.short(k))}: ${esc(A_(v).map(x => CODE.val(k, x)).join(' / '))}`); });
+    const fl = []; const FK = { due: 'f_due', inprog: 'f_inprog', ns: 'f_ns', comp: 'f_comp', behind: 'f_behind', updated: 'f_updated', issues: 'f_issues', updC: 'upd_ctr', updCo: 'upd_cons', updO: 'upd_own' }, FL2 = { noDt: LBL('No dates', 'بدون تواريخ'), noRd: LBL('No remaining', 'بدون المتبقي'), noRsn: LBL('No delay reason', 'بدون سبب التأخير') };
+    A_(st.focus).filter(k => FK[k] || FL2[k]).forEach(k => fl.push(FL2[k] || T(FK[k])));   // several filters at once since decision 187 if (st.q) fl.push(`“${esc(st.q)}”`); Object.entries(st.codes || {}).forEach(([k, v]) => { if (A_(v).length) fl.push(`${esc(CODE.short(k))}: ${esc(A_(v).map(x => CODE.val(k, x)).join(' / '))}`); });
     const behind = sm.rows.filter(r => r.behind && r.u && r.u.reason);
     return doc(T('progress'), `${T('cutoff')} ${D.fmt(cut.date)} — ${LBL('Site progress update', 'تحديث إنجاز الموقع')}`, kp([[T('planned'), fmtP(sm.planned), `${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}${sm.plannedDD !== null && sch.upd ? ` · ${T('pl_at_dd')} ${(sm.plannedDD * 100).toFixed(2)}%` : ''}`], [T('contractor_act'), fmtP(sm.ctr), `${((sm.ctr - sm.planned) * 100).toFixed(1)} pp · SPI ${sm.planned ? (sm.ctr / sm.planned).toFixed(2) : '—'}`, sm.ctr >= sm.planned ? 'ok' : 'warn'], [T('consultant_rev'), fmtP(sm.cons)], [T('owner_rev'), fmtP(sm.own)], [T('updated'), fmtN(sm.updated), `${T('r_ctr_s')} ${fmtN(sm.updC)} · ${T('r_cons_s')} ${fmtN(sm.updCo)} · ${T('r_own_s')} ${fmtN(sm.updO)}`], [T('behind'), fmtN(sm.behind), `${sm.behindNoReason} ${LBL('without reason', 'بدون سبب')}`, sm.behind ? 'warn' : 'ok']]) +
       `<div class="note">${T('activities')}: ${fmtN(sm.n)} · ${T('completed')}: ${fmtN(sm.comp)} · ${T('in_progress')}: ${fmtN(sm.inprog)} · ${T('not_started')}: ${fmtN(sm.ns)}${fl.length ? ` — ${LBL('Filters applied', 'الفلاتر المطبقة')}: ${fl.join(' · ')}` : ''}</div>` +
@@ -18447,7 +18500,7 @@ tfoot td{background:#E8EEF6;font-weight:700}
   };
   // decision 241: the dashboard sheet of the screen, alone on one A4 page
   R.home = () => doc(LBL('Project dashboard', 'لوحة معلومات المشروع'), '', `<style>${HOME.css()}</style>${HOME.sheet(HOME.data())}`, 'portrait');
-  R.checks = () => { const cs = runChecks(); const rev = cs.filter(c => c.v !== 0 && c.v !== 'n/a').length; return doc(T('checks'), '', kp([[T('passed'), `${cs.length - rev} / ${cs.length}`, '', rev ? '' : 'ok'], [T('to_review'), rev, '', rev ? 'warn' : 'ok']]) + table([{ h: '#', v: (c) => cs.indexOf(c) + 1 }, { h: T('area'), v: c => esc(c.area) }, { h: T('check'), cls: 'w', v: c => esc(S.lang === 'ar' ? c.ar : c.en) }, { h: T('result'), n: 1, v: c => esc(c.v) }, { h: T('status'), v: c => c.v === 0 ? bdg('OK') : c.v === 'n/a' ? 'n/a' : bdg('REVIEW') }, { h: T('how'), cls: 'w', v: c => c.v === 0 ? '' : esc(S.lang === 'ar' ? c.fixAr : c.fixEn) }], cs), 'portrait'); };
+  R.checks = () => { const cs = runChecks(); const rev = cs.filter(c => c.v !== 0 && c.v !== 'n/a').length; return doc(T('checks'), '', kp([[T('passed'), `${cs.length - rev} / ${cs.length}`, '', rev ? '' : 'ok'], [T('to_review'), rev, '', rev ? 'warn' : 'ok']]) + table([{ h: '#', n: 1, w: '7mm', v: (c) => cs.indexOf(c) + 1 }, { h: T('area'), w: '24mm', v: c => esc((DQ_AREAS().find(a => a[0] === c.area) || [])[3] || c.area) }, { h: T('check'), cls: 'w', v: c => esc(S.lang === 'ar' ? c.ar : c.en) }, { h: T('result'), n: 1, v: c => esc(c.v) }, { h: T('status'), v: c => c.v === 0 ? bdg('OK') : c.v === 'n/a' ? 'n/a' : bdg('REVIEW') }, { h: T('how'), cls: 'w', v: c => c.v === 0 ? '' : esc(S.lang === 'ar' ? c.fixAr : c.fixEn) }], cs), 'portrait'); };
   R.p6 = () => {
     const cut = activeCutoff(), sch = SCH(), bl = S.db.baseline, sm = cut && sch ? PROG.summary(cut._id) : null; const cuts = live(S.db.cutoffs).sort((a, b) => b.date.localeCompare(a.date));
     return doc(T('p6'), '', (sm ? kp([[T('p6_ready'), fmtN(sm.n)], [T('p6_changed_n'), fmtN(sm.changed), '', 'ok'], [T('completed'), fmtN(sm.comp)], [T('in_progress'), fmtN(sm.inprog)], [T('not_started'), fmtN(sm.ns)], [T('p6_blockers'), fmtN(sm.bad), '', sm.bad ? 'bad' : 'ok']]) : '') +
@@ -29477,6 +29530,176 @@ const PCD = {
     return out;
   };
 })();
+
+/* ---------- decision 242 (24-Dec-2026): project data ready for the company portals ----------
+   Every record the company portals need is entered once, on a Data Collection page, and stays in the project database (one source). LINK reads the project
+   databases of this device and hands each portal its own part in one shape; nothing is written or copied. A company portal, when it is built, calls
+   LINK.rows(portal) – and its page already shows what is waiting for it. (Purchase orders, receipts, issues, returns and the stock keep their live copy
+   in the portal databases – STO.mirror, decisions 193 / 230 / 232 – because the Stores portal writes its review back.) */
+const LINK = {
+  sent: r => !r.apv || !!r.apv.r && Object.keys(r.apv.t || {}).length > 0,   // drafts stay in the project: a portal sees a record once it was raised
+  // portal → [collection of the portal, Data Collection page, project collection, English, Arabic, date field, filter]
+  MAP: {
+    pr: [['pos', 'po', 'pos', 'Purchase orders', 'أوامر الشراء', 'date', r => LINK.sent(r)], ['surveys', 'po', 'mqs', 'Quantity surveys', 'حصر المواد', 'date'], ['deliveries', 'store', 'stx', 'Receipts on site', 'الاستلام في الموقع', 'date', r => r.kind === 'in'], ['contracts', 'subinv', 'scons', 'Subcontracts', 'عقود مقاولي الباطن', 'date', r => LINK.sent(r)]],
+    st: [['pos', 'po', 'pos', 'Purchase orders to review', 'أوامر الشراء للمراجعة', 'date', r => LINK.sent(r)], ['receipts', 'store', 'stx', 'Receipts', 'سندات الاستلام', 'date', r => r.kind === 'in'], ['issues', 'store', 'mirs', 'Issue requests', 'أذون الصرف', 'date', r => LINK.sent(r)], ['returns', 'store', 'stx', 'Returns', 'المرتجعات', 'date', r => r.kind === 'rtn'], ['counts', 'store', 'stx', 'Stock counts', 'الجرد', 'date', r => r.kind === 'adj'], ['items', 'store', 'mats', 'Materials in the project stores', 'مواد مخازن المشاريع', '']],
+    fn: [['oinvoices', 'invoices', 'invoices', 'Owner invoices', 'مستخلصات المالك', 'submittal'], ['collections', 'invoices', 'invoices', 'Collected from the owner', 'المحصّل من المالك', 'releaseDate', r => !!r.releaseDate || (r.pays || []).length > 0], ['contracts', 'subinv', 'scons', 'Subcontracts', 'عقود مقاولي الباطن', 'date', r => LINK.sent(r)], ['subcerts', 'subinv', 'sinvs', 'Subcontractor interims', 'جواري مقاولي الباطن', 'date', r => LINK.sent(r)], ['pos', 'po', 'pos', 'Purchase orders', 'أوامر الشراء', 'date', r => LINK.sent(r)], ['stock', 'store', 'stx', 'Stock movements', 'حركات المخزون', 'date']],
+    es: [['subrates', 'subinv', 'scons', 'Subcontract rates', 'أسعار عقود الباطن', 'date', r => LINK.sent(r)], ['materials', 'po', 'pos', 'Materials requested (items and quantities)', 'المواد المطلوبة (البنود والكميات)', 'date', r => LINK.sent(r)], ['items', 'adict', 'adict', 'Items added to the dictionary', 'بنود مضافة للقاموس', '']],
+    td: [['register', 'subinv', 'subs', 'Subcontractors register', 'سجل مقاولي الباطن', '']],
+    hr: [['attendance', 'manpower', 'manpower', 'Daily manpower and equipment', 'العمالة والمعدات اليومية', 'date']]
+  },
+  /* the project databases of this device */
+  async dbs() { await PU.load(); const out = []; for (const x of PU.projs) { const d = x.id && await IDB.get('projects', x.id); if (d) out.push(migrate(d)); } return out; },
+  /* the records of a portal: {coll, page, from, proj {id, number, code, name, nameAr}, id (project:record, the same key as the live copies), at, by, data} */
+  async rows(k, dbs) {
+    const out = []; (dbs || await LINK.dbs()).forEach(d => { const p = d.project || {}, proj = { id: d.id, number: p.number || '', code: p.code || '', name: p.name || '', nameAr: p.nameAr || '' };
+      (LINK.MAP[k] || []).forEach(([coll, page, from, , , , ok]) => live(d[from] || []).forEach(r => { if (ok && !ok(r)) return; out.push({ coll, page, from, proj, id: `${d.id}:${r._id}`, at: r._at || '', by: r._by || '', data: r }); })); });
+    return out;
+  },
+  /* the card on the page of a company portal */
+  async card(lg, k) {
+    const box = lg.querySelector('[data-lnkc]'); if (!box) return; const R = await LINK.rows(k); if (!box.isConnected) return;
+    const T_ = (LINK.MAP[k] || []).map(([coll, page, , en, ar, df]) => { const L = R.filter(r => r.coll === coll), ds = df ? L.map(r => r.data[df]).filter(Boolean).sort() : []; return { l: LBL(en, ar), page, n: L.length, d: ds[ds.length - 1] || '', p: [...new Set(L.map(r => r.proj.code || r.proj.id))] }; });
+    box.innerHTML = `<h3>${ic('layers')}${LBL('Data ready from the projects', 'بيانات جاهزة من المشاريع')}</h3>
+      <div class="lnk-w"><table class="t lnk-t"><thead><tr><th>${LBL('Data', 'البيان')}</th><th>${LBL('Entered on', 'تُدخل في')}</th><th>${LBL('Records', 'السجلات')}</th><th>${LBL('Latest', 'آخر تاريخ')}</th><th>${LBL('Projects', 'المشاريع')}</th></tr></thead>
+      <tbody>${T_.map(x => `<tr><td><b>${h(x.l)}</b></td><td>${h(T(x.page))}</td><td class="n">${fmtN(x.n)}</td><td class="nw">${x.d ? D.fmt(x.d) : '—'}</td><td>${x.p.map(c => `<span class="bdg" dir="ltr">${h(c)}</span>`).join(' ') || '—'}</td></tr>`).join('')}</tbody></table></div>
+      <div class="cpn">${ic('info')}<span>${LBL('Read from the project databases on this device – entered once in Data Collection, nothing is typed again here.', 'مقروءة من قواعد بيانات المشاريع على هذا الجهاز؛ تُدخل مرة واحدة في بوابة جمع البيانات ولا يُعاد إدخالها هنا.')}</span></div>`;
+  }
+};
+{ const p0 = ENT.portal; ENT.portal = function (lg, k) { p0.call(ENT, lg, k); const g = lg.querySelector('.cpg'); if (!g || !LINK.MAP[k]) return;
+  g.insertAdjacentHTML('beforeend', '<section class="cpc" data-lnkc></section>'); LINK.card(lg, k).catch(e => console.warn('portal link', e)); }; }
+
+/* ---------- decision 242 (24-Dec-2026): moving and typing on the Data Collection pages ----------
+   1. Typed and not saved yet (Manpower day, HSE day, Project setup, Lists, P6 codes): kept when the page is drawn again (sync with the other
+      users, language, a panel over the page) and when the user opens another page and comes back; asked for before leaving the portal or closing.
+   2. The table, its scroll and the box being typed in stay in place when the page is drawn again.
+   3. Table height: exactly the free height of the window; on a short screen (laptop) the table opens in full and the page itself scrolls,
+      with the column headings fixed at the top – one scroll bar, more rows.
+   Memory only: nothing here is written to the database. */
+const KEEP = {
+  D: {},   // unsaved fields: key (user | project | page | day …) → { selector: value }
+  H: {},   // working copies of the lists / P6 codes: key → { b: as read, w: working copy }
+  cur: null, FIT: null, pend: 0,
+  SEL: { manpower: 'tr[data-r] input[data-f]', hse: '#view .hse-e [data-k]', project: '#view [data-p]', lists: '#view [data-pp], #view [data-pb]' },
+  key(p) {   // what the fields of the page belong to; '' = the page has no such fields
+    const u = S.ui, b = S.db && S.user ? `${S.user.id || S.user.name}|${S.db.id}|${p}|` : ''; if (!b) return '';
+    if (p === 'manpower') return (u.mpTab || 'entry') === 'entry' ? b + u.mpDate + '|' + u.mpCtr : '';
+    if (p === 'hse') return (u.hsTab || 'entry') === 'entry' ? b + u.hsDate : '';
+    if (p === 'project') return b;
+    if (p === 'lists') return u.lsTab === 'params' ? b + 'params' : '';
+    return '';
+  },
+  sel(e) {   // a way to find the same field after the page is drawn again
+    const q = x => [...x.attributes].filter(a => a.name.startsWith('data-') && a.name !== 'data-tip' && a.name.length < 14 && a.value.length < 120).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('');
+    const tr = e.closest('tr'), s = q(e); if (!s && !e.classList.contains('search')) return '';
+    return (tr && tr.contains(e) && q(tr) ? 'tr' + q(tr) + ' ' : '') + e.tagName.toLowerCase() + (s || '.search');
+  },
+  def: e => e.tagName === 'SELECT' ? ([...e.options].find(o => o.defaultSelected) || e.options[0] || {}).value || '' : e.defaultValue,
+  /* ---- unsaved fields ---- */
+  take() {   // read them from the page on screen
+    const c = KEEP.cur; if (!c || !c.k || !c.v.isConnected) return;
+    const off = c.p === 'manpower' ? !S.ui.mpDirty : c.p === 'hse' ? !S.ui.hsDirty : KEEP._sv; KEEP._sv = false;
+    const o = {}; if (!off) document.querySelectorAll(KEEP.SEL[c.p]).forEach(e => { if (!e.disabled && e.value !== KEEP.def(e)) { const s = KEEP.sel(e); if (s) o[s] = e.value; } });
+    if (Object.keys(o).length) KEEP.D[c.k] = o; else delete KEEP.D[c.k];
+  },
+  put(back) {   // write them again; back = the user came back from another page
+    const c = KEEP.cur, o = c && c.k && KEEP.D[c.k]; if (!o) return;
+    let n = 0; Object.entries(o).forEach(([s, x]) => { const e = c.v.querySelector(s.replace(/^#view /, '')); if (!e || e.disabled) return; e.value = x; if (e.value !== x) return; n++;
+      ['input', 'change'].forEach(t => e.dispatchEvent(new Event(t, { bubbles: true }))); });
+    if (!n) delete KEEP.D[c.k]; else if (back) toast(`${LBL('Entries not saved yet were put back on this page', 'أُعيدت الإدخالات غير المحفوظة في هذه الصفحة')} (${fmtN(n)})`, 'warn');
+  },
+  saved() { KEEP._sv = true; },   // called by the Save button of Project setup / Parameters
+  /* ---- working copies (Lists, P6 codes) ---- */
+  norm(o) { const c = x => { if (!x || typeof x !== 'object') return x; if (Array.isArray(x)) return x.map(c); const r = {}; Object.keys(x).forEach(k => { const y = c(x[k]); if (y && typeof y === 'object' && !Array.isArray(y) && !Object.keys(y).length) return; r[k] = y; }); return r; }; return JSON.stringify(c(o)); },   // empty objects made by the page do not count as a change
+  hk: k => `${S.user ? S.user.id || S.user.name : ''}|${S.db.id}|${k}`,
+  hold(k, src) {
+    k = KEEP.hk(k); const b = KEEP.norm(src), d = KEEP.H[k];
+    if (d && d.b === b) return d.w;
+    if (d && KEEP.changed(d)) toast(LBL('Another user changed this list – entries that were not saved are not kept.', 'عدّل مستخدم آخر هذه القائمة، ولم تُحتفظ بالإدخالات غير المحفوظة.'), 'warn');
+    return (KEEP.H[k] = { b, w: clone(src) }).w;
+  },
+  changed: d => KEEP.norm(d.w) !== d.b,
+  done(k) { delete KEEP.H[KEEP.hk(k)]; },
+  any() { KEEP.live(); return Object.keys(KEEP.D).length > 0 || Object.values(KEEP.H).some(KEEP.changed) || !!(S.ui.dr && S.ui.dr.dirty); },
+  live() { if (KEEP.cur && KEEP.cur.k && KEEP.cur.v.isConnected && S.db) { const s = KEEP._sv; KEEP.take(); KEEP._sv = s; } },
+  clear() { KEEP.D = {}; KEEP.H = {}; KEEP._sv = true; S.ui.mpDirty = S.ui.hsDirty = false; if (S.ui.dr) S.ui.dr.dirty = false; },
+  /* ---- scroll and the box in use ---- */
+  sig(p) {   // filters, tab, page number of the table: when one of them changes the table starts from its first row
+    const u = S.ui, L = [p]; try { Object.keys(u).forEach(k => { if (/^(prog|sum|cloud|check|last|dd|pf|dr|io|mpDate|hsDate)/.test(k)) return; const x = u[k];
+      if (typeof x === 'string') L.push(k, x); else if (x && Object.getPrototypeOf(x) === Object.prototype) Object.keys(x).forEach(y => { const w = x[y]; if (w === null || ['string', 'number', 'boolean'].includes(typeof w) || (Array.isArray(w) && w.every(q => typeof q !== 'object'))) L.push(k + '.' + y, w); }); }); } catch (e) { }
+    return JSON.stringify(L);
+  },
+  snap() {
+    const c = KEEP.cur; if (!c || !c.v.isConnected) return null;
+    const o = { p: c.p, sg: c.sg, db: c.db, sc: [], f: null }, n = {};
+    c.v.querySelectorAll('*').forEach(e => { if (!(e.scrollTop > 0 || e.scrollLeft)) return; const k = e.className && typeof e.className === 'string' ? e.className.trim().split(/\s+/)[0] : e.tagName; if (!k) return; const all = c.v.getElementsByClassName(k); o.sc.push([k, [].indexOf.call(all, e), e.scrollTop, e.scrollLeft]); });
+    const a = document.activeElement; if (a && c.v.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !a.dataset.u) { const s = KEEP.sel(a); if (s) { o.f = { s, val: a.value, ty: a.type, d: a.value !== KEEP.def(a) }; try { o.f.a = a.selectionStart; o.f.b = a.selectionEnd; } catch (e) { } } }
+    return o;
+  },
+  back(o) {
+    const c = KEEP.cur; if (!o || !c || o.p !== c.p || o.db !== c.db) return;
+    const scroll = () => { if (!c.v.isConnected) return; o.sc.forEach(([k, i, y, x]) => { const e = c.v.getElementsByClassName(k)[i]; if (e && !(c.p === 'progress' && k === 'tw')) { if (y) e.scrollTop = y; if (x) e.scrollLeft = x; } }); };
+    if (o.sg === c.sg) { scroll(); requestAnimationFrame(scroll); }
+    const f = o.f, e = f && c.v.querySelector(f.s); if (!e || e.disabled || (document.activeElement && document.activeElement !== document.body && document.activeElement !== e)) return;
+    if (f.d && f.ty !== 'checkbox' && f.ty !== 'radio' && e.value !== f.val) {   // text typed just before the page was drawn again
+      e.value = f.val; e.dispatchEvent(new Event('input', { bubbles: true }));
+      const e1 = e.isConnected ? e : c.v.querySelector(f.s); if (e1 && !f.s.includes('search')) { let ch = false; e1.addEventListener('change', () => { ch = true; }, { once: true }); e1.addEventListener('blur', () => { if (!ch) e1.dispatchEvent(new Event('change', { bubbles: true })); }, { once: true }); }
+    }
+    const e2 = e.isConnected ? e : c.v.querySelector(f.s); if (!e2) return; e2.focus({ preventScroll: true }); try { if (f.a !== null && f.a !== undefined) e2.setSelectionRange(f.a, f.b); } catch (x) { }
+  },
+  /* ---- drawn again because another user changed something: not while a filter list is open or a text is being typed ---- */
+  bg() {
+    clearTimeout(KEEP.pend); const t0 = Date.now();
+    const go_ = () => { if (!S.db || !S.user) return; const busy = document.querySelector('.mspop') || Date.now() - (S.ui.lastInput || 0) < 1500; if (busy && Date.now() - t0 < 60000) { KEEP.pend = setTimeout(go_, 700); return; } render(true); };
+    go_();
+  },
+  /* ---- height of the main table ---- */
+  SHORT: 380,   // less free height than this (screen pixels) = the page scrolls instead of the table
+  fit(tw) {
+    const v = document.getElementById('view'); if (!v || !v.contains(tw)) return; KEEP.FIT = tw; v.classList.add('vfit');
+    tw.classList.remove('fl'); tw.style.maxHeight = 'none'; const z = tw.offsetHeight ? tw.getBoundingClientRect().height / tw.offsetHeight : 1;
+    const vr = v.getBoundingClientRect(), r = tw.getBoundingClientRect(), pb = parseFloat(getComputedStyle(v).paddingBottom) * z;
+    const end = Math.max(...[...v.children].map(x => x.offsetHeight ? x.getBoundingClientRect().bottom : 0), r.bottom), room = vr.bottom - (r.top + v.scrollTop * z) - (end - r.bottom) - pb;
+    if (room < KEEP.SHORT && r.height > room && innerWidth > 640 && !document.documentElement.classList.contains('ph') && tw.scrollWidth <= tw.clientWidth + 2) { tw.classList.add('fl'); return; }
+    const phone = innerWidth <= 640 || document.documentElement.classList.contains('ph');
+    tw.style.maxHeight = Math.max(phone ? Math.floor(v.clientHeight * .78) : 240, Math.floor(room / z) - 1) + 'px';
+  }
+};
+{ const r0 = render; render = function (keepScroll) {
+  const dc = S.db && S.user && S.portal !== 'rp'; let o = null;
+  if (dc) try { KEEP.take(); o = KEEP.snap(); } catch (e) { console.warn(e); }
+  const was = KEEP.cur; KEEP.cur = null; KEEP.FIT = null;
+  const r = r0.apply(this, arguments);
+  const v = document.getElementById('view'); if (dc && v && S.db && S.user) try {
+    KEEP.cur = { p: S.page, db: S.db.id, k: KEEP.key(S.page), sg: KEEP.sig(S.page), v };
+    const same = was && was.p === S.page && was.db === S.db.id;
+    if (S.page === 'ai') { const b = document.querySelector('#top [data-print], [data-print]'); if (b) b.style.display = 'none'; }
+    KEEP.put(!(same && was.k === KEEP.cur.k)); if (same) KEEP.back(o);
+  } catch (e) { console.warn(e); }
+  return r;
+}; }
+// another project, the Reports portal or browser Back: the entries stay in memory and come back with the page (same user)
+{ const go_ = () => { try { KEEP.live(); } catch (e) { } KEEP.cur = null; }, l0 = leavePortal; leavePortal = function () { go_(); return l0.apply(this, arguments); };
+  if (typeof PJ !== 'undefined') { const p0 = PJ.leave; PJ.leave = function () { go_(); return p0.apply(this, arguments); }; } }
+addEventListener('resize', () => { const t = KEEP.FIT; if (t && t.isConnected) KEEP.fit(t); });
+// leaving the portal or closing the window with entries that are not saved: ask first
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-out],[data-tops],[data-cmps],[data-pus]'); if (!b || KEEP._ok || !S.db || !S.user || S.portal === 'rp' || !KEEP.any()) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  confirmBox(LBL('Some entries are not saved yet. Leave without saving them?', 'توجد إدخالات لم تُحفظ بعد. هل تريد الخروج بدون حفظها؟'), LBL('Leave without saving', 'خروج بدون حفظ'), true).then(ok => { if (!ok) return; KEEP.clear(); KEEP._ok = true; try { b.click(); } finally { KEEP._ok = false; } });
+}, true);
+window.addEventListener('beforeunload', e => { if (S.db && S.user && S.portal !== 'rp' && KEEP.any()) { e.preventDefault(); e.returnValue = ''; } });
+/* ---- printing: the two dictionaries print their own list (they printed the weekly status), the AI guide has no sheet, a very long progress list asks first ---- */
+{ const DIC = { adict: '.adw .tw', mdict: '.mdw .tw' }, on0 = PGP.on, h0 = PGP.html, g0 = PGP.go, p0 = RPT.print;
+  PGP.on = () => !!DIC[S.page] || on0();
+  PGP.html = v => { const q = DIC[S.page], t = q && v.querySelector(q); if (!t) return h0(v);
+    const w = document.createElement('section'), n = t.querySelector('tbody') ? t.querySelectorAll('tbody tr').length : 0, on = [...v.querySelectorAll('nav .on')].map(b => { const c = b.cloneNode(true); c.querySelectorAll('em,svg,b.car').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); }).filter(Boolean).pop() || '', s = (v.querySelector('.lsb .search') || {}).value || '';
+    w.innerHTML = `<div class="sw-crumb"><b>${h(T(S.page))}</b></div><div class="sw-cp"><span class="tiny muted">${fmtN(n)} ${T('rows')}</span></div>${on ? `<span class="sw-facet">${h(on)}</span>` : ''}${s ? `<span class="sw-facet"><b>${LBL('Search', 'بحث')}</b>${h(s)}</span>` : ''}<div class="sw-body"></div>`;
+    const c = t.cloneNode(true); c.style.maxHeight = 'none'; c.querySelectorAll('.md-more').forEach(x => x.remove()); w.querySelector('.sw-body').appendChild(c); return h0(w); };
+  PGP.go = html => { if (!DIC[S.page]) return g0(html); const t0 = FN.print, k = S.page; FN.print = (n, a, d) => t0(k, a, d); return Promise.resolve(g0(html)).finally(() => { FN.print = t0; }); };
+  RPT.print = async page => { const n = (page || S.page) === 'progress' && S.ui.prog && S.ui.prog.view ? S.ui.prog.view.length : 0;
+    if (n > 800 && !(await confirmBox(`${LBL('The sheet prints the activities of the list as filtered now:', 'تطبع الورقة أنشطة القائمة حسب الفلاتر الحالية:')} <b>${fmtN(n)}</b> ${LBL('activities, about', 'نشاط، أي حوالي')} <b>${fmtN(Math.ceil(n / 11))}</b> ${LBL('pages. Filter the list first for a shorter sheet.', 'صفحة. استخدم الفلاتر أولاً لطباعة أقصر.')}`, LBL('Print all', 'طباعة الكل')))) return;
+    return p0(page); };
+}
 
 /* ===== Decision 213 (19-Dec-2026, Issue #10) – app-launcher entry + portals, look only =====
    Odoo-spirit app launcher for the sign-in screen and the portals screen, approved by

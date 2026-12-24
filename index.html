@@ -1104,111 +1104,16 @@ table.t.pgt tr.beh td.sl{box-shadow:inset 3px 0 0 var(--Tlc62828,var(--bad))}htm
 table.t th[data-tip]{cursor:help}
 table.t.pgt .na{display:block;text-align:center;color:var(--Tfb7c0cc,#B7C0CC);font-weight:600}
 
-/* ---------- Dashboard (rebuilt 17-Nov-2026): one screen – header, 8 key figures, progress · HSE / manpower / documents & drawings · data-entry check ---------- */
-.dbx{display:flex;flex-direction:column;gap:10px;min-height:0}
-.dbh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:0 0 auto}
-.dbh b{font-size:15px;color:var(--Tf0f2a4a,var(--navy));margin-inline-end:12px}.dbh span{font-size:12px;color:var(--Tf7b8698,var(--ink3))}
-.dbks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;flex:0 0 auto}
-.dbk{background:var(--Tbffffff,#fff);border:1px solid var(--Tle1e6ee,var(--line));border-radius:10px;padding:7px 11px;box-shadow:var(--sh);min-width:0;cursor:help;border-top:3px solid var(--Tlc8d3e1,#C8D3E1)}
-.dbk .k{font-size:11px;font-weight:700;color:var(--Tf7b8698,var(--ink3));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dbk .v{font-size:19px;font-weight:700;color:var(--Tf0f2a4a,var(--navy));line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}
-.dbk .s{font-size:10.5px;color:var(--Tf7b8698,var(--ink3));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dbk.ok{border-top-color:var(--Tl0e8a5f,var(--ok))}.dbk.ok .v{color:var(--Tf0e8a5f,var(--ok))}.dbk.warn{border-top-color:var(--Tle0a21b,#E0A21B)}.dbk.warn .v{color:var(--Tfb76e00,var(--warn))}.dbk.bad{border-top-color:var(--Tlc62828,var(--bad))}.dbk.bad .v{color:var(--Tfc62828,var(--bad))}
-.dbg{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1.18fr) minmax(0,1fr);gap:10px}
-.dbcol{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0}
-.dbtw{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
-.dbc{background:var(--Tbffffff,#fff);border:1px solid var(--Tle1e6ee,var(--line));border-radius:12px;box-shadow:var(--sh);display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.dbc>header{display:flex;align-items:center;gap:7px;padding:7px 12px;border-bottom:1px solid var(--Tleef1f6,var(--line2));flex:0 0 auto}
-.dbc>header svg{width:15px;height:15px;color:var(--Tf1d5fa8,var(--pri))}.dbc>header h3{margin:0;font-size:13px;font-weight:700;color:var(--Tf0f2a4a,var(--navy));white-space:nowrap}
-.dbc>header .chip{margin-inline-start:auto;font-size:10.5px;padding:2px 8px}.dbc>header .chip.bad{background:var(--Tbfde8e8,var(--bad-l));color:var(--Tfc62828,var(--bad));font-weight:700}.dbc>header .chip.warn{background:var(--Tbfff3dc,var(--warn-l));color:var(--Tfb76e00,var(--warn));font-weight:700}.dbc>header .chip.ok{background:var(--Tbe3f5ee,var(--ok-l));color:var(--Tf0e8a5f,var(--ok))}
-.dbc>header .lnk{margin-inline-start:6px;font-size:11.5px}.dbc>header h3+.lnk{margin-inline-start:auto}
-.dbc .bd{padding:8px 12px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px}
+/* ---------- small link button · data-entry alerts list of the dashboard (src/home241.js) ---------- */
 .lnk{background:none;border:0;color:var(--Tf1d5fa8,var(--pri));font:inherit;font-weight:600;cursor:pointer;padding:0 2px}.lnk:hover{text-decoration:underline}
-/* progress card */
-.dbr{display:grid;grid-template-columns:118px minmax(0,1fr) 52px;align-items:center;gap:8px;font-size:12px;color:var(--Tf4a5668,var(--ink2));cursor:help}
-.dbr b{text-align:end;color:var(--Tf0f2a4a,var(--navy));font-variant-numeric:tabular-nums}.dbr .bar{height:8px}
-.dbr .bar i.co{background:var(--Tb0e8a5f,#0E8A5F)}.dbr .bar i.ow{background:var(--Tbb76e00,#B76E00)}
-.dbst{cursor:help}.dbst .sb{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--Tbeef1f6,var(--line2))}.dbst .sb i{display:block;height:100%}
-.dbst i.c{background:var(--Tb5e6b78,#5E6B78)}.dbst i.i{background:var(--Tb1d5fa8,var(--pri))}.dbst i.n{background:var(--Tbd5dce3,#D5DCE3)}
-.dbst .lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:11px;color:var(--Tf7b8698,var(--ink3))}.dbst .lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px;vertical-align:0}.dbst .lg b{color:var(--Tf16202e,var(--ink));font-variant-numeric:tabular-nums}.dbst .lg .beh{margin-inline-start:auto;color:var(--Tfc62828,var(--bad))}.dbst .lg .beh b{color:var(--Tfc62828,var(--bad))}
-.dbtr{flex:1 1 auto;min-height:90px;display:flex;flex-direction:column;cursor:help}
-.dbtr .tt{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:11px;color:var(--Tf7b8698,var(--ink3));font-weight:600}.dbtr .tt span{color:var(--Tf0f2a4a,var(--navy));font-weight:700;margin-inline-end:auto}
-.dbtr .tt em{font-style:normal;display:inline-flex;align-items:center;gap:4px}.dbtr .tt em i{display:inline-block;width:14px;height:3px;border-radius:2px}.dbtr .tt i.pl{background:var(--Tb9fb3cc,#9FB3CC)}.dbtr .tt i.ac{background:var(--Tb1d5fa8,var(--pri))}
-.dbtr .dbch{flex:1 1 auto;min-height:60px}
-.dbch svg{display:block}.dbch svg text{font-size:9.5px;fill:var(--Tb7b8698,var(--ink3));font-family:Inter,sans-serif}.dbch .gl{stroke:var(--Tfeef1f6,#EEF1F6)}.dbch .lp{fill:none;stroke:var(--Tf9fb3cc,#9FB3CC);stroke-width:2;stroke-dasharray:4 3}.dbch .la{fill:none;stroke:var(--Tf1d5fa8,var(--pri));stroke-width:2.2}.dbch .pa{fill:var(--Tb1d5fa8,var(--pri))}.dbch text.vp{fill:var(--Tb7e93ae,#7E93AE);font-weight:700}.dbch text.va{fill:var(--Tb1d5fa8,var(--pri));font-weight:700}
-.dbch .sd{fill:var(--Tb2f6db5,#2F6DB5)}.dbch .si{fill:var(--Tbb9cce3,#B9CCE3)}.dbch text.lv{fill:var(--Tb0f2a4a,var(--navy));font-weight:700;font-size:10px}
-.sptt{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--Tf7b8698,var(--ink3));font-weight:600;white-space:nowrap}.sptt span{color:var(--Tf0f2a4a,var(--navy));font-weight:700;margin-inline-end:auto}.sptt em{font-style:normal;display:inline-flex;align-items:center;gap:4px}.sptt em i{display:inline-block;width:9px;height:9px;border-radius:2px}
-table.dbt{width:100%;border-collapse:collapse;font-size:11.5px;flex:0 0 auto}
-table.dbt th{font-size:10.5px;color:var(--Tf7b8698,var(--ink3));font-weight:700;text-align:start;padding:3px 4px;border-bottom:1px solid var(--Tle1e6ee,var(--line));white-space:nowrap;cursor:help}table.dbt th.n,table.dbt td.n{text-align:center}
-table.dbt td{padding:3px 4px;border-bottom:1px solid var(--Tleef1f6,var(--line2));white-space:nowrap;color:var(--Tf16202e,var(--ink))}table.dbt td:first-child{max-width:120px;overflow:hidden;text-overflow:ellipsis}
-table.dbt td.bad{color:var(--Tfc62828,var(--bad));font-weight:700}
-table.dbt .b2{position:relative;height:7px;background:var(--Tbeef1f6,var(--line2));border-radius:4px;overflow:hidden;width:70px;display:inline-block;vertical-align:middle;margin-inline-end:6px}table.dbt .b2 i{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--Tb1d5fa8,var(--pri));border-radius:4px}table.dbt .b2 i.pl{background:var(--Tbc9d5e4,#C9D5E4)}
-table.dbt .pp{font-size:10.5px;color:var(--Tf7b8698,var(--ink3));font-variant-numeric:tabular-nums}table.dbt .pp b{color:var(--Tf1d5fa8,var(--pri))}table.dbt .pp b.bad{color:var(--Tfc62828,var(--bad))}
-/* small figures of the middle column */
-.dbms{display:grid;gap:6px}.dbms.m3{grid-template-columns:repeat(3,minmax(0,1fr))}.dbms.m5{grid-template-columns:repeat(5,minmax(0,1fr))}.dbms.m1{grid-template-columns:1fr;gap:5px}
-.dbm{background:var(--Tbf7f9fc,#F7F9FC);border:1px solid var(--Tleef1f6,var(--line2));border-radius:8px;padding:4px 8px;min-width:0;cursor:help}
-.dbm .k{font-size:10.5px;color:var(--Tf7b8698,var(--ink3));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbm .v{font-size:16px;font-weight:700;color:var(--Tf0f2a4a,var(--navy));font-variant-numeric:tabular-nums;line-height:1.25;white-space:nowrap}.dbm .s{font-size:10px;color:var(--Tf7b8698,var(--ink3));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dbm.ok .v{color:var(--Tf0e8a5f,var(--ok))}.dbm.warn .v{color:var(--Tfb76e00,var(--warn))}.dbm.bad .v{color:var(--Tfc62828,var(--bad))}
-.dbms.m1 .dbm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px}.dbms.m1 .dbm .v{grid-column:2;grid-row:1/3;font-size:15px}.dbms.m1 .dbm .s{grid-column:1}
-.dbch.sp{flex:1 1 auto;min-height:44px;cursor:help}
-/* data-entry check */
-.c-al .bd{padding:6px 8px;gap:6px}
 .dbal{flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
 .dbal .al{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:var(--Tbf7f9fc,#F7F9FC);border:1px solid var(--Tleef1f6,var(--line2));cursor:help}
 .dbal .al .dt{width:8px;height:8px;border-radius:50%;background:var(--Tb2f6fb5,var(--info))}.dbal .al.bad{background:var(--Tbfdf3f2,#FDF3F2);border-color:var(--Tlf6d5d1,#F6D5D1)}.dbal .al.bad .dt{background:var(--Tbc62828,var(--bad))}.dbal .al.warn{background:var(--Tbfff8ec,#FFF8EC);border-color:var(--Tlf5e3bf,#F5E3BF)}.dbal .al.warn .dt{background:var(--Tbe0a21b,#E0A21B)}
 .dbal .al .tx{min-width:0;display:flex;flex-direction:column}.dbal .al b{font-size:12px;color:var(--Tf16202e,var(--ink));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbal .al .tx span{font-size:10.5px;color:var(--Tf7b8698,var(--ink3));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dbal .al em{font-style:normal;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;color:var(--Tf2f6fb5,var(--info));min-width:26px;text-align:center}.dbal .al.bad em{color:var(--Tfc62828,var(--bad))}.dbal .al.warn em{color:var(--Tfb76e00,var(--warn))}
 .dbal .al .lnk{font-size:16px;line-height:1;padding:0 4px}
-.alok{display:flex;gap:8px;align-items:center;color:var(--Tf0e8a5f,var(--ok));font-weight:600;font-size:12.5px;padding:10px}.alok svg{width:16px;height:16px}
 .alf{flex:0 0 auto;display:flex;align-items:center;gap:8px;border-top:1px solid var(--Tleef1f6,var(--line2));padding-top:6px;font-size:11px;color:var(--Tf7b8698,var(--ink3))}.alf .okl{display:inline-flex;align-items:center;gap:4px;color:var(--Tf0e8a5f,var(--ok));min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alf .okl svg{width:12px;height:12px;flex:0 0 auto}.alf .lnk{margin-inline-start:auto;white-space:nowrap;font-size:11.5px}.alf .lnk b.w{color:var(--Tfb76e00,var(--warn))}
-@media (max-width:1500px){.dbk .v{font-size:17px}.dbk{padding:6px 9px}.dbr{grid-template-columns:104px minmax(0,1fr) 46px;font-size:11.5px}.dbms.m5{grid-template-columns:repeat(5,minmax(0,1fr))}.dbm{padding:3px 6px}.dbm .v{font-size:14.5px}}
-@media (max-width:1250px){.dbks{grid-template-columns:repeat(4,minmax(0,1fr))}.dbg{grid-template-columns:1fr 1fr}.c-al{grid-column:1/-1}}
-@media (max-width:1460px){.dbm .k{font-size:9.5px}.dbms.m5{gap:4px}.dbms.m5 .dbm{padding:3px 4px}.dbk .k{font-size:10.5px}.dbms.m1 .dbm .v{font-size:13.5px}}
-@media (max-height:800px){.dbx{gap:7px}.dbk{padding:4px 9px}.dbk .v{font-size:16px}.dbc .bd{padding:6px 10px;gap:5px}.dbc>header{padding:5px 10px}table.dbt td,table.dbt th{padding:2px 4px}.dbal .al{padding:3px 7px}}
-/* Dashboard decision 178 (15-Dec-2026): status line, five key figures, progress · finance + subcontractors · site status + data-entry check */
-.d178{gap:10px}
-.d178 .dbs{display:flex;align-items:center;gap:14px;background:var(--Tbffffff,#fff);border:1px solid var(--Tle1e6ee,var(--line));border-inline-start:5px solid var(--Tl9aa8b8,#9AA8B8);border-radius:10px;padding:7px 14px;box-shadow:var(--sh);flex:0 0 auto;cursor:help;min-width:0}
-.d178 .dbs .vd{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:0 0 auto}.d178 .dbs .vd i{width:11px;height:11px;border-radius:50%;background:var(--Tb9aa8b8,#9AA8B8);box-shadow:0 0 0 4px var(--Tleef1f5,#EEF1F5)}
-.d178 .dbs .vd span{font-size:11.5px;color:var(--Tf7b8698,var(--ink3));font-weight:600}.d178 .dbs .vd b{font-size:15px;color:var(--Tf0f2a4a,var(--navy))}
-.d178 .dbs.v-ok{border-inline-start-color:var(--Tl0e8a5f,var(--ok))}.d178 .dbs.v-ok .vd i{background:var(--Tb0e8a5f,var(--ok));box-shadow:0 0 0 4px var(--Tle3f5ee,var(--ok-l))}.d178 .dbs.v-ok .vd b{color:var(--Tf0e8a5f,var(--ok))}
-.d178 .dbs.v-warn{border-inline-start-color:var(--Tle0a21b,#E0A21B)}.d178 .dbs.v-warn .vd i{background:var(--Tbe0a21b,#E0A21B);box-shadow:0 0 0 4px var(--Tlfff3dc,var(--warn-l))}.d178 .dbs.v-warn .vd b{color:var(--Tfb76e00,var(--warn))}
-.d178 .dbs.v-bad{border-inline-start-color:var(--Tlc62828,var(--bad))}.d178 .dbs.v-bad .vd i{background:var(--Tbc62828,var(--bad));box-shadow:0 0 0 4px var(--Tlfde8e8,var(--bad-l))}.d178 .dbs.v-bad .vd b{color:var(--Tfc62828,var(--bad))}
-.d178 .dbs .ws{display:flex;flex-wrap:wrap;gap:4px 16px;min-width:0;border-inline-start:1px solid var(--Tleef1f6,var(--line2));padding-inline-start:14px;font-size:12px;color:var(--Tf4a5668,var(--ink2))}
-.d178 .dbs .ws span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.d178 .dbs .ws i{width:7px;height:7px;border-radius:50%;background:var(--Tb2f6fb5,var(--info))}
-.d178 .dbs .ws .ok i{background:var(--Tb0e8a5f,var(--ok))}.d178 .dbs .ws .warn i{background:var(--Tbe0a21b,#E0A21B)}.d178 .dbs .ws .bad i{background:var(--Tbc62828,var(--bad))}.d178 .dbs .ws .info{color:var(--Tf7b8698,var(--ink3))}
-.d178 .dbk{padding:9px 13px 8px;border-top-width:3px;position:relative}.d178 .dbk .k{font-size:11.5px}.d178 .dbk .v{font-size:23px;line-height:1.2;margin-top:1px}.d178 .dbk .s{font-size:11px;margin-top:1px}
-.d178 .dbk .mb{position:relative;height:5px;background:var(--Tbeef1f6,var(--line2));border-radius:3px;margin-top:6px}.d178 .dbk .mb i{position:absolute;inset-inline-start:0;top:0;bottom:0;background:var(--Tb1d5fa8,var(--pri));border-radius:3px}.d178 .dbk.ok .mb i{background:var(--Tb0e8a5f,var(--ok))}.d178 .dbk.warn .mb i{background:var(--Tbe0a21b,#E0A21B)}.d178 .dbk.bad .mb i{background:var(--Tbc62828,var(--bad))}
-.d178 .dbk .mb u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-inline-start:-1px;background:var(--Tb0f2a4a,var(--navy));border-radius:1px}.d178 .dbk .mb.t i{background:var(--Tb8fa3bc,#8FA3BC)}
-.d178 .dbg{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)}
-.d178 .dbcol{grid-template-rows:auto minmax(0,1fr)}.d178 .dbcol.c2{grid-template-rows:minmax(0,1fr) auto}.d178 .c-fn .bd{justify-content:center;gap:13px}
-.d178 .c-pg .bd{gap:8px}.d178 .dbtr{min-height:120px}.d178 .dbch .ar{fill:var(--Tb1d5fa8,var(--pri));opacity:.07}
-/* owner finance */
-.dbf{display:grid;grid-template-columns:104px minmax(0,1fr) 62px 34px;align-items:center;gap:8px;font-size:12px;color:var(--Tf4a5668,var(--ink2));cursor:help}
-.dbf .bar{height:10px;background:var(--Tbeef1f6,var(--line2));border-radius:5px;overflow:hidden}.dbf .bar i{display:block;height:100%;border-radius:5px}
-.dbf .bar i.bc{background:var(--Tbc9d5e4,#C9D5E4)}.dbf .bar i.ev{background:var(--Tb1d5fa8,var(--pri))}.dbf .bar i.iv{background:var(--Tb5b7fa8,#5B7FA8)}.dbf .bar i.rc{background:var(--Tb0e8a5f,var(--ok))}
-.dbf b{text-align:end;color:var(--Tf0f2a4a,var(--navy));font-variant-numeric:tabular-nums}.dbf em{font-style:normal;font-size:10.5px;color:var(--Tf7b8698,var(--ink3));text-align:end;font-variant-numeric:tabular-nums}
-.dbqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:6px;margin-top:2px}
-.c-sb .dbqs{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
-.dbq{background:var(--Tbf7f9fc,#F7F9FC);border:1px solid var(--Tleef1f6,var(--line2));border-radius:8px;padding:5px 9px;min-width:0;cursor:help}
-.dbq .k{font-size:10.5px;color:var(--Tf7b8698,var(--ink3));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dbq .v{font-size:16px;font-weight:700;color:var(--Tf0f2a4a,var(--navy));font-variant-numeric:tabular-nums;line-height:1.3;white-space:nowrap}.dbq .s{font-size:10.5px;color:var(--Tf7b8698,var(--ink3));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dbq.ok .v{color:var(--Tf0e8a5f,var(--ok))}.dbq.warn .v{color:var(--Tfb76e00,var(--warn))}.dbq.bad .v{color:var(--Tfc62828,var(--bad))}
-/* site status rows */
-.dbls{display:flex;flex-direction:column}
-.dbl{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto 12px;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--Tleef1f6,var(--line2));cursor:pointer}.dbl:last-child{border-bottom:0}.dbl:hover{background:var(--Tbf7f9fc,#F7F9FC)}
-.dbl .ic{width:28px;height:28px;border-radius:8px;background:var(--Tbeef3fa,#EEF3FA);color:var(--Tf1d5fa8,var(--pri));display:flex;align-items:center;justify-content:center}.dbl .ic svg{width:15px;height:15px}
-.dbl .tx{min-width:0;display:flex;flex-direction:column}.dbl .tx b{font-size:12.5px;color:var(--Tf16202e,var(--ink))}.dbl .tx span{font-size:10.5px;color:var(--Tf7b8698,var(--ink3));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dbl em{font-style:normal;font-weight:700;font-size:15px;color:var(--Tf0f2a4a,var(--navy));font-variant-numeric:tabular-nums;white-space:nowrap}.dbl.ok em{color:var(--Tf0e8a5f,var(--ok))}.dbl.warn em{color:var(--Tfb76e00,var(--warn))}.dbl.bad em{color:var(--Tfc62828,var(--bad))}
-.dbl .ch{font-style:normal;color:var(--Tf7b8698,var(--ink3));font-size:15px}.dbl .spk{width:64px;height:22px;display:block}.dbl .spk .sd{fill:var(--Tb2f6db5,#2F6DB5)}.dbl .spk .si{fill:var(--Tbb9cce3,#B9CCE3)}
-/* data-entry check */
-.dbcn{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;flex:0 0 auto}.dbcn span{display:inline-flex;align-items:center;gap:5px;cursor:help}.dbcn i{width:9px;height:9px;border-radius:50%}
-.dbcn .bad{color:var(--Tfc62828,var(--bad))}.dbcn .bad i{background:var(--Tbc62828,var(--bad))}.dbcn .warn{color:var(--Tfb76e00,var(--warn))}.dbcn .warn i{background:var(--Tbe0a21b,#E0A21B)}.dbcn .info{color:var(--Tf2f6fb5,var(--info))}.dbcn .info i{background:var(--Tb2f6fb5,var(--info))}
-.dbcn .lnk{margin-inline-start:auto;font-size:11.5px;font-weight:600}.dbcn .lnk b.w{color:var(--Tfb76e00,var(--warn))}
-.d178 .dbal{overflow-y:auto}.d178 .dbal .al{flex:0 0 auto}.c-al .dball{align-self:stretch;justify-content:center;flex:0 0 auto;height:auto;position:static;background:var(--Tbffffff,#fff)}
 .dbal-m{max-height:65vh;overflow-y:auto;display:flex;flex-direction:column;gap:5px}
-@media (max-width:1500px){.d178 .dbk .v{font-size:20px}.dbf{grid-template-columns:92px minmax(0,1fr) 58px 30px;font-size:11.5px}.dbq .v{font-size:14.5px}.dbl em{font-size:14px}}
-@media (max-width:1250px){.d178 .dbg{grid-template-columns:1fr 1fr}.d178 .c-pg{grid-column:1/-1}.d178 .dbs{flex-wrap:wrap}}
-@media (max-height:800px){.d178 .dbs{padding:5px 12px}.d178 .dbk{padding:6px 11px}.d178 .dbk .v{font-size:19px}.dbl{padding:4px 2px}.dbl .ic{width:24px;height:24px}}
-@media print{.dbx{height:auto!important}}
 /* carried entries (decision 88): dates of an earlier cut-off locked with a padlock, ✎ for the user manager; carried delay fields tinted */
 table.t.pgt .cfw{position:relative}
 table.t.pgt .cfw.lkd .in.dt{color:var(--Tf16202e,var(--ink));font-weight:500;background:var(--Tbeef2f7,#EEF2F7);border-color:var(--Tld5dee9,#D5DEE9)}
@@ -3730,14 +3635,14 @@ html.thm-gl #app,html.thm-gl #main,html.thm-gl #view{background:transparent}
 html.thm-gl #side{margin:10px;margin-inline-end:0;height:calc(100% - 20px);border-radius:18px;background:color-mix(in srgb,var(--gside) 86%,transparent);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 40px rgba(10,16,30,.18);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);overflow:hidden}
 html.thm-gl #side .nv.on{background:color-mix(in srgb,var(--gac) 34%,rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 html.thm-gl #top{background:color-mix(in srgb,var(--gsurf) 58%,transparent);border-bottom:1px solid var(--gline);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);position:relative;z-index:3}
-html.thm-gl :is(.card,.kpi,.tw,.hsec,.pdc,.pgf,.dbk,.dbc,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc,.page-h .act .btn:not(.pri)){background-color:color-mix(in srgb,var(--gsurf) 74%,transparent)!important;border-color:var(--gline)!important;-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35)}
-html.thm-gl :is(.card,.kpi,.tw,.hsec,.dbk,.dbc,.pdc){box-shadow:0 1px 1px rgba(10,20,40,.03),0 8px 28px rgba(10,20,40,.06)}
+html.thm-gl :is(.card,.kpi,.tw,.hsec,.pdc,.pgf,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc,.page-h .act .btn:not(.pri)){background-color:color-mix(in srgb,var(--gsurf) 74%,transparent)!important;border-color:var(--gline)!important;-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35)}
+html.thm-gl :is(.card,.kpi,.tw,.hsec,.pdc){box-shadow:0 1px 1px rgba(10,20,40,.03),0 8px 28px rgba(10,20,40,.06)}
 html.thm-gl .btn.pri{box-shadow:0 2px 10px color-mix(in srgb,var(--gac) 35%,transparent)}
 html.thm-gl .rp-h{background:color-mix(in srgb,var(--gsurf) 62%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
 html.thm-gl .rpo,html.thm-gl .rp-stage{background:transparent!important}
 /* reduced transparency (user option or a weak device): same look, solid surfaces */
-html.thm-gl.thm-rt :is(#side,#top,.card,.kpi,.tw,.hsec,.pdc,.pgf,.dbk,.dbc,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc,.rp-h){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.thm-gl.thm-rt :is(.card,.kpi,.tw,.hsec,.pdc,.pgf,.dbk,.dbc,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc){background-color:var(--gsurf)!important}
+html.thm-gl.thm-rt :is(#side,#top,.card,.kpi,.tw,.hsec,.pdc,.pgf,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc,.rp-h){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.thm-gl.thm-rt :is(.card,.kpi,.tw,.hsec,.pdc,.pgf,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc){background-color:var(--gsurf)!important}
 html.thm-gl.thm-rt #side{background:var(--gside)}
 @media print{html.thm-gl body{background:#fff!important}html.thm-gl #side{margin:0}}
 
@@ -3817,11 +3722,9 @@ html.thm-gl.thm-rt #side{background:var(--gside)}
   #thmBn button.on::before{content:"";position:absolute;top:6px;width:46px;height:28px;border-radius:14px;background:color-mix(in srgb,var(--gac) 14%,transparent);z-index:-1}
   .rh .rp-logo,.rh-meta,.rh-tools{display:none!important}
   /* page grids: one column (cards) / two columns (key figures) */
-  #view :is(.dbg,.g2,.g3,.g4,.g5,.g6,.hbg,.lsw,.ivf,.iog,.psg,.dqg,.pcgg,.lsroles){grid-template-columns:1fr!important}
-  #view :is(.dbks,.mpk,.pk,.hbks){grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  #view .dbg>*{grid-column:auto!important}
-  #view :is(.dbx,.dq,.ps,.dbg,.dbc,.dbc .bd){height:auto!important;max-height:none!important;min-height:0;flex:none!important;overflow:visible}
-  #view .dbg{grid-template-rows:none!important}
+  #view :is(.g2,.g3,.g4,.g5,.g6,.hbg,.lsw,.ivf,.iog,.psg,.dqg,.pcgg,.lsroles){grid-template-columns:1fr!important}
+  #view :is(.mpk,.pk,.hbks){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #view :is(.dq,.ps){height:auto!important;max-height:none!important;min-height:0;flex:none!important;overflow:visible}
   #view table{font-size:12px}
 }
 
@@ -3910,33 +3813,6 @@ html.cmd #view{padding-top:6px}
   html.cmd #side.thm-open .grp{display:flex!important}
 }
 
-/* ---- decision 198 stage 2: dashboard as a bento grid ---- */
-.d198{gap:14px}
-.d198 .dbh{align-items:flex-end}
-.d198 .dbh h2{margin:0;font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.2px;line-height:1.25}
-.d198 .dbh span{display:block;font-size:12.5px;color:var(--ink3)}.d198 .dbh span b{font-size:15px;margin:0 0 0 0;color:var(--ink);font-weight:700;display:block}
-.d198 .bento{flex:1 1 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-auto-rows:minmax(112px,auto);grid-auto-flow:row dense;gap:14px;min-height:0}
-.d198 .bento>.dbk,.d198 .bento>.dbc{border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.d198 .bento>.dbk{display:flex;flex-direction:column;justify-content:center;padding:14px 18px;border:1px solid var(--line)}
-.d198 .bento>.dbk::before{content:"";position:absolute;inset-inline-start:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;background:var(--line)}
-.d198 .bento>.dbk.ok::before{background:var(--ok)}.d198 .bento>.dbk.warn::before{background:#E0A21B}.d198 .bento>.dbk.bad::before{background:var(--bad)}
-.d198 .bento>.dbk .k{font-size:12px}.d198 .bento>.dbk .v{font-size:28px;font-weight:700;margin-top:4px;line-height:1.15}.d198 .bento>.dbk .s{font-size:11.5px;margin-top:3px}
-.d198 .b-hero{grid-column:span 2;grid-row:span 2}
-.d198 .b-site{grid-row:span 2}
-.d198 .b-al{grid-column:span 2;grid-row:span 2}
-.d198 .bento.ns .b-fin{grid-row:span 2}
-@media (min-width:1251px){.d198 .b-site{grid-column:1}.d198 .b-fin,.d198 .b-sub{grid-column:2}.d198 .b-al{grid-column:3/5}}
-.d198 .dbc>header{padding:12px 16px 8px;border-bottom:0}.d198 .dbc>header h3{font-size:14px}.d198 .dbc>header svg{width:17px;height:17px;color:var(--gac,var(--pri))}
-.d198 .dbc .bd{padding:4px 16px 14px;gap:10px}
-.d198 .hst{display:flex;flex-wrap:wrap;gap:8px 30px;margin:2px 0 4px;cursor:help}
-.d198 .hst div{display:flex;flex-direction:column}.d198 .hst b{font-size:32px;font-weight:800;line-height:1.1;color:var(--ink);font-family:Inter,"IBM Plex Sans Arabic",sans-serif}
-.d198 .hst b span{font-size:inherit}.d198 .hst b.ac{color:var(--gac,var(--pri))}.d198 .hst b.pl{color:var(--ink3)}.d198 .hst b.ok{color:var(--ok)}.d198 .hst b.warn{color:var(--warn)}.d198 .hst b.bad{color:var(--bad)}
-.d198 .hst>div>span{font-size:12px;color:var(--ink3)}
-.d198 .c-pg .dbtr{min-height:150px}
-.d198 .dbrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
-@media (max-width:1500px){.d198 .bento>.dbk .v{font-size:24px}.d198 .hst b{font-size:28px}}
-@media (max-width:1250px){.d198 .bento{grid-template-columns:repeat(2,minmax(0,1fr))}.d198 .b-site,.d198 .bento.ns .b-fin{grid-row:auto}}
-@media (max-width:640px){.d198 .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto}.d198 .b-hero,.d198 .b-site,.d198 .b-fin,.d198 .b-sub,.d198 .b-al{grid-column:1/-1;grid-row:auto}.d198 .dbrs{grid-template-columns:1fr}.d198 .hst{gap:6px 18px}.d198 .hst b{font-size:24px}.d198 .bento>.dbk .v{font-size:19px}.d198 .bento>.dbk{padding:10px 12px}.d198 .dbh h2{font-size:18px}}
 
 /* ---- decision 198 stage 3: progress page – activity details beside the table ---- */
 .pgsp{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
@@ -4005,7 +3881,6 @@ html.cmd.thm-gl #ctb{background:color-mix(in srgb,var(--gsurf) 62%,transparent);
 html.cmd.thm-gl #side{margin:10px;margin-inline-end:0;height:auto;align-self:stretch;border-radius:18px;background:color-mix(in srgb,var(--gsurf) 60%,transparent);border:1px solid var(--gline);box-shadow:0 10px 34px rgba(10,16,30,.10);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);color:var(--ink2)}
 html.cmd.thm-gl #side .nv.on{background:color-mix(in srgb,var(--gac) 14%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gac) 22%,transparent)!important}
 html.cmd.thm-gl .pgdet,html.cmd.thm-gl .pgsp .pgdet{background:color-mix(in srgb,var(--gsurf) 80%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:var(--gline)}
-html.cmd.thm-gl .d198 .dbs{background:color-mix(in srgb,var(--gsurf) 74%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 /* black: deep surfaces, bright text and icons */
 html[data-thm=dark] body{color-scheme:dark}
 html[data-thm=dark].thm-gl body{background:radial-gradient(1100px 620px at 100% -10%,color-mix(in srgb,var(--gred) 20%,transparent),transparent 62%),radial-gradient(900px 600px at -5% 110%,color-mix(in srgb,var(--gac) 12%,transparent),transparent 60%),#07090c fixed}
@@ -4237,7 +4112,7 @@ html.cmd:not([data-thm=red]) #side .nv.on{background:color-mix(in srgb,var(--pc)
 html[data-thm=red].cmd #side .nv.on{color:var(--pc)!important}html[data-thm=red].cmd #side .nv.on svg{color:var(--pc)}
 html.cmd #ctb .cm-seg .on svg{color:var(--pc)}
 html[data-thm=red].cmd #ctb .cm-seg button.on{color:var(--pc)}
-html.cmd #view :is(.dbc>header>svg,.page-h h1>svg,.card h3>svg,.dbl .ic svg,.pgdet h3 .ms){color:var(--pc)}
+html.cmd #view :is(.page-h h1>svg,.card h3>svg,.pgdet h3 .ms){color:var(--pc)}
 html.cmd-rp .rp-h{box-shadow:inset 0 -3px 0 var(--pc)}
 .pt-co-pg .pt-h{box-shadow:inset 0 -3px 0 var(--c)}
 .pt-co-pg .pt-h .pt-back svg,.pt-cpm .cpw :is(h2,h3)>svg{color:var(--c)}
@@ -4415,7 +4290,7 @@ html[data-thm=dark]{--l212-sh:0 1px 2px rgba(0,0,0,.35)}
 
 /* solid work surface – no brand glow, no glass */
 html.thm-gl body,body{background:var(--gbg)}
-html.thm-gl :is(#ctb,#top,.card,.kpi,.tw,.hsec,.pdc,.pgf,.dbk,.dbc,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc,.rp-h,.pgdet){
+html.thm-gl :is(#ctb,#top,.card,.kpi,.tw,.hsec,.pdc,.pgf,.lsn,.lsc,.mpf,.dqs,.dqk,.dqc,.iof1,.ivfb,.xc,.rp-h,.pgdet){
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* ---------- top bar: light and thin (≈48px), same controls ---------- */
@@ -4475,16 +4350,12 @@ html.cmd:not(.cmd-wide) #side .gw+.gw,html.cmd:not(.cmd-wide) #side .gpinw+.gw{b
 #side nav{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 
 /* ---------- cards: one radius, one border, one shadow level ---------- */
-.card,.kpi,.tw,.fsec,.hsec,.pdc,.pgf,.dbc,.dbk,.d198 .bento>.dbk,.d198 .bento>.dbc,.pgdet{
+.card,.kpi,.tw,.fsec,.hsec,.pdc,.pgf,.pgdet{
   border-radius:var(--l212-r);border:1px solid var(--line);box-shadow:var(--l212-sh)}
-html.thm-gl :is(.card,.kpi,.tw,.hsec,.pdc,.pgf,.tbar,.dbk,.dbc){background-color:var(--card)!important;border-color:var(--line)!important;box-shadow:var(--l212-sh)}
+html.thm-gl :is(.card,.kpi,.tw,.hsec,.pdc,.pgf,.tbar){background-color:var(--card)!important;border-color:var(--line)!important;box-shadow:var(--l212-sh)}
 .card .ch{padding:10px 14px}.card .cb{padding:12px 14px}
-.card .ch h3,.dbc>header h3,.hsec h4{color:var(--ink)}
+.card .ch h3,.hsec h4{color:var(--ink)}
 .kpi{padding:11px 14px}.kpi .v{font-size:20px;color:var(--ink)}
-.dbk{border-top:1px solid var(--line)}.dbk .v{color:var(--ink)}
-.dbk.ok{box-shadow:inset 0 2px 0 var(--ok)}.dbk.warn{box-shadow:inset 0 2px 0 #E0A21B}.dbk.bad{box-shadow:inset 0 2px 0 var(--bad)}
-.d198 .dbh h2{font-size:20px}
-.d198 .bento>.dbk::before{border-radius:0}
 .pgdet{box-shadow:0 4px 18px rgba(16,24,40,.12)}
 .chip{border-radius:4px}
 .devb{border-radius:var(--l212-r)}
@@ -4573,7 +4444,7 @@ html.ph #thmBn{background:var(--gsurf)}
 @media print{
   #ctb,#side,#thmBn{display:none!important}
   body{background:#fff}
-  .card,.kpi,.tw,.fsec,.hsec,.pdc,.pgf,.dbc,.dbk{box-shadow:none}
+  .card,.kpi,.tw,.fsec,.hsec,.pdc,.pgf{box-shadow:none}
   table.t th{background:#0F2A4A!important;color:#fff!important}
   table.t tbody tr:nth-child(even) td{background:#fff}
   table.t td{padding:6px 10px}
@@ -5796,6 +5667,45 @@ html[data-thm=dark] .pq-is,html[data-thm=dark] .alk-sg{color:#8FC1FF}html[data-t
 html[data-thm=dark] .pq-ib:hover,html[data-thm=dark] .pq-ib:focus-visible,html[data-thm=dark] .pq-is:hover,html[data-thm=dark] .pq-is:focus-visible{background:rgba(143,193,255,.14)}
 @media (max-width:900px){.pq-is{width:34px}}
 
+/* decision 241 (24-Dec-2026): dashboard on one sheet – used on the screen and, through HOME.css, in the A4 print */
+.dsh-pg{max-width:1360px;margin:0 auto}
+.dsh-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}.dsh-h>div{margin-inline-end:auto;min-width:0}
+.dsh-h h2{margin:0;font-size:18px;line-height:1.3;color:var(--ink)}.dsh-h span{font-size:12.5px;color:var(--ink3)}
+.dshb{display:flex;flex-direction:column;gap:12px}
+.dshb small{font-weight:400;font-size:.85em;color:var(--ink3)}
+.dsh-st{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px;color:var(--ink2)}
+.dsh-st b,.dsh-st span{display:inline-flex;align-items:center;gap:7px}.dsh-st b{font-size:15px;color:var(--ink)}
+.dsh-st i{width:7px;height:7px;border-radius:50%;background:var(--ink3)}.dsh-st b i{width:11px;height:11px}
+.dsh-st.ok b{color:var(--ok)}.dsh-st.warn b{color:var(--warn)}.dsh-st.bad b{color:var(--bad)}
+.dsh-st.ok b i,.dsh-st .ok i{background:var(--ok)}.dsh-st.warn b i,.dsh-st .warn i{background:var(--warn)}.dsh-st.bad b i,.dsh-st .bad i{background:var(--bad)}
+.dsh-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dsh-g.one{grid-template-columns:minmax(0,1fr)}
+.dsh-bd{padding:14px 16px}.dsh-c .ch svg{width:17px;height:17px;flex:none}.dsh-c .ch .lnk{margin-inline-start:auto;font-size:12.5px}
+.dsh-b{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:12px}
+.dsh-b div,.dsh-s div{display:flex;flex-direction:column;min-width:0}
+.dsh-b span,.dsh-s span{font-size:12px;color:var(--ink3)}.dsh-b em,.dsh-s em{font-style:normal;font-size:12px;color:var(--ink3)}
+.dsh-b b{font-size:26px;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dsh-b .ok b{color:var(--ok)}.dsh-b .warn b{color:var(--warn)}.dsh-b .bad b{color:var(--bad)}
+.dsh-p{display:grid;gap:7px;margin:12px 0 8px}
+.dsh-p>div{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2)}
+.dsh-p b{text-align:end;color:var(--ink);font-variant-numeric:tabular-nums}
+.dsh-p .t{position:relative;height:8px;border-radius:4px;background:var(--line2)}
+.dsh-p .t i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:4px;background:var(--pri)}.dsh-p .t i.ok,.dsh-p .t i.rc{background:var(--ok)}.dsh-p .t i.warn{background:var(--warn)}.dsh-p .t i.bad{background:var(--bad)}.dsh-p .t i.tm{background:var(--ink3)}.dsh-p .t i.iv{opacity:.6}
+.dsh-p .t u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-inline-start:-1px;background:var(--ink)}
+.dsh-r{margin:0;font-size:13px}.dsh-r div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line2)}
+.dsh-r dt{color:var(--ink2)}.dsh-r dd{margin:0;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dsh-r dd.ok{color:var(--ok)}.dsh-r dd.warn{color:var(--warn)}.dsh-r dd.bad{color:var(--bad)}
+.dsh-s{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.dsh-s b{font-size:18px;line-height:1.35;color:var(--ink);font-variant-numeric:tabular-nums}.dsh-s em.bad{color:var(--bad)}
+.dsh-s [data-go]{cursor:pointer}.dsh-s [data-go]:hover span,.dsh-s [data-go]:focus-visible span{color:var(--pri);text-decoration:underline}
+@media (max-height:820px) and (min-width:1001px){.dsh-h{margin-bottom:8px}.dshb,.dsh-g{gap:8px}.dsh-st{padding:7px 16px}.dsh-c .ch{padding:7px 14px}.dsh-bd{padding:9px 16px}.dsh-b b{font-size:22px}.dsh-p{margin:8px 0 6px;gap:5px}.dsh-r div{padding:4px 0}}
+@media (max-width:1000px){.dsh-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+  .dsh-h{flex-wrap:wrap}.dsh-h>div{flex:1 0 100%}
+  .dsh-g{grid-template-columns:minmax(0,1fr)}
+  .dsh-b{gap:8px}.dsh-b b{font-size:17px}.dsh-p>div{grid-template-columns:78px minmax(0,1fr) 48px}
+  .dsh-s{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
 html.ph[dir=ltr] #side{transform:translateX(-110%)}
@@ -5819,11 +5729,9 @@ html.ph #thmBn button.on{color:var(--gac);font-weight:600}
 html.ph #thmBn button.on::before{content:"";position:absolute;top:6px;width:46px;height:28px;border-radius:14px;background:color-mix(in srgb,var(--gac) 14%,transparent);z-index:-1}
 html.ph .rh .rp-logo,html.ph .rh-meta,html.ph .rh-tools{display:none!important}
 html.ph /* page grids: one column (cards) / two columns (key figures) */
-  #view :is(.dbg,html.ph .g2,html.ph .g3,html.ph .g4,html.ph .g5,html.ph .g6,html.ph .hbg,html.ph .lsw,html.ph .ivf,html.ph .iog,html.ph .psg,html.ph .dqg,html.ph .pcgg,html.ph .lsroles){grid-template-columns:1fr!important}
-html.ph #view :is(.dbks,html.ph .mpk,html.ph .pk,html.ph .hbks){grid-template-columns:repeat(2,minmax(0,1fr))!important}
-html.ph #view .dbg>*{grid-column:auto!important}
-html.ph #view :is(.dbx,html.ph .dq,html.ph .ps,html.ph .dbg,html.ph .dbc,html.ph .dbc .bd){height:auto!important;max-height:none!important;min-height:0;flex:none!important;overflow:visible}
-html.ph #view .dbg{grid-template-rows:none!important}
+  #view :is(.g2,html.ph .g3,html.ph .g4,html.ph .g5,html.ph .g6,html.ph .hbg,html.ph .lsw,html.ph .ivf,html.ph .iog,html.ph .psg,html.ph .dqg,html.ph .pcgg,html.ph .lsroles){grid-template-columns:1fr!important}
+html.ph #view :is(.mpk,html.ph .pk,html.ph .hbks){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.ph #view :is(.dq,html.ph .ps){height:auto!important;max-height:none!important;min-height:0;flex:none!important;overflow:visible}
 html.ph #view table{font-size:12px}
 html.ph.cmd #app{grid-template-columns:minmax(0,1fr);grid-template-rows:54px minmax(0,1fr)}
 html.ph.cmd #main{grid-column:1}
@@ -5838,14 +5746,6 @@ html.ph.cmd #side.thm-open{width:280px!important}
 html.ph.cmd #side.thm-open .nv{flex-direction:row!important;justify-content:flex-start!important;text-align:start!important;font-size:13px!important;padding:9px 12px!important}
 html.ph.cmd #side.thm-open .nv span{display:block!important;max-width:none}
 html.ph.cmd #side.thm-open .grp{display:flex!important}
-html.ph .d198 .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:auto}
-html.ph .d198 .b-hero,html.ph .d198 .b-site,html.ph .d198 .b-fin,html.ph .d198 .b-sub,html.ph .d198 .b-al{grid-column:1/-1;grid-row:auto}
-html.ph .d198 .dbrs{grid-template-columns:1fr}
-html.ph .d198 .hst{gap:6px 18px}
-html.ph .d198 .hst b{font-size:24px}
-html.ph .d198 .bento>.dbk .v{font-size:19px}
-html.ph .d198 .bento>.dbk{padding:10px 12px}
-html.ph .d198 .dbh h2{font-size:18px}
 html.ph .pgsp.on .pgdet{bottom:58px}
 html.ph .rp-h .cm-seg span{display:none}
 html.ph .pgw-root .pgw-g2,html.ph .pgw-root .pgx-c .pgw-g3{grid-template-columns:minmax(0,1fr)}
@@ -5894,6 +5794,13 @@ html.ph .adpk-r code{grid-column:1/-1;justify-self:start}
 html.ph .adn{max-height:180px}
 html.ph .mdn{max-height:220px}
 html.ph .dlvl button{padding:5px 8px}
+html.ph .dsh-h{flex-wrap:wrap}
+html.ph .dsh-h>div{flex:1 0 100%}
+html.ph .dsh-g{grid-template-columns:minmax(0,1fr)}
+html.ph .dsh-b{gap:8px}
+html.ph .dsh-b b{font-size:17px}
+html.ph .dsh-p>div{grid-template-columns:78px minmax(0,1fr) 48px}
+html.ph .dsh-s{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
 </style>
 </head>
 <body>
@@ -8760,7 +8667,7 @@ function invStats() {
   return { net: sum(I, r => f.net.calc(r)), rel: sum(I, r => f.releasedAmt.calc(r)), out: sum(I, r => f.outstandingAmt.calc(r)), n: I.length, overdue: I.filter(r => f.status.calc(r) === 'Overdue').length, gross: sum(interim, r => r.amount), due30: sum(I.filter(r => { const d = f.dueDate.calc(r); return !r.releaseDate && d && d >= reportDate() && d <= D.add(reportDate(), 30); }), r => f.outstandingAmt.calc(r)) };
 }
 
-/* ---------- HOME – data-entry alerts (used by the Dashboard below) ---------- */
+/* ---------- HOME – data-entry alerts (button of the dashboard, src/home241.js) ---------- */
 // alerts of missing / late entries, for the planner: [severity bad|warn|info, area, responsible, title, detail, count, page, fix]
 function homeAlerts(ctx) {
   const { cut, sch, sm, rd, hs, lastMp } = ctx; const out = []; const L = LBL;
@@ -8805,169 +8712,6 @@ function homeAlerts(ctx) {
   const ord = { bad: 0, warn: 1, info: 2 };
   return out.sort((a, b) => ord[a.sev] - ord[b.sev]);
 }
-/* ---------- HOME – Dashboard (rebuilt 15-Dec-2026, decision 178): one screen, simple and complete –
-   overall status line (verdict + the reasons behind it), five key figures (actual progress, earned value, forecast finish, time elapsed, contract value),
-   progress & earned value · owner finance + subcontractors · site status + data-entry check (top alerts, the full list in a popup) ---------- */
-function subStats() {
-  try {
-    const C = SCON.consL().filter(c => !c._demo && c.ap), V = SINV.invL().filter(x => !x._demo), ok = V.filter(x => SINV.st(x) === 'ok');
-    const fig = x => { try { return SINV.fig(x) || {}; } catch (e) { return {}; } };
-    return { nC: C.length, nS: new Set(C.map(c => c.subId)).size, val: sum(C, c => SCON.value(c.ap)), cert: sum(ok, x => N(fig(x).cur)), due: sum(ok, x => N(fig(x).due)), nInv: V.length, nApv: V.filter(x => SINV.st(x) === 'sub').length, nRet: V.filter(x => SINV.st(x) === 'ret').length, toFin: ok.filter(x => x.src !== 'imp' && !SINV.sent(x)).length };
-  } catch (e) { return { nC: 0, nS: 0, val: 0, cert: 0, due: 0, nInv: 0, nApv: 0, nRet: 0, toFin: 0 }; }
-}
-PAGES.home = v => {
-  const p = S.db.project, cut = activeCutoff(), rd = reportDate(), L = LBL;
-  const tot = D.diff(p.completion, p.commencement) + 1, el = Math.max(0, Math.min(tot, D.diff(rd, p.commencement) + 1)), rem = D.diff(p.completion, rd);   // decision 158: both dates counted, elapsed incl. the report date
-  const bac = N(p.contractValue) + N(p.totalVO), hs = hseStats(), mp = mpDaily(), dc = dcStats(), dr = drwStats(), fn = INV.fin(), sb = subStats();
-  const lastMp = [...mp].reverse().find(d => d.direct + d.indirect > 0) || {};
-  const last7 = mp.filter(d => d.date > D.add(lastMp.date || rd, -7) && d.direct > 0);
-  const sch = SCH(); const pc = cut || lastCutoff(); const sm = (pc && sch) ? PROG.summary(pc._id) : null;
-  const checks = runChecks(); const rev = checks.filter(c => c.v !== 0 && c.v !== 'n/a').length;
-  const alerts = homeAlerts({ cut, sch, sm, rd, hs, lastMp }).filter(a => !a.page || canView(a.page));   // decision 165: alerts of hidden pages left out
-  const tip = (t, ...x) => TIP.a(t, ...x);
-  const pct = x => isNum(x) ? (x * 100).toFixed(1) + '%' : '—';
-  const pp = x => `<span dir="ltr">${x >= 0 ? '+' : '−'}${Math.abs(x * 100).toFixed(1)} pp</span>`;
-  const fin = sch && sch.upd ? (sch.upd.planEnd || '') : '', blFin = S.db.baseline ? (S.db.baseline.planEnd || S.db.baseline.mustFinish || '') : (p.completion || '');
-  const slip = fin && blFin ? D.diff(fin, blFin) : null;
-  const spi = sm && sm.planned ? sm.ctr / sm.planned : null;
-  const sev = x => x >= 0.95 ? 'ok' : x >= 0.85 ? 'warn' : 'bad';
-  const vP = canView('progress'), vI = canView('invoices'), vS = canView('subinv');
-  const nB = alerts.filter(a => a.sev === 'bad').length, nW = alerts.filter(a => a.sev === 'warn').length, nI = alerts.length - nB - nW;
-
-  /* ---- overall status: the worst of schedule, time, safety and payments; the reasons are listed beside it ---- */
-  const why = [];
-  if (vP && spi !== null) why.push([sev(spi), L(`Progress ${pct(sm.ctr)} vs ${pct(sm.planned)} planned · SPI ${spi.toFixed(2)}`, `الإنجاز ${pct(sm.ctr)} مقابل ${pct(sm.planned)} مخطط · SPI ${spi.toFixed(2)}`)]);
-  if (slip !== null) why.push([slip > 30 ? 'bad' : slip > 0 ? 'warn' : 'ok', slip > 0 ? L(`Forecast finish ${fmtN(slip)} days after the baseline`, `الإنجاز المتوقع بعد الأساسي بـ ${fmtN(slip)} يوماً`) : L('Forecast finish within the baseline', 'الإنجاز المتوقع ضمن البرنامج الأساسي')]);
-  else if (rem < 0) why.push(['bad', L(`Contract completion passed ${fmtN(-rem)} days ago`, `تجاوز تاريخ الإنجاز التعاقدي بـ ${fmtN(-rem)} يوماً`)]);
-  if (canView('hse') && hs.fatLti) why.push(['bad', L(`${fmtN(hs.fatLti)} fatal / lost-time injuries`, `${fmtN(hs.fatLti)} وفيات / إصابات مضيعة للوقت`)]);
-  if (vI && fn.nOver) why.push(['warn', L(`${fmtN(fn.nOver)} owner payments overdue (${fmtM(fn.over)})`, `${fmtN(fn.nOver)} دفعات متأخرة من المالك (${fmtM(fn.over)})`)]);
-  const rank = { bad: 2, warn: 1, ok: 0 }, worst = why.reduce((m, w) => rank[w[0]] > rank[m] ? w[0] : m, 'ok');
-  if (alerts.length) why.push(['info', nB ? L(`Alerts that stop the P6 file: ${fmtN(nB)} · data alerts: ${fmtN(alerts.length)}`, `تنبيهات تمنع ملف P6: ${fmtN(nB)} · تنبيهات البيانات: ${fmtN(alerts.length)}`) : L(`Data alerts: ${fmtN(alerts.length)}`, `تنبيهات البيانات: ${fmtN(alerts.length)}`)]);
-  const verdict = !why.some(w => w[0] !== 'info') ? ['na', L('Not enough data', 'بيانات غير كافية')] : worst === 'bad' ? ['bad', L('Behind – action needed', 'متأخر – يحتاج إجراء')] : worst === 'warn' ? ['warn', L('At risk – under watch', 'تحت المراقبة')] : ['ok', L('On track', 'ضمن الخطة')];
-  const stat = `<div class="dbs v-${verdict[0]}"${tip(L('Overall status', 'الحالة العامة'), L('The worst of: progress vs plan (SPI), forecast finish vs baseline, fatal / lost-time injuries and overdue owner payments.', 'الأسوأ من: الإنجاز مقابل المخطط (SPI)، الإنجاز المتوقع مقابل الأساسي، الوفيات والإصابات المضيعة للوقت، ودفعات المالك المتأخرة.'), L('Data-entry alerts are shown but do not change the status.', 'تنبيهات المدخلات تظهر ولا تغيّر الحالة.'))}><div class="vd"><i></i><span>${L('Overall status', 'الحالة العامة')}</span><b>${verdict[1]}</b></div><div class="ws">${why.map(w => `<span class="${w[0]}"><i></i>${w[1]}</span>`).join('')}</div></div>`;
-
-  /* ---- five key figures ---- */
-  const tile = (k, val, sub, cls, t, extra) => `<div class="dbk ${cls || ''}"${tip(k, ...t)}><div class="k">${k}</div><div class="v">${val}</div><div class="s">${sub || '&nbsp;'}</div>${extra || ''}</div>`;
-  const kp = [
-    vP && tile(L('Actual progress', 'نسبة الإنجاز الفعلية'), sm ? pct(sm.ctr) : '—', sm ? `${T('planned')} ${pct(sm.planned)} · ${pp(sm.ctr - sm.planned)}` : (sch ? T('no_open_cutoff') : T('no_schedule')), spi === null ? '' : sev(spi),
-      [L('Σ weight × % sent to P6 (higher of P6 % and contractor %), weighted by the P6 budgeted cost.', 'مجموع (الوزن × النسبة المرسلة إلى P6، الأعلى بين نسبة P6 والمقاول)، مرجّحة بتكلفة P6.'), sm ? [T('planned'), pct(sm.planned)] : '', sm ? [L('Cut-off', 'تاريخ القطع'), D.fmt(sm.cdate)] : ''],
-      sm ? `<div class="mb"><i style="width:${Math.min(100, sm.ctr * 100)}%"></i><u style="inset-inline-start:${Math.min(100, sm.planned * 100)}%"></u></div>` : ''),
-    (vP || vI) && tile(L('Earned value (EV)', 'القيمة المكتسبة (EV)'), fn.ev === null ? '—' : fmtM(fn.ev), fn.ev === null ? L('load the XER files', 'حمّل ملفات XER') : `PV ${fmtM(fn.pv)}${spi !== null ? ` · SPI ${spi.toFixed(2)}` : ''}`, spi === null ? '' : sev(spi),
-      [L('Value of the work done = BAC × contractor actual %.', 'قيمة الأعمال المنفذة = قيمة العقد × نسبة الإنجاز الفعلية للمقاول.'), fn.pv !== null ? [L('Planned value (PV)', 'القيمة المخططة (PV)'), fmtM(fn.pv)] : '', fn.ev !== null && fn.pv !== null ? [L('EV − PV', 'المكتسب − المخطط'), fmtM(fn.ev - fn.pv)] : '']),
-    vP && tile(L('Forecast finish', 'الإنجاز المتوقع'), fin ? D.fmt(fin) : '—', slip === null ? (blFin ? `${L('baseline', 'الأساسي')} ${D.fmt(blFin)}` : '') : `<span dir="ltr">${slip > 0 ? '+' : ''}${fmtN(slip)} d</span> ${L('vs baseline', 'عن الأساسي')} ${D.fmt(blFin)}`, slip === null ? '' : slip > 30 ? 'bad' : slip > 0 ? 'warn' : 'ok',
-      [L('Scheduled finish of the latest update XER compared with the baseline finish.', 'الانتهاء المجدول في آخر تحديث XER مقارنة بانتهاء البرنامج الأساسي.')]),
-    tile(T('time_elapsed'), tot > 0 ? fmtP(el / tot) : '—', `${fmtN(el)} / ${fmtN(tot)} ${L('days', 'يوم')} · ${rem >= 0 ? `${L('remaining', 'متبقي')} ${fmtN(rem)}` : `${L('passed', 'متجاوز')} ${fmtN(-rem)}`}`, rem < 0 ? 'bad' : '',
-      [L('Days from commencement to the report date ÷ contract duration. Compare it with the actual progress.', 'الأيام من البدء حتى تاريخ التقرير ÷ مدة العقد. قارنها بنسبة الإنجاز الفعلية.'), `${T('commencement')} ${D.fmt(p.commencement)} · ${T('completion')} ${D.fmt(p.completion)}`],
-      tot > 0 ? `<div class="mb t"><i style="width:${Math.min(100, el / tot * 100)}%"></i></div>` : ''),
-    tile(L('Contract value (BAC)', 'قيمة العقد (BAC)'), fmtM(bac), `${L('contract', 'العقد')} ${fmtM(p.contractValue)} · VO ${fmtM(p.totalVO || 0) || 0}`, '', [L('Contract value + approved variations (SAR).', 'قيمة العقد + الأوامر التغييرية المعتمدة (ريال).')])
-  ].filter(Boolean);
-  const card = (icon, title, page, body, cls, extra) => page && !canView(page) ? '' : `<section class="dbc ${cls || ''}"><header>${ic(icon)}<h3>${title}</h3>${extra || ''}${page && canSee(page) ? `<button class="lnk" data-go="${page}" title="${h(T('go'))}">${L('Open', 'فتح')} ›</button>` : ''}</header><div class="bd">${body}</div></section>`;
-
-  /* ---- progress & earned value ---- */
-  let pg = `<div class="muted small">${sch ? T('no_open_cutoff') : T('no_schedule')}</div>`;
-  if (sm) {
-    const bar = (lbl, val, cls, t) => `<div class="dbr"${tip(lbl, t)}><span>${lbl}</span><div class="bar"><i class="${cls}" style="width:${Math.min(100, val * 100)}%"></i></div><b>${pct(val)}</b></div>`;
-    const n = sm.n || 1, sp = (x, c) => `<i class="${c}" style="width:${x / n * 100}%"></i>`;
-    const hs = `<div class="hst"${tip(L('Actual progress', 'نسبة الإنجاز الفعلية'), L('Σ weight × % sent to P6 (higher of P6 % and contractor %), weighted by the P6 budgeted cost.', 'مجموع (الوزن × النسبة المرسلة إلى P6، الأعلى بين نسبة P6 والمقاول)، مرجّحة بتكلفة P6.'), [L('Cut-off', 'تاريخ القطع'), D.fmt(sm.cdate)])}><div><b class="ac">${pct(sm.ctr)}</b><span>${L('Actual', 'الفعلي')}</span></div><div><b class="pl">${pct(sm.planned)}</b><span>${T('planned')}</span></div><div><b class="${sm.ctr >= sm.planned ? 'ok' : 'bad'}">${pp(sm.ctr - sm.planned)}</b><span>${L('vs plan', 'عن الخطة')}</span></div>${spi === null ? '' : `<div><b class="${sev(spi)}">${spi.toFixed(2)}</b><span>SPI</span></div>`}</div>`;
-    const tr_ = `<div class="dbtr"${tip(L('Progress trend', 'منحنى الإنجاز'), L('Cumulative planned and earned % of every P6 update (report sources), and the current cut-off.', 'النسبة التراكمية المخططة والمكتسبة لكل تحديث P6 (مصادر التقرير)، وتاريخ القطع الحالي.'))}><div class="tt"><span>${L('Progress trend', 'منحنى الإنجاز')}</span><em><i class="pl"></i>${T('planned')}</em><em><i class="ac"></i>${L('Actual', 'الفعلي')}</em></div><div class="dbch" data-trend></div></div>`;
-    const br_ = `<div class="dbrs">${bar(T('planned'), sm.planned, 'pl', L('At the cut-off date, on the baseline dates.', 'في تاريخ القطع على تواريخ البرنامج الأساسي.'))}${bar(T('contractor_act'), sm.ctr, '', L('% sent to P6 (higher of P6 % and contractor %).', 'النسبة المرسلة إلى P6 (الأعلى بين نسبة P6 والمقاول).'))}${bar(T('consultant_rev'), sm.cons, 'co', L('Consultant review; P6 % where not reviewed.', 'مراجعة الاستشاري؛ ونسبة P6 لغير المراجَع.'))}${sm.own > 0 ? bar(T('owner_rev'), sm.own, 'ow', L('Owner entries only; an activity without one counts 0.', 'مدخلات المالك فقط؛ النشاط بدون إدخال يُحتسب صفراً.')) : ''}</div>`;
-    const st_ = `<div class="dbst"${tip(T('activities'), L('Status after the team entries (as sent to P6).', 'الحالة بعد إدخالات الفريق (كما تُرسل إلى P6).'))}><div class="sb">${sp(sm.comp, 'c')}${sp(sm.inprog, 'i')}${sp(sm.ns, 'n')}</div><div class="lg"><span><i class="c"></i>${T('completed')} <b>${fmtN(sm.comp)}</b></span><span><i class="i"></i>${T('in_progress')} <b>${fmtN(sm.inprog)}</b></span><span><i class="n"></i>${T('not_started')} <b>${fmtN(sm.ns)}</b></span><span class="beh">${T('behind')} <b>${fmtN(sm.behind)}</b></span></div></div>`;
-    pg = LAYA() ? hs + tr_ + br_ + st_ : br_ + tr_ + st_;   // classic layout (decision 198 option): the bars first, as before
-  }
-
-  /* ---- owner finance: earned → invoiced → received on one scale ---- */
-  const fb = (k, val, cls, t) => { const mx = Math.max(bac, fn.ev || 0, fn.inv, 1); return `<div class="dbf"${tip(k, ...t)}><span>${k}</span><div class="bar"><i class="${cls}" style="width:${Math.max(0, Math.min(100, N(val) / mx * 100))}%"></i></div><b>${val === null ? '—' : fmtM(val)}</b><em>${val === null || !bac ? '' : fmtP(val / bac, 0)}</em></div>`; };
-  const fq = (k, val, sub, cls, t) => `<div class="dbq ${cls || ''}"${tip(k, ...t)}><div class="k">${k}</div><div class="v">${val}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
-  const ub = fn.unbilled;
-  const finC = fb(L('Contract (BAC)', 'قيمة العقد'), bac, 'bc', [L('Contract value + approved variations.', 'قيمة العقد + الأوامر التغييرية المعتمدة.')]) +
-    fb(L('Earned value', 'القيمة المكتسبة'), fn.ev, 'ev', [L('BAC × contractor actual % at the cut-off.', 'قيمة العقد × نسبة الإنجاز الفعلية في تاريخ القطع.')]) +
-    fb(L('Invoiced – work', 'المُفوتر – أعمال'), fn.inv, 'iv', [L('Σ gross amount of the submitted work invoices.', 'مجموع القيمة الإجمالية لمستخلصات الأعمال المقدَّمة.'), [L('Invoices', 'المستخلصات'), fmtN(fn.nInv)]]) +
-    fb(L('Received', 'المُحصَّل'), fn.rec, 'rc', [L('Σ net amount of the invoices with a payment date (advance payment included).', 'مجموع صافي المستخلصات التي لها تاريخ صرف (تشمل الدفعة المقدمة).')]) +
-    `<div class="dbqs">${fq(ub !== null && ub < 0 ? L('Invoiced ahead of EV', 'مُفوتر أكثر من المكتسب') : L('Earned – not invoiced', 'منفذ – لم يُفوتر'), ub === null ? '—' : fmtM(Math.abs(ub)), '', ub === null ? '' : ub < 0 ? 'bad' : ub > 0 ? 'warn' : 'ok', [L('Earned value − invoiced work.', 'القيمة المكتسبة − المُفوتر من الأعمال.')])}${fq(L('Receivable', 'مستحق للتحصيل'), fmtM(fn.recv) || '0', fn.nOver ? `${L('overdue', 'متأخر')} ${fmtN(fn.nOver)}` : L('none overdue', 'لا يوجد متأخر'), fn.nOver ? 'bad' : '', [L('Net amount approved by the owner and not paid yet.', 'صافي ما اعتمده المالك ولم يُصرف بعد.'), fn.nOver ? [L('Overdue', 'المتأخر'), fmtM(fn.over)] : '', [L('Due in 30 days', 'مستحق خلال 30 يوم'), fmtM(fn.due30) || '0']])}${fq(L('Under approval', 'تحت الاعتماد'), fmtM(fn.pend) || '0', `${fmtN(fn.nPend)} ${L('invoices', 'مستخلص')}`, fn.nPend ? 'warn' : '', [L('Submitted invoices not approved by the owner yet.', 'مستخلصات مقدَّمة لم يعتمدها المالك بعد.'), [L('At the consultant', 'لدى الاستشاري'), fmtN(fn.nCons)], [L('At the owner', 'لدى المالك'), fmtN(fn.nClient)]])}</div>`;
-
-  /* ---- subcontractors ---- */
-  const subC = sb.nC || sb.nInv ? `<div class="dbqs">${fq(L('Approved subcontracts', 'عقود معتمدة'), fmtN(sb.nC), `${fmtN(sb.nS)} ${L('subcontractors', 'مقاول باطن')}`, '', [L('Subcontracts with an approved copy.', 'عقود مقاولي الباطن المعتمدة.')])}${fq(L('Subcontract value', 'قيمة العقود'), fmtM(sb.val) || '0', '', '', [L('Σ value of the approved subcontracts (before VAT).', 'مجموع قيمة العقود المعتمدة (قبل الضريبة).')])}${fq(L('Certified work', 'الأعمال المعتمدة'), fmtM(sb.cert) || '0', sb.val ? `${fmtP(sb.cert / sb.val, 0)} ${L('of value', 'من القيمة')}` : '', '', [L('Σ work value of the approved interims (gross, before deductions).', 'مجموع قيمة أعمال الجاري المعتمدة (إجمالي قبل الخصومات).'), [L('Due incl. VAT', 'المستحق شامل الضريبة'), fmtM(sb.due) || '0']])}${fq(L('In approval', 'قيد الاعتماد'), fmtN(sb.nApv), sb.nRet ? `${L('returned', 'معاد')} ${fmtN(sb.nRet)}` : sb.toFin ? `${L('to finance', 'للمالية')} ${fmtN(sb.toFin)}` : '', sb.nRet ? 'bad' : sb.nApv ? 'warn' : '', [L('Interims waiting for an approval step.', 'مستخلصات جاري بانتظار خطوة اعتماد.'), [L('Returned for correction', 'معادة للتعديل'), fmtN(sb.nRet)], [L('Approved, not sent to finance', 'معتمدة ولم تُرسل للمالية'), fmtN(sb.toFin)]])}</div>`
-    : `<div class="muted small">${L('No approved subcontract yet.', 'لا توجد عقود مقاولي باطن معتمدة بعد.')}</div>`;
-
-  /* ---- site status: one line per page ---- */
-  const M14 = mp.filter(d => d.direct + d.indirect > 0).slice(-14);
-  const spark = M14.length > 1 ? (() => { const mx = Math.max(...M14.map(d => d.direct + d.indirect)) || 1, bw = 100 / M14.length; return `<svg class="spk" viewBox="0 0 100 24" preserveAspectRatio="none" dir="ltr">${M14.map((d, i) => { const hd = 22 * d.direct / mx, hi = 22 * d.indirect / mx; return `<rect x="${i * bw + 0.6}" y="${24 - hd}" width="${bw - 1.2}" height="${hd}" class="sd"/><rect x="${i * bw + 0.6}" y="${24 - hd - hi}" width="${bw - 1.2}" height="${hi}" class="si"/>`; }).join('')}</svg>`; })() : '';
-  const dr0 = (typeof DREP !== 'undefined' && DREP.list()[0]) || null;
-  const row = (page, icon, k, val, sub, cls, t, extra) => !canView(page) ? '' : `<div class="dbl ${cls || ''}"${canSee(page) ? ` data-go="${page}"` : ''}${tip(k, ...t)}><span class="ic">${ic(icon)}</span><div class="tx"><b>${k}</b><span>${sub}</span></div>${extra || ''}<em>${val}</em>${canSee(page) ? '<i class="ch">›</i>' : ''}</div>`;
-  const site = [
-    row('manpower', 'users', L('Manpower', 'العمالة'), fmtN(N(lastMp.direct) + N(lastMp.indirect)), lastMp.date ? `${L('direct', 'مباشرة')} ${fmtN(lastMp.direct)} · ${L('indirect', 'غير مباشرة')} ${fmtN(lastMp.indirect)} · ${D.fmt(lastMp.date)}` : L('No record yet', 'لا يوجد سجل'), '',
-      [L('Labour (day + night) on the last day recorded; bars = last 14 days (direct dark, indirect light).', 'العمالة (نهاري + ليلي) في آخر يوم مسجل؛ الأعمدة = آخر 14 يوماً (المباشرة داكن، غير المباشرة فاتح).'), [L('Equipment working', 'معدات عاملة'), fmtN(lastMp.eqW)], [L('Avg. direct 7 days', 'متوسط المباشرة 7 أيام'), last7.length ? fmtN(sum(last7, d => d.direct) / last7.length) : '—'], [L('Peak direct', 'أعلى مباشرة'), fmtN(Math.max(0, ...mp.map(d => d.direct)))]], spark),
-    row('hse', 'shield', L('Safety', 'السلامة'), fmtN(hs.ltiFree), `${L('safe man-hours', 'ساعات آمنة')} · LTI ${fmtN(hs.fatLti)} · ${L('open obs.', 'ملاحظات مفتوحة')} ${fmtN(hs.openObs)}`, hs.fatLti ? 'bad' : 'ok',
-      [L('Man-hours since the last fatality or lost-time injury.', 'ساعات العمل منذ آخر وفاة أو إصابة مضيعة للوقت.'), [L('Man-hours to date', 'ساعات العمل حتى تاريخه'), fmtN(hs.mh)], [T('incidents'), fmtN(hs.inc)], [T('permits'), fmtN(hs.permits)], [T('last_day'), D.fmt(hs.last) || '—']]),
-    row('dc', 'doc', L('Document control', 'التحكم بالوثائق'), fmtN(dc.awaiting), `${L('awaiting reply', 'بانتظار الرد')} · ${T('overdue')} ${fmtN(dc.overdue)} · A/B/C ${fmtN(dc.A)}/${fmtN(dc.B)}/${fmtN(dc.C)}`, dc.overdue ? 'bad' : '',
-      [L('Documents that need a reply and have none; overdue = past the due date.', 'مستندات تحتاج رداً ولا يوجد رد؛ المتأخر = تجاوز الاستحقاق.'), [T('total_subm'), fmtN(dc.total)], [T('last7'), fmtN(dc.last7)]]),
-    row('drawings', 'layers', L('Drawings', 'المخططات'), fmtP(dr.O), `${L('engineering progress', 'الإنجاز الهندسي')} · ${L('late', 'متأخرة')} ${fmtN(dr.late)} · ${L('overdue reviews', 'مراجعات متأخرة')} ${fmtN(dr.ovr)}`, dr.late ? 'bad' : dr.ovr ? 'warn' : '',
-      [L('Design and shop progress weighted by their weights.', 'إنجاز التصميمي والتنفيذي مرجّحاً بأوزانهما.'), [L('Design', 'تصميمي'), fmtP(dr.dP, 0)], [L('Shop', 'تنفيذي'), fmtP(dr.sP, 0)]]),
-    row('drep', 'file', L('Daily report', 'التقرير اليومي'), dr0 ? DREP.sno(dr0) : '—', dr0 ? `${L('last report', 'آخر تقرير')} ${D.fmt(dr0.date)}` : L('No report yet', 'لا يوجد تقرير بعد'), dr0 && D.diff(rd, dr0.date) > 2 ? 'warn' : '',
-      [L('The last daily report prepared on the platform.', 'آخر تقرير يومي أُعد على المنصة.'), [L('Reports', 'التقارير'), fmtN(dr0 ? DREP.list().length : 0)]])
-  ].join('');
-
-  /* ---- data-entry check: severity counts, the top alerts, the full list in a popup ---- */
-  const alRow = a => `<div class="al ${a.sev}"${tip(a.title, a.detail, [L('Responsible', 'المسؤول'), a.who], [L('Page', 'الصفحة'), a.area])}><i class="dt"></i><div class="tx"><b>${h(a.title)}</b><span>${h(a.who)} · ${h(a.detail)}</span></div><em>${fmtN(a.n)}</em>${canSee(a.page) ? `<button class="lnk" data-go="${a.page}" aria-label="${h(T('go'))}">›</button>` : ''}</div>`;
-  const TOP = 4;
-  const alC = `<div class="dbcn"><span class="bad"${tip(L('Stops the P6 file', 'يمنع ملف P6'), L('Red alerts.', 'التنبيهات الحمراء.'))}><i></i>${fmtN(nB)}</span><span class="warn"${tip(L('Missing entry', 'إدخال ناقص'), L('Amber alerts.', 'التنبيهات الكهرمانية.'))}><i></i>${fmtN(nW)}</span><span class="info"${tip(L('Follow-up', 'للمتابعة'), L('Blue alerts.', 'التنبيهات الزرقاء.'))}><i></i>${fmtN(nI)}</span><button class="lnk" data-go="checks"${tip(T('checks'), L('The data checks of the platform; each one with how to fix it.', 'فحوصات البيانات في المنصة، ولكل منها طريقة المعالجة.'))}>${T('checks')} <b class="${rev ? 'w' : ''}">${checks.length - rev}/${checks.length}</b> ›</button></div>
-    <div class="dbal">${alerts.slice(0, TOP).map(alRow).join('') || `<div class="alok">${ic('ok')}${L('Every page is up to date – nothing missing.', 'كل الصفحات محدّثة – لا توجد معلومات ناقصة.')}</div>`}</div>
-    ${alerts.length > TOP ? `<button class="btn sm dball" data-all>${L('All alerts', 'كل التنبيهات')} (${fmtN(alerts.length)}) ›</button>` : ''}`;
-
-  const hero = vP && card('chart', L('Progress & earned value', 'الإنجاز والقيمة المكتسبة'), 'progress', pg, 'c-pg b-hero', sm ? `<span class="chip">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span>` : '');
-  const sbC = vS ? card('building', L('Subcontractors', 'مقاولو الباطن'), 'subinv', subC, 'c-sb b-sub') : '';
-  if (!LAYA()) v.innerHTML = `<div class="dbx d178">
-    <div class="dbh"><div><b>${h(p.name || '')}</b><span><bdi>${h(reportCode())}</bdi> · ${T('report_date')} ${D.fmt(rd)}${pc ? ` · ${T('cutoff')} ${D.fmt(pc.date)}${cut ? '' : ` (${L('closed', 'مغلق')})`}` : ''}</span></div><button class="btn sm" data-pr>${ic('print')}${T('print')}</button></div>
-    ${stat}
-    <div class="dbks" style="grid-template-columns:repeat(${Math.max(1, kp.length)},minmax(0,1fr))">${kp.join('')}</div>
-    <div class="dbg">
-      ${card('chart', L('Progress & earned value', 'الإنجاز والقيمة المكتسبة'), 'progress', pg, 'c-pg', sm ? `<span class="chip">${T(sm.basis === 'bl' ? 'pl_bl' : 'pl_upd')}</span>` : '')}
-      <div class="dbcol c2">
-        ${card('cash', L('Owner finance', 'الموقف المالي – المالك'), 'invoices', finC, 'c-fn')}
-        ${vS ? card('building', L('Subcontractors', 'مقاولو الباطن'), 'subinv', subC, 'c-sb') : ''}
-      </div>
-      <div class="dbcol c3">
-        ${card('cube', L('Site status', 'حالة الموقع'), '', `<div class="dbls">${site}</div>`, 'c-st')}
-        ${card('warn', L('Data-entry check', 'اختبار المدخلات'), '', alC, 'c-al', `<span class="chip ${nB ? 'bad' : nW ? 'warn' : 'ok'}">${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}</span>`)}
-      </div>
-    </div></div>`;
-  else v.innerHTML = `<div class="dbx d178 d198">
-    <div class="dbh"><div><span><b>${h(p.name || '')}</b> · <bdi>${h(reportCode())}</bdi> · ${T('report_date')} ${D.fmt(rd)}${pc ? ` · ${T('cutoff')} ${D.fmt(pc.date)}${cut ? '' : ` (${L('closed', 'مغلق')})`}` : ''}</span></div><button class="btn sm" data-pr>${ic('print')}${T('print')}</button></div>
-    ${stat}
-    <div class="bento${hero ? '' : ' nh'}${sbC ? '' : ' ns'}">
-      ${hero || ''}
-      ${(hero ? kp.slice(1) : kp).join('')}
-      ${card('cube', L('Site status', 'حالة الموقع'), '', `<div class="dbls">${site}</div>`, 'c-st b-site')}
-      ${card('cash', L('Owner finance', 'الموقف المالي – المالك'), 'invoices', finC, 'c-fn b-fin')}
-      ${sbC}
-      ${card('warn', L('Data-entry check', 'اختبار المدخلات'), '', alC, 'c-al b-al', `<span class="chip ${nB ? 'bad' : nW ? 'warn' : 'ok'}">${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}</span>`)}
-    </div></div>`;
-  // progress trend drawn at the size of its box
-  const trendPts = () => {
-    const X = ((S.db.xhist || {}).updates || []).filter(u => (N(u.pv) || N(u.ev)) && u.dd).map(u => ({ d: u.dd, p: N(u.pv), a: N(u.ev) })).sort((a, b) => a.d.localeCompare(b.d));
-    if (sm && (!X.length || sm.cdate > X[X.length - 1].d)) X.push({ d: sm.cdate, p: sm.planned, a: sm.ctr, cur: 1 });
-    return X;
-  };
-  const draw = () => {
-    const tb = v.querySelector('[data-trend]');
-    if (tb) { const P = trendPts(), W = tb.clientWidth, Hh = tb.clientHeight; if (P.length < 2 || W < 40 || Hh < 30) tb.innerHTML = `<div class="muted tiny" style="padding:6px">${L('Trend appears after two updates (Report sources) or two cut-offs.', 'يظهر المنحنى بعد تحديثين (مصادر التقرير) أو تاريخي قطع.')}</div>`;
-      else { const pad = { l: 30, r: 34, t: 8, b: 16 }; const t0 = new Date(P[0].d).getTime(), t1 = new Date(P[P.length - 1].d).getTime(); const mx = Math.max(...P.map(q => Math.max(q.p, q.a))) * 1.08 || 1;
-        const x = d => pad.l + (W - pad.l - pad.r) * ((new Date(d).getTime() - t0) / Math.max(1, t1 - t0)), y = vv => Hh - pad.b - (Hh - pad.t - pad.b) * vv / mx;
-        const line = k => P.map((q, i) => `${i ? 'L' : 'M'}${x(q.d).toFixed(1)},${y(q[k]).toFixed(1)}`).join(' ');
-        const ticks = [0, 0.5, 1].map(f => mx / 1.08 * f).map(vv => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(vv)}" y2="${y(vv)}" class="gl"/><text x="${pad.l - 4}" y="${y(vv) + 3}" text-anchor="end">${(vv * 100).toFixed(0)}%</text>`).join('');
-        const lastP = P[P.length - 1]; const mo = []; let m = new Date(t0); m.setUTCDate(1); while (m.getTime() <= t1) { if (m.getTime() >= t0) mo.push(m.toISOString().slice(0, 10)); m.setUTCMonth(m.getUTCMonth() + 1); }
-        const area = `M${x(P[0].d).toFixed(1)},${y(0).toFixed(1)} ${P.map(q => `L${x(q.d).toFixed(1)},${y(q.a).toFixed(1)}`).join(' ')} L${x(lastP.d).toFixed(1)},${y(0).toFixed(1)} Z`;
-        tb.innerHTML = `<svg width="${W}" height="${Hh}" dir="ltr">${ticks}${mo.map(d => `<text x="${x(d)}" y="${Hh - 3}" text-anchor="middle">${D.MON[+d.slice(5, 7) - 1]}</text>`).join('')}<path d="${area}" class="ar"/><path d="${line('p')}" class="lp"/><path d="${line('a')}" class="la"/><circle cx="${x(lastP.d)}" cy="${y(lastP.a)}" r="3.4" class="pa"/><text x="${x(lastP.d) + 5}" y="${y(lastP.p) + (lastP.p > lastP.a ? -2 : 9)}" class="vp">${(lastP.p * 100).toFixed(1)}</text><text x="${x(lastP.d) + 5}" y="${y(lastP.a) + (lastP.a >= lastP.p ? -2 : 9)}" class="va">${(lastP.a * 100).toFixed(1)}</text></svg>`; } }
-  };
-  const fit = () => { const box = v.querySelector('.dbx'); if (!box) return; const vw = document.getElementById('view'); const cs = getComputedStyle(vw); const avail = vw.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2; box.style[LAYA() ? 'minHeight' : 'height'] = Math.max(560, avail) + 'px'; draw(); };
-  requestAnimationFrame(fit);
-  if (!PAGES.home._rs) { PAGES.home._rs = 1; addEventListener('resize', () => { if (S.page === 'home' && S.portal !== 'rp' && document.querySelector('#view .dbx')) { clearTimeout(PAGES.home._t); PAGES.home._t = setTimeout(() => requestAnimationFrame(() => PAGES.home(document.getElementById('view'))), 150); } }); }
-  v.querySelectorAll('[data-go]').forEach(b => b.onclick = e => { e.stopPropagation(); go(b.dataset.go); });
-  const all = v.querySelector('[data-all]');
-  if (all) all.onclick = () => modal({ title: `${L('Data-entry check', 'اختبار المدخلات')} — ${fmtN(alerts.length)} ${L('alerts', 'تنبيه')}`, size: 'lg', foot: false, body: `<div class="dbal dbal-m">${alerts.map(alRow).join('')}</div>`,
-    onMount: (el, close) => el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { close(); go(b.dataset.go); }) });
-  v.querySelector('[data-pr]').onclick = () => RPT.print('home');
-};
 function lastClosedBefore(cut) { return live(S.db.cutoffs).filter(c => c.status === 'closed' && c.date < cut.date).sort((a, b) => b.date.localeCompare(a.date))[0]; }
 
 /* ---------- PROGRESS (rebuilt 17-Nov-2026: compact cards, one filter panel, a table that fits the page width, bookmarks) ---------- */
@@ -17926,6 +17670,107 @@ const CIT = {
     if (CIT.twin(n, r, (CIT.of(n) || {}).code)) { toast(LBL('Choose another item than the one of the row', 'اختر بنداً غير بند الصف نفسه'), 'bad'); return null; } r.lines.splice(at + 1, 0, n); return n; }
 };
 
+const HOME_CSS = "/* decision 241 (24-Dec-2026): dashboard on one sheet – used on the screen and, through HOME.css, in the A4 print */\n.dsh-pg{max-width:1360px;margin:0 auto}\n.dsh-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}.dsh-h>div{margin-inline-end:auto;min-width:0}\n.dsh-h h2{margin:0;font-size:18px;line-height:1.3;color:var(--ink)}.dsh-h span{font-size:12.5px;color:var(--ink3)}\n.dshb{display:flex;flex-direction:column;gap:12px}\n.dshb small{font-weight:400;font-size:.85em;color:var(--ink3)}\n.dsh-st{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:13px;color:var(--ink2)}\n.dsh-st b,.dsh-st span{display:inline-flex;align-items:center;gap:7px}.dsh-st b{font-size:15px;color:var(--ink)}\n.dsh-st i{width:7px;height:7px;border-radius:50%;background:var(--ink3)}.dsh-st b i{width:11px;height:11px}\n.dsh-st.ok b{color:var(--ok)}.dsh-st.warn b{color:var(--warn)}.dsh-st.bad b{color:var(--bad)}\n.dsh-st.ok b i,.dsh-st .ok i{background:var(--ok)}.dsh-st.warn b i,.dsh-st .warn i{background:var(--warn)}.dsh-st.bad b i,.dsh-st .bad i{background:var(--bad)}\n.dsh-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dsh-g.one{grid-template-columns:minmax(0,1fr)}\n.dsh-bd{padding:14px 16px}.dsh-c .ch svg{width:17px;height:17px;flex:none}.dsh-c .ch .lnk{margin-inline-start:auto;font-size:12.5px}\n.dsh-b{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min-content,1fr);gap:12px}\n.dsh-b div,.dsh-s div{display:flex;flex-direction:column;min-width:0}\n.dsh-b span,.dsh-s span{font-size:12px;color:var(--ink3)}.dsh-b em,.dsh-s em{font-style:normal;font-size:12px;color:var(--ink3)}\n.dsh-b b{font-size:26px;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}\n.dsh-b .ok b{color:var(--ok)}.dsh-b .warn b{color:var(--warn)}.dsh-b .bad b{color:var(--bad)}\n.dsh-p{display:grid;gap:7px;margin:12px 0 8px}\n.dsh-p>div{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2)}\n.dsh-p b{text-align:end;color:var(--ink);font-variant-numeric:tabular-nums}\n.dsh-p .t{position:relative;height:8px;border-radius:4px;background:var(--line2)}\n.dsh-p .t i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:4px;background:var(--pri)}.dsh-p .t i.ok,.dsh-p .t i.rc{background:var(--ok)}.dsh-p .t i.warn{background:var(--warn)}.dsh-p .t i.bad{background:var(--bad)}.dsh-p .t i.tm{background:var(--ink3)}.dsh-p .t i.iv{opacity:.6}\n.dsh-p .t u{position:absolute;top:-3px;bottom:-3px;width:2px;margin-inline-start:-1px;background:var(--ink)}\n.dsh-r{margin:0;font-size:13px}.dsh-r div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line2)}\n.dsh-r dt{color:var(--ink2)}.dsh-r dd{margin:0;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}\n.dsh-r dd.ok{color:var(--ok)}.dsh-r dd.warn{color:var(--warn)}.dsh-r dd.bad{color:var(--bad)}\n.dsh-s{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}\n.dsh-s b{font-size:18px;line-height:1.35;color:var(--ink);font-variant-numeric:tabular-nums}.dsh-s em.bad{color:var(--bad)}\n.dsh-s [data-go]{cursor:pointer}.dsh-s [data-go]:hover span,.dsh-s [data-go]:focus-visible span{color:var(--pri);text-decoration:underline}\n@media (max-height:820px) and (min-width:1001px){.dsh-h{margin-bottom:8px}.dshb,.dsh-g{gap:8px}.dsh-st{padding:7px 16px}.dsh-c .ch{padding:7px 14px}.dsh-bd{padding:9px 16px}.dsh-b b{font-size:22px}.dsh-p{margin:8px 0 6px;gap:5px}.dsh-r div{padding:4px 0}}\n@media (max-width:1000px){.dsh-g{grid-template-columns:minmax(0,1fr)}}\n@media (max-width:640px){\n  .dsh-h{flex-wrap:wrap}.dsh-h>div{flex:1 0 100%}\n  .dsh-g{grid-template-columns:minmax(0,1fr)}\n  .dsh-b{gap:8px}.dsh-b b{font-size:17px}.dsh-p>div{grid-template-columns:78px minmax(0,1fr) 48px}\n  .dsh-s{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n";
+/* ===== DASHBOARD – one sheet (decision 241, 24-Dec-2026; replaces the dashboard of decisions 178 / 198) =====
+   General information of the project only: the headlines of the time pages and of the owner's financial position, and one line of
+   the latest site records. Nothing of the contractor's internal pages (subcontractors, purchase orders, site store) – on the screen
+   or in the print. The same sheet (HOME.sheet) is shown on the screen and printed on one A4 page; every part follows the page rights
+   of the user. The data-entry alerts are a button beside the sheet, for the contractor's team only, and are never printed. */
+const HOME = {
+  // the figures, once for the screen and the print
+  data() {
+    const p = S.db.project, cut = activeCutoff(), rd = reportDate(), pc = cut || lastCutoff(), sch = SCH();
+    const o = { p, cut, rd, pc, sch, vP: canView('progress'), vI: canView('invoices') };
+    // both dates counted, elapsed incl. the report date (decision 158)
+    o.tot = p.commencement && p.completion ? D.diff(p.completion, p.commencement) + 1 : 0;
+    o.el = Math.max(0, Math.min(o.tot, D.diff(rd, p.commencement) + 1)) || 0; o.rem = o.tot ? D.diff(p.completion, rd) : null;
+    o.sm = pc && sch ? PROG.summary(pc._id) : null; o.spi = o.sm && o.sm.planned ? o.sm.ctr / o.sm.planned : null;
+    o.fin = sch && sch.upd ? sch.upd.planEnd || '' : ''; o.blFin = S.db.baseline ? S.db.baseline.planEnd || S.db.baseline.mustFinish || '' : p.completion || '';
+    o.slip = o.fin && o.blFin ? D.diff(o.fin, o.blFin) : null;
+    o.f = INV.fin(); o.hs = hseStats(); o.mp = mpDaily(); o.lastMp = [...o.mp].reverse().find(d => d.direct + d.indirect > 0) || {};
+    return o;
+  },
+  sev: spi => spi >= 0.95 ? 'ok' : spi >= 0.85 ? 'warn' : 'bad',
+  pct: x => isNum(x) ? (x * 100).toFixed(1) + '%' : '—',
+  // overall status = the worst of progress, finish, lost-time injuries and owner payments; the reasons are listed beside it
+  status(o) {
+    const L = LBL, why = [];
+    if (o.vP && o.spi !== null) why.push([HOME.sev(o.spi), L(`Progress ${HOME.pct(o.sm.ctr)} vs ${HOME.pct(o.sm.planned)} planned`, `الإنجاز ${HOME.pct(o.sm.ctr)} مقابل ${HOME.pct(o.sm.planned)} مخطط`)]);
+    if (o.vP && o.slip !== null) why.push([o.slip > 30 ? 'bad' : o.slip > 0 ? 'warn' : 'ok', o.slip > 0 ? L(`Forecast finish ${fmtN(o.slip)} days after the baseline`, `الانتهاء المتوقع بعد الأساسي بـ ${fmtN(o.slip)} يوماً`) : L('Forecast finish within the baseline', 'الانتهاء المتوقع ضمن البرنامج الأساسي')]);
+    else if (o.rem !== null && o.rem < 0) why.push(['bad', L(`Contract completion passed ${fmtN(-o.rem)} days ago`, `تجاوز تاريخ الانتهاء التعاقدي بـ ${fmtN(-o.rem)} يوماً`)]);
+    if (canView('hse') && o.hs.fatLti) why.push(['bad', L(`${fmtN(o.hs.fatLti)} fatal / lost-time injuries`, `${fmtN(o.hs.fatLti)} وفيات / إصابات مضيعة للوقت`)]);
+    if (o.vI && o.f.nOver) why.push(['warn', L(`${fmtN(o.f.nOver)} owner payments overdue`, `${fmtN(o.f.nOver)} دفعات متأخرة من المالك`)]);
+    const w = why.some(x => x[0] === 'bad') ? 'bad' : why.some(x => x[0] === 'warn') ? 'warn' : why.length ? 'ok' : 'na';
+    const t = { bad: L('Behind – action needed', 'متأخر – يحتاج إجراء'), warn: L('At risk – under watch', 'تحت المراقبة'), ok: L('On track', 'ضمن الخطة'), na: L('Not enough data', 'بيانات غير كافية') }[w];
+    return `<div class="dsh-st ${w}"${TIP.a(L('Overall status', 'الحالة العامة'), L('The worst of: progress vs plan (SPI), forecast finish vs baseline, fatal / lost-time injuries and overdue owner payments.', 'الأسوأ من: الإنجاز مقابل المخطط (SPI)، الانتهاء المتوقع مقابل الأساسي، الوفيات والإصابات المضيعة للوقت، ودفعات المالك المتأخرة.'))}><b><i></i>${t}</b>${why.map(x => `<span class="${x[0]}"><i></i>${x[1]}</span>`).join('')}</div>`;
+  },
+  card(icon, title, page, body, cls) {
+    return `<section class="card dsh-c ${cls || ''}"><div class="ch">${ic(icon)}<h3>${title}</h3>${page && canSee(page) ? `<button class="lnk" data-go="${page}">${LBL('Open', 'فتح')} ›</button>` : ''}</div><div class="dsh-bd">${body}</div></section>`;
+  },
+  // three headline figures · bars · rows of label and value
+  big: L => `<div class="dsh-b">${L.map(([k, v, s, c, t]) => `<div class="${c || ''}"${t ? TIP.a(k, t) : ''}><span>${k}</span><b>${v}</b><em>${s || '&nbsp;'}</em></div>`).join('')}</div>`,
+  bars: L => `<div class="dsh-p">${L.map(([k, x, c, mark]) => `<div><span>${k}</span><div class="t"><i class="${c}" style="width:${Math.max(0, Math.min(100, N(x) * 100))}%"></i>${isNum(mark) ? `<u style="inset-inline-start:${Math.max(0, Math.min(100, mark * 100))}%"></u>` : ''}</div><b>${HOME.pct(x)}</b></div>`).join('')}</div>`,
+  rows: L => `<dl class="dsh-r">${L.map(([k, v, c, t]) => `<div${t ? TIP.a(k, t) : ''}><dt>${k}</dt><dd class="${c || ''}">${v}</dd></div>`).join('')}</dl>`,
+  time(o) {
+    const L = LBL, { p, sm, spi, slip } = o, sp = o.tot ? o.el / o.tot : null, days = n => `${fmtN(n)} ${L('days', 'يوم')}`, sg = n => `<bdi dir="ltr">${n > 0 ? '+' : n < 0 ? '−' : ''}${fmtN(Math.abs(n))}</bdi>`;
+    const none = o.sch ? T('no_open_cutoff') : T('no_schedule');
+    const big = [
+      ...(o.vP ? [[L('Actual progress', 'الإنجاز الفعلي'), sm ? HOME.pct(sm.ctr) : '—', sm ? `<bdi dir="ltr">${sm.ctr >= sm.planned ? '+' : '−'}${Math.abs((sm.ctr - sm.planned) * 100).toFixed(1)}%</bdi> ${L('vs plan', 'عن المخطط')}` : none, spi === null ? '' : HOME.sev(spi), L('Weighted by the P6 budgeted cost, at the cut-off date.', 'مرجّح بتكلفة P6، في تاريخ القطع.')],
+        [L('Planned progress', 'الإنجاز المخطط'), sm ? HOME.pct(sm.planned) : '—', spi === null ? '' : `SPI ${spi.toFixed(2)}`, '', L('Planned % at the cut-off date. SPI = actual ÷ planned.', 'النسبة المخططة في تاريخ القطع. SPI = الفعلي ÷ المخطط.')]] : []),
+      [T('time_elapsed'), sp === null ? '—' : HOME.pct(sp), o.tot ? `${fmtN(o.el)} / ${days(o.tot)}` : '', o.rem !== null && o.rem < 0 ? 'bad' : '', L('Days from commencement to the report date ÷ contract duration.', 'الأيام من تاريخ البدء حتى تاريخ التقرير ÷ مدة العقد.')]];
+    const bars = [...(o.vP && sm ? [[L('Progress', 'الإنجاز'), sm.ctr, HOME.sev(spi === null ? 1 : spi), sm.planned]] : []), [L('Time', 'الزمن'), sp, 'tm']];
+    const rows = [[T('commencement'), D.fmt(p.commencement) || '—'], [T('completion'), D.fmt(p.completion) || '—'], [L('Contract duration', 'مدة العقد'), o.tot ? days(o.tot) : '—'],
+      o.rem !== null && o.rem < 0 ? [L('Days past completion', 'أيام التجاوز'), days(-o.rem), 'bad'] : [T('remaining'), o.rem === null ? '—' : days(o.rem)],
+      ...(o.vP ? [[L('Forecast finish (P6)', 'الانتهاء المتوقع (P6)'), D.fmt(o.fin) || '—', '', L('Scheduled finish of the latest update XER.', 'الانتهاء المجدول في آخر تحديث XER.')],
+        [L('Difference from baseline', 'الفرق عن البرنامج الأساسي'), slip === null ? '—' : `${sg(slip)} ${L('days', 'يوم')}`, slip === null ? '' : slip > 30 ? 'bad' : slip > 0 ? 'warn' : 'ok', o.blFin ? `${L('Baseline finish', 'انتهاء البرنامج الأساسي')} ${D.fmt(o.blFin)}` : ''],
+        [T('activities'), sm ? `<small>${T('completed')}</small> ${fmtN(sm.comp)} · <small>${T('in_progress')}</small> ${fmtN(sm.inprog)} · <small>${T('not_started')}</small> ${fmtN(sm.ns)}` : '—'],
+        [L('Activities behind plan', 'أنشطة متأخرة عن الخطة'), sm ? fmtN(sm.behind) : '—', sm && sm.behind ? 'bad' : '']] : [])];
+    return HOME.card('chart', L('Time & progress', 'الزمن والإنجاز'), 'progress', HOME.big(big) + HOME.bars(bars) + HOME.rows(rows));
+  },
+  money(o) {
+    const L = LBL, f = o.f, sh = x => f.bac && isNum(x) ? x / f.bac : null, of = x => sh(x) === null ? '' : `${HOME.pct(sh(x))} ${L('of contract', 'من العقد')}`, m = x => isNum(x) ? fmtN(x) : '—', M = x => isNum(x) ? fmtM(x) || '0' : '—';
+    const big = [[L('Contract value', 'قيمة العقد'), M(f.bac), f.vo ? L('incl. variations', 'شاملة الأوامر التغييرية') : '', '', L('Contract value + approved variations.', 'قيمة العقد + الأوامر التغييرية المعتمدة.')],
+      [L('Invoiced work', 'الأعمال المفوترة'), M(f.inv), of(f.inv), '', L('Gross amount of the work invoices submitted to the owner.', 'القيمة الإجمالية لمستخلصات الأعمال المقدَّمة للمالك.')],
+      [L('Received', 'المُحصَّل'), M(f.rec), of(f.rec), '', L('Payments received from the owner, advance payment included.', 'المدفوع من المالك، شاملاً الدفعة المقدمة.')]];
+    const bars = [[L('Earned value', 'القيمة المكتسبة'), sh(f.ev), 'ev'], [L('Invoiced', 'المفوتر'), sh(f.inv), 'iv'], [L('Received', 'المُحصَّل'), sh(f.rec), 'rc']];
+    const rows = [[L('Original contract value', 'قيمة العقد الأصلية'), m(f.cv)], [L('Variation orders', 'الأوامر التغييرية'), m(f.vo)], [L('Earned value', 'القيمة المكتسبة'), m(f.ev), '', L('Contract value × actual progress at the cut-off date.', 'قيمة العقد × الإنجاز الفعلي في تاريخ القطع.')],
+      [L('Invoices under approval', 'مستخلصات تحت الاعتماد'), `${m(f.pend)}${f.nPend ? ` <small>(${fmtN(f.nPend)})</small>` : ''}`],
+      [L('Approved, not paid yet', 'معتمد لم يُصرف'), m(f.recv), '', L('Net amount approved by the owner and not paid yet.', 'صافي ما اعتمده المالك ولم يُصرف بعد.')], [L('Overdue payments', 'دفعات متأخرة'), `${m(f.over)}${f.nOver ? ` <small>(${fmtN(f.nOver)})</small>` : ''}`, f.nOver ? 'bad' : ''],
+      [L('Retention held', 'المحتجزات'), m(f.ret)], [L('Advance payment balance', 'رصيد الدفعة المقدمة'), m(f.advBal), '', L('Advance payment not recovered yet.', 'المتبقي من الدفعة المقدمة دون استرداد.')]];
+    return HOME.card('cash', `${L('Financial position', 'الموقف المالي')} <small>(${L('SAR', 'ريال')})</small>`, 'invoices', HOME.big(big) + HOME.bars(bars) + HOME.rows(rows));
+  },
+  // the latest site records, one figure per page
+  site(o) {
+    const L = LBL, { hs, lastMp } = o, dc = dcStats(), dr = drwStats(), d0 = DREP.list()[0] || null;
+    const X = [['drep', L('Last daily report', 'آخر تقرير يومي'), d0 ? DREP.sno(d0) : '—', d0 ? D.fmt(d0.date) : L('No report yet', 'لا يوجد تقرير بعد')],
+      ['manpower', L('Manpower on site', 'العمالة بالموقع'), lastMp.date ? fmtN(lastMp.direct + lastMp.indirect) : '—', lastMp.date ? D.fmt(lastMp.date) : L('No record yet', 'لا يوجد سجل')],
+      ['hse', L('Safe man-hours', 'ساعات عمل آمنة'), fmtN(hs.ltiFree) || '—', `${L('lost-time injuries', 'إصابات مضيعة للوقت')} ${fmtN(hs.fatLti)}`, hs.fatLti ? 'bad' : ''],
+      ['dc', L('Documents awaiting reply', 'مستندات بانتظار الرد'), fmtN(dc.awaiting), `${T('overdue')} ${fmtN(dc.overdue)}`, dc.overdue ? 'bad' : ''],
+      ['drawings', L('Engineering progress', 'الإنجاز الهندسي'), HOME.pct(dr.O), `${L('late drawings', 'مخططات متأخرة')} ${fmtN(dr.late)}`, dr.late ? 'bad' : '']].filter(x => canView(x[0]));
+    return X.length ? HOME.card('cube', L('Latest site records', 'آخر تسجيلات الموقع'), '', `<div class="dsh-s">${X.map(([pg, k, v, s, c]) => `<div${canSee(pg) ? ` data-go="${pg}" role="button" tabindex="0"` : ''}><span>${k}</span><b>${v}</b><em class="${c || ''}">${s}</em></div>`).join('')}</div>`, 'dsh-w') : '';
+  },
+  sheet: o => `<div class="dshb">${HOME.status(o)}<div class="dsh-g${o.vI ? '' : ' one'}">${HOME.time(o)}${o.vI ? HOME.money(o) : ''}</div>${HOME.site(o)}</div>`,
+  // the data-entry alerts are the contractor's own follow-up: not for an account of the consultant, the owner or another party
+  own: () => { const u = S.user && S.user.pu ? PU.get(S.user.pu) : null; return !u || u.pman || !['cns', 'own', 'oth'].includes(u.party); },
+  alerts(A) {
+    const row = a => `<div class="al ${a.sev}"${TIP.a(a.title, a.detail, [LBL('Responsible', 'المسؤول'), a.who], [LBL('Page', 'الصفحة'), a.area])}><i class="dt"></i><div class="tx"><b>${h(a.title)}</b><span>${h(a.who)} · ${h(a.detail)}</span></div><em>${fmtN(a.n)}</em>${canSee(a.page) ? `<button class="lnk" data-go="${a.page}" aria-label="${h(T('go'))}">›</button>` : ''}</div>`;
+    modal({ title: `${LBL('Data-entry alerts', 'تنبيهات الإدخال')} (${fmtN(A.length)})`, size: 'lg', foot: false, body: `<div class="dbal dbal-m">${A.map(row).join('')}</div>`,
+      onMount: (el, close) => el.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { close(); go(b.dataset.go); }) });
+  },
+  // print: the sheet alone on one A4 page
+  css: () => `:root{--card:#fff;--line:#DCE3EC;--line2:#E8EDF3;--ink:#0F2A4A;--ink2:#33415A;--ink3:#66738A;--pri:#1D5FA8;--ok:#0E8A5F;--warn:#B76E00;--bad:#C62828}svg{width:3.6mm;height:3.6mm;color:#1D5FA8}.lnk{display:none}
+.card{border:1px solid var(--line);border-radius:2mm;break-inside:avoid}.card .ch{display:flex;align-items:center;gap:2mm;padding:2mm 3mm;border-bottom:1px solid var(--line2)}.card .ch h3{margin:0;font-size:10pt;color:var(--ink)}.card .dsh-bd{padding:2.5mm 3mm}
+${HOME_CSS.replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g, '')}
+.dshb{gap:3mm;max-width:none}.dsh-g{gap:3mm}.dsh-b b{font-size:14pt}.dsh-b span,.dsh-b em,.dsh-s span,.dsh-s em{font-size:7.4pt}.dsh-s b{font-size:12pt}.dsh-r{font-size:8.4pt}.dsh-r div{padding:1.5mm 0}.dsh-p>div{font-size:8pt}.dsh-st{font-size:8pt;padding:2mm 3mm}.dsh-st b{font-size:10pt}`
+};
+PAGES.home = v => {
+  const o = HOME.data(), A = HOME.own() ? homeAlerts({ cut: o.cut, sch: o.sch, sm: o.sm, rd: o.rd, hs: o.hs, lastMp: o.lastMp }).filter(a => !a.page || canView(a.page)) : [];
+  v.innerHTML = `<div class="dsh-pg"><div class="dsh-h"><div><h2>${h(S.lang === 'ar' && o.p.nameAr ? o.p.nameAr : o.p.name || '')}</h2><span><bdi>${h(reportCode())}</bdi> · ${T('report_date')} ${D.fmt(o.rd)}${o.pc ? ` · ${T('cutoff')} ${D.fmt(o.pc.date)}${o.cut ? '' : ` (${LBL('closed', 'مغلق')})`}` : ''}</span></div>${A.length ? `<button class="btn sm" data-al>${ic('warn')}${LBL('Data-entry alerts', 'تنبيهات الإدخال')} (${fmtN(A.length)})</button>` : ''}<button class="btn sm" data-pr>${ic('print')}${T('print')}</button></div>${HOME.sheet(o)}</div>`;
+  v.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); if (b.tagName !== 'BUTTON') b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(b.dataset.go); } }; });
+  const al = v.querySelector('[data-al]'); if (al) al.onclick = () => HOME.alerts(A);
+  v.querySelector('[data-pr]').onclick = () => RPT.print('home');
+};
+
 /* ===== FINAL PASS OVER THE THREE PAGES: Subcontractors · Purchase orders · Site store (23-Dec-2026, decision 238) =====
    What the three pages share:
    - KEPT   : work typed and not saved stays on this device when the user moves to another screen («Back», a tab, another page). Back is a move
@@ -18600,29 +18445,8 @@ tfoot td{background:#E8EEF6;font-weight:700}
       `<div class="note">${T('activities')}: ${fmtN(sm.n)} · ${T('completed')}: ${fmtN(sm.comp)} · ${T('in_progress')}: ${fmtN(sm.inprog)} · ${T('not_started')}: ${fmtN(sm.ns)}${fl.length ? ` — ${LBL('Filters applied', 'الفلاتر المطبقة')}: ${fl.join(' · ')}` : ''}</div>` +
       sec(LBL('Activities', 'الأنشطة'), table(cols, rows, null, 'fx'), rows.length));
   };
-  R.home = () => {
-    const p = P(), rd = reportDate(), cut = activeCutoff() || lastCutoff();
-    const tot = D.diff(p.completion, p.commencement) + 1, el = Math.max(0, Math.min(tot, D.diff(rd, p.commencement) + 1)), rem = D.diff(p.completion, rd);   // decision 158: both dates counted (451 d as P6 and Project setup), elapsed incl. the report date → elapsed + remaining = total
-    const bac = N(p.contractValue) + N(p.totalVO), inv = invStats(), hs = hseStats(), mp = mpDaily(), dc = dcStats(), dr = drwStats();
-    const lastMp = [...mp].reverse().find(d => d.direct + d.indirect > 0) || {};
-    const sch = SCH(); const sm = (cut && sch) ? PROG.summary(cut._id) : null;
-    let lc = '';
-    if (sm) {
-      const key = CODE.role('life') || sch.filterKeys[0] || ''; const grp = {}; const { w } = PROG.weights();
-      sm.rows.forEach(r => { const g = r.a.codes[key] || '—'; const o = grp[g] = grp[g] || { g, n: 0, c: 0, ip: 0, ns: 0, w: 0, pl: 0, ac: 0, beh: 0 }; o.n++; o[r.e.status === 'Completed' ? 'c' : r.e.status === 'In Progress' ? 'ip' : 'ns']++; const wt = w(r.a); o.w += wt; o.pl += wt * N(r.pl); o.ac += wt * r.e.pct; if (r.behind) o.beh++; });
-      const G = Object.values(grp).sort((a, b) => b.w - a.w);
-      lc = table([{ h: key.replace(/^\d\d /, ''), v: o => `<b>${esc(o.g)}</b>` }, { h: T('activities'), n: 1, v: o => o.n }, { h: T('completed'), n: 1, v: o => o.c }, { h: T('in_progress'), n: 1, v: o => o.ip }, { h: T('not_started'), n: 1, v: o => o.ns }, { h: T('planned'), n: 1, v: o => fmtN(o.w ? o.pl / o.w : 0, 1) + '%' }, { h: T('contractor_act'), n: 1, v: o => fmtN(o.w ? o.ac / o.w : 0, 1) + '%' }, { h: '', v: o => `<div class="bar"><i class="pl" style="width:${o.w ? o.pl / o.w : 0}%"></i></div><div class="bar" style="margin-top:.6mm"><i style="width:${o.w ? o.ac / o.w : 0}%"></i></div>` }, { h: T('behind'), n: 1, v: o => o.beh }], G);
-    }
-    const checks = runChecks().filter(c => c.v !== 0 && c.v !== 'n/a');
-    return doc(LBL('Weekly project status report', 'تقرير الموقف الأسبوعي للمشروع'), esc(reportCode()), sec(T('kpi_time'), kp([[T('commencement'), D.fmt(p.commencement)], [T('completion'), D.fmt(p.completion)], [T('report_date'), D.fmt(rd)], [T('elapsed'), fmtN(el)], [T('remaining'), fmtN(rem), '', rem < 0 ? 'bad' : ''], [T('time_elapsed'), tot > 0 ? fmtP(el / tot) : '—']])) +
-      (sm ? sec(T('kpi_prog'), kp([[T('planned'), fmtP(sm.planned)], [T('contractor_act'), fmtP(sm.ctr), '', sm.ctr >= sm.planned ? 'ok' : 'warn'], [T('consultant_rev'), fmtP(sm.cons)], [T('owner_rev'), fmtP(sm.own)], [T('variance'), ((sm.ctr - sm.planned) * 100).toFixed(1) + ' pp', `SPI ${sm.planned ? (sm.ctr / sm.planned).toFixed(2) : '—'}`, sm.ctr >= sm.planned ? 'ok' : 'bad'], [T('behind'), fmtN(sm.behind), `${sm.behindNoReason} ${LBL('without reason', 'بدون سبب')}`]]) + lc) : '') +
-      sec(`${T('kpi_comm')} (SAR)`, kp([[T('contract_value'), fmtN(p.contractValue)], [T('vo'), fmtN(p.totalVO || 0)], [T('bac'), fmtN(bac)], ...(() => { const f = INV.fin(); return f.ev === null ? [] : [[LBL('Earned value (EV)', 'القيمة المكتسبة (EV)'), fmtN(f.ev), f.pv !== null ? `PV ${fmtN(f.pv)}` : ''], [f.unbilled < 0 ? LBL('Invoiced ahead of EV', 'مُفوتر أكثر من المكتسب') : LBL('Earned – not invoiced', 'منفذ – لم يُفوتر'), fmtN(Math.abs(f.unbilled)), '', f.unbilled < 0 ? 'bad' : '']]; })(), [T('net_invoiced'), fmtN(inv.net)], [T('released'), fmtN(inv.rel), inv.net ? fmtP(inv.rel / inv.net) : '', 'ok'], [T('outstanding'), fmtN(inv.out), `${T('overdue')}: ${inv.overdue}`, inv.overdue ? 'bad' : '']])) +
-      sec(T('kpi_hse'), kp([[T('manhours') + ' (PTD)', fmtN(hs.mh)], [T('lti_free'), fmtN(hs.ltiFree), '', 'ok'], [LBL('Fatalities + LTI', 'الوفيات + LTI'), hs.fatLti, '', hs.fatLti ? 'bad' : 'ok'], [T('incidents') + ' (PTD)', hs.inc], [T('open_obs'), hs.openObs, '', hs.openObs > 0 ? 'warn' : 'ok'], [T('permits') + ' (PTD)', fmtN(hs.permits)]])) +
-      sec(T('kpi_mp'), kp([[T('last_day'), D.fmt(lastMp.date) || '—'], [T('direct'), fmtN(lastMp.direct)], [T('indirect'), fmtN(lastMp.indirect)], [T('equip_working'), fmtN(lastMp.eqW)], [T('peak_direct'), fmtN(Math.max(0, ...mp.map(d => d.direct)))], [T('total'), fmtN(N(lastMp.direct) + N(lastMp.indirect))]])) +
-      sec(`${T('kpi_dc')} · ${T('kpi_drw')}`, kp([[T('total_subm'), fmtN(dc.total)], [T('awaiting'), fmtN(dc.awaiting), `${T('overdue')}: ${dc.overdue}`, dc.overdue ? 'bad' : ''], ['A / B / C', `${dc.A} / ${dc.B} / ${dc.C}`], [T('design_prog'), fmtP(dr.dP)], [T('shop_prog'), fmtP(dr.sP)], [T('eng_prog'), fmtP(dr.O)]])) +
-      (P().overview ? sec(LBL('Project overview', 'نبذة عن المشروع'), `<div class="ov">${esc(P().overview)}</div>`) : '') +
-      sec(T('checks'), checks.length ? table([{ h: T('area'), v: c => esc(c.area) }, { h: T('check'), v: c => esc(S.lang === 'ar' ? c.ar : c.en) }, { h: T('result'), n: 1, v: c => c.v }], checks) : `<div class="note">✓ ${T('passed')}</div>`), 'portrait');
-  };
+  // decision 241: the dashboard sheet of the screen, alone on one A4 page
+  R.home = () => doc(LBL('Project dashboard', 'لوحة معلومات المشروع'), '', `<style>${HOME.css()}</style>${HOME.sheet(HOME.data())}`, 'portrait');
   R.checks = () => { const cs = runChecks(); const rev = cs.filter(c => c.v !== 0 && c.v !== 'n/a').length; return doc(T('checks'), '', kp([[T('passed'), `${cs.length - rev} / ${cs.length}`, '', rev ? '' : 'ok'], [T('to_review'), rev, '', rev ? 'warn' : 'ok']]) + table([{ h: '#', v: (c) => cs.indexOf(c) + 1 }, { h: T('area'), v: c => esc(c.area) }, { h: T('check'), cls: 'w', v: c => esc(S.lang === 'ar' ? c.ar : c.en) }, { h: T('result'), n: 1, v: c => esc(c.v) }, { h: T('status'), v: c => c.v === 0 ? bdg('OK') : c.v === 'n/a' ? 'n/a' : bdg('REVIEW') }, { h: T('how'), cls: 'w', v: c => c.v === 0 ? '' : esc(S.lang === 'ar' ? c.fixAr : c.fixEn) }], cs), 'portrait'); };
   R.p6 = () => {
     const cut = activeCutoff(), sch = SCH(), bl = S.db.baseline, sm = cut && sch ? PROG.summary(cut._id) : null; const cuts = live(S.db.cutoffs).sort((a, b) => b.date.localeCompare(a.date));
@@ -28959,7 +28783,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 @media print{.urg,.urpop{display:none!important}}
 </style>`);
 
-const THM_TOK = ["b061a1f", "b082f37", "b0a3a43", "b0a3c46", "b0b1220", "b0b1c21", "b0b2240", "b0e4a55", "b0e7c66", "b0e8a5f", "b0f2a4a", "b0f3f48", "b105460", "b121b2c", "b12202b", "b123a63", "b14294a", "b155c68", "b163a63", "b174f8f", "b1a2335", "b1b1f25", "b1b3a5e", "b1d2026", "b1d5fa8", "b1e232b", "b1e7f47", "b1e88c7", "b1e8a5a", "b1f3a5f", "b1f4c80", "b1f5fad", "b1f6e5a", "b23272e", "b24508a", "b262a31", "b2ba35f", "b2c3139", "b2e5e9e", "b2e6a74", "b2e7d8f", "b2f6db5", "b2f6f7a", "b2f6fb5", "b2f7bd8", "b2f7fd8", "b2f8f9d", "b3c7f89", "b3fb37f", "b4a505a", "b4a6a71", "b4f8fd8", "b5b7c83", "b5b7fa8", "b5e6b78", "b5fa6d6", "b6a4a12", "b6b7480", "b7a4b00", "b7a8a99", "b7b5ea7", "b7b8698", "b7b8c99", "b7e93ae", "b7fb4f0", "b8a3d1c", "b8cc4e8", "b8fa3bc", "b8fb3da", "b8fd3a9", "b9aa8b8", "b9fb3cc", "b9fd3da", "ba9aeb3", "ba9b8c4", "bb4472f", "bb4c0ca", "bb5653f", "bb76e00", "bb7700f", "bb8141a", "bb8c6ce", "bb8c6d9", "bb9c5ce", "bb9cce3", "bbfd9dd", "bc2410c", "bc43e1c", "bc62828", "bc77c2e", "bc8d1dc", "bc98724", "bc9d2da", "bc9d2df", "bc9d3db", "bc9d3e0", "bc9d5e4", "bcbbdf0", "bcbd4e1", "bcbd5dc", "bcfe2f8", "bd5dce3", "bd5dce5", "bd71920", "bd7e8eb", "bd8432f", "bd8ecef", "bd9a21b", "bdce3e8", "bdce3ec", "bdce4ea", "bdce7ea", "bdcebed", "bdceef1", "bddefe9", "bddf1e5", "bddf2e8", "bddf3e6", "be05252", "be0a21b", "be1e6ee", "be2eef0", "be3d49a", "be3e9ee", "be3eaf3", "be3eef8", "be3eefb", "be3f0f1", "be3f1fa", "be3f3ea", "be3f4ea", "be3f4ec", "be3f5ec", "be3f5ee", "be4e9f1", "be4eaee", "be4eef0", "be4effc", "be5e7eb", "be6ebf0", "be6ebf2", "be6ecf0", "be6eef9", "be6f0fb", "be6f4ec", "be6f4f4", "be6f6ec", "be7f0f2", "be7f0fb", "be7f2f3", "be8a33d", "be8b54d", "be8c35a", "be8ecf1", "be8edf1", "be8edf4", "be8eef8", "be8f0fa", "be9967a", "be9edf2", "be9eef2", "be9eff2", "be9f7ef", "beaf0f2", "beaf1fb", "beaf2f3", "beaf2fc", "beaf4f6", "beaf6f2", "beceff2", "bedf1f6", "beee9fb", "beef1f4", "beef1f5", "beef1f6", "beef1f8", "beef2f5", "beef2f7", "beef2f8", "beef3f5", "beef3f9", "beef3fa", "beef4f5", "beef4fc", "beef5f6", "beef5f7", "beef5ff", "beef7f0", "befe7fb", "beff6f7", "bf0b456", "bf0b65a", "bf1e9fb", "bf1ecf7", "bf1edfb", "bf1f4f6", "bf1f4f7", "bf1f4f8", "bf1f4f9", "bf1f5f9", "bf1f5fa", "bf1f5fb", "bf1f6f7", "bf1f6fd", "bf1f7ff", "bf1faf5", "bf2f5f7", "bf2f6f7", "bf2f6fb", "bf2f6fc", "bf2f7fd", "bf2f8f5", "bf2f8f9", "bf2faf5", "bf2faf7", "bf3d27a", "bf3eee3", "bf3f4f6", "bf3f5f9", "bf3f6fa", "bf3f7f8", "bf3f8fe", "bf3f8ff", "bf3faf5", "bf3faf7", "bf3fbf6", "bf3fbf7", "bf3fbf8", "bf4ece0", "bf4f5f7", "bf4f6f8", "bf4f6f9", "bf4f7f9", "bf4f7fb", "bf4f8f9", "bf4f8fd", "bf4faf8", "bf5b43c", "bf5f6f8", "bf5f7fa", "bf5f8f9", "bf5f8fc", "bf5f9fe", "bf6c453", "bf6ebd2", "bf6f7f9", "bf6f8fa", "bf6f8fb", "bf6f9fa", "bf6f9fd", "bf6fafb", "bf7f3ea", "bf7f5fb", "bf7f8fa", "bf7f9fa", "bf7f9fb", "bf7f9fc", "bf7fafb", "bf7fafd", "bf7fafe", "bf7faff", "bf8f3fc", "bf8fafb", "bf8fafc", "bf8fafd", "bfafbfc", "bfafbfd", "bfafcfc", "bfafcfe", "bfbe4e4", "bfbe7dd", "bfbf3e1", "bfbf6ec", "bfbf8f1", "bfbfbfc", "bfbfcfd", "bfbfcfe", "bfce8e4", "bfcf0dc", "bfcf3e4", "bfcf8f0", "bfcfcfe", "bfde5da", "bfde8e3", "bfde8e8", "bfdece4", "bfdecec", "bfdede4", "bfdf0d5", "bfdf0dc", "bfdf1da", "bfdf1e7", "bfdf3dc", "bfdf3ee", "bfdf3f2", "bfdfaf2", "bffd27a", "bffe9c2", "bffe9df", "bfff0cc", "bfff1d6", "bfff3dc", "bfff3df", "bfff4e0", "bfff4e5", "bfff4ee", "bfff4ef", "bfff5f5", "bfff6e5", "bfff6e6", "bfff6e7", "bfff6e8", "bfff6f1", "bfff6f5", "bfff7e8", "bfff7ea", "bfff7ec", "bfff7f3", "bfff7f7", "bfff8e6", "bfff8e8", "bfff8ea", "bfff8eb", "bfff8ec", "bfff9ec", "bfff9ee", "bfff9f2", "bfffaf1", "bfffbef", "bfffbf2", "bfffbf5", "bfffbfb", "bffffff", "f0a3a43", "f0a5f42", "f0b7a4b", "f0e4a55", "f0e6b42", "f0e6b4a", "f0e6b6b", "f0e6e7c", "f0e7c66", "f0e7c86", "f0e8a5f", "f0f2a4a", "f0f4c81", "f111111", "f12202b", "f14653a", "f16202e", "f17663a", "f17803f", "f17804a", "f1a4f92", "f1a7f4b", "f1b2b33", "f1c4e86", "f1c6b3f", "f1c7a45", "f1d2026", "f1d5fa8", "f1d6fa5", "f1d7a46", "f1e232b", "f1e5c8a", "f1e7a45", "f1e7a50", "f1e7a8a", "f1e7f47", "f1e88c7", "f1e8a5a", "f1f4c80", "f1f5fa8", "f1f5fad", "f1f7a6e", "f217346", "f24333f", "f2a3742", "f2a8c99", "f2b3d55", "f2b4c7e", "f2b579a", "f2e4a57", "f2e6fd8", "f2e7d8f", "f2f3d4a", "f2f6fb5", "f2f7fd8", "f3a2a00", "f3a4a57", "f3a4a5e", "f3a5560", "f3b2600", "f3b4c5a", "f3d2a08", "f3d4b56", "f3e4f5c", "f475766", "f4a3305", "f4a5260", "f4a5668", "f4a5864", "f4b33a0", "f4e3775", "f56636f", "f5a3e00", "f5a6270", "f5b3fa8", "f5b40b0", "f5b4a00", "f5b6b78", "f5b6b7a", "f5b6b80", "f5b86b8", "f5c3b00", "f6b3fa0", "f6b3fb0", "f6b4400", "f6b4a12", "f6b5320", "f6b5420", "f6b5a35", "f6b7787", "f6b7a86", "f6f87a8", "f7a2b1c", "f7a4a00", "f7a4b07", "f7a4e00", "f7a5200", "f7a5418", "f7a8290", "f7a8894", "f7b5ea7", "f7b8698", "f7b8a97", "f7b8c99", "f7c8aa0", "f7f8a9b", "f7fa3aa", "f7fb3f0", "f7fb4bc", "f7fd6a8", "f7fe0a8", "f8696a3", "f8a5300", "f8a5310", "f8a5a00", "f8a5a10", "f8a5a1f", "f8a6d2e", "f8a919c", "f8d96a3", "f8e1c1c", "f8e99aa", "f8fa6c4", "f8fb3da", "f8fc3cb", "f93a9c4", "f9a3412", "f9a5b00", "f9a5b10", "f9a6a00", "f9a6b00", "f9a6b0e", "f9aa1ac", "f9aa3af", "f9aa7b2", "f9aaac0", "f9cc3f2", "f9fb3bf", "f9fb3cc", "f9fb3ce", "f9fc0e6", "f9fd3da", "fa32020", "fa8701c", "fa87b1f", "fa9b0bb", "fa9b4c2", "fa9b6c1", "fa9b8c4", "fa9bdd6", "fa9c6cc", "fa9c9cf", "faeb7c4", "fb26a00", "fb26b00", "fb3bcca", "fb42318", "fb42323", "fb4471c", "fb45309", "fb4531a", "fb4540a", "fb4c0ca", "fb5653f", "fb76e00", "fb7700f", "fb7791f", "fb78a2b", "fb7c0cc", "fb8d3d8", "fb9c0ca", "fb9d3d8", "fbfd9dd", "fbfdde2", "fbfe0e4", "fbfe3c8", "fc2410c", "fc27a12", "fc3c8d0", "fc62828", "fc77c2e", "fc8d1dc", "fc98a12", "fc9d0da", "fc9d1dc", "fc9d6e8", "fcfe6ea", "fd3deec", "fd5e0ee", "fd6e6e9", "fd71920", "fd7b46e", "fd7dce2", "fd97706", "fd9a21b", "fd9dde3", "fdce3ec", "fdce6ea", "fddebed", "fe3d49a", "fe6ebf1", "fe6eef0", "fe6f1f3", "fe7eef7", "fe8a33d", "fe8b54d", "fe8c35a", "fe8c58a", "fe9fff2", "feef1f6", "ff2c46b", "ff2c46d", "ff2d9a0", "ff2eae6", "ff3c77a", "ff3d27a", "ff3d9ae", "fffb38a", "fffc86b", "fffd3c2", "fffffff", "l0e4a55", "l0e6e78", "l0e7c66", "l0e8a5f", "l0f2a4a", "l12202b", "l155e8a", "l1d5fa8", "l1e7f47", "l1e8a5a", "l1f4c80", "l1f5fad", "l262a31", "l2a4d77", "l2a8c99", "l2ba35f", "l2e6a74", "l2e9e8f", "l2f6fb5", "l2f7bd8", "l2f7fd8", "l3dbe7a", "l3e5f8a", "l4e3775", "l4f8fd8", "l5ba89b", "l5e6b78", "l7a4b00", "l7a8a99", "l7b5ea7", "l7b61c9", "l7b8c99", "l7fb3f0", "l7fb4bc", "l8a6d2e", "l94a3b8", "l9aa8b3", "l9aa8b8", "l9cc0ea", "l9db0c8", "l9fb3bf", "l9fb3cc", "l9fb6d3", "l9fcdd2", "l9fd3b4", "la9b8c4", "la9c6ea", "laab6c6", "laf9f58", "lb4472f", "lb4c0ca", "lb5653f", "lb5dec7", "lb76e00", "lb7700f", "lb8c4d4", "lb9c5ce", "lb9c7d1", "lb9c7da", "lb9d1ee", "lbfd3ee", "lbfd6f5", "lbfd7f2", "lbfd9dd", "lbfe3cf", "lbfe3d2", "lc2410c", "lc5cedb", "lc5d0d9", "lc5d3e6", "lc62828", "lc77c2e", "lc8d1dc", "lc8d3e1", "lc99a2e", "lc9d3da", "lc9d3e1", "lc9d4da", "lc9d5e4", "lc9d6e6", "lc9d6e8", "lc9d9dd", "lc9daf0", "lcbd5e1", "lcbe7de", "lcfc4ec", "lcfd8de", "lcfdce1", "lcfe0f5", "lcfe3e6", "ld3dae5", "ld3e0f2", "ld3e2f3", "ld3eedc", "ld5dae1", "ld5dce3", "ld5dde5", "ld5dee3", "ld5dee4", "ld5dee9", "ld5e3e6", "ld6e2f2", "ld6e3f5", "ld71920", "ld79a2b", "ld7e3f1", "ld7ece5", "ld97706", "ld9a21b", "ld9b9a7", "ld9e1e7", "ld9e3ef", "ldce0e6", "ldce3e8", "ldce3e9", "ldce3ec", "ldce4e8", "ldce4ea", "ldce4ee", "ldfe5ea", "ldfe5ee", "le0a21b", "le1e6ee", "le1e7ec", "le3e9ed", "le3e9ee", "le3eaf3", "le3ebe6", "le3f5ee", "le5e7eb", "le6c77a", "le6ebf0", "le6ecf0", "le7b160", "le8a33d", "le8b65a", "le8c77a", "le8edf1", "le8f0fa", "lead9c4", "lebcf97", "ledf1f4", "leef0f3", "leef1f5", "leef1f6", "leef2f5", "leef2f7", "leef2f8", "lf0bfa6", "lf0d9a8", "lf0f3f5", "lf1c27d", "lf1d9ae", "lf1f4f6", "lf1f4f7", "lf2b544", "lf2c4c4", "lf2d9a0", "lf2d9a6", "lf2ddb0", "lf3c2b0", "lf3c2c2", "lf3c9b3", "lf3d6b5", "lf3d9a4", "lf3d9a6", "lf3ddb5", "lf3e2bf", "lf4d3c3", "lf5b342", "lf5e3bf", "lf6c453", "lf6d5d1", "lfde8e8", "lfff3dc", "lffffff"];
+const THM_TOK = ["b061a1f", "b082f37", "b0a3a43", "b0a3c46", "b0b1220", "b0b1c21", "b0b2240", "b0e4a55", "b0e7c66", "b0e8a5f", "b0f2a4a", "b0f3f48", "b105460", "b121b2c", "b12202b", "b123a63", "b14294a", "b155c68", "b163a63", "b174f8f", "b1a2335", "b1b1f25", "b1b3a5e", "b1d2026", "b1d5fa8", "b1e232b", "b1e7f47", "b1e88c7", "b1e8a5a", "b1f3a5f", "b1f4c80", "b1f5fad", "b1f6e5a", "b23272e", "b24508a", "b262a31", "b2ba35f", "b2c3139", "b2e5e9e", "b2e6a74", "b2e7d8f", "b2f6db5", "b2f6f7a", "b2f6fb5", "b2f7bd8", "b2f7fd8", "b2f8f9d", "b3c7f89", "b3fb37f", "b4a505a", "b4a6a71", "b4f8fd8", "b5b7c83", "b5e6b78", "b5fa6d6", "b6a4a12", "b6b7480", "b7a4b00", "b7a8a99", "b7b5ea7", "b7b8c99", "b7fb4f0", "b8a3d1c", "b8cc4e8", "b8fb3da", "b8fd3a9", "b9fd3da", "ba9aeb3", "ba9b8c4", "bb4472f", "bb4c0ca", "bb5653f", "bb76e00", "bb7700f", "bb8141a", "bb8c6ce", "bb8c6d9", "bb9c5ce", "bbfd9dd", "bc2410c", "bc43e1c", "bc62828", "bc77c2e", "bc8d1dc", "bc98724", "bc9d2da", "bc9d2df", "bc9d3db", "bc9d3e0", "bcbbdf0", "bcbd4e1", "bcbd5dc", "bcfe2f8", "bd5dce3", "bd5dce5", "bd71920", "bd7e8eb", "bd8432f", "bd8ecef", "bd9a21b", "bdce3e8", "bdce3ec", "bdce4ea", "bdce7ea", "bdcebed", "bdceef1", "bddefe9", "bddf1e5", "bddf2e8", "bddf3e6", "be05252", "be0a21b", "be1e6ee", "be2eef0", "be3d49a", "be3e9ee", "be3eaf3", "be3eef8", "be3eefb", "be3f0f1", "be3f1fa", "be3f3ea", "be3f4ea", "be3f4ec", "be3f5ec", "be3f5ee", "be4e9f1", "be4eaee", "be4eef0", "be4effc", "be5e7eb", "be6ebf0", "be6ebf2", "be6ecf0", "be6eef9", "be6f0fb", "be6f4ec", "be6f4f4", "be6f6ec", "be7f0f2", "be7f0fb", "be7f2f3", "be8a33d", "be8b54d", "be8c35a", "be8ecf1", "be8edf1", "be8edf4", "be8eef8", "be8f0fa", "be9967a", "be9edf2", "be9eef2", "be9eff2", "be9f7ef", "beaf0f2", "beaf1fb", "beaf2f3", "beaf2fc", "beaf4f6", "beaf6f2", "beceff2", "bedf1f6", "beee9fb", "beef1f4", "beef1f5", "beef1f6", "beef1f8", "beef2f5", "beef2f7", "beef2f8", "beef3f5", "beef3f9", "beef3fa", "beef4f5", "beef4fc", "beef5f6", "beef5f7", "beef5ff", "beef7f0", "befe7fb", "beff6f7", "bf0b456", "bf0b65a", "bf1e9fb", "bf1ecf7", "bf1edfb", "bf1f4f6", "bf1f4f7", "bf1f4f8", "bf1f4f9", "bf1f5f9", "bf1f5fa", "bf1f5fb", "bf1f6f7", "bf1f6fd", "bf1f7ff", "bf1faf5", "bf2f5f7", "bf2f6f7", "bf2f6fb", "bf2f6fc", "bf2f7fd", "bf2f8f5", "bf2f8f9", "bf2faf5", "bf2faf7", "bf3d27a", "bf3eee3", "bf3f4f6", "bf3f5f9", "bf3f6fa", "bf3f7f8", "bf3f8fe", "bf3f8ff", "bf3faf5", "bf3faf7", "bf3fbf6", "bf3fbf7", "bf3fbf8", "bf4ece0", "bf4f5f7", "bf4f6f8", "bf4f6f9", "bf4f7f9", "bf4f7fb", "bf4f8f9", "bf4f8fd", "bf4faf8", "bf5b43c", "bf5f6f8", "bf5f7fa", "bf5f8f9", "bf5f8fc", "bf5f9fe", "bf6c453", "bf6ebd2", "bf6f7f9", "bf6f8fa", "bf6f8fb", "bf6f9fa", "bf6f9fd", "bf6fafb", "bf7f3ea", "bf7f5fb", "bf7f8fa", "bf7f9fa", "bf7f9fb", "bf7f9fc", "bf7fafb", "bf7fafd", "bf7fafe", "bf7faff", "bf8f3fc", "bf8fafb", "bf8fafc", "bf8fafd", "bfafbfc", "bfafbfd", "bfafcfc", "bfafcfe", "bfbe4e4", "bfbe7dd", "bfbf3e1", "bfbf6ec", "bfbf8f1", "bfbfbfc", "bfbfcfd", "bfbfcfe", "bfce8e4", "bfcf0dc", "bfcf3e4", "bfcf8f0", "bfcfcfe", "bfde5da", "bfde8e3", "bfde8e8", "bfdece4", "bfdecec", "bfdede4", "bfdf0d5", "bfdf0dc", "bfdf1da", "bfdf1e7", "bfdf3dc", "bfdf3ee", "bfdf3f2", "bfdfaf2", "bffd27a", "bffe9c2", "bffe9df", "bfff0cc", "bfff1d6", "bfff3dc", "bfff3df", "bfff4e0", "bfff4e5", "bfff4ee", "bfff4ef", "bfff5f5", "bfff6e5", "bfff6e6", "bfff6e7", "bfff6e8", "bfff6f1", "bfff6f5", "bfff7e8", "bfff7ea", "bfff7ec", "bfff7f3", "bfff7f7", "bfff8e6", "bfff8e8", "bfff8ea", "bfff8eb", "bfff8ec", "bfff9ec", "bfff9ee", "bfff9f2", "bfffaf1", "bfffbef", "bfffbf2", "bfffbf5", "bfffbfb", "bffffff", "f0a3a43", "f0a5f42", "f0b7a4b", "f0e4a55", "f0e6b42", "f0e6b4a", "f0e6b6b", "f0e6e7c", "f0e7c66", "f0e7c86", "f0e8a5f", "f0f2a4a", "f0f4c81", "f111111", "f12202b", "f14653a", "f16202e", "f17663a", "f17803f", "f17804a", "f1a4f92", "f1a7f4b", "f1b2b33", "f1c4e86", "f1c6b3f", "f1c7a45", "f1d2026", "f1d5fa8", "f1d6fa5", "f1d7a46", "f1e232b", "f1e5c8a", "f1e7a45", "f1e7a50", "f1e7a8a", "f1e7f47", "f1e88c7", "f1e8a5a", "f1f4c80", "f1f5fa8", "f1f5fad", "f1f7a6e", "f217346", "f24333f", "f2a3742", "f2a8c99", "f2b3d55", "f2b4c7e", "f2b579a", "f2e4a57", "f2e6fd8", "f2e7d8f", "f2f3d4a", "f2f6fb5", "f2f7fd8", "f3a2a00", "f3a4a57", "f3a4a5e", "f3a5560", "f3b2600", "f3b4c5a", "f3d2a08", "f3d4b56", "f3e4f5c", "f475766", "f4a3305", "f4a5260", "f4a5668", "f4a5864", "f4b33a0", "f4e3775", "f56636f", "f5a3e00", "f5a6270", "f5b3fa8", "f5b40b0", "f5b4a00", "f5b6b78", "f5b6b7a", "f5b6b80", "f5b86b8", "f5c3b00", "f6b3fa0", "f6b3fb0", "f6b4400", "f6b4a12", "f6b5320", "f6b5420", "f6b5a35", "f6b7787", "f6b7a86", "f6f87a8", "f7a2b1c", "f7a4a00", "f7a4b07", "f7a4e00", "f7a5200", "f7a5418", "f7a8290", "f7a8894", "f7b5ea7", "f7b8698", "f7b8a97", "f7b8c99", "f7c8aa0", "f7f8a9b", "f7fa3aa", "f7fb3f0", "f7fb4bc", "f7fd6a8", "f7fe0a8", "f8696a3", "f8a5300", "f8a5310", "f8a5a00", "f8a5a10", "f8a5a1f", "f8a6d2e", "f8a919c", "f8d96a3", "f8e1c1c", "f8e99aa", "f8fa6c4", "f8fb3da", "f8fc3cb", "f93a9c4", "f9a3412", "f9a5b00", "f9a5b10", "f9a6a00", "f9a6b00", "f9a6b0e", "f9aa1ac", "f9aa3af", "f9aa7b2", "f9aaac0", "f9cc3f2", "f9fb3bf", "f9fb3cc", "f9fb3ce", "f9fc0e6", "f9fd3da", "fa32020", "fa8701c", "fa87b1f", "fa9b0bb", "fa9b4c2", "fa9b6c1", "fa9b8c4", "fa9bdd6", "fa9c6cc", "fa9c9cf", "faeb7c4", "fb26a00", "fb26b00", "fb3bcca", "fb42318", "fb42323", "fb4471c", "fb45309", "fb4531a", "fb4540a", "fb4c0ca", "fb5653f", "fb76e00", "fb7700f", "fb7791f", "fb78a2b", "fb7c0cc", "fb8d3d8", "fb9c0ca", "fb9d3d8", "fbfd9dd", "fbfdde2", "fbfe0e4", "fbfe3c8", "fc2410c", "fc27a12", "fc3c8d0", "fc62828", "fc77c2e", "fc8d1dc", "fc98a12", "fc9d0da", "fc9d1dc", "fc9d6e8", "fcfe6ea", "fd3deec", "fd5e0ee", "fd6e6e9", "fd71920", "fd7b46e", "fd7dce2", "fd97706", "fd9a21b", "fd9dde3", "fdce3ec", "fdce6ea", "fddebed", "fe3d49a", "fe6ebf1", "fe6eef0", "fe6f1f3", "fe7eef7", "fe8a33d", "fe8b54d", "fe8c35a", "fe8c58a", "fe9fff2", "ff2c46b", "ff2c46d", "ff2d9a0", "ff2eae6", "ff3c77a", "ff3d27a", "ff3d9ae", "fffb38a", "fffc86b", "fffd3c2", "fffffff", "l0e4a55", "l0e6e78", "l0e7c66", "l0e8a5f", "l0f2a4a", "l12202b", "l155e8a", "l1d5fa8", "l1e7f47", "l1e8a5a", "l1f4c80", "l1f5fad", "l262a31", "l2a4d77", "l2a8c99", "l2ba35f", "l2e6a74", "l2e9e8f", "l2f6fb5", "l2f7bd8", "l2f7fd8", "l3dbe7a", "l3e5f8a", "l4e3775", "l4f8fd8", "l5ba89b", "l5e6b78", "l7a4b00", "l7a8a99", "l7b5ea7", "l7b61c9", "l7b8c99", "l7fb3f0", "l7fb4bc", "l8a6d2e", "l94a3b8", "l9aa8b3", "l9cc0ea", "l9db0c8", "l9fb3bf", "l9fb3cc", "l9fb6d3", "l9fcdd2", "l9fd3b4", "la9b8c4", "la9c6ea", "laab6c6", "laf9f58", "lb4472f", "lb4c0ca", "lb5653f", "lb5dec7", "lb76e00", "lb7700f", "lb8c4d4", "lb9c5ce", "lb9c7d1", "lb9c7da", "lb9d1ee", "lbfd3ee", "lbfd6f5", "lbfd7f2", "lbfd9dd", "lbfe3cf", "lbfe3d2", "lc2410c", "lc5cedb", "lc5d0d9", "lc5d3e6", "lc62828", "lc77c2e", "lc8d1dc", "lc99a2e", "lc9d3da", "lc9d3e1", "lc9d4da", "lc9d5e4", "lc9d6e6", "lc9d6e8", "lc9d9dd", "lc9daf0", "lcbd5e1", "lcbe7de", "lcfc4ec", "lcfd8de", "lcfdce1", "lcfe0f5", "lcfe3e6", "ld3dae5", "ld3e0f2", "ld3e2f3", "ld3eedc", "ld5dae1", "ld5dce3", "ld5dde5", "ld5dee3", "ld5dee4", "ld5dee9", "ld5e3e6", "ld6e2f2", "ld6e3f5", "ld71920", "ld79a2b", "ld7e3f1", "ld7ece5", "ld97706", "ld9a21b", "ld9b9a7", "ld9e1e7", "ld9e3ef", "ldce0e6", "ldce3e8", "ldce3e9", "ldce3ec", "ldce4e8", "ldce4ea", "ldce4ee", "ldfe5ea", "ldfe5ee", "le1e6ee", "le1e7ec", "le3e9ed", "le3e9ee", "le3eaf3", "le3ebe6", "le5e7eb", "le6c77a", "le6ebf0", "le6ecf0", "le7b160", "le8a33d", "le8b65a", "le8c77a", "le8edf1", "le8f0fa", "lead9c4", "lebcf97", "ledf1f4", "leef0f3", "leef1f6", "leef2f5", "leef2f7", "leef2f8", "lf0bfa6", "lf0d9a8", "lf0f3f5", "lf1c27d", "lf1d9ae", "lf1f4f6", "lf1f4f7", "lf2b544", "lf2c4c4", "lf2d9a0", "lf2d9a6", "lf2ddb0", "lf3c2b0", "lf3c2c2", "lf3c9b3", "lf3d6b5", "lf3d9a4", "lf3d9a6", "lf3ddb5", "lf3e2bf", "lf4d3c3", "lf5b342", "lf5e3bf", "lf6c453", "lf6d5d1", "lffffff"];
 /* ===== PLATFORM LOOK (16-Dec-2026, decision 197) =====
    Chosen by Yasser from the themes proposal: visual direction "Glass Command", page change "Shared Axis" slide, defaults
    font IBM Plex Sans Arabic + Inter at 14, theme "Automatic" (follows the device); every user changes theme / font / size / glass for himself.

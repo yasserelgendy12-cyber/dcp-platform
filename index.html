@@ -16083,7 +16083,7 @@ Object.assign(PO, {
   aq: l => l.sq !== undefined ? N(l.sq) : N(l.q),
   net: (l, r) => l.buy !== undefined ? N(l.buy) : Math.max(0, N(l.q) - (r && r.str ? N(l.ps) : 0) - PO.ms(l)),
   stage(r) { if (r.cxl) return 'cxl'; const s = APV.state(r, 'po').st; if (s !== 'ok') return s === 'sub' ? 'apv' : s; if (!r.str) return 'st'; return (r.lines || []).some(l => PO.net(l, r) > 0.0001) ? 'prc' : 'done'; },
-  SN: { draft: ['Draft', 'مسودة', ''], ret: ['Returned', 'معاد للتعديل', 'bad'], apv: ['In approval', 'قيد التعميد', 'warn'], st: ['At the Stores portal', 'لدى بوابة المخازن', 'info'], prc: ['At the Procurement portal', 'لدى بوابة المشتريات', 'navy'], done: ['Supplied from the stores', 'مورّد من المخازن', 'ok'], cxl: ['Cancelled', 'ملغي', ''] },
+  SN: { draft: ['Draft', 'مسودة', ''], ret: ['Returned', 'معاد للتعديل', 'bad'], apv: ['In approval', 'قيد التعميد', 'warn'], st: ['At the General Stores', 'لدى المخازن العامة', 'info'], prc: ['At the Procurement portal', 'لدى بوابة المشتريات', 'navy'], done: ['Supplied from the stores', 'مورّد من المخازن', 'ok'], cxl: ['Cancelled', 'ملغي', ''] },
   canEd: r => can('po') && !r.cxl && ['draft', 'ret', 'apv'].includes(PO.stage(r)),
   canCx: r => !r.cxl && (canRM('po') || (can('po') && ['draft', 'ret'].includes(PO.stage(r)))),
   /* 230 (Yasser): ONE fixed number per order, the same in every portal: <project code>-PO-0010 (KSQ-PO-0010, his follow-up: no project number, four digits). Given by the platform, never typed, never reused */
@@ -16104,7 +16104,7 @@ Object.assign(PO, {
     if (s === 'st' && !r.sent) { (r.lines || []).forEach(l => { l.ps = PO.live(l).q; }); r.sent = { at: nowISO(), n: S.user.name }; }
     if (['draft', 'ret', 'apv'].includes(s) && r.sent) { r.was = 1; delete r.sent; }
     STO.save('pos', r, act); PO.mirror(r);
-    toast(s === 'st' && act === 'approve' ? LBL('Approved – sent to the Stores portal', 'تم التعميد – أُرسل لبوابة المخازن') : T('saved'), 'ok'); render(true); },
+    toast(s === 'st' && act === 'approve' ? LBL('Approved – sent to the General Stores', 'تم التعميد – أُرسل للمخازن العامة') : T('saved'), 'ok'); render(true); },
   mirror(r) { const s = PO.stage(r), m = PO.snap(r); if (['st', 'prc', 'done'].includes(s) || r.sent || r.was) ['st', 'fn'].forEach(k => STO.mirror(k, 'pos', m)); if (s === 'prc' || r.prc) STO.mirror('pr', 'pos', m); },
   /* the copy that goes to the company portals: everything the printed form needs (the portals open without a project database) */
   snap(r) { const A = APV.state(r, 'po'), M = PO.recv(r);
@@ -16216,7 +16216,7 @@ PO.leave = async () => { if (PO.st().scr === 'perm') return POPERM.leave(); cons
 /* ---- the list: one row per order ---- */
 PO.list = box => {
   const st = PO.st(), multi = SXP.multi();
-  const FL = [['me', LBL('Awaiting me', 'بانتظاري')], ['draft', LBL('Drafts', 'مسودات')], ['apv', LBL('In approval', 'قيد التعميد')], ['ret', LBL('Returned for correction', 'مُعاد للتعديل')], ['st', LBL('At the Stores portal', 'لدى بوابة المخازن')],
+  const FL = [['me', LBL('Awaiting me', 'بانتظاري')], ['draft', LBL('Drafts', 'مسودات')], ['apv', LBL('In approval', 'قيد التعميد')], ['ret', LBL('Returned for correction', 'مُعاد للتعديل')], ['st', LBL('At the General Stores', 'لدى المخازن العامة')],
     ['prc', LBL('At the Procurement portal', 'لدى بوابة المشتريات')], ['fw', LBL('Supplied from the stores', 'يُورّد من المخازن')], ['rc', LBL('Received on site', 'استُلم بالموقع')], ['u', LBL('Urgent', 'عاجل')], ['late', LBL('Late', 'متأخر')], ['ov', LBL('Above the quantity survey', 'تجاوز الحصر')], ['cxl', LBL('Cancelled', 'ملغي')]];
   const M = SXP.each(P => live(S.db.pos || []).map(r => { const s = PO.stage(r), A = APV.state(r, 'po'), nx = A.C[A.next], mine = PO.mine(r), ov = MQ.over(r), rp = ['st', 'prc', 'done'].includes(s) ? PO.rPct(r) : 0, gs = MDICT.gsOf((r.lines || []).map(l => PO.catOf(l, r))), gn = gs.filter(k => !k.includes('.')).map(MDICT.gn).join('، ');
     return { r, no: r.no, ov, pd: PO.pend(r), id: r._id, cur: P.cur, s, mine, gs, gn, ttl: PO.ttl(r), rp, apl: PO.pathH(r), steps: APV.chain('po').map(PO.short), wh: PO.whereH(PO.where(r)), pri: PO.pb(r.pri),
@@ -16410,7 +16410,7 @@ PO.view = box => {
   const ap = box.querySelector('[data-ap]'); ap.innerHTML = APV.panel(r, 'po', null, { ro: !!r.cxl || A.st === 'ok' }); APV.wire(ap, r, 'po', save);
   box.querySelectorAll('[data-hs]').forEach(b => b.onclick = () => PO.hist(r.lines.find(l => l.id === b.closest('tr').dataset.l), r));
   on('apv', async () => { const d = clone(rec), nt = ap.querySelector('[data-nt]'), note = nt ? nt.value.trim() : '';
-    if (!(await confirmBox(`${prep ? LBL('Send this order for approval?', 'إرسال هذا الأمر للتعميد؟') : `${LBL('Approve as', 'التعميد بصفة')} <b>${h(APV.sname(nx))}</b>`}<div class="tiny muted" style="margin-top:6px">${A.next === A.n - 1 ? LBL('This is the last approval: the order goes to the general Stores portal.', 'هذا آخر تعميد: يُرسل الأمر إلى بوابة المخازن العامة.') : LBL('Your name, date and time are recorded.', 'يُسجل اسمك والتاريخ والوقت.')}</div>${MQ.over(r).length ? `<div class="notice bad" style="margin-top:8px">${ic('warn')}<div>${MQ.overT(MQ.over(r))}</div></div>` : ''}`, prep ? LBL('Send', 'إرسال') : LBL('Approve', 'تعميد')))) return;
+    if (!(await confirmBox(`${prep ? LBL('Send this order for approval?', 'إرسال هذا الأمر للتعميد؟') : `${LBL('Approve as', 'التعميد بصفة')} <b>${h(APV.sname(nx))}</b>`}<div class="tiny muted" style="margin-top:6px">${A.next === A.n - 1 ? LBL('This is the last approval: the order goes to the General Stores portal.', 'هذا آخر تعميد: يُرسل الأمر إلى بوابة المخازن العامة.') : LBL('Your name, date and time are recorded.', 'يُسجل اسمك والتاريخ والوقت.')}</div>${MQ.over(r).length ? `<div class="notice bad" style="margin-top:8px">${ic('warn')}<div>${MQ.overT(MQ.over(r))}</div></div>` : ''}`, prep ? LBL('Send', 'إرسال') : LBL('Approve', 'تعميد')))) return;
     if (!APV.tick(d, 'po', nx.k, note)) return toast(LBL('Approve the steps in order', 'التعميد بالترتيب'), 'bad'); save(d, `approved ${nx.k}`); });
   on('ret', () => modal({ title: LBL('Return for correction', 'إرجاع للتعديل'), size: 'sm', body: `<label class="f">${LBL('Reason (recorded in the log)', 'السبب (يُسجّل في السجل)')}<textarea class="in" rows="3" data-r dir="auto"></textarea></label>`, foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn danger" data-o>${LBL('Return', 'إرجاع')}</button>`,
     onMount: (el, close) => { el.querySelector('[data-c]').onclick = close; el.querySelector('[data-o]').onclick = () => { const t = el.querySelector('[data-r]').value.trim(); if (!t) return toast(LBL('Write the reason', 'اكتب السبب'), 'bad'); const d = clone(rec); APV.ret(d, 'po', t); close(); PO.save(d, 'returned for correction'); }; } }));
@@ -16645,7 +16645,7 @@ const PAGEPERM = o => { const X = { K: o.K,
 const POPERM = PAGEPERM({
   K: [['v_po', 'View the page', 'عرض الصفحة'], ['po', 'Raise / edit orders', 'رفع وتعديل الأوامر'], ['mdict_add', 'Add materials to the dictionary', 'إضافة أصناف لقاموس المواد'], ['adict_add', 'Add items / activities to the dictionary', 'إضافة بنود / أنشطة للقاموس'], ['mq', 'Prepare / upload the quantity survey', 'إعداد ورفع حصر المواد'], ['mq_ed', 'Change an approved survey', 'تعديل الحصر المعتمد'], ['rm_po', 'Cancel any order', 'إلغاء أي أمر']],
   v: 'v_po', own: ['v_po', 'adict_add'], paths: ['po', 'mq'], log: 'purchase order page permissions', sub: () => LBL('Who sees the page, raises orders and adds to the dictionaries', 'من يرى الصفحة ومن يرفع الأوامر ومن يضيف للقواميس'),
-  draw: (path, arw) => `${path('po', '٢', LBL('Approval path of purchase orders', 'مسار تعميد أوامر الشراء'), LBL('Everyone with “Raise orders”', 'كل من له «رفع الأوامر»'), `${arw}<div class="p23p-s fin"><div class="h"><i>${ic('box')}</i><b>${LBL('General Stores portal', 'بوابة المخازن العامة')}</b></div><div class="p23p-ch"><span class="d">${LBL('Whoever is given the Stores portal reviews', 'يراجع كل من مُنح بوابة المخازن')}</span></div></div>`)}${path('mq', '٣', LBL('Review of the quantity survey', 'مراجعة واعتماد حصر المواد'), LBL('Everyone with “Prepare the survey”', 'كل من له «إعداد الحصر»'), '')}`
+  draw: (path, arw) => `${path('po', '٢', LBL('Approval path of purchase orders', 'مسار تعميد أوامر الشراء'), LBL('Everyone with “Raise orders”', 'كل من له «رفع الأوامر»'), `${arw}<div class="p23p-s fin"><div class="h"><i>${ic('box')}</i><b>${LBL('General Stores portal', 'بوابة المخازن العامة')}</b></div><div class="p23p-ch"><span class="d">${LBL('Whoever is given the General Stores portal reviews', 'يراجع كل من مُنح بوابة المخازن العامة')}</span></div></div>`)}${path('mq', '٣', LBL('Review of the quantity survey', 'مراجعة واعتماد حصر المواد'), LBL('Everyone with “Prepare the survey”', 'كل من له «إعداد الحصر»'), '')}`
 });
 PO.perm = box => { const p = (S.db || {}).project || {}; POPERM.dirty = false;
   box.innerHTML = PO.cp(`<b>${LBL('Permissions', 'الصلاحيات')}</b> <span class="tiny muted">· ${LBL('Purchase orders page', 'صفحة أوامر الشراء')} · <bdi dir="ltr">${h(`${p.number || ''} · ${p.code || ''}`)}</bdi></span>`, `<span class="p23-pt ctr">${LBL('Contractor users only', 'مستخدمو المقاول فقط')} · ${fmtN(APV.staff().length)}</span>`) + `<div class="sw-body"><div data-p></div>
@@ -16689,7 +16689,7 @@ PO.GD = () => ({
   how: [
     [LBL('Raise an order', 'رفع أمر شراء'), [LBL('New purchase order; its number is given by the platform.', 'أمر شراء جديد؛ والرقم تعطيه المنصة.'), LBL('Add the items and their quantities, priority, required date and location.', 'أضف الأصناف وكمياتها والأهمية وتاريخ الاحتياج والموقع.'), LBL('Send for approval.', 'إرسال للتعميد.')]],
     [LBL('Approve', 'التعميد'), [LBL('«Awaiting me» shows the orders at your step.', '«بانتظاري» يعرض الأوامر الواقفة عندك.'), LBL('Construction manager, then project manager: approve, or return with the reason.', 'مدير التنفيذ ثم مدير المشروع: تعميد، أو إرجاع مع السبب.'), LBL('After the last approval the order goes to the general Stores portal by itself.', 'بعد آخر تعميد يصل الأمر تلقائياً إلى بوابة المخازن العامة.')]],
-    [LBL('Review in the Stores portal', 'المراجعة في بوابة المخازن'), [LBL('Portals › General Stores › Review.', 'البوابات › المخازن العامة › مراجعة.'), LBL('Approved quantity; what the main store or another project supplies; the rest is to purchase.', 'الكمية المعتمدة؛ وما يورّده المستودع الرئيسي أو مشروع آخر؛ والباقي للشراء.'), LBL('Approve and send to Procurement, or return to the site with the reason.', 'اعتماد وإرسال للمشتريات، أو إرجاع للموقع مع السبب.')]]]
+    [LBL('Review in the General Stores portal', 'المراجعة في بوابة المخازن العامة'), [LBL('Portals › General Stores › Review.', 'البوابات › المخازن العامة › مراجعة.'), LBL('Approved quantity; what the main store or another project supplies; the rest is to purchase.', 'الكمية المعتمدة؛ وما يورّده المستودع الرئيسي أو مشروع آخر؛ والباقي للشراء.'), LBL('Approve and send to Procurement, or return to the site with the reason.', 'اعتماد وإرسال للمشتريات، أو إرجاع للموقع مع السبب.')]]]
 });
 // the side panel of a page guide: G = {tab: [[title, [[name, text] …]] …]} (tab 'how' = numbered steps), tabs = [[key, label, colour]], st = the tab that opens
 const PAGEGUIDE = (G, tabs, st) => { const o = document.querySelector('.sg-d'); if (o) return o.remove(); const d = document.createElement('div'); d.className = 'sg-d';
@@ -20372,7 +20372,7 @@ PJ.rpHead = p => {   // identity block of the report top bar = the project filte
      the records of the company portals with the same record rules (_id/_at/_by/_del, merged per record) – see ENT.CDB. */
 const CO_PORTALS = [
   { k: 'pr', n: 3, c: '#0D9488', en: 'Procurement', ar: 'بوابة المشتريات' },
-  { k: 'st', n: 4, c: '#7C3AED', en: 'Stores', ar: 'بوابة المخازن' },
+  { k: 'st', n: 4, c: '#7C3AED', en: 'General Stores', ar: 'المخازن العامة' },   // name set by Yasser (decision 245); the project store stays «Site store»
   { k: 'fn', n: 5, c: '#16A34A', en: 'Finance', ar: 'البوابة المالية' },
   { k: 'es', n: 6, c: '#C026D3', en: 'Pricing', ar: 'بوابة التسعير' },
   { k: 'td', n: 7, c: '#EA580C', en: 'Tender Preparation', ar: 'بوابة إعداد العطاءات' },
@@ -29267,7 +29267,7 @@ const RPI = [
     aud: ['General Manager · Projects Director · Stores Manager', 'المدير العام · مدير المشاريع · مدير المخازن'],
     show: [['Stock value per site and per main material', 'قيمة المخزون لكل موقع ولكل مادة رئيسية'], ['Goods received against purchase orders (quantity, date, condition)', 'المواد المستلمة مقابل أوامر الشراء (الكمية، التاريخ، الحالة)'],
       ['Material issue requests – time from request to issue', 'طلبات صرف المواد – الزمن من الطلب حتى الصرف'], ['Shortages, stock-outs and slow-moving items', 'النواقص ونفاد المخزون والأصناف الراكدة'], ['Stock count results and variances', 'نتائج الجرد والفروقات']],
-    src: [['Site Store pages of the projects', 'صفحات مخزن الموقع في المشاريع'], ['Stores portal database', 'قاعدة بيانات بوابة المخازن'], ['Purchase orders', 'أوامر الشراء']] },
+    src: [['Site Store pages of the projects', 'صفحات مخزن الموقع في المشاريع'], ['General Stores portal database', 'قاعدة بيانات بوابة المخازن العامة'], ['Purchase orders', 'أوامر الشراء']] },
   { k: 'iproc', i: 'cart', en: 'Procurement Department Performance', ar: 'أداء إدارة المشتريات', t: ['Procurement', 'المشتريات'],
     aud: ['General Manager · Projects Director · Procurement Manager', 'المدير العام · مدير المشاريع · مدير المشتريات'],
     show: [['Requests to purchase orders – cycle time', 'من طلب الشراء إلى أمر الشراء – زمن الدورة'], ['Deliveries on time and late, per project and per supplier', 'التوريدات في موعدها والمتأخرة لكل مشروع ولكل مورد'],

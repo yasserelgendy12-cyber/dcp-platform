@@ -5745,6 +5745,28 @@ html.ph #ctb .cm-pj bdi{display:none}
 .lnk-t td.n{text-align:center;font-weight:700}
 .lnk-t td.nw{white-space:nowrap}
 
+/* decision 246: the General Stores portal – frame parts and pages (the frame itself: cmd.css) */
+#side.gs-side .foot{display:none!important}
+.gs-sy{border:0;background:transparent;padding:0;cursor:pointer;font:inherit;color:inherit}.gs-sy:disabled{cursor:default}
+#top .gs-sy .pdb-s{color:var(--ink2,#4A5668)}
+.gs-sv{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 12px}.gs-sv .chg{color:var(--warn,#8A5200);font-weight:700;font-size:12.5px;margin-inline-end:auto}
+.cpc.gs-c{background:var(--card,#fff);border:1px solid var(--line,#DCE3EC);border-radius:8px;color:var(--ink);padding:14px 16px;--c:var(--pri,#1D5FA8)}
+.gs-lk{align-items:start}.gs-lk .cpn{color:var(--ink2)}
+.gs-tb{display:flex;gap:4px;border-bottom:1px solid var(--line,#DCE3EC);margin-bottom:12px;overflow-x:auto}
+.gs-tb button{border:0;border-bottom:3px solid transparent;background:none;font:600 13.5px var(--font);color:var(--ink2,#4A5668);padding:8px 14px;cursor:pointer;white-space:nowrap}
+.gs-tb button.on{color:var(--pri,#1D5FA8);border-bottom-color:var(--pri,#1D5FA8)}
+.gs-tb b{display:inline-block;min-width:20px;text-align:center;border-radius:99px;padding:0 6px;font-size:11.5px;background:var(--warn-l,#FFF3DC);color:var(--warn,#8A5200)}
+.p23p-c>.notice{margin:10px 12px}.p23p-c+.p23p-c{margin-top:12px}.p23p .p23p-c+.p23p-c{margin-top:0}
+.gs-t td{vertical-align:middle}.gs-t td small{display:block;font-size:11.5px;color:var(--ink3,#66727F)}.gs-t td.i-nx{text-align:end}
+.p23p .gs-ro th{text-align:start}.gs-ro select{min-width:170px}.gs-rd{font-size:12.5px;color:var(--ink2,#4A5668)}.gs-wh{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px;font-size:12px}
+.p23p-ch span.n{padding-inline-end:9px}
+.gs-md{min-width:980px}.gs-ac{min-width:250px}.gs-ac>div{display:flex;gap:6px;flex-wrap:wrap}.gs-ac small a{color:var(--pri,#1D5FA8);cursor:pointer;text-decoration:underline}
+.gs-pq{width:100%;margin:8px 0}.gs-pl{max-height:46vh;overflow:auto;border:1px solid var(--line,#DCE3EC);border-radius:8px}
+.gs-pl label{display:flex;gap:10px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line2,#EEF1F5);cursor:pointer}.gs-pl label.on{background:var(--pri-l,#E8F0FA)}.gs-pl small{display:block;font-size:11.5px;color:var(--ink3,#66727F)}
+html.ph .gs-lk{grid-template-columns:1fr}
+.gs-lk .pdb-cd,.gs-lk .pdb-cm,.gs-lk .pdb-s,.gs-lk .mono,.gs-lk .pdb-cm b{color:var(--ink,#18212F)!important}
+html.ph .gs-ro th:nth-child(3),html.ph .gs-ro td:nth-child(3){display:none}
+
 /* decision 241 (24-Dec-2026): dashboard on one sheet – used on the screen and, through HOME.css, in the A4 print */
 .dsh-pg{max-width:1360px;margin:0 auto}
 .dsh-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}.dsh-h>div{margin-inline-end:auto;min-width:0}
@@ -11930,7 +11952,7 @@ const APV = {
   cfg(only, addNew) {
     if (!APV.canCfg()) return toast(LBL('Only the platform manager sets the approval paths', 'مدير المنصة فقط يحدد مسارات الاعتماد'), 'bad');
     const KS = Object.keys(APV.KINDS).filter(k => !only || k === only), W = {}; KS.forEach(k => W[k] = clone(APV.chain(k))); if (addNew) W[only].push({ k: 's' + uid().slice(0, 5), en: '', ar: '', users: [] }); const P0 = APV.staff(), P0i = new Set(P0.map(u => u._id)), P = [...P0, ...APV.people().filter(u => !P0i.has(u._id) && KS.some(k => W[k].some(s => (s.users || []).includes(u._id))))];   // 223: contractor users + anyone already in a path (kept, marked)
-    modal({ title: LBL('Approval paths', 'مسارات الاعتماد'), size: 'lg apcfg', body: `<div class="tiny muted" style="margin-bottom:10px">${LBL('Steps are approved in this order. Tick the users who may approve each step (none on the first step = anyone who may prepare; none on another step = the platform manager). A change applies to documents still in approval from their next step.', 'تُعمد الخطوات بهذا الترتيب. حدد المستخدمين المسموح لهم بتعميد كل خطوة (بدون مستخدمين في الخطوة الأولى = كل من له صلاحية الإعداد، وفي باقي الخطوات = مدير المنصة). يسري التعديل على المستندات قيد الاعتماد من خطوتها التالية.')}</div><div data-w></div>`,
+    modal({ title: LBL('Approval paths', 'مسارات الاعتماد'), size: 'lg apcfg', body: `<div class="tiny muted" style="margin-bottom:10px">${APV.cfgNote || LBL('Steps are approved in this order. Tick the users who may approve each step (none on the first step = anyone who may prepare; none on another step = the platform manager). A change applies to documents still in approval from their next step.', 'تُعمد الخطوات بهذا الترتيب. حدد المستخدمين المسموح لهم بتعميد كل خطوة (بدون مستخدمين في الخطوة الأولى = كل من له صلاحية الإعداد، وفي باقي الخطوات = مدير المنصة). يسري التعديل على المستندات قيد الاعتماد من خطوتها التالية.')}</div><div data-w></div>`,
       foot: `<button class="btn" data-df>${LBL('Default paths', 'المسارات الافتراضية')}</button><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${T('save')}</button>`,
       onMount: (el, close) => {
         const w = el.querySelector('[data-w]');
@@ -15718,7 +15740,7 @@ const STO = {
     const p = S.db.project, r = Object.assign(clone(rec), { _id: `${S.db.id}:${rec._id}`, proj: { id: S.db.id, number: p.number, code: p.code, name: p.name, nameAr: p.nameAr || '' }, _at: nowISO(), _by: S.user ? S.user.name : '' });
     return (STO._mq = STO._mq.then(async () => { const d = await PDB.get(k); d.colls = d.colls || {}; const L = d.colls[coll] = d.colls[coll] || [], i = L.findIndex(x => x._id === r._id); if (i >= 0) L[i] = r; else L.push(r);
       await PDB.save(k, d, `${coll} from ${p.code}`, rec.no || ''); }).catch(e => { console.warn('portal mirror', e); })); },
-  stockSnap() { const B = STO.bal(); STO.mirror('st', 'stores', { _id: 'stock', at: nowISO(), items: STO.mats().map(m => ({ code: m.code, mk: m.mk || '', name: m.name, u: m.u, cat: m.cat || '', min: N(m.min), bal: STO.qty(B, m._id), dm: (B.get(m._id) || { dm: 0 }).dm, act: (PO.lnk(STR.asL(m)) || {}).code || '' })) }); },
+  stockSnap() { const B = STO.bal(); STO.mirror('st', 'stores', { _id: 'stock', at: nowISO(), items: STO.mats().map(m => ({ code: m.code, mk: MDICT.al(m.mk), name: m.name, u: m.u, cat: m.cat || '', min: N(m.min), bal: STO.qty(B, m._id), dm: (B.get(m._id) || { dm: 0 }).dm, act: (PO.lnk(STR.asL(m)) || {}).code || '' })) }); },
   xl: async (name, rows, w) => saveOutput(FN.name(name, 'xlsx'), await XLSXW.build([{ name: name.slice(0, 30), rows, styles: { headerRows: [0] }, widths: w || rows[0].map(() => 18), freeze: 'A2', autoFilter: 1 }]), 'Exports')
 };
 APV.KINDS.po = ['Purchase orders', 'أوامر الشراء']; APV.KINDS.mir = ['Issue requests', 'أذون الصرف'];
@@ -15771,7 +15793,12 @@ const MDICT = {
     return (MDICT._d = X); },
   /* the dictionary before 236: old code → [code, en, ar, unit, activity, new code or nothing] */
   old: () => MDICT._o || (MDICT._o = new Map(MDICT_DEF.OLD.map(r => [r[0], r]))),
-  cc: c => { const o = c && MDICT.old().get(c); return o && o[5] && !MDICT.build().map.has(c) ? o[5] : c || ''; },
+  /* 246: a material added in a project gets one company code from the General Stores portal (src/gst246.js). The project keeps its record with `to` = the company code:
+     rows of before keep the old code and are read as the company material (al), like the codes of before 236 */
+  al: c => (c && MDICT.build().al.get(c)) || c || '',
+  prov: c => /-9\d{3}$/.test(c || ''),   // a number of one project only: the same number may be another material in another project
+  mayEd: r => !r.co, mayDel: r => !r.co, ownTag: r => r.co ? LBL('company', 'الشركة') : LBL('project', 'المشروع'),   // co = came from the company dictionary: changed there only
+  cc: c => { const a = MDICT.al(c); if (a !== (c || '')) return a; const o = c && MDICT.old().get(c); return o && o[5] && !MDICT.build().map.has(c) ? o[5] : c || ''; },
   leg(c) { const o = MDICT.old().get(c); if (!o) return null; const cat = c.replace(/-\d+$/, ''); return { _id: 'md:' + c, code: c, cat, en: o[1], ar: o[2], unit: o[3], act: o[4], n: 0, leg: 1, o: (MDICT.def().cat.get(cat) || 0) + 0.7 }; },
   build() { const k = MDICT.key(); if (MDICT._k === k && MDICT._c) return MDICT._c; MDICT._k = k;
     const X = MDICT.def(), O = MDICT.ovl(), G = {}, C = {}, Y = {}, M = new Map(); X.S.forEach(([code, en, ar], i) => Y[code] = { code, en, ar, g: code.split('.')[0], o: i });
@@ -15781,14 +15808,15 @@ const MDICT = {
     // 237: a category without a system of its group stands under «other» (a group with no systems has none)
     Object.values(C).forEach(c => { if (Y[c.s] && Y[c.s].g === c.g) return; c.s = ''; if (!X.S.some(s => s[0].split('.')[0] === c.g)) return; c.s = c.g + '.00'; Y[c.s] = Y[c.s] || { code: c.s, en: 'Other', ar: 'أخرى', g: c.g, o: 900 }; });
     X.rows.forEach(r => M.set(r.code, r));
-    O.forEach(r => { if (r.t) return; const c = r._id.slice(3), d = M.get(c); if (r._del) M.delete(c); else M.set(c, Object.assign({}, r, { code: c, o: d ? d.o : (X.cat.get(r.cat) ?? 1e6) + 0.5 }, d ? { fam: d.fam, fe: d.fe, fa: d.fa, ze: d.ze, za: d.za, n: d.n, ue: r.ue || d.ue, ua: r.ua || d.ua } : { _own: 1 })); });
+    const AL = new Map(); O.forEach(r => { if (!r.t && r.to) AL.set(r._id.slice(3), r.to); });
+    O.forEach(r => { if (r.t || (r.to && (M.has(r.to) || (O.get('md:' + r.to) || { _del: 1 })._del === undefined))) return; const c = r._id.slice(3), d = M.get(c); AL.delete(c); if (r._del) M.delete(c); else M.set(c, Object.assign({}, r, { code: c, o: d ? d.o : (X.cat.get(r.cat) ?? 1e6) + 0.5 }, d ? { fam: d.fam, fe: d.fe, fa: d.fa, ze: d.ze, za: d.za, n: d.n, ue: r.ue || d.ue, ua: r.ua || d.ua } : { _own: 1 })); });
     // an old material without an equal stays in the lists of a project that has used it
     if (S.db) { const L = new Set(); live(S.db.pos || []).forEach(p => (p.lines || []).forEach(l => l.mk && L.add(l.mk))); live(S.db.mats || []).forEach(m => m.mk && L.add(m.mk)); live(S.db.mqs || []).forEach(m => L.add(m.mk));
       L.forEach(c => { const o = MDICT.old().get(c); if (o && !o[5] && !M.has(c) && !(O.get('md:' + c) || {})._del) M.set(c, MDICT.leg(c)); }); }
     const rows = [...M.values()].sort((a, b) => a.o - b.o || String(a.code).localeCompare(String(b.code), 'en', { numeric: true }));
-    return (MDICT._c = { G, C, S: Y, rows, map: M }); },
+    return (MDICT._c = { G, C, S: Y, rows, map: M, al: AL }); },
   rows: () => MDICT.build().rows,
-  get(code) { if (!code) return null; const B = MDICT.build(), r = B.map.get(code); if (r) return r; const o = MDICT.old().get(code); return o ? (o[5] && B.map.get(o[5])) || MDICT.leg(code) : null; },
+  get(code) { if (!code) return null; const B = MDICT.build(), r = B.map.get(code) || B.map.get(B.al.get(code)); if (r) return r; const o = MDICT.old().get(code); return o ? (o[5] && B.map.get(o[5])) || MDICT.leg(code) : null; },
   groups: () => Object.values(MDICT.build().G).sort((a, b) => a.o - b.o),
   cats: g => Object.values(MDICT.build().C).filter(c => !g || c.g === g).sort((a, b) => a.o - b.o || a.code.localeCompare(b.code)),
   cat: code => MDICT.build().C[code] || null,
@@ -15807,7 +15835,7 @@ const MDICT = {
   use() { const m = new Map(); live(S.db.pos || []).filter(p => !p.cxl).forEach(p => (p.lines || []).forEach(l => { if (!l.mk) return; const c = MDICT.cc(l.mk), x = m.get(c) || { n: 0, q: 0, w: new Set() }; x.n++; x.q += N(l.q); x.w.add(p.no); m.set(c, x); })); return m; },
   // materials added in a project take the numbers from 9001: never an old code and never a code of the default dictionary
   nextCode(cat) { const have = new Set(((S.db && S.db.mdict) || []).map(x => String(x._id || '').slice(3))); let n = 9001; while (have.has(`${cat}-${n}`)) n++; return `${cat}-${n}`; },
-  put(rec) { S.db.mdict = S.db.mdict || []; const i = S.db.mdict.findIndex(x => x._id === rec._id); stamp(rec); if (i >= 0) S.db.mdict[i] = rec; else S.db.mdict.push(rec); MDICT._k = ''; },
+  put(rec) { S.db.mdict = S.db.mdict || []; const i = S.db.mdict.findIndex(x => x._id === rec._id); if (i >= 0 && !rec.t && !MDICT.mayEd(S.db.mdict[i])) return; stamp(rec); if (i >= 0) S.db.mdict[i] = rec; else S.db.mdict.push(rec); MDICT._k = ''; },
   saveMat(o, oldCode) { if (oldCode && oldCode !== o.code) MDICT.put({ _id: 'md:' + oldCode, _del: true }); const r = { _id: 'md:' + o.code }; ['cat', 'en', 'ar', 'unit', 'spec', 'act', 'note', 'ue', 'ua', 'noa'].forEach(k => { if (o[k] !== undefined && o[k] !== '') r[k] = o[k]; }); MDICT.put(r); },
   // the bookmark: use, item and activity, in both languages
   bm: c => `<i class="dictb" role="button" tabindex="-1" aria-label="${h(LBL('Bookmark', 'توضيح'))}" data-tipf="mdm" data-k="${h(c)}">${ic('bmk')}</i>`,
@@ -15829,7 +15857,7 @@ MDICT.view = (v, o = {}) => {
     <section class="mdc"><div class="lsb"><input class="in search" data-q placeholder="${h(LBL('Search a material, size or code…', 'بحث بالمادة أو المقاس أو الكود…'))}" value="${h(st.q)}"><label class="chk"><input type="checkbox" data-na ${st.noAct ? 'checked' : ''}>${LBL('Without activity', 'بدون نشاط')}</label><span class="tiny muted" data-n></span></div><div class="tw mdtw" data-t></div></section></div></div>`;
   const t = v.querySelector('[data-t]'), cols = ed ? 7 : 6, two = (a, b, sub) => { const [x, y] = S.lang === 'ar' ? [a || b, a && b] : [b || a, b && a]; return `<span><bdi>${h(x || '')}</bdi></span>${y && y !== x ? `<small><bdi>${h(y)}</bdi></small>` : ''}${sub || ''}`; };
   const itm = r => { const a = MDICT.actOf(r), x = ADICT.get(a); return x ? `<span title="${h(ADICT.label(a))}"><bdi>${h(ADICT.lv(x, 'item'))}</bdi></span><small><bdi>${h(ADICT.sn(x))}</bdi></small>` : a ? `<span class="bad">${h(a)} ${LBL('not in the dictionary', 'غير موجود بالقاموس')}</span>` : '<span class="bad">—</span>'; };
-  const uc = L => { const X = L.map(r => U.get(r.code)).filter(Boolean); return X.length ? `<span class="lsbd" title="${h([...new Set(X.flatMap(x => [...x.w]))].join(', '))}">${fmtN(sum(X, x => x.n))}</span>` : ''; }, eb = r => ed ? `<td class="nw">${r ? `<button class="btn sm ghost" data-e="${h(r.code)}" aria-label="${LBL('Edit', 'تعديل')}">${ic('pen')}</button><button class="btn sm ghost" data-d="${h(r.code)}" aria-label="${T('del')}">${ic('trash')}</button>` : ''}</td>` : '';
+  const uc = L => { const X = L.map(r => U.get(r.code)).filter(Boolean); return X.length ? `<span class="lsbd" title="${h([...new Set(X.flatMap(x => [...x.w]))].join(', '))}">${fmtN(sum(X, x => x.n))}</span>` : ''; }, eb = r => ed ? `<td class="nw">${r ? `${MDICT.mayEd(r) ? `<button class="btn sm ghost" data-e="${h(r.code)}" aria-label="${LBL('Edit', 'تعديل')}">${ic('pen')}</button>` : ''}${MDICT.mayDel(r) ? `<button class="btn sm ghost" data-d="${h(r.code)}" aria-label="${T('del')}">${ic('trash')}</button>` : ''}` : ''}</td>` : '';
   const draw = () => {
     // the closest material first when searching, kept together by category; the counts on the side follow the search
     const W = !!st.q.trim(), H0 = MDICT.search(all, st.q), H = st.noAct ? H0.filter(x => !ADICT.get(MDICT.actOf(x))) : H0, HF = W || st.noAct ? new Map(MDICT.fams(H)) : F, n1 = new Map([['', HF.size]]), byC = new Map(); let nF = 0, nM = 0, last = '', out = '';
@@ -15837,7 +15865,7 @@ MDICT.view = (v, o = {}) => {
     v.querySelectorAll('[data-n1]').forEach(e => { const n = n1.get(e.dataset.n1) || 0; e.textContent = fmtN(n); e.parentElement.classList.toggle('z', !n); });
     [...byC.values()].flat().forEach(k => { const A = HF.get(k), L = F.get(k); let r = L[0]; if (!MDICT.inB(st, r.cat)) return; nF++; nM += A.length; if (nF > st.lim) return;
       if (r.cat !== last) { last = r.cat; out += `<tr class="mdg"><td colspan="${cols}"><b dir="ltr">${h(r.cat)}</b> ${h(MDICT.cn(r.cat))}<span>${h(MDICT.gn(MDICT.gOf(r)))}</span></td></tr>`; }
-      const one = A.length === 1, tag = r.leg ? ` <em class="md-lg" title="${h(LBL('Used in this project before the new dictionary', 'مستخدمة في هذا المشروع قبل القاموس الجديد'))}">${LBL('previous', 'سابقة')}</em>` : r._own ? ` <em class="md-lg">${LBL('project', 'المشروع')}</em>` : '';
+      const one = A.length === 1, tag = r.leg ? ` <em class="md-lg" title="${h(LBL('Used in this project before the new dictionary', 'مستخدمة في هذا المشروع قبل القاموس الجديد'))}">${LBL('previous', 'سابقة')}</em>` : r._own ? ` <em class="md-lg">${MDICT.ownTag(r)}</em>` : '';
       if (one) { r = A[0]; out += `<tr class="mdf"><td class="nw"><code dir="ltr">${h(r.code)}</code></td><td class="ad2">${two(r.ar, r.en, (r.spec ? `<small><bdi>${h(r.spec)}</bdi></small>` : '') + tag)}</td><td class="nw">${h(UNIT.nm(r.unit))}</td><td class="c">${MDICT.bm(r.code)}</td><td class="md-it">${itm(r)}</td><td>${uc(A)}</td>${eb(r)}</tr>`; return; }
       const op = st.op[k] ?? (A.length < L.length && A.length <= 12);
       out += `<tr class="mdf" data-tg="${h(k)}"><td class="nw"><i class="car${op ? ' o' : ''}"></i><code dir="ltr">${h(k)}</code></td><td class="ad2">${two(r.fa, r.fe)}<span class="md-sz">${A.slice(0, 7).map(x => `<b><bdi>${h(LBL(x.ze, x.za))}</bdi></b>`).join('')}${A.length > 7 ? `<b class="m">+${fmtN(A.length - 7)}</b>` : ''}</span></td><td class="nw">${h(UNIT.nm(r.unit))}</td><td class="c">${MDICT.bm(r.code)}</td><td class="md-it">${itm(r)}</td><td>${uc(L)}</td>${eb(null)}</tr>`;
@@ -15886,8 +15914,8 @@ Object.assign(MDICT, {
   // the activity of a material: whoever may add to the activity dictionary can add the missing item / activity here; an item stands for its first activity
   async pickAct(cur, hint) { if (!ADICT.canAdd()) return ADICT.pick(cur, hint); const k = await ADICT.pickLink({ act: cur }, hint, { m: 'act', from: MDICT.from(), title: LBL('Item / activity of the material', 'بند / نشاط المادة') });
     if (k === null) return null; return k ? k.act || (ADICT.rows().find(r => r.item === k.itm) || {}).code || '' : ''; },
-  edit(r0, cat, o1 = {}) {   // o1: name (unit, activity) typed in the order, done(code) after saving (230)
-    const isNew = !r0, r = r0 ? clone(r0) : { cat: cat || (MDICT.cats()[0] || {}).code, unit: o1.unit || 'no', ...(o1.act ? { act: o1.act } : {}), ...(o1.name ? { [/[\u0600-\u06FF]/.test(o1.name) ? 'ar' : 'en']: o1.name } : {}) };
+  edit(r0, cat, o1 = {}) {   // o1: name (unit, activity) typed in the order, rec = a whole record to start from (246), done(code) after saving (230)
+    const isNew = !r0, r = r0 ? clone(r0) : { cat: cat || (MDICT.cats()[0] || {}).code, unit: o1.unit || 'no', ...(o1.act ? { act: o1.act } : {}), ...(o1.name ? { [/[\u0600-\u06FF]/.test(o1.name) ? 'ar' : 'en']: o1.name } : {}), ...(o1.rec || {}) };
     const fl = (k, en, ar, o = {}) => `<label class="f${o.w ? ' w2' : ''}">${LBL(en, ar)}<input class="in" data-f="${k}" value="${h(r[k] ?? '')}" dir="${o.dir || 'auto'}"></label>`;
     modal({ title: `${T('mdict')} — ${isNew ? LBL('New material', 'مادة جديدة') : h(r.code)}`, size: 'lg mded', body: `<div class="fgrid">
         <label class="f w2">${LBL('Group › category', 'القسم › التصنيف')}<span data-cs>${MDICT.catSel(r.cat, 'data-f="cat"')}</span>${isNew && MDICT.canAdd() ? `<button class="btn sm ghost" type="button" data-nc>${ic('plus')}${LBL('New category', 'تصنيف جديد')}</button>` : ''}</label>${fl('code', 'Material code (empty = next)', 'كود المادة (فارغ = التالي)', { dir: 'ltr' })}
@@ -16109,7 +16137,7 @@ Object.assign(PO, {
   /* the copy that goes to the company portals: everything the printed form needs (the portals open without a project database) */
   snap(r) { const A = APV.state(r, 'po'), M = PO.recv(r);
     return { _id: r._id, no: r.no, no0: r.no0 || '', mr: r.mr || '', date: r.date, need: r.need || '', pri: r.pri || 'n', g: r.g || '', cat: r.cat || '', title: PO.ttl(r), loc: r.loc || '', just: r.just || '', rev: r.rev || 0, stage: PO.stage(r), sent: r.sent || null, cxl: r.cxl || null,
-      lines: (r.lines || []).map(l => { const c = MDICT.cat(PO.catOf(l, r)) || {}; return { id: l.id, mk: l.mk || '', d: l.d, sp: l.sp || '', u: l.u, q: N(l.q), ps: PO.ps(l, r), ...(l.sq !== undefined ? { sq: N(l.sq) } : {}), ms: PO.ms(l), src: l.src || '', ...(l.srm ? { srm: l.srm } : {}), buy: PO.net(l, r), rc: M.get(l.id) || 0, act: l.act || '', ...(l.itm ? { itm: l.itm } : {}), ...CIT.snap(CIT.of(l)), ...(q => q.has && !q.du ? { sv: q.s, so: q.oth } : {})(MQ.chk(l, r)), ...(PO.exS(l) === 'ok' && !PO.lnk(l) ? { exn: PO.exBy(l).n } : {}), rm: l.rm || '', x: l.x ? 1 : 0, cen: c.en || '', car: c.ar || '' }; }),
+      lines: (r.lines || []).map(l => { const c = MDICT.cat(PO.catOf(l, r)) || {}; return { id: l.id, mk: MDICT.al(l.mk), d: l.d, sp: l.sp || '', u: l.u, q: N(l.q), ps: PO.ps(l, r), ...(l.sq !== undefined ? { sq: N(l.sq) } : {}), ms: PO.ms(l), src: l.src || '', ...(l.srm ? { srm: l.srm } : {}), buy: PO.net(l, r), rc: M.get(l.id) || 0, act: l.act || '', ...(l.itm ? { itm: l.itm } : {}), ...CIT.snap(CIT.of(l)), ...(q => q.has && !q.du ? { sv: q.s, so: q.oth } : {})(MQ.chk(l, r)), ...(PO.exS(l) === 'ok' && !PO.lnk(l) ? { exn: PO.exBy(l).n } : {}), rm: l.rm || '', x: l.x ? 1 : 0, cen: c.en || '', car: c.ar || '' }; }),
       apv: Object.fromEntries(Object.entries(A.t).map(([k, t]) => [k, { n: t.n, at: t.at }])), path: A.C.map(x => { const t = A.t[x.k]; return { k: x.k, en: x.en || '', ar: x.ar || '', n: t ? t.n : '', at: t ? t.at : '' }; }), str: r.str || null, prc: r.prc || null, ...STR.clsOf(r) }; },
   own(r) { const by = r.own || ((((r.apv || {}).h || []).slice(-1)[0] || {}).t || {}).prep; return by && by.by ? by.by === S.user.id : !r._by || r._by.startsWith(S.user.name); },
   // who must act now: the next approver of the path (the stores review is in the general Stores portal, 230)
@@ -16512,7 +16540,7 @@ PO.track = r => { const A = APV.state(r, 'po'), s = PO.stage(r), w = PO.where(r)
 
 /* ================= THE DECISION OF THE STORES ================= */
 Object.assign(PO, {
-  dbs: () => { const L = (PU.projs || []).map(x => S.db && S.db.id === x.id ? S.db : x.db); if (S.db && !L.includes(S.db)) L.push(S.db); return L; },
+  dbs: () => { const L = (PU.projs || []).map(x => S.db && S.db.id === x.id ? S.db : x.db); if (S.db && !S.db.kind && !L.includes(S.db)) L.push(S.db); return L; },   // 246: a portal database (kind) is not a project
   // the decision on an order of the project: only on the round it was taken for (sent), the newest decision wins; the same record on every device
   rule(r, v) { const s = PO.stage(r); if (!['st', 'prc', 'done'].includes(s) || ((r.sent || {}).at || '') !== (v.sent || '') || (r.str && r.str.at >= v.at) || ((r.apv || {}).notes || []).some(n => n.id === v._id)) return false;
     if (v.act === 'ret') { const A = APV.a(r), me = { by: v.by, n: v.n, ti: v.ti, at: v.at };
@@ -16547,8 +16575,11 @@ PO.sent = async (k = 'st') => { if (k === 'st') await PO.pull().catch(e => conso
   PO.dbs().forEach(db => SXP.with(db, () => live(S.db.pos || []).forEach(r => { const id = `${S.db.id}:${r._id}`, m = M.get(id); if (!IN.includes(PO.stage(r)) && !m) return; if (m && (m._at || '') >= (r._at || '')) { m.no = r.no; m.no0 = r.no0 || m.no0; return; }
     const p = S.db.project; M.set(id, Object.assign(PO.snap(r), { _id: id, _at: r._at, proj: { id: S.db.id, number: p.number, code: p.code, name: p.name, nameAr: p.nameAr || '' } })); })));
   return [...M.values()].filter(m => (k === 'pr' ? ['prc'] : IN).includes(m.stage)).sort((a, b) => String((b.sent || {}).at || b.date || '').localeCompare(String((a.sent || {}).at || a.date || ''))); };
+// 246: who reviews, and the company stores that can supply – set by the General Stores portal (src/gst246.js)
+PO.mayRev = async me => ENT.grants(me, 'st');
+PO.whs = async () => [{ v: 'main', nm: LBL('Main store', 'المستودع الرئيسي'), on: 1 }];
 PO.inbox = async (box, k = 'st') => {
-  const all = await PO.sent(k); if (!box.isConnected) return; const S0 = PO._ib = PO._ib || {}, U = S0[k] = S0[k] || { q: '', f: k === 'st' ? 'st' : '' }, W = new Map(all.map(m => [m, PO.where(m)]));
+  const all = await PO.sent(k), may = k === 'st' && await PO.mayRev(PU.me()); if (k === 'st') PO._nst = all.filter(m => m.stage === 'st').length; if (!box.isConnected) return; const S0 = PO._ib = PO._ib || {}, U = S0[k] = S0[k] || { q: '', f: k === 'st' ? 'st' : '' }, W = new Map(all.map(m => [m, PO.where(m)]));
   const FL = k === 'st' ? [['st', LBL('Awaiting review', 'بانتظار المراجعة'), m => m.stage === 'st'], ['prc', LBL('Sent to Procurement', 'أُرسل للمشتريات'), m => m.stage === 'prc'], ['done', LBL('From the company stores', 'من مخازن الشركة'), m => m.stage === 'done'], ['', LBL('All', 'الكل'), () => true]]
     : k === 'pr' ? [['', LBL('All', 'الكل'), () => true], ['op', LBL('Purchasing', 'قيد الشراء'), m => W.get(m).rp < 1], ['rc', LBL('Received', 'تم الاستلام'), m => W.get(m).rp >= 1]]
       : [['', LBL('All', 'الكل'), () => true], ['st', LBL('At the Stores', 'لدى المخازن'), m => m.stage === 'st'], ['prc', LBL('At Procurement', 'لدى المشتريات'), m => m.stage === 'prc' && W.get(m).rp < 1], ['rc', LBL('Received', 'تم الاستلام'), m => W.get(m).rp >= 1]];
@@ -16559,7 +16590,7 @@ PO.inbox = async (box, k = 'st') => {
   const draw = () => { const q = U.q.toLowerCase().trim(), L = PO.byNum(all, q, m => m.no) || (q ? DSR.find(all, q, m => DSR.n(hay(m))) : null) || all.filter(m => q ? 0 : (FL.find(x => x[0] === U.f) || FL[0])[2](m));   // a search looks in every order, whatever the button
     box.querySelector('[data-tb]').innerHTML = L.length ? `<div class="tw po-itw"><table class="t po-it"><colgroup><col style="width:150px"><col style="width:15%"><col><col style="width:128px"><col style="width:150px"><col style="width:276px"><col style="width:100px"></colgroup><thead><tr><th>${LBL('PO No.', 'رقم أمر الشراء')}</th><th>${LBL('Project', 'المشروع')}</th><th>${LBL('Items', 'الأصناف')}</th><th>${LBL('Priority / required by', 'الأهمية / مطلوب في')}</th><th>${LBL('Last approval', 'آخر تعميد بالموقع')}</th><th class="po-h5">${LBL('Where it is now', 'موقع الأمر الآن')}${PO.segH()}</th><th></th></tr></thead><tbody>${L.map(m => { const a = (m.path || []).filter(x => x.n).pop() || {};
       return `<tr class="clk" data-i="${all.indexOf(m)}"><td class="nw po-c1"><b dir="ltr">${h(m.no)}</b><small>${D.fmt(m.date)}${m.rev ? ` · Rev ${fmtN(m.rev)}` : ''}${m.no0 ? ` · <bdi dir="ltr">${h(m.no0)}</bdi>` : ''}</small></td><td dir="auto">${h(projTitle(m.proj || {}))}</td><td class="po-c2"><b dir="auto" title="${h(m.title || '')}">${h(m.title || '')}</b><small>${MQ.chip(MQ.overS(m))}${fmtN((m.lines || []).length)} ${LBL('items', 'صنف')}${m.loc ? ` · ${h(m.loc)}` : ''}</small></td><td class="nw po-c3">${PO.pb(m.pri)}<small>${D.fmt(m.need) || '—'}</small></td>
-        <td class="po-c1"><span>${h(a.n || '')}</span><small dir="ltr">${h(TS((m.sent || {}).at || a.at, 16))}</small></td><td class="po-c5">${PO.whereH(W.get(m))}</td><td class="i-nx">${k === 'st' && m.stage === 'st' ? `<button class="btn sm pri">${LBL('Review', 'مراجعة')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
+        <td class="po-c1"><span>${h(a.n || '')}</span><small dir="ltr">${h(TS((m.sent || {}).at || a.at, 16))}</small></td><td class="po-c5">${PO.whereH(W.get(m))}</td><td class="i-nx">${may && m.stage === 'st' ? `<button class="btn sm pri">${LBL('Review', 'مراجعة')}</button>` : ''}</td></tr>`; }).join('')}</tbody></table></div>`
       : `<div class="empty">${all.length ? LBL('No purchase order matches', 'لا يوجد أمر شراء مطابق') : k === 'pr' ? LBL('Nothing to purchase yet. An order appears here after the general Stores send it.', 'لا يوجد ما يُشترى بعد. يظهر الأمر هنا بعد أن ترسله المخازن العامة.') : LBL('No approved purchase order yet. An order appears here after its last approval in the project.', 'لا توجد أوامر شراء معمدة بعد. يظهر الأمر هنا بعد آخر تعميد في المشروع.')}</div>`;
     box.querySelectorAll('[data-i]').forEach(tr => tr.onclick = () => PO.review(all[+tr.dataset.i], k, () => PO.inbox(box, k))); };
   draw(); const qi = box.querySelector('[data-q]'); qi.oninput = () => { U.q = qi.value; draw(); };
@@ -16569,18 +16600,18 @@ PO.pctx = m => { const x = PO.dbs().find(d => m.proj && d.id === m.proj.id), id 
 PO.formDlg = m => { const ctx = PO.pctx(m); modal({ title: `<span dir="ltr">${h(m.no)}</span>`, size: 'xl po-pv', body: '<iframe class="sw-bdoc" data-f title="order"></iframe>', foot: `<button class="btn" data-p>${ic('print')}${LBL('Print', 'طباعة')}</button><span class="sp"></span><button class="btn" data-c>${LBL('Close', 'إغلاق')}</button>`, onMount: (el, close) => { PO.write(el.querySelector('[data-f]'), m, 1, ctx); el.querySelector('[data-c]').onclick = close; el.querySelector('[data-p]').onclick = () => PO.print(m, ctx); } }); };
 // what the other projects hold of an item: the projects on this device, else the balances they sent to the Stores portal
 PO.others = async pj => { const X = [], seen = new Set([pj]), add = (code, id, L) => { seen.add(id); L.forEach(m => { if (N(m.bal) > 0) X.push({ code, u: PO.uc(m.u), mk: m.mk || '', n: PO.norm(m.name), q: N(m.bal) }); }); };
-  PO.dbs().forEach(db => { if (db.id !== pj) SXP.with(db, () => { const B = STO.bal(); add(db.project.code || db.project.number || db.id, db.id, STO.mats().map(m => ({ mk: m.mk, name: m.name, u: m.u, bal: STO.qty(B, m._id) }))); }); });
+  PO.dbs().forEach(db => { if (db.id !== pj) SXP.with(db, () => { const B = STO.bal(); add(db.project.code || db.project.number || db.id, db.id, STO.mats().map(m => ({ mk: MDICT.al(m.mk), name: m.name, u: m.u, bal: STO.qty(B, m._id) }))); }); });
   live(((await PDB.get('st')).colls || {}).stores || []).forEach(s => { const p = s.proj || {}; if (p.id && s.items && !seen.has(p.id)) add(p.code || p.number || p.id, p.id, s.items); });
-  return { of: l => X.filter(x => x.u === PO.uc(l.u) && (l.mk && x.mk ? MDICT.cc(x.mk) === MDICT.cc(l.mk) : x.n === PO.norm(l.d))), codes: [...new Set(X.map(x => x.code).concat(PO.dbs().filter(d => d.id !== pj).map(d => d.project.code || d.project.number)))] }; };
+  return { of: l => X.filter(x => x.u === PO.uc(l.u) && (l.mk && x.mk && !MDICT.prov(x.mk) && !MDICT.prov(l.mk) ? MDICT.cc(x.mk) === MDICT.cc(l.mk) : x.n === PO.norm(l.d))), codes: [...new Set(X.map(x => x.code).concat(PO.dbs().filter(d => d.id !== pj).map(d => d.project.code || d.project.number)))] }; };
 
 /* one order in a portal. Stores: quantity approved, from the company stores, the rest to Procurement – or back to the site. Others read it. */
 PO.review = async (m, k, done, force) => {
-  const me = PU.me(), can1 = k === 'st' && ENT.grants(me, 'st'), ed = can1 && (m.stage === 'st' || !!force), re = can1 && !ed && ['prc', 'done'].includes(m.stage) && !PO.got(m), O = k === 'st' ? await PO.others((m.proj || {}).id) : null, main = LBL('Main store', 'المستودع الرئيسي');
+  const me = PU.me(), can1 = k === 'st' && await PO.mayRev(me), WH = await PO.whs(), ed = can1 && (m.stage === 'st' || !!force), re = can1 && !ed && ['prc', 'done'].includes(m.stage) && !PO.got(m), O = k === 'st' ? await PO.others((m.proj || {}).id) : null;
   const V = new Map((m.lines || []).map(l => [l.id, { q: PO.aq(l), ms: m.str ? PO.ms(l) : 0, src: l.src || '', rm: l.srm || '' }])), sv = ed || !!m.str, a = (m.path || []).filter(x => x.n);
-  const src = v => v === 'main' ? main : v;
+  const src = v => (WH.find(w => w.v === v) || { nm: v }).nm;
   const row = (l, i) => { const v = V.get(l.id), H = O ? O.of(l) : [];
     return `<tr data-l="${h(l.id)}"><td class="c">${i + 1}</td><td class="pr-d"><b dir="auto">${h(l.d)}</b><small>${h(LBL(l.cen || l.car, l.car || l.cen))}${l.sp ? ` · <span dir="auto">${h(l.sp)}</span>` : ''}</small>${l.rm ? `<small class="w" dir="auto">${h(l.rm)}</small>` : ''}${l.ic ? `<small class="po-ic" dir="auto">${LBL(...CIT.th)}: ${h(CIT.nmS(l))}</small>` : ''}${l.exn ? `<small class="w">${LBL('no activity – permitted by', 'بدون نشاط – بإذن')} ${h(l.exn)}</small>` : ''}</td><td class="c">${h(UNIT.nm(l.u))}</td><td class="c">${N(l.ps) ? PO.q2(l.ps) : `<span class="pq-no">${LBL('None', 'لا يوجد')}</span>`}</td><td class="c"><b>${PO.q2(l.q)}</b></td>
-      ${ed ? `<td class="c"><input class="in n" type="number" min="0" step="any" data-v="q" value="${h(v.q)}"></td><td class="c"><input class="in n" type="number" min="0" step="any" data-v="ms" value="${h(v.ms || '')}" placeholder="0">${H.map(x => `<a data-hv="${h(x.code)}|${x.q}">${h(x.code)}: ${PO.q2(x.q)}</a>`).join('')}</td><td><select class="in" data-v="src"><option value="main">${h(main)}</option>${O.codes.map(c => `<option value="${h(c)}" ${v.src === c ? 'selected' : ''}>${LBL('Project', 'مشروع')} ${h(c)}</option>`).join('')}</select></td><td class="c"><b data-by></b></td><td><input class="in" data-v="rm" value="${h(v.rm)}" dir="auto"></td>`
+      ${ed ? `<td class="c"><input class="in n" type="number" min="0" step="any" data-v="q" value="${h(v.q)}"></td><td class="c"><input class="in n" type="number" min="0" step="any" data-v="ms" value="${h(v.ms || '')}" placeholder="0">${H.map(x => `<a data-hv="${h(x.code)}|${x.q}">${h(x.code)}: ${PO.q2(x.q)}</a>`).join('')}</td><td><select class="in" data-v="src">${WH.filter(w => w.on || w.v === v.src).map(w => `<option value="${h(w.v)}" ${v.src === w.v ? 'selected' : ''}>${h(w.nm)}</option>`).join('')}${O.codes.map(c => `<option value="${h(c)}" ${v.src === c ? 'selected' : ''}>${LBL('Project', 'مشروع')} ${h(c)}</option>`).join('')}</select></td><td class="c"><b data-by></b></td><td><input class="in" data-v="rm" value="${h(v.rm)}" dir="auto"></td>`
         : sv ? `<td class="c"><b class="${PO.aq(l) !== N(l.q) ? 'chg' : ''}">${PO.q2(PO.aq(l))}</b></td><td class="c">${PO.ms(l) ? PO.q2(PO.ms(l)) : '—'}</td><td>${h(src(l.src || ''))}</td><td class="c"><b>${PO.q2(l.buy)}</b></td><td dir="auto">${h(l.srm || '')}</td>` : ''}</tr>`; };
   modal({ title: `<span dir="ltr">${h(m.no)}</span>${m.no0 ? ` <span class="tiny muted" dir="ltr">(${h(m.no0)})</span>` : ''}`, size: 'xl po-rv', body: `<div class="po-ri"><div><span>${LBL('Project', 'المشروع')}</span><b dir="auto">${h(projTitle(m.proj || {}))}</b></div>${a.map((x, i) => `<div><span>${i ? '✓ ' : ''}${h(PO.short(x))}</span><b>${h(x.n)}</b><small dir="ltr">${h(TS(x.at, 16))}</small></div>`).join('')}<div><span>${LBL('Priority / required by', 'الأهمية / مطلوب في')}</span><b>${PO.pb(m.pri)} ${D.fmt(m.need) || ''}</b></div>${m.loc ? `<div><span>${LBL('Location', 'الموقع')}</span><b dir="auto">${h(m.loc)}</b></div>` : ''}<div><span>${LBL('Where it is now', 'موقع الأمر الآن')}</span>${PO.whereH(PO.where(m), 1)}</div></div>
       ${(O2 => O2.length ? `<div class="notice bad po-ovn">${ic('warn')}<div>${MQ.overT(O2)}</div></div>` : '')(MQ.overS(m))}${m.just ? `<div class="notice" dir="auto">${h(m.just)}</div>` : ''}
@@ -16984,8 +17015,8 @@ const STR = {
   /* ---- writing: records together, one line in the log, then the stock copy and the portals ---- */
   put(L, act, detail, o = {}) { L.forEach(([coll, r]) => { const C = S.db[coll] = S.db[coll] || [], i = C.findIndex(x => x._id === r._id); stamp(r); if (i >= 0) C[i] = r; else C.push(r); });
     touch(act, detail); if (o.stock) { STO.stockSnap(); (o.po || []).forEach(id => { const p = PO.byId(id); if (p) PO.mirror(p); }); L.forEach(([coll, r]) => { if (coll === 'stx' && r.kind === 'in' && !r.dr) ['st', 'pr', 'fn'].forEach(k => STO.mirror(k, 'receipts', STR.snapG(r))); if (coll === 'stx' && r.kind === 'out') STO.mirror('st', 'issues', STR.snapO(r)); if (coll === 'stx' && r.kind === 'rtn' && !r.dr && (r.t === 'site' || APV.state(r, 'rts').st === 'ok')) (r.t === 'site' ? ['st'] : ['st', 'pr', 'fn']).forEach(k => STO.mirror(k, 'returns', STR.snapR(r))); }); } },
-  snapG(x) { const p = x.po && PO.byId(x.po); return { _id: x._id, no: x.no, date: x.date, src: STR.src(x), po: p ? { id: p._id, no: p.no, ...STR.clsOf(p) } : null, party: x.party || '', ref: x.ref || '', why: x.why || '', ok: x.ok || null, sgn: x.sgn || null, nos: x.nos || 0, cxl: x.cxl || null, lines: (x.lines || []).map(l => { const m = STO.mat(l.m) || {}; return { d: m.name || l.d, mk: m.mk || '', u: m.u || l.u, q: N(l.q), pl: l.pl || '', act: (PO.lnk(STR.asL(m)) || {}).code || '', ...CIT.snap(CIT.ofX(x, l)), rm: l.rm || '' }; }) }; },
-  snapO(x) { const r = STR.rec('mirs', x.mir) || {}; return { _id: x._id, no: x.no, date: x.date, mir: r.no || '', for: r.for || '', to: STR.toN(r), party: x.party || '', cxl: x.cxl || null, lines: (x.lines || []).map(l => { const m = STO.mat(l.m) || {}; return { d: m.name || '', mk: m.mk || '', u: m.u || '', q: N(l.q), ...CIT.snap(CIT.ofX(x, l)) }; }) }; },
+  snapG(x) { const p = x.po && PO.byId(x.po); return { _id: x._id, no: x.no, date: x.date, src: STR.src(x), po: p ? { id: p._id, no: p.no, ...STR.clsOf(p) } : null, party: x.party || '', ref: x.ref || '', why: x.why || '', ok: x.ok || null, sgn: x.sgn || null, nos: x.nos || 0, cxl: x.cxl || null, lines: (x.lines || []).map(l => { const m = STO.mat(l.m) || {}; return { d: m.name || l.d, mk: MDICT.al(m.mk), u: m.u || l.u, q: N(l.q), pl: l.pl || '', act: (PO.lnk(STR.asL(m)) || {}).code || '', ...CIT.snap(CIT.ofX(x, l)), rm: l.rm || '' }; }) }; },
+  snapO(x) { const r = STR.rec('mirs', x.mir) || {}; return { _id: x._id, no: x.no, date: x.date, mir: r.no || '', for: r.for || '', to: STR.toN(r), party: x.party || '', cxl: x.cxl || null, lines: (x.lines || []).map(l => { const m = STO.mat(l.m) || {}; return { d: m.name || '', mk: MDICT.al(m.mk), u: m.u || '', q: N(l.q), ...CIT.snap(CIT.ofX(x, l)) }; }) }; },
   // how far a purchase order is closed by its receipts: full / part, travels with every copy of the order
   clsOf(r) { if (!['st', 'prc', 'done'].includes(PO.stage(r))) return {}; const p = PO.rPct(r); if (!p) return {}; const at = (S.db.stx || []).filter(x => x.kind === 'in' && x.po === r._id && STO.on(x)).map(x => (x.ok || {}).at || x.date || '').sort().pop(); return { cls: { st: p >= 1 ? 'full' : 'part', pct: Math.floor(p * 100), at } }; },
   // a receipt in force whose signed note is still missing (a return from the site needs none)
@@ -17725,7 +17756,7 @@ STR.stuck = x => { const live1 = f => live(S.db.stx || []).find(y => y.kind === 
   if (x.kind !== 'rtn' || x.t !== 'site' || !STO.on(x)) return ''; const by = f => { const M = new Map(); x.lines.filter(f).forEach(l => { const k = `${l.gr}|${l.m}`; M.set(k, [l, (M.get(k) || [0, 0])[1] + N(l.q)]); }); return [...M.values()]; };
   const g = by(l => l.why !== 'dmg').find(([l]) => STR.fig(l.m).bal - sum(x.lines.filter(z => z.m === l.m && z.why !== 'dmg'), z => N(z.q)) < -STR.E), dm = by(l => l.why === 'dmg').find(([l, n]) => STR.dmOf(l.gr, l.m) - n < -STR.E);
   return g || dm ? `${LBL('Its quantity was issued or returned again', 'صُرفت كميته أو أُعيدت بعد ذلك')}: ${STO.mName((g || dm)[0].m)}` : ''; };
-STR.snapR = x => { const p = x.po && PO.byId(x.po), g = x.grn && STR.rec('stx', x.grn), q = x.mir && STR.rec('mirs', x.mir); return { _id: x._id, no: x.no, date: x.date, t: x.t, party: x.party || '', rep: x.rep || '', mir: q ? q.no : '', grn: g ? g.no : '', po: p ? { id: p._id, no: p.no, ...STR.clsOf(p) } : null, ok: x.ok || (x.apv && x.apv.ok ? { at: x.apv.ok } : null), cxl: x.cxl || null, lines: (x.lines || []).map(l => { const m = STO.mat(l.m) || {}; return { d: m.name || l.d, mk: m.mk || '', u: m.u || l.u, q: N(l.q), pl: l.pl || '', why: (STR.WHY[x.t][l.why] || [''])[0], bad: l.bad || l.why === 'dmg' ? 1 : 0, src: l.gr ? STR.grN(l.gr).join(' · ') : '', act: (PO.lnk(STR.asL(m)) || {}).code || '', ...CIT.snap(CIT.ofX(x, l)), rm: l.rm || '' }; }) }; };
+STR.snapR = x => { const p = x.po && PO.byId(x.po), g = x.grn && STR.rec('stx', x.grn), q = x.mir && STR.rec('mirs', x.mir); return { _id: x._id, no: x.no, date: x.date, t: x.t, party: x.party || '', rep: x.rep || '', mir: q ? q.no : '', grn: g ? g.no : '', po: p ? { id: p._id, no: p.no, ...STR.clsOf(p) } : null, ok: x.ok || (x.apv && x.apv.ok ? { at: x.apv.ok } : null), cxl: x.cxl || null, lines: (x.lines || []).map(l => { const m = STO.mat(l.m) || {}; return { d: m.name || l.d, mk: MDICT.al(m.mk), u: m.u || l.u, q: N(l.q), pl: l.pl || '', why: (STR.WHY[x.t][l.why] || [''])[0], bad: l.bad || l.why === 'dmg' ? 1 : 0, src: l.gr ? STR.grN(l.gr).join(' · ') : '', act: (PO.lnk(STR.asL(m)) || {}).code || '', ...CIT.snap(CIT.ofX(x, l)), rm: l.rm || '' }; }) }; };
 
 /* ---------- The item (cost account) of every row of a purchase order and an issue request (decision 240, 24-Dec-2026) ----------
    Yasser: «اضف خانة البند وفق ما تراه مناسبا». The item of the items & activities dictionary is the account the cost is collected on (materials, labour,
@@ -20756,7 +20787,9 @@ const PDB = {
     clearTimeout(PDB['_t' + k]); PDB['_t' + k] = setTimeout(() => PDB.sync(k, false).catch(() => { }), 4000);
   },
   /* download → merge → upload with If-Match (retries on concurrent writes) – the same rules as a project database */
-  async sync(k, interactive) {
+  _run: {},
+  sync(k, interactive) { if (PDB._run[k] && interactive) return PDB._run[k].catch(() => { }).then(() => PDB.sync(k, true)); return PDB._run[k] || (PDB._run[k] = PDB._sync(k, interactive).finally(() => { delete PDB._run[k]; })); },
+  async _sync(k, interactive) {
     const e = PDB.entry(k); if (!e) return null;
     if (!CLOUD.available()) { PDB.st[k] = { s: 'err', m: T('cl_e_unavail') }; return null; }
     PDB.st[k] = { s: 'busy' };
@@ -20764,12 +20797,15 @@ const PDB = {
       const L = (await PDB.local(k)) || {}, cur = L.item === e.ref.itemId || !L.item ? L.db || null : null;
       for (let i = 0; i < 4; i++) {
         const meta = await CLOUD.meta(e.ref, interactive);
-        if (cur && !L.dirty && meta.eTag && meta.eTag === L.eTag) { PDB.st[k] = { s: 'ok' }; await IDB.put('meta', PDB.MK(k), { ...L, at: nowISO() }); return cur; }
+        if (cur && !L.dirty && meta.eTag && meta.eTag === L.eTag) { PDB.st[k] = { s: 'ok' }; const now = (await PDB.local(k)) || L; await IDB.put('meta', PDB.MK(k), { ...now, at: nowISO() }); return now.db; }
         const text = await CLOUD.download(e.ref, meta, interactive); let remote = null;
         if (text) { try { remote = JSON.parse(text); } catch (x) { throw cerr('json'); } if (!PDB.valid(remote, k)) throw cerr('json'); if ((remote.schema || 1) > PDB.SCHEMA) throw cerr('newer'); }
         const M = cur && remote ? PDB.merge(cur, remote) : remote || cur || PDB.empty(k), out = JSON.stringify(M); let eTag = meta.eTag;
         if (out !== text) { try { eTag = (await CLOUD.upload(e.ref, out, meta.eTag, interactive)).eTag; } catch (x) { if (x.code === 'conflict' && i < 3) continue; throw x; } }
-        await IDB.put('meta', PDB.MK(k), { db: M, eTag, item: e.ref.itemId, at: nowISO() }); PDB.st[k] = { s: 'ok' }; return M;
+        // 246: a record saved while the file was on its way is merged in and sent with the next sync (in the queue of the portal writes, STO._mq)
+        const done = STO._mq.then(async () => { const now = (await PDB.local(k)) || {}, late = !!now.db && now.db._at !== (L.db || {})._at, F = late ? PDB.merge(M, now.db) : M;
+          await IDB.put('meta', PDB.MK(k), { db: F, eTag, item: e.ref.itemId, at: nowISO(), ...(late ? { dirty: 1 } : {}) }); if (late) { clearTimeout(PDB['_t' + k]); PDB['_t' + k] = setTimeout(() => PDB.sync(k, false).catch(() => { }), 4000); } return F; });
+        STO._mq = done.catch(() => { }); const F = await done; PDB.st[k] = { s: 'ok' }; return F;
       }
       throw cerr('busy');
     } catch (x) { PDB.st[k] = { s: x && x.code === 'auth_required' ? 'auth' : 'err', m: cloudMsg(x) }; throw x; }
@@ -30125,6 +30161,287 @@ window.addEventListener('beforeunload', e => { if (S.db && S.user && S.portal !=
     if (n > 800 && !(await confirmBox(`${LBL('The sheet prints the activities of the list as filtered now:', 'تطبع الورقة أنشطة القائمة حسب الفلاتر الحالية:')} <b>${fmtN(n)}</b> ${LBL('activities, about', 'نشاط، أي حوالي')} <b>${fmtN(Math.ceil(n / 11))}</b> ${LBL('pages. Filter the list first for a shorter sheet.', 'صفحة. استخدم الفلاتر أولاً لطباعة أقصر.')}`, LBL('Print all', 'طباعة الكل')))) return;
     return p0(page); };
 }
+
+/* ---------- decision 246 (24-Dec-2026): the General Stores portal, step 1 of 6 – the foundation ----------
+   Plan approved by Yasser on 24-Dec-2026. The portal opens on the frame of Data Collection (top bar, side menu, page) instead of the concept page:
+   - GS: the frame. S.portal = 'st' and S.db = a view of the portal database (PDB 'st') in the shape of a project database, so the shared screens (approval
+     paths, materials dictionary, later the store screens) work in it unchanged. It is never a project: touch / saveLocal write to the portal database
+     (through the queue STO._mq), and IDB 'projects' refuses it.
+   - Pages: purchase orders review (PO.inbox, as it was) · materials dictionary · permissions and settings. The pages of steps 2–6 are added when they are built.
+   - Roles (members[] of the portal database): stores manager, main store keeper, view only. Until a stores manager is named, whoever holds the portal
+     reviews the orders, as before. The platform manager holds every right.
+   - Approval paths (colls.cfg › apv): transfer between projects, purchase for the main store, stock count – used by the steps that follow.
+   - Stores (colls.whs): one main store ('main', GS-01), others can be added; the stores of the projects are listed by themselves.
+   - MDX: one company code for the materials added inside the projects. The project sends its additions (mdadd); the stores manager gives each a company
+     code (numbers 101–999) or says it is a material that exists (mdsrv). Every project on the device receives the company materials (co) and its own
+     additions point to the company code (to). Nothing recorded is rewritten: the old code is read as the new one (MDICT.al). */
+const GS = {
+  on: () => S.portal === 'st',
+  STEP: 1, STEPS: 6,
+  d: null,   // the portal database as last read
+  RO: { mgr: ['Stores manager', 'مدير المخازن'], kpr: ['Main store keeper', 'أمين المستودع'], view: ['View only', 'اطلاع فقط'] },
+  RD: { mgr: ['Reviews the purchase orders, approves transfers and counts, gives the company codes of materials', 'يراجع أوامر الشراء، ويعتمد التحويلات والجرد، ويعطي أكواد المواد على مستوى الشركة'],
+    kpr: ['Receives, issues and counts in the main store (step 2). Sees the orders and the dictionary', 'يستلم ويصرف ويجرد في المستودع (الخطوة 2). ويطّلع على الأوامر والقاموس'],
+    view: ['Sees the purchase orders only: procurement, finance, management', 'يطّلع على أوامر الشراء فقط: المشتريات والمالية والإدارة'] },
+  mem: d => live((d || {}).members || []),
+  hasMgr: d => GS.mem(d).some(m => m.role === 'mgr' && ENT.grants(PU.get(m.pu), 'st')),
+  /* adm = platform manager · mgr · kpr · view · open = holds the portal while no stores manager is named yet */
+  role(u, d) { if (!ENT.grants(u, 'st')) return ''; if (u.pman) return 'adm'; const m = GS.mem(d || GS.d).find(x => x.pu === u._id); return m && GS.RO[m.role] ? m.role : GS.hasMgr(d || GS.d) ? 'view' : 'open'; },
+  me: () => GS.role(PU.me()),
+  can: k => ({ rev: ['adm', 'mgr', 'open'], dic: ['adm', 'mgr'], whs: ['adm', 'mgr'], set: ['adm'] }[k] || []).includes(GS.me()),
+  PG: [
+    { k: 'orders', i: 'cart', g: 'req', t: ['Purchase orders review', 'مراجعة أوامر الشراء'], s: ['Purchase orders', 'أوامر الشراء'], r: ['adm', 'mgr', 'kpr', 'view', 'open'] },
+    { k: 'dict', i: 'layers', g: 'set', t: ['Materials dictionary', 'قاموس المواد'], r: ['adm', 'mgr', 'kpr', 'open'] },
+    { k: 'set', i: 'gear', g: 'set', t: ['Permissions & settings', 'الصلاحيات والإعدادات'], s: ['Settings', 'الإعدادات'], r: ['adm', 'mgr'] }],
+  GR: [['req', 'Requests of the projects', 'طلبات المشاريع'], ['set', 'Setup', 'الإعداد']],
+  pages: () => GS.PG.filter(p => p.r.includes(GS.me())),
+  nm: p => LBL(...p.t), sn: p => LBL(...(p.s || p.t)),   // sn = the short name on the icon rail and the phone bar
+  /* approval paths of the portal. No names on a step: prep = the keepers and the manager, mgr = the stores manager, spm = the project manager of the
+     supplying project (from its purchase order path), ed = the platform manager */
+  KINDS: { gtrf: ['Transfer between projects', 'التحويل بين المشاريع'], gpur: ['Purchase for the main store', 'الشراء للمستودع الرئيسي'], gcnt: ['Stock count of the main store', 'جرد المستودع الرئيسي'] },
+  AUTO: () => ({ prep: LBL('the keeper or the stores manager', 'أمين المستودع أو مدير المخازن'), mgr: LBL('whoever has the role «Stores manager»', 'من له دور «مدير المخازن»'), spm: LBL('the project manager of the supplying project (from its purchase order path)', 'مدير المشروع المورِّد (من مسار أوامر الشراء في مشروعه)'), x: LBL('the platform manager until names are set', 'مدير المنصة حتى تُحدد الأسماء') }),
+
+  /* ---------- the database of the portal ---------- */
+  view(d) {
+    const id = IDENT(ENT.identDb()), p = ENT.co('st'), C = d.colls || {}, db = { id: d.id, kind: 'portal' }; COLLS.forEach(k => { db[k] = []; });
+    return Object.assign(db, { project: { number: PDB.cfg().code, code: 'GS', name: p.en, nameAr: p.ar, contractor: id.name, companyName: id.name, companyNameAr: id.nameAr, companyLogo: id.logo, logos: {} },
+      lists: clone(DEFAULT_LISTS), updates: {}, presence: {}, security: { pins: {} }, audit: [], pusers: PU.list(), mdict: clone(C.mdict || []), apv: clone((live(C.cfg || []).find(r => r._id === 'apv') || {}).v || {}), _at: d._at });
+  },
+  user(u, d) { const r = GS.role(u, d); return { id: u._id, pu: u._id, name: u.name, title: u.title || LBL(...(GS.RO[r] || ['', ''])), role: 'viewer', pman: !!u.pman, perms: [PV, ...(['adm', 'mgr'].includes(r) ? ['lists', 'mdict_add'] : [])] }; },
+  /* every write: in the queue of the portal copies, on the newest copy; the shared file follows (PDB.save) */
+  write(fn, act, detail) { const p = STO._mq.then(async () => { const d = await PDB.get('st'); d.colls = d.colls || {}; d.members = d.members || []; fn(d); await PDB.save('st', d, act || 'general stores', detail || ''); GS.d = d; }); STO._mq = p.catch(e => { console.warn('general stores', e); }); return p; },
+  up(d, coll, rec) { const L = coll === 'members' ? d.members : (d.colls[coll] = d.colls[coll] || []), i = L.findIndex(x => x._id === rec._id); rec._at = nowISO(); rec._by = PU.by(); if (i >= 0) L[i] = rec; else L.push(rec); return rec; },
+  // what the shared screens changed in S.db: the company dictionary and the approval paths
+  flush(act, detail) { const M = clone(S.db.mdict || []), A = clone(S.db.apv || {});
+    return GS.write(d => { const L = d.colls.mdict = d.colls.mdict || [], ix = new Map(L.map((r, i) => [r._id, i]));
+      M.forEach(r => { const i = ix.get(r._id), o = i === undefined ? null : L[i]; if (o && (o._at || '') >= (r._at || '')) return; if (o && o.fr) r.fr = o.fr; if (o) L[i] = r; else L.push(r); });
+      const C = d.colls.cfg = d.colls.cfg || [], c = C.find(r => r._id === 'apv'); if (A._at && (!c || (c._at || '') < A._at)) { const r = { _id: 'apv', v: A, _at: A._at, _by: A._by || '' }; if (c) Object.assign(c, r); else C.push(r); }
+    }, act, detail).then(() => MDX.apply()); },
+  async read() { await STO._mq; return (GS.d = await PDB.get('st')); },
+  // the newest copy on the screen (after a sync or a write); not under an open window
+  async fresh(keep) { const d = await GS.read(); if (!GS.on() || document.querySelector('.ov')) return; const me = PU.me(); if (!GS.role(me, d)) return SCR.portals(); S.db = GS.view(d); S.user = GS.user(me, d); _dbVer++; render(keep !== false); },
+  async sync(ask) { if (!PDB.entry('st')) return; const a = (GS.d || {})._at; try { await PDB.sync('st', !!ask); } catch (e) { if (ask) toast(cloudMsg(e), 'bad'); } if (!GS.on()) return; await MDX.apply(); if (((await PDB.get('st'))._at || '') !== (a || '')) await GS.fresh(); else GS.chip(); },
+
+  /* ---------- in and out ---------- */
+  async enter(lg) {
+    const me = PU.me(), d = await GS.read(); if (!GS.role(me, d)) { S.ui.co = null; return showLogin(); }
+    S.dir = null; S.cloud = null; S.db = GS.view(d); S.user = GS.user(me, d); S.portal = 'st'; _dbVer++; GS.K0 = APV.KINDS; APV.KINDS = GS.KINDS; S.page = 'orders'; S.ui.gsSet = S.ui.gsDic = S.ui.dd = null; GS.dirty = null;
+    if (lg) lg.remove(); THM.scope('app'); render(); DEVC.enter(document.getElementById('app')); NAVH.mark(); GS.sync(false);
+  },
+  drop() { if (GS.K0) APV.KINDS = GS.K0; APV.cfgNote = ''; S.db = null; S.user = null; S.portal = null; _dbVer++; },
+  async leave() { document.querySelectorAll('[data-out],[data-tops],[data-cmps]').forEach(b => { b.disabled = true; });
+    try { await STO._mq; const L = await PDB.local('st'); if (L && L.dirty && PDB.entry('st')) await Promise.race([PDB.sync('st', false), new Promise(r => setTimeout(r, 6000))]); } catch (e) { /* sent with the next opening */ }
+    GS.drop(); },
+
+  /* ---------- the frame ---------- */
+  bar() {
+    const id = IDENT(S.db), ar = S.lang === 'ar', nm = (ar && id.nameAr) || id.name || LBL('Contracting company', 'شركة المقاولات'), p = ENT.co('st'), t = h(LBL('Back to the portals screen – you stay signed in', 'العودة لشاشة البوابات – مع بقاء الدخول'));
+    return `<header id="ctb" dir="${ar ? 'rtl' : 'ltr'}"><div class="cm-id">${id.logo ? `<span class="cm-lg im"><img src="${id.logo}" alt=""></span>` : `<span class="cm-lg">${h(CMD.ini(nm))}</span>`}<span class="cm-nm"><b dir="auto">${h(nm)}</b><small>${LBL('Projects & Operations Control Platform', 'منصة التحكم بالمشاريع والعمليات')}</small></span></div>
+      <div class="cm-seg" role="tablist"><button class="on" role="tab" aria-selected="true">${gateIc('st')}<span>${h(ENT.nm(p))}</span></button><button data-cmps title="${t}">${ic('home')}<span>${LBL('Portals', 'البوابات')}</span></button></div>
+      <button class="cm-q" data-cmq title="Ctrl + K">${ic('search')}<span>${LBL('Search a page or go to…', 'ابحث عن صفحة أو انتقل إلى…')}</span><kbd>Ctrl K</kbd></button>
+      <button class="cm-me" data-cmme title="${h(S.user.name)}"><span class="cm-av">${h(CMD.ini(S.user.name))}</span><span class="cm-mn"><b dir="auto">${h(S.user.name)}</b><small dir="auto">${h(GS.roleN(GS.me()))}</small></span><i class="pu-cv"></i></button></header>`;
+  },
+  roleN: r => r === 'adm' ? LBL('Platform manager', 'مدير المنصة') : r === 'open' ? LBL('Review of the orders', 'مراجعة الأوامر') : LBL(...(GS.RO[r] || ['', ''])),
+  cnt: k => k === 'orders' ? PO._nst || 0 : k === 'dict' ? GS._nad || 0 : 0,
+  side() { const P = GS.pages(), W = CMD.wide();
+    return `<aside id="side" class="gs-side" dir="${S.lang === 'ar' ? 'rtl' : 'ltr'}"><button class="cm-rt" type="button" data-rail title="${h(W ? LBL('Icon rail', 'شريط الأيقونات') : LBL('Full menu', 'القائمة الكاملة'))}">${ic(W ? 'chev' : 'menu')}</button>
+      <nav>${GS.GR.map(([g, en, ar]) => { const L = P.filter(p => p.g === g); return L.length ? `<div class="gw ${L.some(p => p.k === S.page) ? 'act' : ''}"><div class="grp"><span>${h(LBL(en, ar))}</span></div><div class="gi">${L.map(p => `<a class="nv ${p.k === S.page ? 'on' : ''}" data-nav="${p.k}" tabindex="0" title="${h(GS.nm(p))}">${ic(p.i)}<span>${h(W ? GS.nm(p) : GS.sn(p))}</span><em class="cnt" data-cn="${p.k}" hidden></em></a>`).join('')}</div></div>` : ''; }).join('')}</nav>
+      <div class="foot"><button data-reload></button><button data-lang></button><button data-mypin></button><button data-out></button></div></aside>`; },
+  badge() { document.querySelectorAll('#side.gs-side [data-cn]').forEach(e => { const n = GS.cnt(e.dataset.cn); e.textContent = n > 99 ? '99+' : n; e.hidden = !n; }); },
+  async chip() { const c = document.getElementById('gsSync'); if (!c) return; const st = await PDB.state('st'); if (!c.isConnected) return; c.innerHTML = PDB.chip(st); c.disabled = !st.e; c.title = st.e ? LBL('Sync now', 'مزامنة الآن') : LBL('The portal database is not linked: the data stays on this device', 'قاعدة البوابة غير مربوطة: البيانات على هذا الجهاز فقط'); c.onclick = async () => { c.disabled = true; await GS.sync(true); GS.chip(); }; },
+  shell() {
+    const de = document.documentElement, ar = S.lang === 'ar', pg = GS.PG.find(p => p.k === S.page); de.lang = S.lang; de.dir = ar ? 'rtl' : 'ltr';
+    de.classList.remove('cmd-rp'); de.classList.add('cmd'); de.classList.toggle('cmd-wide', CMD.wide());
+    const app = document.getElementById('app'), nav0 = app.querySelector('#side nav'), sc = nav0 ? nav0.scrollTop : 0;
+    app.innerHTML = `${GS.bar()}${GS.side()}<main id="main"><header id="top"><div class="ttl">${h(GS.nm(pg))}</div><span class="sp"></span><button class="gs-sy" id="gsSync" type="button"></button><div class="thm-pb"></div></header>
+      <div class="devb dc" role="note">${ic('warn')}<b>${LBL('Under development', 'قيد التطوير')}</b><span>${LBL(`Step ${GS.STEP} of ${GS.STEPS}: the pages of the main store and the transfers follow`, `الخطوة ${GS.STEP} من ${GS.STEPS}: تليها صفحات المستودع الرئيسي والتحويلات`)}</span></div><section id="view"></section><footer id="sig">${sigHTML(false)}</footer></main>`;
+    const q = s => app.querySelector(s), nv = q('#side nav'); nv.scrollTop = sc;
+    q('[data-cmps]').onclick = () => GS.go(() => SCR.portals()); q('[data-cmq]').onclick = () => THM.kOpen(); q('[data-cmme]').onclick = e => CMD.menu(e.currentTarget);
+    q('[data-rail]').onclick = () => { THM.set('rail', CMD.wide()); render(true); };
+    app.querySelectorAll('#side [data-nav]').forEach(a => { a.onclick = () => go(a.dataset.nav); a.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } }; });
+    q('[data-lang]').onclick = () => GS.go(() => { S.lang = ar ? 'en' : 'ar'; savePrefs(); render(); }); q('[data-mypin]').onclick = changeMyPin; q('[data-out]').onclick = () => GS.go(signOut);
+    TBX.put(q('#ctb'), q('.cm-me')); THM.apply(); THM.bottom(); const bn = document.getElementById('thmBn');
+    if (bn) { bn.insertAdjacentHTML('afterbegin', GS.pages().map(p => `<button data-bn="${p.k}" class="${p.k === S.page ? 'on' : ''}">${ic(p.i)}<span>${h(GS.sn(p))}</span></button>`).join('')); bn.querySelectorAll('[data-bn]').forEach(b => b.onclick = () => go(b.dataset.bn)); }
+    GS.badge(); GS.chip();
+  },
+  // unsaved changes of the settings are asked about before the page is left
+  async go(fn) { if (GS.dirty && !(await confirmBox(LBL('Your changes on this page are not saved. Leave anyway?', 'تغييراتك في هذه الصفحة لم تُحفظ. المتابعة على أي حال؟'), LBL('Leave without saving', 'خروج بدون حفظ'), true))) return; GS.dirty = null; return fn(); },
+  draw(keep) {
+    document.querySelectorAll('.mspop').forEach(p => p.remove()); if (!GS.pages().some(p => p.k === S.page)) S.page = 'orders'; fitBox._f = null;
+    const v0 = document.getElementById('view'), sc = keep && v0 ? v0.scrollTop : 0; GS.shell(); const v = document.getElementById('view');
+    try { GS.P[S.page](v); } catch (e) { console.error(e); v.innerHTML = `<div class="notice bad">${ic('warn')}<div>${h(e.stack || e.message)}</div></div>`; } if (keep) v.scrollTop = sc; NAVH.mark();
+  },
+  P: {}
+};
+PO.mayRev = async me => ['adm', 'mgr', 'open'].includes(GS.role(me, await PDB.get('st')));
+
+/* ================= PAGE: PURCHASE ORDERS REVIEW (as it was, on its own page) ================= */
+GS.P.orders = v => { v.innerHTML = '<section class="cpc po-ibx gs-c" data-poin></section>'; const b = v.firstChild; PO.inbox(b, 'st').then(() => GS.badge()).catch(e => { b.innerHTML = `<div class="empty">${h(e.message || e)}</div>`; }); MDX.count(); };
+{ const i0 = PO.inbox; PO.inbox = async function (box, k) { const r = await i0.apply(this, arguments); if (GS.on() && (k || 'st') === 'st') GS.badge(); return r; }; }
+
+/* ================= STORES ================= */
+const WHS = {
+  MAIN: () => ({ _id: 'main', no: 'GS-01', ar: 'المستودع الرئيسي', en: 'Main store', loc: '', on: 1 }),
+  all(d) { const L = live(((d || GS.d || {}).colls || {}).whs || []); return [L.find(w => w._id === 'main') || WHS.MAIN(), ...L.filter(w => w._id !== 'main').sort((a, b) => String(a.no).localeCompare(String(b.no)))]; },
+  nm: w => LBL(w.en || w.ar, w.ar || w.en),
+  next(d) { const n = Math.max(1, ...((((d || GS.d || {}).colls || {}).whs) || []).map(w => Number(String(w.no || '').replace(/\D/g, '')) || 0)) + 1; return `GS-${String(n).padStart(2, '0')}`; },
+  form(w0) { const w = w0 || { no: WHS.next(), on: 1 }, main = w._id === 'main';
+    modal({ title: `${w0 ? LBL('Store', 'مستودع') : LBL('New store', 'مستودع جديد')} <bdi dir="ltr">${h(w.no)}</bdi>`, size: 'md', body: `<div class="fgrid"><label class="f"><span class="fll">${LBL('Name (Arabic)', 'الاسم (عربي)')} <span class="req">*</span></span><input class="in" data-ar dir="rtl" value="${h(w.ar || '')}"></label><label class="f">${LBL('Name (English)', 'الاسم (إنجليزي)')}<input class="in" data-en dir="ltr" value="${h(w.en || '')}"></label>
+        <label class="f w2">${LBL('Location', 'الموقع')}<input class="in" data-loc dir="auto" value="${h(w.loc || '')}"></label>${main ? '' : `<label class="chk w2"><input type="checkbox" data-on ${w.on ? 'checked' : ''}>${LBL('In use', 'مستخدم')}</label>`}</div>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${ic('ok')}${T('save')}</button>`,
+      onMount: (el, close) => { const V = k => el.querySelector(`[data-${k}]`).value.trim(); el.querySelector('[data-c]').onclick = close;
+        el.querySelector('[data-s]').onclick = async e => { const ar = V('ar'), en = V('en'); if (!ar && !en) return toast(LBL('Enter the name', 'أدخل الاسم'), 'bad'); if (!GS.can('whs')) return;
+          if (WHS.all().some(x => x._id !== w._id && [x.ar, x.en].some(n => n && [ar, en].some(y => y && DSR.n(y) === DSR.n(n))))) return toast(LBL('This name is used by another store', 'هذا الاسم مستخدم لمستودع آخر'), 'bad');
+          e.currentTarget.disabled = true; let no = w.no; await GS.write(d => { if (!w0) no = WHS.next(d); GS.up(d, 'whs', { _id: w._id || 'wh_' + uid(), no, ar: ar || en, en: en || ar, loc: V('loc'), on: main || el.querySelector('[data-on]').checked ? 1 : 0 }); }, 'store saved', `${no} · ${ar || en}`);
+          toast(T('saved'), 'ok'); close(); GS.fresh(); }; } }); }
+};
+PO.whs = async () => WHS.all(await PDB.get('st')).map(w => ({ v: w._id === 'main' ? 'main' : w.no, nm: WHS.nm(w), on: w.on }));
+
+/* ================= PAGE: PERMISSIONS AND SETTINGS ================= */
+GS.P.set = v => {
+  const st = S.ui.gsSet = S.ui.gsSet || 'rol', TB = [['rol', LBL('Roles and approval paths', 'الأدوار ومسارات التعميد')], ['whs', LBL('Stores', 'المستودعات')], ['db', LBL('Database and links', 'القاعدة والربط')]];
+  v.innerHTML = `<div class="gs-tb" role="tablist">${TB.map(([k, l]) => `<button role="tab" class="${k === st ? 'on' : ''}" aria-selected="${k === st}" data-gt="${k}">${h(l)}</button>`).join('')}</div><div data-b></div>`;
+  v.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => GS.go(() => { S.ui.gsSet = b.dataset.gt; render(); })); const b = v.querySelector('[data-b]');
+  ({ rol: GS.roles, whs: GS.stores, db: GS.link }[st])(b); };
+GS.roles = box => {
+  const ed = GS.can('set'), P = PU.list().filter(u => ENT.grants(u, 'st')), M = new Map(GS.mem(GS.d).map(m => [m.pu, m])), W = new Map(P.filter(u => !u.pman).map(u => [u._id, { role: (M.get(u._id) || {}).role || '', whs: ((M.get(u._id) || {}).whs || []).slice() }])), was = JSON.stringify([...W]), H = WHS.all().filter(w => w.on), AU = GS.AUTO();
+  const noM = !GS.hasMgr(GS.d), step = (s, i) => { const N1 = (s.users || []).map(APV.pname).filter(Boolean); return `${i ? `<span class="p23p-ar">${S.lang === 'ar' ? '←' : '→'}</span>` : ''}<div class="p23p-s"><div class="h"><i>${i + 1}</i><b>${h(APV.sname(s))}</b></div><div class="p23p-ch">${N1.length ? N1.map(n => `<span class="n">${h(n)}</span>`).join('') : `<span class="d">${h(AU[s.k] || AU.x)}</span>`}</div></div>`; };
+  const draw = () => {
+    box.innerHTML = `<div class="p23p"><section class="p23p-c"><header><h4>${LBL('Roles', 'الأدوار')}</h4><span>${LBL('Whoever holds the portal (Platform users › company portals) and what they do in it', 'من مُنح البوابة (مستخدمو المنصة › بوابات الشركة) ودوره داخلها')}</span></header>
+        ${noM ? `<div class="notice warn">${ic('warn')}<div>${LBL('No stores manager is named yet: until then everyone who holds the portal may review the purchase orders.', 'لم يُحدد مدير المخازن بعد: وحتى تحديده يراجع أوامر الشراء كل من مُنح البوابة.')}</div></div>` : ''}
+        <div class="tw"><table class="sp-t gs-ro"><thead><tr><th>${LBL('User', 'المستخدم')}</th><th>${LBL('Role', 'الدور')}</th><th>${LBL('What they do', 'ما يقوم به')}</th></tr></thead><tbody>${P.map(u => { const w = W.get(u._id), r = w && w.role;
+          return `<tr data-u="${h(u._id)}"><td class="u"><b dir="auto">${h(u.name)}</b><div><bdi>${h(u.title || '')}</bdi></div></td><td>${u.pman ? `<span class="p23-pm">${LBL('Platform manager – all rights', 'مدير المنصة – كل الصلاحيات')}</span>` : `<select class="in" data-r ${ed ? '' : 'disabled'}><option value="">${LBL('Not set', 'لم يُحدد')}</option>${Object.entries(GS.RO).map(([k, n]) => `<option value="${k}" ${r === k ? 'selected' : ''}>${h(LBL(...n))}</option>`).join('')}</select>${r === 'kpr' && H.length > 1 ? `<div class="gs-wh">${H.map(x => `<label class="chk"><input type="checkbox" data-w="${h(x._id)}" ${w.whs.includes(x._id) ? 'checked' : ''} ${ed ? '' : 'disabled'}>${h(WHS.nm(x))}</label>`).join('')}</div>` : ''}`}</td>
+            <td class="gs-rd">${h(u.pman ? '' : r ? LBL(...GS.RD[r]) : noM ? LBL('Reviews the purchase orders for now', 'يراجع أوامر الشراء مؤقتاً') : LBL('Sees the purchase orders only', 'يطّلع على أوامر الشراء فقط'))}</td></tr>`; }).join('')}</tbody></table></div>${ed ? `<div class="gs-sv"><span class="chg" data-chg></span><button class="btn" data-und>${LBL('Undo changes', 'تراجع')}</button><button class="btn pri" data-sv>${ic('ok')}${T('save')}</button></div>` : ''}</section>
+      ${Object.keys(GS.KINDS).map(k => `<section class="p23p-c"><header><h4>${h(LBL(...GS.KINDS[k]))}</h4><span class="sp"></span>${ed ? `<button class="btn sm" data-cfg="${k}">${ic('pen')}${LBL('Steps and names', 'الخطوات والأسماء')}</button>` : ''}</header><div class="p23p-fl">${APV.chain(k).map(step).join('')}</div></section>`).join('')}
+      <div class="p23p-rl">${LBL('The purchase orders of the projects are reviewed by the stores manager. These paths are used by the transfer, purchase and count pages when they are added.', 'أوامر شراء المشاريع يراجعها مدير المخازن. وتعمل هذه المسارات مع صفحات التحويل والشراء والجرد عند إضافتها.')}</div>
+      </div>`;
+    const ch = () => { GS.dirty = JSON.stringify([...W]) !== was ? 1 : null; const c = box.querySelector('[data-chg]'); if (!c) return; c.textContent = GS.dirty ? LBL('unsaved changes', 'تغييرات غير محفوظة') : ''; box.querySelector('[data-und]').disabled = box.querySelector('[data-sv]').disabled = !GS.dirty; };
+    box.querySelectorAll('tr[data-u]').forEach(tr => { const w = W.get(tr.dataset.u), r = tr.querySelector('[data-r]'); if (!w || !r) return; r.onchange = () => { w.role = r.value; if (w.role !== 'kpr') w.whs = []; draw(); }; tr.querySelectorAll('[data-w]').forEach(c => c.onchange = () => { w.whs = [...tr.querySelectorAll('[data-w]:checked')].map(x => x.dataset.w); ch(); }); });
+    box.querySelectorAll('[data-cfg]').forEach(b => b.onclick = () => GS.go(() => { APV.cfgNote = LBL('Steps are approved in this order. Names on a step limit it to them; a step without names keeps the rule shown on the page.', 'تُعمد الخطوات بهذا الترتيب. تحديد أسماء لخطوة يقصرها عليهم، والخطوة بدون أسماء تتبع القاعدة المكتوبة في الصفحة.'); APV.cfg(b.dataset.cfg); }));
+    const sv = box.querySelector('[data-sv]'); if (sv) { box.querySelector('[data-und]').onclick = () => { GS.dirty = null; GS.roles(box); };
+      sv.onclick = async () => { sv.disabled = true; const N1 = [...W].filter(([pu, w]) => { const o = M.get(pu) || {}; return (o.role || '') !== w.role || String(o.whs || '') !== String(w.whs); }), nm = pu => (PU.get(pu) || {}).name || pu;
+        await GS.write(d => N1.forEach(([pu, w]) => GS.up(d, 'members', { _id: 'm:' + pu, pu, n: nm(pu), role: w.role, whs: w.whs })), 'roles', N1.map(([pu, w]) => `${nm(pu)}: ${w.role || '-'}`).join(', ')); GS.dirty = null; toast(T('saved'), 'ok'); GS.fresh(); }; ch(); } };
+  draw();
+};
+GS.stores = box => {
+  const ed = GS.can('whs'), K = GS.mem(GS.d).filter(m => m.role === 'kpr' && ENT.grants(PU.get(m.pu), 'st')), H = WHS.all(), n1 = H.filter(w => w.on).length, kp = w => K.filter(m => !(m.whs || []).length ? n1 === 1 || w._id === 'main' : m.whs.includes(w._id)).map(m => (PU.get(m.pu) || {}).name || m.n);
+  const SN = new Map(live(((GS.d || {}).colls || {}).stores || []).map(s => [(s.proj || {}).id, s])), PJS = new Map((PU.projs || []).map(x => [x.id, x.p])); SN.forEach((s, id) => { if (!PJS.has(id)) PJS.set(id, s.proj); });
+  box.innerHTML = `<section class="p23p-c"><header><h4>${LBL('Company stores', 'مستودعات الشركة')}</h4><span>${LBL('The review of a purchase order offers them as a source of supply', 'تظهر كمصدر توريد عند مراجعة أمر الشراء')}</span><span class="sp"></span>${ed ? `<button class="btn sm pri" data-nw>${ic('plus')}${LBL('Add a store', 'إضافة مستودع')}</button>` : ''}</header>
+      <div class="tw"><table class="t gs-t"><thead><tr><th>${LBL('Code', 'الكود')}</th><th>${LBL('Store', 'المستودع')}</th><th>${LBL('Location', 'الموقع')}</th><th>${LBL('Keeper', 'أمين المستودع')}</th><th>${LBL('State', 'الحالة')}</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>${H.map(w => `<tr data-w="${h(w._id)}"><td class="nw"><b dir="ltr">${h(w.no)}</b></td><td><b dir="auto">${h(WHS.nm(w))}</b></td><td dir="auto">${h(w.loc || '—')}</td><td>${h(kp(w).join('، ')) || `<span class="muted">${LBL('not named', 'لم يُحدد')}</span>`}</td><td><span class="bdg ${w.on ? 'ok' : ''}">${w.on ? LBL('In use', 'مستخدم') : LBL('Closed', 'مغلق')}</span></td>${ed ? `<td class="i-nx"><button class="btn sm" data-e>${ic('pen')}${LBL('Edit', 'تعديل')}</button></td>` : ''}</tr>`).join('')}</tbody></table></div></section>
+    <section class="p23p-c"><header><h4>${LBL('Stores of the projects', 'مخازن المشاريع')}</h4><span>${LBL('Listed by themselves; each is kept on the Site store page of its project', 'تُدرج تلقائياً، ويُدار كل منها من صفحة مخزن المشروع')}</span></header>
+      <div class="tw"><table class="t gs-t"><thead><tr><th>${LBL('Code', 'الكود')}</th><th>${LBL('Project', 'المشروع')}</th><th>${LBL('Materials in stock', 'مواد لها رصيد')}</th><th>${LBL('Last movement sent', 'آخر حركة مرسلة')}</th></tr></thead><tbody>${[...PJS].map(([id, p]) => { const s = SN.get(id); return `<tr><td class="nw"><b dir="ltr">${h((p || {}).code || (p || {}).number || id)}</b></td><td dir="auto">${h(projTitle(p || {}))}</td><td>${s ? fmtN((s.items || []).filter(i => N(i.bal) > 0).length) : '—'}</td><td class="nw" dir="ltr">${s ? h(TS(s.at, 16)) : '—'}</td></tr>`; }).join('') || `<tr><td colspan="4" class="muted">${LBL('No project on this device', 'لا توجد مشاريع على هذا الجهاز')}</td></tr>`}</tbody></table></div></section>`;
+  const nw = box.querySelector('[data-nw]'); if (nw) nw.onclick = () => WHS.form(); box.querySelectorAll('[data-e]').forEach(b => b.onclick = () => WHS.form(H.find(w => w._id === b.closest('tr').dataset.w)));
+};
+GS.link = box => { box.innerHTML = '<div class="cpg gs-lk"><section class="cpc gs-c" data-pdbc></section><section class="cpc gs-c" data-lnkc></section></div>'; PDB.card(box, 'st'); LINK.card(box, 'st').catch(e => console.warn('portal link', e)); };
+Object.assign(APV.DEF, {
+  gtrf: [['prep', 'Prepared – stores', 'الإعداد – المخازن'], ['spm', 'Project manager of the supplying project', 'مدير المشروع المورِّد'], ['mgr', 'Stores manager', 'مدير المخازن']],
+  gpur: [['prep', 'Requested – main store keeper', 'الطلب – أمين المستودع'], ['mgr', 'Stores manager', 'مدير المخازن'], ['ed', 'Executive director', 'المدير التنفيذي']],
+  gcnt: [['prep', 'Counted – main store keeper', 'الجرد – أمين المستودع'], ['mgr', 'Stores manager', 'مدير المخازن']]
+});
+{ const p0 = APV.people; APV.people = () => GS.on() ? PU.list().filter(u => u.active !== false).map(u => ({ _id: u._id, pu: u._id, name: u.name, title: u.title || '', active: true, _pu: u })) : p0(); }
+
+/* ================= ONE COMPANY CODE FOR THE MATERIALS ADDED IN THE PROJECTS ================= */
+const MDX = {
+  base: c => (MDX._b = MDX._b || new Set(MDICT.def().rows.map(r => r.code))).has(c) || MDICT.old().has(c),
+  id: r => String(r._id || '').slice(3),
+  // the materials a project added itself: not of the default dictionary, not from the company
+  own: db => (db.mdict || []).filter(r => /^md:/.test(r._id || '') && !r.t && !r.co && !MDX.base(MDX.id(r))),
+  // one addition with what the stores manager needs to decide on it (run inside its project)
+  snap(r, U) { const c = MDX.id(r), k = MDICT.cat(r.cat) || {}, a = ADICT.get(r.act || k.act), u = (U || MDICT.use()).get(MDICT.cc(c)); return { _id: r._id, code: c, en: r.en || '', ar: r.ar || '', unit: r.unit || '', spec: r.spec || '', note: r.note || '', act: r.act || '', actN: a ? ADICT.nm(a) : '', cat: r.cat || '', cen: k.en || '', car: k.ar || '', g: k.g || '', s: k.s || '', n: u ? u.n : 0, rat: r._at || '', rby: r._by || '' }; },
+  /* the project open sends its additions (and what it deleted) to the portal copy, once per change */
+  async send() { if (!S.db || S.db.kind || !S.user) return; const db = S.db, O = MDX.own(db); const C = (await PDB.get('st')).colls || {}, P1 = db.id + ':', have = new Map(((C.mdadd) || []).filter(x => x._id.startsWith(P1)).map(x => [x._id.slice(P1.length), x])); if (S.db !== db) return;
+    O.forEach(r => { const o = have.get(r._id); if (r._del ? o && !o._del : !o || o.rat !== (r._at || '')) STO.mirror('st', 'mdadd', r._del ? { ...o, _id: r._id, _del: true } : MDX.snap(r)); }); },
+  /* every addition: the copies in the portal + the projects on this device (the newer one), with its decision */
+  async list() { const C = (await PDB.get('st')).colls || {}, M = new Map((C.mdadd || []).map(x => [x._id, x])), V = new Map((C.mdsrv || []).map(v => [v._id, v]));
+    PO.dbs().forEach(db => SXP.with(db, () => { const O = MDX.own(db); if (!O.length) return; const U = MDICT.use(), p = db.project; O.forEach(r => { const id = `${db.id}:${r._id}`; if (r._del) return M.delete(id); M.set(id, Object.assign(MDX.snap(r, U), { _id: id, proj: { id: db.id, number: p.number, code: p.code, name: p.name, nameAr: p.nameAr || '' } })); }); }));
+    return live([...M.values()]).map(a => { const v = V.get(`${a.proj.id}:${a.code}`); return Object.assign({}, a, { v: v && v.to ? v : null }); }).sort((a, b) => !!a.v - !!b.v || String(b.rat).localeCompare(String(a.rat))); },
+  async count() { const L = await MDX.list(); GS._nad = GS.can('dic') ? L.filter(a => !a.v).length : 0; GS.badge(); return L; },
+  // the next free company number of a category: never a number a project typed itself
+  next(cat, L) { const have = new Set([...(S.db.mdict || []).map(MDX.id), ...PO.dbs().flatMap(db => (db.mdict || []).map(MDX.id)), ...(L || []).map(a => a.code)]); let n = 101; while (have.has(`${cat}-${n}`)) n++; return `${cat}-${n}`; },
+  async rule(a, to, how) { if (to && !GS.can('dic')) return; const at = nowISO(), me = PU.me();
+    await GS.write(d => { GS.up(d, 'mdsrv', { _id: `${a.proj.id}:${a.code}`, pj: a.proj.id, code: a.code, to, how, n: me.name, by: me._id, at });
+      const c = to && (d.colls.mdict || []).find(r => r._id === 'md:' + to); if (c && how === 'new') { c.fr = [...(c.fr || []).filter(f => f.pj !== a.proj.id), { pj: a.proj.id, code: a.code, ...(a.act && !ADICT.get(a.act) ? { act: a.act } : {}) }]; c._at = nowISO(); } }, 'material code', `${a.proj.code} ${a.code} → ${to || 'open again'}`);
+    await MDX.apply(); GS.fresh(); },
+  /* the decisions and the company materials reach the projects on this device (like the review of the orders, PO.applyDev) */
+  async apply() {
+    const C = (await PDB.get('st')).colls || {}, M = C.mdict || [], V = C.mdsrv || []; if (!M.length && !V.length) return 0; let n = 0; const push = [], after = (o, at) => o && (o._at || '') >= at ? new Date(Date.parse(o._at) + 1).toISOString() : at;
+    for (const db of PO.dbs()) { const L = db.mdict = db.mdict || [], ix = new Map(L.map((r, i) => [r._id, i])), say = [], put = r => { const i = ix.get(r._id); if (i === undefined) { ix.set(r._id, L.length); L.push(r); } else L[i] = r; say.push(MDX.id(r)); };
+      M.forEach(c => { const o = L[ix.get(c._id)]; if (o && !o.co) return; if (o && o.co >= c._at) return;   // a change the project made itself stays
+        const r = Object.assign(clone(c), { co: c._at, _at: after(o, c._at) }), f = (c.fr || []).find(x => x.pj === db.id && x.act); delete r.fr; if (f && !r._del) r.act = f.act; put(r); });
+      V.forEach(v => { if (v.pj !== db.id) return; const o = L[ix.get('md:' + v.code)]; if (o && (o.rat || '') >= v.at) return; if (!o && !v.to) return; const r = Object.assign(o ? clone(o) : { _id: 'md:' + v.code }, { to: v.to, rat: v.at, _at: after(o, v.at) }); if (!v.to) delete r.to; put(r); });
+      if (!say.length) continue; n += say.length; const t = `company codes: ${say.slice(0, 12).join(', ')}${say.length > 12 ? ` … ${say.length}` : ''}`;
+      if (S.db === db) touch('materials dictionary', t); else { db._at = nowISO(); (db.audit = db.audit || []).push({ at: db._at, by: PU.by(), role: 'stores', action: 'materials dictionary', detail: t, pg: 'mdict' }); await IDB.put('projects', db.id, db); push.push(db.id); } }
+    if (n) { _dbVer++; MDICT._k = ''; } if (push.length) PSYNC.run(push, false); return n; },
+
+  // the closest materials to a name: when the whole name finds nothing, its last words are left out one by one (half of the name stays)
+  near(R, name) { const W = String(name || '').trim().split(/\s+/); for (let n = W.length; n >= Math.min(W.length, Math.max(2, Math.ceil(W.length / 2))); n--) { const q = W.slice(0, n).join(' '), H = MDICT.search(R, q); if (H.length) return { q, H }; } return { q: String(name || ''), H: [] }; },
+  /* ---- the screen: additions waiting for a company code ---- */
+  async screen(box) {
+    const L = await MDX.count(); if (!box.isConnected) return; const st = S.ui.mdx = Object.assign({ f: 'w', q: '' }, S.ui.mdx || {}), ed = GS.can('dic'), R = MDICT.rows(), byN = new Map(); R.forEach(r => [r.ar, r.en].forEach(n => { if (n) byN.set(DSR.n(n), r); }));
+    const like = a => { const e = byN.get(DSR.n(a.ar)) || byN.get(DSR.n(a.en)); if (e && PO.uc(e.unit) === PO.uc(a.unit)) return { r: e, same: 1 }; const x = MDX.near(R.filter(r => PO.uc(r.unit) === PO.uc(a.unit)), a.ar || a.en).H[0]; return x ? { r: x } : null; };
+    const nw = L.filter(a => !a.v).length, F = [['w', LBL('Awaiting a company code', 'بانتظار كود الشركة'), nw], ['d', LBL('Done', 'تم توحيدها'), L.length - nw]];
+    box.innerHTML = `<div class="po-if"><div class="po-is"><span>⌕</span><input data-q value="${h(st.q)}" placeholder="${h(LBL('Material, code or project…', 'المادة أو الكود أو المشروع…'))}"></div>${F.map(([k, l, n]) => `<button class="${st.f === k ? 'on' : ''}" data-f="${k}">${h(l)} <b>${fmtN(n)}</b></button>`).join('')}</div><div data-tb></div>
+      <div class="p23p-rl">${LBL('A new company code goes to the dictionary of every project. Orders and store notes of before keep their code and are counted on the company material.', 'الكود الجديد يصل إلى قاموس كل المشاريع. والأوامر والسندات السابقة تبقى بكودها وتُحسب على مادة الشركة.')}</div>`;
+    const draw = () => { const q = DSR.n(st.q), A = L.filter(a => q ? DSR.n(`${a.ar} ${a.en} ${a.code} ${a.v ? a.v.to : ''} ${a.proj.code} ${a.proj.name} ${a.proj.nameAr}`).includes(q) : (st.f === 'w') === !a.v);
+      box.querySelector('[data-tb]').innerHTML = A.length ? `<div class="tw"><table class="t gs-t gs-md"><thead><tr><th>${LBL('Material as added in the project', 'المادة كما أُضيفت في المشروع')}</th><th>${LBL('Project', 'المشروع')}</th><th>${LBL('Category', 'التصنيف')}</th><th>${LBL('Unit', 'الوحدة')}</th><th>${LBL('Item / activity', 'البند / النشاط')}</th><th>${LBL('Orders', 'أوامر الشراء')}</th><th>${LBL('Company code', 'كود الشركة')}</th></tr></thead><tbody>${A.map(a => { const l = a.v || !ed ? null : like(a), t = a.v && MDICT.get(a.v.to);
+        return `<tr data-i="${L.indexOf(a)}"><td><b dir="auto">${h(LBL(a.en || a.ar, a.ar || a.en))}</b><small><code dir="ltr">${h(a.code)}</code>${a.rby ? ` · ${h(a.rby)}` : ''}${a.rat && !a.v ? ` · ${D.fmt(a.rat.slice(0, 10))}` : ''}</small></td><td class="nw"><b dir="ltr">${h(a.proj.code || a.proj.id)}</b></td><td>${h(LBL(a.cen || a.car || a.cat, a.car || a.cen || a.cat))}${MDICT.cat(a.cat) ? '' : `<small>${LBL('category added in the project', 'تصنيف مضاف في المشروع')}</small>`}</td><td>${h(UNIT.nm(a.unit))}</td><td>${a.actN ? h(a.actN) : `<span class="bad">—</span>`}</td><td>${a.n ? fmtN(a.n) : '—'}</td>
+          <td class="gs-ac">${a.v ? `<b dir="ltr">${h(a.v.to)}</b><small dir="auto">${h(t ? MDICT.nm(t) : '')}</small><small>${a.v.how === 'new' ? LBL('new code', 'كود جديد') : LBL('same material', 'نفس المادة')} · ${h(a.v.n || '')}</small>${ed ? `<button class="btn sm ghost" data-un>${LBL('Change', 'تغيير')}</button>` : ''}`
+            : ed ? `<div><button class="btn sm pri" data-ok>${ic('ok')}${LBL('Give a company code', 'إعطاء كود للشركة')}</button><button class="btn sm" data-sm>${ic('link')}${LBL('Same as an existing one', 'مطابقة لمادة موجودة')}</button></div>${l ? `<small>${l.same ? LBL('Exists', 'موجودة') : LBL('Closest', 'الأقرب')}: <a data-lk="${h(l.r.code)}" dir="auto">${h(MDICT.nm(l.r))}</a></small>` : ''}` : `<span class="muted">${LBL('awaiting', 'بالانتظار')}</span>`}</td></tr>`; }).join('')}</tbody></table></div>`
+        : `<div class="empty">${L.length ? st.f === 'w' && !q ? LBL('Every added material has its company code.', 'كل المواد المضافة لها كود على مستوى الشركة.') : LBL('Nothing matches', 'لا توجد نتائج') : LBL('No project has added a material to the dictionary yet.', 'لم يضف أي مشروع مادة إلى القاموس بعد.')}</div>`;
+      box.querySelectorAll('tr[data-i]').forEach(tr => { const a = L[+tr.dataset.i], on = (k, f) => { const b = tr.querySelector(k); if (b) b.onclick = f; }; on('[data-ok]', () => MDX.give(a, L)); on('[data-sm]', () => MDX.pick(a)); on('[data-lk]', e => MDX.pick(a, e.currentTarget.dataset.lk));
+        on('[data-un]', async () => { if (await confirmBox(`${LBL('Open the decision on this material again?', 'إعادة فتح القرار على هذه المادة؟')} <b dir="auto">${h(LBL(a.en || a.ar, a.ar || a.en))}</b>`, LBL('Open again', 'إعادة فتح'))) MDX.rule(a, '', ''); }); }); };
+    const qi = box.querySelector('[data-q]'); qi.oninput = () => { st.q = qi.value; draw(); }; box.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { st.f = b.dataset.f; box.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === b)); draw(); }); draw(); },
+  // a new company material from the addition: the form of the dictionary, filled in
+  async give(a, L) { let cat = a.cat;
+    if (!MDICT.cat(cat)) { const n = [a.car, a.cen].filter(Boolean).map(DSR.n), same = MDICT.cats().find(c => [c.ar, c.en].some(x => x && n.includes(DSR.n(x))));
+      if (same) cat = same.code; else if (!(await confirmBox(`${LBL('Its category was added in the project. Add it to the company dictionary?', 'تصنيفها مضاف في المشروع. إضافته إلى قاموس الشركة؟')} <b>${h(LBL(a.cen || a.car || cat, a.car || a.cen || cat))}</b>`, LBL('Add', 'إضافة')))) cat = '';
+      else { const g = MDICT.grp(a.g) ? a.g : MDICT.groups()[0].code; let c = cat, i = 2; while (MDICT.cat(c)) c = `${cat}${i++}`; MDICT.put({ _id: 'mdc:' + c, t: 'c', code: c, g, en: a.cen || a.car || c, ar: a.car || a.cen || c, act: '', ...(a.s ? { s: a.s } : {}) }); cat = c; touch('materials dictionary', `added category ${c}`); } }
+    MDX._L = L; MDICT.edit(null, cat || undefined, { rec: { cat: cat || (MDICT.cats()[0] || {}).code, en: a.en, ar: a.ar, unit: a.unit, spec: a.spec, note: a.note, act: a.act && ADICT.get(a.act) ? a.act : '' }, done: code => MDX.rule(a, code, 'new') }); },
+  // the addition is a material that exists: chosen by search, same unit only
+  pick(a, code) { let cur = code || '', q0 = code ? MDICT.nm(MDICT.get(code)) : MDX.near(MDICT.rows().filter(r => PO.uc(r.unit) === PO.uc(a.unit)), LBL(a.en || a.ar, a.ar || a.en)).q;
+    modal({ title: `${LBL('Same material as', 'مطابقة')} — <span dir="auto">${h(LBL(a.en || a.ar, a.ar || a.en))}</span>`, size: 'md', body: `<div class="tiny muted">${LBL('The materials of the same unit', 'المواد بنفس الوحدة')}: <b>${h(UNIT.nm(a.unit))}</b></div><input class="in search gs-pq" data-q value="${h(q0)}" dir="auto"><div class="gs-pl" data-l></div>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${ic('ok')}${LBL('Same material', 'نفس المادة')}</button>`,
+      onMount: (el, close) => { const i = el.querySelector('[data-q]'), l = el.querySelector('[data-l]'), s = el.querySelector('[data-s]'), R = MDICT.rows().filter(r => PO.uc(r.unit) === PO.uc(a.unit));
+        const draw = () => { const H = MDICT.search(R, i.value).slice(0, 40); if (cur && !H.some(r => r.code === cur)) cur = ''; l.innerHTML = H.map(r => `<label class="${r.code === cur ? 'on' : ''}"><input type="radio" name="gsp" value="${h(r.code)}" ${r.code === cur ? 'checked' : ''}><span><b dir="auto">${h(MDICT.nm(r))}</b><small><code dir="ltr">${h(r.code)}</code> · ${h((x => x ? ADICT.nm(x) : '')(ADICT.get(MDICT.actOf(r))))}</small></span></label>`).join('') || `<div class="empty">${LBL('No material matches', 'لا توجد مادة مطابقة')}</div>`; s.disabled = !cur;
+          l.querySelectorAll('input').forEach(x => x.onchange = () => { cur = x.value; l.querySelectorAll('label').forEach(y => y.classList.toggle('on', y.contains(x))); s.disabled = false; }); };
+        draw(); i.oninput = draw; el.querySelector('[data-c]').onclick = close; s.onclick = () => { s.disabled = true; close(); MDX.rule(a, cur, 'same'); }; } }); }
+};
+GS.P.dict = v => {
+  const st = S.ui.gsDic = S.ui.gsDic || (GS.can('dic') && GS._nad ? 'add' : 'all'), n = GS._nad || 0;
+  v.innerHTML = `<div class="gs-tb" role="tablist"><button role="tab" class="${st === 'all' ? 'on' : ''}" data-gt="all">${LBL('Company dictionary', 'قاموس الشركة')}</button><button role="tab" class="${st === 'add' ? 'on' : ''}" data-gt="add">${LBL('Added in the projects', 'مواد مضافة من المشاريع')}${n ? ` <b>${fmtN(n)}</b>` : ''}</button></div><div data-b class="gs-db"></div>`;
+  v.querySelectorAll('[data-gt]').forEach(b => b.onclick = () => { S.ui.gsDic = b.dataset.gt; render(); }); const b = v.querySelector('[data-b]');
+  if (st === 'add') MDX.screen(b).catch(e => { console.error(e); b.innerHTML = `<div class="empty">${h(e.message || e)}</div>`; }); else { MDICT.view(b, { tab: 1, ro: !GS.can('dic') }); MDX.count(); }
+};
+/* the company dictionary in the portal: its own numbers, used = in the orders of every project, a material in use is not deleted */
+{ const n0 = MDICT.nextCode, u0 = MDICT.use, e0 = MDICT.mayEd, d0 = MDICT.mayDel, t0 = MDICT.ownTag, c0 = ADICT.canAdd, a0 = MDICT.canAdd;
+  MDICT.nextCode = cat => GS.on() && S.db.kind ? MDX.next(cat, MDX._L) : n0(cat);
+  MDICT.use = () => { if (!GS.on() || !S.db.kind) return u0(); const k = `${_dbVer}`; if (MDX._uk === k) return MDX._u; const M = new Map(); PO.dbs().forEach(db => SXP.with(db, () => u0().forEach((x, c) => { if (MDICT.prov(c)) return; const o = M.get(c) || { n: 0, q: 0, w: new Set() }; o.n += x.n; o.q += x.q; x.w.forEach(w => o.w.add(w)); M.set(c, o); }))); MDX._uk = `${_dbVer}`; return (MDX._u = M); };
+  MDICT.mayEd = r => GS.on() ? true : e0(r);
+  MDICT.mayDel = r => { if (!GS.on()) return d0(r); const c = r.code; return !MDICT.use().has(c) && !live(((GS.d || {}).colls || {}).mdsrv || []).some(v => v.to === c); };
+  MDICT.ownTag = r => GS.on() ? LBL('company', 'الشركة') : t0(r);
+  MDICT.canAdd = () => GS.on() ? GS.can('dic') : a0();
+  ADICT.canAdd = () => GS.on() ? false : c0(); }   // items and activities are added in Data Collection
+// a project sends what it adds, and receives the company codes when it reads the decisions of the stores
+{ const s0 = MDICT.saveMat; MDICT.saveMat = function () { const r = s0.apply(this, arguments); if (!GS.on()) setTimeout(() => MDX.send().catch(e => console.warn('added materials', e)), 0); return r; }; }
+{ const p0 = PO.pull; PO.pull = async () => { await MDX.send().catch(e => console.warn('added materials', e)); const n = await p0(); return n + await MDX.apply(); }; }
+
+/* ================= HOOKS: the frame of the portal in place of the project's ================= */
+{ const p0 = ENT.portal; ENT.portal = function (lg, k) { return k === 'st' && !S.db && ENT.grants(PU.me(), 'st') ? GS.enter(lg) : p0.apply(this, arguments); }; }   // inside an open project (tests) the plain list stays
+{ const r0 = render; render = function (keep) { return GS.on() ? S.db && S.user && GS.draw(keep) : r0.apply(this, arguments); }; }
+{ const g0 = go; go = function (page) { if (!GS.on()) return g0.apply(this, arguments); if (!GS.pages().some(p => p.k === page)) return; return GS.go(() => { const O = GS.PG.map(p => p.k), a = O.indexOf(S.page), was = S.page; S.page = page; render(); document.getElementById('view').scrollTop = 0; THM.drawer(false); if (was !== page) THM.slide(document.getElementById('view'), O.indexOf(page) < a); }); }; }
+{ const t0 = touch; touch = function (act, detail) { if (!GS.on()) return t0.apply(this, arguments); _dbVer++; S.db._at = nowISO(); GS.flush(act, detail); }; }
+{ const s0 = saveLocal; saveLocal = async function () { return GS.on() ? GS.flush() : s0.apply(this, arguments); }; }
+{ const b0 = PRES.beat; PRES.beat = () => GS.on() ? false : b0(); }
+{ const p0 = IDB.put; IDB.put = function (store, k, v) { if (store === 'projects' && v && v.kind === 'portal') { console.warn('a portal database is not a project'); return Promise.resolve(); } return p0.apply(this, arguments); }; }
+{ const l0 = leavePortal; leavePortal = function () { return GS.on() ? GS.leave() : l0.apply(this, arguments); }; }
+{ const s0 = showLogin; showLogin = function () { if (GS.on()) GS.drop(); return s0.apply(this, arguments); }; }
+{ const i0 = THM.items; THM.items = () => GS.on() ? [...document.querySelectorAll('#side [data-nav]')].map(a => ({ k: 'n:' + a.dataset.nav, t: a.title, el: a, grp: a.closest('.gw').querySelector('.grp span').textContent })) : i0(); }
+{ const k0 = NAVH.key; NAVH.key = () => GS.on() && S.db ? 'st:' + S.page : k0(); }
+// Back inside the portal: between its pages, then the portals screen; Back / Forward never opens it from outside
+{ const p0 = NAVH.pop; NAVH.pop = async e => { const t = ((e.state || {}).k) || '', in1 = t.startsWith('st:'); if (!GS.on()) return in1 ? NAVH.put(NAVH.key(), true) : p0(e); if (!t || t === NAVH.key()) return;
+    if (NAVH.busy || document.querySelector('.ov')) return NAVH.put(NAVH.key(), true); NAVH.busy = true; try { if (in1) await go(t.slice(3)); else await GS.go(() => SCR.portals()); } finally { NAVH.busy = false; if (GS.on() && t !== NAVH.key()) NAVH.put(NAVH.key(), true); else NAVH.mark(); } }; }
+setInterval(() => { if (GS.on() && document.visibilityState === 'visible' && !GS.dirty && !document.querySelector('.ov')) GS.sync(false); }, 300000);
+window.addEventListener('beforeunload', e => { if (GS.on() && GS.dirty) { e.preventDefault(); e.returnValue = ''; } });
 
 /* ===== Decision 213 (19-Dec-2026, Issue #10) – app-launcher entry + portals, look only =====
    Odoo-spirit app launcher for the sign-in screen and the portals screen, approved by

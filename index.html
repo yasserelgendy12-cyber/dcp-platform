@@ -16251,7 +16251,7 @@ Object.assign(PO, {
   aq: l => l.sq !== undefined ? N(l.sq) : N(l.q),
   net: (l, r) => l.buy !== undefined ? N(l.buy) : Math.max(0, N(l.q) - (r && r.str ? N(l.ps) : 0) - PO.ms(l)),
   stage(r) { if (r.cxl) return 'cxl'; const s = APV.state(r, 'po').st; if (s !== 'ok') return s === 'sub' ? 'apv' : s; if (!r.str) return 'st'; return (r.lines || []).some(l => PO.net(l, r) > 0.0001) ? 'prc' : 'done'; },
-  SN: { draft: ['Draft', 'مسودة', ''], ret: ['Returned', 'معاد للتعديل', 'bad'], apv: ['In approval', 'قيد التعميد', 'warn'], st: ['At the General Stores', 'لدى المخازن العامة', 'info'], prc: ['At the Procurement portal', 'لدى بوابة المشتريات', 'navy'], done: ['Supplied from the stores', 'مورّد من المخازن', 'ok'], cxl: ['Cancelled', 'ملغي', ''] },
+  SN: { draft: ['Draft', 'مسودة', ''], ret: ['Returned', 'معاد للتعديل', 'bad'], apv: ['In approval', 'قيد التعميد', 'warn'], st: ['At the General Stores', 'لدى المخازن العامة', 'info'], prc: ['At Procurement', 'لدى المشتريات', 'navy'], done: ['Supplied from the stores', 'مورّد من المخازن', 'ok'], cxl: ['Cancelled', 'ملغي', ''] },
   canEd: r => can('po') && !r.cxl && ['draft', 'ret', 'apv'].includes(PO.stage(r)),
   canCx: r => !r.cxl && (canRM('po') || (can('po') && ['draft', 'ret'].includes(PO.stage(r)))),
   /* 230 (Yasser): ONE fixed number per order, the same in every portal: <project code>-PO-0010 (KSQ-PO-0010, his follow-up: no project number, four digits). Given by the platform, never typed, never reused */
@@ -16385,7 +16385,7 @@ PO.leave = async () => { if (PO.st().scr === 'perm') return POPERM.leave(); cons
 PO.list = box => {
   const st = PO.st(), multi = SXP.multi();
   const FL = [['me', LBL('Awaiting me', 'بانتظاري')], ['draft', LBL('Drafts', 'مسودات')], ['apv', LBL('In approval', 'قيد التعميد')], ['ret', LBL('Returned for correction', 'مُعاد للتعديل')], ['st', LBL('At the General Stores', 'لدى المخازن العامة')],
-    ['prc', LBL('At the Procurement portal', 'لدى بوابة المشتريات')], ['fw', LBL('Supplied from the stores', 'يُورّد من المخازن')], ['rc', LBL('Received on site', 'استُلم بالموقع')], ['u', LBL('Urgent', 'عاجل')], ['late', LBL('Late', 'متأخر')], ['ov', LBL('Above the quantity survey', 'تجاوز الحصر')], ['cxl', LBL('Cancelled', 'ملغي')]];
+    ['prc', LBL('At Procurement', 'لدى المشتريات')], ['fw', LBL('Supplied from the stores', 'يُورّد من المخازن')], ['rc', LBL('Received on site', 'استُلم بالموقع')], ['u', LBL('Urgent', 'عاجل')], ['late', LBL('Late', 'متأخر')], ['ov', LBL('Above the quantity survey', 'تجاوز الحصر')], ['cxl', LBL('Cancelled', 'ملغي')]];
   const M = SXP.each(P => live(S.db.pos || []).map(r => { const s = PO.stage(r), A = APV.state(r, 'po'), nx = A.C[A.next], mine = PO.mine(r), ov = MQ.over(r), rp = ['st', 'prc', 'done'].includes(s) ? PO.rPct(r) : 0, gs = MDICT.gsOf((r.lines || []).map(l => PO.catOf(l, r))), gn = gs.filter(k => !k.includes('.')).map(MDICT.gn).join('، ');
     return { r, no: r.no, ov, pd: PO.pend(r), id: r._id, cur: P.cur, s, mine, gs, gn, ttl: PO.ttl(r), rp, apl: PO.pathH(r), steps: APV.chain('po').map(PO.short), wh: PO.whereH(PO.where(r)), pri: PO.pb(r.pri),
       fl: { me: mine, draft: s === 'draft', apv: s === 'apv', ret: s === 'ret', st: s === 'st', prc: s === 'prc' && rp < 1, fw: s === 'done' && rp < 1, rc: rp >= 1, u: r.pri === 'u', late: !!r.need && r.need < todayISO() && !['done', 'cxl'].includes(s) && rp < 1, cxl: s === 'cxl', ov: ov.length > 0 },
@@ -20577,7 +20577,7 @@ PJ.rpHead = p => {   // identity block of the report top bar = the project filte
    - Future single company database (not built now): <CODE>_Company_DB.json in the platform folder, holding the accounts (pusers), company settings and
      the records of the company portals with the same record rules (_id/_at/_by/_del, merged per record) – see ENT.CDB. */
 const CO_PORTALS = [
-  { k: 'pr', n: 3, c: '#0D9488', en: 'Procurement', ar: 'بوابة المشتريات' },
+  { k: 'pr', n: 3, c: '#0D9488', en: 'Procurement', ar: 'المشتريات' },   // name set by Yasser (decision 254)
   { k: 'st', n: 4, c: '#7C3AED', en: 'General Stores', ar: 'المخازن العامة' },   // name set by Yasser (decision 245); the project store stays «Site store»
   { k: 'fn', n: 5, c: '#16A34A', en: 'Finance', ar: 'البوابة المالية' },
   { k: 'es', n: 6, c: '#C026D3', en: 'Pricing', ar: 'بوابة التسعير' },
@@ -31406,7 +31406,7 @@ RP.P.istore = async el => {
     <section class="gf-s"><h3>${LBL('Per store', 'لكل مخزن')}</h3>${t(GSP.H().map(y => h(y[0])), x.ST.map(y => `<tr><td dir="auto"><b>${h(GTR.nm(y.s))}</b> <code dir="ltr">${h(y.s.no)}</code></td>${GSP.row(y).map(z => `<td>${h(z)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="12">—</td></tr>`, 'gf-t')}</section>
     <div class="gf-2"><section class="gf-s"><h3>${LBL('Last six months', 'آخر ستة أشهر')}</h3>${t([LBL('Month', 'الشهر'), LBL('Orders reviewed', 'أوامر روجعت'), LBL('Transfer notes', 'سندات تحويل'), LBL('Receipts', 'الاستلام'), LBL('Issues', 'الصرف'), LBL('Returns', 'المرتجعات')].map(h), x.M.map(m => `<tr><td dir="ltr">${h(m.m.split('-').reverse().join('/'))}</td>${[m.po, m.tr, m.in, m.out, m.rtn].map(n => `<td>${n ? fmtN(n) : '—'}</td>`).join('')}</tr>`).join(''), 'gf-t')}</section>
       <section class="gf-s"><h3>${LBL('Oldest open items', 'أقدم ما هو مفتوح')} <small>${fmtN(x.who.length)}</small></h3>${x.who.length ? t([LBL('No.', 'الرقم'), LBL('State', 'الحالة'), LBL('Subject', 'الموضوع'), LBL('Since', 'منذ')].map(h), x.who.slice(0, 6).map(y => `<tr><td dir="ltr"><b>${h(y[1])}</b></td><td>${h(y[2])}</td><td dir="auto"><span class="gd-t">${h(y[3])}</span></td><td>${GDS.ago(y[0])}</td></tr>`).join(''), 'gf-t gf-o') : `<div class="gd-0">${LBL('Nothing is open.', 'لا يوجد ما هو مفتوح.')}</div>`}</section></div>
-    <p class="gf-n">${LBL('Quantities and times only; the stock value follows the prices of the Procurement portal.', 'كميات وأزمنة فقط، وتُضاف قيمة المخزون مع أسعار بوابة المشتريات.')}${x.sn ? ` ${LBL(`${fmtN(x.sn)} project(s) not on this device: as last sent.`, `مشاريع غير محمّلة على هذا الجهاز (${fmtN(x.sn)}): حسب آخر ما أُرسل.`)}` : ''}</p></div>`;
+    <p class="gf-n">${LBL('Quantities and times only; the stock value follows the prices of the Procurement portal.', 'كميات وأزمنة فقط، وتُضاف قيمة المخزون مع أسعار المشتريات.')}${x.sn ? ` ${LBL(`${fmtN(x.sn)} project(s) not on this device: as last sent.`, `مشاريع غير محمّلة على هذا الجهاز (${fmtN(x.sn)}): حسب آخر ما أُرسل.`)}` : ''}</p></div>`;
   el.querySelector('[data-p]').onchange = e => { S.ui.gsp = e.target.value; RP.P.istore(el); }; el.querySelector('[data-x]').onclick = () => GSP.xl(x); el.querySelector('[data-pr]').onclick = () => GSP.print(x, k);
 };
 

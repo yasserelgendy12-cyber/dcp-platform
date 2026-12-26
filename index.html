@@ -5936,6 +5936,27 @@ html.ph .psu-s .fgrid{grid-template-columns:1fr}html.ph .psu-s .f.w2{grid-column
 /* phone: the buttons of the windows of this portal stand above the bottom menu */
 html.ph .ov>:is(.psu-d,.psu-pk,.psu-im,.pr-od){max-height:calc(100dvh - 120px)!important}
 
+/* decision 258: cycle register + contract handover dates of the Vertical Progress Layout */
+.v2-rvs{display:inline-flex;align-items:center;border:1px solid #C9D3DA;border-radius:6px;background:#fff}.v2-rvs select{border:0;background:transparent;font-family:inherit;font-size:10px;font-weight:700;color:#12202B;padding:1px 4px;cursor:pointer}
+.v2-rvs.on{border-color:#E8A33D;background:#FFF6E8}.v2-pd .v2-rvs{margin-inline-start:2px}.vlfs .v2-rvs select{font-size:12px;padding:3px 6px}
+.v2-rvb{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:3px 10px;border:1px solid #E8A33D;border-inline-start-width:4px;border-radius:7px;background:#FFF6E8;color:#4A3405;font-size:10.5px}
+.v2-rvb svg{width:14px;height:14px;flex:0 0 14px}.v2-rvb>b{font-size:11.5px}.v2-rvb .sp{flex:1}.v2-rvb .v2-gl{color:inherit}.v2-rvb .v2-seg>button{font-size:9.8px;padding:2px 8px}.v2-rvb .v2-btn{font-size:9.8px;padding:2px 9px}.vlfs .v2-rvb{font-size:12.5px;margin-bottom:4px}
+table.v2t .v2-c.dl{box-shadow:inset 0 -2px 0 #E8A33D}.v2-gc.dl{box-shadow:inset 0 -2px 0 #E8A33D}.v2-lt.v2-dl{color:#FFD58A}
+.v2-rgd{display:flex;flex-direction:column;gap:10px}.v2-rgd td.neg{color:#B42318;font-weight:700}.v2-rgd .v2-rno td{opacity:.75}
+/* contract date = navy flag pill, unlike any planned or actual date of the floors */
+.v2-md{display:inline-flex;align-items:center;gap:.3em;background:#14304A;color:#fff;border:1px solid #D9A441;border-radius:4px;padding:.14em .42em;font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums;font-style:normal}
+.v2-fl{width:.86em;height:.86em;flex:0 0 .86em;color:#F0B849}.v2-l .v2-fl{color:#14304A;width:12px;height:12px;vertical-align:middle}
+.v2-mm{font-style:normal;font-weight:700;white-space:nowrap;font-size:.9em;line-height:1.2}.v2-mm.ok{color:#1E7F47}.v2-mm.od{color:#B42318}
+table.v2t th.v2-mst{height:auto;padding:3px 1px 4px;background:#F3F6F9;border-bottom:1px solid #14304A;border-inline-end:1px solid #fff;white-space:normal;font-size:var(--mf,10px);font-weight:600;vertical-align:top}
+table.v2t th.v2-mst .v2-mm{display:block;margin-top:2px}table.v2t tr.v2-msr .v2-l{background:#F3F6F9;border-bottom:1px solid #14304A}.v2-m0{color:#9AA7B2}
+.rpp table.v2t th.v2-mst{padding:2px 1px}.rpp .v2-mst .v2-md{padding:.1em .25em}
+.v2-msp{display:inline-flex;align-items:center;gap:5px;margin-inline-start:10px;font-size:.86em;font-weight:600;vertical-align:middle}.v2-msp em{font-style:normal;opacity:.9}.v2-msp .v2-mm{background:#fff;border-radius:4px;padding:.1em .4em}
+.v2-msc{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px 6px;padding:4px;background:#F3F6F9;font-size:10.5px}
+.v2-inf .v2-mpj{align-items:center}.v2-inf .v2-mpj .v2-md{font-size:10.5px}.v2-inf .v2-mpj .v2-md bdi{font-size:inherit;color:#fff!important}.v2-mpj .v2-mm{font-size:9.6px}
+.v2-msw.on{border-color:#14304A;background:rgba(20,48,74,.08);color:#14304A}.v2-msw.on i{background:#14304A}
+.v2-rgd input[type=date]{min-width:150px}
+@media (max-width:1560px){.v2-ctl .v2-fsb span{display:none}}
+
 /* decision 241 (24-Dec-2026): dashboard on one sheet – used on the screen and, through HOME.css, in the A4 print */
 .dsh-pg{max-width:1360px;margin:0 auto}
 .dsh-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}.dsh-h>div{margin-inline-end:auto;min-width:0}
@@ -6890,7 +6911,7 @@ const IDB = (() => {
 })();
 
 /* ---------- DB model ---------- */
-const COLLS = ['hse', 'dc', 'manpower', 'drawings', 'targets', 'invoices', 'cutoffs', 'users', 'rusers', 'ractions', 'rsums', 'pdocs', 'nods', 'pusers', 'dreps', 'rphc', 'pdbs', 'adict', 'mdict', 'subs', 'scons', 'sinvs', 'uprefs', 'pos', 'mats', 'stx', 'mirs', 'mqs', 'issues', 'hobs', 'snags', 'vos', 'devs', 'meets', 'mtacts'];   // 243: registers of site243.js – issues, HSE observations, snags, variation orders, delay events, meetings and their actions   // 231: mqs = quantity survey of the materials   // decisions 190–193: uprefs = menu pins per user, pos = purchase orders, mats = site-store materials, stx = stock movements, mirs = issue requests   // adict, subs, scons, sinvs (decisions 171–173, 14-Dec-2026): activity dictionary, subcontractors, subcontracts, subcontractor invoices   // pusers = platform users (01-Dec-2026): one account (email + PIN) for every project and portal, a copy in each project database it reaches   // rusers = report-portal users (separate from the data-collection users), ractions = report decisions & actions, rsums = delay summaries EN / AR (merged per record)
+const COLLS = ['hse', 'dc', 'manpower', 'drawings', 'targets', 'invoices', 'cutoffs', 'users', 'rusers', 'ractions', 'rsums', 'pdocs', 'nods', 'pusers', 'dreps', 'rphc', 'pdbs', 'adict', 'mdict', 'subs', 'scons', 'sinvs', 'uprefs', 'pos', 'mats', 'stx', 'mirs', 'mqs', 'issues', 'hobs', 'snags', 'vos', 'devs', 'meets', 'mtacts', 'vlrevs'];   // 258: vlrevs = replaced revisions of the floor cycle; 243: registers of site243.js – issues, HSE observations, snags, variation orders, delay events, meetings and their actions   // 231: mqs = quantity survey of the materials   // decisions 190–193: uprefs = menu pins per user, pos = purchase orders, mats = site-store materials, stx = stock movements, mirs = issue requests   // adict, subs, scons, sinvs (decisions 171–173, 14-Dec-2026): activity dictionary, subcontractors, subcontracts, subcontractor invoices   // pusers = platform users (01-Dec-2026): one account (email + PIN) for every project and portal, a copy in each project database it reaches   // rusers = report-portal users (separate from the data-collection users), ractions = report decisions & actions, rsums = delay summaries EN / AR (merged per record)
 function emptyDB(p) {
   return {
     schema: DB_SCHEMA, id: `${p.number}-${p.code}`, createdAt: nowISO(), _at: nowISO(),
@@ -15763,7 +15784,7 @@ const AL_ACT = { 'notice of delay exported': ['Notices of delay exported', 'تص
   'project setup': ['Project setup saved', 'حفظ إعداد المشروع'], 'project setup from XER': ['Project setup from XER', 'إعداد المشروع من XER'], lists: ['List saved', 'حفظ قائمة'], parameters: ['Parameters saved', 'حفظ المعايير'], 'P6 activity codes': ['P6 codes saved', 'حفظ أكواد P6'], 'replace code values': ['Code values replaced', 'استبدال قيم الأكواد'],
   'import excel': ['Excel import', 'استيراد Excel'], edit: ['Record edited', 'تعديل سجل'], add: ['Record added', 'إضافة سجل'], delete: ['Record deleted', 'حذف سجل'], 'manpower day': ['Manpower day saved', 'حفظ يوم عمالة'], 'hse observation summary': ['Observation summary', 'ملخص الملاحظات'], 'work hours / day': ['Work hours / day', 'ساعات العمل / اليوم'], 'working days / week': ['Working days / week', 'أيام العمل / الأسبوع'],
   'bulk update': ['Progress bulk update', 'تحديث جماعي للإنجاز'], 'bulk clear': ['Progress bulk clear', 'مسح جماعي للإنجاز'], 'edit carried date': ['Carried date changed', 'تعديل تاريخ مرحّل'], progress: ['Progress entry', 'إدخال إنجاز'],
-  'report view changed': ['Report view (hide mode)', 'عرض التقرير (الإخفاء)'], 'progress layout date': ['Progress layout date', 'تاريخ مخطط التقدم'], 'progress layout cycle': ['Progress layout cycle', 'دورة مخطط التقدم'], 'report user added': ['Report user added', 'إضافة مستخدم تقرير'], 'report user edited': ['Report user edited', 'تعديل مستخدم تقرير'], 'report PIN changed': ['Report PIN changed', 'تغيير رمز التقرير'] };
+  'report view changed': ['Report view (hide mode)', 'عرض التقرير (الإخفاء)'], 'progress layout date': ['Progress layout date', 'تاريخ مخطط التقدم'], 'progress layout cycle': ['Progress layout cycle', 'دورة مخطط التقدم'], 'progress layout revision read back': ['Cycle revision read back', 'استرجاع مراجعة دورة'], 'progress layout contract dates': ['Contract handover dates', 'تواريخ التسليم التعاقدية'], 'report user added': ['Report user added', 'إضافة مستخدم تقرير'], 'report user edited': ['Report user edited', 'تعديل مستخدم تقرير'], 'report PIN changed': ['Report PIN changed', 'تغيير رمز التقرير'] };
 const AL_SIGN = /^(sign in|sign out|emergency sign in)$/;
 function alPage(a) {   // page of a change: stored since 26-Nov-2026 (pg), else read from the action / detail
   if (a.pg) return a.pg === 'p6' || a.pg === 'database' ? 'sources' : a.pg;
@@ -25339,16 +25360,18 @@ const vlDays = (P, ck, el, cs) => {   // days per floor of a column: the cycle p
 function rpVL(o) {
   const B = rpVLbase(); if (!B) return null;
   const el = B.elK.includes(o.el) ? o.el : B.elK[0]; if (!el) return { B, el: '', PH: [], sub: [], maxRow: 0, all: [], cols: [] };
-  const sch = SCH(), cfg = S.db.playout || {}, act = cfg.act || {}, P = vlPlanOf(el), SD = B.sd, REF = B.ref, WE = o.we;   // REF = today (decision 131): delays and the next floor of a new cycle are counted from today
+  const sch = SCH(), cfg = S.db.playout || {}, act = cfg.act || {}, P = o.rec || vlPlanOf(el), SD = B.sd, REF = o.ref || B.ref, WE = o.we;   // decision 258: rec = the plan of an older revision, ref = the day it was replaced
+     // REF = today (decision 131): delays and the next floor of a new cycle are counted from today
   const pass = a => !RPF.on() || RPF.pass(sch.byId.get(a.id) || a);
   const conc = vlConc(el);
   const mk = (x, e) => { const as = x.acts.filter(pass); if (!as.length) return null;
     let gov = as; if (vlConc(e)) { const p = as.filter(a => /pour|casting|placing/i.test(a.name)), c = as.filter(a => /concret/i.test(a.name)); gov = p.length ? p : c.length ? c : as; }
-    const E = a => B.eff.get(a.id) || { pct: N(a.pct), status: a.status, af: a.af }, done = gov.every(a => E(a).status === 'Completed');
-    const mx = v => v.filter(Boolean).sort().pop() || null, raw = done ? mx(gov.map(a => E(a).af || a.af)) : null, fix = act[x.k + '|' + e];
+    const E = a => B.eff.get(a.id) || { pct: N(a.pct), status: a.status, af: a.af }, dn0 = gov.every(a => E(a).status === 'Completed');
+    const mx = v => v.filter(Boolean).sort().pop() || null, raw = dn0 ? mx(gov.map(a => E(a).af || a.af)) : null, fix = act[x.k + '|' + e];
+    const aft = dn0 && o.ref && (fix || raw) > REF ? fix || raw : null, done = dn0 && !aft;   // decision 258: done after the day the page looks at = still open on that day
     const w = sum(as, a => Math.max(1, N(a.od))), pct = sum(as, a => Math.max(1, N(a.od)) * N(E(a).pct)) / (w || 1);
-    return { k: x.k, dk: x.k, el: e, z: x.z, b: x.b, lv: x.lv, ids: as.map(a => a.id), names: as.map(a => a.name), gov: gov.map(a => a.id), done, actRaw: raw, act: done ? (fix || raw) : null, fixed: !!(done && fix),
-      up: done ? (fix || raw) : mx(gov.filter(a => E(a).status !== 'Completed').map(a => a.ef || a.pf)), bl: mx(gov.map(a => a.bl ? (a.bl.pf || a.bl.ef) : null)), pct, started: as.some(a => N(E(a).pct) > 0) }; };
+    return { k: x.k, dk: x.k, el: e, z: x.z, b: x.b, lv: x.lv, ids: as.map(a => a.id), names: as.map(a => a.name), gov: gov.map(a => a.id), done, aft, actRaw: raw, act: done ? (fix || raw) : null, fixed: !!(done && fix),
+      up: dn0 ? (fix || raw) : mx(gov.filter(a => E(a).status !== 'Completed').map(a => a.ef || a.pf)), bl: mx(gov.map(a => a.bl ? (a.bl.pf || a.bl.ef) : null)), pct, started: as.some(a => N(E(a).pct) > 0) }; };
   const CM = {}, cellE = (e, k) => { const m = CM[e] = CM[e] || {}; if (!(k in m)) { const x = (B.els[e] || {})[k]; m[k] = x ? mk(x, e) : null; } return m[k]; }, cell = k => cellE(el, k);
   const subAll = new Set(), PH = [];
   B.zones.forEach(z => {
@@ -25384,7 +25407,7 @@ function rpVL(o) {
     ch.end = prev; });
   const all = [], basis = o.basis === 'cy' ? 'cy' : 'up';
   const stat = c => { if (!c) return; c.d = c.done ? c.act : basis === 'cy' ? c.cy : c.up; c.pd = P && P.d ? P.d[c.dk] || null : null;
-    c.s = c.done ? 'done' : !c.d ? 'fu' : c.d < REF ? 'od' : c.d <= WE && o.la !== false ? 'la' : 'fu'; c.late = c.s === 'od' ? D.diff(REF, c.d) : 0; all.push(c); };
+    c.s = c.done ? 'done' : !c.d ? 'fu' : c.d < REF ? 'od' : c.d <= WE && o.la !== false ? 'la' : 'fu'; c.late = c.s === 'od' ? D.diff(REF, c.d) : 0; c.dl = c.done && c.pd ? D.diff(c.act, c.pd) : null; all.push(c); };   // dl = days between the actual date and the plan of a done floor
   PH.forEach(p => { Object.values(p.zs).forEach(stat); p.bs.forEach(b => { Object.values(b.sub).forEach(stat); b.cs.forEach(stat); }); });
   const maxRow = Math.max(0, ...PH.flatMap(p => p.bs.map(b => b.top)));
   const cyc2 = f => { const d = []; PH.forEach(p => p.bs.forEach(b => { const v = b.cs.map(f).filter(Boolean); for (let i = 1; i < v.length; i++) { const x = D.diff(v[i], v[i - 1]); if (x > 0 && x < 90) d.push(x); } })); return d.length ? sum(d, x => x) / d.length : null; };
@@ -25404,10 +25427,11 @@ function vlMakePlan(el, cy, opt) {
   if (conc && old && old.legacy) { if (!hs.conc && hs[old.legacy]) hs.conc = hs[old.legacy].slice(); ['slab', 'cols', 'cwall'].forEach(k => { delete cfg.plan[k]; delete hs[k]; }); }   // the plan of one concrete element becomes the concrete plan
   const save = S.db.playout; S.db.playout = cfg; const F = S.ui.rpF; S.ui.rpF = {};   // the plan covers the whole project, whatever the slicers
   try { const L = rpVL({ el, basis: 'cy', we: B.sd, nb: !!opt.nb }), P2 = cfg.plan[gk];
-    const d = {}; L.cc.forEach(c => { if (!c.done && c.cy) d[c.dk] = c.cy; }); P2.d = d;
+    const d = {}; L.cc.forEach(c => { if (!c.done && c.cy) d[c.dk] = c.cy; else if (opt.edit && c.done && old && old.d && old.d[c.dk]) d[c.dk] = old.d[c.dk]; }); P2.d = d;   // decision 258: a floor done since keeps its plan date in the same revision
     if (conc) Object.keys(L.dv).forEach(k => { if (!P2.cv[k]) P2.cv[k] = L.dv[k]; if (!P2.cs[k]) P2.cs[k] = L.ds[k]; }); else Object.keys(L.days).forEach(k => { if (!P2.cy[k]) P2.cy[k] = L.days[k]; });
   } finally { S.ui.rpF = F; S.db.playout = save; }
   if (!opt.edit) (hs[gk] = hs[gk] || []).push({ rev: pl.rev, at: pl.at, by: pl.by, sd: pl.sd, n: Object.keys(cfg.plan[gk].d).length }); if ((hs[gk] || []).length > 30) hs[gk] = hs[gk].slice(-30);
+  if (!opt.edit && old) VLR.keep(gk, old, pl.at);   // decision 258: the revision replaced goes to the register with all its dates
   S.db.playout = stamp(cfg); touch(opt.edit ? 'progress layout cycle date' : 'progress layout recycle', `${vlGrpName(el)} · Rev ${pl.rev}${opt.note ? ' · ' + opt.note : ''}`); return cfg.plan[gk];
 }
 /* page */
@@ -25418,15 +25442,18 @@ RP.P.playout = (el, pg) => {
   const ui = S.ui.vl = S.ui.vl || {}; if (!B.elK.includes(ui.el)) ui.el = B.elK[0] || 'slab'; ui.fx = ui.fx || 'all';
   vlLaGet(ui);   // decision 152: the look-ahead window and the basis are shared with the Look-Ahead and 4D Simulation pages (S.ui.laB / laW / laTo)
   if (!B.elK.length) return rpNeed(el, pg, LBL('No floors found in the WBS of the schedule (phases → buildings → levels).', 'لا توجد أدوار في تقسيم WBS للبرنامج الزمني (مراحل ← مباني ← أدوار).'));
-  const we = ui.to && ui.to > B.ref ? ui.to : D.add(B.ref, ui.w * 7);   // the look-ahead window starts today (decision 131)
+  const RV_ = VLR.view(ui), REF = RV_ ? RV_.ref : B.ref;   // decision 258: an older revision of the cycle on the page (read only)
+  const we = ui.to && ui.to > REF ? ui.to : D.add(REF, ui.w * 7);   // the look-ahead window starts today (decision 131)
   const laOn = ui.la !== false, fs = !!ui.fs && !prt, lao = !!(ui.lao && laOn);   // lao: look-ahead dates only (decision 131)
-  const L = rpVL({ el: ui.el, basis: ui.basis, we, la: laOn }); el._vl = L;
+  const L = rpVL({ el: ui.el, basis: ui.basis, we, la: laOn, rec: RV_ && RV_.rec, ref: RV_ && RV_.ref }); L.rv = RV_; el._vl = L;
+  const msOn = ui.ms !== false, MS = msOn ? VMS.calc(L, ui) : null;   // decision 258: contract handover dates
   const grid = ui.vw === 'g' || (ui.vw !== 't' && L.cols.length > 24);   // decision 152: cards view for many buildings (villas, compounds), or chosen in Tools
   const P = L.P, all = L.all, cnt = k => all.filter(c => k === 'all' || c.s === k).length;
   const nDone = cnt('done'), nLa = cnt('la'), nOd = cnt('od'), nFu = cnt('fu'), maxLate = Math.max(0, ...all.map(c => c.late));
   const fin = all.map(c => c.d).filter(Boolean).sort().pop(), finB = all.map(c => c.bl).filter(Boolean).sort().pop(), dFin = fin && finB ? D.diff(fin, finB) : null;
   const sdT = B.cutDd ? LBL('Cut-off', 'تاريخ القطع') : LBL('Data date', 'تاريخ البيانات');
-  const revT = P ? `${LBL('Cycle plan', 'خطة الدورة')} · Rev ${P.rev || 1}` : `${LBL('Cycle plan', 'خطة الدورة')} <small>${LBL('draft', 'مؤقتة')}</small>`;
+  const rvS = prt ? '' : VLR.sel(L, ui);   // decision 258: the list of revisions, when an older one is kept
+  const revT = rvS ? LBL('Cycle plan', 'خطة الدورة') : P ? `${LBL('Cycle plan', 'خطة الدورة')} · Rev ${P.rev || 1}` : `${LBL('Cycle plan', 'خطة الدورة')} <small>${LBL('draft', 'مؤقتة')}</small>`;
   const bN = { up: `${LBL('Latest update', 'آخر تحديث')} · <bdi dir="ltr">${h(B.lbl)}</bdi>`, cy: revT };
   const bT = { up: `${LBL('Forecast dates of the latest update XER', 'التواريخ المتوقعة في آخر ملف تحديث XER')} (${B.lbl})`, cy: P ? `${LBL('Cycle plan', 'خطة الدورة')} · ${vlGrpName(L.el)} · Rev ${P.rev || 1} · ${D.fmt((P.at || '').slice(0, 10))} · ${P.by || ''}` : `${LBL('Cycle from the latest actual dates – not saved yet (Set cycle)', 'الدورة من آخر التواريخ الفعلية – لم تُحفظ بعد (إعداد الدورة)')} · ${vlGrpName(L.el)}` };
   const stN = { done: LBL('Done', 'منفذ'), la: LBL('Look-ahead', 'الأعمال القادمة'), od: LBL('Delayed', 'متأخر'), fu: LBL('Not due yet', 'لم يحن موعده') };
@@ -25438,27 +25465,29 @@ RP.P.playout = (el, pg) => {
   const oG = {}; oK.forEach(k => (oG[B.elD[k] || LBL('Other', 'أخرى')] = oG[B.elD[k] || LBL('Other', 'أخرى')] || []).push(k));
   const sel = oK.length ? `<label class="v2-esel ${oK.includes(ui.el) ? 'on' : ''}" title="${LBL('Other works – from the Work Type code of the XER', 'أعمال أخرى – من كود Work Type في ملف XER')}"><b aria-hidden="true">${oK.includes(ui.el) ? (VL_ICON[ui.el] || '▪') : '▾'}</b><select data-vles>${oK.includes(ui.el) ? '' : `<option value="">${LBL('Other works', 'أعمال أخرى')} (${oK.length})</option>`}${Object.keys(oG).map(g => `<optgroup label="${h(g)}">${oG[g].map(k => `<option value="${h(k)}" ${ui.el === k ? 'selected' : ''}>${h(vlElName(k))}</option>`).join('')}</optgroup>`).join('')}</select></label>` : '';
   const elC = `<div class="v2-g v2-els" role="group" aria-label="${LBL('Element', 'العنصر')}"><span class="v2-gl">${LBL('Element', 'العنصر')}</span>${cK.map(chip).join('')}${sel}</div>`;
-  const bsC = `<div class="v2-g v2-pd" role="group" aria-label="${LBL('Planned dates', 'التواريخ المخططة')}"><span class="v2-gl">${LBL('Planned dates', 'التواريخ المخططة')}</span><div class="v2-seg">${['up', 'cy'].map(k => `<button class="${ui.basis === k ? 'on' : ''}" data-vlb="${k}" title="${h(bT[k])}">${bN[k]}</button>`).join('')}</div></div>`;
+  const bsC = `<div class="v2-g v2-pd" role="group" aria-label="${LBL('Planned dates', 'التواريخ المخططة')}"><span class="v2-gl">${LBL('Planned dates', 'التواريخ المخططة')}</span><div class="v2-seg">${['up', 'cy'].map(k => `<button class="${ui.basis === k ? 'on' : ''}" data-vlb="${k}" title="${h(bT[k])}">${bN[k]}</button>`).join('')}</div>${rvS}</div>${VMS.sw(msOn)}`;
   const laC = `<div class="v2-g v2-lag ${laOn ? '' : 'off'}" role="group" aria-label="${LBL('Look-ahead', 'الأعمال القادمة')}"><button class="v2-sw ${laOn ? 'on' : ''}" data-vlla role="switch" aria-checked="${laOn}" title="${laOn ? LBL('Look-ahead shown – click to remove the look-ahead and its colour from the layout', 'الأعمال القادمة ظاهرة – اضغط لإزالتها ولونها من العرض') : LBL('Look-ahead off – click to show it again', 'الأعمال القادمة مخفية – اضغط لإظهارها')}"><i></i><span>${LBL('Look-ahead', 'الأعمال القادمة')}</span></button>
-    <div class="v2-seg">${LA_WIN.map(n => `<button class="${!ui.to && n === ui.w ? 'on' : ''}" data-vlw="${n}" ${laOn ? '' : 'disabled'}>${n} ${LBL('wks', 'أسابيع')}</button>`).join('')}<label class="v2-to ${ui.to ? 'on' : ''}" title="${LBL('Look-ahead until a date', 'الأعمال القادمة حتى تاريخ')}"><span>${LBL('Until', 'حتى')}</span><input type="date" data-vlto value="${we}" min="${D.add(B.ref, 1)}" ${laOn ? '' : 'disabled'}></label></div></div>`;
+    <div class="v2-seg">${LA_WIN.map(n => `<button class="${!ui.to && n === ui.w ? 'on' : ''}" data-vlw="${n}" ${laOn ? '' : 'disabled'}>${n} ${LBL('wks', 'أسابيع')}</button>`).join('')}<label class="v2-to ${ui.to ? 'on' : ''}" title="${LBL('Look-ahead until a date', 'الأعمال القادمة حتى تاريخ')}"><span>${LBL('Until', 'حتى')}</span><input type="date" data-vlto value="${we}" min="${D.add(REF, 1)}" ${laOn ? '' : 'disabled'}></label></div></div>`;
   const FSI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>';
   const nSet = (S.ui.vlSet || []).length, d_ = LBL('d', 'ي');
   const mi = (a, i, t, sub, on, dis) => `<button class="v2-mi${on ? ' on' : ''}" ${a} role="menuitem"${dis ? ' disabled' : ''}>${ic(i)}<span><b>${t}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
   const tmH = fsx => { const it = [
-      cfg ? mi('data-vlcy', 'gear', `${P ? LBL('Cycle', 'الدورة') : LBL('Set cycle', 'إعداد الدورة')} · ${vlGrpName(L.el, 1)}`, L.conc ? LBL('Columns & walls days + slab days of one floor, per building', 'أيام الأعمدة والحوائط + أيام البلاطة للدور، لكل مبنى') : `${LBL('Days of', 'أيام')} ${h(vlElName(L.el))} ${LBL('on one floor, per building', 'في الدور الواحد، لكل مبنى')}`) : '',
-      cfg && P ? mi('data-vlrc', 'sync', LBL('Recycle', 'إعادة الدورة'), LBL('Rebuild the dates of the floors not done from the latest actual dates', 'إعادة بناء تواريخ الأدوار غير المنفذة من آخر التواريخ الفعلية')) : '',
+      isCtr() ? mi('data-vlrg', 'clock', LBL('Cycle register', 'سجل الدورات'), LBL('Every revision of the cycle with its dates and what was late', 'كل مراجعات الدورة بتواريخها وما كان متأخراً فيها')) : '',
+      cfg ? mi('data-vlms', 'flag', LBL('Contract dates', 'التواريخ التعاقدية'), LBL('Handover date of each building and phase – from the baseline milestones', 'تاريخ تسليم كل مبنى ومرحلة – من معالم البرنامج الأساسي')) : '',
+      cfg && !RV_ ? mi('data-vlcy', 'gear', `${P ? LBL('Cycle', 'الدورة') : LBL('Set cycle', 'إعداد الدورة')} · ${vlGrpName(L.el, 1)}`, L.conc ? LBL('Columns & walls days + slab days of one floor, per building', 'أيام الأعمدة والحوائط + أيام البلاطة للدور، لكل مبنى') : `${LBL('Days of', 'أيام')} ${h(vlElName(L.el))} ${LBL('on one floor, per building', 'في الدور الواحد، لكل مبنى')}`) : '',
+      cfg && P && !RV_ ? mi('data-vlrc', 'sync', LBL('Recycle', 'إعادة الدورة'), LBL('Rebuild the dates of the floors not done from the latest actual dates', 'إعادة بناء تواريخ الأدوار غير المنفذة من آخر التواريخ الفعلية')) : '',
       mi('data-vllo', 'eye', LBL('Look-ahead dates only', 'تواريخ الأعمال القادمة فقط'), LBL('Hide the other planned dates (colours stay, the date is in the bookmark)', 'إخفاء باقي التواريخ المخططة (الألوان تبقى والتاريخ في البطاقة)'), lao, !laOn),
       mi('data-vlvw', 'layers', grid ? LBL('Table view', 'عرض الجدول') : LBL('Cards view', 'عرض البطاقات'), grid ? LBL('Buildings side by side, one row per level', 'المباني متجاورة، صف لكل دور') : LBL('One card per building – for many low-rise buildings', 'بطاقة لكل مبنى – للمشاريع كثيرة المباني منخفضة الارتفاع')),
       mi('data-vllc', 'warn', LBL('Level check', 'فحص الأدوار'), LBL('P6 level codes vs WBS / activity ID / name', 'كود الدور في P6 مقابل WBS / رقم النشاط / الاسم')),
       cfg ? mi('data-vlec', 'list', LBL('Elements & source', 'العناصر ومصدر المخطط'), LBL('P6 activity codes / WBS, cycle part of each element', 'أكواد أنشطة P6 / WBS، وجزء كل عنصر من الدورة')) : '',
       !fsx && rpCan('rprint') ? '<hr>' + mi('data-vlpa', 'plus', LBL('Add this view to the print set', 'إضافة هذا العرض إلى مجموعة الطباعة'), LBL('Filters, element, dates, look-ahead', 'الفلاتر، العنصر، التواريخ، الأعمال القادمة')) + mi('data-vlps', 'print', `${LBL('Print set', 'طباعة المجموعة')} (${nSet})`, LBL('One A4 sheet per view, in one PDF', 'ورقة A4 لكل عرض، في ملف PDF واحد'), false, !nSet) : ''].join('');
     return `<div class="v2-tm"><button class="v2-btn v2-tmb" data-vltm aria-haspopup="menu" aria-expanded="false">${ic('gear')}<span>${LBL('Tools', 'أدوات')}</span>${nSet && !fsx ? `<b class="v2-tmn" dir="ltr">${nSet}</b>` : ''}</button><div class="v2-tmp" role="menu" hidden>${it}</div></div>`; };
-  const hasSel = !!ui.foc || (ui.fx && ui.fx !== 'all') || lao, clrB = `<button class="v2-btn v2-clr" data-vlclr ${hasSel ? '' : 'disabled'} title="${LBL('Clear the selection: building / phase in focus, colour shown alone, look-ahead dates only', 'إلغاء التحديد: المبنى / المرحلة المحددة، اللون المعروض وحده، تواريخ القادمة فقط')}">${ic('x')}<span>${LBL('Clear selection', 'إلغاء التحديد')}</span></button>`;
+  const hasSel = !!ui.foc || (ui.fx && ui.fx !== 'all') || lao, clrB = !hasSel ? '' : `<button class="v2-btn v2-clr" data-vlclr ${hasSel ? '' : 'disabled'} title="${LBL('Clear the selection: building / phase in focus, colour shown alone, look-ahead dates only', 'إلغاء التحديد: المبنى / المرحلة المحددة، اللون المعروض وحده، تواريخ القادمة فقط')}">${ic('x')}<span>${LBL('Clear selection', 'إلغاء التحديد')}</span></button>`;
   const ctl = prt ? '' : `<div class="v2-ctl"><div class="v2-cr">${elC}${bsC}${laC}<span class="sp"></span>${clrB}${tmH(false)}<button class="v2-btn v2-fsb" data-vlfs title="${LBL('Full screen – the layout and its filters on the whole screen (Esc to leave)', 'ملء الشاشة – المخطط وفلاتره على كامل الشاشة (Esc للخروج)')}">${FSI}<span>${LBL('Full screen', 'ملء الشاشة')}</span></button></div></div>`;
   /* status strip (decision 152): the legend IS the key figures – four tiles with their counts (click = show only these floors); data date and last floor beside */
   const stT = (k, v, sub) => `<button class="v2-sb s-${k}${ui.fx === k ? ' on' : ''}" data-vlfx="${k}" title="${LBL('Show only these floors (click again: all)', 'عرض هذه الأدوار فقط (اضغط مرة أخرى: الكل)')}"><i></i><span>${stN[k]}</span><b dir="ltr">${v}</b>${sub ? `<em>${sub}</em>` : ''}</button>`;
-  const lg = `<div class="v2-lg" data-v="lg" data-vl="${h(LBL('Legend', 'مفتاح الألوان'))}">${[stT('done', `${fmtN(nDone)}<small>/${fmtN(all.length)}</small>`, fmtPct(all.length ? nDone / all.length : 0, 1)), ...(laOn ? [stT('la', fmtN(nLa), `→ <bdi dir="ltr">${D_fmt(we)}</bdi>`)] : []), stT('od', fmtN(nOd), nOd ? `${LBL('up to', 'حتى')} ${fmtN(maxLate)} ${d_}` : LBL('none', 'لا يوجد')), stT('fu', fmtN(nFu), '')].join('')}</div>`;
-  const kp = `<div class="v2-inf" data-v="kp" data-vl="${h(LBL('Key figures', 'المؤشرات'))}"><div><span>${sdT}</span><b dir="ltr">${D_fmt(B.ddp || B.sd)}</b></div><div class="${dFin > 0 ? 'od' : ''}"><span>${LBL('Last floor', 'آخر دور')} · ${h(vlElName(L.el))}</span><b dir="ltr">${D_fmt(fin)}</b>${dFin != null ? `<em>${dFin > 0 ? '+' : ''}${fmtN(dFin)} ${d_} ${LBL('vs baseline', 'عن الأساسي')}</em>` : ''}</div><div class="v2-bas"><span>${LBL('Planned dates', 'التواريخ المخططة')}</span><b>${ui.basis === 'cy' ? (P ? `${LBL('Cycle plan', 'خطة الدورة')} · Rev ${P.rev || 1}` : LBL('Cycle (draft)', 'الدورة (مؤقتة)')) : `${LBL('Latest update', 'آخر تحديث')} · <bdi dir="ltr">${h(B.lbl)}</bdi>`}</b></div></div>`;
+  const lg = `<div class="v2-lg" data-v="lg" data-vl="${h(LBL('Legend', 'مفتاح الألوان'))}">${[stT('done', `${fmtN(nDone)}<small>/${fmtN(all.length)}</small>`, RV_ ? VLR.lateTxt(all) : fmtPct(all.length ? nDone / all.length : 0, 1)), ...(laOn ? [stT('la', fmtN(nLa), `→ <bdi dir="ltr">${D_fmt(we)}</bdi>`)] : []), stT('od', fmtN(nOd), nOd ? `${LBL('up to', 'حتى')} ${fmtN(maxLate)} ${d_}` : LBL('none', 'لا يوجد')), stT('fu', fmtN(nFu), '')].join('')}</div>`;
+  const kp = `<div class="v2-inf" data-v="kp" data-vl="${h(LBL('Key figures', 'المؤشرات'))}"><div><span>${sdT}</span><b dir="ltr">${D_fmt(B.ddp || B.sd)}</b></div><div class="${dFin > 0 ? 'od' : ''}"><span>${LBL('Last floor', 'آخر دور')} · ${h(vlElName(L.el))}</span><b dir="ltr">${D_fmt(fin)}</b>${dFin != null ? `<em>${dFin > 0 ? '+' : ''}${fmtN(dFin)} ${d_} ${LBL('vs baseline', 'عن الأساسي')}</em>` : ''}</div>${MS ? VMS.prj(MS) : ''}<div class="v2-bas"><span>${LBL('Planned dates', 'التواريخ المخططة')}</span><b>${ui.basis === 'cy' ? (P ? `${LBL('Cycle plan', 'خطة الدورة')} · Rev ${P.rev || 1}` : LBL('Cycle (draft)', 'الدورة (مؤقتة)')) : `${LBL('Latest update', 'آخر تحديث')} · <bdi dir="ltr">${h(B.lbl)}</bdi>`}</b></div></div>`;
   /* the layout */
   const fx = ui.fx, dimS = c => fx !== 'all' && c.s !== fx;
   const foc = ui.foc && L.cols.some(x => (x.b ? x.b.k : x.p.z) === ui.foc || x.p.z === ui.foc) ? ui.foc : null;
@@ -25466,18 +25495,19 @@ RP.P.playout = (el, pg) => {
   const zN = z => (L.PH.find(p => p.z === z) || {}).name || z, bOf = c => c.b ? L.PH.flatMap(p => p.bs).find(b => b.k === c.b) : null;
   const basisT = ui.basis === 'cy' ? (P ? `${LBL('Cycle plan', 'خطة الدورة')} Rev ${P.rev || 1}` : LBL('Cycle (not saved)', 'الدورة (غير محفوظة)')) : `${LBL('Latest update', 'آخر تحديث')} ${B.lbl}`;
   const tip = c => { const b = bOf(c), rows = [[LBL('Phase', 'المرحلة'), zN(c.z)], [LBL('Level', 'الدور'), vlLvTxt(c.lv, 1)], [LBL('Element', 'العنصر'), vlElName(L.el)]];
-    if (c.done) { rows.push([LBL('Actual finish', 'تاريخ التنفيذ الفعلي'), D.fmt(c.act) + (c.fixed ? ` ✎ (${LBL('entered', 'المسجل')} ${D.fmt(c.actRaw)})` : '')]); if (c.pd) rows.push([LBL('vs cycle plan', 'مقابل خطة الدورة'), `${D.diff(c.act, c.pd) > 0 ? '+' : ''}${D.diff(c.act, c.pd)} ${LBL('d', 'ي')}`]); }
+    if (c.done) { rows.push([LBL('Actual finish', 'تاريخ التنفيذ الفعلي'), D.fmt(c.act) + (c.fixed ? ` ✎ (${LBL('entered', 'المسجل')} ${D.fmt(c.actRaw)})` : '')]); if (c.pd) rows.push([`${LBL('Date in the cycle plan', 'تاريخه في خطة الدورة')} Rev ${P.rev || 1}`, D.fmt(c.pd)], [LBL('vs cycle plan', 'مقابل خطة الدورة'), `${c.dl > 0 ? '+' : ''}${c.dl} ${LBL('d', 'ي')}`]); }
     else { rows.push([basisT, D_fmt(c.d) + (c.typed && ui.basis === 'cy' ? ' ✎' : '')], [LBL('Status', 'الحالة'), c.s === 'od' ? `${stN.od} ${c.late} ${LBL('d', 'ي')}` : stN[c.s]]); if (c.started) rows.push([LBL('Progress recorded', 'نسبة الإنجاز المسجلة'), fmtN(c.pct, 0) + '%']); if (ui.basis === 'cy' && c.up) rows.push([`${LBL('Latest update', 'آخر تحديث')} ${B.lbl}`, D.fmt(c.up)]); else if (ui.basis === 'up' && c.cy) rows.push([LBL('Cycle', 'الدورة'), D.fmt(c.cy)]); }
+    if (RV_) VLR.tip(c, rows, RV_);
     return rpTip(b ? `${b.name} · ${zN(c.z)}` : zN(c.z), rows); };
   const pI = p => L.PH.indexOf(p), hA = (ci, zi) => `${ci != null && ci >= 0 ? ` data-c="${ci}"` : ''}${zi != null ? ` data-z="${zi}"` : ''}`;   // column / phase of a cell (hover shading)
   const lvT = c => c.lv === 'UR' ? LBL('Upper roof', 'سطح علوي') : c.rf ? LBL('Roof', 'السطح') : /^L/.test(c.lv) ? 'L' + vlLvTxt(c.lv) : vlLvTxt(c.lv);
-  const cCls = c => `v2-c s-${c.s}${c.rf ? ' rf' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}`;
-  const cIn = c => `<div class="v2-in"><em>${lvT(c)}</em><span dir="ltr">${lao && (c.s === 'fu' || c.s === 'od') ? '' : c.d ? D.fmt(c.d) : '—'}</span>${c.s === 'od' && c.late ? `<b class="v2-lt" dir="ltr">+${fmtN(c.late)}${d_}</b>` : ''}</div>`;   // delayed floors show their days late; the progress % of a started floor is in its bookmark only (decision 152)
+  const cCls = c => `v2-c s-${c.s}${c.rf ? ' rf' : ''}${RV_ && c.dl > 0 ? ' dl' : ''}${dimS(c) ? ' dm' : ''}${(c.typed && ui.basis === 'cy') || c.fixed ? ' ty' : ''}`;
+  const cIn = c => `<div class="v2-in"><em>${lvT(c)}</em><span dir="ltr">${lao && (c.s === 'fu' || c.s === 'od') ? '' : c.d ? D.fmt(c.d) : '—'}</span>${c.s === 'od' && c.late ? `<b class="v2-lt" dir="ltr">+${fmtN(c.late)}${d_}</b>` : RV_ && c.dl > 0 ? `<b class="v2-lt v2-dl" dir="ltr">+${fmtN(c.dl)}${d_}</b>` : ''}</div>`;   // delayed floors show their days late; the progress % of a started floor is in its bookmark only (decision 152)
   const td = (c, x, span, ci, zi) => { if (!c) return `<td class="v2-x${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)}></td>`;
     return `<td class="${cCls(c)}${x || ''}"${span ? ` colspan="${span}"` : ''}${hA(ci, zi)} data-vlq="${h(c.k)}" data-tp="${tip(c)}">${cIn(c)}</td>`; };
   const cols = L.cols, zE = (x, i) => i > 0 && cols[i - 1].p !== x.p ? ' zs' : '';
   const nRows = L.maxRow + L.sub.length;
-  const head1 = L.PH.map((p, i) => `<th class="v2-ph${i ? ' zs' : ''}" colspan="${Math.max(1, p.bs.length)}" data-z="${i}" style="--pc:${p.col}" data-vlf="${h(p.z)}" title="${h(p.name)}">${h(p.name)}</th>`).join('');
+  const head1 = L.PH.map((p, i) => `<th class="v2-ph${i ? ' zs' : ''}" colspan="${Math.max(1, p.bs.length)}" data-z="${i}" style="--pc:${p.col}" data-vlf="${h(p.z)}" title="${h(p.name)}">${h(p.name)}${MS ? VMS.ph(MS, p) : ''}</th>`).join('');
   /* building summary (decision 152): current floor (highest done) of the floors, % of the element done */
   const bSum = x => { const cs = x.b ? [...Object.values(x.b.sub), ...x.b.cs] : Object.values(x.p.zs), d = cs.filter(c => c.done).length, t = cs.length;
     const up = x.b ? x.b.cs.filter(c => c.done).sort((a, b) => b.row - a.row)[0] : null, sb = up ? null : cs.filter(c => c.done && vlBelow(c.lv)).sort((a, b) => vlSubOrd(a.lv) - vlSubOrd(b.lv))[0];
@@ -25487,6 +25517,7 @@ RP.P.playout = (el, pg) => {
   const head2 = cols.map((x, i) => { const m = bSum(x), nm = x.b ? x.b.name : x.p.name, k = x.b ? x.b.k : x.p.z;   // full names of the Global activity codes (decision 152)
     return `<th class="v2-b${fc(x)}${zE(x, i)}${foc === k ? ' on' : ''}"${hA(i, pI(x.p))} style="--pc:${x.p.col}" data-vlf="${h(k)}" data-tp="${bTip(x, m, k)}"><b>${h(nm)}</b></th>`; }).join('');   // the name only – floors, current floor and % in the bookmark
   const two = prt, lvH = (t, cls) => cls && !two ? '' : `<th class="v2-l${cls || ''}" scope="row">${t}</th>`;   // decision 152: the level column on one side on screen, both sides on the print sheet
+  const head3 = () => MS && MS.any ? cols.map((x, i) => VMS.td(MS, x, fc(x) + zE(x, i), hA(i, pI(x.p)))).join('') : '';   // decision 258: the line of the contract dates under the names
   const spc = cols.length <= 6, sp = (th) => spc ? (th ? '<th class="v2-spc"></th>' : '<td class="v2-spc"></td>') : '';   // few buildings: the level columns stay at the edges, the buildings keep a readable width in the middle
   let body = '';
   for (let r = L.maxRow; r >= 1; r--) body += `<tr>${lvH(r)}${sp()}${cols.map((x, i) => x.b ? td(x.b.cs.find(c => c.row === r), fc(x) + zE(x, i), 0, i, pI(x.p)) : `<td class="v2-x${fc(x)}${zE(x, i)}"${hA(i, pI(x.p))}></td>`).join('')}${sp()}${lvH(r, ' e')}</tr>`;
@@ -25495,25 +25526,25 @@ RP.P.playout = (el, pg) => {
       else p.bs.forEach((b, bi) => { cells += td(b.sub[lv], (foc && b.k !== foc && p.z !== foc ? ' fdm' : '') + (bi === 0 && zs ? zs : ''), 0, cols.findIndex(x => x.b === b), pi); }); });
     body += `<tr class="v2-sub${j === 0 ? ' v2-gnd' : ''}">${lvH(vlLvTxt(lv))}${sp()}${cells}${sp()}${lvH(vlLvTxt(lv), ' e')}</tr>`; });
   const cg = `<colgroup><col class="v2-lc">${spc ? '<col>' : ''}${cols.map(() => `<col${spc ? ' style="width:250px"' : ''}>`).join('')}${spc ? '<col>' : ''}${two ? '<col class="v2-lc">' : ''}</colgroup>`;
-  const tbl = cols.length ? `<table class="v2t${cols.length <= 8 ? ' wide' : ''}${spc ? ' spc' : ''}" data-rows="${nRows}">${cg}<thead><tr><th class="v2-l"></th>${sp(1)}${head1}${sp(1)}${lvH('', ' e')}</tr><tr><th class="v2-l">${LBL('Level', 'الدور')}</th>${sp(1)}${head2}${sp(1)}${lvH(LBL('Level', 'الدور'), ' e')}</tr></thead><tbody><tr class="v2-gap" aria-hidden="true"><td colspan="${cols.length + (two ? 2 : 1) + (spc ? 2 : 0)}"></td></tr>${body}</tbody></table>` : `<div class="empty">${LBL('No floors for this selection.', 'لا توجد أدوار لهذا الاختيار.')}</div>`;
+  const tbl = cols.length ? `<table class="v2t${cols.length <= 8 ? ' wide' : ''}${spc ? ' spc' : ''}" data-rows="${nRows}">${cg}<thead><tr><th class="v2-l"></th>${sp(1)}${head1}${sp(1)}${lvH('', ' e')}</tr><tr><th class="v2-l">${LBL('Level', 'الدور')}</th>${sp(1)}${head2}${sp(1)}${lvH(LBL('Level', 'الدور'), ' e')}</tr>${MS && MS.any ? `<tr class="v2-msr"><th class="v2-l" title="${VMS.T()}">${VMS.FL}</th>${sp(1)}${head3()}${sp(1)}${lvH(VMS.FL, ' e')}</tr>` : ''}</thead><tbody><tr class="v2-gap" aria-hidden="true"><td colspan="${cols.length + (two ? 2 : 1) + (spc ? 2 : 0)}"></td></tr>${body}</tbody></table>` : `<div class="empty">${LBL('No floors for this selection.', 'لا توجد أدوار لهذا الاختيار.')}</div>`;
   /* cards view (decision 152): one card per building with its floors (top → ground → basements), grouped by phase; the floors shared by a phase below
      ground in a card of their own – for projects of many low-rise buildings (villas, compounds) where the table would be too wide */
   const gCell = c => `<div class="${cCls(c)} v2-gc" data-vlq="${h(c.k)}" data-tp="${tip(c)}">${cIn(c)}</div>`;
-  const gCard = (fl, nm, m, k, cl, x) => `<div class="v2-gk${cl}" style="--pc:${x.p.col}"><div class="v2-gh${foc === k ? ' on' : ''}" data-vlf="${h(k)}" data-tp="${bTip(x, m, k)}"><b>${h(nm)}</b></div><div class="v2-gf">${fl.map(c => `<div class="v2-gr${vlBelow(c.lv) ? ' sub' : ''}"><span>${lvT(c)}</span>${gCell(c)}</div>`).join('')}</div></div>`;
+  const gCard = (fl, nm, m, k, cl, x) => `<div class="v2-gk${cl}" style="--pc:${x.p.col}"><div class="v2-gh${foc === k ? ' on' : ''}" data-vlf="${h(k)}" data-tp="${bTip(x, m, k)}"><b>${h(nm)}</b></div>${MS && MS.any && (x.b || !x.p.bs.length) ? VMS.card(MS, x) : ''}<div class="v2-gf">${fl.map(c => `<div class="v2-gr${vlBelow(c.lv) ? ' sub' : ''}"><span>${lvT(c)}</span>${gCell(c)}</div>`).join('')}</div></div>`;
   const gridH = () => L.PH.map(p => { const bx = cols.filter(x => x.p === p), zf = L.sub.map(lv => p.zs[lv]).filter(Boolean), zx = { p }, ff = foc && p.z !== foc && !p.bs.some(b => b.k === foc) ? ' fdm' : '';
     const cards = [...(p.bs.length && zf.length ? [gCard(zf, `${p.name} – ${LBL('below ground', 'تحت الأرض')}`, bSum(zx), p.z, ff + ' zc', zx)] : []),
       ...bx.map(x => gCard(x.b ? [...x.b.cs].sort((a, b) => b.row - a.row).concat(L.sub.filter(lv => x.b.sub[lv]).map(lv => x.b.sub[lv])) : zf, x.b ? x.b.name : x.p.name, bSum(x), x.b ? x.b.k : p.z, fc(x), x))].join('');
-    return `<section class="v2-gp" style="--pc:${p.col}"><h4 data-vlf="${h(p.z)}">${h(p.name)}<small>${fmtN(p.bs.length)} ${LBL('buildings', 'مبانٍ')}</small></h4><div class="v2-gcs">${cards}</div></section>`; }).join('');
+    return `<section class="v2-gp" style="--pc:${p.col}"><h4 data-vlf="${h(p.z)}">${h(p.name)}${MS ? VMS.ph(MS, p) : ''}<small>${fmtN(p.bs.length)} ${LBL('buildings', 'مبانٍ')}</small></h4><div class="v2-gcs">${cards}</div></section>`; }).join('');
   const lay = grid && cols.length ? `<div class="v2-grid">${gridH()}</div>` : tbl;
   const note = B.wbs === 'codes' ? `<span class="v2-nt" title="${LBL('The WBS names are read with the next update XER (Data Collection › Sources & outputs › Read new updates); until then the names come from the P6 activity codes.', 'تُقرأ أسماء WBS مع ملف التحديث القادم (بوابة جمع البيانات › المصادر والمخرجات › قراءة التحديثات الجديدة)؛ وحتى ذلك تُؤخذ الأسماء من أكواد أنشطة P6.')}">${ic('info')}${LBL('names from the activity codes', 'الأسماء من أكواد الأنشطة')}</span>` : '';
-  el.innerHTML = `<div class="xs v2">${ctl}<div class="v2-top">${kp}${note}${prt ? '' : LVCHK.tile()}<span class="sp"></span>${lg}</div>
+  el.innerHTML = `<div class="xs v2">${ctl}${VLR.bar(L, ui, prt)}<div class="v2-top">${kp}${note}${prt ? '' : LVCHK.tile()}<span class="sp"></span>${lg}</div>
     <div class="xc v2-cc" data-v="vl" data-vl="${h(LBL('Vertical progress', 'التقدم الرأسي'))}"><div class="v2-w${grid ? ' v2-gw' : ''}">${lay}</div></div></div>`;
   /* full screen (29-Nov-2026): the layout on the whole screen with a slim see-through bar – slicers, element, planned dates, look-ahead, legend, key figures */
   const app = document.getElementById('app'), old = prt ? null : document.getElementById('vlfs'); if (old) old.remove();
   let ov = null;
   if (fs && app) { ov = document.createElement('div'); ov.id = 'vlfs'; ov.className = 'vlfs'; ov.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
     ov.innerHTML = `<div class="vlfs-bar"><div class="vlfs-t"><span>${h(projTitle(S.db.project))}</span><b>${rpLbl(pg)}</b></div>${RPF.html('playout')}<button class="pb-rs" data-rs title="${LBL('Clear the filters on every page', 'مسح الفلاتر في كل الصفحات')}">${LBL('Reset', 'مسح الفلاتر')}</button><button class="vlfs-x" data-vlfsx title="${LBL('Leave full screen (Esc)', 'الخروج من ملء الشاشة (Esc)')}">${ic('x')}<span>${LBL('Exit', 'خروج')}</span></button></div>
-      <div class="vlfs-bar2"><div class="vlfs-r">${elC}${bsC}${laC}<span class="sp"></span>${clrB}${tmH(true)}</div><div class="vlfs-r">${lg}<span class="sp"></span>${kp}</div></div><div class="vlfs-main"><div class="v2-w${grid ? ' v2-gw' : ''}">${lay}</div></div>`;
+      <div class="vlfs-bar2"><div class="vlfs-r">${elC}${bsC}${laC}<span class="sp"></span>${clrB}${tmH(true)}</div>${VLR.bar(L, ui)}<div class="vlfs-r">${lg}<span class="sp"></span>${kp}</div></div><div class="vlfs-main"><div class="v2-w${grid ? ' v2-gw' : ''}">${lay}</div></div>`;
     app.appendChild(ov); }
   /* rows fill the height of the visual (font follows) */
   /* sizes (decision 152): the phase / building rows stay at the top of the visual; the floors fill the height below them (rows up to a large, readable
@@ -25521,7 +25552,7 @@ RP.P.playout = (el, pg) => {
      when the floors cannot fit at the smallest height the layout scrolls under the pinned header rows */
   const fitIn = (root, big) => { const w = root.querySelector('.v2-w'), t = root.querySelector('table.v2t'); if (!w || !t) return; const H = w.clientHeight || 520; let rh = 12;
     const bw = [...t.querySelectorAll('thead th.v2-b')].map(x => x.offsetWidth).filter(Boolean), cw = bw.length ? Math.min(...bw) : 999, sc = prt ? 1.15 : 1;   // the date must fit the narrowest building column too (print: 16 columns on A4)
-    t.style.setProperty('--hf', Math.max(9, Math.min(big ? 16 : 14, cw / 8.2)).toFixed(1) + 'px');   // building names: larger when the columns are wide
+    t.style.setProperty('--hf', Math.max(9, Math.min(big ? 16 : 14, cw / 8.2)).toFixed(1) + 'px'); t.style.setProperty('--mf', Math.max(6, Math.min(big ? 13 : 11, (cw - 8) / 8.2)).toFixed(1) + 'px');   // building names: larger when the columns are wide
     const cap = big ? 46 : prt ? 26 : 40, fcap = big ? 20 : prt ? 16 : 17;
     const set = v => { rh = Math.max(7, Math.min(cap, Math.floor(v * 10) / 10)); t.style.setProperty('--rh', rh + 'px'); const fs = Math.max(6.4, Math.min(fcap, (rh < 14 ? rh * 0.84 : 11.8 + (rh - 14) * 0.3), (cw - 8) / (prt ? 7.4 : 5.9))); t.style.setProperty('--fs', fs.toFixed(1) + 'px'); t.classList.toggle('nr', cw < fs * sc * 8.6); t.classList.toggle('nl', cw < fs * sc * 12.4); };   // nr: narrow columns – the level tag leaves the cell (the row label gives it)
     const hh = () => t.tHead ? t.tHead.offsetHeight : 50;
@@ -25533,17 +25564,18 @@ RP.P.playout = (el, pg) => {
   const re = () => RP.show(document.getElementById('rpPage'), pg);
   { const pg0 = el.closest('#rpPage'), sl = pg0 && pg0.querySelector('.pb-band .pb-sl'); if (sl) { const d = document.createElement('div'); d.innerHTML = RPF.html('playout'); const n = d.firstElementChild; if (n) { sl.replaceWith(n); n.querySelectorAll('[data-sl]').forEach(b => b.onclick = () => RPF.open(b)); } } }   // the slicer values follow the element shown (decision 132)
   [el, ov].filter(Boolean).forEach(root => {
+    VLR.wire(root, L, ui, re); VMS.wire(root, L, ui, re);
     root.querySelectorAll('[data-vle]').forEach(b => b.onclick = () => { ui.el = b.dataset.vle; re(); });
     root.querySelectorAll('[data-vles]').forEach(x => x.onchange = () => { if (x.value) { ui.el = x.value; re(); } });
     root.querySelectorAll('[data-vlec]').forEach(b => b.onclick = () => vlElDialog(B, re));
     root.querySelectorAll('[data-vllc],[data-vllw]').forEach(b => b.onclick = () => LVCHK.dialog());
-    root.querySelectorAll('[data-vlb]').forEach(b => b.onclick = () => { vlLaSet({ basis: b.dataset.vlb }); re(); });
+    root.querySelectorAll('[data-vlb]').forEach(b => b.onclick = () => { ui.rv = null; vlLaSet({ basis: b.dataset.vlb }); re(); });
     root.querySelectorAll('[data-vlw]').forEach(b => b.onclick = () => { vlLaSet({ w: +b.dataset.vlw }); re(); });
     root.querySelectorAll('[data-vllo]').forEach(b => b.onclick = () => { ui.lao = !ui.lao; re(); });
     root.querySelectorAll('[data-vlla]').forEach(b => b.onclick = () => { ui.la = !laOn; if (!ui.la && ui.fx === 'la') ui.fx = 'all'; re(); });
     root.querySelectorAll('[data-vlfx]').forEach(b => b.onclick = () => { if (S.ui.rvEdit) return; ui.fx = ui.fx === b.dataset.vlfx ? 'all' : b.dataset.vlfx; re(); });
     root.querySelectorAll('[data-vlf]').forEach(b => b.onclick = () => { if (S.ui.rvEdit) return; ui.foc = ui.foc === b.dataset.vlf ? null : b.dataset.vlf; re(); });
-    const to = root.querySelector('[data-vlto]'); if (to) to.onchange = () => { if (to.value && to.value > B.ref) { vlLaSet({ to: to.value }); re(); } };
+    const to = root.querySelector('[data-vlto]'); if (to) to.onchange = () => { if (to.value && to.value > REF) { vlLaSet({ to: to.value }); re(); } };
     const cy = root.querySelector('[data-vlcy]'); if (cy) cy.onclick = () => rpVLplan(L, re, false);
     const rc = root.querySelector('[data-vlrc]'); if (rc) rc.onclick = () => rpVLplan(L, re, true);
     root.querySelectorAll('[data-vlq]').forEach(c => c.onclick = () => { if (S.ui.rvEdit) return; rpVLcell(L, c.dataset.vlq, re); });
@@ -25602,7 +25634,7 @@ window.addEventListener('keydown', e => { if (!(S.ui && S.ui.vl && S.ui.vl.fs) |
 { const g0 = RP.go; RP.go = k => { if (k !== 'playout') vlFsExit(true); return g0(k); }; }
 /* a floor: its dates and activities; Customise holders correct the actual date of a done floor, or type the cycle date of an open floor (the floors above follow) */
 function rpVLcell(L, q, re) {
-  const c = L.all.find(x => x.k === q); if (!c) return; const can = rpCan('rcfg'), B = L.B, key = q + '|' + L.el, P = L.P;
+  const c = L.all.find(x => x.k === q); if (!c) return; const can = rpCan('rcfg') && !L.rv, B = L.B, key = q + '|' + L.el, P = L.P;
   const zN = ((L.PH.find(p => p.z === c.z) || {}).name) || c.z, b = c.b ? L.PH.flatMap(p => p.bs).find(x => x.k === c.b) : null;
   const row = (k, v) => `<div class="vl-dr"><span>${k}</span><b dir="ltr">${v}</b></div>`;
   const ch = L.CH.find(x => x.fl.some(f => f.ss.includes(c) || f.v.includes(c))), ck = ch ? ch.k : '', d_ = LBL('d', 'ي');
@@ -25696,16 +25728,16 @@ function rpVLplan(L, re, recyc) {
       m.querySelector('[data-pcx]').onclick = close;
       m.querySelector('[data-psv]').onclick = () => { const kt = m.querySelector('[data-pkt]'); const p = vlMakePlan(el, cy(), { nb: m.querySelector('[data-pnb]').checked, keep: kt ? kt.checked : false }); S.ui.vl.basis = 'cy'; close(); toast(`${LBL('Cycle plan saved', 'تم حفظ خطة الدورة')} · ${vlGrpName(el, 1)} · Rev ${p.rev}`, 'ok'); re(); };
       const cl = m.querySelector('[data-pclr]'); if (cl) cl.onclick = async () => { if (!(await confirmBox(conc ? LBL('Delete the concrete cycle plan (slabs, columns, walls & cores)? The cycle goes back to provisional (from the latest actual dates).', 'حذف خطة دورة الخرسانة (البلاطات والأعمدة والحوائط والأنوية)؟ تعود الدورة مؤقتة (من آخر التواريخ الفعلية).') : LBL('Delete the cycle plan of this element? The cycle goes back to provisional (from the latest actual dates).', 'حذف خطة الدورة لهذا العنصر؟ تعود الدورة مؤقتة (من آخر التواريخ الفعلية).'), LBL('Delete', 'حذف'), true))) return;
-        const o = clone(S.db.playout || {}); if (o.plan) { delete o.plan[gk]; if (conc) ['slab', 'cols', 'cwall'].forEach(k => delete o.plan[k]); } S.db.playout = stamp(o); touch('progress layout cycle deleted', vlGrpName(el)); close(); re(); };
+        const o = clone(S.db.playout || {}); if (P) VLR.keep(gk, P, nowISO()); if (o.plan) { delete o.plan[gk]; if (conc) ['slab', 'cols', 'cwall'].forEach(k => delete o.plan[k]); } S.db.playout = stamp(o); touch('progress layout cycle deleted', vlGrpName(el)); close(); re(); };
     } });
 }
 /* print selection line of the page */
 { const ps0 = RP.prSel; RP.prSel = (pg, el) => { const s = ps0(pg, el); if (pg.k !== 'playout') return s; const ui = S.ui.vl || {}, B = rpVLbase(); if (!B) return s; vlLaGet(ui);
-  const we = ui.to && ui.to > B.ref ? ui.to : D.add(B.ref, (ui.w || 3) * 7), P = vlPlanOf(ui.el || B.elK[0]);
+  const RV_ = VLR.view(ui), REF = RV_ ? RV_.ref : B.ref, we = ui.to && ui.to > REF ? ui.to : D.add(REF, (ui.w || 3) * 7), P = RV_ ? RV_.rec : vlPlanOf(ui.el || B.elK[0]);
   const bN = ui.basis === 'cy' ? (P ? `${LBL('Cycle plan', 'خطة الدورة')} (${vlGrpName(ui.el || B.elK[0], 1)}) Rev ${P.rev || 1} (${D.fmt((P.at || '').slice(0, 10))})` : LBL('Cycle (not saved)', 'الدورة (غير محفوظة)')) : `${LBL('Latest update', 'آخر تحديث')} ${h(B.lbl)}`;
   const fx = { done: LBL('Done', 'منفذ'), la: LBL('Look-ahead', 'الأعمال القادمة'), od: LBL('Delayed', 'متأخر'), fu: LBL('Not due yet', 'لم يحن موعده') }[ui.fx];
   const fz = ui.foc ? (B.zones.find(z => z.k === ui.foc) || B.zones.flatMap(z => z.bl).find(b => b.k === ui.foc) || {}).name : '';
-  return [s, `${LBL('Element', 'العنصر')}: <b>${vlElName(ui.el || B.elK[0])}</b>`, `${LBL('Planned dates', 'التواريخ المخططة')}: <b>${bN}</b>`, `${LBL('Look-ahead to', 'الأعمال القادمة حتى')} <b dir="ltr">${D_fmt(we)}</b>`, fx ? `${LBL('Showing', 'العرض')}: <b>${fx}</b>` : '', ui.lao && ui.la !== false ? `<b>${LBL('Look-ahead dates only', 'تواريخ الأعمال القادمة فقط')}</b>` : '', `${LBL('Delays as of', 'التأخير حتى')} <b dir="ltr">${D_fmt(B.ref)}</b>`, fz ? `${LBL('Focus', 'التركيز')}: <b>${h(fz)}</b>` : ''].filter(Boolean).join(' · '); }; }
+  return [s, `${LBL('Element', 'العنصر')}: <b>${vlElName(ui.el || B.elK[0])}</b>`, `${LBL('Planned dates', 'التواريخ المخططة')}: <b>${bN}</b>`, `${LBL('Look-ahead to', 'الأعمال القادمة حتى')} <b dir="ltr">${D_fmt(we)}</b>`, fx ? `${LBL('Showing', 'العرض')}: <b>${fx}</b>` : '', ui.lao && ui.la !== false ? `<b>${LBL('Look-ahead dates only', 'تواريخ الأعمال القادمة فقط')}</b>` : '', `${LBL('Delays as of', 'التأخير حتى')} <b dir="ltr">${D_fmt(REF)}</b>`, fz ? `${LBL('Focus', 'التركيز')}: <b>${h(fz)}</b>` : ''].filter(Boolean).join(' · '); }; }
 
 /* ===== 08 · Resources and 09 · Financial Status (22-Nov-2026, decision 105) – the former "Resources & Cost" page split in two =====
    Both read the platform records only: Manpower & Equipment (db.manpower + the resources list) and Invoices (db.invoices, INV.fin – the same figures as the
@@ -32399,6 +32431,161 @@ PSUP.imp = () => modal({ title: LBL('Import suppliers from Excel', 'استيرا
     // every row is checked again on the newest copy
     q('[data-o]').onclick = async () => { const b = q('[data-o]'); b.disabled = true; let n = 0; try { await PSUP.pull(); await PRC.write(d => { const g = PRC.d; PRC.d = d; try { const at = nowISO(); R.L.forEach(s => { if (PSUP.dup(s, d)) return; const x = { ...clone(s), no: GTO.next('PRC-SUP', d.colls.psup || [])(0), cAt: at, h: [] }; PSUP.log(x, 'imp', { note: fn }); PRC.up(d, 'psup', x); n++; }); } finally { PRC.d = g; } }, 'suppliers imported', `${R.L.length} – ${fn}`); } catch (e) { b.disabled = false; return toast(e.message || String(e), 'bad'); }
       close(); toast(LBL(`${fmtN(n)} supplier(s) added as drafts`, `أُضيف ${fmtN(n)} مورد كمسودات`), 'ok'); S.ui.psu = { q: '', f: 'dr', g: '', n: 200 }; PRC.fresh(); }; } });
+
+/* ===== VERTICAL PROGRESS LAYOUT – CYCLE REGISTER + CONTRACT HANDOVER DATES (decision 258, 26-Dec-2026) =====
+   1) VLR – register of the cycle revisions. Until now db.playout.plan[group] held the last revision only and db.playout.revs its number, date and author;
+      the dates of the revision before were lost on Recycle. From now on the revision replaced (or deleted) is kept with all its dates in
+      db.vlrevs[] = { _id: 'vr:<group>:<rev>:<created>', gk: group, rev, c: created, at: last edit, by, sd: status date, nb, cv, cs | cy: days,
+                      d: { floor key: planned date }, t: typed dates, to: when it was replaced, src: 'file' when read from an older copy, _at, _by }  (COLLS: merged per record).
+      The page shows any kept revision (read only): its planned dates against the actual ones, measured on the day it was replaced (what was late
+      then) or today. A revision replaced before this decision can be read back from an older copy of the database file.
+   2) VMS – the contract handover date of every building / phase under its name: the finish milestones of the approved baseline (building and zone code of
+      the milestone, else its name); the portal manager can correct, add or hide a date (db.playout.ms = { key: { d } }, d '' = hidden).
+      Expected handover on the cycle = last floor of the plan + the days the baseline leaves between that last floor and the milestone; on the latest
+      update = the forecast of the milestone itself. Keys: building key, zone key (whole phase), zone key + '#s' (below ground), '~' (project).
+   The register and the comparison are for the contractor's users; the other parties see the contract dates only. */
+const VLR = {
+  day: iso => { const x = new Date(iso); return isNaN(x) ? String(iso || '').slice(0, 10) : `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; },
+  hs: gk => ((S.db.playout || {}).revs || {})[gk] || [],
+  recs: gk => live(S.db.vlrevs || []).filter(r => r.gk === gk),
+  /* creation stamp of a revision: its line in the list of revisions (an edited plan carries the time of its last edit) */
+  born: (gk, rev, at) => { const v = VLR.hs(gk).filter(x => x.rev === rev && x.at <= at); return v.length ? v[v.length - 1].at : at; },
+  rec(gk, p, to, src) { const c = VLR.born(gk, p.rev || 1, p.at || ''), r = { _id: `vr:${gk}:${p.rev || 1}:${c}`, gk, rev: p.rev || 1, c, at: p.at || c, by: p.by || '', sd: p.sd || '', nb: p.nb ? 1 : 0, d: clone(p.d || {}), t: clone(p.t || {}), to };
+    ['cv', 'cs', 'cy'].forEach(k => { if (p[k]) r[k] = clone(p[k]); }); if (src) r.src = src; return r; },
+  put(r) { const L = S.db.vlrevs = S.db.vlrevs || [], i = L.findIndex(x => x._id === r._id); stamp(r); if (i >= 0) L[i] = r; else L.push(r); return r; },
+  keep: (gk, p, to) => VLR.put(VLR.rec(gk, p, to)),
+  /* every revision of a group, newest first; rec = its dates, null when they were not kept */
+  list(gk) {
+    const el = gk === 'conc' ? (rpVLbase().elK.find(vlConc) || 'slab') : gk, P = vlPlanOf(el), cur = P ? VLR.born(gk, P.rev || 1, P.at || '') : null, R = VLR.recs(gk), H = VLR.hs(gk), m = new Map();
+    H.forEach((x, i) => m.set(x.rev + '|' + x.at, { id: `vr:${gk}:${x.rev}:${x.at}`, rev: x.rev, c: x.at, by: x.by, sd: x.sd, to: H[i + 1] ? H[i + 1].at : '', rec: null, cur: !!P && x.at === cur && x.rev === (P.rev || 1) }));
+    R.forEach(r => { const k = r.rev + '|' + r.c, o = m.get(k); if (o) { if (!o.cur) { o.rec = r; o.to = r.to || o.to; } } else m.set(k, { id: r._id, rev: r.rev, c: r.c, by: r.by, sd: r.sd, to: r.to, rec: r }); });
+    if (P && ![...m.values()].some(x => x.cur)) m.set('cur', { id: 'cur', rev: P.rev || 1, c: P.at || '', by: P.by, sd: P.sd, to: '', rec: null, cur: true });
+    return [...m.values()].sort((a, b) => a.cur ? -1 : b.cur ? 1 : (b.c || '').localeCompare(a.c || ''));
+  },
+  /* the older revision on the page, null = the current plan */
+  view(ui) { if (!ui || !ui.rv || S.ui.laB !== 'cy' || !isCtr()) return null; const B = rpVLbase(); if (!B) return null; const el = B.elK.includes(ui.el) ? ui.el : B.elK[0]; if (!el) return null;
+    const x = VLR.list(vlGrp(el)).find(v => v.id === ui.rv && v.rec); if (!x) return null; const e = x.to ? VLR.day(x.to) : B.ref, end = e < B.ref ? e : B.ref; return { ...x, end, ref: ui.rvm === 't' ? B.ref : end, now: ui.rvm === 't' }; },
+  sel(L, ui) { if (ui.basis !== 'cy' || !isCtr() || !L.el) return ''; const V = VLR.list(L.gk).filter(x => x.cur || x.rec); if (V.length < 2) return '';
+    return `<label class="v2-rvs${L.rv ? ' on' : ''}" title="${LBL('Show the dates of an older revision', 'عرض تواريخ دورة سابقة')}"><select data-vlrv aria-label="${LBL('Revision', 'المراجعة')}">${V.map(x => `<option value="${x.cur ? '' : h(x.id)}" ${(L.rv ? L.rv.id === x.id : x.cur) ? 'selected' : ''}>Rev ${x.rev}${x.cur ? ` (${LBL('current', 'الحالية')})` : ''} · ${D.fmt(VLR.day(x.c))}</option>`).join('')}</select></label>`; },
+  late: all => ({ dl: all.filter(c => c.done && c.dl > 0).length, od: all.filter(c => c.s === 'od').length }),
+  lateTxt: all => { const n = VLR.late(all).dl; return n ? `${fmtN(n)} ${LBL('after the date', 'بعد موعدها')}` : LBL('none late', 'لا تأخير'); },
+  bar(L, ui, prt) { const v = L.rv; if (!v) return ''; const q = VLR.late(L.all), b = (k, t) => `<button class="${(ui.rvm === 't' ? 't' : 'c') === k ? 'on' : ''}" data-vlrm="${k}">${t}</button>`;
+    return `<div class="v2-rvb">${ic('clock')}<b>${LBL('Older cycle plan', 'خطة دورة سابقة')} · Rev ${v.rev}</b><span><bdi dir="ltr">${D.fmt(VLR.day(v.c))}</bdi> ← <bdi dir="ltr">${D.fmt(v.end)}</bdi></span>
+      <span class="v2-rvq">${q.od || q.dl ? `${LBL('Late', 'المتأخر')}: <b>${fmtN(q.od)}</b> ${LBL('not done', 'لم يُنفذ')} · <b>${fmtN(q.dl)}</b> ${LBL('done after the date', 'نُفذ بعد موعده')}` : LBL('Nothing late', 'لا يوجد متأخر')}</span>${prt ? `<span>${LBL('Measured on', 'القياس')} <bdi dir="ltr">${D.fmt(v.ref)}</bdi></span></div>` : `<span class="sp"></span>
+      <span class="v2-gl">${LBL('Measured on', 'القياس')}</span><div class="v2-seg">${b('c', `${LBL('the day it was replaced', 'يوم استبدالها')} <bdi dir="ltr">${D.fmt(v.end)}</bdi>`)}${b('t', LBL('today', 'اليوم'))}</div><button class="v2-btn" data-vlrx>${LBL('Back to the current plan', 'رجوع للدورة الحالية')}</button></div>`}`; },
+  tip(c, rows, v) { if (c.aft) rows.push([LBL('Done later on', 'نُفذ لاحقاً في'), `${D.fmt(c.aft)}${c.pd ? ` (${D.diff(c.aft, c.pd) > 0 ? '+' : ''}${D.diff(c.aft, c.pd)} ${LBL('d', 'ي')})` : ''}`]);
+    const P = vlPlanOf(c.el), n = P && P.d && P.d[c.dk]; if (n && c.pd && !c.done) rows.push([`${LBL('Current plan', 'الخطة الحالية')} Rev ${P.rev || 1}`, `${D.fmt(n)} (${D.diff(n, c.pd) > 0 ? '+' : ''}${D.diff(n, c.pd)} ${LBL('d', 'ي')})`]); },
+  /* figures of a revision for the element shown, on the day it was replaced (whole project) */
+  fig(el, x) { const B = rpVLbase(), F = S.ui.rpF; S.ui.rpF = {}; try { const e = x.to ? VLR.day(x.to) : B.ref, ref = e < B.ref ? e : B.ref, L = rpVL({ el, basis: 'cy', we: ref, rec: x.cur ? null : x.rec, ref }), A = L.all.filter(c => c.pd);
+    const dn = A.filter(c => c.done), dl = dn.filter(c => c.dl > 0), od = A.filter(c => c.s === 'od'); return { n: A.length, ok: dn.length - dl.length, dl: dl.length, od: od.length, mx: Math.max(0, ...dl.map(c => c.dl), ...od.map(c => c.late)), end: L.all.map(c => c.d).filter(Boolean).sort().pop() }; } finally { S.ui.rpF = F; } },
+  /* read the revisions kept in an older copy of the database file: its plan of every group (and its own register), only what this database misses */
+  take(old) {
+    if (!old || old.id !== S.db.id || !old.playout) return null; const out = [], have = new Map(live(S.db.vlrevs || []).map(r => [r._id, r])), pl = old.playout.plan || {};
+    const add = r => { const e = have.get(r._id); if (e && (e.at || '') >= (r.at || '')) return; have.set(r._id, r); VLR.put(r); out.push(r); };
+    Object.keys(pl).forEach(gk => { const p = pl[gk]; if (!p || !p.d || !Object.keys(p.d).length) return; const H = VLR.hs(gk), c = VLR.born(gk, p.rev || 1, p.at || ''), i = H.findIndex(x => x.at === c && x.rev === (p.rev || 1)), nx = i >= 0 ? H[i + 1] : null; if (nx) add(VLR.rec(gk, p, nx.at, 'file')); });
+    (old.vlrevs || []).filter(r => r && !r._del && r.d && !have.has(r._id)).forEach(r => add(clone(r)));
+    return out;
+  },
+  dialog(el, re) {
+    const gk = vlGrp(el), cfg = rpCan('rcfg'), draw = (m, close) => {
+      const V = VLR.list(gk), miss = V.filter(x => !x.cur && !x.rec).length, ds = LBL('d', 'ي');
+      m.querySelector('[data-rl]').innerHTML = V.length ? `<table class="t"><thead><tr><th>${LBL('Revision', 'المراجعة')}</th><th>${LBL('Saved', 'تاريخ الحفظ')}</th><th>${LBL('Replaced', 'تاريخ الاستبدال')}</th><th>${LBL('By', 'بواسطة')}</th><th>${LBL('Floors planned', 'أدوار مخططة')}</th><th>${LBL('Done on time', 'نُفذ في موعده')}</th><th>${LBL('Done late', 'نُفذ متأخراً')}</th><th>${LBL('Late, not done', 'متأخر لم يُنفذ')}</th><th>${LBL('Longest delay', 'أكبر تأخير')}</th><th>${LBL('Last floor', 'آخر دور')}</th><th></th></tr></thead><tbody>${V.map(x => {
+        const hd = `<td><b>Rev ${x.rev}</b>${x.cur ? ` <span class="chip">${LBL('current', 'الحالية')}</span>` : ''}</td><td dir="ltr">${D.fmt(VLR.day(x.c))}</td><td dir="ltr">${x.to ? D.fmt(VLR.day(x.to)) : '—'}</td><td>${h(x.by || '')}</td>`;
+        if (!x.cur && !x.rec) return `<tr class="v2-rno">${hd}<td colspan="7" class="muted">${LBL('Its dates were not kept', 'تواريخها غير محفوظة')}</td></tr>`;
+        const f = VLR.fig(el, x); return `<tr>${hd}<td>${fmtN(f.n)}</td><td>${fmtN(f.ok)}</td><td class="${f.dl ? 'neg' : ''}">${fmtN(f.dl)}</td><td class="${f.od ? 'neg' : ''}">${fmtN(f.od)}</td><td>${f.mx ? `${fmtN(f.mx)} ${ds}` : '—'}</td><td dir="ltr">${D_fmt(f.end)}</td><td><button class="btn sm" data-rv="${x.cur ? '' : h(x.id)}">${LBL('Show', 'عرض')}</button></td></tr>`; }).join('')}</tbody></table>` : `<div class="empty">${LBL('No cycle plan saved yet.', 'لم تُحفظ خطة دورة بعد.')}</div>`;
+      m.querySelector('[data-rm]').innerHTML = miss && cfg ? `<div class="notice info">${ic('info')}<div>${LBL('Revisions replaced before 26-Dec-2026 kept their number only. To read one back, choose a copy of the project database file from its days (OneDrive › Version history › Download). Only the cycle revisions are read from it; nothing else changes.', 'المراجعات المستبدلة قبل 26-Dec-2026 حُفظ رقمها فقط. لاسترجاع إحداها اختر نسخة من ملف قاعدة بيانات المشروع من فترتها (OneDrive › محفوظات الإصدارات › تنزيل). تُقرأ منها مراجعات الدورة فقط ولا يتغير أي شيء آخر.')}<div style="margin-top:8px"><label class="btn sm">${LBL('Choose an older copy', 'اختيار نسخة سابقة')}<input type="file" accept=".json,application/json" data-rf hidden></label></div></div></div>` : '';
+      m.querySelectorAll('[data-rv]').forEach(b => b.onclick = () => { S.ui.vl.rv = b.dataset.rv || null; S.ui.vl.rvm = 'c'; vlLaSet({ basis: 'cy' }); close(); re(); });
+      const f = m.querySelector('[data-rf]'); if (f) f.onchange = async () => { const x = f.files[0]; if (!x) return; let old = null; try { old = JSON.parse(await x.text()); } catch (e) { return toast(LBL('This file is not a project database', 'هذا الملف ليس قاعدة بيانات مشروع'), 'bad'); }
+        if (!old || old.id !== S.db.id) return toast(`${LBL('This file belongs to another project', 'هذا الملف يخص مشروعاً آخر')}: ${h((old && old.id) || '—')}`, 'bad');
+        const got = VLR.take(old); if (!got || !got.length) return toast(LBL('No missing revision in this copy', 'لا توجد في هذه النسخة مراجعة ناقصة'), 'warn');
+        const t = got.map(r => `Rev ${r.rev}`).join(', '); touch('progress layout revision read back', t); toast(`${LBL('Read back', 'تم الاسترجاع')}: ${t}`, 'ok'); draw(m, close); };
+    };
+    modal({ title: `${LBL('Cycle register', 'سجل الدورات')} · ${vlGrpName(el, 1)}`, size: 'xl', body: `<div class="v2-rgd"><div class="muted small">${LBL('Figures of', 'الأرقام لعنصر')} <b>${h(vlElName(el))}</b>, ${LBL('each revision measured on the day it was replaced (the current one: today).', 'وكل مراجعة تُقاس يوم استبدالها (والحالية حتى اليوم).')}</div><div class="v2-plt" data-rl></div><div data-rm></div></div>`,
+      foot: `<span class="sp"></span><button class="btn" data-x>${T('close')}</button>`, onMount: (m, close) => { m.querySelector('[data-x]').onclick = close; draw(m, close); } });
+  },
+  wire(root, L, ui, re) {
+    root.querySelectorAll('[data-vlrv]').forEach(s => s.onchange = () => { ui.rv = s.value || null; re(); });
+    root.querySelectorAll('[data-vlrm]').forEach(b => b.onclick = () => { ui.rvm = b.dataset.vlrm; re(); });
+    root.querySelectorAll('[data-vlrx]').forEach(b => b.onclick = () => { ui.rv = null; re(); });
+    root.querySelectorAll('[data-vlrg]').forEach(b => b.onclick = () => VLR.dialog(L.el, re));
+  }
+};
+
+const VMS = {
+  FL: '<svg class="v2-fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22V3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 3.5h13l-3.6 4.75L19 13H6z" fill="currentColor"/></svg>',
+  T: () => LBL('Contract handover date', 'تاريخ التسليم التعاقدي'),
+  NOT: /\b(start|commenc\w*|loa|ntp|notice to proceed|award|(de)?mobili[sz]\w*|advance|close-?out|defects?|warranty|window opens)\b/i,
+  /* part of the works only: used when the key has no milestone of the whole works */
+  PART: /\b(drawings?|design|submission|approv\w*|concrete works|structural works|finishes|facade|mep|elevators?|materials|interface|energi[sz]ed|inspection|testing|t&c)\b/i,
+  WHOLE: /\b(hand(ing|ed)?[- ]?over|taking[- ]?over|contract completion|project (finish|completion)|(construction|works) complete|all works)\b/i,
+  SUB: /basement|ground|sub ?-?structure|foundation|\braft\b/i,
+  /* finish milestones of the baseline → key: { d, id, nm, a }; the latest one when a key has several */
+  auto() {
+    const B = rpVLbase(), sch = SCH(), kZ = CODE.role('zone'), kB = CODE.role('building', kZ), kL = CODE.role('level'), o = {}; if (!B || !sch) return o;
+    const bl = B.zones.flatMap(z => z.bl), gen = v => !v || VL_GEN.test(v) || VL_UNS.test(v), nk = s => vlNk(String(s || '').replace(/[^\p{L}\p{N}&+]+/gu, ' ').replace(/\+/g, '&'));
+    const put = (k, a, d) => { const w = VMS.PART.test(a.name || '') && (!VMS.WHOLE.test(a.name || '') || /\b(concrete|structural|mep|facade) works\b/i.test(a.name || '')) ? 1 : 0; if (!o[k] || w < o[k].w || (w === o[k].w && o[k].d < d)) o[k] = { w, d, id: a.id, nm: String(a.name || '').replace(/^MI-\s*/i, ''), a }; };
+    sch.activities.forEach(a => { const b = a.bl; if (!b || (b.type !== 'TT_FinMile' && !(b.type === 'TT_Mile' || (N(b.od) === 0 && /^MI-|milestone|handover/i.test(a.name || '')))) || VMS.NOT.test(a.name || '')) return;
+      const d = b.pf || b.ef; if (!d) return; const c = a.codes || {}, zv = kZ ? String(c[kZ] || '').trim() : '', bv = kB ? String(c[kB] || '').trim() : '', nm = ` ${nk(a.name)} `;
+      let z = gen(zv) ? null : B.zones.find(x => x.k === vlNk(zv)), t = [];
+      if (!gen(bv) && !(z && vlNk(bv) === z.k)) { const q = vlNk(bv); t = bl.filter(x => x.k === (z ? z.k + '/' : '') + q); if (!t.length) t = bl.filter(x => x.k.endsWith('/' + q)); }
+      if (!t.length && gen(bv)) t = bl.filter(x => nm.includes(` ${nk(x.name)} `) || (/\d/.test(x.code) && nm.includes(` ${x.code} `)));
+      if (t.length) return t.forEach(x => put(x.k, a, d));
+      if (/\b(all|project|overall)\b/i.test(a.name || '')) z = null; else if (!z) z = B.zones.find(x => nm.includes(` ${nk(x.name)} `)) || null;
+      if (z) return put(z.k + (z.bl.length && VMS.SUB.test(`${kL ? c[kL] || '' : ''} ${a.name || ''}`) ? '#s' : ''), a, d);
+      if (gen(zv) || /\b(all|project|overall)\b/i.test(a.name || '')) put('~', a, d); });
+    /* a column for the shared floors of a zone (named as the zone) is handed over with the last building of the zone */
+    B.zones.forEach(z => { const k = `${z.k}/${z.k}`; if (!z.bl.some(b => b.k === k) || (o[k] && !o[k].w)) return; const q = z.bl.filter(b => b.k !== k).map(b => o[b.k]).filter(x => x && !x.w).sort((x, y) => x.d < y.d ? 1 : -1)[0] || (o[z.k] && !o[z.k].w ? o[z.k] : null); if (q) o[k] = { ...q }; });
+    return o;
+  },
+  /* the dates shown: automatic + the corrections of the portal manager */
+  dates() { const A = VMS.auto(), M = (S.db.playout || {}).ms || {}, o = {}; if (!A['~'] && (S.db.project || {}).completion) A['~'] = { d: S.db.project.completion, id: '', nm: LBL('Contract completion (project setup)', 'الانتهاء التعاقدي (إعداد المشروع)'), a: null };
+    new Set([...Object.keys(A), ...Object.keys(M)]).forEach(k => { const m = M[k], a = A[k]; if (m && !m.d) return; if (m) o[k] = { id: '', nm: '', a: null, ...(a || {}), d: m.d, man: 1, d0: a ? a.d : '' }; else if (a) o[k] = { ...a, d0: a.d }; }); return o; },
+  calc(L, ui) {
+    const o = VMS.dates(), own = isCtr(), B = L.B; if (!Object.keys(o).length) return null;
+    let X = L; if (own && RPF.on()) { const F = S.ui.rpF; S.ui.rpF = {}; try { X = rpVL({ el: L.el, basis: L.basis, we: L.WE, rec: L.rv && L.rv.rec, ref: L.rv && L.rv.ref }); } finally { S.ui.rpF = F; } }   // the comparison is for the whole building, whatever the slicers
+    const cells = k => k === '~' ? X.all : k.endsWith('#s') ? Object.values((X.PH.find(p => p.z + '#s' === k) || { zs: {} }).zs) : (() => { const p = X.PH.find(q => q.z === k); if (p) return [...Object.values(p.zs), ...p.bs.flatMap(b => [...b.cs, ...Object.values(b.sub)])]; const b = X.PH.flatMap(q => q.bs).find(q => q.k === k); return b ? [...b.cs, ...Object.values(b.sub)] : []; })();
+    const mx = v => v.filter(Boolean).sort().pop() || '';
+    if (own) Object.keys(o).forEach(k => { const m = o[k], a = m.a, e = a ? B.eff.get(a.id) : null; m.up = a ? a.ef || a.pf || '' : ''; if (a && a.bl && a.bl.cs && a.bl.cd) m.cd = a.bl.cd;
+      if (e && e.status === 'Completed' && (e.af || a.af)) { m.done = m.exp = e.af || a.af; }
+      else if (L.basis !== 'cy' && m.up) m.exp = m.up;
+      else { const cs = cells(k), ls = mx(cs.map(c => c.d)), lb = mx(cs.map(c => c.bl)), b0 = m.d0 || m.d; if (ls && lb) { m.last = ls; m.gap = D.diff(b0, lb); m.exp = D.add(ls, m.gap); } }
+      if (m.exp) m.m = D.diff(m.exp, m.d); });
+    /* a whole phase and the project are handed over with their last building + the baseline days from its milestone to theirs (testing and commissioning) */
+    if (own && L.basis === 'cy') Object.keys(o).forEach(k => { const m = o[k]; if (m.done || (k !== '~' && !X.PH.some(p => p.z === k && p.bs.length))) return; const bs = X.PH.filter(p => k === '~' || p.z === k).flatMap(p => p.bs.length ? p.bs.map(b => b.k) : []), e = bs.map(q => o[q] && o[q].exp).filter(Boolean);
+      if (bs.length && e.length === bs.length) { const g = Math.max(0, D.diff(m.d0 || m.d, mx(bs.map(q => o[q].d0 || o[q].d)))); m.exp = D.add(mx(e), g); m.last = ''; m.by = bs.filter(q => o[q].exp === mx(e)).map(q => (X.PH.flatMap(p => p.bs).find(b => b.k === q) || {}).name).join(', '); m.m = D.diff(m.exp, m.d); } });
+    return { o, own, L, any: L.cols.some(x => o[x.b ? x.b.k : x.p.z]) };
+  },
+  mTxt: m => m.m == null ? '' : m.m > 0 ? `${LBL('late', 'متأخر')} ${fmtN(m.m)} ${LBL('d', 'ي')}` : m.m < 0 ? `${LBL('early', 'يسبق')} ${fmtN(-m.m)} ${LBL('d', 'ي')}` : LBL('on time', 'في الموعد'),
+  mCls: m => m.m > 0 ? 'od' : 'ok',
+  chip: (M, m) => M.own && m.m != null ? `<i class="v2-mm ${VMS.mCls(m)}">${VMS.mTxt(m)}</i>` : '',
+  tip(M, m, nm) { const L = M.L, R = [[VMS.T(), D.fmt(m.d)], [LBL('Milestone', 'المعلم'), m.nm ? `${m.nm}${m.id ? ` · ${m.id}` : ''}` : ''], m.man && m.d0 && m.d0 !== m.d ? [LBL('Baseline date', 'تاريخ البرنامج الأساسي'), D.fmt(m.d0)] : null, m.cd ? [LBL('Date constraint in P6', 'قيد التاريخ في P6'), D.fmt(m.cd)] : null];
+    if (M.own) { const cy = L.basis === 'cy' ? `${LBL('Cycle plan', 'خطة الدورة')}${L.P ? ` Rev ${L.P.rev || 1}` : ''}` : L.B.lbl;
+      if (m.done) R.push([LBL('Handed over', 'تم التسليم'), D.fmt(m.done)]); else if (m.last) R.push([`${LBL('Last floor', 'آخر دور')} · ${cy}`, D.fmt(m.last)], [LBL('Last floor to handover (baseline)', 'من آخر دور للتسليم (الأساسي)'), `${m.gap} ${LBL('d', 'ي')}`]);
+      if (m.by) R.push([LBL('Last building', 'آخر مبنى'), m.by]); if (m.exp && !m.done) R.push([LBL('Expected handover', 'التسليم المتوقع'), D.fmt(m.exp)]); if (m.m != null) R.push([LBL('Against the contract', 'مقابل التعاقد'), VMS.mTxt(m)]); if (L.basis === 'cy' && m.up && !m.done) R.push([`${LBL('Forecast of', 'توقع')} ${L.B.lbl}`, D.fmt(m.up)]); }
+    return rpTip(`${nm} · ${VMS.T()}`, R.filter(Boolean)); },
+  pill: d => `<span class="v2-md">${VMS.FL}<bdi dir="ltr">${D.fmt(d)}</bdi></span>`,
+  nm: x => x.b ? x.b.name : x.p.name,
+  td(M, x, cls, at) { const m = M.o[x.b ? x.b.k : x.p.z]; return `<th class="v2-mst${cls}"${at}${m ? ` data-tp="${VMS.tip(M, m, VMS.nm(x))}"` : ''}>${m ? VMS.pill(m.d) + VMS.chip(M, m) : '<span class="v2-m0">—</span>'}</th>`; },
+  card(M, x) { const m = M.o[x.b ? x.b.k : x.p.z]; return m ? `<div class="v2-mst v2-msc" data-tp="${VMS.tip(M, m, VMS.nm(x))}">${VMS.pill(m.d)}${VMS.chip(M, m)}</div>` : ''; },
+  /* phase band: the date of the whole phase and the one of its floors below ground */
+  ph(M, p) { return [[p.bs.length ? p.z : '', ''], [p.z + '#s', LBL('Below ground', 'تحت الأرض')]].map(([k, t]) => { const m = k && M.o[k]; return m ? `<span class="v2-msp" data-tp="${VMS.tip(M, m, p.name)}">${t ? `<em>${t}</em>` : ''}${VMS.pill(m.d)}${VMS.chip(M, m)}</span>` : ''; }).join(''); },
+  prj(M) { const m = M.o['~']; return m ? `<div class="v2-mpj" data-tp="${VMS.tip(M, m, LBL('Project', 'المشروع'))}"><span>${LBL('Project handover', 'تسليم المشروع')}</span>${VMS.pill(m.d)}${VMS.chip(M, m)}</div>` : ''; },
+  sw: on => `<button class="v2-sw v2-msw ${on ? 'on' : ''}" data-vlmt role="switch" aria-checked="${on}" title="${on ? LBL('Contract handover dates shown under the names – click to hide them', 'تواريخ التسليم التعاقدية ظاهرة تحت الأسماء – اضغط لإخفائها') : LBL('Contract handover dates hidden – click to show them', 'تواريخ التسليم التعاقدية مخفية – اضغط لإظهارها')}"><i></i><span>${LBL('Contract dates', 'التواريخ التعاقدية')}</span></button>`,
+  dialog(re) {
+    const B = rpVLbase(), A = VMS.auto(), M = (S.db.playout || {}).ms || {}, pc = (S.db.project || {}).completion || ''; if (!A['~'] && pc) A['~'] = { d: pc, id: '', nm: LBL('Contract completion (project setup)', 'الانتهاء التعاقدي (إعداد المشروع)') };
+    const R = [['~', LBL('Whole project', 'المشروع كاملاً'), '']]; B.zones.forEach(z => { R.push([z.k, z.name, LBL('phase', 'مرحلة')]); if (z.bl.length) R.push([z.k + '#s', `${z.name} – ${LBL('below ground', 'تحت الأرض')}`, '']); z.bl.forEach(b => R.push([b.k, b.name, z.name])); });
+    modal({ title: LBL('Contract handover dates', 'تواريخ التسليم التعاقدية'), size: 'lg', body: `<div class="v2-rgd"><div class="muted small">${LBL('Read from the finish milestones of the approved baseline. Correct a date when the contract says otherwise, or clear it to hide it.', 'تُقرأ من معالم الانتهاء في البرنامج الأساسي المعتمد. عدّل التاريخ إذا كان التعاقد يختلف عنه، أو امسحه لإخفائه.')}</div>
+      <div class="v2-plt"><table class="t"><thead><tr><th>${LBL('Building / phase', 'المبنى / المرحلة')}</th><th>${LBL('Baseline milestone', 'معلم البرنامج الأساسي')}</th><th>${LBL('Baseline date', 'تاريخ البرنامج الأساسي')}</th><th>${LBL('Contract date shown', 'التاريخ التعاقدي المعروض')}</th></tr></thead><tbody>${R.map(([k, n, s]) => { const a = A[k], m = M[k]; return `<tr><td><b>${h(n)}</b>${s ? ` <small class="muted">${h(s)}</small>` : ''}</td><td>${a ? `<span dir="auto">${h(a.nm)}</span>${a.id ? ` <code dir="ltr">${h(a.id)}</code>` : ''}` : '<span class="muted">—</span>'}</td><td dir="ltr">${a ? D.fmt(a.d) : '—'}</td><td><input class="in" type="date" data-mk="${h(k)}" value="${m ? m.d || '' : a ? a.d : ''}"></td></tr>`; }).join('')}</tbody></table></div></div>`,
+      foot: `<button class="btn" data-ma>${LBL('Back to the baseline dates', 'الرجوع لتواريخ البرنامج الأساسي')}</button><span class="sp"></span><button class="btn" data-x>${T('cancel')}</button><button class="btn pri" data-s>${T('save')}</button>`,
+      onMount: (m, close) => { m.querySelector('[data-x]').onclick = close; m.querySelector('[data-ma]').onclick = () => m.querySelectorAll('[data-mk]').forEach(i => { i.value = A[i.dataset.mk] ? A[i.dataset.mk].d : ''; });
+        m.querySelector('[data-s]').onclick = () => { const o = clone(S.db.playout || {}), ms = {}; m.querySelectorAll('[data-mk]').forEach(i => { const k = i.dataset.mk, a = A[k] ? A[k].d : ''; if (i.value !== a) ms[k] = { d: i.value }; });
+          if (Object.keys(ms).length) o.ms = ms; else delete o.ms; S.db.playout = stamp(o); touch('progress layout contract dates', Object.keys(ms).map(k => `${k}: ${ms[k].d || '—'}`).join(', ') || 'baseline'); close(); toast(T('saved'), 'ok'); re(); }; } });
+  },
+  wire(root, L, ui, re) {
+    root.querySelectorAll('[data-vlmt]').forEach(b => b.onclick = () => { ui.ms = ui.ms === false; re(); });
+    root.querySelectorAll('[data-vlms]').forEach(b => b.onclick = () => VMS.dialog(re));
+  }
+};
 
 /* ===== Decision 213 (19-Dec-2026, Issue #10) – app-launcher entry + portals, look only =====
    Odoo-spirit app launcher for the sign-in screen and the portals screen, approved by

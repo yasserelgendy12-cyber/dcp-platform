@@ -5900,6 +5900,25 @@ html.ph .p23p .gs-ro td.i-nx{position:absolute;top:6px;inset-inline-end:2px}html
 html.ph .gs-fl{flex-direction:column}html.ph .gs-fl .p23p-ar{display:none}html.ph .gs-stp{max-width:none}
 html.ph .gs-pj .msel{min-width:62px}html.ph .gd-c.w tbody td:nth-child(2) :is(b,div,span){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}html.ph .gd-c.w tbody td .bdg{display:table;margin-top:2px}
 
+/* decision 255: the Procurement portal – incoming requests, limits */
+.pr-w{background:var(--card,#fff);border:1px solid var(--line,#DCE3EC);border-radius:0 0 10px 10px;padding:12px 14px}.pr-w+.pr-w{border-radius:10px;margin-top:12px}
+.pr-tb.gs-tb{margin:0;border-radius:10px 10px 0 0}
+.pr-w .po-if{margin-top:0}.pr-w .po-if .in{height:34px;width:auto;max-width:210px}.pr-w .po-if .sp{flex:1}
+.pr-t{table-layout:fixed;width:100%;min-width:1120px}.pr-t th{vertical-align:bottom;padding:7px 8px}.pr-t td{vertical-align:middle;padding:7px 8px;overflow:hidden}
+.pr-t td small{display:block;font-size:11.5px;color:var(--ink3,#66727F)}.pr-t .ck{text-align:center;padding-inline:4px}.pr-t .ck input{width:17px;height:17px;cursor:pointer}.pr-t td>b{display:block;overflow:hidden;text-overflow:ellipsis}
+.pr-t td.n,.pr-t th.n{text-align:center}.pr-t tr.sel td{background:var(--pri-l,#E8F0FA)}.pr-t .late{color:var(--bad,#C62828);font-weight:700}
+.pr-po{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line,#CBD3DE);border-radius:6px;padding:2px 7px;margin:2px;font-size:12px;cursor:pointer;background:var(--card,#fff);color:var(--ink,#18212F)}.pr-po:hover{border-color:var(--pri,#1D5FA8)}.pr-po b{color:var(--pri,#1D5FA8)}
+.pr-bar{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px solid var(--line,#DCE3EC);border-radius:10px;background:var(--card,#fff);box-shadow:0 -4px 16px rgba(15,30,60,.10)}.pr-bar[hidden]{display:none}.pr-bar .in{height:36px;width:auto;min-width:210px}.pr-bar .sp{flex:1}
+.pr-nt{display:block;margin-top:3px;font-size:12px;color:var(--ink2,#4A5668)}.pr-nt.b{color:var(--bad,#C62828)}
+.pr-od .po-rt td .in{height:34px;width:100%;min-width:150px;box-sizing:border-box}.pr-all{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.pr-all .in{height:36px;width:auto;min-width:220px}
+.pr-rs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.pr-rs button{border:1px solid var(--line,#CBD3DE);border-radius:99px;background:var(--card,#fff);color:var(--ink2,#4A5668);font:600 12px var(--font);padding:6px 12px;cursor:pointer}.pr-rs button.on{background:var(--navy,#0F2A4A);color:#fff}
+.pr-lm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px}.pr-lm .in{width:100%;box-sizing:border-box;height:38px}.pr-lm small{display:block;margin-top:4px;font-size:11.5px;color:var(--ink3,#66727F);line-height:1.5}
+.pr-lt td,.pr-lt th{text-align:start!important}.prb-s{margin-bottom:12px}.prb-s h3{margin-top:0}.prb-s .pr-t{min-width:900px}
+.p23p .gs-mx:has(th:nth-child(7)) td.c{width:12.5%}
+html[data-thm=dark] .pr-po b{color:#8FC1FF}html[data-thm=dark] :is(.pr-t td small,.pr-nt,.pr-lm small){color:#C9D4E2}html[data-thm=dark] :is(.pr-t .late,.pr-nt.b){color:#FF9A94}html[data-thm=dark] .pr-rs button.on{background:#8FC1FF;color:#0B1220}
+@media (max-width:900px){.pr-lm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html.ph .pr-lm{grid-template-columns:1fr}html.ph .pr-w{padding:8px}html.ph .pr-bar .in{flex:1 1 100%}html.ph .pr-w .po-if .in{max-width:none;flex:1 1 44%}
+
 /* decision 241 (24-Dec-2026): dashboard on one sheet – used on the screen and, through HOME.css, in the A4 print */
 .dsh-pg{max-width:1360px;margin:0 auto}
 .dsh-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}.dsh-h>div{margin-inline-end:auto;min-width:0}
@@ -15894,6 +15913,8 @@ const PO = {
   // received on the site against the order (receipts linked to it), per line by material
   // 235: less what was returned to its source with a replacement required – that quantity is due again
   recv(r) { const M = new Map(); (S.db.stx || []).filter(x => (x.kind === 'in' || (x.kind === 'rtn' && x.rep === 'y')) && x.po === r._id && STO.on(x)).forEach(x => (x.lines || []).forEach(l => M.set(l.pl || l.m, (M.get(l.pl || l.m) || 0) + (x.kind === 'in' ? 1 : -1) * N(l.q)))); return M; },
+  // 255: the part of it that came on transfer notes (from the company stores or another project), so Procurement counts only what was purchased
+  recvT(r) { const M = new Map(); (S.db.stx || []).filter(x => x.kind === 'in' && x.src === 'trf' && !x.back && x.po === r._id && STO.on(x)).forEach(x => (x.lines || []).forEach(l => M.set(l.pl || l.m, (M.get(l.pl || l.m) || 0) + N(l.q)))); return M; },
   rPct(r) { const M = PO.recv(r), q = sum(r.lines || [], l => PO.aq(l)); return q ? Math.min(1, sum(r.lines || [], l => Math.min(PO.aq(l), M.get(l.id) || 0)) / q) : 0; },
   canEd: r => can('po') && !r.cxl && ['draft', 'ret', 'apv'].includes(PO.stage(r)),
   save(r, act) { STO.save('pos', r, act); const s = PO.stage(r); if (s === 'st' || s === 'prc' || s === 'done') STO.mirror('st', 'pos', PO.snap(r)); if (s === 'prc') STO.mirror('pr', 'pos', PO.snap(r)); toast(T('saved'), 'ok'); render(true); },
@@ -16275,9 +16296,9 @@ Object.assign(PO, {
     toast(s === 'st' && act === 'approve' ? LBL('Approved – sent to the General Stores', 'تم التعميد – أُرسل للمخازن العامة') : T('saved'), 'ok'); render(true); },
   mirror(r) { const s = PO.stage(r), m = PO.snap(r); if (['st', 'prc', 'done'].includes(s) || r.sent || r.was) ['st', 'fn'].forEach(k => STO.mirror(k, 'pos', m)); if (s === 'prc' || r.prc) STO.mirror('pr', 'pos', m); },
   /* the copy that goes to the company portals: everything the printed form needs (the portals open without a project database) */
-  snap(r) { const A = APV.state(r, 'po'), M = PO.recv(r);
+  snap(r) { const A = APV.state(r, 'po'), M = PO.recv(r), MT = PO.recvT(r);
     return { _id: r._id, no: r.no, no0: r.no0 || '', mr: r.mr || '', date: r.date, need: r.need || '', pri: r.pri || 'n', g: r.g || '', cat: r.cat || '', title: PO.ttl(r), loc: r.loc || '', just: r.just || '', rev: r.rev || 0, stage: PO.stage(r), sent: r.sent || null, cxl: r.cxl || null,
-      lines: (r.lines || []).map(l => { const c = MDICT.cat(PO.catOf(l, r)) || {}; return { id: l.id, mk: MDICT.al(l.mk), d: l.d, sp: l.sp || '', u: l.u, q: N(l.q), ps: PO.ps(l, r), ...(l.sq !== undefined ? { sq: N(l.sq) } : {}), ms: PO.ms(l), src: l.src || '', ...(l.srs ? { srs: clone(l.srs) } : {}), ...(l.srm ? { srm: l.srm } : {}), buy: PO.net(l, r), rc: M.get(l.id) || 0, act: l.act || '', ...(l.itm ? { itm: l.itm } : {}), ...CIT.snap(CIT.of(l)), ...(q => q.has && !q.du ? { sv: q.s, so: q.oth } : {})(MQ.chk(l, r)), ...(PO.exS(l) === 'ok' && !PO.lnk(l) ? { exn: PO.exBy(l).n } : {}), rm: l.rm || '', x: l.x ? 1 : 0, cen: c.en || '', car: c.ar || '' }; }),
+      lines: (r.lines || []).map(l => { const c = MDICT.cat(PO.catOf(l, r)) || {}; return { id: l.id, mk: MDICT.al(l.mk), d: l.d, sp: l.sp || '', u: l.u, q: N(l.q), ps: PO.ps(l, r), ...(l.sq !== undefined ? { sq: N(l.sq) } : {}), ms: PO.ms(l), src: l.src || '', ...(l.srs ? { srs: clone(l.srs) } : {}), ...(l.srm ? { srm: l.srm } : {}), buy: PO.net(l, r), rc: M.get(l.id) || 0, rt: MT.get(l.id) || 0, act: l.act || '', ...(l.itm ? { itm: l.itm } : {}), ...CIT.snap(CIT.of(l)), ...(q => q.has && !q.du ? { sv: q.s, so: q.oth } : {})(MQ.chk(l, r)), ...(PO.exS(l) === 'ok' && !PO.lnk(l) ? { exn: PO.exBy(l).n } : {}), rm: l.rm || '', x: l.x ? 1 : 0, cen: c.en || '', car: c.ar || '' }; }),
       apv: Object.fromEntries(Object.entries(A.t).map(([k, t]) => [k, { n: t.n, at: t.at }])), path: A.C.map(x => { const t = A.t[x.k]; return { k: x.k, en: x.en || '', ar: x.ar || '', n: t ? t.n : '', at: t ? t.at : '' }; }), str: r.str || null, prc: r.prc || null, ...STR.clsOf(r) }; },
   own(r) { const by = r.own || ((((r.apv || {}).h || []).slice(-1)[0] || {}).t || {}).prep; return by && by.by ? by.by === S.user.id : !r._by || r._by.startsWith(S.user.name); },
   // who must act now: the next approver of the path (the stores review is in the general Stores portal, 230)
@@ -16689,7 +16710,8 @@ Object.assign(PO, {
     else PO.put(r, v);
     r._at = v.at > (r._at || '') ? v.at : new Date(Date.parse(r._at) + 1).toISOString(); r._by = v.n; return true; },
   put(r, v) { let buy = 0; (r.lines || []).forEach(l => { const x = (v.L || {})[l.id]; if (!x) return; l.sq = N(x.q); l.ms = Math.min(l.sq, N(x.ms)); l.src = l.ms ? x.src || '' : ''; if (l.ms && (x.srs || []).length > 1) l.srs = clone(x.srs); else delete l.srs; l.buy = Math.max(0, l.sq - l.ms); if (x.rm) l.srm = x.rm; else delete l.srm; buy += l.buy; });
-    r.str = { by: v.by, n: v.n, at: v.at, note: v.note || '' }; if (buy > 0) r.prc = { at: v.at, n: v.n }; else delete r.prc; return buy; },
+    r.str = { by: v.by, n: v.n, at: v.at, note: v.note || '', ...(v.rv ? { rv: v.at } : (r.str || {}).rv ? { rv: r.str.rv } : {}) };   // 255: rv = the last full review (an answer to what Procurement returned)
+    if (buy > 0) r.prc = { at: v.at, n: v.n }; else delete r.prc; return buy; },
   // the copy in the portals, at once (the project's own copy follows with the same content)
   patch(m, v) { m = clone(m); if (v.act === 'ret') { m.stage = 'ret'; m.retn = { n: v.n, at: v.at, note: v.note, st: 1 }; m.str = m.prc = m.sent = null; } else m.stage = PO.put(m, v) > 0 ? 'prc' : 'done'; m._at = v.at; m._by = v.n; return m; },
   async applyDev(V) { V = (V || []).filter(v => v && !v._del).sort((a, b) => a.at.localeCompare(b.at)); let n = 0; const push = [];
@@ -16711,7 +16733,9 @@ Object.assign(PO, {
 /* ================= THE ORDERS IN THE COMPANY PORTALS ================= */
 // the portal copy and the projects on this device: the newer one; the number is always the one of the project
 PO.sent = async (k = 'st') => { if (k === 'st') await PO.pull().catch(e => console.warn('po decisions', e)); const M = new Map(), d = await PDB.get(k), IN = ['st', 'prc', 'done'];
-  live((d.colls || {}).pos || []).forEach(m => { m = clone(m); if (/^PR-/.test(m.no || '')) { const no = PO.old(m.no, PO.pfx({ id: (m.proj || {}).id, project: m.proj || {} })); if (no) { m.no0 = m.no; m.no = no; } } M.set(m._id, m); });
+  // 255: Procurement also reads the copy of the General Stores (the decision is written there first), so an order arrives once, whichever copy came
+  const src = k === 'pr' ? [...live((d.colls || {}).pos || []), ...live(((await PDB.get('st')).colls || {}).pos || [])] : live((d.colls || {}).pos || []);
+  src.forEach(m => { if (M.has(m._id) && (M.get(m._id)._at || '') >= (m._at || '')) return; m = clone(m); if (/^PR-/.test(m.no || '')) { const no = PO.old(m.no, PO.pfx({ id: (m.proj || {}).id, project: m.proj || {} })); if (no) { m.no0 = m.no; m.no = no; } } M.set(m._id, m); });
   PO.dbs().forEach(db => SXP.with(db, () => live(S.db.pos || []).forEach(r => { const id = `${S.db.id}:${r._id}`, m = M.get(id); if (!IN.includes(PO.stage(r)) && !m) return; if (m && (m._at || '') >= (r._at || '')) { m.no = r.no; m.no0 = r.no0 || m.no0; return; }
     const p = S.db.project; M.set(id, Object.assign(PO.snap(r), { _id: id, _at: r._at, proj: { id: S.db.id, number: p.number, code: p.code, name: p.name, nameAr: p.nameAr || '' } })); })));
   return [...M.values()].filter(m => (k === 'pr' ? ['prc'] : IN).includes(m.stage)).sort((a, b) => String((b.sent || {}).at || b.date || '').localeCompare(String((a.sent || {}).at || a.date || ''))); };
@@ -16778,7 +16802,7 @@ PO.review = async (m, k, done, force) => {
         // what is free is read again at the moment of the decision: another reviewer or the store itself may have taken it
         if (act === 'ok') { okb.disabled = true; await GTR.pull(); O = await PO.others((m.proj || {}).id, m._id); if (above().size) { el.querySelectorAll('tr[data-l]').forEach(tr => tr.dispatchEvent(new Event('avail'))); return toast(LBL('The available quantity changed – check the marked rows', 'تغيّرت الكمية المتاحة – راجع الصفوف المعلّمة'), 'bad'); } }
         const lineV = x => { const P = new Map(); x.ps.forEach(p => { if (N(p.q) > 0) P.set(p.src || 'main', (P.get(p.src || 'main') || 0) + N(p.q)); }); const L = [...P].map(([src, q]) => ({ src, q })); return { q: N(x.q), ms: +sum(L, p => p.q).toFixed(4), src: (L[0] || {}).src || '', ...(L.length > 1 ? { srs: L } : {}), rm: String(x.rm || '').trim() }; };
-        const at = nowISO(), [pj, po] = [m.proj.id, m._id.slice(m.proj.id.length + 1)], v = { _id: `${m._id}:${at}`, pj, po, no: m.no, sent: (m.sent || {}).at || '', act, by: me._id, n: me.name, ti: me.title || '', at, note, _at: at, _by: me.name, ...(act === 'ok' ? { L: Object.fromEntries([...V].map(([id, x]) => [id, lineV(x)])) } : {}) };
+        const at = nowISO(), [pj, po] = [m.proj.id, m._id.slice(m.proj.id.length + 1)], v = { _id: `${m._id}:${at}`, pj, po, no: m.no, sent: (m.sent || {}).at || '', act, by: me._id, n: me.name, ti: me.title || '', at, note, _at: at, _by: me.name, rv: 1, ...(act === 'ok' ? { L: Object.fromEntries([...V].map(([id, x]) => [id, lineV(x)])) } : {}) };
         el.querySelectorAll('button').forEach(b => { b.disabled = true; });
         try { const x = await PO.decide(m, v); close(); toast(act === 'ret' ? LBL('Returned to the site', 'أُرجع للموقع') : x.stage === 'prc' ? LBL('Sent to Procurement', 'أُرسل للمشتريات') : LBL('Approved – supplied from the stores', 'اعتُمد – توريد من المخازن'), 'ok'); again(); }
         catch (e) { toast(e.message || String(e), 'bad'); el.querySelectorAll('button').forEach(b => { b.disabled = false; }); } };
@@ -30351,7 +30375,7 @@ window.addEventListener('beforeunload', e => { if (S.db && S.user && S.portal !=
      code (numbers 101–999) or says it is a material that exists (mdsrv). Every project on the device receives the company materials (co) and its own
      additions point to the company code (to). Nothing recorded is rewritten: the old code is read as the new one (MDICT.al). */
 const GS = {
-  on: () => S.portal === 'st',
+  k: 'st', on: () => S.portal === 'st',
     d: null,   // the portal database as last read
   RO: { mgr: ['Stores manager', 'مدير المخازن'], kpr: ['Main store keeper', 'أمين المستودع'], view: ['View only', 'اطلاع فقط'] },
   RD: { mgr: ['Reviews the purchase orders and approves the issues, returns, counts, transfers, purchases and custody', 'يراجع أوامر الشراء ويعمد الصرف والمرتجعات والجرد والتحويلات والشراء والعُهد'],
@@ -31721,11 +31745,11 @@ GTO.imp = () => { const i = document.createElement('input'); i.type = 'file'; i.
    - GS.roles / GS.paths: users and permissions, approval paths (tabs of «Permissions & settings»). */
 const GPF = {
   ids: () => S.ui.gpf || [],
-  use() { const p = S.page, s = STR.st().scr; return GS.on() && (['dash', 'orders', 'trf', 'bal', 'tool'].includes(p) || (p === 'store' && ['in', 'mir'].includes(s)) || (p === 'dict' && S.ui.gsDic === 'add')); },
+  use() { if (CPF.cur()) return CPF.cur().pf.includes(S.page); const p = S.page, s = STR.st().scr; return GS.on() && (['dash', 'orders', 'trf', 'bal', 'tool'].includes(p) || (p === 'store' && ['in', 'mir'].includes(s)) || (p === 'dict' && S.ui.gsDic === 'add')); },
   on: () => GPF.ids().length > 0 && GPF.use(),
   // does one of these projects belong to the choice
   any: L => { if (!GPF.on()) return true; const I = GPF.ids(); return L.some(x => x && I.includes(x)); },
-  opts: () => [...GTO.pjs().values()].map(p => ({ v: p.id, l: `${p.no} · ${GTR.nm(p)}` })).sort((a, b) => a.l.localeCompare(b.l)),
+  opts: () => CPF.cur() ? CPF.cur().pjs() : [...GTO.pjs().values()].map(p => ({ v: p.id, l: `${p.no} · ${GTR.nm(p)}` })).sort((a, b) => a.l.localeCompare(b.l)),
   set(L) { S.ui.gpf = L; render(true); },
   put() { const t = document.querySelector('#top .ttl'); if (!t || !GPF.use()) return; const O = GPF.opts(); if (!O.length) return; const I = GPF.ids().filter(i => O.some(o => o.v === i)); if (I.length !== GPF.ids().length) S.ui.gpf = I;
     t.insertAdjacentHTML('afterend', `<span class="gs-pj" data-gpf>${MSEL.btn('gpf', LBL('Project', 'المشروع'), O, I)}${I.length ? `<button type="button" class="gs-px" data-gpx title="${h(LBL('All the projects', 'كل المشاريع'))}" aria-label="${h(LBL('All the projects', 'كل المشاريع'))}">${ic('x')}</button>` : ''}</span>`);
@@ -31735,13 +31759,14 @@ const GPF = {
 const GBK = {
   H: [], c: null,
   reset() { GBK.H = []; GBK.c = null; },
-  key() { const st = STR.st(), p = S.page; return p === 'store' ? [p, st.scr, st.id || '', st.inv || ''] : p === 'tool' ? [p, st.gtt || 't'] : p === 'set' ? [p, S.ui.gsSet || ''] : p === 'dict' ? [p, S.ui.gsDic || ''] : [p]; },
+  home: () => CPF.cur() ? CPF.cur().home : 'dash',   // 255: a company portal on the shared frame names its own first page
+  key() { if (CPF.cur()) return CPF.cur().key(); const st = STR.st(), p = S.page; return p === 'store' ? [p, st.scr, st.id || '', st.inv || ''] : p === 'tool' ? [p, st.gtt || 't'] : p === 'set' ? [p, S.ui.gsSet || ''] : p === 'dict' ? [p, S.ui.gsDic || ''] : [p]; },
   eq: (a, b) => !!a && !!b && a.join('|') === b.join('|'),
   // after every draw: where the user is; an entry sheet is not a place to come back to
-  mark() { const k = GBK.key(), H = GBK.H; if (!GBK.eq(k, GBK.c)) { if (GBK.eq(k, H[H.length - 1])) H.pop(); else if (GBK.c && !(GBK.c[0] === 'store' && /^.e$/.test(GBK.c[1]))) { H.push(GBK.c); if (H.length > 30) H.shift(); } GBK.c = k; } if (k[0] === 'dash') GBK.H = [];
-    const t = document.querySelector('#top .ttl'); if (!t || k[0] === 'dash') return; t.insertAdjacentHTML('beforebegin', `<button type="button" class="btn sm gs-bk" data-gbk>${S.lang === 'ar' ? '→' : '←'} <span>${LBL('Back', 'رجوع')}</span></button>`); document.querySelector('[data-gbk]').onclick = () => GBK.go(); },
+  mark() { const k = GBK.key(), H = GBK.H; if (!GBK.eq(k, GBK.c)) { if (GBK.eq(k, H[H.length - 1])) H.pop(); else if (GBK.c && !(GBK.c[0] === 'store' && /^.e$/.test(GBK.c[1]))) { H.push(GBK.c); if (H.length > 30) H.shift(); } GBK.c = k; } if (k[0] === GBK.home()) GBK.H = [];
+    const t = document.querySelector('#top .ttl'); if (!t || k[0] === GBK.home()) return; t.insertAdjacentHTML('beforebegin', `<button type="button" class="btn sm gs-bk" data-gbk>${S.lang === 'ar' ? '→' : '←'} <span>${LBL('Back', 'رجوع')}</span></button>`); document.querySelector('[data-gbk]').onclick = () => GBK.go(); },
   gone: k => k[0] === 'store' && STR.RC[k[1]] && !STR.rec(STR.RC[k[1]], k[2]),
-  go() { return GS.go(() => { let k; while ((k = GBK.H.pop())) if (!GBK.eq(k, GBK.c) && !GBK.gone(k) && GS.pages().some(p => p.k === k[0])) break; k = k || ['dash']; const st = STR.st(); STR._ed = null;
+  go() { const G = CPF.cur() || GS; return G.go(() => { let k; while ((k = GBK.H.pop())) if (!GBK.eq(k, GBK.c) && !GBK.gone(k) && G.pages().some(p => p.k === k[0])) break; k = k || [GBK.home()]; if (G !== GS) { G.back(k); S.page = k[0]; GBK.c = k; return render(); } const st = STR.st(); STR._ed = null;
     if (k[0] === 'store') { st.scr = k[1]; st.id = k[2]; st.inv = k[3] || undefined; st.hist = []; } if (k[0] === 'tool') st.gtt = k[1]; if (k[0] === 'set') S.ui.gsSet = k[1]; if (k[0] === 'dict') S.ui.gsDic = k[1]; S.page = k[0]; GBK.c = k; render(); }); }
 };
 
@@ -31759,58 +31784,384 @@ GS.MX = [
   ['Add and edit the stores', 'إضافة المستودعات وتعديلها', 'm'],
   ['Give the permissions and set the paths', 'منح الصلاحيات وتحديد المسارات', '']
 ];
-GS.named = id => Object.keys(GS.KINDS).flatMap(k => APV.chain(k).filter(s => (s.users || []).includes(id)).map(s => ({ k, s })));
-GS.roles = box => {
-  const ed = GS.can('set'), u0 = S.ui.gsU = S.ui.gsU || { q: '', f: '' }, P = PU.list().filter(u => ENT.grants(u, 'st')), M = new Map(GS.mem(GS.d).map(m => [m.pu, m])), H = WHS.all().filter(w => w.on), noM = !GS.hasMgr(GS.d);
-  const W = new Map(P.filter(u => !u.pman).map(u => [u._id, { role: (M.get(u._id) || {}).role || '', whs: ((M.get(u._id) || {}).whs || []).slice() }])), was = JSON.stringify([...W]), RL = [...Object.entries(GS.RO).map(([k, n]) => [k, LBL(...n)]), ['', LBL('No role', 'بدون دور')]], def = LBL('No role: sees the pages only', 'بدون دور: يطّلع على الصفحات فقط');
-  const F = [['', LBL('All', 'الكل'), () => true], ['mgr', LBL(...GS.RO.mgr), u => (W.get(u._id) || {}).role === 'mgr'], ['kpr', LBL(...GS.RO.kpr), u => (W.get(u._id) || {}).role === 'kpr'], ['view', LBL(...GS.RO.view), u => (W.get(u._id) || {}).role === 'view'], ['no', LBL('No role yet', 'لم يُحدد دوره'), u => W.has(u._id) && !W.get(u._id).role]];
-  const row = u => { const w = W.get(u._id), r = w ? w.role : 'adm', N1 = GS.named(u._id), wh = r === 'kpr' ? (w.whs.length ? w.whs : ['main']) : [];
+// the words and the matrix of this portal in the shared screens below (255: G = the portal, the General Stores when not given)
+GS.tx = { def: 'kpr', now: ['Reviews the purchase orders for now', 'يراجع أوامر الشراء مؤقتاً'], noM: ['No stores manager is named yet: until then everyone who holds the portal may review the purchase orders, and only the platform manager approves the documents of the stores.', 'لم يُحدد مدير المخازن بعد: وحتى تحديده يراجع أوامر الشراء كل من مُنح البوابة، ويعمد مستندات المخازن مدير المنصة فقط.'], path: ['The purchase orders of the projects are approved in their projects, then reviewed by the stores manager.', 'أوامر شراء المشاريع تُعمد في مشاريعها ثم يراجعها مدير المخازن.'] };
+GS.mx = (r, Y, no) => `<td class="c">${r.includes('m') ? Y : no}</td><td class="c">${r.includes('K') ? `${Y} <small>${LBL('in own stores', 'في مستودعاته')}</small>` : r.includes('k') ? Y : r.includes('n') ? `<small>${LBL('when named on the path', 'إذا ورد اسمه في المسار')}</small>` : no}</td><td class="c">${r.includes('v') ? Y : r.includes('n') ? `<small>${LBL('when named on the path', 'إذا ورد اسمه في المسار')}</small>` : no}</td>`;
+GS.named = (id, G = GS) => Object.keys(G.KINDS).flatMap(k => APV.chain(k).filter(s => (s.users || []).includes(id)).map(s => ({ k, s })));
+GS.roles = (box, G = GS) => {
+  const ed = G.can('set'), u0 = S.ui.gsU = S.ui.gsU || { q: '', f: '' }, P = PU.list().filter(u => ENT.grants(u, G.k)), M = new Map(G.mem(G.d).map(m => [m.pu, m])), H = WHS.all().filter(w => w.on), noM = !G.hasMgr(G.d);
+  const W = new Map(P.filter(u => !u.pman).map(u => [u._id, { role: (M.get(u._id) || {}).role || '', whs: ((M.get(u._id) || {}).whs || []).slice() }])), was = JSON.stringify([...W]), RL = [...Object.entries(G.RO).map(([k, n]) => [k, LBL(...n)]), ['', LBL('No role', 'بدون دور')]], def = LBL('No role: sees the pages only', 'بدون دور: يطّلع على الصفحات فقط');
+  const F = [['', LBL('All', 'الكل'), () => true], ...Object.keys(G.RO).map(k => [k, LBL(...G.RO[k]), u => (W.get(u._id) || {}).role === k]), ['no', LBL('No role yet', 'لم يُحدد دوره'), u => W.has(u._id) && !W.get(u._id).role]];
+  const row = u => { const w = W.get(u._id), r = w ? w.role : 'adm', N1 = GS.named(u._id, G), wh = r === 'kpr' ? (w.whs.length ? w.whs : ['main']) : [];
     return `<tr data-u="${h(u._id)}"><td class="u"><b dir="auto">${h(u.name)}</b><div dir="auto">${h(u.title || '')}</div></td>
-      <td>${u.pman ? `<span class="p23-pm">${LBL('Platform manager – all rights', 'مدير المنصة – كل الصلاحيات')}</span>` : ed ? `<div class="gs-seg" role="radiogroup" aria-label="${h(u.name)}">${RL.map(([k, n]) => `<button type="button" role="radio" aria-checked="${r === k}" class="${r === k ? 'on' : ''} ${k || 'no'}" data-r="${k}">${h(n)}</button>`).join('')}</div>` : `<span class="bdg ${r === 'mgr' ? 'navy' : r ? 'info' : ''}">${h(r ? LBL(...GS.RO[r]) : LBL('No role', 'بدون دور'))}</span>`}<small class="gs-rd">${h(u.pman ? '' : r ? LBL(...GS.RD[r]) : noM ? LBL('Reviews the purchase orders for now', 'يراجع أوامر الشراء مؤقتاً') : def)}</small></td>
-      <td>${r !== 'kpr' ? '<span class="muted">—</span>' : H.length < 2 || !ed ? H.filter(x => wh.includes(x._id)).map(x => `<span class="gs-chp">${h(WHS.nm(x))}</span>`).join(' ') : `<div class="gs-wh">${H.map(x => `<label class="chk"><input type="checkbox" data-w="${h(x._id)}" ${wh.includes(x._id) ? 'checked' : ''}>${h(WHS.nm(x))}</label>`).join('')}</div>`}</td>
-      <td>${N1.map(({ k, s }) => `<a class="gs-chp" data-gp="${k}"><b>${h(LBL(...GS.KINDS[k]))}</b> ${h(PO.short(s))}</a>`).join(' ') || '<span class="muted">—</span>'}</td>
+      <td>${u.pman ? `<span class="p23-pm">${LBL('Platform manager – all rights', 'مدير المنصة – كل الصلاحيات')}</span>` : ed ? `<div class="gs-seg" role="radiogroup" aria-label="${h(u.name)}">${RL.map(([k, n]) => `<button type="button" role="radio" aria-checked="${r === k}" class="${r === k ? 'on' : ''} ${k || 'no'}" data-r="${k}">${h(n)}</button>`).join('')}</div>` : `<span class="bdg ${r === 'mgr' ? 'navy' : r ? 'info' : ''}">${h(r ? LBL(...G.RO[r]) : LBL('No role', 'بدون دور'))}</span>`}<small class="gs-rd">${h(u.pman ? '' : r ? LBL(...G.RD[r]) : noM ? LBL(...G.tx.now) : def)}</small></td>
+      <td>${G.col ? G.col.cell(u, r) : r !== 'kpr' ? '<span class="muted">—</span>' : H.length < 2 || !ed ? H.filter(x => wh.includes(x._id)).map(x => `<span class="gs-chp">${h(WHS.nm(x))}</span>`).join(' ') : `<div class="gs-wh">${H.map(x => `<label class="chk"><input type="checkbox" data-w="${h(x._id)}" ${wh.includes(x._id) ? 'checked' : ''}>${h(WHS.nm(x))}</label>`).join('')}</div>`}</td>
+      <td>${N1.map(({ k, s }) => `<a class="gs-chp" data-gp="${k}"><b>${h(LBL(...G.KINDS[k]))}</b> ${h(PO.short(s))}</a>`).join(' ') || '<span class="muted">—</span>'}</td>
       ${ed ? `<td class="i-nx">${u.pman ? '' : `<button type="button" class="btn sm ghost" data-rm title="${h(LBL('Take the portal away', 'سحب البوابة منه'))}">${ic('x')}</button>`}</td>` : ''}</tr>`; };
   const draw = () => {
     const q = DSR.n(u0.q), R = P.filter(u => (F.find(x => x[0] === u0.f) || F[0])[2](u) && (!q || DSR.n(`${u.name} ${u.title || ''}`).includes(q))), Y = '<b class="gs-y">✓</b>', no = '<span class="muted">—</span>';
     box.innerHTML = `<div class="p23p gs-pm"><section class="p23p-c"><header><h4>${LBL('Users of the portal', 'مستخدمو البوابة')}</h4><span>${LBL('One role for each user, applied after saving', 'دور واحد لكل مستخدم، ويسري بعد الحفظ')}</span><span class="sp"></span>${ed ? `<button type="button" class="btn sm pri" data-ad>${ic('plus')}${LBL('Add a user', 'إضافة مستخدم')}</button>` : ''}</header>
-        ${noM ? `<div class="notice warn">${ic('warn')}<div>${LBL('No stores manager is named yet: until then everyone who holds the portal may review the purchase orders, and only the platform manager approves the documents of the stores.', 'لم يُحدد مدير المخازن بعد: وحتى تحديده يراجع أوامر الشراء كل من مُنح البوابة، ويعمد مستندات المخازن مدير المنصة فقط.')}</div></div>` : ''}
+        ${noM ? `<div class="notice warn">${ic('warn')}<div>${LBL(...G.tx.noM)}</div></div>` : ''}
         <div class="po-if gs-uf"><div class="po-is"><span>⌕</span><input data-q value="${h(u0.q)}" placeholder="${h(LBL('Name or job title…', 'الاسم أو الوظيفة…'))}"></div>${F.map(([k, t, f]) => `<button type="button" class="${u0.f === k ? 'on' : ''}" data-f="${k}">${h(t)} <b>${fmtN(P.filter(f).length)}</b></button>`).join('')}</div>
-        <div class="tw"><table class="sp-t gs-ro"><colgroup><col style="width:19%"><col><col style="width:17%"><col style="width:21%">${ed ? '<col style="width:56px">' : ''}</colgroup><thead><tr><th>${LBL('User', 'المستخدم')}</th><th>${LBL('Role', 'الدور')}</th><th>${LBL('Stores in charge', 'المستودعات المسؤول عنها')}</th><th>${LBL('Named on the approval paths', 'مذكور باسمه في مسارات التعميد')}</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>${R.map(row).join('') || `<tr><td colspan="${ed ? 5 : 4}" class="gs-0">${LBL('No user matches', 'لا يوجد مستخدم مطابق')}</td></tr>`}</tbody></table></div></section>
+        <div class="tw"><table class="sp-t gs-ro"><colgroup><col style="width:19%"><col><col style="width:17%"><col style="width:21%">${ed ? '<col style="width:56px">' : ''}</colgroup><thead><tr><th>${LBL('User', 'المستخدم')}</th><th>${LBL('Role', 'الدور')}</th><th>${G.col ? h(LBL(...G.col.t)) : LBL('Stores in charge', 'المستودعات المسؤول عنها')}</th><th>${LBL('Named on the approval paths', 'مذكور باسمه في مسارات التعميد')}</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>${R.map(row).join('') || `<tr><td colspan="${ed ? 5 : 4}" class="gs-0">${LBL('No user matches', 'لا يوجد مستخدم مطابق')}</td></tr>`}</tbody></table></div></section>
       ${ed ? `<div class="p23p-sb gs-sv2"><span class="chg" data-chg></span><span class="sp"></span><button type="button" class="btn" data-und>${LBL('Undo changes', 'تراجع')}</button><button type="button" class="btn pri" data-sv>${ic('ok')}${T('save')}</button></div>` : ''}
-      <section class="p23p-c"><header><h4>${LBL('What each role does', 'ماذا يستطيع كل دور')}</h4></header><div class="tw"><table class="sp-t gs-mx"><thead><tr><th>${LBL('Work', 'العمل')}</th><th>${LBL('Platform manager', 'مدير المنصة')}</th>${Object.values(GS.RO).map(n => `<th>${h(LBL(...n))}</th>`).join('')}</tr></thead><tbody>${GS.MX.map(([en, ar, r]) => `<tr><td>${h(LBL(en, ar))}</td><td class="c">${Y}</td><td class="c">${r.includes('m') ? Y : no}</td><td class="c">${r.includes('K') ? `${Y} <small>${LBL('in own stores', 'في مستودعاته')}</small>` : r.includes('k') ? Y : r.includes('n') ? `<small>${LBL('when named on the path', 'إذا ورد اسمه في المسار')}</small>` : no}</td><td class="c">${r.includes('v') ? Y : r.includes('n') ? `<small>${LBL('when named on the path', 'إذا ورد اسمه في المسار')}</small>` : no}</td></tr>`).join('')}</tbody></table></div></section></div>`;
-    const ch = () => { GS.dirty = JSON.stringify([...W]) !== was ? 1 : null; const c = box.querySelector('[data-chg]'); if (!c) return; c.textContent = GS.dirty ? LBL('Unsaved changes', 'تغييرات غير محفوظة') : ''; box.querySelector('[data-und]').disabled = box.querySelector('[data-sv]').disabled = !GS.dirty; box.querySelector('.gs-sv2').hidden = !GS.dirty; };
+      <section class="p23p-c"><header><h4>${LBL('What each role does', 'ماذا يستطيع كل دور')}</h4></header><div class="tw"><table class="sp-t gs-mx"><thead><tr><th>${LBL('Work', 'العمل')}</th><th>${LBL('Platform manager', 'مدير المنصة')}</th>${Object.values(G.RO).map(n => `<th>${h(LBL(...n))}</th>`).join('')}</tr></thead><tbody>${G.MX.map(([en, ar, r]) => `<tr><td>${h(LBL(en, ar))}</td><td class="c">${Y}</td>${G.mx(r, Y, no)}</tr>`).join('')}</tbody></table></div></section></div>`;
+    const ch = () => { G.dirty = JSON.stringify([...W]) !== was ? 1 : null; const c = box.querySelector('[data-chg]'); if (!c) return; c.textContent = G.dirty ? LBL('Unsaved changes', 'تغييرات غير محفوظة') : ''; box.querySelector('[data-und]').disabled = box.querySelector('[data-sv]').disabled = !G.dirty; box.querySelector('.gs-sv2').hidden = !G.dirty; };
     const all = (s, f) => box.querySelectorAll(s).forEach(b => { b.onclick = () => f(b); });
     const qi = box.querySelector('[data-q]'); qi.oninput = () => { u0.q = qi.value; const p = qi.selectionStart; draw(); const y = box.querySelector('[data-q]'); y.focus(); y.setSelectionRange(p, p); }; all('[data-f]', b => { u0.f = b.dataset.f; draw(); });
     all('[data-r]', b => { const w = W.get(b.closest('tr').dataset.u); w.role = b.dataset.r; if (w.role !== 'kpr') w.whs = []; draw(); });
     box.querySelectorAll('[data-w]').forEach(c => { c.onchange = () => { const tr = c.closest('tr'), w = W.get(tr.dataset.u); w.whs = [...tr.querySelectorAll('[data-w]:checked')].map(x => x.dataset.w); if (!w.whs.length) draw(); else ch(); }; });
-    all('[data-gp]', b => GS.go(() => { S.ui.gsSet = 'apv'; S.ui.gsAp = b.dataset.gp; render(); })); all('[data-ad]', () => GS.go(() => GS.addU())); all('[data-rm]', b => GS.go(() => GS.dropU(PU.get(b.closest('tr').dataset.u))));
-    const sv = box.querySelector('[data-sv]'); if (sv) { box.querySelector('[data-und]').onclick = () => { GS.dirty = null; GS.roles(box); };
-      sv.onclick = async () => { sv.disabled = true; await GS.setRoles([...W].filter(([pu, w]) => { const o = M.get(pu) || {}; return (o.role || '') !== w.role || String(o.whs || '') !== String(w.whs); })); GS.dirty = null; toast(T('saved'), 'ok'); GS.fresh(); }; ch(); } };
+    all('[data-gp]', b => G.go(() => { S.ui.gsSet = 'apv'; S.ui.gsAp = b.dataset.gp; render(); })); all('[data-ad]', () => G.go(() => GS.addU(G))); all('[data-rm]', b => G.go(() => GS.dropU(PU.get(b.closest('tr').dataset.u), G)));
+    const sv = box.querySelector('[data-sv]'); if (sv) { box.querySelector('[data-und]').onclick = () => { G.dirty = null; GS.roles(box, G); };
+      sv.onclick = async () => { sv.disabled = true; await GS.setRoles([...W].filter(([pu, w]) => { const o = M.get(pu) || {}; return (o.role || '') !== w.role || String(o.whs || '') !== String(w.whs); }), G); G.dirty = null; toast(T('saved'), 'ok'); G.fresh(); }; ch(); } };
   draw();
 };
-GS.setRoles = L => { const nm = pu => (PU.get(pu) || {}).name || pu; return GS.write(d => L.forEach(([pu, w]) => GS.up(d, 'members', { _id: 'm:' + pu, pu, n: nm(pu), role: w.role, whs: w.whs })), 'roles', L.map(([pu, w]) => `${nm(pu)}: ${w.role || '-'}`).join(', ')); };
+GS.setRoles = (L, G = GS) => { const nm = pu => (PU.get(pu) || {}).name || pu; return G.write(d => L.forEach(([pu, w]) => G.up(d, 'members', { _id: 'm:' + pu, pu, n: nm(pu), role: w.role, whs: w.whs })), 'roles', L.map(([pu, w]) => `${nm(pu)}: ${w.role || '-'}`).join(', ')); };
 // the portal is given or taken on the account of the user, as in «Platform users», in every project on this device
-GS.grant = async (id, on) => { await PU.load(); const u = clone(PU.get(id)), a = new Set(u.co || []); on ? a.add('st') : a.delete('st'); u.co = CO_KEYS().filter(k => a.has(k)); if (!u.co.length) delete u.co; PSYNC.run(await PU.put(u), false); };
-GS.addU = () => { const L = PU.list().filter(u => PU.on(u) && !u.pman && !ENT.grants(u, 'st')), C = L.filter(u => u.party === 'ctr'), v = { id: '', role: 'kpr' };
-  modal({ title: LBL('Add a user to the portal', 'إضافة مستخدم للبوابة'), size: 'md', body: `<input class="in search gs-pq" data-q dir="auto" placeholder="${h(LBL('Name or job title…', 'الاسم أو الوظيفة…'))}"><div class="gs-pl gs-ul" data-l></div>${L.length > C.length ? `<div class="tiny muted">${LBL('Only the users of the contractor are offered.', 'تظهر حسابات المقاول فقط.')}</div>` : ''}<h5 class="gs-h5">${LBL('Role', 'الدور')}</h5><div class="gs-seg">${Object.entries(GS.RO).map(([k, n]) => `<button type="button" data-r="${k}">${h(LBL(...n))}</button>`).join('')}</div><small class="gs-rd" data-rd></small>`,
+GS.grant = async (id, on, G = GS) => { await PU.load(); const u = clone(PU.get(id)), a = new Set(u.co || []); on ? a.add(G.k) : a.delete(G.k); u.co = CO_KEYS().filter(k => a.has(k)); if (!u.co.length) delete u.co; PSYNC.run(await PU.put(u), false); };
+GS.addU = (G = GS) => { const L = PU.list().filter(u => PU.on(u) && !u.pman && !ENT.grants(u, G.k)), C = L.filter(u => u.party === 'ctr'), v = { id: '', role: G.tx.def };
+  modal({ title: LBL('Add a user to the portal', 'إضافة مستخدم للبوابة'), size: 'md', body: `<input class="in search gs-pq" data-q dir="auto" placeholder="${h(LBL('Name or job title…', 'الاسم أو الوظيفة…'))}"><div class="gs-pl gs-ul" data-l></div>${L.length > C.length ? `<div class="tiny muted">${LBL('Only the users of the contractor are offered.', 'تظهر حسابات المقاول فقط.')}</div>` : ''}<h5 class="gs-h5">${LBL('Role', 'الدور')}</h5><div class="gs-seg">${Object.entries(G.RO).map(([k, n]) => `<button type="button" data-r="${k}">${h(LBL(...n))}</button>`).join('')}</div><small class="gs-rd" data-rd></small>`,
     foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s>${ic('ok')}${LBL('Add', 'إضافة')}</button>`,
-    onMount: (el, close) => { const q = el.querySelector('[data-q]'), s = el.querySelector('[data-s]'), role = () => { el.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === v.role)); el.querySelector('[data-rd]').textContent = LBL(...GS.RD[v.role]); };
+    onMount: (el, close) => { const q = el.querySelector('[data-q]'), s = el.querySelector('[data-s]'), role = () => { el.querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === v.role)); el.querySelector('[data-rd]').textContent = LBL(...G.RD[v.role]); };
       const draw = () => { const n = DSR.n(q.value), R = C.filter(u => !n || DSR.n(`${u.name} ${u.title || ''}`).includes(n)); if (!R.some(u => u._id === v.id)) v.id = ''; el.querySelector('[data-l]').innerHTML = R.map(u => `<label class="${u._id === v.id ? 'on' : ''}"><input type="radio" name="gsu" value="${h(u._id)}" ${u._id === v.id ? 'checked' : ''}><span><b dir="auto">${h(u.name)}</b><small dir="auto">${h(u.title || '')}</small></span></label>`).join('') || `<div class="empty">${C.length ? LBL('Nothing matches', 'لا يوجد ما يطابق') : LBL('Every user of the contractor holds the portal. A new account is made in «Platform users».', 'كل حسابات المقاول لديها البوابة. ويُنشأ الحساب الجديد من «مستخدمو المنصة».')}</div>`; s.disabled = !v.id;
         el.querySelectorAll('input[type=radio]').forEach(i => { i.onchange = () => { v.id = i.value; draw(); }; }); };
       q.oninput = draw; el.querySelectorAll('[data-r]').forEach(b => { b.onclick = () => { v.role = b.dataset.r; role(); }; }); role(); draw(); el.querySelector('[data-c]').onclick = close;
-      s.onclick = async () => { s.disabled = true; try { await GS.grant(v.id, true); await GS.setRoles([[v.id, { role: v.role, whs: [] }]]); toast(LBL('Added', 'تمت الإضافة'), 'ok'); } catch (e) { toast(e.message || String(e), 'bad'); s.disabled = false; return; } close(); GS.fresh(); }; } }); };
-GS.dropU = async u => { const N1 = GS.named(u._id); if (!(await confirmBox(`${LBL('Take the General Stores portal away from', 'سحب بوابة المخازن العامة من')} <b dir="auto">${h(u.name)}</b>؟${N1.length ? `<div class="tiny bad">${LBL('Named on', 'مذكور في')}: ${N1.map(x => h(LBL(...GS.KINDS[x.k]))).join('، ')}. ${LBL('Set another name there.', 'حدد اسماً آخر هناك.')}</div>` : ''}<div class="tiny muted">${LBL('The account and its other permissions stay.', 'يبقى حسابه وصلاحياته الأخرى كما هي.')}</div>`, LBL('Take away', 'سحب'), true))) return;
-  await GS.grant(u._id, false); await GS.setRoles([[u._id, { role: '', whs: [] }]]); toast(T('saved'), 'ok'); GS.fresh(); };
+      s.onclick = async () => { s.disabled = true; try { await GS.grant(v.id, true, G); await GS.setRoles([[v.id, { role: v.role, whs: [] }]], G); toast(LBL('Added', 'تمت الإضافة'), 'ok'); } catch (e) { toast(e.message || String(e), 'bad'); s.disabled = false; return; } close(); G.fresh(); }; } }); };
+GS.dropU = async (u, G = GS) => { const N1 = GS.named(u._id, G); if (!(await confirmBox(`${LBL(`Take the portal «${ENT.nm(ENT.co(G.k))}» away from`, `سحب بوابة «${ENT.nm(ENT.co(G.k))}» من`)} <b dir="auto">${h(u.name)}</b>؟${N1.length ? `<div class="tiny bad">${LBL('Named on', 'مذكور في')}: ${N1.map(x => h(LBL(...G.KINDS[x.k]))).join('، ')}. ${LBL('Set another name there.', 'حدد اسماً آخر هناك.')}</div>` : ''}<div class="tiny muted">${LBL('The account and its other permissions stay.', 'يبقى حسابه وصلاحياته الأخرى كما هي.')}</div>`, LBL('Take away', 'سحب'), true))) return;
+  await GS.grant(u._id, false, G); await GS.setRoles([[u._id, { role: '', whs: [] }]], G); toast(T('saved'), 'ok'); G.fresh(); };
 
 /* ================= THE APPROVAL PATHS: one row per document ================= */
 GS.KP = { gtrf: 'trf', gpur: 'buy', giss: 'store', grtn: 'store', gcnt: 'store', gcus: 'tool', goff: 'tool' };   // the page where each path works
-GS.paths = box => { const ed = GS.can('set'), AU = GS.AUTO(), hi = S.ui.gsAp; S.ui.gsAp = null;
-  const step = (s, i, k) => { const L = (s.users || []).map(id => PU.get(id)).filter(Boolean); return `${i ? `<span class="p23p-ar">${S.lang === 'ar' ? '←' : '→'}</span>` : ''}<div class="gs-stp"><i>${i + 1}</i><div><b>${h(PO.short(s))}</b><span>${L.length ? L.map(u => { const out = s.k !== 'spm' && !ENT.grants(u, 'st'); return `<em class="${out ? 'x' : ''}" ${out ? `title="${h(LBL('Does not hold the portal: add the user first, or choose another name', 'لا يملك البوابة: أضفه أولاً أو اختر اسماً آخر'))}"` : ''}>${out ? '⚠ ' : ''}<bdi>${h(u.name)}</bdi></em>`; }).join('') : `<small>${h(AU[s.k] || AU.x)}</small>`}</span></div></div>`; };
-  const bad = Object.keys(GS.KINDS).some(k => APV.chain(k).some(s => s.k !== 'spm' && (s.users || []).some(id => PU.get(id) && !ENT.grants(PU.get(id), 'st'))));
+GS.paths = (box, G = GS) => { const ed = G.can('set'), AU = G.AUTO(), hi = S.ui.gsAp; S.ui.gsAp = null;
+  const step = (s, i, k) => { const L = (s.users || []).map(id => PU.get(id)).filter(Boolean); return `${i ? `<span class="p23p-ar">${S.lang === 'ar' ? '←' : '→'}</span>` : ''}<div class="gs-stp"><i>${i + 1}</i><div><b>${h(PO.short(s))}</b><span>${L.length ? L.map(u => { const out = s.k !== 'spm' && !ENT.grants(u, G.k); return `<em class="${out ? 'x' : ''}" ${out ? `title="${h(LBL('Does not hold the portal: add the user first, or choose another name', 'لا يملك البوابة: أضفه أولاً أو اختر اسماً آخر'))}"` : ''}>${out ? '⚠ ' : ''}<bdi>${h(u.name)}</bdi></em>`; }).join('') : `<small>${h(AU[s.k] || AU.x)}</small>`}</span></div></div>`; };
+  const bad = Object.keys(G.KINDS).some(k => APV.chain(k).some(s => s.k !== 'spm' && (s.users || []).some(id => PU.get(id) && !ENT.grants(PU.get(id), G.k))));
   box.innerHTML = `<div class="p23p"><section class="p23p-c"><header><h4>${LBL('Approval paths of the documents', 'مسارات تعميد المستندات')}</h4><span>${LBL('A step without names follows the role written under it', 'الخطوة بدون أسماء تتبع الدور المكتوب تحتها')}</span></header>${bad ? `<div class="notice warn">${ic('warn')}<div>${LBL('A name marked ⚠ does not hold the portal and cannot approve: add the user to the portal or change the name.', 'الاسم المعلّم بعلامة ⚠ لا يملك البوابة ولا يستطيع التعميد: أضفه إلى البوابة أو غيّر الاسم.')}</div></div>` : ''}
-      <div class="tw"><table class="sp-t gs-ap"><colgroup><col style="width:22%"><col>${ed ? '<col style="width:120px">' : ''}</colgroup><thead><tr><th>${LBL('Document', 'المستند')}</th><th>${LBL('Steps', 'الخطوات')}</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>${Object.keys(GS.KP).map(k => `<tr class="${hi === k ? 'hi' : ''}" data-k="${k}"><td class="u"><b>${h(LBL(...GS.KINDS[k]))}</b><div>${LBL('Page', 'صفحة')}: ${h(GS.nm(GS.PG.find(p => p.k === GS.KP[k])))}</div></td><td><div class="gs-fl">${APV.chain(k).map((s, i) => step(s, i, k)).join('')}</div></td>${ed ? `<td class="i-nx"><button type="button" class="btn sm" data-cfg="${k}">${ic('pen')}${LBL('Edit', 'تعديل')}</button></td>` : ''}</tr>`).join('')}</tbody></table></div></section>
-      <div class="p23p-rl">${LBL('The purchase orders of the projects are approved in their projects, then reviewed by the stores manager.', 'أوامر شراء المشاريع تُعمد في مشاريعها ثم يراجعها مدير المخازن.')}${ed ? '' : ` ${LBL('The platform manager sets the paths.', 'يحدد مدير المنصة المسارات.')}`}</div></div>`;
+      <div class="tw"><table class="sp-t gs-ap"><colgroup><col style="width:22%"><col>${ed ? '<col style="width:120px">' : ''}</colgroup><thead><tr><th>${LBL('Document', 'المستند')}</th><th>${LBL('Steps', 'الخطوات')}</th>${ed ? '<th></th>' : ''}</tr></thead><tbody>${Object.keys(G.KP).map(k => `<tr class="${hi === k ? 'hi' : ''}" data-k="${k}"><td class="u"><b>${h(LBL(...G.KINDS[k]))}</b><div>${LBL('Page', 'صفحة')}: ${h(G.kpn ? G.kpn(k) : G.nm(G.PG.find(p => p.k === G.KP[k])))}</div></td><td><div class="gs-fl">${APV.chain(k).map((s, i) => step(s, i, k)).join('')}</div></td>${ed ? `<td class="i-nx"><button type="button" class="btn sm" data-cfg="${k}">${ic('pen')}${LBL('Edit', 'تعديل')}</button></td>` : ''}</tr>`).join('')}</tbody></table></div></section>
+      <div class="p23p-rl">${LBL(...G.tx.path)}${ed ? '' : ` ${LBL('The platform manager sets the paths.', 'يحدد مدير المنصة المسارات.')}`}</div></div>`;
   box.querySelectorAll('[data-cfg]').forEach(b => { b.onclick = () => { APV.cfgNote = LBL('Steps are approved in this order. Names on a step limit it to them; a step without names keeps the rule shown on the page.', 'تُعمد الخطوات بهذا الترتيب. تحديد أسماء لخطوة يقصرها عليهم، والخطوة بدون أسماء تتبع القاعدة المكتوبة في الصفحة.'); APV.cfg(b.dataset.cfg); }; }); };
+
+/* ---------- decision 255 (26-Dec-2026): the shared frame of the company portals ----------
+   The General Stores portal (GS, src/gst246.js) was the first on the frame of Data Collection. The portals that follow (Procurement now, the others later)
+   use CPF.make(key, spec): the same top bar, side menu, page head, project filter (GPF), Back (GBK), sync chip and «Permissions & settings» screens.
+   - S.portal = the key of the portal; S.db = a view of its database in the shape of a project database (kind 'portal', never saved as a project).
+   - The materials dictionary of the view is the one of the General Stores (read only here): one dictionary for the company.
+   - Every write goes to the portal database on its newest copy, in the queue of the portal copies (STO._mq), like GS.write.
+   spec: RO roles, RD what each does, MX / mx the matrix, PG pages, GR groups, KINDS / KP / AUTO approval paths, home first page, pf pages with the project
+   filter, can(key) rights, P {page: draw(view)}, key() / back(k) the place for Back, cnt(page) badge, load() what the pages read, tx words of the screens. */
+const CPF = {
+  L: {},
+  cur: () => CPF.L[S.portal] || null,
+  make(k, o) {
+    const G = {
+      k, d: null, dirty: null, late: 0, pf: [], P: {}, col: null,
+      on: () => S.portal === k,
+      mem: d => live((d || {}).members || []),
+      hasMgr: d => G.mem(d).some(m => m.role === 'mgr' && ENT.grants(PU.get(m.pu), k)),
+      /* adm = platform manager · a role of RO · view = no role yet · open = holds the portal while no manager is named */
+      role(u, d) { if (!ENT.grants(u, k)) return ''; if (u.pman) return 'adm'; const m = G.mem(d || G.d).find(x => x.pu === u._id); return m && G.RO[m.role] ? m.role : G.hasMgr(d || G.d) ? 'view' : 'open'; },
+      me: () => G.role(PU.me()),
+      roleN: r => r === 'adm' ? LBL('Platform manager', 'مدير المنصة') : LBL(...(G.RO[r] || G.tx.open || ['', ''])),
+      pages: () => G.PG.filter(p => p.r.includes(G.me())),
+      nm: p => LBL(...p.t), sn: p => LBL(...(p.s || p.t)),
+      cfg: (id, d) => (live(((d || G.d || {}).colls || {}).cfg || []).find(r => r._id === id) || {}).v || {},
+
+      /* ---- the database of the portal ---- */
+      view(d) {
+        const id = IDENT(ENT.identDb()), p = ENT.co(k), db = { id: d.id, kind: 'portal' }; COLLS.forEach(c => { db[c] = []; });
+        return Object.assign(db, { project: { number: PDB.cfg().code, code: PDB.PC[k], name: p.en, nameAr: p.ar, contractor: id.name, companyName: id.name, companyNameAr: id.nameAr, companyLogo: id.logo, logos: {} },
+          lists: clone(DEFAULT_LISTS), updates: {}, presence: {}, security: { pins: {} }, audit: [], pusers: PU.list(), mdict: clone(((GS.d || {}).colls || {}).mdict || []), apv: clone(G.cfg('apv', d)), _at: d._at });
+      },
+      user(u, d) { const r = G.role(u, d); return { id: u._id, pu: u._id, name: u.name, title: u.title || LBL(...(G.RO[r] || ['', ''])), role: 'viewer', pman: !!u.pman, perms: [PV] }; },
+      write(fn, act, detail) { const p = STO._mq.then(async () => { const d = await PDB.get(k); d.colls = d.colls || {}; d.members = d.members || []; fn(d); await PDB.save(k, d, act || 'portal', detail || ''); G.d = d; }); STO._mq = p.catch(e => { console.warn(`portal ${k}`, e); }); return p; },
+      up: (d, coll, rec) => GS.up(d, coll, rec),
+      // what the shared screens changed in S.db: the approval paths
+      flush(act, detail) { const A = clone(S.db.apv || {}); return G.write(d => { const C = d.colls.cfg = d.colls.cfg || [], c = C.find(r => r._id === 'apv'); if (!A._at || (c && (c._at || '') >= A._at)) return; const r = { _id: 'apv', v: A, _at: A._at, _by: A._by || '' }; if (c) Object.assign(c, r); else C.push(r); }, act, detail); },
+      async read() { await GS.read(); let q; do { q = STO._mq; await q; G.d = await PDB.get(k); } while (q !== STO._mq); return G.d; },
+      busy: () => !!document.querySelector('.ov') || !!G.dirty,
+      async fresh(keep) { const d = await G.read(); if (!G.on()) return; if (G.busy()) { G.late = 1; return; } G.late = 0; const me = PU.me(); if (!G.role(me, d)) return SCR.portals(); S.db = G.view(d); S.user = G.user(me, d); _dbVer++; if (G.load) await G.load(); if (G.on()) render(keep !== false); },
+      // the portal and the General Stores (the orders, the dictionary): both copies are brought up to date
+      async sync(ask) { const at = async () => `${(await PDB.get(k))._at}|${(await PDB.get('st'))._at}`, a = await at(); for (const x of [k, 'st']) if (PDB.entry(x)) { try { await PDB.sync(x, !!ask); } catch (e) { if (ask) toast(cloudMsg(e), 'bad'); } } if (!G.on()) return; if (await at() !== a) await G.fresh(); else G.chip(); },
+
+      /* ---- in and out ---- */
+      async enter(lg) {
+        const me = PU.me(), d = await G.read(); if (!G.role(me, d)) { S.ui.co = null; return showLogin(); }
+        S.dir = null; S.cloud = null; S.db = G.view(d); S.user = G.user(me, d); S.portal = k; _dbVer++; G.K0 = APV.KINDS; APV.KINDS = G.KINDS; S.page = G.home; S.ui.sto = STR._ed = S.ui.gsSet = S.ui.gsU = S.ui.gsAp = S.ui.gpf = null; GBK.reset(); G.dirty = null; G.late = 0; if (G.start) G.start();
+        if (G.load) await G.load(); if (lg) lg.remove(); THM.scope('app'); render(); DEVC.enter(document.getElementById('app')); NAVH.mark(); G.sync(false);
+      },
+      drop() { if (G.K0) APV.KINDS = G.K0; APV.cfgNote = ''; S.ui.gsSet = S.ui.gsU = S.ui.gpf = null; S.db = null; S.user = null; S.portal = null; _dbVer++; },
+      async leave() { document.querySelectorAll('[data-out],[data-tops],[data-cmps]').forEach(b => { b.disabled = true; });
+        try { await STO._mq; for (const x of [k, 'st']) { const L = await PDB.local(x); if (L && L.dirty && PDB.entry(x)) await Promise.race([PDB.sync(x, false), new Promise(r => setTimeout(r, 6000))]); } } catch (e) { /* sent with the next opening */ }
+        G.drop(); },
+      // unsaved changes of the settings are asked about before the page is left
+      async go(fn) { if (G.dirty && !(await confirmBox(LBL('Your changes on this page are not saved. Leave anyway?', 'تغييراتك في هذه الصفحة لم تُحفظ. المتابعة على أي حال؟'), LBL('Leave without saving', 'خروج بدون حفظ'), true))) return; G.dirty = null; return fn(); },
+
+      /* ---- the frame ---- */
+      bar() {
+        const id = IDENT(S.db), ar = S.lang === 'ar', nm = (ar && id.nameAr) || id.name || LBL('Contracting company', 'شركة المقاولات'), t = h(LBL('Back to the portals screen – you stay signed in', 'العودة لشاشة البوابات – مع بقاء الدخول'));
+        return `<header id="ctb" dir="${ar ? 'rtl' : 'ltr'}"><div class="cm-id">${id.logo ? `<span class="cm-lg im"><img src="${id.logo}" alt=""></span>` : `<span class="cm-lg">${h(CMD.ini(nm))}</span>`}<span class="cm-nm"><b dir="auto">${h(nm)}</b><small>${LBL('Projects & Operations Control Platform', 'منصة التحكم بالمشاريع والعمليات')}</small></span></div>
+          <div class="cm-seg" role="tablist"><button class="on" role="tab" aria-selected="true">${gateIc(k)}<span>${h(ENT.nm(ENT.co(k)))}</span></button><button data-cmps title="${t}">${ic('home')}<span>${LBL('Portals', 'البوابات')}</span></button></div>
+          <button class="cm-q" data-cmq title="Ctrl + K">${ic('search')}<span>${LBL('Search a page or go to…', 'ابحث عن صفحة أو انتقل إلى…')}</span><kbd>Ctrl K</kbd></button>
+          <button class="cm-me" data-cmme title="${h(S.user.name)}"><span class="cm-av">${h(CMD.ini(S.user.name))}</span><span class="cm-mn"><b dir="auto">${h(S.user.name)}</b><small dir="auto">${h(G.roleN(G.me()))}</small></span><i class="pu-cv"></i></button></header>`;
+      },
+      side() { const P = G.pages(), W = CMD.wide();
+        return `<aside id="side" class="gs-side" dir="${S.lang === 'ar' ? 'rtl' : 'ltr'}"><button class="cm-rt" type="button" data-rail title="${h(W ? LBL('Icon rail', 'شريط الأيقونات') : LBL('Full menu', 'القائمة الكاملة'))}">${ic(W ? 'chev' : 'menu')}</button>
+          <nav>${G.GR.map(([g, en, ar]) => { const L = P.filter(p => p.g === g); return L.length ? `<div class="gw ${L.some(p => p.k === S.page) ? 'act' : ''}"><div class="grp"><span>${h(LBL(en, ar))}</span></div><div class="gi">${L.map(p => `<a class="nv ${p.k === S.page ? 'on' : ''}" data-nav="${p.k}" tabindex="0" title="${h(G.nm(p))}">${ic(p.i)}<span>${h(W ? G.nm(p) : G.sn(p))}</span><em class="cnt" data-cn="${p.k}" hidden></em></a>`).join('')}</div></div>` : ''; }).join('')}</nav>
+          <div class="foot"><button data-reload></button><button data-lang></button><button data-mypin></button><button data-out></button></div></aside>`; },
+      badge() { document.querySelectorAll('#side.gs-side [data-cn]').forEach(e => { const n = G.cnt(e.dataset.cn); e.textContent = n > 99 ? '99+' : n; e.hidden = !n; }); },
+      async chip() { const c = document.getElementById('gsSync'); if (!c) return; const st = await PDB.state(k); if (!c.isConnected) return; c.innerHTML = PDB.chip(st); c.disabled = !st.e; c.title = st.e ? LBL('Sync now', 'مزامنة الآن') : LBL('The portal database is not linked: the data stays on this device', 'قاعدة البوابة غير مربوطة: البيانات على هذا الجهاز فقط'); c.onclick = async () => { c.disabled = true; await G.sync(true); G.chip(); }; },
+      shell() {
+        const de = document.documentElement, ar = S.lang === 'ar', pg = G.PG.find(p => p.k === S.page); de.lang = S.lang; de.dir = ar ? 'rtl' : 'ltr';
+        de.classList.remove('cmd-rp'); de.classList.add('cmd'); de.classList.toggle('cmd-wide', CMD.wide());
+        const app = document.getElementById('app'), nav0 = app.querySelector('#side nav'), sc = nav0 ? nav0.scrollTop : 0;
+        app.innerHTML = `${G.bar()}${G.side()}<main id="main"><header id="top"><div class="ttl">${h(G.nm(pg))}</div><span class="sp"></span><button class="gs-sy" id="gsSync" type="button"></button><div class="thm-pb"></div></header><section id="view"></section><footer id="sig">${sigHTML(false)}</footer></main>`;
+        const q = s => app.querySelector(s); q('#side nav').scrollTop = sc;
+        q('[data-cmps]').onclick = () => G.go(() => SCR.portals()); q('[data-cmq]').onclick = () => THM.kOpen(); q('[data-cmme]').onclick = e => CMD.menu(e.currentTarget);
+        q('[data-rail]').onclick = () => { THM.set('rail', CMD.wide()); render(true); };
+        app.querySelectorAll('#side [data-nav]').forEach(a => { a.onclick = () => go(a.dataset.nav); a.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } }; });
+        q('[data-lang]').onclick = () => G.go(() => { S.lang = ar ? 'en' : 'ar'; savePrefs(); render(); }); q('[data-mypin]').onclick = changeMyPin; q('[data-out]').onclick = () => G.go(signOut);
+        TBX.put(q('#ctb'), q('.cm-me')); THM.apply(); THM.bottom(); const bn = document.getElementById('thmBn');
+        if (bn) { bn.insertAdjacentHTML('afterbegin', G.pages().slice(0, 4).map(p => `<button data-bn="${p.k}" class="${p.k === S.page ? 'on' : ''}">${ic(p.i)}<span>${h(G.sn(p))}</span></button>`).join('')); bn.querySelectorAll('[data-bn]').forEach(b => b.onclick = () => go(b.dataset.bn)); }
+        G.badge(); G.chip();
+      },
+      draw(keep) {
+        document.querySelectorAll('.mspop').forEach(p => p.remove()); if (!G.pages().some(p => p.k === S.page)) S.page = G.home; fitBox._f = null; if (G.late && !G.busy()) { G.late = 0; setTimeout(() => G.fresh(), 0); }
+        const v0 = document.getElementById('view'), sc = keep && v0 ? v0.scrollTop : 0; G.shell(); const v = document.getElementById('view');
+        try { G.P[S.page](v); } catch (e) { console.error(e); v.innerHTML = `<div class="notice bad">${ic('warn')}<div>${h(e.stack || e.message)}</div></div>`; } GBK.mark(); GPF.put(); if (keep) v.scrollTop = sc; NAVH.mark();
+      },
+      cnt: () => 0, key: () => [S.page, ...(S.page === 'set' ? [S.ui.gsSet || ''] : [])], back(b) { if (b[0] === 'set') S.ui.gsSet = b[1]; },
+
+      /* ---- the page «Permissions & settings»: tabs [key, title, draw(box)] ---- */
+      setTabs(v, TB) { const st = S.ui.gsSet = TB.some(t => t[0] === S.ui.gsSet) ? S.ui.gsSet : TB[0][0];
+        v.innerHTML = `<div class="gs-tb" role="tablist">${TB.map(([x, l]) => `<button role="tab" class="${x === st ? 'on' : ''}" aria-selected="${x === st}" data-gt="${x}">${h(l)}</button>`).join('')}</div><div data-b></div>`;
+        v.querySelectorAll('[data-gt]').forEach(b => { b.onclick = () => G.go(() => { S.ui.gsSet = b.dataset.gt; render(); }); }); TB.find(t => t[0] === st)[2](v.querySelector('[data-b]')); },
+      link: box => { box.innerHTML = '<div class="cpg gs-lk"><section class="cpc gs-c" data-pdbc></section><section class="cpc gs-c" data-lnkc></section></div>'; PDB.card(box, k); LINK.card(box, k).catch(e => console.warn('portal link', e)); }
+    };
+    return (CPF.L[k] = Object.assign(G, o));
+  }
+};
+
+/* ================= HOOKS: the frame of the portal in place of the project's (as for the General Stores, src/gst246.js) ================= */
+{ const p0 = ENT.portal; ENT.portal = function (lg, k) { return CPF.L[k] && !S.db && ENT.grants(PU.me(), k) ? CPF.L[k].enter(lg) : p0.apply(this, arguments); }; }   // inside an open project (tests) the plain list stays
+{ const r0 = render; render = function (keep) { const G = CPF.cur(); return G ? S.db && S.user && G.draw(keep) : r0.apply(this, arguments); }; }
+{ const g0 = go; go = function (page) { const G = CPF.cur(); if (!G) return g0.apply(this, arguments); if (!G.pages().some(p => p.k === page)) return; return G.go(() => { const O = G.PG.map(p => p.k), a = O.indexOf(S.page), was = S.page; S.page = page; render(); document.getElementById('view').scrollTop = 0; THM.drawer(false); if (was !== page) THM.slide(document.getElementById('view'), O.indexOf(page) < a); }); }; }
+{ const t0 = touch; touch = function (act, detail) { const G = CPF.cur(); if (!G) return t0.apply(this, arguments); _dbVer++; S.db._at = nowISO(); G.flush(act, detail); }; }
+{ const s0 = saveLocal; saveLocal = async function () { const G = CPF.cur(); return G ? G.flush() : s0.apply(this, arguments); }; }
+{ const b0 = PRES.beat; PRES.beat = () => CPF.cur() ? false : b0(); }
+{ const l0 = leavePortal; leavePortal = function () { const G = CPF.cur(); return G ? G.leave() : l0.apply(this, arguments); }; }
+{ const s0 = showLogin; showLogin = function () { const G = CPF.cur(); if (G) G.drop(); return s0.apply(this, arguments); }; }
+{ const i0 = THM.items; THM.items = () => CPF.cur() ? [...document.querySelectorAll('#side [data-nav]')].map(a => ({ k: 'n:' + a.dataset.nav, t: a.title, el: a, grp: a.closest('.gw').querySelector('.grp span').textContent })) : i0(); }
+{ const p0 = APV.people; APV.people = () => CPF.cur() ? PU.list().filter(u => u.active !== false).map(u => ({ _id: u._id, pu: u._id, name: u.name, title: u.title || '', active: true, _pu: u })) : p0(); }
+{ const a0 = ADICT.canAdd, m0 = MDICT.canAdd, e0 = MDICT.canEd; ADICT.canAdd = () => CPF.cur() ? false : a0(); MDICT.canAdd = () => CPF.cur() ? false : m0(); MDICT.canEd = function () { return CPF.cur() ? false : e0.apply(this, arguments); }; }   // the dictionaries are read only here
+{ const k0 = NAVH.key; NAVH.key = () => { const G = CPF.cur(); return G && S.db ? `${G.k}:${S.page}` : k0(); }; }
+// Back of the browser inside the portal: between its pages, then the portals screen; Back / Forward never opens it from outside
+{ const p0 = NAVH.pop; NAVH.pop = async e => { const G = CPF.cur(), t = ((e.state || {}).k) || '', of = t.includes(':') && CPF.L[t.split(':')[0]]; if (!G) return of ? NAVH.put(NAVH.key(), true) : p0(e); if (!t || t === NAVH.key()) return;
+    if (NAVH.busy || document.querySelector('.ov')) return NAVH.put(NAVH.key(), true); NAVH.busy = true; try { if (of === G) await go(t.slice(G.k.length + 1)); else await G.go(() => SCR.portals()); } finally { NAVH.busy = false; if (G.on() && t !== NAVH.key()) NAVH.put(NAVH.key(), true); else NAVH.mark(); } }; }
+setInterval(() => { const G = CPF.cur(); if (G && document.visibilityState === 'visible' && !G.dirty && !document.querySelector('.ov')) G.sync(false); }, 300000);
+window.addEventListener('beforeunload', e => { const G = CPF.cur(); if (G && G.dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- decision 255 (26-Dec-2026): the Procurement portal, step 1 of 7 – the foundation and the incoming requests ----------
+   Plan approved by Yasser on 26-Dec-2026 with its six proposals.
+   - PRC: the portal on the shared frame (CPF). Roles in members[] of its database: procurement manager, purchasing officer, management, finance, view only.
+     Until a manager is named whoever holds the portal distributes the requests. The platform manager holds every right.
+   - Approval paths (colls.cfg › apv): supplier, award of quotations, supply order, supply contract – used by the steps that follow. The supply order is
+     approved by value: PRC.need(amount) gives the steps, from the limits (colls.cfg › lim) that the platform manager sets in the settings.
+   - Page «Incoming requests» (req): every item to purchase of the projects and of the main store, once (PO.sent: the newest copy of the order), by order or
+     by item (the same company code and unit across the projects). Each line is given to a purchasing officer: colls.preqs {_id '<order>|<line>', u, n, at, by, bn, h}.
+   - Purchased and received = received less what came on transfer notes (line.rt); older copies without it: less what the stores were to supply.
+   - PBK: an item returned to the General Stores with a written reason. One record per return in THEIR database (st › prback, never deleted):
+     {_id, po, l, no, proj, mk, d, u, q, note, by, n, at, sent (the round of the order), ans {how again|drop, note, by, n, at}}. The stores answer it from the
+     purchase orders page: to be purchased with a reply, or not to be purchased (the quantity left is taken off the order); or they change the whole decision.
+   No price is kept outside the database of this portal. */
+const PRC = CPF.make('pr', {
+  home: 'req', pf: ['req'], E: 0.0001,
+  RO: { mgr: ['Procurement manager', 'مدير المشتريات'], buy: ['Purchasing officer', 'مسؤول الشراء'], dir: ['Management', 'الإدارة'], fin: ['Finance', 'المالية'], view: ['View only', 'اطلاع فقط'] },
+  RD: { mgr: ['Distributes the requests, approves the suppliers, awards and contracts, and the supply orders within his limit', 'يوزع الطلبات، ويعتمد الموردين والترسية والعقود، ويعمّد أوامر التوريد في حدود قيمته'],
+    buy: ['Requests and compares the quotations, prepares the supply orders and follows the delivery of what is assigned to him', 'يطلب العروض ويقارنها، ويعد أوامر التوريد، ويتابع تسليم ما أُسند إليه'],
+    dir: ['Executive director and general manager: approve the supply orders above the limit when named on the path', 'المدير التنفيذي والمدير العام: يعمّدان أوامر التوريد فوق الحد عند ذكر الاسم في المسار'],
+    fin: ['Sees the supply orders and the matched invoices', 'تطّلع على أوامر التوريد والفواتير المطابَقة'], view: ['Sees the pages, takes no action', 'يرى الصفحات دون إجراء'] },
+  tx: { def: 'buy', open: ['Distribution of the requests', 'توزيع الطلبات'], now: ['Distributes the requests for now', 'يوزع الطلبات مؤقتاً'],
+    noM: ['No procurement manager is named yet: until then everyone who holds the portal may distribute the requests, and only the platform manager approves.', 'لم يُحدد مدير المشتريات بعد: وحتى تحديده يوزع الطلبات كل من مُنح البوابة، ويعمّد مدير المنصة فقط.'],
+    path: ['The paths work with their pages as each is built. The steps of a supply order follow its value: see the tab «Value limits».', 'تعمل المسارات مع صفحاتها عند بناء كل صفحة. وخطوات أمر التوريد تتبع قيمته حسب تبويب «حدود القيم».'] },
+  MX: [
+    ['See the pages', 'الاطلاع على الصفحات', 'mbdfv'],
+    ['Distribute the requests to the officers', 'توزيع الطلبات على مسؤولي الشراء', 'm'],
+    ['Return an item to the General Stores', 'إرجاع صنف إلى المخازن العامة', 'mB'],
+    ['Quotations, supply orders and follow-up', 'العروض وأوامر التوريد والمتابعة', 'mb'],
+    ['Approve suppliers, awards and contracts', 'اعتماد الموردين والترسية والعقود', 'm'],
+    ['Approve the supply orders by value', 'تعميد أوامر التوريد حسب القيمة', 'mn'],
+    ['Give the permissions, set the paths and limits', 'منح الصلاحيات وتحديد المسارات والحدود', '']],
+  mx: (r, Y, no) => [['m'], ['b', 'B'], ['d', 'n'], ['f'], ['v']].map(([a, x]) => `<td class="c">${r.includes(a) ? Y : x && r.includes(x) ? x === 'B' ? `${Y} <small>${LBL('what is assigned to him', 'المسند إليه')}</small>` : `<small>${LBL('when named on the path', 'إذا ورد اسمه في المسار')}</small>` : no}</td>`).join(''),
+  can: k => ({ asg: ['adm', 'mgr', 'open'], ret: ['adm', 'mgr', 'open', 'buy'], set: ['adm'] }[k] || []).includes(PRC.me()),
+  PG: [
+    { k: 'req', i: 'cart', g: 'buy', t: ['Incoming requests', 'الطلبات الواردة'], s: ['Requests', 'الطلبات'], r: ['adm', 'mgr', 'buy', 'dir', 'fin', 'view', 'open'] },
+    { k: 'set', i: 'gear', g: 'set', t: ['Permissions & settings', 'الصلاحيات والإعدادات'], s: ['Settings', 'الإعدادات'], r: ['adm', 'mgr'] }],
+  GR: [['buy', 'Purchasing', 'الشراء'], ['set', 'Setup', 'الإعداد']],
+  KINDS: { psup: ['Supplier', 'اعتماد المورد'], pawd: ['Award of quotations', 'ترسية العروض'], plpo: ['Supply order', 'أمر التوريد'], pcon: ['Supply contract', 'عقد التوريد'] },
+  KP: { psup: 1, pawd: 1, plpo: 1, pcon: 1 },
+  kpn: k => LBL(...{ psup: ['Suppliers register', 'سجل الموردين'], pawd: ['Quotations', 'عروض الأسعار'], plpo: ['Supply orders', 'أوامر التوريد'], pcon: ['Supply contracts', 'عقود التوريد'] }[k]),
+  AUTO: () => ({ prep: LBL('the purchasing officer or the procurement manager', 'مسؤول الشراء أو مدير المشتريات'), mgr: LBL('whoever has the role «Procurement manager»', 'من له دور «مدير المشتريات»'), x: LBL('the platform manager until names are set', 'مدير المنصة حتى تُحدد الأسماء') }),
+
+  /* ---- the value limits: SAR; mgr = the manager alone up to it, ed = with the executive director up to it, one = direct purchase on one quotation, n = quotations above it ---- */
+  LIM: { mgr: 10000, ed: 100000, one: 5000, n: 3 },
+  lim: d => ({ ...PRC.LIM, ...PRC.cfg('lim', d) }),
+  // the steps a supply order of this value needs; a step added to the path by hand is always needed
+  need: (amt, C) => { const L = PRC.lim(); return (C || APV.chain('plpo')).filter(s => s.k === 'ed' ? N(amt) > L.mgr : s.k === 'gm' ? N(amt) > L.ed : true); },
+  quotes: amt => { const L = PRC.lim(); return N(amt) > L.one ? L.n : 1; },
+
+  /* ---- the rows: one per line to purchase ---- */
+  M: [], R: [], sel: new Set(),
+  start() { S.ui.prq = null; PRC.sel = new Set(); },
+  bought: l => { const g = l.rt !== undefined ? N(l.rc) - N(l.rt) : N(l.rc) - PO.ms(l); return +Math.min(N(l.buy), Math.max(0, g)).toFixed(4); },
+  async load() { PRC.M = await PO.sent('pr'); PRC.build(); },
+  build() {
+    const C = (PRC.d || {}).colls || {}, A = new Map(live(C.preqs || []).map(x => [x._id, x])), B = PBK.map();
+    PRC.R = PRC.M.flatMap(m => (m.lines || []).filter(l => N(l.buy) > PRC.E).map(l => { const id = `${m._id}|${l.id}`, a = A.get(id), of = a && a.u ? PU.get(a.u) : null, u = of && ENT.grants(of, 'pr') ? a.u : '', got = PRC.bought(l), left = +(N(l.buy) - got).toFixed(4), P = B.get(id) || [], bk = P.find(b => PBK.on(b, m)) || null, an = bk ? null : P.find(b => b.ans && b.sent === ((m.sent || {}).at || '')) || null;
+      return { id, m, l, pj: (m.proj || {}).id, a, u, un: u ? of.name : '', q: N(l.buy), got, left, bk, an, key: GBL.key(l.mk, l.d, l.u, (m.proj || {}).id === 'GS' ? '' : (m.proj || {}).id), g: (x => x ? MDICT.gOf(x) : '')(MDICT.get(MDICT.al(l.mk))), s: left <= PRC.E ? 'rc' : bk ? 'bk' : u ? 'as' : 'nw' }; }));
+    const on = new Set(PRC.R.filter(PRC.act).map(r => r.id)); PRC.sel = new Set([...PRC.sel].filter(i => on.has(i)));
+  },
+  SN: { nw: ['Not assigned', 'غير موزّع', 'warn'], as: ['With the officer', 'لدى مسؤول الشراء', 'navy'], bk: ['Returned to the stores', 'مُعاد للمخازن', 'bad'], rc: ['Received', 'تم الاستلام', 'ok'] },
+  sb: s => `<span class="bdg ${PRC.SN[s][2]}">${LBL(PRC.SN[s][0], PRC.SN[s][1])}</span>`,
+  // what the signed-in user may act on: the manager every open line, an officer his own
+  act: r => ['nw', 'as'].includes(r.s) && (PRC.can('asg') || (PRC.me() === 'buy' && r.u === (PU.me() || {})._id)),
+  officers: () => { const L = PU.list().filter(u => ENT.grants(u, 'pr') && !u.pman), R = L.filter(u => ['mgr', 'buy'].includes(PRC.role(u))); return (R.length ? R : L).sort((a, b) => a.name.localeCompare(b.name)); },
+  ofOpt: (cur, none) => `<option value="">${h(none)}</option>${PRC.officers().map(u => `<option value="${h(u._id)}" ${u._id === cur ? 'selected' : ''}>${h(u.name)}</option>`).join('')}${cur && !PRC.officers().some(u => u._id === cur) ? `<option value="${h(cur)}" selected>${h((PU.get(cur) || {}).name || cur)}</option>` : ''}`,
+  cnt: k => k !== 'req' ? 0 : PRC.R.filter(PRC.me() === 'buy' ? r => r.s === 'as' && r.u === (PU.me() || {})._id : r => PRC.can('asg') && r.s === 'nw').length,
+  pjs: () => { const M = new Map(); PRC.M.forEach(m => { const p = m.proj || {}; if (p.id) M.set(p.id, p); }); return [...M.values()].map(p => ({ v: p.id, l: p.id === 'GS' ? projTitle(p) : `${p.code || p.number || p.id} · ${projTitle(p)}` })).sort((a, b) => a.l.localeCompare(b.l)); },
+  key: () => S.page === 'set' ? ['set', S.ui.gsSet || ''] : S.page === 'req' ? ['req', PRC.ui().v] : [S.page],
+  back(b) { if (b[0] === 'set') S.ui.gsSet = b[1]; if (b[0] === 'req') PRC.ui().v = b[1] || 'ord'; },
+  ui: () => S.ui.prq = S.ui.prq || { v: 'ord', q: '', f: '?', w: '', g: '' },
+  col: { t: ['Items in hand', 'الأصناف المسندة'], cell: u => { const n = PRC.R.filter(r => r.u === u._id && r.s !== 'rc').length; return n ? `<b>${fmtN(n)}</b>` : '<span class="muted">—</span>'; } },
+
+  // lines given to an officer (u '' = taken back); who had them before stays in the record
+  async assign(ids, u) { const L = ids.map(i => PRC.R.find(r => r.id === i)).filter(r => r && ['nw', 'as'].includes(r.s) && (r.a || {}).u !== u && (u || r.u)); if (!L.length || !PRC.can('asg')) return 0; const me = PU.me(), at = nowISO(), n = (PU.get(u) || {}).name || '';
+    await PRC.write(d => L.forEach(r => { const o = live(d.colls.preqs || []).find(x => x._id === r.id); PRC.up(d, 'preqs', { _id: r.id, u, n, at, by: me._id, bn: me.name, h: [...((o || {}).h || []), ...(o ? [{ u: o.u, n: o.n, at: o.at, bn: o.bn }] : [])] }); }), 'requests assigned', `${n || '-'}: ${[...new Set(L.map(r => r.m.no))].join(', ')} (${L.length})`);
+    return L.length; }
+});
+
+Object.assign(APV.DEF, {
+  psup: [['prep', 'Registered – purchasing officer', 'التسجيل – مسؤول الشراء'], ['mgr', 'Procurement manager', 'مدير المشتريات']],
+  pawd: [['prep', 'Comparison – purchasing officer', 'المقارنة – مسؤول الشراء'], ['mgr', 'Procurement manager', 'مدير المشتريات']],
+  plpo: [['prep', 'Prepared – purchasing officer', 'الإعداد – مسؤول الشراء'], ['mgr', 'Procurement manager', 'مدير المشتريات'], ['ed', 'Executive director', 'المدير التنفيذي'], ['gm', 'General manager', 'المدير العام']],
+  pcon: [['prep', 'Prepared – purchasing officer', 'الإعداد – مسؤول الشراء'], ['mgr', 'Procurement manager', 'مدير المشتريات']]
+});
+
+/* ================= RETURNED TO THE GENERAL STORES ================= */
+const PBK = {
+  all: d => live(((d || GS.d || {}).colls || {}).prback || []),
+  // every return of a line, the newest first
+  map() { const M = new Map(); PBK.all().sort((a, b) => b.at.localeCompare(a.at)).forEach(b => { const k = `${b.po}|${b.l}`; M.set(k, [...(M.get(k) || []), b]); }); return M; },
+  // it waits while nobody answered it, the order is still in the same round at Procurement and the stores did not review it again
+  on: (b, m) => !b.ans && !!m && m.stage === 'prc' && ((m.sent || {}).at || '') === b.sent && !(((m.str || {}).rv || '') > b.at),
+  async send(rows, note) { const me = PU.me(), at = nowISO(), L = rows.filter(r => PRC.act(r)); if (!L.length || !note) return 0;
+    await GS.write(d => { const C = d.colls.prback = d.colls.prback || []; L.forEach(r => { if (C.some(b => b.po === r.m._id && b.l === r.l.id && PBK.on(b, r.m))) return; GS.up(d, 'prback', { _id: `${r.id}|${at}`, po: r.m._id, l: r.l.id, no: r.m.no, proj: clone(r.m.proj || {}), mk: r.l.mk || '', d: r.l.d, u: r.l.u, q: r.left, note, by: me._id, n: me.name, at, sent: (r.m.sent || {}).at || '' }); }); }, 'returned by procurement', `${[...new Set(L.map(r => r.m.no))].join(', ')} (${L.length}): ${note}`);
+    return L.length; },
+  RS: [['The description or the specification is not complete', 'الوصف أو المواصفة غير مكتملة'], ['Not available on the market', 'الصنف غير متوفر في السوق'], ['The quantity or the unit is not right', 'الكمية أو الوحدة غير صحيحة']],
+  ask(rows, done) { const L = rows.filter(r => PRC.act(r)); if (!L.length) return toast(LBL('Choose items assigned to you', 'اختر أصنافاً مسندة إليك'), 'info');
+    modal({ title: LBL('Return to the General Stores', 'إرجاع إلى المخازن العامة'), size: 'md gt-md', body: `<div class="tw gt-pl"><table class="t po-rt"><thead><tr><th>${LBL('Item', 'الصنف')}</th><th>${LBL('Order', 'الأمر')}</th><th>${LBL('Remaining', 'المتبقي')}</th></tr></thead><tbody>${L.map(r => `<tr><td class="pr-d"><b dir="auto">${h(r.l.d)}</b></td><td class="c nw" dir="ltr">${h(r.m.no)}</td><td class="c">${PO.q2(r.left)} ${h(UNIT.nm(r.l.u))}</td></tr>`).join('')}</tbody></table></div>
+        <label class="f" style="margin-top:10px"><span class="fll">${LBL('Reason', 'السبب')} <span class="req">*</span></span><textarea class="in" rows="3" data-y dir="auto"></textarea></label><div class="pr-rs">${PBK.RS.map((x, i) => `<button type="button" data-rs="${i}">${h(LBL(...x))}</button>`).join('')}</div>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn danger" data-o>↩ ${LBL('Return', 'إرجاع')}</button>`,
+      onMount: (el, close) => { const y = el.querySelector('[data-y]'), o = el.querySelector('[data-o]'), ch = () => { o.disabled = !y.value.trim(); }; ch(); y.oninput = ch; el.querySelector('[data-c]').onclick = close;
+        el.querySelectorAll('[data-rs]').forEach(b => { b.onclick = () => { const t = LBL(...PBK.RS[+b.dataset.rs]); if (!y.value.includes(t)) y.value = `${y.value.trim() ? y.value.trim() + ' – ' : ''}${t}`; ch(); y.focus(); }; });
+        o.onclick = async () => { o.disabled = true; const n = await PBK.send(L, y.value.trim()).catch(e => { toast(e.message || String(e), 'bad'); return 0; }); if (!n) { ch(); return; } close(); PRC.sel.clear(); toast(LBL(`${fmtN(n)} item(s) returned to the General Stores`, `أُرجع إلى المخازن العامة: ${fmtN(n)} صنف`), 'ok'); if (done) done(); }; } }); },
+
+  /* ---- in the General Stores portal: what waits for an answer, by order [{m, L}] ---- */
+  _L: [],
+  async count() { const open = PBK.all().filter(b => !b.ans); let O = []; if (open.length) { const M = new Map((await PO.sent('st')).map(m => [m._id, m])); GBY.all().filter(r => r.sent).forEach(r => { const m = GBY.snap(r); M.set(m._id, m); });
+      const K = new Map(); open.forEach(b => { const m = M.get(b.po); if (!PBK.on(b, m) || !(m.lines || []).some(l => l.id === b.l)) return; const o = K.get(b.po) || { m, L: [] }; o.L.push(b); K.set(b.po, o); }); O = [...K.values()]; } PBK._L = O; GS.badge(); return O; },
+  rowsH: (O, may) => `<div class="tw"><table class="t pr-t"><colgroup><col style="width:150px"><col style="width:16%"><col><col style="width:120px"><col style="width:30%"><col style="width:110px"></colgroup><thead><tr><th>${LBL('Order', 'الأمر')}</th><th>${LBL('Project', 'المشروع')}</th><th>${LBL('Item', 'الصنف')}</th><th class="n">${LBL('Not purchased', 'لم يُشترَ')}</th><th>${LBL('Reason of the return', 'سبب الإرجاع')}</th><th></th></tr></thead><tbody>${O.map((o, i) => o.L.map((b, j) => `<tr data-o="${i}"><td class="nw">${j ? '' : `<b dir="ltr">${h(o.m.no)}</b><small>${PO.pb(o.m.pri)}</small>`}</td><td dir="auto">${j ? '' : h(projTitle(o.m.proj || {}))}</td><td><b dir="auto" title="${h(b.d)}">${h(b.d)}</b></td><td class="n">${PO.q2(b.q)} ${h(UNIT.nm(b.u))}</td><td dir="auto">${h(b.note)}<small>${h(b.n)} · <bdi dir="ltr">${h(TS(b.at, 16))}</bdi></small></td><td class="i-nx">${j || !may ? '' : `<button class="btn sm pri" data-pb="${i}">${LBL('Decide', 'البت فيه')}</button>`}</td></tr>`).join('')).join('')}</tbody></table></div>`,
+  async box(v) { const O = (await PBK.count()).filter(o => GPF.any([(o.m.proj || {}).id])); const b = v.querySelector('[data-poin]'); if (!b || !b.isConnected) return; const old = v.querySelector('.prb-s'); if (old) old.remove(); if (!O.length) return;
+    b.insertAdjacentHTML('beforebegin', `<section class="cpc gs-c prb-s"><h3>${ic('reload')}${LBL('Items returned by Procurement', 'أصناف أعادتها المشتريات')} <span class="bdg bad">${fmtN(sum(O, o => o.L.length))}</span></h3>${PBK.rowsH(O, GS.can('rev'))}</section>`);
+    v.querySelectorAll('[data-pb]').forEach(x => { x.onclick = () => PBK.open(O[+x.dataset.pb]); }); },
+  /* one order: each returned item is purchased after a reply, or not purchased; the whole decision can be changed while nothing moved */
+  open(o) { const m = o.m, gs = (m.proj || {}).id === 'GS', full = !gs && !PO.got(m) && !GTR.sent(m._id), V = new Map(o.L.map(b => [b._id, { how: 'again', note: '' }]));
+    modal({ title: `${LBL('Returned by Procurement', 'أعادته المشتريات')} — <bdi dir="ltr">${h(m.no)}</bdi>`, size: 'xl po-rv gt-md', body: `<div class="tw"><table class="t po-rt"><thead><tr><th>${LBL('Item', 'الصنف')}</th><th>${LBL('Not purchased', 'لم يُشترَ')}</th><th>${LBL('Reason of the return', 'سبب الإرجاع')}</th><th class="g">${LBL('Decision', 'القرار')}</th><th class="g">${LBL('Reply', 'الرد')} *</th></tr></thead><tbody>${o.L.map(b => `<tr data-b="${h(b._id)}"><td class="pr-d"><b dir="auto">${h(b.d)}</b></td><td class="c">${PO.q2(b.q)} ${h(UNIT.nm(b.u))}</td><td dir="auto">${h(b.note)}<small class="pr-nt">${h(b.n)} · <bdi dir="ltr">${h(TS(b.at, 16))}</bdi></small></td>
+        <td class="c"><div class="gs-seg"><button type="button" data-h="again" class="on">${LBL('To be purchased', 'يُشترى')}</button><button type="button" data-h="drop">${LBL('Not purchased', 'لا يُشترى')}</button></div></td><td><input class="in" data-n dir="auto" style="width:100%;min-width:200px;box-sizing:border-box" placeholder="${h(LBL('What Procurement asked for', 'التوضيح المطلوب'))}"></td></tr>`).join('')}</tbody></table></div><div class="p23p-rl">${LBL('«Not purchased» takes the quantity left off the order; the reply reaches the site with it.', '«لا يُشترى» يخصم الكمية المتبقية من الأمر، ويصل الرد إلى الموقع.')}${full ? ` ${LBL('To supply it from a store or return the order to the site, change the whole decision.', 'ولتوريده من مخزن أو إرجاع الأمر للموقع: عدّل القرار كاملاً.')}` : ''}</div>`,
+      foot: `${full ? `<button class="btn" data-f>${ic('pen')}${LBL('Change the whole decision', 'تعديل القرار كاملاً')}</button>` : ''}<span class="sp"></span><button class="btn" data-c>${LBL('Close', 'إغلاق')}</button><button class="btn pri" data-s>${ic('ok')}${LBL('Send the reply', 'إرسال الرد')}</button>`,
+      onMount: (el, close) => { const s = el.querySelector('[data-s]'), ch = () => { s.disabled = [...V.values()].some(x => !x.note); }; ch(); el.querySelector('[data-c]').onclick = close; const f = el.querySelector('[data-f]'); if (f) f.onclick = () => { close(); PO.review(m, 'st', () => GS.fresh(), 1); };
+        el.querySelectorAll('tr[data-b]').forEach(tr => { const x = V.get(tr.dataset.b); tr.querySelectorAll('[data-h]').forEach(b => { b.onclick = () => { x.how = b.dataset.h; tr.querySelectorAll('[data-h]').forEach(y => y.classList.toggle('on', y === b)); }; }); const i = tr.querySelector('[data-n]'); i.oninput = () => { x.note = i.value.trim(); ch(); }; });
+        s.onclick = async () => { s.disabled = true; let r = false; try { r = await PBK.answer(o, V); } catch (e) { toast(e.message || String(e), 'bad'); } if (!r) { ch(); return; } close(); toast(LBL('Sent to Procurement', 'أُرسل للمشتريات'), 'ok'); GS.fresh(); }; } }); },
+  async answer(o, V) { await GTR.pull(); const cur = (await PBK.count()).find(x => x.m._id === o.m._id), L = cur ? cur.L.filter(b => V.has(b._id)) : []; if (!L.length || !GS.can('rev')) { toast(LBL('It was answered meanwhile', 'تم البت فيه أثناء ذلك'), 'info'); return true; } const m = cur.m, me = PU.me(), at = nowISO(), gs = (m.proj || {}).id === 'GS';
+    const off = new Map(L.filter(b => V.get(b._id).how === 'drop').map(b => { const l = m.lines.find(x => x.id === b.l); return [b.l, { q: +(PO.aq(l) - (N(l.buy) - PRC.bought(l))).toFixed(4), note: V.get(b._id).note }]; }));
+    if (off.size) { const q = l => off.has(l.id) ? off.get(l.id).q : PO.aq(l);
+      if (gs) { const ok = await GBY.edit1(m._id.slice(3), ['prc', 'part'], 'store purchase reduced', m.no, y => { y.lines.forEach(l => { if (off.has(l.id)) { l.q0 = l.q0 || l.q; l.q = off.get(l.id).q; l.rm = off.get(l.id).note; } }); if (!y.lines.some(l => N(l.q) > 0)) y.cxl = { ...GTR.me(), note: [...off.values()][0].note }; }); if (!ok) return false; }
+      else if (!m.lines.some(l => q(l) > 0)) { toast(LBL('Nothing would be left on the order: change the whole decision and return it to the site', 'لن يبقى شيء في الأمر: عدّل القرار كاملاً وأرجعه للموقع'), 'bad'); return false; }
+      else await PO.decide(m, { _id: `${m._id}:${at}`, pj: m.proj.id, po: m._id.slice(m.proj.id.length + 1), no: m.no, sent: (m.sent || {}).at || '', act: 'ok', by: me._id, n: me.name, ti: me.title || '', at, note: (m.str || {}).note || '', _at: at, _by: me.name, L: Object.fromEntries(m.lines.map(l => { const P = PO.prt(l); return [l.id, { q: q(l), ms: PO.ms(l), src: (P[0] || {}).src || '', ...(P.length > 1 ? { srs: clone(P) } : {}), rm: off.has(l.id) ? off.get(l.id).note : l.srm || '' }]; })) }); }
+    await GS.write(d => L.forEach(b => { const y = (d.colls.prback || []).find(x => x._id === b._id); if (y && !y.ans) GS.up(d, 'prback', { ...clone(y), ans: { ...V.get(b._id), by: me._id, n: me.name, at } }); }), 'reply to procurement', `${m.no} (${L.length})`); return true; }
+};
+{ const o0 = GS.P.orders; GS.P.orders = v => { o0(v); PBK.box(v).catch(e => console.warn('returned items', e)); }; }
+{ const c0 = GS.cnt; GS.cnt = k => c0(k) + (k === 'orders' && GS.can('rev') ? PBK._L.length : 0); }
+{ const w0 = GDS.wait; GDS.wait = function () { const L = PBK._L.map(o => ({ k: 'orders', pj: [(o.m.proj || {}).id], no: o.m.no, t: `${projTitle(o.m.proj || {})} · ${o.L.map(b => b.d).join('، ')}`, w: LBL('returned by Procurement', 'مُعاد من المشتريات'), me: GS.can('rev'), who: LBL('the stores manager', 'مدير المخازن'), at: o.L[0].at, u: o.m.pri === 'u', go: () => PBK.open(o) })); return [...L.filter(x => x.me), ...w0.apply(this, arguments), ...L.filter(x => !x.me)]; }; }
+// the count is read again when the portal database changed; the dashboard then shows it
+{ const d0 = GS.draw; GS.draw = function () { const r = d0.apply(this, arguments), k = (GS.d || {})._at; if (PBK._k !== k) { PBK._k = k; const n = PBK._L.length; PBK.count().then(L => { if (L.length !== n && GS.on() && S.page === 'dash' && !GS.busy()) render(true); }).catch(e => console.warn('returned items', e)); } return r; }; }
+
+/* ================= PAGE: INCOMING REQUESTS ================= */
+PRC.P.req = v => {
+  const U = PRC.ui(), me = (PU.me() || {})._id, buyer = PRC.me() === 'buy', asg = PRC.can('asg'), ck = asg || buyer, ALL = PRC.R.filter(r => GPF.any([r.pj])), late = d => !!d && d < todayISO();
+  const F = [...(buyer ? [['me', LBL('Assigned to me', 'المسندة إليّ'), r => r.u === me && r.s !== 'rc']] : []), ['op', LBL('Open', 'المفتوحة'), r => r.s !== 'rc'], ['nw', LBL('Not assigned', 'غير موزّعة'), r => r.s === 'nw'], ['as', LBL('With the officers', 'لدى مسؤولي الشراء'), r => r.s === 'as'], ['bk', LBL('Returned to the stores', 'مُعادة للمخازن'), r => r.s === 'bk'], ['rc', LBL('Received', 'تم الاستلام'), r => r.s === 'rc'], ['', LBL('All', 'الكل'), () => true]];
+  if (U.f === '?') U.f = buyer && ALL.some(F[0][2]) ? 'me' : ALL.some(r => r.s !== 'rc') || !ALL.length ? 'op' : '';
+  const G1 = [...new Set(ALL.map(r => r.g).filter(Boolean))].sort(), OF = [...new Map(ALL.filter(r => r.u).map(r => [r.u, r.un]))];
+  v.innerHTML = `<div class="gs-tb pr-tb" role="tablist">${[['ord', LBL('By order', 'حسب الأمر')], ['itm', LBL('By item', 'حسب الصنف')]].map(([k, t]) => `<button role="tab" class="${U.v === k ? 'on' : ''}" aria-selected="${U.v === k}" data-gt="${k}">${t}</button>`).join('')}</div>
+    <section class="pr-w"><div class="po-if"><div class="po-is"><span>⌕</span><input data-q value="${h(U.q)}" placeholder="${h(LBL('Order number (0003), item, project…', 'رقم الأمر (0003)، الصنف، المشروع…'))}"></div>${F.map(([k, t, f]) => `<button class="${U.f === k ? 'on' : ''}" data-f="${k}">${h(t)} <b>${fmtN(ALL.filter(f).length)}</b></button>`).join('')}<span class="sp"></span>
+      ${G1.length > 1 ? `<select class="in" data-g aria-label="${h(LBL('Works', 'الأعمال'))}"><option value="">${LBL('All works', 'كل الأعمال')}</option>${G1.map(g => `<option value="${h(g)}" ${U.g === g ? 'selected' : ''}>${h(MDICT.gn(g))}</option>`).join('')}</select>` : ''}${OF.length ? `<select class="in" data-w aria-label="${h(LBL('Officer', 'مسؤول الشراء'))}"><option value="">${LBL('All officers', 'كل المسؤولين')}</option>${OF.map(([i, n]) => `<option value="${h(i)}" ${U.w === i ? 'selected' : ''}>${h(n)}</option>`).join('')}</select>` : ''}
+      <button type="button" class="btn sm" data-xl>${ic('dl')}Excel</button></div><div data-tb></div><div class="pr-bar" data-bar hidden></div></section>`;
+  const hay = r => DSR.n([r.m.no, r.m.no0, r.m.title, r.m.loc, (r.m.proj || {}).code, (r.m.proj || {}).number, (r.m.proj || {}).name, (r.m.proj || {}).nameAr, r.l.mk, r.l.d, r.l.sp, r.l.ien, r.l.iar, r.un].join(' '));
+  // a search looks in every request, whatever the button; the two lists always narrow it
+  const list = () => { const q = U.q.trim(), R = q ? PO.byNum(ALL, q, r => r.m.no) || DSR.find(ALL, q, hay) : ALL.filter((F.find(x => x[0] === U.f) || F[0])[2]); return R.filter(r => (!U.g || r.g === U.g) && (!U.w || r.u === U.w)); };
+  const group = (R, k) => { const M = new Map(); R.forEach(r => { const x = k(r); M.set(x, [...(M.get(x) || []), r]); }); return [...M.values()]; };
+  const box = L => { const A = L.filter(PRC.act), n = A.filter(r => PRC.sel.has(r.id)).length; return `<td class="ck">${A.length ? `<input type="checkbox" data-ck="${h(A.map(r => r.id).join('~'))}" ${n === A.length ? 'checked' : ''} ${n && n < A.length ? 'data-part' : ''} aria-label="${h(LBL('Choose', 'اختيار'))}">` : ''}</td>`; };
+  const offs = L => [...new Set(L.map(r => r.un || ''))].map(n => n ? h(n) : `<span class="muted">${LBL('not assigned', 'غير موزّع')}</span>`).join('، '), st = L => { const S1 = ['nw', 'bk', 'as', 'rc'].filter(s => L.some(r => r.s === s)); return S1.map(s => S1.length > 1 ? `<span class="bdg ${PRC.SN[s][2]}">${LBL(...PRC.SN[s].slice(0, 2))} ${fmtN(L.filter(r => r.s === s).length)}</span>` : PRC.sb(s)).join(' '); };
+  const pri = L => ['u', 'h', 'n'].find(p => L.some(r => (r.m.pri || 'n') === p)), need = L => L.map(r => r.m.need).filter(Boolean).sort()[0] || '';
+  const nd = L => { const d = need(L); return `${PO.pb(pri(L))}<small class="${late(d) && L.some(r => r.s !== 'rc') ? 'late' : ''}">${D.fmt(d) || '—'}</small>`; };
+  const draw = () => { const R = list(), W = new Map(PRC.M.map(m => [m._id, m])); let out;
+    if (U.v === 'ord') { const O = group(R, r => r.m._id).map(L => ({ m: L[0].m, L })).sort((a, b) => String((b.m.prc || b.m.sent || {}).at || '').localeCompare(String((a.m.prc || a.m.sent || {}).at || '')));
+      out = O.length ? `<div class="tw po-itw"><table class="t po-it pr-t"><colgroup>${ck ? '<col style="width:40px">' : ''}<col style="width:140px"><col style="width:16%"><col><col style="width:120px"><col style="width:118px"><col style="width:15%"><col style="width:180px"></colgroup><thead><tr>${ck ? '<th class="ck"></th>' : ''}<th>${LBL('PO No.', 'رقم أمر الشراء')}</th><th>${LBL('Project', 'المشروع')}</th><th>${LBL('Items to purchase', 'الأصناف المطلوب شراؤها')}</th><th>${LBL('Priority / required by', 'الأهمية / مطلوب في')}</th><th class="n">${LBL('Received', 'المستلم')}</th><th>${LBL('Officer', 'مسؤول الشراء')}</th><th>${LBL('State', 'الحالة')}</th></tr></thead><tbody>${O.map(({ m, L }) => { const p = Math.floor(100 * sum(L, r => r.got / r.q) / L.length);
+        return `<tr class="clk ${L.some(r => PRC.sel.has(r.id)) ? 'sel' : ''}" data-m="${h(m._id)}">${ck ? box(L) : ''}<td class="nw po-c1"><b dir="ltr">${h(m.no)}</b><small>${D.fmt(((m.prc || m.sent || {}).at || m.date || '').slice(0, 10))}</small></td><td dir="auto">${h(projTitle(m.proj || {}))}</td><td class="po-c2"><b dir="auto" title="${h(L.map(r => r.l.d).join('\n'))}">${h(L.map(r => r.l.d).join('، '))}</b><small>${fmtN(L.length)} ${LBL('items', 'صنف')}${m.loc ? ` · <span dir="auto">${h(m.loc)}</span>` : ''}</small></td><td class="nw po-c3">${nd(L)}</td><td class="n">${p >= 100 ? `<b>${LBL('in full', 'بالكامل')}</b>` : p ? `${p}%` : '—'}</td><td dir="auto">${offs(L)}</td><td>${st(L)}</td></tr>`; }).join('')}</tbody></table></div>` : ''; }
+    else { const I = group(R, r => r.key).map(L => ({ L, left: +sum(L, r => r.left).toFixed(4), q: +sum(L, r => r.q).toFixed(4), n: new Set(L.map(r => r.pj)).size })).sort((a, b) => (b.left > PRC.E) - (a.left > PRC.E) || (need(a.L) || '9').localeCompare(need(b.L) || '9') || a.L[0].l.d.localeCompare(b.L[0].l.d));
+      out = I.length ? `<div class="tw"><table class="t pr-t pr-i"><colgroup>${ck ? '<col style="width:40px">' : ''}<col><col style="width:84px"><col style="width:100px"><col style="width:100px"><col style="width:27%"><col style="width:120px"><col style="width:13%"><col style="width:150px"></colgroup><thead><tr>${ck ? '<th class="ck"></th>' : ''}<th>${LBL('Item', 'الصنف')}</th><th>${LBL('Unit', 'الوحدة')}</th><th class="n">${LBL('To purchase', 'للشراء')}</th><th class="n">${LBL('Remaining', 'المتبقي')}</th><th>${LBL('Orders and quantities', 'الأوامر والكميات')}</th><th>${LBL('Priority / required by', 'الأهمية / مطلوب في')}</th><th>${LBL('Officer', 'مسؤول الشراء')}</th><th>${LBL('State', 'الحالة')}</th></tr></thead><tbody>${I.map(({ L, left, q, n }) => { const l = L[0].l, c = L[0].key.startsWith('n:') ? '' : L[0].key.split('|')[0];
+        return `<tr class="${L.some(r => PRC.sel.has(r.id)) ? 'sel' : ''}">${ck ? box(L) : ''}<td class="po-c2"><b dir="auto" title="${h(l.d)}">${h(l.d)}</b><small>${c ? `<code dir="ltr">${h(c)}</code>` : LBL('no company code yet', 'بدون كود الشركة بعد')}${n > 1 ? ` · ${LBL(`${fmtN(n)} projects`, `${fmtN(n)} مشاريع`)}` : ''}</small></td><td>${h(UNIT.nm(l.u))}</td><td class="n">${PO.q2(q)}</td><td class="n"><b>${left > PRC.E ? PO.q2(left) : '—'}</b></td><td>${L.map(r => `<a class="pr-po" data-m="${h(r.m._id)}" title="${h(projTitle(r.m.proj || {}))}"><b dir="ltr">${h(r.m.no)}</b> ${PO.q2(r.q)}</a>`).join('')}</td><td class="nw">${nd(L)}</td><td dir="auto">${offs(L)}</td><td>${st(L)}</td></tr>`; }).join('')}</tbody></table></div>` : ''; }
+    const tb = v.querySelector('[data-tb]'); tb.innerHTML = out || `<div class="empty">${ALL.length ? LBL('No request matches', 'لا توجد طلبات مطابقة') : LBL('Nothing to purchase yet. A request appears here after the General Stores send it.', 'لا يوجد ما يُشترى بعد. يظهر الطلب هنا بعد أن ترسله المخازن العامة.')}</div>`;
+    tb.querySelectorAll('[data-part]').forEach(c => { c.indeterminate = true; }); tb.querySelectorAll('[data-ck]').forEach(c => { c.onclick = e => e.stopPropagation(); c.onchange = () => { c.dataset.ck.split('~').forEach(i => c.checked ? PRC.sel.add(i) : PRC.sel.delete(i)); draw(); }; }); tb.querySelectorAll('td.ck').forEach(t => { t.onclick = e => { e.stopPropagation(); if (e.target === t && t.firstElementChild) t.firstElementChild.click(); }; });
+    tb.querySelectorAll('[data-m]').forEach(x => { x.onclick = () => PRC.order(W.get(x.dataset.m)); }); bar(); };
+  const bar = () => { const b = v.querySelector('[data-bar]'), n = PRC.sel.size; b.hidden = !n; if (!n) { b.innerHTML = ''; return; } const o0 = (b.querySelector('[data-of]') || {}).value || '';
+    b.innerHTML = `<b>${fmtN(n)} ${LBL('item(s) chosen', 'صنف محدد')}</b><button type="button" class="btn sm ghost" data-no>${LBL('Clear', 'إلغاء التحديد')}</button><span class="sp"></span>${asg ? `<select class="in" data-of aria-label="${h(LBL('Officer', 'مسؤول الشراء'))}">${PRC.ofOpt(o0, LBL('Choose the officer…', 'اختر مسؤول الشراء…'))}</select><button type="button" class="btn pri" data-as>${ic('user')}${LBL('Assign', 'إسناد')}</button>` : ''}<button type="button" class="btn danger" data-rt>↩ ${LBL('Return to the stores', 'إرجاع للمخازن')}</button>`;
+    b.querySelector('[data-no]').onclick = () => { PRC.sel.clear(); draw(); }; b.querySelector('[data-rt]').onclick = () => PBK.ask(PRC.R.filter(r => PRC.sel.has(r.id)), () => PRC.fresh());
+    if (asg) { const s = b.querySelector('[data-of]'), a = b.querySelector('[data-as]'); a.disabled = !s.value; s.onchange = () => { a.disabled = !s.value; }; a.onclick = async () => { a.disabled = true; const k = await PRC.assign([...PRC.sel], s.value); PRC.sel.clear(); toast(LBL(`Assigned: ${fmtN(k)}`, `أُسند: ${fmtN(k)} صنف`), 'ok'); PRC.fresh(); }; } };
+  draw(); const all = (s, f) => v.querySelectorAll(s).forEach(b => { b.onclick = () => f(b); }), qi = v.querySelector('[data-q]'); qi.oninput = () => { U.q = qi.value; draw(); };
+  all('[data-gt]', b => { U.v = b.dataset.gt; render(); }); all('[data-f]', b => { U.f = b.dataset.f; render(true); }); [['g'], ['w']].forEach(([k]) => { const s = v.querySelector(`select[data-${k}]`); if (s) s.onchange = () => { U[k] = s.value; draw(); }; });
+  v.querySelector('[data-xl]').onclick = () => STO.xl('Items to Purchase', [['PO No', 'Project', 'Priority', 'Required by', 'Location', 'Code', 'Item', 'Specification', 'Unit', 'To purchase', 'Received', 'Remaining', 'Item Code', 'Cost item', 'Officer', 'Assigned on', 'State', 'Note'], ...list().map(r => [r.m.no, projTitle(r.m.proj || {}), LBL(...PO.PRI[r.m.pri || 'n'].slice(0, 2)), r.m.need || '', r.m.loc || '', r.key.startsWith('n:') ? '' : r.key.split('|')[0], r.l.d, r.l.sp || '', UNIT.nm(r.l.u), r.q, r.got || null, r.left || null, r.l.ic || '', CIT.nmS(r.l), r.un, r.u ? (r.a.at || '').slice(0, 10) : '', LBL(...PRC.SN[r.s].slice(0, 2)), r.bk ? r.bk.note : r.an ? r.an.ans.note : ''])], [16, 28, 10, 12, 18, 16, 42, 26, 8, 12, 11, 11, 14, 28, 22, 12, 20, 34]);
+};
+
+/* ---- one order: what is to be purchased of it, who purchases it ---- */
+PRC.order = m => { if (!m) return; const R = PRC.R.filter(r => r.m._id === m._id), asg = PRC.can('asg') && R.some(r => ['nw', 'as'].includes(r.s)), V = new Map(R.map(r => [r.id, r.u])), P = (m.path || []).filter(x => x.n), rt = R.filter(PRC.act), at = (s, x) => `<div><span>${s}</span><b dir="auto">${x}</b></div>`;
+  const row = (r, i) => { const l = r.l, ed = asg && ['nw', 'as'].includes(r.s); return `<tr data-l="${h(r.id)}"><td class="c">${i + 1}</td><td class="pr-d"><b dir="auto">${h(l.d)}</b><small>${h(LBL(l.cen || l.car || '', l.car || l.cen || ''))}${l.sp ? ` · <span dir="auto">${h(l.sp)}</span>` : ''}</small>${l.rm ? `<small class="w" dir="auto">${h(l.rm)}</small>` : ''}${l.srm ? `<small class="w" dir="auto">${LBL('Stores', 'المخازن')}: ${h(l.srm)}</small>` : ''}${l.ic ? `<small class="po-ic" dir="auto">${LBL(...CIT.th)}: ${h(CIT.nmS(l))}</small>` : ''}
+      ${r.bk ? `<span class="pr-nt b">↩ <span dir="auto">${h(r.bk.note)}</span> – ${h(r.bk.n)}</span>` : r.an ? `<span class="pr-nt">${LBL('Reply of the stores', 'ردّ المخازن')}: <span dir="auto">${h(r.an.ans.note)}</span> – ${h(r.an.ans.n)}</span>` : ''}</td><td class="c">${h(UNIT.nm(l.u))}</td><td class="c">${PO.q2(l.q)}</td><td class="c">${PO.ms(l) ? PO.q2(PO.ms(l)) : '—'}</td><td class="c"><b>${PO.q2(r.q)}</b></td><td class="c">${r.got ? PO.q2(r.got) : '—'}</td><td class="c"><b>${r.left > PRC.E ? PO.q2(r.left) : '—'}</b></td><td>${ed ? `<select class="in" data-of>${PRC.ofOpt(r.u, LBL('Not assigned', 'غير موزّع'))}</select>` : h(r.un) || '—'}</td><td class="c">${PRC.sb(r.s)}</td></tr>`; };
+  modal({ title: `<span dir="ltr">${h(m.no)}</span>${m.no0 ? ` <span class="tiny muted" dir="ltr">(${h(m.no0)})</span>` : ''}`, size: 'xl po-rv pr-od gt-md', body: `<div class="po-ri">${at(LBL('Project', 'المشروع'), h(projTitle(m.proj || {})))}${m.loc ? at(LBL('Location', 'الموقع'), h(m.loc)) : ''}${at(LBL('Priority / required by', 'الأهمية / مطلوب في'), `${PO.pb(m.pri)} ${D.fmt(m.need) || ''}`)}${P.length ? at(LBL('Last approval', 'آخر تعميد'), h(P[P.length - 1].n)) : ''}${m.str ? at(LBL('Reviewed by the stores', 'راجعته المخازن'), h(m.str.n)) : ''}<div><span>${LBL('Where it is now', 'موقع الأمر الآن')}</span>${PO.whereH(PO.where(m), 1)}</div></div>
+      ${m.just ? `<div class="notice" dir="auto">${h(m.just)}</div>` : ''}${(m.str || {}).note ? `<div class="notice info">${ic('box')}<div>${LBL('Note of the stores', 'ملاحظة المخازن')}: <span dir="auto">${h(m.str.note)}</span></div></div>` : ''}
+      ${asg && R.length > 1 ? `<div class="pr-all"><b>${LBL('Assign all the items to', 'إسناد كل الأصناف إلى')}</b><select class="in" data-all>${PRC.ofOpt('', LBL('Choose the officer…', 'اختر مسؤول الشراء…'))}</select></div>` : ''}
+      <div class="tw"><table class="t po-rt"><thead><tr><th>#</th><th>${LBL('Item', 'الصنف')}</th><th>${LBL('Unit', 'الوحدة')}</th><th>${LBL('Requested', 'كمية الطلب')}</th><th>${LBL('From company stores', 'من مخازن الشركة')}</th><th>${LBL('To purchase', 'للشراء')}</th><th>${LBL('Received', 'المستلم')}</th><th>${LBL('Remaining', 'المتبقي')}</th><th class="g">${LBL('Officer', 'مسؤول الشراء')}</th><th>${LBL('State', 'الحالة')}</th></tr></thead><tbody>${R.map(row).join('')}</tbody></table></div>`,
+    foot: `<button class="btn" data-fm>${ic('print')}${LBL('Order form', 'نموذج الأمر')}</button>${rt.length ? `<button class="btn danger" data-rt>↩ ${LBL('Return to the stores', 'إرجاع للمخازن')}</button>` : ''}<span class="sp"></span><button class="btn" data-c>${LBL('Close', 'إغلاق')}</button>${asg ? `<button class="btn pri" data-s disabled>${ic('ok')}${LBL('Save the assignment', 'حفظ التوزيع')}</button>` : ''}`,
+    onMount: (el, close) => { const q = s => el.querySelector(s); q('[data-c]').onclick = close; q('[data-fm]').onclick = () => PO.formDlg(m); const b = q('[data-rt]'); if (b) b.onclick = () => { close(); PRC.pick(rt); }; if (!asg) return; const s = q('[data-s]'), chg = () => R.filter(r => V.get(r.id) !== r.u), ch = () => { s.disabled = !chg().length; };
+      el.querySelectorAll('tr[data-l] [data-of]').forEach(i => { i.onchange = () => { V.set(i.closest('tr').dataset.l, i.value); ch(); }; }); const a = q('[data-all]'); if (a) a.onchange = () => { if (!a.value) return; el.querySelectorAll('tr[data-l] [data-of]').forEach(i => { i.value = a.value; V.set(i.closest('tr').dataset.l, a.value); }); ch(); };
+      s.onclick = async () => { s.disabled = true; for (const [u, L] of Object.entries(chg().reduce((o, r) => { (o[V.get(r.id)] = o[V.get(r.id)] || []).push(r.id); return o; }, {}))) await PRC.assign(L, u); close(); toast(T('saved'), 'ok'); PRC.fresh(); }; } }); };
+// which items of the order go back: one is taken at once
+PRC.pick = L => { if (L.length < 2) return PBK.ask(L, () => PRC.fresh());
+  modal({ title: LBL('Which items go back?', 'ما الأصناف التي تُرجع؟'), size: 'md', body: `<div class="gs-pl">${L.map((r, i) => `<label><input type="checkbox" data-i="${i}"><span><b dir="auto">${h(r.l.d)}</b><small>${PO.q2(r.left)} ${h(UNIT.nm(r.l.u))}</small></span></label>`).join('')}</div>`, foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-s disabled>${LBL('Continue', 'متابعة')}</button>`,
+    onMount: (el, close) => { const s = el.querySelector('[data-s]'), X = () => [...el.querySelectorAll('[data-i]:checked')].map(c => L[+c.dataset.i]); el.querySelector('[data-c]').onclick = close; el.querySelectorAll('[data-i]').forEach(c => { c.onchange = () => { s.disabled = !X().length; }; }); s.onclick = () => { const A = X(); close(); PBK.ask(A, () => PRC.fresh()); }; } }); };
+
+/* ================= PAGE: PERMISSIONS AND SETTINGS ================= */
+PRC.P.set = v => PRC.setTabs(v, [['rol', LBL('Users and permissions', 'المستخدمون والصلاحيات'), b => GS.roles(b, PRC)], ['apv', LBL('Approval paths', 'مسارات التعميد'), b => GS.paths(b, PRC)], ['lim', LBL('Value limits', 'حدود القيم'), PRC.limits], ['db', LBL('Database and links', 'القاعدة والربط'), PRC.link]]);
+PRC.limits = box => { const ed = PRC.can('set'), L = PRC.lim(), V = { ...L }, was = JSON.stringify(V), f = n => fmtN(n), sar = LBL('SAR', 'ريال');
+  const I = [['mgr', LBL('The procurement manager alone, up to', 'مدير المشتريات وحده حتى'), LBL('Above it the executive director is added.', 'ما فوقه يُضاف المدير التنفيذي.')], ['ed', LBL('With the executive director, up to', 'مع المدير التنفيذي حتى'), LBL('Above it the general manager is added.', 'ما فوقه يُضاف المدير العام.')], ['one', LBL('Direct purchase on one quotation, up to', 'شراء مباشر بعرض واحد حتى'), LBL('Above it the quotations beside are needed, or a written reason approved by the procurement manager.', 'ما فوقه يلزم له عدد العروض المقابل، أو سبب مكتوب يعتمده مدير المشتريات.')], ['n', LBL('Quotations needed above it', 'عدد العروض لما فوقه'), LBL('From 2 to 10.', 'من 2 إلى 10.')]];
+  box.innerHTML = `<div class="p23p"><section class="p23p-c"><header><h4>${LBL('Limits of the purchase', 'حدود الشراء والتعميد')}</h4><span>${LBL('Value of the supply order before VAT, in SAR', 'قيمة أمر التوريد قبل الضريبة، بالريال')}</span></header>
+      <div class="pr-lm">${I.map(([k, t, n]) => `<label class="f"><span class="fll">${h(t)}</span><input class="in n" type="number" min="${k === 'n' ? 2 : 0}" ${k === 'n' ? 'max="10" step="1"' : 'step="any"'} data-l="${k}" value="${h(V[k])}" ${ed ? '' : 'disabled'}><small>${h(n)}</small></label>`).join('')}</div></section>
+      <section class="p23p-c"><header><h4>${LBL('What follows', 'النتيجة')}</h4></header><div class="tw"><table class="sp-t pr-lt"><thead><tr><th>${LBL('Value of the supply order', 'قيمة أمر التوريد')}</th><th>${LBL('Approved by', 'يعمّده')}</th><th>${LBL('Quotations', 'عروض الأسعار')}</th></tr></thead><tbody data-pv></tbody></table></div></section>
+      ${ed ? `<div class="p23p-sb gs-sv2" hidden><span class="chg" data-chg></span><span class="sp"></span><button type="button" class="btn" data-und>${LBL('Undo changes', 'تراجع')}</button><button type="button" class="btn pri" data-sv>${ic('ok')}${T('save')}</button></div>` : `<div class="p23p-rl">${LBL('The platform manager sets the limits.', 'يحدد مدير المنصة الحدود.')}</div>`}</div>`;
+  const bad = () => !(V.mgr > 0) ? LBL('Enter the limit of the procurement manager', 'أدخل حد مدير المشتريات') : !(V.ed > V.mgr) ? LBL('The limit of the executive director must be above the one of the procurement manager', 'حد المدير التنفيذي يجب أن يزيد على حد مدير المشتريات') : V.one < 0 ? LBL('The direct purchase cannot be below zero', 'حد الشراء المباشر لا يقل عن صفر') : !(Number.isInteger(V.n) && V.n >= 2 && V.n <= 10) ? LBL('The quotations are from 2 to 10', 'عدد العروض من 2 إلى 10') : '';
+  const pv = () => { const B = [...new Set([V.one, V.mgr, V.ed].filter(x => x > 0))].sort((a, b) => a - b), C = APV.chain('plpo').filter(s => s.k !== 'prep'), who = x => C.filter(s => s.k === 'ed' ? x > V.mgr : s.k === 'gm' ? x > V.ed : true).map(s => h(PO.short(s))).join(S.lang === 'ar' ? ' ← ' : ' → '), qn = x => x > V.one ? LBL(`${f(V.n)} quotations`, `${f(V.n)} عروض`) : LBL('One quotation', 'عرض واحد');
+    box.querySelector('[data-pv]').innerHTML = bad() ? `<tr><td colspan="3" class="bad">${h(bad())}</td></tr>` : [...B.map((x, i) => [i ? LBL(`above ${f(B[i - 1])} up to ${f(x)} ${sar}`, `أكثر من ${f(B[i - 1])} وحتى ${f(x)} ${sar}`) : LBL(`up to ${f(x)} ${sar}`, `حتى ${f(x)} ${sar}`), x]), [LBL(`above ${f(B[B.length - 1])} ${sar}`, `أكثر من ${f(B[B.length - 1])} ${sar}`), B[B.length - 1] + 1]].map(([t, x]) => `<tr><td><b>${t}</b></td><td>${who(x)}</td><td>${qn(x)}</td></tr>`).join(''); };
+  const ch = () => { pv(); if (!ed) return; PRC.dirty = JSON.stringify(V) !== was ? 1 : null; box.querySelector('.gs-sv2').hidden = !PRC.dirty; box.querySelector('[data-chg]').textContent = bad() || LBL('Unsaved changes', 'تغييرات غير محفوظة'); box.querySelector('[data-sv]').disabled = !!bad(); };
+  box.querySelectorAll('[data-l]').forEach(i => { i.oninput = () => { V[i.dataset.l] = N(i.value); ch(); }; }); ch(); if (!ed) return; box.querySelector('[data-und]').onclick = () => { PRC.dirty = null; PRC.limits(box); };
+  box.querySelector('[data-sv]').onclick = async () => { if (bad() || !PRC.can('set')) return; box.querySelector('[data-sv]').disabled = true; await PRC.write(d => PRC.up(d, 'cfg', { _id: 'lim', v: { ...V } }), 'value limits', `${V.mgr} / ${V.ed} / ${V.one} / ${V.n}`); PRC.dirty = null; toast(T('saved'), 'ok'); PRC.fresh(); }; };
 
 /* ===== Decision 213 (19-Dec-2026, Issue #10) – app-launcher entry + portals, look only =====
    Odoo-spirit app launcher for the sign-in screen and the portals screen, approved by

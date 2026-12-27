@@ -558,7 +558,7 @@ html[dir=rtl] .rp-ar{transform:scaleX(-1)}
 .dl-row{flex:1;min-height:0;display:flex;gap:10px}.dl-row>.up-t{min-height:0}.dl-ts{flex:0 0 330px}.dl-row .t.dl .tiny{max-width:220px}.dl-ts .tiny{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--Tf5b6b7a,#5B6B7A)}
 .en{background:linear-gradient(135deg,var(--Tbf7f9fa,#F7F9FA),var(--Tbe2eef0,#E2EEF0))}.en-c h1{color:var(--Tf0e4a55,#0E4A55)}.en-c i{background:var(--Tbe8a33d,#E8A33D)}
 /* hidden visuals */
-.rv-hide{display:none!important}
+.rv-hide.rv-hide.rv-hide{display:none!important}
 .rv-m{position:relative}
 .rv-off{outline:2px dashed var(--Tlc2410c,#C2410C);outline-offset:-2px}.rv-off>*:not(.rv-eye){opacity:.28}
 .rv-eye{position:absolute;top:6px;inset-inline-end:6px;z-index:6;width:30px;height:30px;border-radius:8px;border:1px solid var(--Tlb4c0ca,#B4C0CA);background:var(--Tbffffff,#fff);color:var(--Tf0e4a55,#0E4A55);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(10,30,40,.2);padding:0}
@@ -1223,7 +1223,7 @@ table.t.lsimp td.n{text-align:center}
 @media (max-width:1250px){.lsw{grid-template-columns:1fr}.lsn{position:static;display:flex;flex-wrap:wrap;gap:4px}.lsg{width:100%}.lst{width:auto}.lscw{grid-template-columns:1fr}}
 
 /* ===== hide mode and unified print (18-Nov-2026) ===== */
-.rv-hx{display:none!important}
+.rv-hx.rv-hx.rv-hx{display:none!important}
 .rv-xe{opacity:.25!important;outline:1.5px dashed var(--Tlc2410c,#C2410C);outline-offset:-1px;background-image:repeating-linear-gradient(135deg,rgba(194,65,12,.12) 0 4px,transparent 4px 8px)}
 .rv-ed .pb-main,.rv-ed .pb-main *{cursor:pointer}.rv-ed .pb-main .rv-eye,.rv-ed .pb-main [data-tk]{cursor:pointer}
 #rvhl{position:fixed;pointer-events:none;z-index:9998;border:2px solid var(--Tle8a33d,#E8A33D);border-radius:5px;background:rgba(232,163,61,.12);box-shadow:0 0 0 1px rgba(255,255,255,.7);display:none}
@@ -3242,7 +3242,7 @@ label.f.req>:first-child::after,.f.req>span:first-child::after{content:" *";colo
 .sad-h{margin:8px 0}.sad-d .se-s{margin-bottom:8px}.sad-g input,.sad-c input{min-width:70px}
 .sad-s{display:flex;gap:10px;flex-wrap:wrap}.sad-s>div{flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--Tle1e6ee,var(--line));border-radius:9px;background:var(--Tbffffff,#fff)}.sad-s span{display:block;font-size:11px;color:var(--Tf7b8698,var(--ink3))}.sad-s b{font-size:15px;color:var(--Tf0f2a4a,var(--navy))}.sad-s .ok b{color:var(--Tf0e7c66,#0E7C66)}.sad-s .bad b{color:var(--Tfc62828,var(--bad))}
 .sad-v .scp-if{height:calc((100vh / var(--gz,1)) - 300px)}
-.rq{color:var(--Tfc62828,var(--bad))}
+b.rq{color:var(--Tfc62828,var(--bad))}   /* the * of a required field; the page class .rq of Quality & Safety / Documents took the red too (decision 266) */
 /* decision 184: contract sub-tabs between the main tabs and the reference buttons in size */
 .scp-seg{padding:3px;border-radius:10px}
 .scp-seg button{height:38px;padding:0 18px;gap:8px;font:700 13.5px var(--font);border-radius:8px}
@@ -4245,6 +4245,8 @@ table.t th.stk{background:var(--bg)}
 table.t td{padding:5px 10px;border-bottom:1px solid var(--line2)}
 table.t tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ink) 4%,var(--card))}
 table.t tbody tr:hover td{background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+/* decision 266: the dark group band of the drawings table keeps its colour on an even row (white text on the zebra colour could not be read) */
+table.t.d3t tbody tr.d3sec td{background:#0E4A55}
 table.t tr.sel td{background:var(--acc-l)}
 table.t td.stk{background:var(--card)}
 table.t tbody tr:nth-child(even) td.stk{background:color-mix(in srgb,var(--ink) 4%,var(--card))}
@@ -7468,6 +7470,8 @@ const WEB = () => { if (location.href.indexOf(CLOUD.homeUrl) === 0) return true;
 const CLK = id => 'cloud:' + id;
 const projCloud = async id => (await IDB.get('meta', CLK(id)).catch(() => null)) || null;
 const bindCloud = async (id, ref) => { await IDB.put('meta', CLK(id), { driveId: ref.driveId, itemId: ref.itemId, name: ref.name, webUrl: ref.webUrl, link: ref.link }); await IDB.del('meta', DIRK(id)).catch(() => { }); };
+/* decision 266: the text of a photo error: a message written for the user as it is, a bare code ("auth_required") by its meaning */
+const cloudTxt = e => e && e.message && !/^[a-z_]+$/.test(e.message) ? e.message : cloudMsg(e);
 function cloudMsg(e) {
   const k = { auth_required: 'cl_e_auth', denied: 'cl_e_denied', readonly: 'cl_e_readonly', notfound: 'cl_e_notfound', conflict: 'cl_e_busy', busy: 'cl_e_busy', offline: 'cl_e_offline', popup: 'cl_e_popup', cancel: 'cl_e_cancel', unavailable: 'cl_e_unavail', notfile: 'cl_e_notfile', nodb: 'cl_e_nodb', manydb: 'cl_e_manydb', consent: 'cl_e_consent', redirect: 'cl_e_unavail', json: 'cl_e_json', other: 'cl_e_other', newer: 'need_reload' }[e && e.code];
   if (!k) return (e && e.message) || String(e);
@@ -7884,7 +7888,8 @@ const INV = {
     o.unbilled = o.ev === null ? null : o.ev - o.inv;
     o.net = sum(sub, net); o.rec = sum(sub, INV.paid); o.recv = sum(sub.filter(r => r.clientApproval && !r.releaseDate), INV.rest); o.nPart = sub.filter(INV.part).length; o.part = sum(sub.filter(INV.part), INV.rest);
     const od = sub.filter(r => { const d = F.dueDate.calc(r); return !r.releaseDate && d && INV.dlEnd() > d; }); o.over = sum(od, INV.rest); o.nOver = od.length;
-    const pend = sub.filter(r => !r.clientApproval); o.pend = sum(pend, r => r.amount); o.nPend = pend.length; o.nCons = pend.filter(r => st(r) === 'Consultant Review').length; o.nClient = o.nPend - o.nCons;
+    // decision 266: a paid invoice is not under approval, even when its approval dates were not recorded
+    const pend = sub.filter(r => !r.clientApproval && !r.releaseDate); o.pend = sum(pend, r => r.amount); o.nPend = pend.length; o.nCons = pend.filter(r => st(r) === 'Consultant Review').length; o.nClient = o.nPend - o.nCons;
     o.ret = sum(W, r => F.retention.calc(r)) - sum(sub.filter(r => INV.kind(r) === 'ret'), r => N(r.amount) * INV.share(r));
     o.adv = sum(sub.filter(r => INV.kind(r) === 'adv'), r => r.amount); o.advRec = sum(W, r => F.advRec.calc(r)); o.advBal = o.adv - o.advRec;
     o.due30 = sum(sub.filter(r => { const d = F.dueDate.calc(r), t = INV.dlEnd(); return !r.releaseDate && d && d >= t && d <= D.add(t, 30); }), INV.rest); o.dlEnd = INV.dlEnd();
@@ -8623,6 +8628,9 @@ DTK.start();
      data-tipk="k"  TIP.k('k')                      – a key of TIPS (both languages, resolved at hover time)
      data-tipf="p"  TIP.fn[p](el) → [title, ...items] – built at hover time (row data, current values)
    items: 'text' = short line · [label, value] = a row of facts · {how: 'text'} = how to enter · {src: 'text'} = where the figure comes from · {warn: 'text'} */
+/* decision 266 (27-Dec-2026): the body is zoomed (text size, --gz): the pointer and the boxes are in screen pixels, a fixed card is placed in page
+   pixels, so its size is × zoom and its place ÷ zoom. Without it the cards stood up to 100 px away from their element at the far side of the screen. */
+const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gz')) || 1;
 const TIP = {
   fn: {},
   a: (title, ...items) => ` data-tip="${h(JSON.stringify([title, ...items]))}"`,
@@ -8661,10 +8669,10 @@ const TIP = {
   show(el) {
     const arr = TIP.get(el), html = TIP.html(arr) + NF.sect(NF.rows(el, TIP.tg, arr)); if (!html || !el.isConnected) return TIP.hide();
     const b = TIP.box(); b.innerHTML = html; b.dir = S.lang === 'ar' ? 'rtl' : 'ltr'; b.style.display = 'block'; b.style.left = '0px'; b.style.top = '0px';
-    const r = el.getBoundingClientRect(), w = b.offsetWidth, hh = b.offsetHeight, top0 = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb')) || 0;
+    const r = el.getBoundingClientRect(), z = pageZoom(), w = b.offsetWidth * z, hh = b.offsetHeight * z, top0 = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tb')) || 0) * z;
     let y = r.bottom + 6; if (y + hh > innerHeight - 6) y = r.top - hh - 6; if (y < 6 + top0) y = Math.max(6 + top0, Math.min(innerHeight - hh - 6, r.bottom + 6));
     let x = S.lang === 'ar' ? r.right - w : r.left; x = Math.max(6, Math.min(innerWidth - w - 6, x));
-    b.style.left = x + 'px'; b.style.top = y + 'px'; TIP.cur = el;
+    b.style.left = x / z + 'px'; b.style.top = y / z + 'px'; TIP.cur = el;
   },
   hide() { clearTimeout(TIP.tm); TIP.cur = null; TIP.el = null; const b = document.getElementById('dtip'); if (b) b.style.display = 'none'; },
   wire() {
@@ -8947,10 +8955,10 @@ Object.assign(NF, {
     const b = NF.box(); b.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
     b.innerHTML = rows.length ? `<i>${h(S.lang === 'ar' ? 'القيمة كاملة' : 'Full value')}</i>${NF.dl(rows)}` : `<div class="nft" dir="auto">${h(cut)}</div>`;
     b.style.display = 'block'; b.style.left = '0px'; b.style.top = '0px';
-    const r = (rows.length ? sc : t).getBoundingClientRect(), w = b.offsetWidth, hh = b.offsetHeight;
+    const r = (rows.length ? sc : t).getBoundingClientRect(), z = pageZoom(), w = b.offsetWidth * z, hh = b.offsetHeight * z;
     let y = r.bottom + 6; if (y + hh > innerHeight - 6) y = Math.max(6, r.top - hh - 6);
     let x = S.lang === 'ar' ? r.right - w : r.left; x = Math.max(6, Math.min(innerWidth - w - 6, x));
-    b.style.left = x + 'px'; b.style.top = y + 'px'; NF.cur = t;
+    b.style.left = x / z + 'px'; b.style.top = y / z + 'px'; NF.cur = t;
   },
   hide() { clearTimeout(NF.tm); NF.cur = null; const b = document.getElementById('nftip'); if (b) b.style.display = 'none'; },
   wire() {
@@ -21392,7 +21400,7 @@ const RPG = {
     m.innerHTML = `${p ? `<div class="cm-h">${h(rpLbl(p))}</div><button data-cm="ren">${ic('pen')}${LBL('Rename…', 'إعادة التسمية…')}</button><button data-cm="hide" ${k === 'cover' ? 'disabled' : ''}>${ic('eyeoff')}${LBL('Hide page from the report', 'إخفاء الصفحة من التقرير')}</button>` : ''}
       <div class="cm-s">${LBL('Hidden pages', 'الصفحات المخفية')} <b dir="ltr">${hid.length}</b></div>${hid.length ? hid.map(x => `<button data-cms="${x.k}">${ic('eye')}<span>${h(rpLbl(x))}</span><em>${LBL('Show', 'إظهار')}</em></button>`).join('') : `<div class="cm-n">${LBL('None', 'لا يوجد')}</div>`}
       ${any ? `<div class="cm-sep"></div><button data-cm="reset">${ic('reload')}${LBL('Reset names, order and hidden pages', 'استعادة الأسماء والترتيب والصفحات المخفية')}</button>` : ''}`;
-    document.body.appendChild(m); const w = m.offsetWidth, hh = m.offsetHeight; m.style.left = Math.max(6, Math.min(e.clientX, innerWidth - w - 6)) + 'px'; m.style.top = Math.max(6, Math.min(e.clientY, innerHeight - hh - 6)) + 'px';
+    document.body.appendChild(m); const z = pageZoom(), w = m.offsetWidth * z, hh = m.offsetHeight * z; m.style.left = Math.max(6, Math.min(e.clientX, innerWidth - w - 6)) / z + 'px'; m.style.top = Math.max(6, Math.min(e.clientY, innerHeight - hh - 6)) / z + 'px';
     m.querySelectorAll('[data-cm]').forEach(b => b.onclick = async () => { const a = b.dataset.cm; RPG.close();
       if (a === 'ren') RPG.dialog(k); if (a === 'hide') RPG.hide(k, true);
       if (a === 'reset' && await confirmBox(LBL('Back to the names and the order of the tool, every page shown?', 'الرجوع إلى أسماء وترتيب الأداة وإظهار كل الصفحات؟'), LBL('Reset', 'استعادة'))) RPG.save(c => { delete c.order; delete c.names; delete c.hide; }, 'report pages reset', ''); });
@@ -21647,21 +21655,22 @@ function xerGroups(sch, acts, bl, dd, useCost) {
   return { gk, gv, g, gs, crit: lpCrit ? 'lp' : 'tf', cf, cw: Math.round(sm(10)), cpv: Math.round(sm(11)), cev: Math.round(sm(12)) };
 }
 /* v2 (14-Nov-2026): what the Updates / Critical path / Delays dashboards show for any update – milestones, longest path, behind-plan activities, top slips, start / finish counts (ids only; names and codes come from the schedule) */
+const xerCut = u => !!u && u.bn == null && (u.beh || []).length >= 250;   // a summary read before decision 266 with its behind-plan list cut at 250: read again
 function xerDetail(acts, bl, dd) {
   const r1 = x => Math.round(x * 10) / 10, isMs = b => ['TT_Mile', 'TT_FinMile'].includes(b.type) || (/^MI-|Milestone|Handover/i.test(b.name || '') && N(b.od) === 0);
   const fc = a => a.status === 'Completed' ? (a.af || a.ef || a.pf || '') : (a.ef || a.pf || ''), bf = b => b.ef || b.pf || '', bs = b => b.es || b.ps || '';
   const W = acts.map(a => ({ a, b: bl.get(a.id) })).filter(o => o.b);
   const ms = W.filter(o => isMs(o.b)).map(({ a }) => [a.id, fc(a), a.status === 'Completed' ? 2 : a.status === 'In Progress' ? 1 : 0]);
   const lpa = acts.filter(a => a.dp && a.status !== 'Completed').sort((x, y) => (x.es || x.ps || '').localeCompare(y.es || y.ps || '')).slice(0, 15).map(a => [a.id, a.es || a.ps || '', a.ef || a.pf || '']);
-  const beh = W.filter(o => !isMs(o.b)).map(({ a, b }) => [a.id, r1(planFrac(b.ps, b.pf, dd, b) * 100), r1(N(a.pct)), isNum(a.tf) ? a.tf : null, fc(a)]).filter(x => x[1] > x[2] + 0.5).sort((x, y) => (y[1] - y[2]) - (x[1] - x[2])).slice(0, 250);
+  const beh = W.filter(o => !isMs(o.b)).map(({ a, b }) => [a.id, r1(planFrac(b.ps, b.pf, dd, b) * 100), r1(N(a.pct)), isNum(a.tf) ? a.tf : null, fc(a)]).filter(x => x[1] > x[2] + 0.5).sort((x, y) => (y[1] - y[2]) - (x[1] - x[2]));   // decision 266: every one of them (the first 250 only were kept, so the Delays page of a large programme stopped at 250); bn = their number
   const tops = W.filter(o => !isMs(o.b) && fc(o.a) && bf(o.b)).map(({ a, b }) => [a.id, D.diff(fc(a), bf(b))]).sort((x, y) => y[1] - x[1]).slice(0, 10);
   const nm = W.filter(o => !isMs(o.b));
-  return { v: WT.has() ? 5 : 4, ms, lpa, beh, tops, sl: nm.filter(({ a, b }) => a.as && bs(b) && D.diff(a.as, bs(b)) >= 1).length, fl: nm.filter(({ a, b }) => a.status === 'Completed' && a.af && bf(b) && D.diff(a.af, bf(b)) >= 1).length, sh: nm.filter(({ a, b }) => a.status === 'Not Started' && bs(b) && bs(b) < dd).length };
+  return { v: WT.has() ? 5 : 4, ms, lpa, beh, bn: beh.length, tops, sl: nm.filter(({ a, b }) => a.as && bs(b) && D.diff(a.as, bs(b)) >= 1).length, fl: nm.filter(({ a, b }) => a.status === 'Completed' && a.af && bf(b) && D.diff(a.af, bf(b)) >= 1).length, sh: nm.filter(({ a, b }) => a.status === 'Not Started' && bs(b) && bs(b) < dd).length };
 }
 async function scanXER(interactive, verbose) {
   if (SRC.busy) return; const files = await SRC.files('xer', interactive).catch(e => { if (verbose) toast(e.message || cloudMsg(e), 'bad'); return null; }); if (!files) return;
   const xs = files.filter(f => /\.xer$/i.test(f.name)); const H = clone(S.db.xhist || { updates: [] }); const known = new Map(H.updates.map(u => [u.f, u]));
-  const gk = rpGK().join('|'), todo = xs.filter(f => { const k = known.get(f.name); return !k || k.size !== f.size || (k.v || 1) < (WT.has() ? 5 : 4) || (k.gk || []).join('|') !== gk; });   // summaries of an older reader, or of other slicer codes, are read again
+  const gk = rpGK().join('|'), todo = xs.filter(f => { const k = known.get(f.name); return !k || k.size !== f.size || (k.v || 1) < (WT.has() ? 5 : 4) || (k.gk || []).join('|') !== gk || xerCut(k); });   // summaries of an older reader, or of other slicer codes, are read again
   const gone = H.updates.filter(u => !xs.some(f => f.name === u.f));
   const lastOf = us => [...us].filter(u => u.dd).sort((a, b) => (a.dd || '').localeCompare(b.dd || '')).pop(), wl0 = lastOf(H.updates.filter(u => !gone.includes(u)));
   const wNeed = !todo.length && wl0 && xs.some(f => f.name === wl0.f) && !(H.wbs && H.wbs.f === wl0.f && H.wbs.t);   // 29-Nov-2026: the WBS names of the latest update (Vertical Progress Layout) – read once for a history scanned before
@@ -24031,7 +24040,7 @@ function rpUpds() {
   const k = [S.db.id, (S.db.xhist || {})._at || '', U ? (U.importedAt || U.fileName || '') : '', B ? (B.importedAt || '') : '', H.length].join('|'); if (RPU.key === k) return RPU.list;
   const isCur = u => !!(U && U !== B && (u.f === U.fileName || u.dd === (U.asOf || U.dataDate)));
   let cs = null; const curSum = () => { if (!cs) { try { cs = xerSummary(U, { name: U.fileName || 'update', size: 0 }); } catch (e) { cs = null; } } return cs; };
-  let L = H.filter(u => !(B && u.f === B.fileName) && !(N(u.pv) === 0 && N(u.ev) === 0)).map(u => isCur(u) && (u.v || 1) < 4 && curSum() ? { ...curSum(), f: u.f } : u);
+  let L = H.filter(u => !(B && u.f === B.fileName) && !(N(u.pv) === 0 && N(u.ev) === 0)).map(u => isCur(u) && ((u.v || 1) < 4 || xerCut(u)) && curSum() ? { ...curSum(), f: u.f } : u);
   if (U && U !== B && !L.some(isCur) && curSum()) L.push(curSum());
   L = L.sort((a, b) => (a.dd || '').localeCompare(b.dd || ''));
   RPU.key = k; RPU.list = L.map((u, i) => ({ ...u, i, lbl: 'UPD-' + String(i + 1).padStart(2, '0'), cur: isCur(u) }));   // UPD-nn by data date, as in the KAYAN portfolio report ("UPD-01 | 05-Aug-26")
@@ -24095,7 +24104,7 @@ function rpTipWire() {
   document.addEventListener('mousemove', e => { const c = e.target && e.target.closest ? e.target.closest('[data-tp]') : null; if (!c) { if (tp.style.display !== 'none') { tp.style.display = 'none'; tp._c = null; } return; }
     if (tp._c !== c) { tp._c = c; const [t0, ...rs] = c.dataset.tp.split('␟'); tp.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
       tp.innerHTML = `<b dir="auto">${h(t0)}</b>${rs.map(r => { const [k, v] = r.split('␞'); return `<span><em>${h(k)}</em><i dir="ltr">${h(NF.inl(v))}</i></span>`; }).join('')}${NF.rows(c, e.target, [c.dataset.tp]).map(([s, v]) => `<span><em dir="ltr">${h(s)}</em><i dir="ltr">${h(v)}</i></span>`).join('')}`; }
-    tp.style.display = 'block'; const w = tp.offsetWidth, hh = tp.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 6) x = e.clientX - w - 14; if (y + hh > innerHeight - 6) y = e.clientY - hh - 14; tp.style.left = x + 'px'; tp.style.top = y + 'px'; }, { passive: true });
+    tp.style.display = 'block'; const z = pageZoom(), w = tp.offsetWidth * z, hh = tp.offsetHeight * z; let x = e.clientX + 14, y = e.clientY + 14; if (x + w > innerWidth - 6) x = e.clientX - w - 14; if (y + hh > innerHeight - 6) y = e.clientY - hh - 14; tp.style.left = x / z + 'px'; tp.style.top = y / z + 'px'; }, { passive: true });
 }
 
 /* ---------- combo chart: monthly bars (left axis) + cumulative lines (right axis, value and % of the total) ---------- */
@@ -24285,7 +24294,7 @@ RP.P.update = (el, pg) => {
         <div class="xc xg" data-v="lab"><div class="xc-t">${LBL('Labour (man-days)', 'العمالة (يوم-عامل)')}${leg(RP_UC.plab, LBL('Earned', 'مكتسب'), LBL('Earned cum.', 'مكتسب تراكمي'))}${perBtn('L', pl)}</div>${hasL ? rpUpPer(Q, 'lab', pl, upto, u, bac, 640, 236) : `<div class="empty">${LBL('No labour resources in the baseline XER.', 'لا توجد موارد عمالة في ملف XER الأساسي.')}</div>`}</div></div>
       <div class="xs-c" style="flex:3.6">
         <div class="xc" data-v="last3" style="flex:1.45"><div class="xc-t">${LBL('Last 4 updates', 'آخر 4 تحديثات')}${lg([[RP_UC.pv, LBL('Planned', 'المخطط')], [RP_UC.ac, LBL('Actual', 'الفعلي')], [RP_UC.pc, 'SPI']])}</div><div class="x3">${rpL4({ L4, u, w: 380, h: 232 })}</div></div>
-        <div class="xc" data-v="crit" style="flex:.8"><div class="xc-t">${LBL('SPI – critical activities', 'SPI – الأنشطة الحرجة')}<span class="xsub">${u.crit === 'lp' ? LBL('P6: longest path', 'P6: المسار الأطول') : LBL('P6: total float ≤ 0', 'P6: الفائض الكلي ≤ 0')} · ${LBL('last 4 updates', 'آخر 4 تحديثات')}</span></div><div class="x3">${rpCritSPI({ L4, u, w: 380, h: 112 })}</div></div>
+        <div class="xc" data-v="crit" style="flex:.8"><div class="xc-t">${LBL('SPI – critical activities', 'SPI – الأنشطة الحرجة')}<span class="xsub">${u.crit === 'lp' ? LBL('P6: longest path', 'P6: المسار الأطول') : LBL(`P6: total float ≤ ${fmtN(N(u.cf))}`, `P6: الفائض الكلي ≤ ${fmtN(N(u.cf))}`)} · ${LBL('last 4 updates', 'آخر 4 تحديثات')}</span></div><div class="x3">${rpCritSPI({ L4, u, w: 380, h: 112 })}</div></div>
         <div class="xc" data-v="meter" style="flex:1"><div class="xmt">
           <div class="xmt-a"><div class="xmt-t">${LBL('Time meter', 'عدّاد الوقت')}</div><div class="xmt-d">${donutSVG([[elp, '#0E4A55'], [tot - elp, '#D5DCE3']], fmtN(tot), LBL('days', 'يوم'), 92)}<div class="xmt-l"><span><i style="background:#0E4A55"></i>${LBL('Elapsed', 'المنقضي')}<b dir="ltr">${fmtN(elp)} · ${fmtPct(elp / tot, 0)}</b></span><span><i style="background:#D5DCE3"></i>${LBL('Remaining', 'المتبقي')}<b dir="ltr">${fmtN(tot - elp)} · ${fmtPct((tot - elp) / tot, 0)}</b></span>${slip > 0 ? `<span class="neg"><i style="background:#C2410C"></i>${LBL('Forecast', 'المتوقع')}<b dir="ltr">+${fmtN(slip)} ${LBL('d', 'يوم')}</b></span>` : ''}</div></div></div>
           <div class="xmt-b"><div class="xmt-t">SPI</div>${rpGauge(spi, 150)}<div class="xmt-s" style="color:${stC}">${stT}</div></div></div></div></div></div></div></div>`;
@@ -24445,7 +24454,7 @@ function rsWire() {   // one hover card for the report (outside the scaled page)
   if (rsWire.on) return; rsWire.on = 1; const tp = document.createElement('div'); tp.id = 'xsum'; tp.setAttribute('role', 'tooltip'); document.body.appendChild(tp);
   document.addEventListener('mousemove', e => { const c = e.target && e.target.closest ? e.target.closest('[data-sm]') : null; if (!c || e.target.closest('.dl-ed')) { if (tp.style.display !== 'none') { tp.style.display = 'none'; tp._k = null; } return; }
     if (tp._k !== c.dataset.sm) { tp._k = c.dataset.sm; rsShow(tp, tp._k); } if (tp.style.display === 'none') return;
-    const w = tp.offsetWidth, hh = tp.offsetHeight; let x = e.clientX + 16, y = e.clientY + 16; if (x + w > innerWidth - 8) x = e.clientX - w - 16; if (y + hh > innerHeight - 8) y = e.clientY - hh - 16; tp.style.left = Math.max(8, x) + 'px'; tp.style.top = Math.max(8, y) + 'px'; }, { passive: true });
+    const z = pageZoom(), w = tp.offsetWidth * z, hh = tp.offsetHeight * z; let x = e.clientX + 16, y = e.clientY + 16; if (x + w > innerWidth - 8) x = e.clientX - w - 16; if (y + hh > innerHeight - 8) y = e.clientY - hh - 16; tp.style.left = Math.max(8, x) / z + 'px'; tp.style.top = Math.max(8, y) / z + 'px'; }, { passive: true });
 }
 const rsCanEdit = () => rpCan('rcfg') && !S.ui.pres;
 const rsEdBtn = t => rsCanEdit() && rsNorm(t) ? `<button class="dl-ed" data-rse="${rsKey(t)}" title="${LBL('Write the summary (English / Arabic)', 'كتابة الملخص (إنجليزي / عربي)')}" aria-label="${LBL('Edit summary', 'تعديل الملخص')}">${ic('pen')}</button>` : '';
@@ -24469,9 +24478,13 @@ const RP_CB = [['Contractor', '#0E4A55'], ['Client', '#C77C2E'], ['Consultant', 
 const rpCbC = k => (RP_CB.find(x => x[0] === (k || '')) || RP_CB[4])[1], rpCbL = k => k ? E(k) : LBL('Not stated', 'غير محدد');
 const rpCbChip = k => `<span class="xcb" style="--c:${rpCbC(k)}">${h(rpCbL(k))}</span>`;
 const rpDlCuts = () => live(S.db.cutoffs || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-/* delay entries recorded on the platform for one update: for each activity the latest entry (caused by / reason / mitigation) of the cut-offs dated before the next update */
+/* delay entries recorded on the platform for one update: for each activity caused by / reason / mitigation as they stand in the cut-offs dated before the next update.
+   Decision 266 (27-Dec-2026): each field carries on its own, as on the Progress Updates page (PROG.prior): a later cut-off that holds only some of the fields keeps the
+   others (they were read as "reason not recorded"), and a field cleared later (null) stops. c = the last cut-off that wrote one of them */
 const rpDlLim = u => { const nx = rpUpds().find(x => x.i === u.i + 1); return nx ? nx.dd : '9999'; };
-function rpDlEntries(u) { const m = new Map(), lim = rpDlLim(u); rpDlCuts().filter(c => c.date < lim).forEach(c => Object.entries((S.db.updates || {})[c._id] || {}).forEach(([id, e]) => { if (e && (e.causedBy || e.reason || e.mitigation)) m.set(id, { e, c }); })); return m; }
+function rpDlEntries(u) { const m = new Map(), lim = rpDlLim(u); rpDlCuts().filter(c => c.date < lim).forEach(c => Object.entries((S.db.updates || {})[c._id] || {}).forEach(([id, e]) => ['causedBy', 'reason', 'mitigation'].forEach(f => {
+    if (!e || e[f] === undefined) return; let x = m.get(id); if (e[f] === null || e[f] === '') { if (x) delete x.e[f]; return; } if (!x) m.set(id, x = { e: {}, c }); x.e[f] = e[f]; x.c = c; })));
+  m.forEach((x, id) => { if (!Object.keys(x.e).length) m.delete(id); }); return m; }
 const RPDL = { key: '', rows: null };
 function rpDlRows(u) {   // delays of the selected update XER (its behind-plan activities: baseline plan % vs P6 % at its data date, TF, forecast) + the platform's delay entries (slicers not applied yet)
   if (!u) return { rows: [], src: 'none' };
@@ -24496,7 +24509,7 @@ function rpDlEvents(R) {
 function rpDlBld(R, w) {   // value behind by building, stacked by caused by (top 8)
   const g = new Map(); R.forEach(r => { const b = rpWhere(r.a); let o = g.get(b); if (!o) g.set(b, o = { b, n: 0, v: 0, p: new Map() }); o.n++; o.v += r.val; o.p.set(r.cb, (o.p.get(r.cb) || 0) + r.val); });
   const L = [...g.values()].sort((a, b) => b.v - a.v || b.n - a.n).slice(0, 6), mx = Math.max(1, ...L.map(o => o.v)); if (!L.length) return `<div class="empty">—</div>`;
-  return `<div class="xdb">${L.map(o => `<div class="xdb-r" data-tp="${rpTip(o.b, [[LBL('Activities', 'الأنشطة'), fmtN(o.n)], [LBL('Value behind', 'قيمة المتأخر'), `${rpM(o.v)} SAR`], ...RP_CB.filter(([k]) => o.p.get(k)).map(([k]) => [rpCbL(k), `${rpM(o.p.get(k))} · ${fmtPct(o.p.get(k) / (o.v || 1), 0)}`])])}"><span class="xdb-n" dir="auto" title="${h(o.b)}">${h(o.b)}</span><div class="xdb-t"><div style="width:${(o.v / mx * 100).toFixed(1)}%">${RP_CB.filter(([k]) => o.p.get(k)).map(([k, c]) => `<i style="flex:${o.p.get(k)};background:${c}"></i>`).join('')}</div></div><b dir="ltr">${o.v ? rpM(o.v).replace(' M', 'M') : '0'}<em>${fmtN(o.n)}</em></b></div>`).join('')}</div>`;
+  return `<div class="xdb">${L.map(o => `<div class="xdb-r" data-tp="${rpTip(o.b, [[LBL('Activities', 'الأنشطة'), fmtN(o.n)], [LBL('Value behind', 'قيمة المتأخر'), `${rpM(o.v)} ${(SCH() || S.db.baseline || {}).currency || 'SAR'}`], ...RP_CB.filter(([k]) => o.p.get(k)).map(([k]) => [rpCbL(k), `${rpM(o.p.get(k))} · ${fmtPct(o.p.get(k) / (o.v || 1), 0)}`])])}"><span class="xdb-n" dir="auto" title="${h(o.b)}">${h(o.b)}</span><div class="xdb-t"><div style="width:${(o.v / mx * 100).toFixed(1)}%">${RP_CB.filter(([k]) => o.p.get(k)).map(([k, c]) => `<i style="flex:${o.p.get(k)};background:${c}"></i>`).join('')}</div></div><b dir="ltr">${o.v ? rpM(o.v).replace(' M', 'M') : '0'}<em>${fmtN(o.n)}</em></b></div>`).join('')}</div>`;
 }
 RP.P.delays = (el, pg) => {
   const u = rpUpd(); if (!u || !S.db.baseline) return rpNeed(el, pg, LBL('Needs the baseline and at least one update XER (Data Collection › Sources & outputs).', 'تحتاج البرنامج الأساسي وتحديثاً واحداً على الأقل (صفحة المصادر والمخرجات، أو فولدر XER في مصادر التقرير).'));
@@ -24515,7 +24528,7 @@ RP.P.delays = (el, pg) => {
   /* cards */
   const stack = `<div class="xstk">${byPs.map(p => `<i style="flex:${p.v || p.n * 1e-6};background:${p.col}"></i>`).join('')}</div>`;
   const kp = `<div class="xs-r xs-k dl-k">${xk('k1', LBL('Activities behind plan', 'أنشطة متأخرة عن الخطة'), fmtN(RB.length), `${fmtN(crit)} ${LBL('critical (TF ≤ 0)', 'حرجة (فائض ≤ 0)')} · ${u.lbl} ${D.fmt(u.ddp || u.dd)}`, RB.length ? 'bad' : 'ok')}
-    ${xk('k2', LBL('Value of work behind', 'قيمة الأعمال المتأخرة'), rpM(val), `${bac ? fmtPct(val / bac, 1) : '—'} ${LBL('of the budget', 'من الميزانية')} · SAR`, val ? 'bad' : 'ok')}
+    ${xk('k2', LBL('Value of work behind', 'قيمة الأعمال المتأخرة'), rpM(val), `${bac ? fmtPct(val / bac, 1) : '—'} ${LBL('of the budget', 'من الميزانية')} · ${(SCH() || S.db.baseline || {}).currency || 'SAR'}`, val ? 'bad' : 'ok')}
     ${xk('k3', LBL('Delay events', 'أحداث التأخير'), fmtN(evR.length), `${fmtN(nNew)} ${LBL('new', 'جديد')} · ${fmtN(evR.length - nNew)} ${LBL('continuing', 'مستمر')}`, evR.length ? 'warn' : 'ok')}
     ${xk('k4', LBL('Responsibility (value)', 'المسؤولية (بالقيمة)'), pTop ? `<bdi dir="auto">${h(rpCbL(pTop.k))}</bdi> <bdi dir="ltr">${vt ? fmtPct(pTop.v / vt, 0) : ''}</bdi>` : '—', byPs.slice(1).map(p => `${h(rpCbL(p.k))} ${vt ? fmtPct(p.v / vt, 0) : fmtN(p.n)}`).join(' · '), '', stack)}
     ${xk('k5', LBL('Recovery plans', 'خطط المعالجة'), R.length ? fmtPct(okM / R.length, 0) : '—', `${LBL('with mitigation', 'لها معالجة')} · ${noR ? `<i class="neg">${fmtN(noR)} ${LBL('no reason', 'بدون سبب')}</i>` : ''}${noR && noM ? ' · ' : ''}${noM ? `<i class="neg">${fmtN(noM)} ${LBL('no mitigation', 'بدون معالجة')}</i>` : ''}${noC ? ` · <i class="neg">${fmtN(noC)} ${LBL('no caused by', 'بدون متسبب')}</i>` : ''}${!noR && !noM && !noC ? LBL('complete', 'مكتملة') : ''}`, noR || noM || noC ? 'bad' : 'ok')}
@@ -24570,6 +24583,7 @@ function rpLaData() {   // the latest update XER loaded in the platform, classif
   const u = rpUpds().find(x => x.cur) || null;
   RPLA.key = k; RPLA.d = { s, dd, acts, lbl: u ? u.lbl : (s.fileName || ''), M }; return RPLA.d;
 }
+const laWinT = (wk, a, b) => { const n = D.diff(b, a); return n === wk * 7 ? `${fmtN(wk)} ${LBL('weeks', 'أسابيع')}` : `${fmtN(n)} ${LBL('days', 'يوم')}`; };   // decision 266: a window with its own end date is named by its days, and workers / day are over those days
 function rpLaRows(X, wk, to) {   // activities of the window: not completed, start before the end of the window (overdue starts included); planned % at the end of the window from the update's forecast dates
   const dd = X.dd, WE = to && to > dd ? to : D.add(dd, wk * 7), lin = (a, b, t) => !a || !b ? 0 : t <= a ? 0 : t >= b ? 1 : D.diff(t, a) / Math.max(1, D.diff(b, a));
   return { WE, rows: X.acts.filter(x => x.st < 2 && x.s0 && x.s0 <= WE).map(x => {
@@ -24741,12 +24755,12 @@ RP.laPrint = async el => {
   const zones = [...tree.keys()].sort(num);
   /* --- sheet parts --- */
   const crit = R.filter(x => x.crit).length, cnt = k => R.filter(x => k === 'start' ? (x.k === 'start' || x.k === 'both') : k === 'finish' ? (x.k === 'finish' || x.k === 'both') : x.k === k).length;
-  const head = RP.shHead({ t: LBL('Look-Ahead Programme', 'برنامج الأعمال القادمة'), chip: `${fmtN(wk)} ${LBL('weeks', 'أسابيع')} · <bdi dir="ltr">${D.fmt(X.dd)} → ${D.fmt(WE)}</bdi>`, meta: [[LBL('Based on', 'على أساس'), h(X.lbl)], [LBL('Data date', 'تاريخ البيانات'), D.fmt(X.dd)], cut && [`${T('report_no')} <b>${h(cut.reportNo || '')}</b> · ${T('cutoff')}`, D.fmt(cut.date)]] }) + `
+  const head = RP.shHead({ t: LBL('Look-Ahead Programme', 'برنامج الأعمال القادمة'), chip: `${laWinT(wk, X.dd, WE)} · <bdi dir="ltr">${D.fmt(X.dd)} → ${D.fmt(WE)}</bdi>`, meta: [[LBL('Based on', 'على أساس'), h(X.lbl)], [LBL('Data date', 'تاريخ البيانات'), D.fmt(X.dd)], cut && [`${T('report_no')} <b>${h(cut.reportNo || '')}</b> · ${T('cutoff')}`, D.fmt(cut.date)]] }) + `
     <div class="lps-sel"><span>${LBL('Selection', 'الاختيار')}:</span> ${RPF.on() ? RPF.label() : `<b>${LBL('Whole project', 'المشروع كاملاً')}</b>`} · ${LBL('Show', 'العرض')}: <b>${FX[fx] || FX.all}</b> · <b>${fmtN(R.length)}</b> ${LBL('activities', 'نشاط')}</div>`;
   const foot = RP.shFoot();
   const kpis = `<div class="lps-k">${[[LBL('Activities in the window', 'أنشطة الفترة'), fmtN(R.length), `${fmtN(cnt('start'))} ${LBL('start', 'تبدأ')} · ${fmtN(cnt('cont'))} ${LBL('continue', 'مستمرة')} · ${fmtN(cnt('finish'))} ${LBL('finish', 'تنتهي')}`],
       [LBL('Work planned in the window', 'قيمة الأعمال المخططة'), rpM(kp.val), `${kp.bac ? fmtPct(kp.val / kp.bac, 1) : '—'} ${LBL('of the budget', 'من الميزانية')} · ${cur}`],
-      [LBL('Labour planned', 'العمالة المخططة'), kp.md ? fmtN(kp.md) : '—', kp.md ? `${LBL('man-days', 'يوم-عامل')} · ≈ ${fmtN(kp.md / (wk * 7))} ${LBL('workers / day', 'عامل يومياً')}` : ''],
+      [LBL('Labour planned', 'العمالة المخططة'), kp.md ? fmtN(kp.md) : '—', kp.md ? `${LBL('man-days', 'يوم-عامل')} · ≈ ${fmtN(kp.md / Math.max(1, D.diff(WE, X.dd)))} ${LBL('workers / day', 'عامل يومياً')}` : ''],
       [LBL('Concrete pours due', 'صبات الخرسانة'), fmtN(kp.pours), `${fmtN(kp.pS)} ${LBL('slabs / rafts', 'بلاطات / لبشة')} · ${fmtN(kp.pC)} ${LBL('columns', 'أعمدة')}`],
       [LBL('Critical in the window', 'حرجة في الفترة'), fmtN(crit), kp.nOv ? `${fmtN(kp.nOv)} ${LBL('should have started', 'كان يجب أن تبدأ')}` : LBL('none late to start', 'لا يوجد تأخر في البدء')],
       [LBL('Milestones due', 'معالم مستحقة'), fmtN(kp.ms), '']].map(([l, v, s2]) => `<div><span>${l}</span><b dir="ltr">${v}</b><em>${s2}</em></div>`).join('')}</div>`;
@@ -24832,7 +24846,7 @@ RP.P.lookahead = (el, pg) => {
       : [['all', LBL('All activities', 'كل الأنشطة')], ['start', LBL('Starting', 'تبدأ')], ['cont', LBL('Continuing', 'مستمرة')], ['finish', LBL('Finishing', 'تنتهي')], ['crit', LBL('Critical', 'حرجة')]];
     /* decision 159: behind the plan – site cycle: the cycle date has passed; P6 update: should have started, or the actual is more than 5 points under the baseline plan at the data date */
     rows.forEach(x => { if (cyB) { x.bh = x.cs === 'od'; return; } const v = x.st === 0 && x.s0 < XV.dd ? 1 : PROG.planRaw(x.a, XV.dd); x.bh = x.st === 0 && x.s0 < XV.dd || (v != null && v * 100 - x.pct > 5); });
-    const R0 = rows.filter(x => RPF.pass(x.a)), R = R0.filter(x => isK(x, fx)), days = wk * 7, red = !!S.ui.laRed, nBh = R.filter(x => x.bh).length;
+    const R0 = rows.filter(x => RPF.pass(x.a)), R = R0.filter(x => isK(x, fx)), days = Math.max(1, D.diff(WE, XV.dd)), red = !!S.ui.laRed, nBh = R.filter(x => x.bh).length;
     const bac = sum(X.acts.filter(x => RPF.pass(x.a)), x => x.w), val = sum(R, x => x.w * (x.pe - x.pct) / 100), md = sum(R, x => x.lu / 8 * (x.pe - x.pct) / 100);
     const pours = R.filter(x => x.c.s === 'pour' && x.due), pS = pours.filter(x => x.c.e === 'slab' || x.c.e === 'raft').length, pC = pours.filter(x => x.c.e === 'cols').length, mss = R.filter(x => x.ms && x.due).sort((a, b) => a.f0.localeCompare(b.f0));
     const nSt = R.filter(x => isK(x, 'start')).length, nCo = R.filter(x => isK(x, 'cont')).length, nFi = R.filter(x => isK(x, 'finish')).length, nCr = R.filter(x => x.crit).length, nOv = R.filter(x => x.st === 0 && x.s0 < XV.dd).length;
@@ -24876,7 +24890,7 @@ RP.P.lookahead = (el, pg) => {
     const lg = el.querySelector('.la-lg'), lgR = red && nBh ? `<span><i class="r"></i>${cyB ? LBL('Delayed – cycle date passed', 'متأخرة – فات تاريخ الدورة') : LBL('Behind plan', 'متأخر عن الخطة')}</span>` : '';
     if (lg) lg.innerHTML = cyB ? `<span><i class="g"></i>${LBL('Due in the window – site cycle', 'مستحقة خلال الفترة – دورة الموقع')}</span>${lgR}<span><i class="b"></i>${LBL('Built at the data date', 'المنفذ حتى تاريخ البيانات')}</span><span class="la-src">${LBL('Dates: Vertical Progress Layout', 'التواريخ: صفحة التقدم الرأسي')} · ${h(XV.lbl)}</span>` : `<span><i class="g"></i>${LBL('Look-ahead (planned in the window)', 'المستهدف خلال الفترة')}</span>${lgR}<span><i class="b"></i>${LBL('Built at the data date', 'المنفذ حتى تاريخ البيانات')}</span>`;
     const op = S.ui.laTb !== false, tl = el.querySelector('[data-lat]'); tl.classList.toggle('off', !op);
-    tl.innerHTML = `<div class="la-th"><b>${LBL('Look-ahead', 'الأعمال القادمة')} · ${fmtN(wk)} ${LBL('weeks', 'أسابيع')}</b><span dir="ltr">${D_fmt(XV.dd)} → ${D_fmt(WE)}</span><span class="xsub">${fmtN(R.length)} ${LBL('activities', 'نشاط')}</span><button class="la-tg" data-latb title="${op ? LBL('Hide the table', 'إخفاء الجدول') : LBL('Show the table', 'إظهار الجدول')}">${op ? '⟨' : '⟩'}</button></div>${op ? (R.length ? tree : `<div class="empty">${LBL('No activity in this window and selection.', 'لا توجد أنشطة في هذه الفترة والاختيار.')}</div>`) : ''}`;
+    tl.innerHTML = `<div class="la-th"><b>${LBL('Look-ahead', 'الأعمال القادمة')} · ${laWinT(wk, XV.dd, WE)}</b><span dir="ltr">${D_fmt(XV.dd)} → ${D_fmt(WE)}</span><span class="xsub">${fmtN(R.length)} ${LBL('activities', 'نشاط')}</span><button class="la-tg" data-latb title="${op ? LBL('Hide the table', 'إخفاء الجدول') : LBL('Show the table', 'إظهار الجدول')}">${op ? '⟨' : '⟩'}</button></div>${op ? (R.length ? tree : `<div class="empty">${LBL('No activity in this window and selection.', 'لا توجد أنشطة في هذه الفترة والاختيار.')}</div>`) : ''}`;
     el._lap = { X: XV, cyB, R, H, wt, wk, WE, fx, kp: { val, md, bac, pours: pS + pC, pS, pC, nOv, ms: mss.length } };
     const pr = el.querySelector('[data-lapr]'); if (pr) pr.onclick = () => RP.laPrint(el);
     el.querySelectorAll('[data-law]').forEach(b => b.onclick = () => { S.ui.laW = +b.dataset.law; S.ui.laTo = null; paint(); });
@@ -24993,6 +25007,9 @@ async function rpImgData(blob, name) {
      rview.hide[page] = [visual ids]                         (decision 45)
      rview.hx[page]   = [{k:'e'|'c'|'r'|'s', v, p, t, ti, c, r, col, l}]   e = element (child path p + tag chain t under visual v), c = column c of table ti,
                                                               r = row whose first cell reads r, s = series of colour col; v = visual id or '_' = page body
+   Decision 266 (27-Dec-2026): an item also carries what it IS, not only where it was: lg = language it was hidden in, s = {language: signature} and
+   cl = class chain (e), id = record / activity code of the row and n / rn = its place / rows of the table (r), n = columns of the table (c),
+   al = {language: name} (r, c, s). A hidden item is found by them after a filter, an update, a new order or a change of language; the place is the fallback.
    Print: the Print button of the top bar prints the page on screen, as it is set (filters, update, side choices, hidden items); the cover page holds
    "Print report" (choose the pages). Every printed page is one formal A4 landscape sheet: the same header (company, project, page title, report no.,
    cut-off, data date, update), selection line and footer (Page n / N, printed, prepared by, CONFIDENTIAL) as the Look-Ahead meeting sheet. */
@@ -25003,8 +25020,12 @@ const RV_KIND = { e: ['Item', 'عنصر'], c: ['Column', 'عمود'], r: ['Row',
 Object.assign(RV, {
   hx: k => ((RV.cfg().hx || {})[k]) || [],
   count: k => RV.hidden(k).length + RV.hx(k).length,
-  key: it => [it.k, it.v, it.p || '', it.ti == null ? '' : it.ti, it.c || '', it.r || '', it.col || ''].join('|'),
-  has: (k, it) => RV.hx(k).some(x => RV.key(x) === RV.key(it)),
+  key: it => [it.k, it.v, it.p || '', it.ti == null ? '' : it.ti, it.c || '', it.r || '', it.id || '', it.col || ''].join('|'),
+  /* decision 266: the same item, wherever it stands now (its place may have moved since it was hidden) */
+  same(a, b, main) { if (a.k !== b.k || a.v !== b.v) return false; if (a.k === 'r' && a.ti === b.ti) { if (a.id && b.id) return a.id === b.id; if (RV.plain(a.r) === RV.plain(b.r)) return true; }
+    else if (RV.key(a) === RV.key(b)) return a.k !== 'e' || !main || RV.targets(main, a)[0] === RV.targets(main, b)[0];
+    if (!main) return false; const x = RV.targets(main, a)[0]; return !!x && x === RV.targets(main, b)[0]; },
+  has: (k, it, main) => RV.hx(k).some(x => RV.same(x, it, main)),
   txt: e => ((e && (e.innerText || e.textContent)) || '').replace(/\s+/g, ' ').trim(),
   ttl: r => { const t = r.querySelector('.up-ct, .xc-t, .gg-t, .la-tt'); const own = t ? [...t.childNodes].filter(n => n.nodeType === 3 || (n.nodeType === 1 && !n.matches('.xlg, .up-lg, button, .rv-eye'))).map(n => n.textContent).join(' ') : ''; return RV.snip(own || r.dataset.vl || ''); },
   snip: s => (s = String(s || '').replace(/\s+/g, ' ').trim()).length > 54 ? s.slice(0, 52) + '…' : s,
@@ -25012,33 +25033,98 @@ Object.assign(RV, {
   neutral: c => !c || /^#(f{6}|0{6})$/.test(c) || (() => { const r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16); return Math.max(r, g, b) - Math.min(r, g, b) < 14 && r > 150; })(),   // white, black, light greys (grid, axes) are not a series
   root: (main, v) => v === '_' ? main : main.querySelector(`[data-vid="${CSS.escape(v)}"]`),
   path(root, e) { const p = [], t = []; while (e && e !== root) { const par = e.parentElement; if (!par) return null; p.unshift([...par.children].indexOf(e)); t.unshift(e.tagName); e = par; } return e === root ? { p: p.join('.'), t: t.join('>') } : null; },
+  /* decision 266: words of a text without its figures, dates, units and signs – "9 no reason" and "7 no reason" are the same item */
+  plain: s => String(s == null ? '' : s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim(),
+  words: s => (RV.plain(s).toLowerCase().replace(/\b(\d{1,2}[-\s])?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[-\s]\d{2,4}/g, ' ').match(/\p{L}[\p{L}\p{M}]+/gu) || []).join(' '),
+  /* what an element says: its own words, or (a bare figure) the words of the closest group around it */
+  sig(root, e) { for (let x = e, n = 0; x && x !== root && n < 4; x = x.parentElement, n++) { const c = x.querySelector('.rv-eye, style, script') ? (() => { const y = x.cloneNode(true); y.querySelectorAll('.rv-eye, style, script').forEach(z => z.remove()); return y; })() : x, w = RV.words([...c.childNodes].map(z => z.textContent).join(' ')); if (w) return n + ':' + w.slice(0, 90); } return ''; },
+  chain(root, e) { const o = []; for (; e && e !== root; e = e.parentElement) o.unshift((typeof e.className === 'string' ? e.className : '').split(/\s+/).filter(c => c && !/^rv-/.test(c)).sort().join('.')); return o.join('>'); },
+  /* the member of a list (card, bar, legend line …) an element is in, and its title = its first words */
+  member(root, e) { const c = x => x.tagName + '.' + (typeof x.className === 'string' ? x.className.replace(/\brv-\S+/g, '').trim() : ''); for (; e && e !== root; e = e.parentElement) if (e.parentElement && [...e.parentElement.children].filter(x => c(x) === c(e)).length > 2) return e; return null; },
+  head(x) { const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const t = RV.words(w.currentNode.nodeValue); if (t) return t; } return ''; },
+  /* the element of an item: at its place when it still says the same, else the same information elsewhere in the visual; gone = nothing is hidden in its stead */
+  find(root, it) {
+    const at = RV.resolve(root, it), sg = it.s && it.s[S.lang]; if (!it.s) return at;   // hidden before decision 266
+    if (at && (sg ? RV.sig(root, at) === sg : RV.chain(root, at) === it.cl)) return at;
+    const tags = String(it.t || '').split('>'), P = String(it.p).split('.').map(Number); let best = null, bd = Infinity;
+    root.querySelectorAll(tags[tags.length - 1].toLowerCase()).forEach(e => { if (sg ? RV.sig(root, e) !== sg : RV.chain(root, e) !== it.cl) return; const q = RV.path(root, e); if (!q || q.t !== it.t) return;
+      const d = q.p.split('.').reduce((a, x, i) => a + Math.abs(+x - P[i]) * 100 ** (P.length - i), 0); if (d < bd) { bd = d; best = e; } });
+    if (best) return best;
+    if (sg && sg.startsWith('0:')) { const Q = [...root.querySelectorAll('*')].filter(e => !e.closest('svg, .rv-eye') && RV.sig(root, e) === sg), q = Q.filter(e => !Q.includes(e.parentElement)); if (q.length === 1) return q[0]; }   // the same words in another wrapper (a text without its translation bookmark in the presentation or for a reader)
+    if (!at) return null;
+    if (!sg) return at; const g = it.g && it.g[S.lang], x = RV.member(root, at);
+    return RV.chain(root, at) === it.cl && (!x || (g && RV.head(x) === g)) ? at : null;   // a member of a list whose title is another one is not the hidden item; else only the wording changed
+  },
+  /* logical columns of a table (rows and cells may span): for each row, column number → cell */
+  grid(tb) { const G = [], up = []; [...tb.rows].forEach((tr, y) => { const row = G[y] = G[y] || []; let x = 0; [...tr.cells].forEach(td => { while (row[x]) x++; const cs = +(td.dataset.rvcs || td.colSpan) || 1, rs = td.rowSpan || 1; for (let j = 0; j < rs && y + j < tb.rows.length; j++) { const r = G[y + j] = G[y + j] || []; for (let i = 0; i < cs; i++) r[x + i] = td; } x += cs; }); }); return G; },
+  span: td => +(td.dataset.rvcs || td.colSpan) || 1,
+  heads(tb, G) { G = G || RV.grid(tb); const n = Math.max(0, ...G.map(r => r.length)), H = tb.tHead ? [...tb.tHead.rows].map(r => G[r.rowIndex]) : [];
+    return Array.from({ length: n }, (_, i) => { const bl = H.map(r => r[i]).find(c => c && RV.span(c) === 1 && c.dataset.vlf); if (bl) return RV.snip(RV.plain(bl.textContent));   // vertical layout: the building of the column
+      for (let y = H.length - 1; y >= 0; y--) { const c = H[y][i]; if (c && RV.span(c) === 1) { const t = RV.snip(RV.plain(c.textContent)); if (t) return t; } } return ''; }); },
+  colAt(tb, it, G) {
+    const H = RV.heads(tb, G), i = it.c - 1, w = RV.words, nm = (it.al && it.al[S.lang]) || (!it.lg || it.lg === S.lang ? RV.plain(it.l) : '');
+    if (!nm || nm[0] === '#' || !/\p{L}/u.test(nm.toLowerCase().replace(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|q[1-4]/g, ''))) return it.n && it.n !== H.length ? 0 : it.c;
+    const eq = f => { const a = []; H.forEach((t, j) => { if (t && f(t) === f(nm)) a.push(j); }); return a.includes(i) ? i : a.length === 1 ? a[0] : -1; };
+    let j = eq(x => x.toLowerCase().replace(/\s/g, '')); if (j < 0 && w(nm)) j = eq(w); return j >= 0 ? j + 1 : it.lg ? 0 : it.c;
+  },
+  /* rows: the code of the record or activity where the row has one, else the text of its first cell */
+  rowId: tr => { const d = tr.dataset, k = d.dcr || d.nk || d.ly || d.dwk || d.rid || (d.dle ? rsKey(d.dle) : ''); return k ? String(k).slice(0, 160) : ''; },
+  rowsOf: tb => [...tb.querySelectorAll(':scope > tbody > tr')],
+  rowsAt(tb, it) {
+    const R = RV.rowsOf(tb); if (it.id) return R.filter(tr => RV.rowId(tr) === it.id);
+    const nm = (it.al && it.al[S.lang]) || it.r, K = R.map(RV.rowKey); let o = R.filter((tr, i) => K[i] === RV.plain(nm)); if (o.length) return o;
+    const w = RV.words(nm); if (w) { o = R.filter((tr, i) => RV.words(K[i]) === w); if (o.length === 1) return o; }
+    return it.lg && it.lg !== S.lang && !(it.al && it.al[S.lang]) && it.rn === R.length && R[it.n] ? [R[it.n]] : [];
+  },
+  rowLbl(tr) { const k = RV.rowKey(tr); if (/\p{L}{4}/u.test(k)) return k; return RV.snip([...tr.cells].map(c => RV.plain(c.textContent)).filter(Boolean).slice(0, 4).join(' · ')) || k; },
+  /* series: the colour its legend has now (a ranked chart gives the colours by order) */
+  colOf(root, it) {
+    const nm = (it.al && it.al[S.lang]) || (!it.lg || it.lg === S.lang ? it.l : ''), w = RV.words(nm); if (!it.leg || !w) return it.col;
+    const L = [...root.querySelectorAll(RV_LEG)], x = L.find(s => RV.words(RV.txt(s)) === w); if (x) return RV.legCol(x) || it.col;
+    return L.some(s => RV.legCol(s) === it.col) ? '' : it.col;
+  },
+  marks: (root, col) => [...root.querySelectorAll('i, b, span')].filter(e => !e.firstElementChild && !e.textContent.trim() && !e.closest(RV_LEG) && !e.closest('svg, button') && RV.hex(getComputedStyle(e).backgroundColor) === col),   // bars drawn without svg
+  /* the name of an item in the language on screen, kept with it once it was found by its place */
+  learn(main, it) {
+    if (!it.lg || S.ui.pres || main.closest('.rpp, .rpx-host')) return; const g = S.lang, root = RV.root(main, it.v); if (!root) return;
+    if (it.k === 'e') { if (it.s && !it.s[g]) { const e = RV.find(root, it); if (e) { const x = RV.sig(root, e); if (x) it.s[g] = x; const mb = it.g && RV.member(root, e); if (mb) it.g[g] = RV.head(mb); } } return; }
+    if (it.lg === g || (it.al && it.al[g])) return; let nm = '';
+    if (it.k === 's') { const s = it.leg && [...root.querySelectorAll(RV_LEG)].find(z => RV.legCol(z) === it.col); nm = s ? RV.snip(RV.txt(s)) : ''; }
+    else { const tb = root.querySelectorAll('table')[it.ti]; if (!tb) return; if (it.k === 'c') nm = it.n && (h => h.length === it.n ? h[it.c - 1] : '')(RV.heads(tb)); else if (!it.id) { const r = RV.rowsAt(tb, it); nm = r.length === 1 ? RV.rowKey(r[0]) : ''; } }
+    if (nm) it.al = { ...(it.al || {}), [g]: nm };
+  },
   resolve(root, it) { let e = root; const p = String(it.p).split('.').map(Number), t = String(it.t || '').split('>'); for (let i = 0; i < p.length; i++) { e = e && e.children[p[i]]; if (!e || (t[i] && e.tagName !== t[i])) return null; } return e; },
-  rowKey: tr => { const c = tr && tr.cells && tr.cells[0]; if (!c) return ''; return RV.snip([...c.childNodes].filter(n => !(n.nodeType === 1 && (n.matches('button, .tc, .rv-eye')))).map(n => n.textContent).join(' ')); },
-  colHead(tbl, c) { const hr = tbl.tHead && tbl.tHead.rows[tbl.tHead.rows.length - 1]; const th = hr && hr.children[c - 1]; return RV.snip(RV.txt(th)) || `#${c}`; },
+  rowKey: tr => { const c = tr && tr.cells && tr.cells[0]; if (!c) return ''; return RV.snip([...c.childNodes].filter(n => !(n.nodeType === 1 && (n.matches('button, .tc, .rv-eye')))).map(n => n.textContent).join(' ').replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')); },
+  colHead: (tbl, c) => RV.heads(tbl)[c - 1] || `#${c}`,
   legCol: s => { const i = s && s.querySelector('i'); return i ? RV.hex(getComputedStyle(i).backgroundColor) || RV.hex(i.style.borderColor) : ''; },
   svgCol(e) { const g = e.closest('g[data-c]'); if (g) return RV.hex(g.dataset.c); for (const a of ['fill', 'stroke']) { const c = RV.hex(e.getAttribute(a)); if (c && !RV.neutral(c)) return c; } return ''; },
   /* elements an item stands for (also used for the preview outline) */
   targets(main, it) {
     const root = RV.root(main, it.v); if (!root) return [];
     if (it.k === 'v') return [root];
-    if (it.k === 'e') { const e = RV.resolve(root, it); return e ? [e] : []; }
+    if (it.k === 'e') { const e = RV.find(root, it); return e ? [e] : []; }
     const tb = it.ti == null ? null : root.querySelectorAll('table')[it.ti];
-    if (it.k === 'c') return tb ? [...tb.querySelectorAll(`:scope > * > tr > :nth-child(${it.c}):not([colspan])`)] : [];
-    if (it.k === 'r') return tb ? [...tb.querySelectorAll(':scope > tbody > tr')].filter(tr => RV.rowKey(tr) === it.r) : [];
+    if (it.k === 'c') { if (!tb) return []; const G = RV.grid(tb), c = RV.colAt(tb, it, G); return c ? [...new Set(G.map(r => r[c - 1]).filter(e => e && RV.span(e) === 1))] : []; }
+    if (it.k === 'r') return tb ? RV.rowsAt(tb, it) : [];
+    const col = it.k === 's' ? RV.colOf(root, it) : ''; if (it.k === 's' && !col) return [];
     if (it.k === 's') return [...root.querySelectorAll('svg *')].filter(e => { if (e.tagName === 'title') return false; const g = e.parentElement && e.parentElement.closest('g[data-c]');
-        if (g) return false; if (e.matches('g[data-c]')) return RV.hex(e.dataset.c) === it.col; return ['fill', 'stroke'].some(a => RV.hex(e.getAttribute(a)) === it.col); })
-      .concat([...root.querySelectorAll(RV_LEG)].filter(s => RV.legCol(s) === it.col));
+        if (g) return false; if (e.matches('g[data-c]')) return RV.hex(e.dataset.c) === col; return ['fill', 'stroke'].some(a => RV.hex(e.getAttribute(a)) === col); })
+      .concat([...root.querySelectorAll(RV_LEG)].filter(s => RV.legCol(s) === col), RV.marks(root, col));
     return [];
   },
   /* apply the hidden items of the page: edit = faded and hatched (click to show again), else left out */
   applyX(main, pg) {
     if (!main || !pg || pg.admin) return; const edit = !!main._rvEdit, cls = edit ? 'rv-xe' : 'rv-hx';
-    main.querySelectorAll('.rv-hx, .rv-xe').forEach(e => e.classList.remove('rv-hx', 'rv-xe')); main.querySelectorAll('[data-rvt]').forEach(t => t.removeAttribute('data-rvt'));
-    const old = main.querySelector(':scope > style[data-rvs]'); if (old) old.remove();
-    const css = []; let tn = 0;
-    RV.hx(pg.k).forEach(it => { if (it.k === 'c') { const root = RV.root(main, it.v), tb = root && root.querySelectorAll('table')[it.ti]; if (!tb) return; const id = tb.dataset.rvt || (tb.dataset.rvt = 't' + (tn++)); css.push(`table[data-rvt="${id}"] > * > tr > :nth-child(${it.c}):not([colspan]), table[data-rvt="${id}"] > colgroup > col:nth-child(${it.c})`); return; }
-      RV.targets(main, it).forEach(e => e.classList.add(cls)); });
-    if (css.length) main.insertAdjacentHTML('afterbegin', `<style data-rvs>${css.join(',')}{${edit ? 'opacity:.25;background-image:repeating-linear-gradient(135deg,rgba(194,65,12,.12) 0 4px,transparent 4px 8px)' : 'display:none!important'}}</style>`);
+    main.querySelectorAll('.rv-hx, .rv-xe').forEach(e => e.classList.remove('rv-hx', 'rv-xe'));
+    main.querySelectorAll('[data-rvcs]').forEach(t => { t.colSpan = +t.dataset.rvcs; t.removeAttribute('data-rvcs'); });
+    /* decision 266: every item is found first, then marked – a mark must not change where the next one is looked for */
+    const X = RV.hx(pg.k), hit = new Set(), cols = new Map();
+    X.forEach(it => { RV.learn(main, it); RV.targets(main, it).forEach(e => hit.add(e));
+      if (it.k === 'c') { const root = RV.root(main, it.v), tb = root && root.querySelectorAll('table')[it.ti], c = tb && RV.colAt(tb, it); if (c) { if (!cols.has(tb)) cols.set(tb, new Set()); cols.get(tb).add(c - 1); } } });
+    hit.forEach(e => e.classList.add(cls));
+    if (!edit) cols.forEach((C, tb) => { const G = RV.grid(tb), W = new Map(); C.forEach(c => { new Set(G.map(r => r[c]).filter(e => e && RV.span(e) > 1)).forEach(e => W.set(e, (W.get(e) || 0) + 1));
+        const cg = tb.querySelector(':scope > colgroup'); if (cg && cg.children[c] && cg.children.length >= G[0].length) cg.children[c].classList.add(cls); });
+      W.forEach((n, e) => { const cs = e.colSpan; if (n >= cs) e.classList.add(cls); else { e.dataset.rvcs = cs; e.colSpan = cs - n; } }); });   // a heading over several columns follows the columns left under it
     /* trees, charts and lists redraw parts of the page later (expand / collapse, resize): hidden items follow them */
     if (!main._rvo) { main._rvo = new MutationObserver(() => { if (main._rvq) return; main._rvq = requestAnimationFrame(() => { main._rvq = 0; if (main.isConnected || main.closest('#rpPrint')) RV.applyX(main, main._rvpg); }); }); main._rvo.observe(main, { childList: true, subtree: true }); }
     main._rvpg = pg; main._rvo.takeRecords();
@@ -25047,24 +25133,25 @@ Object.assign(RV, {
   opts(t, main) {
     const root = (t.closest('[data-vid]') && main.contains(t.closest('[data-vid]'))) ? t.closest('[data-vid]') : main, v = root === main ? '_' : root.dataset.vid, O = [];
     const svg = t.closest('svg'), leg = t.closest(RV_LEG), cell = !svg && t.closest('td, th');
-    const ser = col => { if (!col || RV.neutral(col)) return; const ls = [...root.querySelectorAll(RV_LEG)].find(s => RV.legCol(s) === col); O.push({ k: 's', v, col, l: RV.snip(ls ? RV.txt(ls) : col), sw: col }); };
+    const ser = col => { if (!col || RV.neutral(col)) return; const ls = [...root.querySelectorAll(RV_LEG)].find(s => RV.legCol(s) === col); O.push({ k: 's', v, col, l: ls ? RV.snip(RV.txt(ls)) : t.closest('text') ? LBL('Texts of this colour in the chart', 'نصوص الرسم بهذا اللون') : LBL('Marks of this colour in the chart', 'عناصر الرسم بهذا اللون'), ...(ls ? { leg: 1 } : {}), lg: S.lang, sw: col }); };
     if (svg) ser(RV.svgCol(t)); if (leg) ser(RV.legCol(leg));
-    if (cell && root.contains(cell)) { const tb = cell.closest('table'), ti = [...root.querySelectorAll('table')].indexOf(tb), c = [...cell.parentElement.children].indexOf(cell) + 1;
-      if (ti >= 0 && cell.parentElement.children.length > 1) O.push({ k: 'c', v, ti, c, l: RV.colHead(tb, c) });
-      const tr = cell.parentElement; if (ti >= 0 && tr.parentElement && tr.parentElement.tagName === 'TBODY') { const r = RV.rowKey(tr); if (r) O.push({ k: 'r', v, ti, r, l: r }); } }
-    if (!svg && !cell) { let e = t, last = '', n = 0; while (e && e !== root && root.contains(e) && n < 3) { const x = RV.txt(e); if (x && x !== last && !e.matches('.rv-eye, style, script')) { const P = RV.path(root, e); if (P) { O.push({ k: 'e', v, ...P, l: RV.snip(x) }); n++; } last = x; } e = e.parentElement; } }
+    if (!svg && !leg && t.matches('i, b, span') && !t.textContent.trim()) { const c = RV.hex(getComputedStyle(t).backgroundColor); if ([...root.querySelectorAll(RV_LEG)].some(s => RV.legCol(s) === c)) ser(c); }   // a bar drawn without svg
+    if (cell && root.contains(cell)) { const tb = cell.closest('table'), ti = [...root.querySelectorAll('table')].indexOf(tb), G = RV.grid(tb), c = (G[cell.parentElement.rowIndex] || []).indexOf(cell) + 1;
+      if (ti >= 0 && c && RV.span(cell) === 1 && cell.parentElement.children.length > 1) O.push({ k: 'c', v, ti, c, l: RV.colHead(tb, c), n: RV.heads(tb, G).length, lg: S.lang });
+      const tr = cell.parentElement; if (ti >= 0 && tr.parentElement && tr.parentElement.tagName === 'TBODY') { const r = RV.rowKey(tr), id = RV.rowId(tr), R = RV.rowsOf(tb); if (r || id) O.push({ k: 'r', v, ti, r, ...(id ? { id } : {}), n: R.indexOf(tr), rn: R.length, lg: S.lang, l: RV.rowLbl(tr) }); } }
+    if (!svg && !cell) { let e = t, last = '', n = 0; while (e && e !== root && root.contains(e) && n < 3) { const x = RV.txt(e); if (x && x !== last && !e.matches('.rv-eye, style, script')) { const P = RV.path(root, e); if (P) { O.push({ k: 'e', v, ...P, cl: RV.chain(root, e), s: { [S.lang]: RV.sig(root, e) }, ...(mb => mb ? { g: { [S.lang]: RV.head(mb) } } : {})(RV.member(root, e)), lg: S.lang, l: RV.snip(x) }); n++; } last = x; } e = e.parentElement; } }
     if (root !== main) O.push({ k: 'v', v, l: RV.ttl(root) });
     return O;
   },
   toggleX(pg, it, main) {
-    const on = RV.has(pg.k, it); RV.save(c => { c.hx = c.hx || {}; const a = (c.hx[pg.k] || []).filter(x => RV.key(x) !== RV.key(it)); if (!on) { const { sw, ...x } = it; a.push(x); } if (a.length) c.hx[pg.k] = a; else delete c.hx[pg.k]; }, `${pg.k}: ${on ? 'show' : 'hide'} ${it.k} ${it.l || ''}`);
+    const old = RV.hx(pg.k).filter(x => RV.same(x, it, main)).map(RV.key), on = old.length > 0; RV.save(c => { c.hx = c.hx || {}; const a = (c.hx[pg.k] || []).filter(x => !old.includes(RV.key(x))); if (!on) { const { sw, ...x } = it; a.push(x); } if (a.length) c.hx[pg.k] = a; else delete c.hx[pg.k]; }, `${pg.k}: ${on ? 'show' : 'hide'} ${it.k} ${it.l || ''}`);
     if (main && main.isConnected) { RV.applyX(main, pg); RV.barRefresh(pg); } else RP.render();
   },
   /* pointer: outline the piece under the mouse; click: the choice card */
   hl(els) { let o = document.getElementById('rvhl'); if (!o) { o = document.createElement('div'); o.id = 'rvhl'; document.body.appendChild(o); }
     const R = (els || []).map(e => e.getBoundingClientRect()).filter(r => r.width || r.height); if (!R.length) { o.style.display = 'none'; return; }
     const x0 = Math.min(...R.map(r => r.left)), y0 = Math.min(...R.map(r => r.top)), x1 = Math.max(...R.map(r => r.right)), y1 = Math.max(...R.map(r => r.bottom));
-    Object.assign(o.style, { display: 'block', left: x0 - 2 + 'px', top: y0 - 2 + 'px', width: x1 - x0 + 4 + 'px', height: y1 - y0 + 4 + 'px' }); },
+    const z = pageZoom(); Object.assign(o.style, { display: 'block', left: (x0 - 2) / z + 'px', top: (y0 - 2) / z + 'px', width: (x1 - x0 + 4) / z + 'px', height: (y1 - y0 + 4) / z + 'px' }); },   // decision 266: the page is zoomed (text size), the outline is placed in page pixels
   wirePick(main, pg) {
     if (main._rvPick) return; main._rvPick = 1;
     const pass = t => t.closest('.rv-eye, [data-tk], [data-tx], .tt');
@@ -25075,11 +25162,11 @@ Object.assign(RV, {
   },
   pop(x, y, O, main, pg, title) {
     RV.popClose(); const vis = new Set(RV.hidden(pg.k));
-    const st = it => it.k === 'v' ? vis.has(it.v) : RV.has(pg.k, it);
+    const st = it => it.k === 'v' ? vis.has(it.v) : RV.has(pg.k, it, main);
     const p = document.createElement('div'); p.id = 'rvpop'; p.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
     p.innerHTML = `<div class="rvp-h">${ic('eyeoff')}<b>${title || LBL('Hide from the view, presentation and print', 'إخفاء من العرض والتقديم والطباعة')}</b><button class="rvp-x" data-rpx aria-label="${LBL('Close', 'إغلاق')}">×</button></div>
       ${O.map((it, i) => { const off = st(it); return `<button class="rvp-o ${off ? 'off' : ''}" data-ro="${i}">${ic(off ? 'eye' : 'eyeoff')}<span class="rvp-k">${off ? LBL('Show', 'إظهار') : LBL('Hide', 'إخفاء')} · ${LBL(...RV_KIND[it.k])}</span>${it.sw ? `<i style="background:${it.sw}"></i>` : ''}<span class="rvp-l" dir="auto">${h(it.l || '—')}</span></button>`; }).join('') || `<div class="rvp-n">${LBL('Nothing hidden on this page.', 'لا يوجد شيء مخفي في هذه الصفحة.')}</div>`}`;
-    document.body.appendChild(p); const W = p.offsetWidth, H = p.offsetHeight; p.style.left = Math.max(6, Math.min(x + 8, innerWidth - W - 8)) + 'px'; p.style.top = Math.max(6, Math.min(y + 8, innerHeight - H - 8)) + 'px';
+    document.body.appendChild(p); const z = pageZoom(), W = p.offsetWidth * z, H = p.offsetHeight * z; p.style.left = Math.max(6, Math.min(x + 8, innerWidth - W - 8)) / z + 'px'; p.style.top = Math.max(6, Math.min(y + 8, innerHeight - H - 8)) / z + 'px';
     p.querySelectorAll('[data-ro]').forEach(b => { const it = O[+b.dataset.ro]; b.onmouseenter = () => RV.hl(RV.targets(main, it).slice(0, 400)); b.onmouseleave = () => RV.hl([]);
       b.onclick = () => { RV.popClose(); RV.hl([]); if (it.k === 'v') RV.toggle(pg.k, it.v); else RV.toggleX(pg, it, main); }; });
     p.querySelector('[data-rpx]').onclick = () => { RV.popClose(); RV.hl([]); };
@@ -25134,7 +25221,8 @@ RP.fname = pgs => { const ks = [...new Set((pgs || []).filter(Boolean).map(p => 
 RP.print = async keys => {   // keys: the pages to print in report order (default: the page on screen)
   if (RP.printing) return; const AP = [...RP.main(), ...RP.tools().filter(p => p.tool)], K = keys || [S.ui.rpPage];
   // keys = page keys (printed in report order), or sheets {k, pre} (29-Nov-2026: a print set of one page in several states, in the order given – pre() sets the state of that sheet)
-  const set = K.some(x => x && typeof x === 'object'), its = set ? K.map(x => typeof x === 'object' ? x : { k: x }).filter(x => AP.some(p => p.k === x.k)) : AP.filter(p => K.includes(p.k)).map(p => ({ k: p.k })), pgs = its.map(x => AP.find(p => p.k === x.k));   // a portal tool page (Information Check) prints from its own Print button if (!pgs.length) return toast(LBL('Open a report page to print it.', 'افتح صفحة من التقرير لطباعتها.'), 'bad');
+  const set = K.some(x => x && typeof x === 'object'), its = set ? K.map(x => typeof x === 'object' ? x : { k: x }).filter(x => AP.some(p => p.k === x.k)) : AP.filter(p => K.includes(p.k)).map(p => ({ k: p.k })), pgs = its.map(x => AP.find(p => p.k === x.k));   // a portal tool page (Information Check) prints from its own Print button
+  if (!pgs.length) return toast(LBL('Open a report page to print it.', 'افتح صفحة من التقرير لطباعتها.'), 'bad');
   RP.printing = true; RV.popClose(); toast(pgs.length > 1 ? LBL(`Preparing ${pgs.length} pages for printing…`, `جارٍ تجهيز ${pgs.length} صفحة للطباعة…`) : LBL('Preparing the page for printing…', 'جارٍ تجهيز الصفحة للطباعة…'));
   const box = document.createElement('div'); box.id = 'rpPrint'; box.className = 'rps'; box.dir = document.documentElement.dir; box.style.cssText = 'display:block;position:fixed;left:-20000px;top:0'; document.body.appendChild(box);
   try {
@@ -25867,7 +25955,7 @@ const RMR_G = [['D', 'Daily', 'يومي'], ['W', 'Weekly', 'أسبوعي'], ['M'
 /* ranking table: name, share bar, average per day, last day */
 function rpMRrank(list, X, kind, max) {
   const C_ = kind === 'E' ? RMR_C.ew : kind === 'I' ? RMR_C.i : RMR_C.d, tot = sum(list, o => o.avg) || 1, top = list.slice(0, max), rest = list.slice(max), mx = Math.max(1e-9, ...top.map(o => o.avg));
-  const row = (nm, o, cls) => `<tr class="${cls || ''}" data-tp="${rpTip(nm, [[LBL('Average / day', 'المتوسط / يوم'), fmtN(o.avg, 1)], [LBL('Share', 'النسبة'), fmtPct(o.avg / tot, 1)], [LBL('Peak day', 'أعلى يوم'), fmtN(o.pk)], [LBL('Last day', 'آخر يوم'), `${fmtN(o.last)}${kind === 'E' && o.lastI ? ` · ${LBL('idle', 'متوقفة')} ${fmtN(o.lastI)}` : ''}`], kind === 'E' ? [LBL('Idle / day', 'المتوقف / يوم'), fmtN(o.avgI, 1)] : null])}"><td class="rk-n" dir="auto">${h(nm)}</td><td class="rk-b"><i style="width:${(o.avg / mx * 100).toFixed(1)}%;background:${C_}"></i>${kind === 'E' && o.avgI ? `<i class="ei" style="width:${(o.avgI / mx * 100).toFixed(1)}%"></i>` : ''}</td><td class="rk-v" dir="ltr">${fmtN(o.avg, o.avg < 10 ? 1 : 0)}</td><td class="rk-s" dir="ltr">${fmtPct(o.avg / tot, 0)}</td><td class="rk-l" dir="ltr">${fmtN(o.last)}</td></tr>`;
+  const row = (nm, o, cls) => `<tr class="${cls || ''}" data-rid="${h(o.k || '_other')}" data-tp="${rpTip(nm, [[LBL('Average / day', 'المتوسط / يوم'), fmtN(o.avg, 1)], [LBL('Share', 'النسبة'), fmtPct(o.avg / tot, 1)], [LBL('Peak day', 'أعلى يوم'), fmtN(o.pk)], [LBL('Last day', 'آخر يوم'), `${fmtN(o.last)}${kind === 'E' && o.lastI ? ` · ${LBL('idle', 'متوقفة')} ${fmtN(o.lastI)}` : ''}`], kind === 'E' ? [LBL('Idle / day', 'المتوقف / يوم'), fmtN(o.avgI, 1)] : null])}"><td class="rk-n" dir="auto">${h(nm)}</td><td class="rk-b"><i style="width:${(o.avg / mx * 100).toFixed(1)}%;background:${C_}"></i>${kind === 'E' && o.avgI ? `<i class="ei" style="width:${(o.avgI / mx * 100).toFixed(1)}%"></i>` : ''}</td><td class="rk-v" dir="ltr">${fmtN(o.avg, o.avg < 10 ? 1 : 0)}</td><td class="rk-s" dir="ltr">${fmtPct(o.avg / tot, 0)}</td><td class="rk-l" dir="ltr">${fmtN(o.last)}</td></tr>`;
   const oth = rest.length ? { avg: sum(rest, o => o.avg), avgI: sum(rest, o => o.avgI), pk: 0, last: sum(rest, o => o.last), lastI: sum(rest, o => o.lastI) } : null;
   return `<table class="rk"><colgroup><col><col style="width:30%"><col style="width:${S.lang === 'ar' ? 62 : 52}px"><col style="width:34px"><col style="width:${S.lang === 'ar' ? 48 : 46}px"></colgroup><thead><tr><th>${kind === 'E' ? LBL('Equipment', 'المعدة') : kind === 'I' ? LBL('Position', 'الوظيفة') : LBL('Trade', 'الحرفة')}</th><th></th><th title="${LBL('Average per day of the days recorded in detail', 'المتوسط اليومي لأيام التسجيل التفصيلي')}">${LBL('Avg/day', 'متوسط/يوم')}</th><th>%</th><th title="${LBL('Last day recorded in detail', 'آخر يوم مسجل بالتفصيل')}">${LBL('Last', 'آخر يوم')}</th></tr></thead>
     <tbody>${top.map(o => row(listVal('resources', o.k), o)).join('')}${oth ? row(`${LBL('Others', 'أخرى')} (${rest.length})`, oth, 'rk-o') : ''}${!list.length ? `<tr><td colspan="5" class="empty">${X.det.length || !X.firstDet ? LBL('Nothing recorded for this type in this period.', 'لا يوجد تسجيل لهذا النوع في هذه الفترة.') : LBL(`This period holds daily totals only – the split by ${kind === 'E' ? 'equipment type' : 'position'} is recorded from ${D.fmt(X.firstDet)}.`, `هذه الفترة بها إجماليات يومية فقط – التفصيل حسب ${kind === 'E' ? 'نوع المعدة' : 'الوظيفة'} مسجل من ${D.fmt(X.firstDet)}.`)}</td></tr>` : ''}</tbody></table>`;
@@ -26229,7 +26317,7 @@ function rdwPinShow(f, p, hit) {   // the report hover card (#xtip) beside the p
   tp._c = f; tp.dir = S.lang === 'ar' ? 'rtl' : 'ltr'; tp.classList.add('dwp');
   tp.innerHTML = `<b dir="auto"><i class="dwp-c" style="background:${p.c}${p.red ? ';box-shadow:inset 0 0 0 2px #C2410C' : ''}"></i>${h(p.t)}</b>${p.rows.map(([k, v]) => `<span><em>${h(k)}</em><i dir="ltr">${h(v)}</i></span>`).join('')}`;
   const r = f.getBoundingClientRect(), k = r.width / Math.max(1, f.clientWidth), x0 = r.left + hit.x * k, y0 = r.top + hit.y * k; tp.style.display = 'block';
-  const w = tp.offsetWidth, hh = tp.offsetHeight; let x = x0 + 16, y = y0 + 12; if (x + w > innerWidth - 6) x = x0 - w - 16; if (y + hh > innerHeight - 6) y = Math.max(6, y0 - hh - 12); tp.style.left = x + 'px'; tp.style.top = y + 'px';
+  const z = pageZoom(), w = tp.offsetWidth * z, hh = tp.offsetHeight * z; let x = x0 + 16, y = y0 + 12; if (x + w > innerWidth - 6) x = x0 - w - 16; if (y + hh > innerHeight - 6) y = Math.max(6, y0 - hh - 12); tp.style.left = x / z + 'px'; tp.style.top = y / z + 'px';
 }
 
 /* ---------- where the drawings stand – of the total (decision 159: two clear groups, one line per status with its count, share and bar) ---------- */
@@ -26287,9 +26375,10 @@ RP.P.drawings = (el, pg) => {
   const lcd = Math.max(0, ...X.R.filter(r => rdwSt(r) === 'ovr').map(r => N(MOD.drawings.F.reviewOverdue.calc(r))));
   /* fixed progress cards (credit-weighted engineering progress of the Drawings page and the Dashboard) + the key counts */
   const pcard = (v, l, val, sub, c) => `<div class="xc xk d3p" data-v="${v}" data-vl="${h(l)}"><span class="xk-l">${l}</span><div class="d3p-v"><b dir="ltr">${val == null ? '—' : fmtPct(val, 1)}</b><em><s style="width:${Math.min(100, (val || 0) * 100).toFixed(1)}%;background:${c}"></s></em></div><em>${sub}</em></div>`;
-  const k = [pcard('p1', LBL('Design progress', 'إنجاز التصميم'), E.dT || E.nD ? E.dP : null, `${fmtN(E.dT)} ${LBL('required', 'مطلوب')}`, '#0E4A55'),
-    pcard('p2', LBL('Shop drawings progress', 'إنجاز الشوب دروينج'), E.sT || E.nS ? E.sP : null, `${fmtN(E.sT)} ${LBL('required', 'مطلوب')}`, '#2F7BD8'),
-    pcard('p3', LBL('Drawings – overall', 'إنجاز المخططات – الكلي'), E.O, LBL('design + shop, weighted', 'تصميم + تنفيذي، مرجّح'), '#C77C2E'),
+  const rq = n => n ? `${fmtN(n)} ${LBL('required', 'مطلوب')}` : LBL('required quantity not entered', 'الكمية المطلوبة غير مدخلة');   // decision 266: no progress without the required quantity (it read 0.0 %)
+  const k = [pcard('p1', LBL('Design progress', 'إنجاز التصميم'), E.dT ? E.dP : null, rq(E.dT), '#0E4A55'),
+    pcard('p2', LBL('Shop drawings progress', 'إنجاز الشوب دروينج'), E.sT ? E.sP : null, rq(E.sT), '#2F7BD8'),
+    pcard('p3', LBL('Drawings – overall', 'إنجاز المخططات – الكلي'), E.dT || E.sT ? E.O : null, LBL('design + shop, weighted', 'تصميم + تنفيذي، مرجّح'), '#C77C2E'),
     xk('k1', LBL('Required – total', 'المطلوب – الإجمالي'), fmtN(A.tot), `${LBL('design', 'تصميم')} ${fmtN(E.dT)} · ${LBL('shop', 'تنفيذي')} ${fmtN(E.sT)}`),
     xk('k2', LBL('Submitted', 'المقدَّم'), fmtN(A.sub), `${fmtPct(A.tot ? A.sub / A.tot : 0, 0)} · ${LBL('late', 'متأخر')} <b class="neg" dir="ltr">${fmtN(A.late)}</b>`, A.late ? 'bad' : 'ok'),
     xk('k3', LBL('Approved', 'المعتمد'), fmtN(A.apr), `${pS(A.apr)} ${LBL('of submitted', 'من المقدَّم')}`, 'ok'),
@@ -27248,7 +27337,7 @@ RP.P.photos = async (el, pg) => {
     bf.classList.add('rqbf'); bf.innerHTML = RBF.html(defs, st.cat.length || st.src.length) + RBM.btn('photos') + (rpCan('end') && RP_PAGES.some(p => p.k === 'end') ? `<button class="pb-nx" data-rp="end">${LBL('End', 'الختام')} <i>›</i></button>` : '');
     RBF.wire(bf, defs, (k, v) => { st[k] = v; st.i = 0; RP.render(); }, () => { S.ui.ph2 = { d: st.d }; RP.render(); }); RBM.wire(bf, 'photos'); const e = bf.querySelector('[data-rp]'); if (e) e.onclick = () => RP.go('end'); }
   if (!ALL.length) { const msg = !SRC.cfg('photos') ? LBL('Link the project photos folder on Data Collection › Sources & outputs (sub-folders named by date, e.g. 02-Dec-2026), or add photos to the Daily Reports.', 'اربط فولدر صور المشروع من بوابة جمع البيانات › المصادر والمخرجات (مجلدات فرعية باسم التاريخ مثل 02-Dec-2026)، أو أضف صوراً للتقارير اليومية.')
-      : X.err ? (X.err.message || cloudMsg(X.err)) : LBL('No photo found in dated folders (e.g. 02-Dec-2026).', 'لا توجد صور داخل مجلدات بتاريخ (مثال 02-Dec-2026).');
+      : X.err ? (cloudTxt(X.err)) : LBL('No photo found in dated folders (e.g. 02-Dec-2026).', 'لا توجد صور داخل مجلدات بتاريخ (مثال 02-Dec-2026).');
     el.innerHTML = `<div class="ph2"><div class="ph2-ld e">${ic('cam')}<span>${h(msg)}</span>${X.err ? rphRetryH() : ''}</div></div>`;
     rphRetryW(el); return; }
   const P = ALL.filter(p => (!st.cat.length || st.cat.includes(p.cat || '')) && (!st.src.length || st.src.includes(p.src)));
@@ -27276,7 +27365,7 @@ RP.P.photos = async (el, pg) => {
       <div class="ph2-cp"><b dir="auto">${h(capOf(cur) || cur.loc || cur.cat || LBL('Project photo', 'صورة المشروع'))}</b><span>${fmtD(cur.d)}${capOf(cur) && (cur.loc || cur.cat) ? ` · <bdi dir="auto">${h(cur.loc || cur.cat)}</bdi>` : ''}${cur.dr ? ` · ${h(cur.dr)}` : ''}</span></div></div>
       <div class="ph2-fm" data-v="strip" data-vl="${h(LBL('Photos of the date', 'صور التاريخ'))}">${day.map((p, i) => `<button class="${i === st.i ? 'on' : ''}" data-pt="${i}" title="${h(capOf(p) || p.name)}"><img alt="" data-tu="${i}" loading="lazy"></button>`).join('')}</div>`;
   /* decision 153: the photos folder could not be read on this account, only the daily-report photos are shown – say so, with Retry */
-  const wn = X.err && !prt ? `<div class="ph2-wn">${ic('info')}<span>${h(X.err.message || cloudMsg(X.err))}</span>${rphRetryH()}</div>` : '';
+  const wn = X.err && !prt ? `<div class="ph2-wn">${ic('info')}<span>${h(cloudTxt(X.err))}</span>${rphRetryH()}</div>` : '';
   el.innerHTML = `<div class="ph2 ${prt ? 'prt' : ''}">${wn}${tl}<div class="ph2-m"><div class="ph2-c">${stage}</div>${side}</div></div>`;
   if (wn) rphRetryW(el);
   /* images */
@@ -27551,9 +27640,9 @@ const TRB = {
   show(a, k, pinned) {
     if (!a || !a.isConnected) return TRB.hide(true); const c = TRB.el(), html = TRB.card(a, k, pinned); if (!html) return;
     TRB.cur = k; TRB.anchor = a; c.innerHTML = html; c.classList.toggle('pin', !!pinned); c.style.display = 'block';
-    const b = a.getBoundingClientRect(), w = c.offsetWidth, hh = c.offsetHeight; let x = S.lang === 'ar' ? b.left - w + b.width : b.left, y = b.bottom + 6;
+    const b = a.getBoundingClientRect(), z = pageZoom(), w = c.offsetWidth * z, hh = c.offsetHeight * z; let x = S.lang === 'ar' ? b.left - w + b.width : b.left, y = b.bottom + 6;
     if (x + w > innerWidth - 8) x = innerWidth - w - 8; if (x < 8) x = 8; if (y + hh > innerHeight - 8) y = Math.max(8, b.top - hh - 6);
-    c.style.left = x + 'px'; c.style.top = y + 'px';
+    c.style.left = x / z + 'px'; c.style.top = y / z + 'px';
     if (pinned) TRB.wireCard(c, a, k);
   },
   hide(all) { if (TRB.pin && !all) return; const c = document.getElementById('xtrb'); if (c) c.style.display = 'none'; TRB.cur = null; TRB.pin = null; TRB.anchor = null; },
@@ -27660,7 +27749,8 @@ const RPPT = {
     const el = sh.querySelector('.pb-main'); sh.querySelectorAll('.pb-band button').forEach(x => x.classList.add('np'));   // the band keeps its filter values (the slide names the selection)
     try { if (pg.k === 'sim4d') await RP.print4d(el, pg); else { const r = RP.fill(el, pg); if (r && r.then) await r; if (pg.o4d) { await new Promise(r => setTimeout(r, 1200)); O4D.still(el); } } } catch (e) { el.innerHTML = `<div class="rp-ph"><div class="rp-phs">${h(e.message)}</div></div>`; }
     if (pg.k === 'lookahead' || pg.k === 'drawings') await new Promise(r => setTimeout(r, 500));
-    RV.apply(el, pg); RP.rechart(el); el.querySelectorAll('select,button,input').forEach(x => x.classList.add('np'));
+    RV.apply(el, pg); RP.rechart(el); RV.applyX(el, pg);   // decision 266: the charts were drawn again after the hiding, so a hidden series came back on the slide
+    el.querySelectorAll('select,button,input').forEach(x => x.classList.add('np'));
     await Promise.race([Promise.all([...sh.querySelectorAll('img')].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; }))), new Promise(r => setTimeout(r, 8000))]);
     return { host, node: sh.querySelector('.rp-page') };
   },
@@ -33844,29 +33934,32 @@ const RTH = {
   P: {}, id: null, off: false, busy: null, at: 0,
   key: () => 'rpth:' + S.db.id,
   sig() { const c = rpCut() || {}, s = SCH() || {}; return [c._id, c.reportNo, s.dataDate, (S.db.rview || {})._at, (S.db.rpages || {})._at, (S.db.rcover || {})._at, nowISO().slice(0, 10)].join('|'); },   // drawn again with a new cut-off, update, hidden item or day
-  get(k) { if (RTH.id !== S.db.id) { RTH.id = S.db.id; RTH.P = {}; RTH.load(S.db.id); } const x = RTH.P[S.lang + ':' + k]; return x ? x.u : ''; },
+  hid: k => JSON.stringify([RV.hidden(k), RV.hx(k)]),   // decision 266: a picture taken before an item was hidden (or shown again) is not used any more
+  get(k) { if (RTH.id !== S.db.id) { RTH.id = S.db.id; RTH.P = {}; RTH.load(S.db.id); } const x = RTH.P[S.lang + ':' + k]; return x && x.h === RTH.hid(k) ? x.u : ''; },
   async load(id) { const d = await IDB.get('meta', 'rpth:' + id).catch(() => null); if (d && RTH.id === id) { RTH.P = Object.assign(d, RTH.P); Object.keys(RTH.P).forEach(x => { const [l, k] = x.split(':'); if (l === S.lang) RTH.put(k); }); } RTH.ok = id; },
   put(k) { const u = RTH.get(k); if (u) document.querySelectorAll(`[data-th="${k}"]`).forEach(e => { e.innerHTML = `<img src="${u}" alt="">`; }); },
   /* the next page to draw: only when the screen is quiet, and on the whole project of the current cut-off (no slicer, no combined projects) */
   next() {
     if (RTH.off || RTH.busy || RTH.ok !== (S.db || {}).id || S.portal !== 'rp' || !S.user || S.ui.pres || S.ui.rvEdit || RP.printing || document.hidden || document.querySelector('.ov, .rpx-host') || document.documentElement.classList.contains('ph')) return null;
     if (PF.on() || CUTM.view() || Object.values(S.ui.rpF || {}).some(v => v && v.length) || Date.now() - RTH.at < (S.ui.rpHome ? 900 : 9000)) return null;
-    const g = RTH.sig(); return [...RGAL.list('own'), ...RGAL.list('int')].filter(p => p.k !== 'sim4d').find(p => (RTH.P[S.lang + ':' + p.k] || {}).s !== g) || null;
+    const g = RTH.sig(); return [...RGAL.list('own'), ...RGAL.list('int')].filter(p => p.k !== 'sim4d').find(p => { const x = RTH.P[S.lang + ':' + p.k] || {}; return x.s !== g || x.h !== RTH.hid(p.k); }) || null;
   },
   plan() { clearInterval(RTH.t); RTH.t = setInterval(() => { if (S.portal !== 'rp') return clearInterval(RTH.t); const p = RTH.next(); if (p) RTH.busy = RTH.draw(p).finally(() => { RTH.busy = null; }); }, 500); },
   /* the 4D model is too heavy to load only for a picture: its picture is taken when the page is left */
   sim() {
-    if (RTH.off || S.ui.pres || PF.on() || CUTM.view() || S.ui.rpPage !== 'sim4d') return; const f = document.querySelector('#rpPage iframe.o4d-f[data-view="viewer"]'), w = f && f.contentWindow; if (!w || !w.V3 || !w.__KSQ || !w.V3.canvas.width) return;
+    if (RTH.off || S.ui.pres || PF.on() || CUTM.view() || S.ui.rpPage !== 'sim4d') return; const f = document.querySelector('#rpPage iframe.o4d-f[data-view="viewer"]'), w = f && f.getBoundingClientRect().width && f.contentWindow; if (!w || !w.V3 || !w.__KSQ || !w.V3.canvas.width) return;
     try { w.V3.renderNow(); const s = w.V3.canvas, r = Math.max(384 / s.width, 216 / s.height), c = document.createElement('canvas'); c.width = 384; c.height = 216; c.getContext('2d').drawImage(s, (384 - s.width * r) / 2, (216 - s.height * r) / 2, s.width * r, s.height * r);
-      RTH.get('sim4d'); const u = c.toDataURL('image/jpeg', .82); ['ar', 'en'].forEach(l => { RTH.P[l + ':sim4d'] = { s: RTH.sig(), u }; }); IDB.put('meta', RTH.key(), RTH.P).catch(() => { }); } catch (e) { /* no picture: the icon stays */ }
+      RTH.get('sim4d'); const u = c.toDataURL('image/jpeg', .82); ['ar', 'en'].forEach(l => { RTH.P[l + ':sim4d'] = { s: RTH.sig(), h: RTH.hid('sim4d'), u }; }); IDB.put('meta', RTH.key(), RTH.P).catch(() => { }); } catch (e) { /* no picture: the icon stays */ }
   },
   async draw(p) {
-    const id = S.db.id, lg = S.lang, g = RTH.sig(), n = RP.num().indexOf(p), done = u => { if (RTH.id === id && S.db && S.db.id === id) { RTH.P[lg + ':' + p.k] = { s: g, u }; IDB.put('meta', 'rpth:' + id, RTH.P).catch(() => { }); if (u && S.lang === lg) RTH.put(p.k); } };
+    const id = S.db.id, lg = S.lang, g = RTH.sig(), hd = RTH.hid(p.k), n = RP.num().indexOf(p), done = u => { if (RTH.id === id && S.db && S.db.id === id) { RTH.P[lg + ':' + p.k] = { s: g, h: hd, u }; IDB.put('meta', 'rpth:' + id, RTH.P).catch(() => { }); if (S.lang === lg) RTH.put(p.k); } };
     let host; try { const r = await RPPT.page(p, p.grp ? RP.no(p) : n + 1, p.grp || n < 0 ? 0 : RP.num().length); host = r.host; if (!S.db || S.db.id !== id) return;
       let cv; try { cv = await RPPT.snap(r.node, { w: 1280, h: 720, scale: .3 }); } catch (e) { RTH.off = true; return; } done(cv.toDataURL('image/jpeg', .82));   // the browser does not allow the picture (Safari): icons
     } catch (e) { console.warn('page picture', p.k, e); done((RTH.P[lg + ':' + p.k] || {}).u || ''); } finally { if (host) host.remove(); }
   }
 };
+/* hide mode: the picture on the screen goes at once, a new one is drawn in the next quiet moment */
+{ const s0 = RV.save; RV.save = function () { const r = s0.apply(this, arguments); document.querySelectorAll('[data-th] > img').forEach(m => { const k = m.parentNode.dataset.th, p = RP.pages().find(x => x.k === k); if (!RTH.get(k)) m.parentNode.innerHTML = ic((p || {}).i || RPS.ICO[k] || 'file'); }); return r; }; }
 ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { RTH.at = Date.now(); }, { passive: true, capture: true }));
 /* print and PowerPoint draw the same pages: they wait for the picture being drawn */
 { const p0 = RP.print; RP.print = async function () { if (RTH.busy) await RTH.busy; return p0.apply(this, arguments); }; }

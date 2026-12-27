@@ -6006,7 +6006,56 @@ html.rg #rpPage .pb-band:not(.pb-s4) .pb-sb{background:#fff;border-color:transpa
 html.rg #rpPage .pb-band:not(.pb-s4) .pb-rs{background:#0E4A55;color:#fff}
 html.rg #rpPage .pb-band:not(.pb-s4) button:not(.pb-sb,.pb-rs,.pb-nx,.on){background:#fff;color:#0E4A55;border-color:#B4C6CB}html.rg #rpPage .pb-band:not(.pb-s4) button:not(.pb-sb,.pb-rs,.pb-nx) svg{color:inherit}
 html.rg #rpPage .pb-main:not(.pb-bare){background:#F5F7F9}html.rg #rpPage .pb-main :is(.xc,.xk){border-color:transparent;border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.07),0 5px 16px rgba(16,24,40,.06)}html.rg #rpPage .xu{border-radius:12px}
-@media print{#ctb .rg-hm,.rg-home,.rg-seal{display:none!important}}
+@media print{#ctb .rg-hm,.rg-home:not(html),.rg-seal{display:none!important}}
+
+/* ===== DECISION 269 – General Reports portal: users and permissions, preview as a party, print window (src/rperm269.js, src/rprint269.js) ===== */
+/* the headings of the two tables of the page: white on the teal of the report */
+.ru2 table.t th{color:#fff}.ru2 table.t th.c,.ru2 table.t td.c{text-align:center}.ru2 table.t th svg{width:11px;height:11px;vertical-align:-1px;margin-inline-end:3px}
+.ru2-tb .btn svg,.uef2 .btn svg{width:14px;height:14px}
+.rm-n{font-size:12px;color:#8A5200;background:#FFF1D6;border-radius:6px;padding:4px 9px}
+.rm-w.ru2-w{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}
+.rm-f{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:6px}.rm-f .rm-tabs{grid-column:1/-1}.rm-f .search{order:-1}.rm-f .rm-tabs{order:-2}.rm-f .in{height:28px;font-size:12px;padding:2px 8px}
+.rm-tabs{display:flex;gap:2px;border-bottom:1px solid #DCE4E8}
+.rm-tabs button{display:flex;align-items:center;gap:6px;border:0;border-bottom:2px solid transparent;background:none;padding:5px 9px 6px;font:600 12px/1.2 inherit;font-family:inherit;color:#475766;cursor:pointer;white-space:nowrap}
+.rm-tabs button b{font-weight:600;font-size:11px;background:#EDF1F4;border-radius:8px;padding:1px 6px;color:#33424F}
+.rm-tabs button:hover{color:#0E4A55}.rm-tabs button[aria-selected=true]{color:#0E4A55;border-bottom-color:#0E4A55}.rm-tabs button.no b{background:#FFF1D6;color:#8A5200}
+.rm-t .p23-pt{font-size:10px;padding:0 7px}.rm-t .rm-k{color:#A35A00}.rm-t .rm-k svg{width:12px;height:12px;vertical-align:-2px}
+.ru2 .rm-t table.t td{vertical-align:middle}.rm-t .lnk{color:#0E5E6B}
+.rm-c{display:inline-block;min-width:44px;font-size:11px;font-weight:600;border-radius:6px;padding:2px 6px;color:#5B6B7A;font-variant-numeric:tabular-nums}
+.rm-c.f{background:#E2F3EA;color:#156B45}.rm-c.p{background:#E6EFFA;color:#1D5793}.rm-c.w{background:#FFF1D6;color:#8A5200}.rm-c.x{color:#93A1AD}.rm-c svg{width:12px;height:12px;vertical-align:-2px}
+/* the editor */
+.rm-e.ru2-e .ueb{gap:8px;padding:8px 12px 12px}.rm-e .p23-sw{font-size:12px;color:#33424F}.rm-e .ueh .p23-sw{margin-top:3px}
+.rm-pt,.rm-tp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}.rm-pt>span:first-child,.rm-tp>span{color:#475766;font-weight:600}.rm-pt .p23-seg{min-width:270px}.rm-pt .p23-seg button{font-size:12px;padding:4px}.rm-pt em{font-style:normal;color:#8A5200;font-size:11.5px}
+.rm-tp{gap:5px}.rm-tp button{border:1px solid #CBD7DE;background:#fff;color:#22313D;border-radius:6px;padding:4px 9px;font:500 11.5px/1.35 inherit;font-family:inherit;cursor:pointer}.rm-tp button:hover{border-color:#0E4A55}.rm-tp button.on{background:#0E4A55;border-color:#0E4A55;color:#fff}
+.rm-e .ru2-st{font-size:12px;letter-spacing:0;text-transform:none;margin-top:4px;padding:2px 0 3px}
+.rm-r{border:1px solid #DCE4E8;border-radius:8px;padding:7px 10px;background:#fff}.rm-r.on{border-color:#9CC5CB}.rm-r.int.on{border-color:#E3C16B}.rm-r.lock{background:#F5F7F9}
+.rm-r header{display:flex;align-items:center;gap:8px;font-size:12.5px}.rm-r header b{color:#12202B;white-space:nowrap}.rm-r.lock header b{color:#5B6B7A}.rm-r header small{color:#5B6B7A;font-size:11px;flex:1;min-width:0}.rm-r header em{font-style:normal;font-size:11.5px;font-weight:600;color:#33424F}.rm-l{display:grid;place-items:center;width:30px;color:#7B8A97}.rm-l svg{width:15px;height:15px}
+.rm-m{display:flex;gap:16px;flex-wrap:wrap;margin:7px 0 0;font-size:12px}.rm-m label,.rm-pr label{display:flex;align-items:center;gap:6px;cursor:pointer}.rm-m input,.rm-pr input{margin:0;accent-color:#0E4A55}
+.rm-ch{margin-top:7px;display:grid;gap:5px}.rm-ch>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px;align-items:start}.rm-ch>div>.lnk{text-align:start;font-size:11.5px;color:#0E5E6B;padding:3px 0;white-space:normal}.rm-ch span{display:flex;flex-wrap:wrap;gap:4px}.rm-ch.one{display:block}
+.rm-pg{display:inline-flex;align-items:center;gap:5px;border:1px solid #CBD7DE;border-radius:6px;padding:2px 8px;font-size:11.5px;line-height:1.5;background:#fff;color:#33424F;cursor:pointer;user-select:none}.rm-pg input{margin:0;width:13px;height:13px;accent-color:#0E4A55}.rm-pg i{font-style:normal;font-size:10.5px;color:#5B6B7A}.rm-pg.on{background:#E7F2F3;border-color:#9CC5CB;color:#0E3F49;font-weight:600}
+.rm-pr{flex:none;display:flex;border:1px solid #CBD7DE;border-radius:8px;overflow:hidden;font-size:12px}.rm-pr label{flex:1;padding:6px 9px;border-inline-end:1px solid #DCE4E8;color:#33424F}.rm-pr label:last-child{border-inline-end:0}.rm-pr label.on{background:#E7F2F3;color:#0E3F49;font-weight:600}
+.rm-tl{display:grid;gap:7px}.rm-tl .p23-sw{align-items:flex-start;white-space:normal}.rm-tl .p23-sw s{margin-top:2px}.rm-tl b{display:block;font-size:12px;color:#12202B}.rm-tl small{color:#5B6B7A;font-size:11px}
+.rm-e .uef2 .btn{font-size:12px;height:30px}
+.rm-cp{display:grid;gap:2px;max-height:46vh;overflow:auto}.rm-cp label{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}.rm-cp small{color:var(--ink2)}
+/* the preview line */
+.as-bar{flex:none;display:flex;align-items:center;gap:12px;min-height:42px;padding:4px 18px;background:#F6C445;color:#2E2300;font-size:13px}
+.as-t{display:flex;align-items:center;gap:7px}.as-t svg{width:17px;height:17px}.as-p{display:flex;gap:2px;background:rgba(46,35,0,.12);border-radius:8px;padding:3px}.as-p button{border:0;background:none;border-radius:6px;padding:4px 12px;font:600 13px/1.4 inherit;font-family:inherit;color:inherit;cursor:pointer;white-space:nowrap}.as-p button:hover{background:rgba(255,255,255,.35)}.as-p button.on{background:#fff}
+.as-bar select{height:30px;border:1px solid rgba(46,35,0,.35);border-radius:7px;background:#fff;color:#1D1700;font:500 13px inherit;font-family:inherit;padding:0 8px;max-width:260px;min-width:0}.as-s{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.as-x{display:flex;align-items:center;gap:6px;height:30px;border:0;border-radius:7px;background:#2E2300;color:#fff;font:600 13px inherit;font-family:inherit;padding:0 13px;cursor:pointer;white-space:nowrap}.as-x svg{width:14px;height:14px}
+@media (max-width:1180px){.as-s{display:none}.as-x{margin-inline-start:auto}}
+html.ph .as-bar{flex-wrap:wrap;padding:8px 12px;gap:8px}html.ph .as-t{display:none}html.ph .as-p{flex:1 1 100%}html.ph .as-p button{flex:1;padding:4px 2px;font-size:12px}html.ph .as-s{display:none}html.ph .as-bar select{flex:1}
+/* the print window */
+.md.pt9{width:min(720px,100%)}.md.pt9 .mh h3{display:flex;align-items:center;gap:8px}.md.pt9 .mh h3 svg{width:17px;height:17px}
+.pt9-b h4{margin:0 0 7px;font-size:13px;color:var(--ink)}.pt9-b h4:not(:first-child){margin-top:16px}
+.pt9-s{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}.pt9-p{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pt9-b :is(.pt9-s,.pt9-p) button{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:10px 12px;text-align:start;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pt9-b :is(.pt9-s,.pt9-p) button:hover{border-color:var(--acc)}.pt9-b :is(.pt9-s,.pt9-p) button[aria-checked=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:var(--acc-l)}
+.pt9-s svg{width:19px;height:19px;color:var(--acc);margin-bottom:3px}.pt9-b b{font-size:13.5px}.pt9-b small{font-size:12px;color:var(--ink2);display:block;overflow-wrap:anywhere}
+.pt9-b .pt9-p button{flex-direction:row;align-items:center;gap:14px}.pt9-p i{flex:none;display:block;border:1.5px solid var(--acc);border-radius:2px;background:#fff;box-shadow:inset 0 5px 0 -1px var(--acc)}.pt9-p i.A4{width:42px;height:30px}.pt9-p i.A3{width:59px;height:42px}.pt9-p span{min-height:58px;display:flex;flex-direction:column;justify-content:center}
+.pt9-c{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;display:grid;gap:7px;max-height:36vh;overflow:auto}.pt9-c>div:not(.pt9-h){display:grid;grid-template-columns:128px minmax(0,1fr);gap:8px;align-items:start}.pt9-c span{display:flex;flex-wrap:wrap;gap:5px}.pt9-c .lnk{text-align:start;font-size:12.5px;padding:2px 0}.pt9-h{display:flex;gap:16px}.pt9-c .rm-pg{font-size:12.5px;padding:3px 9px}
+.pt9-t{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink2)}.pt9-n{font-size:13px;color:var(--ink2)}.pt9-n b{color:var(--ink)}
+html[data-thm=dark] .pt9-c .rm-pg{background:var(--card);color:var(--ink);border-color:var(--line)}html[data-thm=dark] .pt9-c .rm-pg.on{background:var(--acc-l);color:var(--ink);border-color:var(--acc)}html[data-thm=dark] .pt9-c .rm-pg i{color:var(--ink2)}
+html.ph .pt9-s,html.ph .pt9-p{grid-template-columns:1fr}html.ph .pt9-c>div:not(.pt9-h){grid-template-columns:1fr;gap:3px}
+@media print{.as-bar{display:none!important}}
 
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
@@ -8252,7 +8301,8 @@ const FULL_PERMS = [...ALL_PERMS, PV];
 /* decision 243: the internal pages of the contracting company (subcontractors, purchase orders, site store) and the delay notices are for accounts of party "contractor" only.
    A right given by mistake to a consultant / owner / other account – or to one whose party is not set yet – has no effect. A sign-in without a platform account (emergency) is the contractor. */
 const INT_PAGES = ['subinv', 'po', 'store'], INT_PERMS = new Set([...PERM_NEW172, 'nod']);
-const isCtr = () => { if (!S.user || !S.user.pu || (S.db && S.db.kind === 'portal')) return true;   // 247: who may open a company portal is decided by its own grants
+const isCtr = () => { if (S.ui.asU && S.portal === 'rp') return S.ui.asU.pty === 'ctr';   // decision 269: preview as another reader
+  if (!S.user || !S.user.pu || (S.db && S.db.kind === 'portal')) return true;   // 247: who may open a company portal is decided by its own grants
   const u = PU.get(S.user.pu) || live((S.db && S.db.pusers) || []).find(x => x._id === S.user.pu); return !!u && (!!u.pman || u.party === 'ctr'); };
 const _ctrC = new WeakMap();
 const ctrOnly = ps => { if (isCtr()) return ps; if (!_ctrC.has(ps)) _ctrC.set(ps, ps.filter(k => !INT_PERMS.has(k))); return _ctrC.get(ps); };
@@ -21438,13 +21488,23 @@ const RP_XPERM = [{ k: 'rcfg', en: 'Customise the report: hide mode (hide any in
 const rpCo = (id, p) => (S.lang === 'ar' && id.nameAr ? id.nameAr : id.name || id.nameAr || (p && p.contractor) || '');   // company name from the project database (Project setup › Company identity), in the report language
 const RP_ALL = [...RP_PAGES.map(p => p.k), 'checks', 'rusers', 'rcfg', 'rprint'];
 const rpinHash = (id, pin) => SHA256(`dcp-r:${id}:${String(pin).trim()}`);
-const rpHas = (u, k) => { const P = (u && u.perms) || []; if (P.includes('rusers')) return true;   // 28-Nov-2026 (decision 123): the portal manager ('rusers') holds every page, tool and action
+/* decision 269 (27-Dec-2026, src/rperm269.js): the party of the account decides before its permissions – the company reports (RP_INT) are for accounts of the
+   contractor only, whatever is ticked; owner / consultant / other never hold a management right (RP_CTR). An account that is not classified yet keeps its
+   project report and tools, without the company reports. No account and no record (emergency access) = the contractor; an old portal-only manager = the contractor. */
+const RP_INT = ['ifin', 'ideps', 'istore', 'iproc'], RP_CTR = ['rusers', 'rcfg', 'checks'];
+const rpPty = u => { if (!u) return ''; if (u.pty != null) return u.pty; if (u.pman) return 'ctr';
+  if (u.pu) { const a = u._pu || PU.get(u.pu) || live((S.db && S.db.pusers) || []).find(x => x._id === u.pu); return !a ? '' : a.pman ? 'ctr' : PU.pty(a); }
+  return !(u.id || u._id) || (u.perms || []).includes('rusers') ? 'ctr' : ''; };
+const rpMe = () => S.ui.asU || S.user;   // the reader the portal is drawn for: the signed-in user, or the one being previewed
+const rpHas = (u, k) => { const P = (u && u.perms) || [], pt = rpPty(u), out = !!pt && pt !== 'ctr';
+  if (RP_INT.includes(k)) return pt === 'ctr' && (P.includes('rusers') || P.includes(k)); if (out && RP_CTR.includes(k)) return false;
+  if (P.includes('rusers') && !out) return true;   // 28-Nov-2026 (decision 123): the portal manager ('rusers') holds every page, tool and action
   if (k === 'checks') return ((u || {}).pv || 0) >= 8 && P.includes('checks');   // Information Check: only when the portal manager ticked it (users saved before 28-Nov-2026 lose it – decision 123)
   if (k === 'rprint') return P.includes('rprint');   // print: only the users the portal manager chose
-  if (P.includes(k)) return true;
+  if (P.includes(k) || (P.includes('rp_all') && RP_OBJ.has(k))) return true;   // rp_all = the full project report, with the pages added later
   const old = x => !u.pv && !!RP_IMPLIED[x] && P.includes(RP_IMPLIED[x]), v3 = x => (u.pv || 0) < 3 && (RP_IMPLIED3[x] || []).some(y => P.includes(y) || old(y));
   if (old(k) || v3(k)) return true; if ((u.pv || 0) < 5 && (RP_IMPLIED5[k] || []).some(y => P.includes(y) || old(y) || v3(y))) return true; if ((u.pv || 0) < 6 && (RP_IMPLIED6[k] || []).some(y => P.includes(y) || old(y) || v3(y) || ((u.pv || 0) < 4 && (RP_IMPLIED4[y] || []).some(z => P.includes(z))))) return true; if ((u.pv || 0) < 7 && (RP_IMPLIED7[k] || []).some(y => P.includes(y) || old(y) || v3(y))) return true; return (u.pv || 0) < 4 && (RP_IMPLIED4[k] || []).some(y => P.includes(y) || old(y) || v3(y)); };
-const rpCan = k => !!S.user && rpHas(S.user, k);
+const rpCan = k => !!S.user && rpHas(rpMe(), k);
 const rpLbl = p => LBL(p.en, p.ar);
 const fmtPct = (x, d = 1) => isNum(x) ? `${(x * 100).toFixed(d)}%` : '—';
 
@@ -21484,7 +21544,7 @@ const RP = {
     const mp = app.querySelector('[data-mypin]'); if (mp) mp.onclick = RP.changeMyPin;
     app.querySelector('[data-out]').onclick = () => { S.ui.pres = null; S.ui.rvEdit = false; signOut(); };
     if (typeof SCR !== 'undefined') SCR.wireIn(app);
-    const pp = app.querySelector('[data-rpprint]'); if (pp) pp.onclick = () => RP.print();
+    const pp = app.querySelector('[data-rpprint]'); if (pp) pp.onclick = () => RP.printDialog({ scope: 'page' });   // decision 269
     app.querySelector('[data-rppres]').onclick = () => RP.presDialog();
     const ce = app.querySelector('[data-rvedit]'); if (ce) ce.onclick = () => { S.ui.rvEdit = !S.ui.rvEdit; RP.render(); };
     if (edit) RV.wireBar(app, pg);
@@ -24904,7 +24964,7 @@ RP.P.lookahead = (el, pg) => {
     const op = S.ui.laTb !== false, tl = el.querySelector('[data-lat]'); tl.classList.toggle('off', !op);
     tl.innerHTML = `<div class="la-th"><b>${LBL('Look-ahead', 'الأعمال القادمة')} · ${laWinT(wk, XV.dd, WE)}</b><span dir="ltr">${D_fmt(XV.dd)} → ${D_fmt(WE)}</span><span class="xsub">${fmtN(R.length)} ${LBL('activities', 'نشاط')}</span><button class="la-tg" data-latb title="${op ? LBL('Hide the table', 'إخفاء الجدول') : LBL('Show the table', 'إظهار الجدول')}">${op ? '⟨' : '⟩'}</button></div>${op ? (R.length ? tree : `<div class="empty">${LBL('No activity in this window and selection.', 'لا توجد أنشطة في هذه الفترة والاختيار.')}</div>`) : ''}`;
     el._lap = { X: XV, cyB, R, H, wt, wk, WE, fx, kp: { val, md, bac, pours: pS + pC, pS, pC, nOv, ms: mss.length } };
-    const pr = el.querySelector('[data-lapr]'); if (pr) pr.onclick = () => RP.laPrint(el);
+    const pr = el.querySelector('[data-lapr]'); if (pr) pr.onclick = () => RP.printDialog({ scope: 'meet' });   // decision 269: the paper is chosen there
     el.querySelectorAll('[data-law]').forEach(b => b.onclick = () => { S.ui.laW = +b.dataset.law; S.ui.laTo = null; paint(); });
     el.querySelectorAll('[data-lab]').forEach(b => b.onclick = () => { S.ui.laB = b.dataset.lab; paint(); });
     el.querySelectorAll('[data-lafx]').forEach(b => b.onclick = () => { S.ui.laFx = b.dataset.lafx; paint(); });
@@ -25259,25 +25319,11 @@ RP.print = async keys => {   // keys: the pages to print in report order (defaul
     window.print();
   } finally { document.body.classList.remove('printing'); if (!RP.keepPrint) box.remove(); RP.printing = false; }
 };
-/* whole report (button on the cover): choose the pages */
-RP.printDialog = () => {
-  const all = RP.main(), sel = new Set((S.ui.prSel || all.map(p => p.k)).filter(k => all.some(p => p.k === k)));
-  modal({ title: LBL('Print the report – choose the pages', 'طباعة التقرير – اختر الصفحات'), size: 'lg', body: `<div class="pr-d"><div class="muted small">${LBL('Each page prints on one A4 landscape sheet with the report header and footer, as it is set now: filters, update, side choices and hidden items.', 'كل صفحة تُطبع على ورقة A4 أفقية بترويسة التقرير وتذييله، بالحالة الحالية: الفلاتر والتحديث واختيارات الجانب والعناصر المخفية.')}</div>
-      <div class="pr-sh"><span class="sp"></span><button class="btn sm ghost" data-sa="1">${LBL('All', 'الكل')}</button><button class="btn sm ghost" data-sa="0">${LBL('None', 'لا شيء')}</button></div>
-      <div class="pr-ss pr-flat">${all.map((p, i) => { const n = RV.count(p.k); return `${p.grp && !(all[i - 1] || {}).grp ? `<div class="pr-gh">${ic('cube')}${LBL('4D & vertical progress – separate pages, included where ticked', 'صفحات 4D والتقدم الرأسي – صفحات منفصلة تُضم عند اختيارها')}</div>` : ''}<label><input type="checkbox" data-pk="${p.k}" ${sel.has(p.k) ? 'checked' : ''}><span dir="ltr">${RP.no(p)}</span><b>${rpLbl(p)}</b>${n ? `<em>${n} ${LBL('hidden', 'مخفي')}</em>` : ''}</label>`; }).join('')}</div></div>`,
-    foot: `<span class="muted small" data-pcn></span><span class="sp"></span><button class="btn pri" data-prgo>${ic('print')}${LBL('Print', 'طباعة')}</button>`,
-    onMount: (el, close) => {
-      const keys = () => all.map(p => p.k).filter(k => (el.querySelector(`[data-pk="${k}"]`) || {}).checked);
-      const cnt = () => { const n = keys().length; el.querySelector('[data-pcn]').textContent = `${n} ${LBL('pages', 'صفحة')}`; el.querySelector('[data-prgo]').disabled = !n; }; cnt();
-      el.querySelectorAll('[data-pk]').forEach(c => c.onchange = cnt);
-      el.querySelectorAll('[data-sa]').forEach(b => b.onclick = () => { el.querySelectorAll('[data-pk]').forEach(c => { c.checked = b.dataset.sa === '1'; }); cnt(); });
-      el.querySelector('[data-prgo]').onclick = () => { const k = keys(); if (!k.length) return; S.ui.prSel = k; close(); RP.print(k); };
-    } });
-};
+/* choosing what to print, the paper: RP.printDialog – src/rprint269.js (decision 269) */
 { const base = RP.P.cover; RP.P.cover = (el, pg) => { base(el, pg); if (S.ui.pres || el.closest('.rpp') || !rpCan('rprint')) return; const r = el.querySelector('.op-tb'); if (!r) return;   // 05-Dec-2026: on the render, beside the report type
   r.insertAdjacentHTML('beforeend', `<button class="op-prb" data-prall title="${LBL('Print the whole report or chosen pages', 'طباعة التقرير كاملاً أو صفحات مختارة')}">${ic('print')}${LBL('Print report', 'طباعة التقرير')}</button>`);
-  r.querySelector('[data-prall]').onclick = RP.printDialog; }; }
-document.addEventListener('keydown', e => { if (S.portal !== 'rp' || S.ui.pres || !(e.ctrlKey || e.metaKey) || (e.key || '').toLowerCase() !== 'p') return; const pg = RP.pages().find(p => p.k === S.ui.rpPage && !p.admin); if (!pg) return; e.preventDefault(); RP.print([pg.k]); }, true);
+  r.querySelector('[data-prall]').onclick = () => RP.printDialog({ scope: 'all' }); }; }
+document.addEventListener('keydown', e => { if (S.portal !== 'rp' || S.ui.pres || !(e.ctrlKey || e.metaKey) || (e.key || '').toLowerCase() !== 'p') return; const pg = RP.pages().find(p => p.k === S.ui.rpPage && !p.admin); if (!pg) return; e.preventDefault(); if (!document.querySelector('.ov')) RP.printDialog({ scope: 'page' }); }, true);
 
 /* decision 156 (07-Dec-2026): the 4D title band has no filters – building, level, planned / actual, look-ahead and its basis are all on the model itself; RP.s4sync finds no [data-4f] box and returns */
 /* 4D page (22-Nov-2026): the page filters in the title band – building, level, show (planned / actual), look-ahead – driving the 4D app in its frame */
@@ -26459,9 +26505,7 @@ RP.P.drawings = (el, pg) => {
 
 /* ===== REPORTS & 4D PORTAL – administration (28-Nov-2026, decision 123) =====
    - Users & visits (portal manager only, icon in the top bar): one screen with two tabs
-       · Users & permissions – the report users with their PIN (shown to the portal manager), access, last visit; editor of the selected / new user:
-         identity, PIN (current shown on demand, new PIN, suggest), Portal manager button, access templates, Grant all / Remove all,
-         permissions by group (report pages, 4D group, actions: print / customise, portal tools: Information Check / report sources);
+       · Users & permissions – by party and report type: src/rperm269.js (decision 269);
        · Visit history – who signed in to the portal, when, how long, from which device, the pages viewed (with the time on each) and what was printed.
    - Visit log RVIS (db.rvisits, merged per sign-in in mergeDB – core.js): one entry per sign-in, the pages in the order they were opened, prints.
    - Print permission 'rprint': the Print buttons (top bar, cover "Print report", presentation "Print these pages", Look-Ahead meeting sheet, Ctrl / Cmd + P) work only for the users the portal manager chose.
@@ -26506,38 +26550,8 @@ setInterval(() => { if (S.portal === 'rp') RVIS.beat(); }, 60000);
 /* ---------- print permission ---------- */
 const rpNoPrint = () => toast(LBL('Printing is not enabled for your user – ask the portal manager.', 'الطباعة غير مفعّلة لمستخدمك – اطلبها من مدير البوابة.'), 'warn');
 { const p0 = RP.print; RP.print = async keys => { if (!rpCan('rprint')) return rpNoPrint(); try { RVIS.print((keys || [S.ui.rpPage]).map(x => (x && x.k) || x)); } catch (e) { } return p0(keys); }; }
-{ const d0 = RP.printDialog; RP.printDialog = () => rpCan('rprint') ? d0() : rpNoPrint(); }
 { const l0 = RP.laPrint; RP.laPrint = async el => { if (!rpCan('rprint')) return rpNoPrint(); try { RVIS.print(['lookahead-sheet']); } catch (e) { } return l0(el); }; }
 
-/* ---------- permissions of a report user ---------- */
-const RU_GROUPS = () => [
-  ['pages', LBL('Report pages', 'صفحات التقرير'), 'doc', rpAllPg().filter(p => !p.grp).map(p => p.k)],   // hidden pages stay in the editor (decision 125), so saving a user keeps them
-  ['g4', LBL('4D group', 'مجموعة 4D'), 'cube', rpAllPg().filter(p => p.grp).map(p => p.k)],
-  ['act', LBL('Actions', 'الإجراءات'), 'print', ['rprint', 'rcfg']],
-  ['tools', LBL('Portal tools', 'أدوات البوابة'), 'gear', ['checks']]];
-const RU_ALLK = () => RU_GROUPS().flatMap(g => g[3]);
-const RU_PAGEK = () => rpAllPg().map(p => p.k);
-const RU_DESC = {
-  rprint: ['Print / PDF – the Print button of every page, “Print report” on the cover, “Print these pages” of the presentation and the Look-Ahead meeting sheet', 'الطباعة / PDF – زر الطباعة في كل صفحة، «طباعة التقرير» في الغلاف، «طباعة هذه الصفحات» في العرض التقديمي، وجدول اجتماع الأعمال القادمة'],
-  rcfg: ['Customise – Hide mode (hide any information for every user), the delay summaries and the default presentation pages', 'التخصيص – وضع الإخفاء (إخفاء أي معلومة لكل المستخدمين)، ملخصات التأخير وصفحات العرض الافتراضية'],
-  checks: ['Information Check – programme health of the latest update, report data checks and the failing Data Collection checks (icon in the top bar)', 'فحص المعلومات – جودة برنامج آخر تحديث، فحوص بيانات التقرير وفحوص جمع البيانات غير المستوفاة (أيقونة في الشريط العلوي)'],
-  rusers: ['Portal manager – every page, tool and action, the users & permissions and the visit history (only the portal manager sees them)', 'مدير البوابة – كل الصفحات والأدوات والإجراءات، المستخدمون والصلاحيات وسجل الزيارات (لا يراها إلا مدير البوابة)']
-};
-const RU_SHORT = { rprint: ['Print / PDF', 'الطباعة / PDF'], rcfg: ['Customise', 'التخصيص'], checks: ['Information Check', 'فحص المعلومات'], rusers: ['Portal manager', 'مدير البوابة'] };
-const ruName = k => { const p = rpAllPg().find(x => x.k === k) || RP_ADMIN.find(x => x.k === k); return RU_SHORT[k] ? LBL(...RU_SHORT[k]) : p ? (p.t ? LBL(...p.t) : rpLbl(p)) + (p.hid ? ` (${LBL('hidden', 'مخفية')})` : '') : k; };
-const ruNo = k => { const p = rpAllPg().find(x => x.k === k); return p && !p.hid ? (p.grp ? '4D' : RP.no(p)) : ''; };
-/* access templates: fill the boxes in one click (the boxes can still be changed) */
-const RU_TPL = () => { const pages = RU_PAGEK(); return [
-  ['view', LBL('Owner / consultant – view only', 'المالك / الاستشاري – عرض فقط'), pages],
-  ['viewp', LBL('Owner / consultant – view and print', 'المالك / الاستشاري – عرض وطباعة'), [...pages, 'rprint']],
-  ['team', LBL('Project team – planning & control', 'فريق المشروع – التخطيط والتحكم'), [...pages, 'rprint', 'rcfg', 'checks']],
-  ['sum', LBL('Management summary', 'ملخص للإدارة'), ['cover', 'layout', 'update', 'critical', 'delays', 'lookahead', 'sim4d', 'finance', 'end']]]; };
-const ruEff = u => (u.perms || []).includes('rusers') ? new Set([...RU_ALLK(), 'rusers']) : new Set([...RU_ALLK()].filter(k => rpHas(u, k)));   // what the user can open now (older users: pages added later)
-const ruMgr = u => (u.perms || []).includes('rusers');
-const ruChips = u => { if (ruMgr(u)) return `<span class="bdg warn">${ic('key')}${LBL('Portal manager', 'مدير البوابة')}</span>`;
-  const E = ruEff(u), pg = RU_PAGEK().filter(k => E.has(k)), all = RU_PAGEK().length;
-  return [`<span class="bdg ${pg.length === all ? 'ok' : 'info'}"${TIP.a(LBL('Report pages', 'صفحات التقرير'), pg.map(ruName).join(' · ') || '—')}>${ic('doc')}${pg.length === all ? LBL('All pages', 'كل الصفحات') : `${fmtN(pg.length)} / ${fmtN(all)}`}</span>`,
-    ...['rprint', 'rcfg', 'checks'].filter(k => E.has(k)).map(k => `<span class="bdg ru-x"${TIP.a(LBL(...RU_SHORT[k]), LBL(...RU_DESC[k]))}>${ic({ rprint: 'print', rcfg: 'eyeoff', checks: 'check' }[k])}${LBL(...RU_SHORT[k])}</span>`)].join(' '); };
 const ruDur = s => { if (s == null) return '—'; s = Math.round(s); if (s < 60) return LBL(`${s} s`, `${s} ث`); const m = Math.round(s / 60); if (m < 60) return LBL(`${m} min`, `${m} د`); const hh = Math.floor(m / 60), mm = m % 60; return LBL(`${hh} h ${String(mm).padStart(2, '0')}`, `${hh} س ${String(mm).padStart(2, '0')} د`); };
 const ruWhen = iso => iso ? `${D.fmt(iso.slice(0, 10))} <span class="muted">${new Date(iso).toTimeString().slice(0, 5)}</span>` : '—';
 
@@ -26555,89 +26569,7 @@ RP.P.rusers = el => {
   if (st.tab === 'visits') return ruVisits(el, st, V);
   ruUsers(el, st, all, lastOf, cntOf, V);
 };
-function ruUsers(el, st, all, lastOf, cntOf, V) {
-  if (st.sel !== 'new' && !all.some(u => u._id === st.sel)) st.sel = all.length ? (all.find(u => u._id === S.user.id) || all[0])._id : 'new';
-  const mgrs = all.filter(u => u.active !== false && ruMgr(u)).length, prn = all.filter(u => u.active !== false && ruEff(u).has('rprint')).length, noPin = all.filter(u => u.active !== false && !PINV.dec(u)).length;
-  el.querySelector('[data-tb]').innerHTML = `<div class="ru2-k">${[[LBL('Active', 'نشط'), `${fmtN(all.filter(u => u.active !== false).length)} / ${fmtN(all.length)}`], [LBL('Portal managers', 'مديرو البوابة'), fmtN(mgrs)], [LBL('Can print', 'لهم الطباعة'), fmtN(prn)], [LBL('PIN not viewable yet', 'رمز غير ظاهر بعد'), fmtN(noPin), noPin ? 'warn' : '']].map(([k, x, c]) => `<span class="${c || ''}">${k} <b>${x}</b></span>`).join('')}</div>${live(S.db.pusers || []).length ? (n => `<span class="bdg ${n ? 'warn' : 'navy'} pu-hint"${TIP.a(LBL('Platform users', 'مستخدمو المنصة'), LBL('New users are defined once on the front screen › Platform users (email + one PIN) and given this project; they appear here to be activated with their permissions.', 'المستخدمون الجدد يُعرَّفون مرة واحدة من الواجهة › مستخدمو المنصة (إيميل + رقم سري واحد) ويُمنحون هذا المشروع؛ ويظهرون هنا للتفعيل وتحديد الصلاحيات.'))}>${ic('globe')}${n ? `${LBL('Awaiting activation', 'بانتظار التفعيل')} <b>${fmtN(n)}</b>` : LBL('Users are added on the front screen', 'المستخدمون يُضافون من الواجهة')}</span>`)(all.filter(u => u._pend).length) : `<button class="btn pri sm" data-add>${ic('plus')}${LBL('Add user', 'إضافة مستخدم')}</button>`}`;
-  el.querySelector('[data-body]').innerHTML = `<div class="ru2-w"><section class="ru2-l"><div class="usb"><input class="in search" data-q placeholder="${h(LBL('Search name or title…', 'بحث بالاسم أو الصفة…'))}" value="${h(st.q)}"><div class="seg">${[['active', LBL('Active', 'النشطون')], ['all', LBL('All', 'الكل')], ['off', LBL('Inactive', 'غير نشط')]].map(([k, l]) => `<button class="${st.show === k ? 'on' : ''}" data-sh="${k}">${l}</button>`).join('')}</div></div>
-      <div class="tw ru2-t"><table class="t"><colgroup><col><col style="width:84px"><col style="width:38%"><col style="width:104px"></colgroup><thead><tr><th>${LBL('User', 'المستخدم')}</th><th${TIP.a(LBL('PIN', 'الرمز'), LBL('The personal PIN of the user – shown to the portal manager only. Click the eye to show it.', 'رمز الدخول الشخصي – يظهر لمدير البوابة فقط. اضغط العين لإظهاره.'))}>${LBL('PIN', 'الرمز')}</th><th>${LBL('Access', 'الصلاحيات')}</th><th>${LBL('Last visit', 'آخر زيارة')}</th></tr></thead><tbody data-ub></tbody></table></div></section>
-    <section class="ru2-e" data-ed></section></div>`;
-  const drawL = () => {
-    const q = st.q.toLowerCase(), rows = all.filter(u => (st.show === 'all' || (st.show === 'off') === (u.active === false)) && (!q || `${u.name} ${u.title || ''}`.toLowerCase().includes(q)));
-    el.querySelector('[data-ub]').innerHTML = rows.map(u => { const pin = PINV.dec(u), eye = st.eye.has(u._id), lv = lastOf[u._id] || lastOf[u.name], nv = (cntOf[u._id] || 0) + (lastOf[u._id] ? 0 : cntOf[u.name] || 0);
-      return `<tr data-id="${u._id}" class="cl ${st.sel === u._id ? 'sel' : ''} ${u.active === false ? 'off' : ''}"><td><div class="usn"><i class="usd ${lv && lv.live ? 'on' : ''}"></i><div><b>${h(u.name)}</b>${S.user.id === u._id ? ` <span class="bdg ok">${T('u_you')}</span>` : ''}${u.active === false ? ` <span class="bdg">${T('u_inactive')}</span>` : ''}${PU.chip(u)}<div class="tiny muted">${h(u.title || '')}</div></div></div></td>
-        <td class="uspin">${u._pu ? PU.pinCell(u) : pin ? `<span class="mono">${eye ? h(pin) : '••••'}</span><button class="btn sm ghost" data-eye="${u._id}" title="${h(eye ? LBL('Hide', 'إخفاء') : LBL('Show PIN', 'إظهار الرمز'))}">${ic(eye ? 'eyeoff' : 'eye')}</button>` : `<span class="muted tiny"${TIP.a(LBL('PIN not viewable yet', 'الرمز غير ظاهر بعد'), LBL('Set before the portal kept PINs for the manager – shown after the next sign-in of this user, or set a new PIN.', 'حُدد قبل أن تحتفظ البوابة بالرموز – يظهر بعد الدخول التالي لهذا المستخدم، أو حدد له رمزاً جديداً.'))}>—</span>`}</td>
-        <td class="usc">${u._pu && u._pu.pman ? `<span class="bdg warn">${ic('key')}${LBL('Everything (platform manager)', 'كل الصلاحيات (مدير المنصة)')}</span>` : u._pend ? `<span class="muted tiny">${LBL('activate and choose the access ›', 'فعّله واختر الصلاحيات ›')}</span>` : ruChips(u)}</td><td class="tiny">${lv ? `<span title="${h(TS(lv.in, 16))}">${h(agoTxt(lv.live ? nowISO() : lv.end || lv.in))}</span><button class="lnk ru2-vn" data-vu="${u._id}" title="${h(LBL('Open the visits of this user', 'فتح زيارات هذا المستخدم'))}">${fmtN(nv)} ${LBL('visits', 'زيارة')} ›</button>` : `<span class="muted">${LBL('never', 'لم يدخل')}</span>`}</td></tr>`; }).join('') || `<tr><td colspan="4" class="empty">${LBL('No report users yet – add the first one (it becomes the portal manager).', 'لا يوجد مستخدمون بعد – أضف أول مستخدم (ويكون مدير البوابة).')}</td></tr>`;
-    el.querySelectorAll('[data-ub] tr[data-id]').forEach(tr => tr.onclick = e => { const eb = e.target.closest('[data-eye]'); if (eb) { const id = eb.dataset.eye; st.eye.has(id) ? st.eye.delete(id) : st.eye.add(id); return drawL(); }
-      const vb = e.target.closest('[data-vu]'); if (vb) { st.tab = 'visits'; st.fu = vb.dataset.vu; return RP.P.rusers(el); } st.sel = tr.dataset.id; drawL(); drawE(); });
-  };
-  const drawE = () => ruEditor(el.querySelector('[data-ed]'), st.sel === 'new' ? null : all.find(u => u._id === st.sel), st, el);
-  drawL(); drawE();
-  el.querySelector('[data-q]').oninput = e => { st.q = e.target.value; drawL(); };
-  el.querySelectorAll('[data-sh]').forEach(b => b.onclick = () => { st.show = b.dataset.sh; el.querySelectorAll('[data-sh]').forEach(x => x.classList.toggle('on', x === b)); drawL(); });
-  const ad = el.querySelector('[data-add]'); if (ad) ad.onclick = () => { st.sel = 'new'; drawL(); drawE(); };
-}
-function ruEditor(box, u, st, root) {
-  const isNew = !u, first = !live(S.db.rusers || []).length;
-  const r = isNew ? { _id: 'ru_' + uid(), name: '', title: '', perms: first ? ['rusers', ...RU_PAGEK()] : RU_TPL()[0][2].slice(), active: true } : clone(u);
-  const P = isNew ? new Set(r.perms) : ruEff(u), cur = isNew ? '' : PINV.dec(u); if (ruMgr(r)) P.add('rusers');
-  const mgr = () => P.has('rusers'), ALL = RU_ALLK(), pu = r._pu || null, pman = !!(pu && pu.pman);   // platform account (01-Dec-2026): identity and PIN from the front screen; activation + access here
-  if (r._pend) { P.clear(); RU_TPL()[0][2].forEach(k => P.add(k)); }
-  const tplOf = () => { if (mgr()) return ''; const t = RU_TPL().find(([, , ks]) => ks.length === [...P].filter(k => ALL.includes(k)).length && ks.every(k => P.has(k))); return t ? t[0] : ''; };
-  const draw = () => {
-    const self = r._id === S.user.id, n = ALL.filter(k => P.has(k)).length, tp = tplOf();
-    box.innerHTML = `<div class="ueh"><div><h3>${isNew ? LBL('New report user', 'مستخدم تقرير جديد') : h(r.name)}</h3><span class="tiny muted">${isNew ? (first ? LBL('The first user is the portal manager.', 'أول مستخدم هو مدير البوابة.') : LBL('Fill the name and the PIN, choose the access, then Save.', 'أدخل الاسم والرمز، اختر الصلاحيات، ثم احفظ.')) : `${h(r.title || '')}${u._by ? ` · ${LBL('last change', 'آخر تعديل')}: ${h(String(u._by).replace(/ \(.*\)$/, ''))} <bdi>${h(TS(u._at, 10))}</bdi>` : ''}`}</span></div>
-        <button class="btn umgr ${mgr() ? 'on' : ''}" ${pman ? 'hidden' : ''} data-mgr${TIP.a(LBL('Portal manager', 'مدير البوابة'), LBL(...RU_DESC.rusers) + '. ' + LBL('Click again to take it back (the other boxes stay).', 'اضغط مرة أخرى لسحبها (تبقى باقي الخانات).'), { warn: LBL('At least one active portal manager must remain.', 'يجب أن يبقى مدير بوابة نشط واحد على الأقل.') })}>${ic('key')}${LBL('Portal manager', 'مدير البوابة')}${mgr() ? ' ✓' : ''}</button></div>
-      <div class="ueb">
-        <div class="ru2-st">${LBL('User', 'المستخدم')}</div>${pu ? `${PU.idBlock(r, 'rp')}<div class="uef ru2-f pu-act"><input type="hidden" data-k="name" value="${h(pu.name)}"><input type="hidden" data-k="title" value="${h(pu.title || '')}"><label class="f">${LBL('Activation in this portal', 'التفعيل في هذه البوابة')}<select class="in" data-k="active" ${pman ? 'disabled' : ''}><option value="1" ${r.active !== false ? 'selected' : ''}>${LBL('Active', 'مفعّل')}</option><option value="0" ${r.active === false ? 'selected' : ''}>${LBL('Not active', 'غير مفعّل')}</option></select></label></div><input type="hidden" data-k="pin" value="">` : ''}<div class="uef ru2-f" ${pu ? 'hidden' : ''}><label class="f"><span>${T('u_name')} <span class="req">*</span></span><input class="in" data-k="name" value="${h(r.name)}" placeholder="${h(LBL('e.g. Eng. Ahmed Ali', 'مثال: م. أحمد علي'))}"></label>
-          <label class="f">${LBL('Title / organisation', 'الصفة / الجهة')}<input class="in" data-k="title" value="${h(r.title || '')}" placeholder="${h(LBL('e.g. Owner – Project Manager', 'مثال: المالك – مدير المشروع'))}"></label>
-          <label class="f">${T('status')}<select class="in" data-k="active"><option value="1" ${r.active !== false ? 'selected' : ''}>${LBL('Active', 'نشط')}</option><option value="0" ${r.active === false ? 'selected' : ''}>${T('u_inactive')}</option></select></label></div>
-        <div class="ru2-st" ${pu ? 'hidden' : ''}>${LBL('Access PIN', 'رمز الدخول')}</div><div class="uepin" ${pu ? 'hidden' : ''}><div class="uepc"><span class="tiny muted">${LBL('Current PIN', 'الرمز الحالي')}</span><b class="mono" data-cur>${isNew ? '—' : cur ? '••••' : `<span class="muted tiny">${LBL('viewable after the next sign-in', 'يظهر بعد الدخول التالي')}</span>`}</b>${cur ? `<button class="btn sm ghost" data-ce title="${h(LBL('Show / hide', 'إظهار / إخفاء'))}">${ic('eye')}</button>` : ''}</div>
-          <label class="f"><span>${isNew ? `${T('pin')} <span class="req">*</span>` : LBL('New PIN (leave empty to keep)', 'رمز جديد (اتركه فارغاً للإبقاء)')}</span><input class="in mono" data-k="pin" autocomplete="off" value="${h(r._pin || '')}" placeholder="${h(LBL('4 characters or more', '4 خانات أو أكثر'))}"></label>
-          <button class="btn sm" data-gen title="${h(LBL('Suggest a 4-digit PIN', 'اقتراح رمز من 4 أرقام'))}">${ic('sync')}${LBL('Suggest', 'اقتراح')}</button></div>
-        ${pman ? `<div class="notice warn" style="margin:0">${ic('key')}<div>${LBL('Platform manager: every page, tool and action of every project, automatically – nothing to set here.', 'مدير المنصة: كل الصفحات والأدوات والإجراءات في كل المشاريع تلقائياً – لا شيء يُحدد هنا.')}</div></div>` : ''}<div class="ru2-st" ${pman ? 'hidden' : ''}>${LBL('Permissions', 'الصلاحيات')}</div><div class="uebar" ${pman ? 'hidden' : ''}><label class="f ueT">${LBL('Access template', 'قالب الصلاحيات')}<select class="in" data-tpl ${mgr() ? 'disabled' : ''}><option value="">${mgr() ? LBL('Portal manager – everything', 'مدير البوابة – كل شيء') : LBL('Custom', 'مخصص')}</option>${RU_TPL().map(([k, l]) => `<option value="${k}" ${tp === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-          <button class="btn sm" data-all ${mgr() ? 'disabled' : ''}>${ic('ok')}${LBL('Grant all', 'منح الكل')}</button><button class="btn sm" data-none ${mgr() ? 'disabled' : ''}>${ic('x')}${LBL('Remove all', 'سحب الكل')}</button><span class="tiny muted" data-pc>${fmtN(mgr() ? ALL.length : n)} / ${fmtN(ALL.length)}</span></div>
-        <div class="uep" ${pman ? 'hidden' : ''}>${RU_GROUPS().map(([g, gl, gi, ks]) => { const m = ks.filter(k => P.has(k)).length;
-          return `${g === 'g4' ? '<div class="ru2-g3">' : ''}<div class="upg ru2-g-${g}"><div class="upgh">${ic(gi)}<b>${gl}</b><em>${fmtN(mgr() ? ks.length : m)} / ${fmtN(ks.length)}</em>${mgr() ? '' : `<button class="lnk" data-ga="${g}">${m === ks.length ? LBL('none', 'لا شيء') : LBL('all', 'الكل')}</button>`}</div><div class="upgb">${ks.map(k => { const d = RU_DESC[k], on = mgr() || P.has(k), no = ruNo(k);
-            return `<label class="upc ${on ? 'on' : ''}"${d ? TIP.a(LBL(...RU_SHORT[k]), LBL(...d)) : ` title="${h(rpLbl(rpAllPg().find(p => p.k === k)))}"`}><input type="checkbox" data-p="${k}" ${on ? 'checked' : ''} ${mgr() ? 'disabled' : ''}>${no && no !== '4D' ? `<i dir="ltr">${no}</i>` : ''}${ruName(k)}</label>`; }).join('')}</div></div>${g === 'tools' ? '</div>' : ''}`; }).join('')}
-          ${mgr() ? `<div class="notice warn" style="margin:0">${ic('key')}<div>${LBL('Portal manager: every page, tool and action, and the only user who sees Users & visits. Click “Portal manager” to take it back.', 'مدير البوابة: كل الصفحات والأدوات والإجراءات، وهو وحده من يرى المستخدمين والزيارات. اضغط «مدير البوابة» لسحبها.')}</div></div>` : `<div class="tiny muted">${LBL('Users & visits is shown to the portal manager only. Information Check and printing are off unless ticked here.', 'المستخدمون والزيارات تظهر لمدير البوابة فقط. فحص المعلومات والطباعة غير مفعّلين إلا بالاختيار هنا.')}</div>`}</div></div>
-      <div class="uef2">${!isNew && !self && !pu ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}<span class="sp"></span>${isNew && live(S.db.rusers || []).length ? `<button class="btn" data-cx>${T('cancel')}</button>` : ''}${pman ? '' : `<button class="btn pri" data-sv>${ic('ok')}${r._pend ? LBL('Activate and save', 'تفعيل وحفظ') : T('save')}</button>`}</div>`;
-    const keep = () => box.querySelectorAll('[data-k]').forEach(i => { if (i.closest('[hidden]')) return; if (i.dataset.k === 'pin') r._pin = i.value; else r[i.dataset.k] = i.dataset.k === 'active' ? i.value === '1' : i.value; });
-    const setP = arr => { keep(); P.clear(); arr.forEach(x => P.add(x)); draw(); };
-    box.querySelector('[data-mgr]').onclick = () => setP(mgr() ? ALL.filter(k => P.has(k)) : ['rusers', ...ALL]);
-    box.querySelector('[data-all]').onclick = () => setP(ALL);
-    box.querySelector('[data-none]').onclick = () => setP([]);
-    box.querySelector('[data-tpl]').onchange = e => { const t = RU_TPL().find(x => x[0] === e.target.value); if (t) setP(t[2]); };
-    box.querySelectorAll('[data-ga]').forEach(b => b.onclick = () => { const ks = RU_GROUPS().find(g => g[0] === b.dataset.ga)[3], a = ks.every(k => P.has(k)); setP(a ? [...P].filter(k => !ks.includes(k)) : [...new Set([...P, ...ks])]); });
-    box.querySelectorAll('[data-p]').forEach(c => c.onchange = () => { c.checked ? P.add(c.dataset.p) : P.delete(c.dataset.p); c.closest('.upc').classList.toggle('on', c.checked); keep(); draw(); });
-    const gn = box.querySelector('[data-gen]'); if (gn) gn.onclick = () => { box.querySelector('[data-k=pin]').value = String(1000 + Math.floor(Math.random() * 9000)); };
-    const ce = box.querySelector('[data-ce]'); if (ce) ce.onclick = () => { const b = box.querySelector('[data-cur]'); b.textContent = b.textContent === '••••' ? cur : '••••'; };
-    const cx = box.querySelector('[data-cx]'); if (cx) cx.onclick = () => { st.sel = null; RP.P.rusers(root); };
-    const sv = box.querySelector('[data-sv]'); if (sv) sv.onclick = () => ruSave(box, r, P, isNew, u, st, root);
-    const dl = box.querySelector('[data-del]'); if (dl) dl.onclick = async () => { if (!(await confirmBox(`${T('del')}: <b>${h(u.name)}</b>?<br><span class="small muted">${LBL('The user disappears from the sign-in list; the visit history keeps the name.', 'يختفي المستخدم من قائمة الدخول؛ ويبقى اسمه في سجل الزيارات.')}</span>`, T('del'), true))) return;
-      const rest = live(S.db.rusers || []).filter(x => x._id !== u._id && x.active !== false && ruMgr(x)); if (ruMgr(u) && !rest.length) return toast(LBL('At least one active portal manager must remain.', 'يجب أن يبقى مدير بوابة نشط واحد على الأقل.'), 'bad');
-      const o = Object.assign(clone(u), { _del: true }); stamp(o); const i = S.db.rusers.findIndex(x => x._id === o._id); S.db.rusers[i] = o; touch('report user deleted', o.name); st.sel = null; toast(T('saved'), 'ok'); RP.render(); };
-  };
-  draw();
-}
-async function ruSave(box, r, P, isNew, u, st, root) {
-  const g = k => (box.querySelector(`[data-k=${k}]`).value || '').trim(), all = S.db.rusers = S.db.rusers || [], L = live(all);
-  const name = g('name'), pin = g('pin'), active = g('active') === '1', ALL = RU_ALLK();
-  const perms = P.has('rusers') ? ['rusers', ...ALL] : ALL.filter(k => P.has(k));
-  const pu = r._pu || null, pm = PU.hasMgr();   // platform account (01-Dec-2026)
-  if (!name) return toast(T('name_req'), 'bad');
-  if (!pu && L.some(x => x._id !== r._id && !x.pu && x.name.trim().toLowerCase() === name.toLowerCase())) return toast(LBL('This name is already used', 'هذا الاسم مستخدم بالفعل'), 'bad');
-  if (!pu && (isNew || pin) && pin.length < 4) return toast(LBL('PIN: at least 4 characters', 'الرمز: 4 أحرف على الأقل'), 'bad');
-  if (!pm && !(active && perms.includes('rusers')) && !L.some(x => x._id !== r._id && x.active !== false && ruMgr(x))) return toast(LBL('At least one active portal manager must remain.', 'يجب أن يبقى مدير بوابة نشط واحد على الأقل.'), 'bad');
-  if (r._id === S.user.id && !active) return toast(LBL('You cannot deactivate yourself.', 'لا يمكنك إيقاف حسابك.'), 'bad');
-  const was = isNew ? [] : [...ruEff(u)], add = perms.filter(k => !was.includes(k)), rem = was.filter(k => !perms.includes(k));
-  const o = Object.assign(clone(r), { name, title: g('title'), perms, active, pv: 8 }); delete o._pin; const act = !!o._pend; delete o._pu; delete o._pend; if (pu) o.pu = pu._id;
-  if (pin && !pu) { o.pinHash = await rpinHash(o._id, pin); PINV.set(S.db, o._id, pin); o.pinSetAt = nowISO(); }
-  stamp(o); const i = all.findIndex(x => x._id === o._id); if (i >= 0) all[i] = o; else all.push(o);
-  touch(act ? 'report user activated' : isNew ? 'report user added' : 'report user changed', `${name}${isNew ? ' · ' + (perms.includes('rusers') ? 'portal manager' : perms.join('+')) : [add.length ? ' · +' + add.join('+') : '', rem.length ? ' · −' + rem.join('−') : ''].join('')}${active ? '' : ' · inactive'}${pin && !isNew ? ' · PIN reset' : ''}`);
-  if (o._id === S.user.id) { S.user.perms = perms.slice(); S.user.pv = 8; S.user.name = name; S.user.title = o.title; }
-  st.sel = o._id; toast(T('saved'), 'ok'); RP.render();
-}
+/* the users screen, the editor of a user, the templates: src/rperm269.js (decision 269) */
 
 /* ---------- visit history ---------- */
 function ruVisits(el, st, V0) {
@@ -26707,6 +26639,7 @@ const PF = {
     if (ch && PF.on()) RP.render();
   },
   user(db) {   // the report user of the account in another project (null = no access)
+    if (S.ui.asU) return db === S.db ? S.ui.asU : S.ui.asU.pu ? PU.user(db, 'rp', PU.get(S.ui.asU.pu)) : null;   // decision 269: preview as another reader
     if (db === S.db) return S.user; const me = S.user && S.user.pu ? PU.get(S.user.pu) : null; return me ? PU.user(db, 'rp', me) : null;
   },
   /* run fn with S.db = the project (the single-project functions read S.db); caches keyed on the database are reset around it */
@@ -27846,7 +27779,7 @@ RP.presDialog = () => {
           <div class="pz-al" data-al></div></section>
       </div>
       <div class="pz-k">${LBL('In the presentation: ← → · Space · PageDown · Home · End · Esc to leave. Items hidden in Hide mode stay hidden.', 'أثناء العرض: ← → · المسافة · PageDown · Home · End · Esc للخروج. العناصر المخفية من وضع الإخفاء تبقى مخفية.')}</div></div>`,
-    foot: `${rpCan('rprint') ? `<button class="btn" data-prp>${ic('print')}${LBL('Print / PDF', 'طباعة / PDF')}</button>` : ''}<button class="btn pz-pp" data-ppt title="${LBL('One slide per page, in this order – open it in PowerPoint and present from there', 'شريحة لكل صفحة بهذا الترتيب – افتحه في PowerPoint واعرض منه')}"><b class="pz-pi">P</b>${LBL('Export to PowerPoint', 'تصدير إلى PowerPoint')}</button><span class="sp"></span><span class="muted small" data-pcn></span><button class="btn pri" data-prgo>${ic('play')}${LBL('Start presentation', 'بدء العرض')}</button>`,
+    foot: `${rpCan('rprint') && !RPRM.one() ? `<button class="btn" data-prp>${ic('print')}${LBL('Print / PDF', 'طباعة / PDF')}</button>` : ''}${!rpCan('rprint') || RPRM.one() ? '' : `<button class="btn pz-pp" data-ppt title="${LBL('One slide per page, in this order – open it in PowerPoint and present from there', 'شريحة لكل صفحة بهذا الترتيب – افتحه في PowerPoint واعرض منه')}"><b class="pz-pi">P</b>${LBL('Export to PowerPoint', 'تصدير إلى PowerPoint')}</button>`}<span class="sp"></span><span class="muted small" data-pcn></span><button class="btn pri" data-prgo>${ic('play')}${LBL('Start presentation', 'بدء العرض')}</button>`,
     onMount: (el, close) => {
       const q = s => el.querySelector(s), same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
       const draw = () => {
@@ -27892,7 +27825,7 @@ RP.presDialog = () => {
       const keep = () => { S.ui.presSel = ord.slice(); S.ui.presCur = cur; };
       q('[data-prgo]').onclick = () => { if (!ord.length) return; keep(); close(); RP.startPres(ord.slice()); };
       const pp = q('[data-prp]'); if (pp) pp.onclick = () => { if (!ord.length) return; keep(); close(); RP.print(ord.slice(), 1); };
-      q('[data-ppt]').onclick = () => { if (!ord.length) return; keep(); close(); RPPT.exportPptx(ord.slice()); };
+      const px = q('[data-ppt]'); if (px) px.onclick = () => { if (!ord.length) return; keep(); close(); RPPT.exportPptx(ord.slice()); };
       draw();
     } });
 };
@@ -33901,7 +33834,7 @@ const RGAL = {
     const chs = a => RGAL.chapters(a).map(c => `<div class="rg-ch" style="--n:${c.pages.length}"><h3>${c.t}</h3><div>${c.pages.map(x => card(x, a === 'int' ? 'in' : x.p.grp ? 'g4' : 'n')).join('')}</div></div>`).join(''), own = RGAL.list('own').length, int = RGAL.list('int').length;
     return `<div class="rg-home"><div class="rg-hero">${im ? `<img src="${im}" alt="">` : ''}<div class="tx"><h1 dir="auto">${pf ? `${fmtN(PF.ids().length)} ${LBL('projects combined', 'مشاريع مجمعة')}` : h(projTitle(p))}</h1><p>${PCD.on() ? `${h(PCD.label())} · ` : ''}${cut ? `${LBL('Report', 'تقرير رقم')} <b dir="ltr">${h(cut.reportNo || '')}</b> · ${LBL('Cut-off', 'تاريخ القطع')} <b dir="ltr">${D.fmt(cut.date)}</b>` : ''}</p></div>
       ${sm ? `<dl><div><dt>${LBL('Actual progress', 'الإنجاز الفعلي')}</dt><dd dir="ltr">${fmtPct(sm.ctr, 2)}</dd></div><div><dt>${LBL('Planned progress', 'الإنجاز المخطط')}</dt><dd dir="ltr">${fmtPct(sm.planned, 2)}</dd></div><div><dt>${LBL('Variance', 'الفرق')}</dt><dd dir="ltr">${rpPP(gap)}</dd></div></dl>` : ''}</div>
-      <div class="rg-hs">${own ? `<section class="rg-hl own"><header>${ic('users')}<h2>${LBL('Project report', 'تقرير المشروع')}</h2><span>${LBL('For the owner and the consultant', 'للمالك والاستشاري')}</span>${RPG.badge()}</header><div class="rg-g">${chs('own')}<div class="rg-do"><button class="p" data-pr>${ic('play')}<span><b>${LBL('Present the whole report', 'عرض التقرير كاملاً')}</b><small>${LBL('From the cover to the end, full screen', 'من الغلاف إلى الختام على كامل الشاشة')}</small></span></button>${int ? `<button data-meet="1">${ic('eyeoff')}<span><b>${LBL('Owner meeting', 'وضع اجتماع المالك')}</b><small>${LBL('The company reports leave the screen', 'تختفي تقارير الشركة من الشاشة')}</small></span></button>` : ''}</div></div></section>` : ''}
+      <div class="rg-hs">${own ? `<section class="rg-hl own"><header>${ic('users')}<h2>${LBL('Project report', 'تقرير المشروع')}</h2>${int ? `<span>${LBL('For the owner and the consultant', 'للمالك والاستشاري')}</span>` : ''}${RPG.badge()}</header><div class="rg-g">${chs('own')}<div class="rg-do"><button class="p" data-pr>${ic('play')}<span><b>${LBL('Present the whole report', 'عرض التقرير كاملاً')}</b><small>${LBL('From the cover to the end, full screen', 'من الغلاف إلى الختام على كامل الشاشة')}</small></span></button>${int ? `<button data-meet="1">${ic('eyeoff')}<span><b>${LBL('Owner meeting', 'وضع اجتماع المالك')}</b><small>${LBL('The company reports leave the screen', 'تختفي تقارير الشركة من الشاشة')}</small></span></button>` : ''}${rpCan('rusers') ? `<button data-asv>${ic('eye')}<span><b>${LBL('View as a party', 'معاينة حسب الجهة')}</b><small>${LBL('As the owner, the consultant or a user sees it', 'كما يراه المالك أو الاستشاري أو أي مستخدم')}</small></span></button>` : ''}</div></div></section>` : ''}
       ${int ? `<section class="rg-hl int"><header>${ic('lock')}<h2>${LBL('Company reports', 'تقارير الشركة')}</h2><span>${LBL('For the management of the contracting company only', 'لإدارة شركة المقاولات فقط')}</span></header><div class="rg-g">${chs('int')}</div></section>` : ''}</div></div>`;
   },
   wire(root) {
@@ -33920,7 +33853,7 @@ const RGAL = {
     if (!hm) { RGAL._seen = S.db.id; if (pg && !pg.admin && !(pg.tool && !pg.internal)) RGAL.last[RGAL.aud()] = k; }
     const t = hm ? LBL('Back to the page', 'العودة للصفحة') : LBL('All pages', 'كل الصفحات'), hb = hm && RGAL._seen !== S.db.id ? '' : `<button class="rg-hm ${hm ? 'on' : ''}" data-hm title="${h(t)}">${ic('grid')}<b>${t}</b></button>`;
     const dv = rpo.querySelector(':scope > .devb'); if (dv) dv.remove();   // said on the internal page line and on its card
-    if (hm) { rpo.append(RGAL.el(RGAL.home())); const ed = hd.querySelector('[data-rvedit]'), pr = hd.querySelector('[data-rpprint]'); if (ed) ed.remove(); if (pr) { pr.title = LBL('Print the report – choose the pages', 'طباعة التقرير – اختر الصفحات'); pr.onclick = RP.printDialog; } }
+    if (hm) { rpo.append(RGAL.el(RGAL.home())); const ed = hd.querySelector('[data-rvedit]'), pr = hd.querySelector('[data-rpprint]'); if (ed) ed.remove(); if (pr) { pr.title = LBL('Print the report – choose the pages', 'طباعة التقرير – اختر الصفحات'); pr.onclick = () => RP.printDialog({ scope: 'all' }); } }
     else if (RGAL.aud() === 'int' && pg) hd.insertAdjacentHTML('afterend', RGAL.seal(pg));
     if (ph) { if (hb) (q('.cm-pgs') || q('.cm-id')).insertAdjacentHTML('afterend', hb); }
     else {
@@ -34009,6 +33942,275 @@ const PCOL = {
 { const a0 = THM.apply; THM.apply = function () { const r = a0.apply(this, arguments); PCOL.paint(); return r; }; }
 { const r0 = render; render = function () { const r = r0.apply(this, arguments); PCOL.paint(); return r; }; }
 { const s0 = showLogin; showLogin = function () { const r = s0.apply(this, arguments); PCOL.paint(); if (r && r.then) r.then(PCOL.paint); return r; }; }
+
+/* ===== DECISION 269 (27-Dec-2026, Yasser) – General Reports portal: permissions by report type, and the portal as each party sees it =====
+   - Three report types (RPRM.T): the project report (owner, consultant, contractor), the financial reports and the departments performance (company
+     reports). A user holds each type or not, and inside it the pages; "full report" (key rp_all) also takes the pages added to the report later.
+   - The party of the platform account (contractor / consultant / owner / other, decision 223) rules first: the company reports are for the contractor only,
+     and the owner, the consultant and others never manage the portal, hide items or open the Information Check. The rule itself: rpHas (report.js).
+   - Print: none, one page at a time (key rpone beside rprint), or the pages and the whole report.
+   - RPAS: the portal manager looks at the portal as a party or a chosen user sees it. View only: his own account stays signed in, nothing is saved or
+     recorded in the visits; ended by its button.
+   Keys kept in db.rusers[].perms as before (page keys, ifin / ideps / istore / iproc, rprint, rcfg, checks, rusers) + the two marks rp_all and rpone. */
+const RPRM = {
+  T: () => [
+    { k: 'prj', i: 'book', t: LBL('Project report', 'تقرير المشروع'), d: LBL('For the owner, the consultant and the contractor', 'للمالك والاستشاري والمقاول'), ks: RU_PAGEK() },
+    { k: 'fin', i: 'cash', int: 1, t: LBL('Financial reports', 'التقارير المالية'), d: LBL('Company report, contractor only', 'تقرير داخلي، للمقاول فقط'), ks: RGAL.CI[0][2] },
+    { k: 'dep', i: 'brief', int: 1, t: LBL('Departments performance', 'أداء الإدارات'), d: LBL('Company report, contractor only', 'تقرير داخلي، للمقاول فقط'), ks: RGAL.CI[1][2] }],
+  PT: ['ctr', 'cns', 'own', 'oth'],
+  out: p => !!p && p !== 'ctr',
+  chip: p => PU.ptyChip({ party: p }),
+  /* the pages of the project report in chapters (the order of the portal manager) */
+  chaps() { const L = rpAllPg(), D0 = RGAL.CH, m = new Map(); L.forEach(p => { const c = D0.findIndex(x => x[2].includes(p.k)); if (!m.has(c)) m.set(c, []); m.get(c).push(p); });
+    return [...m].map(([c, ps]) => [c < 0 ? LBL('Other pages', 'صفحات أخرى') : LBL(...D0[c][1]), ps]); },
+  one: (u = rpMe()) => !!u && (u.perms || []).includes('rpone') && !rpHas(u, 'rusers'),   // prints one page at a time
+  /* ready choices of a party */
+  tpl(p) { const pg = ['rp_all', ...RU_PAGEK()], sum = ['cover', 'layout', 'update', 'critical', 'delays', 'lookahead', 'sim4d', 'finance', 'end'], A = [
+      ['view', LBL('Full project report, view only', 'تقرير المشروع كاملاً، عرض فقط'), pg], ['viewp', LBL('Full project report with print', 'تقرير المشروع كاملاً مع الطباعة'), [...pg, 'rprint']], ['sum', LBL('Summary pages', 'صفحات الملخص'), sum]];
+    if (p === 'ctr') A.push(['team', LBL('Planning team', 'فريق التخطيط'), [...pg, 'rprint', 'rcfg', 'checks']], ['mgt', LBL('Company management, every report', 'إدارة الشركة، كل التقارير'), [...pg, ...RP_INT, 'rprint']]);
+    return A; },
+  def: p => RPRM.tpl(p)[p === 'ctr' ? 1 : 0][2].slice(),
+  /* what may be kept for a party (the rest is dropped when saved) */
+  clean(P, p) { const s = P instanceof Set ? P : new Set(P), L = [...RU_PAGEK(), ...RP_INT, 'rprint', 'rcfg', 'checks'].filter(k => (s.has('rusers') && !RPRM.out(p)) || s.has(k) || (s.has('rp_all') && RP_OBJ.has(k)));
+    let o = L.filter(k => !(RP_INT.includes(k) && p !== 'ctr') && !(RP_CTR.includes(k) && RPRM.out(p)));
+    if (s.has('rusers') && !RPRM.out(p)) return ['rusers', 'rp_all', ...o];
+    if (s.has('rp_all')) o.unshift('rp_all'); if (s.has('rprint') && s.has('rpone')) o.push('rpone'); return o; },
+  /* a short account of the access: "full report" / "12 of 16" … */
+  st(u, t) { const E = ruEff(u), n = t.ks.filter(k => E.has(k)).length; return { n, all: t.ks.length, full: n === t.ks.length }; },
+  prn: u => { const E = ruEff(u); return !E.has('rprint') ? 0 : RPRM.one(u) ? 1 : 2; },
+  PR: [['None', 'لا يطبع'], ['One page at a time', 'صفحة واحدة في كل مرة'], ['Pages and the whole report', 'الصفحات والتقرير كاملاً']],
+  /* the party of an account, set here by the platform manager (the same record as Platform users) */
+  async setParty(id, p) {
+    await PU.load(); const u = PU.get(id); if (!u || u.pman || !PU.PT[p] || u.party === p) return; const o = Object.assign(clone(u), { party: p }); if (p !== 'ctr') delete o.co; if (p !== 'oth') delete o.partyName;
+    const ids = await PU.put(o, ''); toast(LBL(`${u.name}: ${PU.PT[p][0]}`, `${u.name}: ${PU.PT[p][1]}`), 'ok'); RP.render(); PSYNC.run(ids.filter(i => !S.db || i !== S.db.id), false);
+  }
+};
+const RU_PAGEK = () => rpAllPg().map(p => p.k);
+const RU_ALLK = () => [...RU_PAGEK(), ...RP_INT, 'rprint', 'rcfg', 'checks'];
+const RU_SHORT = { rprint: ['Print / PDF', 'الطباعة / PDF'], rcfg: ['Customise', 'التخصيص'], checks: ['Information Check', 'فحص المعلومات'], rusers: ['Portal manager', 'مدير البوابة'] };
+const RU_DESC = {
+  rcfg: ['Hide any information for every user, the delay summaries and the default presentation pages', 'إخفاء أي معلومة لكل المستخدمين، وملخصات التأخير، وصفحات العرض الافتراضية'],
+  checks: ['Programme health of the latest update and the data checks of the report', 'جودة برنامج آخر تحديث وفحوص بيانات التقرير'],
+  rusers: ['Every report, tool and action, and the users and visits', 'كل التقارير والأدوات والإجراءات، والمستخدمون والزيارات']
+};
+const ruName = k => { const p = rpAllPg().find(x => x.k === k) || RPI.find(x => x.k === k) || RP_ADMIN.find(x => x.k === k); return RU_SHORT[k] ? LBL(...RU_SHORT[k]) : p ? (p.t ? LBL(...p.t) : rpLbl(p)) + (p.hid ? ` (${LBL('hidden', 'مخفية')})` : '') : k; };
+const ruNo = k => { const p = rpAllPg().find(x => x.k === k); return p && !p.hid ? (p.grp ? '4D' : RP.no(p)) : ''; };
+const ruMgr = u => !!(u._pu && u._pu.pman) || rpHas(u, 'rusers');
+const ruEff = u => { const pm = !!(u._pu && u._pu.pman); return new Set(['rusers', ...RU_ALLK()].filter(k => pm || rpHas(u, k)).concat(['rp_all', 'rpone'].filter(k => (u.perms || []).includes(k)))); };   // what the user can open now
+
+/* ---------- the portal as another reader sees it ---------- */
+const RPAS = {
+  on: () => !!S.ui.asU,
+  /* the active users of a party in this project */
+  users: p => PU.portalUsers('rp', live(S.db.rusers || [])).filter(u => u.active !== false && !u._pend && rpPty(u) === p),
+  of(u, perms) { const P = perms ? new Set(perms) : ruEff(u), p = rpPty(u); if (perms && P.has('rusers') || (!perms && ruMgr(u))) RU_ALLK().forEach(k => P.add(k));   // a manager is shown with every page, but nothing can be changed in the preview
+    return { id: u._id, name: u.name, title: u.title || '', pu: u.pu || '', pty: p, perms: RPRM.clean([...P].filter(k => k !== 'rusers'), p).filter(k => k !== 'rcfg'), pv: 8, role: 'viewer' }; },
+  party: p => ({ id: '', name: LBL(...PU.PT[p]), title: LBL('default access of the party', 'الصلاحيات الافتراضية للجهة'), pu: '', pty: p, perms: RPRM.def(p), pv: 8, role: 'viewer', def: 1 }),
+  start(u, back) {
+    if (!rpHas(S.user, 'rusers') || !u) return; if (!S.ui.asU) RPAS.bk = { page: S.ui.rpPage, home: S.ui.rpHome, pf: S.ui.pf, meet: RGAL.meeting() };
+    if (back) RPAS.bk.page = back; if (RPAS.bk.meet) RGAL.meetSet(false);
+    S.ui.asU = u; S.ui.pf = null; S.ui.rvEdit = false; S.ui.rpPage = null; if (typeof PJ !== 'undefined') PJ.close(); RP.render();
+  },
+  open(p) { const L = RPAS.users(p || 'own'); RPAS.start(L.length ? RPAS.of(L[0]) : RPAS.party(p || 'own')); },
+  end() { const b = RPAS.bk || {}; S.ui.asU = null; RPAS.bk = null; S.ui.pf = b.pf || null; if (b.meet) RGAL.meetSet(true); S.ui.rpPage = b.page || null; S.ui.rpHome = !!b.home; RGAL._k = S.ui.rpPage; RP.render(); },
+  drop() { if (S.ui.asU) { S.ui.asU = null; RPAS.bk = null; } },
+  bar() {
+    const u = S.ui.asU, L = RPAS.users(u.pty), T3 = RPRM.T(), n = T3[0].ks.filter(k => rpHas(u, k)).length, int = RP_INT.filter(k => rpHas(u, k)).length, no = PU.portalUsers('rp', live(S.db.rusers || [])).some(x => x.active !== false && !x._pend && !rpPty(x)), pr = !rpHas(u, 'rprint') ? 0 : RPRM.one(u) ? 1 : 2;
+    return `<div class="as-bar" role="status"><span class="as-t">${ic('eye')}<b>${LBL('Preview', 'معاينة')}</b></span>
+      <div class="as-p" role="tablist">${[...RPRM.PT, ...(no ? [''] : [])].map(p => `<button role="tab" data-asp="${p}" class="${u.pty === p ? 'on' : ''}" aria-selected="${u.pty === p}">${p ? LBL(...PU.PT[p]) : LBL('Unclassified', 'غير مصنّف')}</button>`).join('')}</div>
+      <select data-asu aria-label="${h(LBL('User', 'المستخدم'))}">${u.pty ? `<option value="">${h(LBL('Default access of the party', 'الصلاحيات الافتراضية للجهة'))}</option>` : ''}${L.map(x => `<option value="${h(x._id)}" ${x._id === u.id ? 'selected' : ''}>${h(x.name)}${x.title ? ' · ' + h(x.title) : ''}</option>`).join('')}</select>
+      <span class="as-s">${n === T3[0].ks.length ? LBL('Full project report', 'تقرير المشروع كاملاً') : `${LBL('Project report', 'تقرير المشروع')} <b dir="ltr">${n} / ${T3[0].ks.length}</b>`} · ${int ? `${LBL('company reports', 'تقارير الشركة')} <b>${int}</b>` : LBL('no company reports', 'بدون تقارير الشركة')} · ${LBL('print', 'الطباعة')}: ${LBL(...RPRM.PR[pr])}</span>
+      <button class="as-x" data-asx>${ic('x')}${LBL('End the preview', 'إنهاء المعاينة')}</button></div>`;
+  },
+  wire(b) {
+    b.querySelectorAll('[data-asp]').forEach(x => x.onclick = () => { const p = x.dataset.asp; if (p === S.ui.asU.pty) return; p ? RPAS.open(p) : RPAS.start(RPAS.of(RPAS.users('')[0])); });
+    b.querySelector('[data-asu]').onchange = e => { const u = RPAS.users(S.ui.asU.pty).find(x => x._id === e.target.value); RPAS.start(u ? RPAS.of(u) : RPAS.party(S.ui.asU.pty)); };
+    b.querySelector('[data-asx]').onclick = () => RPAS.end();
+  },
+  /* after the frame is drawn: the line of the preview, and the top bar of that reader (no portals, no projects of the manager) */
+  frame() {
+    document.querySelectorAll('[data-asv]').forEach(b => b.onclick = () => RPAS.open('own'));
+    if (!RPAS.on() || S.portal !== 'rp' || S.ui.pres) return; const rpo = document.querySelector('#app > .rpo'), hd = rpo && rpo.querySelector('.rp-h'), ctb = document.getElementById('ctb'); if (!hd) return;
+    hd.insertAdjacentHTML('afterend', RPAS.bar()); RPAS.wire(rpo.querySelector('.as-bar'));
+    if (ctb) { ctb.querySelectorAll('.cm-seg').forEach(x => x.remove()); const me = ctb.querySelector('.cm-me'), u = S.ui.asU; if (me) { me.title = u.name; const a = me.querySelector('.cm-av'), n = me.querySelector('.cm-mn b'); if (a) a.textContent = CMD.ini(u.name); if (n) n.textContent = u.name; } }
+    RP.fit();
+  }
+};
+RGAL.meetSet = on => { RGAL._m = on; try { if (on) sessionStorage.setItem(RGAL.MK, '1'); else sessionStorage.removeItem(RGAL.MK); } catch (e) { /* storage blocked */ } };
+{ const f0 = RGAL.frame; RGAL.frame = function () { const r = f0.apply(this, arguments); RPAS.frame(); return r; }; }
+{ const c0 = PJ.can; PJ.can = () => !RPAS.on() && c0(); }
+{ const p0 = RVIS.page; RVIS.page = function () { if (!RPAS.on()) return p0.apply(this, arguments); }; }   // the pages of a preview are not visits
+{ const s0 = showLogin; showLogin = function () { RPAS.drop(); return s0.apply(this, arguments); }; }
+{ const r0 = renderShell; renderShell = function () { RPAS.drop(); return r0.apply(this, arguments); }; }
+{ const l0 = leavePortal; leavePortal = function () { RPAS.drop(); return l0.apply(this, arguments); }; }
+{ const m0 = CMD.menu; CMD.menu = function () { const r = m0.apply(this, arguments), m = document.getElementById('cmmenu'); if (!m || S.portal !== 'rp' || !rpHas(S.user, 'rusers')) return r;
+    const b = RGAL.el(`<button type="button">${ic('eye')}${RPAS.on() ? LBL('End the preview', 'إنهاء المعاينة') : LBL('View as a party', 'معاينة حسب الجهة')}</button>`), l = m.querySelector('[data-cm="lang"]'); b.onclick = () => { CMD.close(); RPAS.on() ? RPAS.end() : RPAS.open('own'); }; m.insertBefore(b, l); return r; }; }
+
+/* ---------- the users screen: the list is the table of the access, by party and report type ---------- */
+function ruUsers(el, st, all, lastOf, cntOf) {
+  const pman = !!(S.user.pman || (PU.get(S.user.pu) || {}).pman), T3 = RPRM.T(), pend = all.filter(u => u._pend).length, noP = all.filter(u => !rpPty(u)).length;
+  st.pt = st.pt || 'all'; if (st.pt === 'no' && !noP) st.pt = 'all';
+  if (st.sel !== 'new' && !all.some(u => u._id === st.sel)) st.sel = all.length ? (all.find(u => u._id === S.user.id) || all[0])._id : 'new';
+  el.querySelector('[data-tb]').innerHTML = `${pend ? `<span class="rm-n warn">${LBL('Awaiting activation', 'بانتظار التفعيل')} <b>${fmtN(pend)}</b></span>` : ''}<button class="btn sm" data-asv>${ic('eye')}${LBL('View as a party', 'معاينة حسب الجهة')}</button>${live(S.db.pusers || []).length ? '' : `<button class="btn pri sm" data-add>${ic('plus')}${LBL('Add user', 'إضافة مستخدم')}</button>`}`;
+  const TB = [['all', LBL('All', 'الكل'), all.length], ...RPRM.PT.map(p => [p, LBL(...PU.PT[p]), all.filter(u => rpPty(u) === p).length]), ...(noP ? [['no', LBL('Unclassified', 'غير مصنّف'), noP]] : [])];
+  el.querySelector('[data-body]').innerHTML = `<div class="ru2-w rm-w"><section class="ru2-l"><div class="rm-f"><div class="rm-tabs" role="tablist">${TB.map(([k, l, n]) => `<button role="tab" class="${k}" data-pt="${k}" aria-selected="${st.pt === k}">${l}<b>${fmtN(n)}</b></button>`).join('')}</div>
+        <select class="in" data-sh aria-label="${h(LBL('State', 'الحالة'))}">${[['active', LBL('Active', 'النشطون')], ['off', LBL('Inactive', 'غير النشطين')], ['all', LBL('Active and inactive', 'النشطون وغيرهم')]].map(([k, l]) => `<option value="${k}" ${st.show === k ? 'selected' : ''}>${l}</option>`).join('')}</select><input class="in search" data-q placeholder="${h(LBL('Search name or title…', 'بحث بالاسم أو الصفة…'))}" value="${h(st.q)}"></div>
+      <div class="tw ru2-t rm-t"><table class="t"><colgroup><col><col style="width:82px"><col style="width:66px"><col style="width:66px"><col style="width:78px"><col style="width:88px"></colgroup><thead><tr><th>${LBL('User', 'المستخدم')}</th>${T3.map(t => `<th class="c">${t.int ? ic('lock') : ''}${h(t.k === 'fin' ? LBL('Financial', 'المالية') : t.k === 'dep' ? LBL('Departments', 'الإدارات') : t.t)}</th>`).join('')}<th class="c">${LBL('Print', 'الطباعة')}</th><th>${LBL('Last visit', 'آخر زيارة')}</th></tr></thead><tbody data-ub></tbody></table></div></section>
+    <section class="ru2-e rm-e" data-ed></section></div>`;
+  const cell = (u, t) => { const p = rpPty(u); if (t.int && p !== 'ctr') return `<td class="c"><span class="rm-c x"${TIP.a(t.t, RPRM.out(p) ? LBL('Never shown to this party', 'لا يظهر لهذه الجهة') : LBL('Shown only after the account is classified as contractor', 'لا يظهر قبل تصنيف الحساب كمقاول'))}>${ic('lock')}</span></td>`;
+    const s = RPRM.st(u, t); return `<td class="c"><span class="rm-c ${s.full ? 'f' : s.n ? 'p' : ''}"${TIP.a(t.t, t.ks.filter(k => ruEff(u).has(k)).map(ruName).join(' · ') || '—')}>${s.full ? LBL('Full', 'كامل') : s.n ? `<bdi dir="ltr">${s.n} / ${s.all}</bdi>` : '—'}</span></td>`; };
+  const drawL = () => {
+    const q = st.q.toLowerCase(), rows = all.filter(u => (st.show === 'all' || (st.show === 'off') === (u.active === false)) && (st.pt === 'all' || (st.pt === 'no' ? !rpPty(u) : rpPty(u) === st.pt)) && (!q || `${u.name} ${u.title || ''}`.toLowerCase().includes(q)));
+    el.querySelector('[data-ub]').innerHTML = rows.map(u => { const lv = lastOf[u._id] || lastOf[u.name], nv = (cntOf[u._id] || 0) + (lastOf[u._id] ? 0 : cntOf[u.name] || 0), pr = RPRM.prn(u);
+      return `<tr data-id="${u._id}" class="cl ${st.sel === u._id ? 'sel' : ''} ${u.active === false ? 'off' : ''}"><td><div class="usn"><i class="usd ${lv && lv.live ? 'on' : ''}"></i><div><b dir="auto">${h(u.name)}</b> ${RPRM.chip(rpPty(u))}${ruMgr(u) ? ` <span class="rm-k"${TIP.a(u._pu && u._pu.pman ? PUL.pm() : LBL('Portal manager', 'مدير البوابة'), LBL(...RU_DESC.rusers))}>${ic('key')}</span>` : ''}${u.active === false ? ` <span class="bdg">${T('u_inactive')}</span>` : ''}<div class="tiny muted" dir="auto">${h(u.title || '')}${S.user.id === u._id ? ` · ${T('u_you')}` : ''}</div></div></div></td>
+        ${u._pend ? `<td colspan="4" class="c"><span class="rm-c w">${LBL('Not activated yet: choose the reports and activate', 'لم يُفعّل بعد: اختر التقارير ثم فعّله')}</span></td>` : `${T3.map(t => cell(u, t)).join('')}<td class="c"><span class="rm-c ${pr ? 'f' : ''}" title="${h(LBL(...RPRM.PR[pr]))}">${pr === 2 ? LBL('Report', 'التقرير') : pr ? LBL('Page', 'صفحة') : '—'}</span></td>`}
+        <td class="tiny">${lv ? `<span title="${h(TS(lv.in, 16))}">${h(agoTxt(lv.live ? nowISO() : lv.end || lv.in))}</span><button class="lnk ru2-vn" data-vu="${u._id}">${fmtN(nv)} ${LBL('visits', 'زيارة')} ›</button>` : `<span class="muted">${LBL('never', 'لم يدخل')}</span>`}</td></tr>`; }).join('') || `<tr><td colspan="6" class="empty">${all.length ? LBL('No user in this selection.', 'لا يوجد مستخدم في هذا الاختيار.') : LBL('No report users yet – add the first one (it becomes the portal manager).', 'لا يوجد مستخدمون بعد – أضف أول مستخدم (ويكون مدير البوابة).')}</td></tr>`;
+    el.querySelectorAll('[data-ub] tr[data-id]').forEach(tr => tr.onclick = e => { const vb = e.target.closest('[data-vu]'); if (vb) { st.tab = 'visits'; st.fu = vb.dataset.vu; return RP.P.rusers(el); } if (st.sel === tr.dataset.id) return; st.draft = null; st.sel = tr.dataset.id; drawL(); drawE(); });
+  };
+  const drawE = () => ruEditor(el.querySelector('[data-ed]'), st.sel === 'new' ? null : all.find(u => u._id === st.sel), st, el, all, pman);
+  drawL(); drawE();
+  el.querySelector('[data-q]').oninput = e => { st.q = e.target.value; drawL(); };
+  el.querySelector('[data-sh]').onchange = e => { st.show = e.target.value; drawL(); };
+  el.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => { st.pt = b.dataset.pt; el.querySelectorAll('.rm-tabs [data-pt]').forEach(x => x.setAttribute('aria-selected', x === b)); drawL(); });
+  el.querySelector('[data-tb] [data-asv]').onclick = () => RPAS.open(RPRM.PT.includes(st.pt) ? st.pt : 'own');
+  const ad = el.querySelector('[data-add]'); if (ad) ad.onclick = () => { st.sel = 'new'; drawL(); drawE(); };
+}
+function ruEditor(box, u, st, root, all, pmanMe) {
+  const isNew = !u, first = !live(S.db.rusers || []).length, r = isNew ? { _id: 'ru_' + uid(), name: '', title: '', perms: first ? ['rusers'] : RPRM.def('own'), active: true } : clone(u);
+  const pu = r._pu || null, pman = !!(pu && pu.pman), pt = isNew ? (first ? 'ctr' : '') : rpPty(u), out = RPRM.out(pt), self = r._id === S.user.id, legacy = !pu;
+  const P = isNew ? new Set(r.perms) : r._pend ? new Set(RPRM.def(pt)) : ruEff(u); if (P.has('rusers')) RU_ALLK().forEach(k => P.add(k));
+  const T3 = RPRM.T(), prj = T3[0], cur = isNew ? '' : PINV.dec(u); let dirty = isNew || !!r._pend;
+  if (P.has('rusers')) P.add('rp_all');
+  if (st.draft && st.draft.id === r._id) { P.clear(); st.draft.P.forEach(k => P.add(k)); r.active = st.draft.a; dirty = true; } else st.draft = null;   // kept through a redraw (sync, language) and the preview
+  const mgr = () => P.has('rusers') && !out;
+  const draw = () => {
+    const full = P.has('rp_all'), nP = prj.ks.filter(k => full || P.has(k)).length, tps = RPRM.tpl(pt), same = ks => { const a = RPRM.clean(ks, pt), b = RPRM.clean(P, pt); return a.length === b.length && a.every(k => b.includes(k)); }, pr = !P.has('rprint') ? 0 : P.has('rpone') ? 1 : 2;
+    const chip = (k, no, l) => { const c = full && RP_OBJ.has(k) || P.has(k); return `<label class="rm-pg ${c ? 'on' : ''}"><input type="checkbox" data-p="${k}" ${c ? 'checked' : ''}>${no ? `<i dir="ltr">${no}</i>` : ''}${h(l)}</label>`; };
+    const card = t => { const lock = t.int && pt !== 'ctr', n = t === prj ? nP : t.ks.filter(k => P.has(k)).length, on = !lock && n > 0;
+      return `<section class="rm-r ${t.int ? 'int' : ''} ${on ? 'on' : ''} ${lock ? 'lock' : ''}"><header>${lock ? `<span class="rm-l">${ic('lock')}</span>` : `<label class="p23-sw"><input type="checkbox" data-rt3="${t.k}" ${on ? 'checked' : ''} aria-label="${h(t.t)}"><s></s></label>`}<b>${h(t.t)}</b><small>${lock ? (out ? LBL('Never shown to this party', 'لا يظهر لهذه الجهة') : LBL('Classify the account as contractor first', 'صنّف الحساب كمقاول أولاً')) : h(t.d)}</small>${on ? `<em dir="ltr">${n} / ${t.ks.length}</em>` : ''}</header>
+        ${!on ? '' : t === prj ? `<div class="rm-m"><label><input type="radio" name="rmf" data-full="1" ${full ? 'checked' : ''}>${LBL('Full report, with the pages added later', 'التقرير كاملاً، مع أي صفحة تُضاف لاحقاً')}</label><label><input type="radio" name="rmf" data-full="0" ${full ? '' : 'checked'}>${LBL('Chosen pages', 'صفحات مختارة')}</label></div>${full ? '' : `<div class="rm-ch">${RPRM.chaps().map(([c, ps]) => `<div><button class="lnk" data-chp="${ps.map(p => p.k).join(' ')}" title="${h(LBL('All / none', 'الكل / لا شيء'))}">${h(c)}</button><span>${ps.map(p => chip(p.k, ruNo(p.k), ruName(p.k))).join('')}</span></div>`).join('')}</div>`}`
+          : t.ks.length > 1 ? `<div class="rm-ch one"><span>${t.ks.map(k => chip(k, '', ruName(k))).join('')}</span></div>` : ''}</section>`; };
+    box.innerHTML = `<div class="ueh"><div><h3 dir="auto">${isNew ? LBL('New report user', 'مستخدم تقرير جديد') : h(r.name)}</h3><span class="tiny muted" dir="auto">${isNew ? '' : [h(r.title || ''), pu && pu.email ? `<bdi dir="ltr">${h(pu.email)}</bdi>` : ''].filter(Boolean).join(' · ')}</span></div>
+        ${pman || self || isNew ? '' : `<label class="p23-sw"><input type="checkbox" data-act ${r.active !== false ? 'checked' : ''}><s></s>${LBL('Active', 'مفعّل')}</label>`}</div>
+      <div class="ueb">
+        ${pu && !pman ? `<div class="rm-pt"><span>${LBL('Party', 'الجهة')}</span>${pmanMe ? `<div class="p23-seg">${RPRM.PT.map(k => `<button type="button" class="${k}${pt === k ? ' on' : ''}" data-sp="${k}">${LBL(...PU.PT[k])}</button>`).join('')}</div>` : RPRM.chip(pt)}${pt ? '' : `<em>${LBL('Not classified: the company reports stay closed', 'غير مصنّف: تقارير الشركة مغلقة عنه')}</em>`}</div>` : ''}
+        ${legacy ? `<div class="uef ru2-f"><label class="f"><span>${T('u_name')} <span class="req">*</span></span><input class="in" data-k="name" dir="auto" value="${h(r.name)}"></label><label class="f">${LBL('Title / organisation', 'الصفة / الجهة')}<input class="in" data-k="title" dir="auto" value="${h(r.title || '')}"></label>
+          <label class="f"><span>${isNew ? `${T('pin')} <span class="req">*</span>` : LBL('New PIN (empty = keep)', 'رمز جديد (فارغ = يبقى)')}</span><input class="in mono" data-k="pin" autocomplete="off" value="${h(r._pin || '')}" placeholder="${h(cur ? '••••' : LBL('4 characters or more', '4 خانات أو أكثر'))}">${cur ? `<button type="button" class="lnk" data-ce>${LBL('Show the current PIN', 'إظهار الرمز الحالي')}</button>` : ''}</label></div>` : ''}
+        ${pman ? `<div class="notice warn" style="margin:0">${ic('key')}<div>${LBL('Platform manager: every report, page and action of every project. Nothing to set here.', 'مدير المنصة: كل التقارير والصفحات والإجراءات في كل المشاريع. لا شيء يُحدد هنا.')}</div></div>` : `
+        ${mgr() ? `<div class="notice warn" style="margin:0">${ic('key')}<div>${LBL('Portal manager: every report, page and action, and the users and visits.', 'مدير البوابة: كل التقارير والصفحات والإجراءات، والمستخدمون والزيارات.')}</div></div>` : `
+        <div class="rm-tp"><span>${LBL('Ready access', 'صلاحيات جاهزة')}</span>${tps.map(([k, l, ks]) => `<button type="button" class="${same(ks) ? 'on' : ''}" data-tp="${k}">${h(l)}</button>`).join('')}</div>
+        <div class="ru2-st">${LBL('Reports he sees', 'التقارير التي تظهر له')}</div>${T3.map(card).join('')}
+        <div class="ru2-st">${LBL('Print and PDF', 'الطباعة و PDF')}</div><div class="rm-pr" role="radiogroup">${RPRM.PR.map((x, i) => `<label class="${pr === i ? 'on' : ''}"><input type="radio" name="rmp" data-pr3="${i}" ${pr === i ? 'checked' : ''}>${LBL(...x)}</label>`).join('')}</div>`}
+        ${out ? '' : `<div class="ru2-st">${LBL('Tools', 'الأدوات')}</div><div class="rm-tl">${['rcfg', 'checks', 'rusers'].filter(k => k === 'rusers' || !mgr()).map(k => `<label class="p23-sw ${k === 'rusers' ? 'pm' : ''}"><input type="checkbox" data-tl="${k}" ${P.has(k) ? 'checked' : ''}><s></s><span><b>${LBL(...RU_SHORT[k])}</b><small>${LBL(...RU_DESC[k])}</small></span></label>`).join('')}</div>`}`}
+      </div>
+      <div class="uef2">${!isNew && !self && !pu ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}${isNew ? '' : `<button class="btn" data-as title="${h(LBL('The portal with the access shown here, before or after it is saved', 'البوابة بالصلاحيات الظاهرة هنا، قبل حفظها أو بعده'))}">${ic('eye')}${LBL('Preview as this user', 'معاينة كما يراها')}</button>`}${pman || isNew || r._pend || dirty || all.length < 2 ? '' : `<button class="btn" data-cp>${ic('copy')}${LBL('Copy to others', 'نسخ إلى آخرين')}</button>`}<span class="sp"></span>${isNew && all.length ? `<button class="btn" data-cx>${T('cancel')}</button>` : ''}${pman ? '' : `<button class="btn pri" data-sv ${dirty ? '' : 'disabled'}>${ic('ok')}${r._pend ? LBL('Activate and save', 'تفعيل وحفظ') : T('save')}</button>`}</div>`;
+    const q = s => box.querySelector(s), Q = (s, f) => box.querySelectorAll(s).forEach(f), body = q('.ueb'), sc = body._sc = draw.sc || 0; body.scrollTop = sc; body.onscroll = () => { draw.sc = body.scrollTop; };
+    const keep = () => Q('[data-k]', i => { if (i.dataset.k === 'pin') r._pin = i.value; else r[i.dataset.k] = i.value; }), ch = fn => { keep(); fn(); dirty = true; st.draft = { id: r._id, P: [...P], a: r.active !== false }; draw(); };
+    const explode = () => { if (P.has('rp_all')) { P.delete('rp_all'); prj.ks.forEach(k => P.add(k)); } };
+    Q('[data-k]', i => i.oninput = () => { dirty = true; const b = q('[data-sv]'); if (b) b.disabled = false; });
+    Q('[data-tp]', b => b.onclick = () => ch(() => { const keepT = ['rcfg', 'checks'].filter(k => b.dataset.tp !== 'team' && P.has(k)); P.clear(); tps.find(x => x[0] === b.dataset.tp)[2].forEach(k => P.add(k)); keepT.forEach(k => P.add(k)); }));
+    Q('[data-rt3]', c => c.onchange = () => ch(() => { const t = T3.find(x => x.k === c.dataset.rt3); t.ks.forEach(k => c.checked ? P.add(k) : P.delete(k)); if (t === prj) c.checked ? P.add('rp_all') : P.delete('rp_all'); }));
+    Q('[data-full]', c => c.onchange = () => ch(() => { if (c.dataset.full === '1') { P.add('rp_all'); prj.ks.forEach(k => P.add(k)); } else explode(); }));
+    Q('[data-p]', c => c.onchange = () => ch(() => { c.checked ? P.add(c.dataset.p) : P.delete(c.dataset.p); }));
+    Q('[data-chp]', b => b.onclick = () => ch(() => { const ks = b.dataset.chp.split(' '), a = ks.every(k => P.has(k)); ks.forEach(k => a ? P.delete(k) : P.add(k)); }));
+    Q('[data-pr3]', c => c.onchange = () => ch(() => { const i = +c.dataset.pr3; i ? P.add('rprint') : P.delete('rprint'); i === 1 ? P.add('rpone') : P.delete('rpone'); }));
+    Q('[data-tl]', c => c.onchange = () => ch(() => { const k = c.dataset.tl; c.checked ? P.add(k) : P.delete(k); }));
+    Q('[data-sp]', b => b.onclick = async () => { if (b.dataset.sp === pt) return; if (dirty && !r._pend && !(await confirmBox(LBL('The changes that are not saved are dropped. Change the party?', 'ستُترك التعديلات غير المحفوظة. تغيير الجهة؟'), LBL('Change', 'تغيير')))) return; st.draft = null; RPRM.setParty(pu._id, b.dataset.sp); });
+    const ac = q('[data-act]'); if (ac) ac.onchange = () => ch(() => { r.active = ac.checked; });
+    const ce = q('[data-ce]'); if (ce) ce.onclick = () => { ce.textContent = cur; };
+    const as = q('[data-as]'); if (as) as.onclick = () => RPAS.start(RPAS.of(u, pman ? ['rusers'] : [...P]), 'rusers');
+    const cp = q('[data-cp]'); if (cp) cp.onclick = () => ruCopy(r, P, all);
+    const cx = q('[data-cx]'); if (cx) cx.onclick = () => { st.sel = null; RP.P.rusers(root); };
+    const sv = q('[data-sv]'); if (sv) sv.onclick = () => { keep(); ruSave(r, P, isNew, u, st, pt); };
+    const dl = q('[data-del]'); if (dl) dl.onclick = async () => { if (!(await confirmBox(`${T('del')}: <b>${h(u.name)}</b>?<br><span class="small muted">${LBL('The user disappears from the sign-in list; the visit history keeps the name.', 'يختفي المستخدم من قائمة الدخول؛ ويبقى اسمه في سجل الزيارات.')}</span>`, T('del'), true))) return;
+      const rest = live(S.db.rusers || []).filter(x => x._id !== u._id && x.active !== false && ruMgr(x)); if (ruMgr(u) && !rest.length && !PU.hasMgr()) return toast(LBL('At least one active portal manager must remain.', 'يجب أن يبقى مدير بوابة نشط واحد على الأقل.'), 'bad');
+      const o = Object.assign(clone(u), { _del: true }); stamp(o); const i = S.db.rusers.findIndex(x => x._id === o._id); S.db.rusers[i] = o; touch('report user deleted', o.name); st.sel = null; toast(T('saved'), 'ok'); RP.render(); };
+  };
+  draw();
+}
+async function ruSave(r, P, isNew, u, st, pt) {
+  const all = S.db.rusers = S.db.rusers || [], L = live(all), pu = r._pu || null, pm = PU.hasMgr(), name = String(pu ? pu.name : r.name || '').trim(), pin = pu ? '' : String(r._pin || '').trim(), active = r.active !== false, perms = RPRM.clean(P, pt);
+  if (!name) return toast(T('name_req'), 'bad');
+  if (!pu && L.some(x => x._id !== r._id && !x.pu && x.name.trim().toLowerCase() === name.toLowerCase())) return toast(LBL('This name is already used', 'هذا الاسم مستخدم بالفعل'), 'bad');
+  if (!pu && (isNew || pin) && pin.length < 4) return toast(LBL('PIN: at least 4 characters', 'الرمز: 4 أحرف على الأقل'), 'bad');
+  if (!pm && !(active && perms.includes('rusers')) && !L.some(x => x._id !== r._id && x.active !== false && ruMgr(x))) return toast(LBL('At least one active portal manager must remain.', 'يجب أن يبقى مدير بوابة نشط واحد على الأقل.'), 'bad');
+  if (r._id === S.user.id && !active) return toast(LBL('You cannot deactivate yourself.', 'لا يمكنك إيقاف حسابك.'), 'bad');
+  const was = isNew ? [] : [...ruEff(u)], add = perms.filter(k => !was.includes(k)), rem = was.filter(k => !perms.includes(k)), act = !!r._pend;
+  st.draft = null; const o = Object.assign(clone(r), { name, title: String(pu ? pu.title || r.title || '' : r.title || '').trim(), perms, active, pv: 8 }); ['_pin', '_pu', '_pend'].forEach(k => delete o[k]); if (pu) o.pu = pu._id;
+  if (pin) { o.pinHash = await rpinHash(o._id, pin); PINV.set(S.db, o._id, pin); o.pinSetAt = nowISO(); }
+  stamp(o); const i = all.findIndex(x => x._id === o._id); if (i >= 0) all[i] = o; else all.push(o);
+  touch(act ? 'report user activated' : isNew ? 'report user added' : 'report user changed', `${name}${isNew ? ' · ' + (perms.includes('rusers') ? 'portal manager' : perms.join('+')) : [add.length ? ' · +' + add.join('+') : '', rem.length ? ' · −' + rem.join('−') : ''].join('')}${active ? '' : ' · inactive'}${pin && !isNew ? ' · PIN reset' : ''}`);
+  if (o._id === S.user.id) { S.user.perms = perms.slice(); S.user.pv = 8; S.user.name = name; S.user.title = o.title; }
+  st.sel = o._id; toast(T('saved'), 'ok'); RP.render();
+}
+/* the access of a user given to others; what a party may not hold is left out */
+function ruCopy(r, P, all) {
+  const L = all.filter(u => u._id !== r._id && !u._pend && u.active !== false && !(u._pu && u._pu.pman) && u._id !== S.user.id); if (!L.length) return toast(LBL('No other active user in this project.', 'لا يوجد مستخدم نشط آخر في هذا المشروع.'), 'info');
+  modal({ title: LBL(`Copy the access of ${h(r.name)}`, `نسخ صلاحيات ${h(r.name)}`), size: 'sm', body: `<p class="small muted" style="margin:0 0 8px">${LBL('The company reports and the tools are copied to contractor accounts only.', 'تقارير الشركة والأدوات تُنسخ لحسابات المقاول فقط.')}</p><div class="rm-cp">${L.map(u => `<label><input type="checkbox" value="${h(u._id)}"><b dir="auto">${h(u.name)}</b>${RPRM.chip(rpPty(u))}<small dir="auto">${h(u.title || '')}</small></label>`).join('')}</div>`,
+    foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-o disabled>${LBL('Copy', 'نسخ')}</button>`,
+    onMount: (el, close) => { const ck = () => [...el.querySelectorAll('.rm-cp input:checked')].map(x => x.value), ok = el.querySelector('[data-o]'); el.querySelectorAll('.rm-cp input').forEach(x => x.onchange = () => { ok.disabled = !ck().length; }); el.querySelector('[data-c]').onclick = close;
+      ok.onclick = () => { const ids = ck(), done = []; ids.forEach(id => { const u = L.find(x => x._id === id), i = S.db.rusers.findIndex(x => x._id === id); if (i < 0) return; const p = rpPty(u), k = new Set(P); if (p !== 'ctr') k.delete('rusers'); const o = Object.assign(clone(S.db.rusers[i]), { perms: RPRM.clean(k, p), pv: 8 }); stamp(o); S.db.rusers[i] = o; done.push(u.name); });
+        close(); if (!done.length) return; touch('report access copied', `${r.name} → ${done.join(', ')}`); toast(LBL(`Copied to ${done.length} users`, `نُسخت الصلاحيات إلى ${done.length} مستخدمين`), 'ok'); RP.render(); }; } });
+}
+
+/* ===== DECISION 269 (27-Dec-2026, Yasser) – printing of the General Reports portal =====
+   One window for every print button of the portal (top bar, cover, home, Look-Ahead, Ctrl + P): what to print – this page, the whole report, chosen pages,
+   the Look-Ahead meeting sheets – and the paper, A4 or A3. Always landscape. The paper is remembered on the device; the prints started elsewhere (order of
+   a presentation, print set of the Vertical Layout, forms of the company reports) take it too.
+   A3 = the same sheet at 1.414 (A3 is A4 × √2 on both sides), so nothing moves between the two sizes; the charts and texts stay vector. */
+const RPRT = {
+  K: 'dcp-rp-paper',
+  get paper() { try { return localStorage.getItem(RPRT.K) === 'A3' ? 'A3' : 'A4'; } catch (e) { return RPRT._p || 'A4'; } },
+  set(p) { RPRT._p = p; try { localStorage.setItem(RPRT.K, p); } catch (e) { /* storage blocked: this visit only */ } },
+  css: p => `@page{size:${p} landscape;margin:0}${p === 'A3' ? '@media print{#rpPrint{zoom:calc(1.414 / var(--gz))!important}}' : ''}`,
+  async with(fn) {   // the paper of the sheets while they are printed
+    if (RP.printing) return; const s = document.createElement('style'); s.id = 'rpPaper'; s.textContent = RPRT.css(RPRT.paper); document.head.appendChild(s);
+    try { return await fn(); } finally { if (!RP.keepPrint) s.remove(); }
+  },
+  sheets: ks => ks.length + (ks.includes('qhse') ? 1 : 0),   // Quality & Safety prints on two sheets
+  /* the company reports have their own form */
+  int: { istore: async () => { await GTR.load(); const k = S.ui.gsp || 'q'; GSP.print(GSP.data(k), k); }, iproc: async () => { await PRPF.load(); const k = S.ui.prp || 'q'; PRPF.print(PRPF.data(k), k); } },
+  no: () => toast(LBL('Your access prints one page at a time.', 'صلاحيتك تطبع صفحة واحدة في كل مرة.'), 'warn')
+};
+{ const p0 = RP.print; RP.print = async function (keys, ord) {
+    const K = [...new Set((keys || [S.ui.rpPage]).map(x => (x && x.k) || x))]; if (K.length > 1 && RPRM.one()) return RPRT.no();
+    if (K.length === 1 && RP_INT.includes(K[0])) { if (!rpCan('rprint')) return rpNoPrint(); if (!rpCan(K[0]) || !RPRT.int[K[0]]) return toast(LBL('This report is still under development – nothing to print yet.', 'هذا التقرير قيد التطوير – لا يوجد ما يُطبع بعد.'), 'info'); try { RVIS.print(K); } catch (e) { } return RPRT.int[K[0]](); }
+    return RPRT.with(() => p0.call(this, keys, ord)); }; }
+{ const l0 = RP.laPrint; RP.laPrint = el => RPRT.with(() => l0(el)); }
+/* the forms of the company reports: A3 = the same form enlarged */
+{ const h0 = PO.printH; PO.printH = function (html, ...a) { if (S.portal === 'rp' && RPRT.paper === 'A3') html = String(html).replace(/size:\s*A4 landscape/g, 'size:A3 landscape').replace('</head>', '<style>@media print{.pgx{zoom:1.414}}</style></head>'); return h0.call(this, html, ...a); }; }
+/* the two sheets of Quality & Safety are named on their title */
+{ const h0 = RP.prHead; RP.prHead = (pg, el) => { const s = h0(pg, el); return pg.k === 'qhse' ? s.replace(rpLbl(pg), `${rpLbl(pg)} – ${rqsSt().v === 's' ? LBL('Safety', 'السلامة') : LBL('Quality', 'الجودة')}`) : s; }; }
+
+RP.printDialog = o => {
+  if (!rpCan('rprint')) return rpNoPrint(); if (RP.printing) return;
+  const cur = S.ui.rpHome ? null : RP.pages().find(p => p.k === S.ui.rpPage && !p.admin), int = !!(cur && cur.internal), one = RPRM.one(), all = int || one ? [] : RP.main(), has = k => all.some(p => p.k === k);
+  if (int && !RPRT.int[cur.k]) return RP.print([cur.k]);
+  if (!cur && one) return toast(LBL('Open the page you want to print. Your access prints one page at a time.', 'افتح الصفحة المطلوب طباعتها. صلاحيتك تطبع صفحة واحدة في كل مرة.'), 'info');
+  const meetOk = !!cur && cur.k === 'lookahead' && !!document.querySelector('#rpPage .pb-main'), SC = [cur ? ['page', LBL('This page', 'هذه الصفحة'), rpLbl(cur), 'file'] : null, meetOk ? ['meet', LBL('Meeting table', 'جدول الاجتماع'), LBL('The look-ahead list by building and level', 'قائمة الأعمال القادمة حسب المبنى والدور'), 'list'] : null,
+    all.length ? ['all', LBL('The whole report', 'التقرير كاملاً'), LBL('From the cover to the end', 'من الغلاف إلى الختام'), 'book'] : null, all.length ? ['sel', LBL('Chosen pages', 'صفحات مختارة'), LBL('Tick the pages below', 'حدد الصفحات بالأسفل'), 'check'] : null].filter(Boolean);
+  let sc = (SC.find(x => x[0] === (o && o.scope)) || SC[0])[0], pp = RPRT.paper; const sel = new Set((S.ui.prSel || all.map(p => p.k)).filter(has));
+  const keys = () => sc === 'page' ? [cur.k] : sc === 'all' ? all.map(p => p.k) : sc === 'sel' ? all.map(p => p.k).filter(k => sel.has(k)) : [];
+  const chaps = all.length ? RPRM.chaps().map(([t, ps]) => [t, ps.filter(p => has(p.k))]).filter(x => x[1].length) : [];
+  modal({ title: `${ic('print')}${LBL('Print or save as PDF', 'الطباعة أو الحفظ PDF')}`, size: 'pt9', body: '<div class="pt9-b" data-b></div>',
+    foot: `<span class="pt9-n" data-n></span><span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-go>${ic('print')}${LBL('Print', 'طباعة')}</button>`,
+    onMount: (el, close) => {
+      const q = s => el.querySelector(s), draw = () => {
+        q('[data-b]').innerHTML = `${SC.length > 1 ? `<h4>${LBL('What to print', 'ما الذي يُطبع')}</h4><div class="pt9-s" role="radiogroup" style="--n:${SC.length}">${SC.map(([k, t, d, i]) => `<button type="button" role="radio" aria-checked="${sc === k}" data-s="${k}">${ic(i)}<b>${h(t)}</b><small>${h(d)}</small></button>`).join('')}</div>` : ''}
+          ${sc === 'sel' ? `<div class="pt9-c"><div class="pt9-h"><button class="lnk" data-a="1">${LBL('Tick all', 'تحديد الكل')}</button><button class="lnk" data-a="0">${LBL('Clear', 'إلغاء التحديد')}</button></div>${chaps.map(([t, ps]) => `<div><button type="button" class="lnk" data-ch="${ps.map(p => p.k).join(' ')}">${h(t)}</button><span>${ps.map(p => `<label class="rm-pg ${sel.has(p.k) ? 'on' : ''}"><input type="checkbox" data-pk="${p.k}" ${sel.has(p.k) ? 'checked' : ''}><i dir="ltr">${ruNo(p.k)}</i>${h(LBL(...p.t))}</label>`).join('')}</span></div>`).join('')}</div>` : ''}
+          <h4>${LBL('Paper, always landscape', 'الورق، أفقي دائماً')}</h4><div class="pt9-p" role="radiogroup">${[['A4', '297 × 210', LBL('For the file and e-mail', 'للملف والإرسال')], ['A3', '420 × 297', LBL('Larger text, for meetings and the wall', 'خط أكبر، للاجتماعات والتعليق')]].map(([k, d, t]) => `<button type="button" role="radio" aria-checked="${pp === k}" data-pp="${k}"><i class="${k}"></i><span><b>${k}</b><small><bdi dir="ltr">${d}</bdi> ${LBL('mm', 'مم')}</small><small>${t}</small></span></button>`).join('')}</div>
+          <p class="pt9-t">${int ? LBL('The report prints on its form, with the period chosen on the page.', 'يُطبع التقرير على نموذجه بالفترة المختارة في الصفحة.') : `${RPF.on() ? `${LBL('With the filters on now', 'بالفلاتر الحالية')}: ${RPF.label()}. ` : ''}${LBL('Every page fits one sheet as it is on the screen; hidden items stay hidden.', 'كل صفحة على ورقة واحدة كما تظهر على الشاشة، والعناصر المخفية تبقى مخفية.')}`}</p>`;
+        const K = keys(), n = RPRT.sheets(K); q('[data-n]').innerHTML = sc === 'meet' || int ? `${pp} · ${LBL('landscape', 'أفقي')}` : `<b>${fmtN(n)}</b> ${n === 1 ? LBL('sheet', 'ورقة') : LBL('sheets', 'ورقة')} · <bdi dir="ltr">${pp}</bdi> · ${LBL('landscape', 'أفقي')}`; q('[data-go]').disabled = sc !== 'meet' && !K.length;
+        const Q = (s, f) => el.querySelectorAll(s).forEach(f);
+        Q('[data-s]', b => b.onclick = () => { sc = b.dataset.s; draw(); }); Q('[data-pp]', b => b.onclick = () => { pp = b.dataset.pp; draw(); });
+        Q('[data-pk]', c => c.onchange = () => { c.checked ? sel.add(c.dataset.pk) : sel.delete(c.dataset.pk); draw(); }); Q('[data-a]', b => b.onclick = () => { sel.clear(); if (b.dataset.a === '1') all.forEach(p => sel.add(p.k)); draw(); });
+        Q('[data-ch]', b => b.onclick = () => { const ks = b.dataset.ch.split(' '), a = ks.every(k => sel.has(k)); ks.forEach(k => a ? sel.delete(k) : sel.add(k)); draw(); });
+      };
+      q('[data-c]').onclick = close;
+      q('[data-go]').onclick = () => { const K = keys(); RPRT.set(pp); if (sc === 'sel') S.ui.prSel = K; close(); if (sc === 'meet') RP.laPrint(document.querySelector('#rpPage .pb-main')); else RP.print(K); };
+      draw(); q('[data-go]').focus();
+    } });
+};
 
 </script>
 </body>

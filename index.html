@@ -21932,6 +21932,15 @@ function rpSum(X) { // PROG.summary on a (filtered) set of rows
   const c = s => X.rows.filter(r => r.e.status === s).length;
   return { planned: pl, plannedDD: plD, ctr, cons, own, hasOwn, n: X.rows.length, comp: c('Completed'), inprog: c('In Progress'), ns: c('Not Started'), behind: X.rows.filter(r => r.behind).length };
 }
+/* decision 268 (27-Dec-2026, Yasser: planned and actual on the same date): the planned % that stands beside the actual % of the report.
+   The actual % is known at the data date of the latest P6 update, so the planned % is taken there too, as on the Updates page. An activity whose % was raised on site after
+   the update is measured at the cut-off date on both sides. A closed cut-off that is viewed after a later update was read stays at its own date. */
+function rpPlAt(X) {
+  const m = SCH() || {}, cut = X.cut.date, as = m.asOf || m.dataDate || cut, d = as > cut && CUTM.frozen(X.cut._id) ? cut : as, up = r => cut > d && r.e.pct > N(r.a.pct) + 0.01;
+  return { cut, d, show: d === cut ? cut : m.dataDate || d, atCut: d === cut, n: d < cut ? X.rows.filter(up).length : 0, of: r => N(PROG.planRaw(r.a, up(r) ? cut : d)) };
+}
+const rpPlSum = X => { const b = rpPlAt(X); b.v = sum(X.rows, r => X.w(r.a) * b.of(r)); return b; };
+const rpPlTx = b => `${b.atCut ? LBL('at the cut-off date', 'عند تاريخ القطع') : LBL('at the P6 data date', 'عند تاريخ بيانات P6')} <bdi dir="ltr">${D.fmt(b.show)}</bdi>${b.n ? ` · ${LBL(`${fmtN(b.n)} updated on site to`, `${fmtN(b.n)} نشاط محدّث من الموقع حتى`)} <bdi dir="ltr">${D.fmt(b.cut)}</bdi>` : ''}`;
 const rpFNote = () => RPF.on() ? `<span class="pb-fn">⧩ ${RPF.label()}</span>` : '';
 /* ---------- Power BI style visuals ---------- */
 const clamp01 = v => Math.max(0, Math.min(1, N(v)));
@@ -21990,10 +21999,13 @@ const lyArea = p => { let s = 0; for (let i = 0; i < p.length; i++) { const a = 
 RP.P.layout = (el, pg) => {
   const M = M4(), X = rpRowsF(), p = S.db.project, st = S.ui.ly = S.ui.ly || {};
   if (!M && !p.layoutImg) return rpNeed(el, pg, LBL('Needs the project 4D model (Data Collection › Sources & outputs) or a layout image (Project setup).', 'تحتاج موديل 4D للمشروع (بوابة جمع البيانات › المصادر والمخرجات) أو صورة مخطط المشروع (إعداد المشروع).'));
-  const prog = new Map(), prt = !!el.closest('.rpp'), cd = X ? X.cut.date : null; let TW = 0, TP = 0, TA = 0;
-  if (M && X) X.rows.forEach(r => { const c = O4D.classify(M, r.a); const k = (M.groups || {})[c.z] ? null : c.z, w = N(r.a.cost) || N(r.a.od) || 1, pl = N(PROG.planRaw(r.a, cd)), ac = r.e.pct / 100; TW += w; TP += w * pl; TA += w * ac;
-    if (!k || !((M.buildings || {})[k] || (M.zones || {})[k])) return; const o = prog.get(k) || { k, W: 0, pl: 0, ac: 0, n: 0, bf: '', ff: '' }; o.W += w; o.pl += w * pl; o.ac += w * ac; o.n++;
-    const b = PROG.blDates(r.a); if (b && b.f > o.bf) o.bf = b.f; const ff = r.e.af || r.a.ef || r.a.pf; if (ff > o.ff) o.ff = ff; prog.set(k, o); });
+  const prog = new Map(), prt = !!el.closest('.rpp'), cd = X ? X.cut.date : null, pb = X ? rpPlAt(X) : null, kb = X ? (h => h.b || h.z)(rpHier()) : '', cvs = new Map(), rest = []; let TW = 0, TP = 0, TA = 0;
+  const fin = (o, r) => { const b = PROG.blDates(r.a); if (b && b.f > o.bf) o.bf = b.f; const ff = r.e.af || r.a.ef || r.a.pf; if (ff > o.ff) o.ff = ff; };
+  if (M && X) X.rows.forEach(r => { const c = O4D.classify(M, r.a); const k = (M.groups || {})[c.z] ? null : c.z, w = N(r.a.cost) || N(r.a.od) || 1, pl = pb.of(r), ac = r.e.pct / 100, cv = kb ? RPF.codes(r.a)[kb] : ''; TW += w; TP += w * pl; TA += w * ac;
+    if (!k || !((M.buildings || {})[k] || (M.zones || {})[k])) { if (cv) rest.push([cv, r]); return; } if (cv) { if (!cvs.has(cv)) cvs.set(cv, new Set()); cvs.get(cv).add(k); } const o = prog.get(k) || { k, W: 0, pl: 0, ac: 0, n: 0, bf: '', ff: '' }; o.W += w; o.pl += w * pl; o.ac += w * ac; o.n++;
+    fin(o, r); prog.set(k, o); });
+  /* decision 268: the finish of a building covers every activity of its building code, the contract milestones too – the same dates as the Critical Path page */
+  rest.forEach(([cv, r]) => { const s = cvs.get(cv); if (s && s.size === 1) fin(prog.get([...s][0]), r); });
   prog.forEach(o => { o.pl = o.W ? o.pl / o.W : 0; o.ac = o.W ? o.ac / o.W : 0; o.dl = o.bf && o.ff ? D.diff(o.ff, o.bf) : 0; o.s = lySt(o); });
   const nm = k => { const b = (M && ((M.buildings || {})[k] || (M.zones || {})[k])) || {}; return S.lang === 'ar' ? (b.nameAr || b.name || k) : (b.name || k); };
   const STC = Object.fromEntries(LY_ST().map(x => [x[0], x])), col = s => (STC[s] || [0, 0, '#E6EBF0'])[2], dlT = d => d > 0 ? `+${fmtN(d)}` : d < 0 ? `−${fmtN(-d)}` : '0';
@@ -22029,11 +22041,11 @@ RP.P.layout = (el, pg) => {
   const grpH = (t, xs) => xs.length ? `<tr class="ly-g"><td colspan="8">${t}<span dir="ltr">${fmtN(xs.length)}</span></td></tr>${xs.map(row).join('')}` : '';
   const RZ = R.filter(isZ), RB = R.filter(o => !isZ(o)), tP = TW ? TP / TW : 0, tA = TW ? TA / TW : 0, tg = tA - tP;
   const lgd = LY_ST().map(([k, l, c]) => `<span class="${cnt(k) ? '' : 'z'}"><i style="background:${c}"></i>${l}<b dir="ltr">${fmtN(cnt(k))}</b></span>`).join('') + (RPF.on() ? `<span><i class="ly-hz"></i>${LBL('Outside the filter', 'خارج الفلاتر')}</span>` : '');
-  el.innerHTML = `<div class="up ly ly2">${rpHead('', `${X ? `${T('cutoff')} <b dir="ltr">${D.fmt(cd)}</b>` : ''} ${rpFNote()}`)}
+  el.innerHTML = `<div class="up ly ly2">${rpHead('', `${X ? `${T('cutoff')} <b dir="ltr">${D.fmt(cd)}</b>${pb.atCut ? '' : ` · ${LBL('planned', 'المخطط')} ${rpPlTx(pb)}`}` : ''} ${rpFNote()}`)}
     <div class="up-b"><div class="up-c ly-c"><div class="ly-k">${[[LBL('Planned', 'المخطط'), fmtPct(tP, 1), ''], [LBL('Actual', 'الفعلي'), fmtPct(tA, 1), ''], [LBL('Gap', 'الفرق'), `${tg >= 0 ? '+' : '−'}${fmtN(Math.abs(tg) * 100, 1)} ${LBL('pts', 'نقطة')}`, tg < -0.05 ? 'neg' : tg > 0.05 ? 'pos' : '']].map(([l, v, c]) => `<div><span>${l}</span><b dir="ltr" class="${c}">${v}</b></div>`).join('')}<div class="ly-ks">${RPF.on() ? LBL('Filter choice', 'اختيار الفلاتر') : LBL('Whole project', 'المشروع كاملاً')}</div></div>
       ${svg || `<img src="${p.layoutImg}" alt="" class="ly-img">`}<div class="up-lg ly-lg">${lgd}</div></div>
       <div class="up-t"><div class="up-ct">${LBL('Progress by area and building', 'التقدم حسب المنطقة والمبنى')}</div><div class="up-tw"><table class="t ly-tb"><colgroup><col><col style="width:54px"><col style="width:54px"><col style="width:44px"><col style="width:64px"><col style="width:66px"><col style="width:66px"><col style="width:40px"></colgroup>
-        <thead><tr><th>${CODE.lab('building', 'Building / area', 'المبنى / المنطقة')}</th><th>${LBL('Planned', 'المخطط')}</th><th>${LBL('Actual', 'الفعلي')}</th><th title="${LBL('Actual − planned, percentage points', 'الفعلي − المخطط بالنقاط المئوية')}">${LBL('Gap', 'الفرق')}</th><th>${LBL('Progress', 'التقدم')}</th><th>${LBL('BL finish', 'نهاية الأساسي')}</th><th>${LBL('Forecast', 'المتوقع')}</th><th title="${LBL('Forecast finish − baseline finish (days)', 'النهاية المتوقعة − نهاية الأساسي (أيام)')}">${LBL('Late', 'تأخير')}</th></tr></thead>
+        <thead><tr><th>${CODE.lab('building', 'Building / area', 'المبنى / المنطقة')}</th><th>${LBL('Planned', 'المخطط')}</th><th>${LBL('Actual', 'الفعلي')}</th><th title="${LBL('Actual − planned, percentage points', 'الفعلي − المخطط بالنقاط المئوية')}">${LBL('Gap', 'الفرق')}</th><th>${LBL('Progress', 'التقدم')}</th><th title="${LBL('Contract milestones of the building included', 'شاملة معالم العقد للمبنى')}">${LBL('BL finish', 'نهاية الأساسي')}</th><th title="${LBL('Contract milestones of the building included', 'شاملة معالم العقد للمبنى')}">${LBL('Forecast', 'المتوقع')}</th><th title="${LBL('Forecast finish − baseline finish (days)', 'النهاية المتوقعة − نهاية الأساسي (أيام)')}">${LBL('Late', 'تأخير')}</th></tr></thead>
         <tbody>${grpH(LBL('Basement phases & areas', 'مراحل البدروم والمناطق'), RZ)}${grpH(CODE.lab('building', 'Buildings', 'المباني'), RB)}${R.length ? '' : `<tr><td colspan="8" class="empty">—</td></tr>`}</tbody>
         ${R.length ? `<tfoot><tr><td><b>${RPF.on() ? LBL('Total – filter choice', 'الإجمالي – اختيار الفلاتر') : LBL('Total – project', 'الإجمالي – المشروع')}</b></td><td dir="ltr" class="nm">${fmtPct(tP, 1)}</td><td dir="ltr" class="nm"><b>${fmtPct(tA, 1)}</b></td><td dir="ltr" class="nm ${tg < -0.05 ? 'neg' : tg > 0.05 ? 'pos' : ''}">${tg >= 0 ? '+' : '−'}${fmtN(Math.abs(tg) * 100, 1)}</td><td class="ly-bc">${bar({ ac: tA, pl: tP, s: lySt({ ac: tA, pl: tP }) })}</td><td colspan="3"></td></tr></tfoot>` : ''}</table></div>
       ${p.cover ? `<img class="ly-ph" src="${p.cover}" alt="">` : ''}</div></div></div>`;
@@ -22682,7 +22694,7 @@ RP.P.cover = el => {
       <div class="op-meta" data-v="meta" data-vl="${LBL('Report no. and dates', 'رقم التقرير والتواريخ')}"><div class="no"><span>${T('report_no')}</span><b dir="ltr">${h(String((cut && cut.reportNo) || '—'))}</b></div><div class="pd"><span>${LBL('Reporting period', 'فترة التقرير')}</span><b dir="ltr">${per ? `${D.fmt(per.a)}<em>→</em>${D.fmt(per.b)}` : '—'}</b></div><div><span>${T('data_date')}</span><b dir="ltr">${sch ? D.fmt(sch.dataDate) : '—'}</b></div></div>
       <div class="op-pr" data-v="prog" data-vl="${LBL('Actual and planned progress', 'الإنجاز الفعلي والمخطط')}">${sm ? `<div class="op-pv"><div><span>${LBL('Actual progress', 'الإنجاز الفعلي')}</span><b dir="ltr">${fmtPct(sm.ctr, 2)}</b></div><div class="pl"><span>${LBL('Planned progress', 'الإنجاز المخطط')}</span><b dir="ltr">${fmtPct(sm.planned, 2)}</b></div></div>
         <div class="op-bar"><i style="width:${(clamp01(sm.ctr) * 100).toFixed(1)}%"></i><s style="inset-inline-start:${(clamp01(sm.planned) * 100).toFixed(1)}%"></s></div>
-        <div class="op-var ${st}"><b dir="ltr">${rpPP(gap)}</b><span>${gap < -0.005 ? LBL('behind plan', 'متأخر عن المخطط') : gap > 0.005 ? LBL('ahead of plan', 'متقدم على المخطط') : LBL('on plan', 'حسب المخطط')} · ${LBL('at the cut-off date', 'عند تاريخ القطع')} <bdi dir="ltr">${cut ? D.fmt(cut.date) : ''}</bdi></span></div>` : `<div class="op-na">${LBL('Progress appears after a cut-off and the schedule (XER) are loaded.', 'يظهر التقدم بعد فتح تاريخ قطع وتحميل الجدول الزمني (XER).')}</div>`}</div>
+        <div class="op-var ${st}"><b dir="ltr">${rpPP(gap)}</b><span>${gap < -0.005 ? LBL('behind plan', 'متأخر عن المخطط') : gap > 0.005 ? LBL('ahead of plan', 'متقدم على المخطط') : LBL('on plan', 'حسب المخطط')} · ${rpPlTx(sm.pb)}</span></div>` : `<div class="op-na">${LBL('Progress appears after a cut-off and the schedule (XER) are loaded.', 'يظهر التقدم بعد فتح تاريخ قطع وتحميل الجدول الزمني (XER).')}</div>`}</div>
       <span class="op-sp"></span>
       ${tl ? `<div class="op-tl" data-v="time" data-vl="${LBL('Contract time line', 'المدة التعاقدية')}"><div class="op-tl-r"><span>${LBL('Start', 'البدء')}<b dir="ltr">${D.fmt(t0)}</b></span><span class="el">${LBL('Time elapsed', 'المدة المنقضية')}<b dir="ltr">${fmtPct(tl, 1)}</b></span><span>${pc ? LBL('Baseline finish', 'الانتهاء حسب البرنامج الأساسي') : LBL('Contract finish', 'الانتهاء التعاقدي')}<b dir="ltr">${D.fmt(t1)}</b></span></div><div class="op-tl-b"><i style="width:${(tl * 100).toFixed(1)}%"></i></div></div>` : ''}
       ${pts.length ? `<div class="op-pt" data-v="parties" data-vl="${LBL('Project parties', 'أطراف المشروع')}">${pts.map(k => `<figure><span><img src="${L[k]}" alt=""></span><figcaption>${LBL({ owner: 'Owner', consultant: 'Consultant', contractor: 'Contractor' }[k], { owner: 'المالك', consultant: 'الاستشاري', contractor: 'المقاول' }[k])}</figcaption></figure>`).join('')}</div>` : ''}
@@ -25912,6 +25924,13 @@ const RMR_C = { d: RCOL.act, i: '#A9B8C4', pl: RCOL.plab, ew: RCOL.p, ei: RCOL.a
 const RMR_PER = () => { const end = (rpCut() || {}).date || reportDate(), M = live(S.db.manpower || []).map(r => r.date).filter(d => d && d <= end), m0 = M.length ? M.reduce((a, b) => a < b ? a : b) : end, ms = rpMonths(m0, end).reverse();
   return [['all', LBL('Whole project', 'المشروع كاملاً')], ['7', LBL('Last 7 days', 'آخر 7 أيام')], ['28', LBL('Last 4 weeks', 'آخر 4 أسابيع')], ['84', LBL('Last 12 weeks', 'آخر 12 أسبوعاً')], ...ms.map(m => ['m:' + m, monthLbl(m)])]; };
 const isHist = r => /^Historical Summary/.test(r.resource || '');
+/* planned workers of every day: labour hours of the baseline ÷ 8, on the working time of the P6 calendar of each activity (cached until the baseline changes) */
+function rpPlDay() {
+  const B = S.db.baseline || S.db.schedule, R = (B && B.rsrc) || [], key = [S.db.id, B && B.fileName, B && B.importedAt, B && B.activities.length].join('|'); if (rpPlDay.k === key) return rpPlDay.m;
+  const m = new Map(); ((B && B.activities) || []).forEach(a => { if (!a.ps || !a.pf) return; const q = sum((a.rr || []).filter(([i]) => R[i] && R[i].t === 'L'), x => x[1]) / 8; if (!(q > 0)) return;
+    for (let d = a.ps, c0 = WT.frac(a, D.add(d, -1), a.ps, a.pf, 'l'); d <= a.pf; d = D.add(d, 1)) { const c = WT.frac(a, d, a.ps, a.pf, 'l'); if (c > c0) m.set(d, (m.get(d) || 0) + q * (c - c0)); c0 = c; } });
+  rpPlDay.k = key; return (rpPlDay.m = m);
+}
 function rpMR() {
   const st = S.ui.mr = S.ui.mr || {}; st.per = st.per || 'all'; st.ctr = A_(st.ctr);
   const cut = rpCut(), end = cut ? cut.date : reportDate(), ctr0 = MPF.ctr0(), ctrOf = r => r.contractor || ctr0, typ = r => MOD.manpower.F.type.calc(r);
@@ -25928,26 +25947,25 @@ function rpMR() {
   const days = [...DY.values()].sort((a, b) => a.d.localeCompare(b.d)), lab = days.filter(x => x.D + x.I > 0), eqd = days.filter(x => x.E + x.EI > 0);
   const sD = sum(lab, x => x.D), sI = sum(lab, x => x.I), sE = sum(eqd, x => x.E), sEI = sum(eqd, x => x.EI), nL = lab.length, nE = eqd.length;
   const last = lab[lab.length - 1] || null, lastE = eqd[eqd.length - 1] || null, pk = lab.reduce((b, x) => x.D > b.D ? x : b, { D: 0, d: '' }), pkI = lab.reduce((b, x) => x.I > b.I ? x : b, { I: 0, d: '' });
-  /* planned (baseline labour resources), average per day of each week */
-  const C = rpManCalc(false), PW = new Map(); if (C) C.wks.forEach((k, i) => PW.set(k, C.plW[i]));
-  const plOn = d => PW.has(weekKey(d)) ? PW.get(weekKey(d)) : null;
+  /* planned (baseline labour resources) – decision 268: the workers planned on the same days that have labour recorded, day by day on the P6 calendar */
+  const C = rpManCalc(false), PD = C && C.plW.some(v => v > 0) ? rpPlDay() : null, plOn = d => PD ? PD.get(d) || 0 : null;
   const calDays = []; for (let d = from; d <= to; d = D.add(d, 1)) calDays.push(d);
-  const plV = calDays.map(plOn).filter(v => v != null), plAvg = plV.length ? sum(plV, v => v) / calDays.length : null, plPk = C ? Math.max(0, ...C.plW) : 0;
+  const plAvg = PD && nL ? sum(lab, x => plOn(x.d)) / nL : null, plPk = PD ? Math.max(0, ...lab.map(x => plOn(x.d))) : 0;
   /* by resource: days recorded in detail only (historical totals are not split by position) */
   const firstDet = ALL.filter(r => !isHist(r)).map(r => r.date).sort()[0] || '', det = rows.filter(r => !isHist(r)), detDays = new Set(det.map(r => r.date)), lastDet = [...detDays].sort().pop() || '';
   const RS = new Map(); det.forEach(r => { const t = typ(r); if (!/Direct|Indirect|Equipment/.test(t)) return; const rk = t + '|' + r.resource; let o = RS.get(rk); if (!o) RS.set(rk, o = { k: r.resource, t, w: 0, idle: 0, last: 0, lastI: 0, pk: 0, dd: new Map() });
     const w = N(r.day) + N(r.night); o.w += w; o.idle += N(r.idle); o.dd.set(r.date, (o.dd.get(r.date) || 0) + w); if (r.date === lastDet) { o.last += w; o.lastI += N(r.idle); } });
   RS.forEach(o => { o.pk = Math.max(0, ...o.dd.values()); o.avg = detDays.size ? o.w / detDays.size : 0; o.avgI = detDays.size ? o.idle / detDays.size : 0; });
   const by = t => [...RS.values()].filter(o => o.t === t).sort((a, b) => b.avg - a.avg || b.last - a.last);
-  return { st, cut, end, from, to, first, days, lab, eqd, nL, nE, sD, sI, sE, sEI, last, lastE, pk, pkI, C, plOn, plAvg, plPk, calDays, det, detDays, lastDet, firstDet, byD: by('Direct'), byI: by('Indirect'), byE: by('Equipment'), ctrO, wh: sum(days, x => x.H), nDays: calDays.length, histDays: days.filter(x => !x.det).length };
+  return { st, cut, end, from, to, first, days, lab, eqd, nL, nE, sD, sI, sE, sEI, last, lastE, pk, pkI, C, PD, plOn, plAvg, plPk, calDays, det, detDays, lastDet, firstDet, byD: by('Direct'), byI: by('Indirect'), byE: by('Equipment'), ctrO, wh: sum(days, x => x.H), nDays: calDays.length, histDays: days.filter(x => !x.det).length };
 }
-/* daily / weekly / monthly series: averages per recorded day, planned average per calendar day */
+/* daily / weekly / monthly series: actual and planned averages on the days recorded; a week or month without records: the planned average of its planned days */
 function rpMRser(X, g) {
   const key = d => g === 'D' ? d : g === 'W' ? weekKey(d) : monthKey(d), lab = k => g === 'D' ? D.dm(k) : g === 'W' ? D.dm(k) : monthLbl(k);
-  const ks = [...new Set(X.calDays.map(key))], m = new Map(ks.map(k => [k, { k, D: 0, I: 0, E: 0, EI: 0, nl: 0, ne: 0, pl: 0, np: 0, nc: 0, pk: 0 }]));
-  X.calDays.forEach(d => { const o = m.get(key(d)); o.nc++; const p = X.plOn(d); if (p != null) { o.pl += p; o.np++; } });
-  X.days.forEach(x => { const o = m.get(key(x.d)); if (!o) return; if (x.D + x.I > 0) { o.D += x.D; o.I += x.I; o.nl++; o.pk = Math.max(o.pk, x.D + x.I); } if (x.E + x.EI > 0) { o.E += x.E; o.EI += x.EI; o.ne++; } });
-  const S_ = [...m.values()].map(o => ({ ...o, lb: lab(o.k), aD: o.nl ? o.D / o.nl : 0, aI: o.nl ? o.I / o.nl : 0, aE: o.ne ? o.E / o.ne : 0, aEI: o.ne ? o.EI / o.ne : 0, aP: o.np ? o.pl / o.nc : null }));
+  const ks = [...new Set(X.calDays.map(key))], m = new Map(ks.map(k => [k, { k, D: 0, I: 0, E: 0, EI: 0, nl: 0, ne: 0, pl: 0, np: 0, pr: 0, nc: 0, pk: 0 }]));
+  X.calDays.forEach(d => { const o = m.get(key(d)); o.nc++; const p = X.plOn(d); if (p > 0) { o.pl += p; o.np++; } });
+  X.days.forEach(x => { const o = m.get(key(x.d)); if (!o) return; if (x.D + x.I > 0) { o.D += x.D; o.I += x.I; o.nl++; o.pr += X.plOn(x.d) || 0; o.pk = Math.max(o.pk, x.D + x.I); } if (x.E + x.EI > 0) { o.E += x.E; o.EI += x.EI; o.ne++; } });
+  const S_ = [...m.values()].map(o => ({ ...o, lb: lab(o.k), aD: o.nl ? o.D / o.nl : 0, aI: o.nl ? o.I / o.nl : 0, aE: o.ne ? o.E / o.ne : 0, aEI: o.ne ? o.EI / o.ne : 0, aP: !X.PD ? null : o.nl ? o.pr / o.nl : o.np ? o.pl / o.np : null }));
   return S_;
 }
 const rpMRgran = X => { const g = X.st.gr; if (g) return g; const n = X.nDays; return n <= 31 ? 'D' : n <= 280 ? 'W' : 'M'; };
@@ -25972,10 +25990,10 @@ RP.P.manres = (el, pg) => {
   const rkN = Math.max(4, Math.min(9, prt ? 9 : 8));
   el.innerHTML = `<div class="xs xmr">
     <div class="xs-r xs-k mr-k">${xk('k1', LBL('On site – last day', 'في الموقع – آخر يوم'), X.last ? fmtN(X.last.D + X.last.I) : '—', X.last ? `<bdi dir="ltr">${D.fmt(X.last.d)}</bdi> · ${LBL('direct', 'مباشرة')} ${fmtN(X.last.D)} · ${LBL('indirect', 'غير مباشرة')} ${fmtN(X.last.I)}` : '')}
-      ${xk('k2', LBL('Direct labour / day', 'العمالة المباشرة / يوم'), fmtN(aD, 0), X.plAvg ? `${LBL('planned', 'المخطط')} ${fmtN(X.plAvg, 0)} · <b class="${vsP < -0.05 ? 'neg' : 'pos'}" dir="ltr">${vsP >= 0 ? '+' : '−'}${fmtN(Math.abs(vsP * 100), 0)}%</b>` : LBL('average of the days recorded', 'متوسط الأيام المسجلة'), vsP != null ? (vsP < -0.05 ? 'bad' : 'ok') : '')}
+      ${xk('k2', LBL('Direct labour / day', 'العمالة المباشرة / يوم'), fmtN(aD, 0), X.plAvg ? `${LBL('planned, same days', 'المخطط لنفس الأيام')} ${fmtN(X.plAvg, 0)} · <b class="${vsP < -0.05 ? 'neg' : 'pos'}" dir="ltr">${vsP >= 0 ? '+' : '−'}${fmtN(Math.abs(vsP * 100), 0)}%</b>` : LBL('average of the days recorded', 'متوسط الأيام المسجلة'), vsP != null ? (vsP < -0.05 ? 'bad' : 'ok') : '')}
       ${xk('k3', LBL('Indirect staff / day', 'الجهاز الفني والإداري / يوم'), fmtN(aI, 0), aI ? `${LBL('1 per', '1 لكل')} ${fmtN(aD / aI, 1)} ${LBL('direct workers', 'عامل مباشر')}` : '')}
       ${xk('k4', LBL('Man-days in the period', 'أيام العمل في الفترة'), fmtN(X.sD + X.sI), `${LBL('work hours', 'ساعات العمل')} ${rpK0(X.wh)} · ${fmtN(X.nL)} ${LBL('days', 'يوم')}`)}
-      ${xk('k5', LBL('Peak day – direct', 'أعلى يوم – مباشرة'), fmtN(X.pk.D), X.pk.d ? `<bdi dir="ltr">${D.fmt(X.pk.d)}</bdi>${X.plPk ? ` · ${LBL('plan', 'المخطط')} ${fmtN(X.plPk)}` : ''}` : '')}
+      ${xk('k5', LBL('Peak day – direct', 'أعلى يوم – مباشرة'), fmtN(X.pk.D), X.pk.d ? `<bdi dir="ltr">${D.fmt(X.pk.d)}</bdi>${X.plPk ? ` · ${LBL('highest plan', 'أعلى مخطط')} ${fmtN(X.plPk)}` : ''}` : '')}
       ${xk('k6', LBL('Equipment / day', 'المعدات / يوم'), fmtN(aE, 0), `${LBL('idle', 'متوقفة')} ${fmtPct(idleP, 0)}${X.lastE ? ` · ${LBL('last day', 'آخر يوم')} ${fmtN(X.lastE.E)}` : ''}`, idleP > 0.15 ? 'warn' : '')}
       ${xk('k7', LBL('Days recorded', 'الأيام المسجلة'), `${fmtN(X.nL)} / ${fmtN(X.nDays)}`, `${fmtN(Math.max(0, X.nDays - X.nL))} ${LBL('days without labour', 'يوم بدون عمالة')}`, X.nDays - X.nL > Math.ceil(X.nDays / 7) + 1 ? 'warn' : 'ok')}</div>
     <div class="xs-r xs-m" style="flex:1.12"><div class="xc xg" data-v="mp" style="flex:1.62"><div class="xc-t">${LBL('Manpower on site – average per day', 'العمالة في الموقع – المتوسط اليومي')}${lg([[RMR_C.d, LBL('Direct', 'مباشرة')], [RMR_C.i, LBL('Indirect', 'غير مباشرة')], [RMR_C.pl, LBL('Planned direct (baseline)', 'المباشرة المخططة (الأساسي)')]])}${prt ? '' : gBtn}</div>
@@ -25999,8 +26017,9 @@ const RFN_SHOW = () => [['open', LBL('Not paid yet', 'لم تُصرف بعد')],
 const RFN_SP = { open: x => x.sub && x.open, appr: x => x.sub && !x.own, over: x => x.st === 'Overdue', late: x => x.rel && x.lateC > 0, ontime: x => x.rel && x.due && !x.lateC };
 const RFN_DAYS = () => [['cal', LBL('Calendar days', 'أيام تقويمية')], ['work', LBL('Working days', 'أيام عمل')]];
 const rfnSt = () => { const st = S.ui.fn = S.ui.fn || {}; st.show = A_(st.show).filter(k => RFN_SP[k]); st.inv = A_(st.inv).map(String); st.days = st.days || 'cal'; st.per = st.per || 'M'; return st; };
+const rfnPos = () => { const o = INV.fin(), X = rpRowsAll(); if (X && o.act != null) { o.pb = rpPlSum(X); o.plan = o.pb.v; o.pv = o.bac * o.plan; } return o; };   // decision 268: planned value on the date of the earned value
 function rpFN() {
-  const st = rfnSt(), F = MOD.invoices.F, o = INV.fin(), rd = reportDate(), wd = st.days === 'work', span = (a, b) => a && b ? (wd ? (b <= a ? 0 : INV.workBetween(a, b)) : Math.max(0, D.diff(b, a))) : null;
+  const st = rfnSt(), F = MOD.invoices.F, o = rfnPos(), rd = reportDate(), wd = st.days === 'work', span = (a, b) => a && b ? (wd ? (b <= a ? 0 : INV.workBetween(a, b)) : Math.max(0, D.diff(b, a))) : null;
   const I = live(S.db.invoices).filter(r => isNum(r.amount)).sort((a, b) => N(a.no) - N(b.no));
   const te = INV.dlEnd();   // open invoices: days counted to today (decision 151)
   const R = I.map(r => { const due = F.dueDate.calc(r), dl = INV.delay(r), from = r.consApproval || (INV.consOpt(r) ? r.submittal : null), end = r.releaseDate || (r.submittal ? te : null);
@@ -26704,7 +26723,7 @@ const PF = {
     const db = x.db, p = db.project, cut = activeCutoff() || lastCutoff(), sch = SCH(), T0 = fn => { try { return fn(); } catch (e) { return null; } };
     const m = { id: x.id, p, bac: N(p.contractValue) + N(p.totalVO), cut: cut ? cut.date : '', rno: cut ? cut.reportNo : '', dd: sch ? sch.dataDate : '', loc: p.location || '' };
     const sm = cut && sch ? T0(() => PROG.summary(cut._id)) : null;
-    m.pl = sm ? sm.planned : null; m.ac = sm ? sm.ctr : null; m.spi = sm && sm.planned ? sm.ctr / sm.planned : null;
+    m.pl = sm ? T0(() => rpPlSum({ rows: sm.rows, w: PROG.weights().w, cut }).v) : null; m.ac = sm ? sm.ctr : null; m.spi = m.pl ? m.ac / m.pl : null;   // decision 268: planned % on the date of the actual %
     m.st = sm ? { n: sm.n, comp: sm.comp, ip: sm.inprog, ns: sm.ns, beh: sm.behind } : null;
     const B = db.baseline; m.blS = B ? (B.planStart || '') : (p.commencement || ''); m.blF = B ? (B.planEnd || B.mustFinish || '') : (p.completion || '');
     m.fcF = sch && sch.upd ? (sch.upd.planEnd || '') : ''; m.slip = m.fcF && m.blF ? D.diff(m.fcF, m.blF) : null;
@@ -26803,7 +26822,7 @@ PF.R.update = (el, pg) => {
     xk('pf5', LBL('Activities behind', 'أنشطة متأخرة'), fmtN(sum(R, r => r.m.st ? r.m.st.beh : 0)), `${LBL('of', 'من')} ${fmtN(sum(R, r => r.m.st ? r.m.st.n : 0))}`),
     xk('pf6', LBL('Data dates', 'تواريخ البيانات'), dds.length ? `${D.fmt(dds[0])}${dds[dds.length - 1] !== dds[0] ? ' → ' + D.fmt(dds[dds.length - 1]) : ''}` : '—', LBL('latest update of each project', 'آخر تحديث لكل مشروع'))].join('');
   const cats = R.map(PF.nm), tips = R.map(x => rpTip(`${x.p.number} · ${projTitle(x.p)}`, [[LBL('Planned', 'المخطط'), PF.pct(x.m.pl)], [LBL('Actual', 'الفعلي'), PF.pct(x.m.ac)], ['SPI', x.m.spi == null ? '—' : x.m.spi.toFixed(2)], [LBL('Data date', 'تاريخ البيانات'), PF.dd(x.m.dd)]]));
-  const ch1 = PF.chart('pf-c1', LBL('Planned vs actual by project', 'المخطط مقابل الفعلي حسب المشروع'), LBL('at each cut-off', 'في تاريخ قطع كل مشروع'), lg([[RCOL.pv, LBL('Planned', 'المخطط')], [RCOL.act, LBL('Actual', 'الفعلي')]]),
+  const ch1 = PF.chart('pf-c1', LBL('Planned vs actual by project', 'المخطط مقابل الفعلي حسب المشروع'), LBL('at the P6 data date of each project', 'في تاريخ بيانات P6 لكل مشروع'), lg([[RCOL.pv, LBL('Planned', 'المخطط')], [RCOL.act, LBL('Actual', 'الفعلي')]]),
     svgBars({ w: 560, h: 220, cats, bars: [{ v: R.map(r => r.m.pl || 0), c: RCOL.pv, lbl: (i, v) => fmtPct(v, 0) }, { v: R.map(r => r.m.ac || 0), c: RCOL.act, lbl: (i, v) => fmtPct(v, 0) }], fmt: v => fmtPct(v, 0), tips, gw0: 64 }), 1);
   /* progress of each project over its update history (earned %) */
   const all = [...new Set(R.flatMap(r => r.m.upd.map(u => u.dd.slice(0, 7))))].sort(), lines = R.map(x => ({ v: all.map(mo => { const u = [...x.m.upd].reverse().find(q => q.dd.slice(0, 7) <= mo); return u && isNum(u.ev) ? u.ev : null; }), c: PF.color(x.id), wd: 2.2, end: v => fmtPct(v, 0) }));
@@ -29832,14 +29851,17 @@ const PCD = {
     Object.keys(f).filter(x => PCD.RE.test(x)).forEach(x => { const v = x === k ? RPF.vals(x).filter(y => ok.has(y)) : []; if (v.length) f[x] = v; else delete f[x]; });
   },
   /* figures of the cover: the project summary, or the summary of the code */
-  sum: cut => PCD.on() ? PCD.only(() => rpSum(rpRowsF())) : PROG.summary(cut._id),
+  sum(cut) {   // decision 268: planned % on the date of the actual % (pb = that date)
+    const f = (X, sm) => { const b = rpPlSum(X); return { ...sm, planned: b.v, pb: b }; };
+    return PCD.on() ? PCD.only(() => f(rpRowsF(), rpSum(rpRowsF()))) : f(rpRowsAll(), PROG.summary(cut._id));
+  },
   dates() {   // baseline start and finish of the code
     const B = S.db.baseline || S.db.schedule; if (!B || !PCD.on()) return null; const A = B.activities.filter(PCD.pass), a = A.map(x => x.ps || x.es).filter(Boolean).sort()[0], b = A.map(x => x.pf || x.ef).filter(Boolean).sort().pop();
     return a && b && b > a ? { a, b } : null;
   },
   stats() {   // per code: activities, share of the project value, actual and planned at the cut-off
     const k = PCD.key(), X = rpRowsAll(), key = [S.db.id, S.db._at, X ? X.cut._id : '', k].join('|'); if (PCD._k === key) return PCD._s;
-    const F = S.ui.rpF, out = new Map(); PCD.vals().forEach(v => { S.ui.rpF = { [k]: [v] }; try { const Y = X ? rpRowsF() : null, m = Y ? rpSum(Y) : null; out.set(v, { n: Y ? Y.rows.length : SCH().activities.filter(a => a.codes[k] === v).length, w: Y ? sum(Y.rows, r => X.w(r.a)) : null, pl: m ? m.planned : null, ac: m ? m.ctr : null }); } finally { S.ui.rpF = F; } });
+    const F = S.ui.rpF, out = new Map(); PCD.vals().forEach(v => { S.ui.rpF = { [k]: [v] }; try { const Y = X ? rpRowsF() : null, m = Y ? rpSum(Y) : null; out.set(v, { n: Y ? Y.rows.length : SCH().activities.filter(a => a.codes[k] === v).length, w: Y ? sum(Y.rows, r => X.w(r.a)) : null, pl: m ? rpPlSum(Y).v : null, ac: m ? m.ctr : null }); } finally { S.ui.rpF = F; } });
     PCD._k = key; return (PCD._s = out);
   },
   /* 4D page: baseline / update holding the activities of the code only (copies – the database is never touched) */
@@ -29854,7 +29876,7 @@ const PCD = {
   wire(el) { const b = el.querySelector('[data-pcb]'); if (b) b.onclick = () => PCD.open(b); },
   close() { const p = document.querySelector('.pc-pop'); if (!p) return; document.removeEventListener('mousedown', p._out, true); document.removeEventListener('keydown', p._esc, true); const b = p.parentElement && p.parentElement.querySelector('[data-pcb]'); if (b) b.setAttribute('aria-expanded', 'false'); p.remove(); },
   open(btn) {
-    if (document.querySelector('.pc-pop')) return PCD.close(); const sel = PCD.sel(), st = PCD.stats(), cut = rpCut(), sm = cut ? PROG.summary(cut._id) : null, one = sel.length === 1 ? sel[0] : null, p = document.createElement('div');
+    if (document.querySelector('.pc-pop')) return PCD.close(); const sel = PCD.sel(), st = PCD.stats(), cut = rpCut(), sm = cut && SCH() ? { ...PROG.summary(cut._id), planned: rpPlSum(rpRowsAll()).v } : null, one = sel.length === 1 ? sel[0] : null, p = document.createElement('div');
     const row = (v, nm, x, sub) => { const on = v === '' ? !sel.length : v === one || (sel.length > 1 && sel.includes(v)); return `<button type="button" role="option" aria-selected="${on}" class="${on ? 'on' : ''}" data-pcv="${h(v)}"><i></i><span><b><bdi>${h(nm)}</bdi></b><small>${sub}</small></span>${x && x.ac != null ? `<em><b dir="ltr">${fmtPct(x.ac, 2)}</b><small>${LBL('planned', 'المخطط')} <bdi dir="ltr">${fmtPct(x.pl, 2)}</bdi></small></em>` : ''}</button>`; };
     p.className = 'pc-pop'; p.setAttribute('role', 'listbox'); p.setAttribute('aria-label', LBL('Project code', 'كود المشروع'));
     p.innerHTML = `<div class="pc-h"><span>${LBL('Project code', 'كود المشروع')}</span><span>${LBL('Actual progress', 'الإنجاز الفعلي')}</span></div>${row('', LBL('Whole project', 'المشروع كاملاً'), sm ? { ac: sm.ctr, pl: sm.planned } : null, LBL('all project codes', 'كل أكواد المشروع'))}${PCD.vals().map(v => { const x = st.get(v) || {}; return row(v, PCD.name(v), x, `${fmtN(x.n || 0)} ${LBL('activities', 'نشاط')}${x.w == null ? '' : ` · ${x.w > 0 ? `${LBL('weight', 'الوزن')} <bdi dir="ltr">${fmtPct(x.w, 1)}</bdi>` : LBL('no cost – weighted by duration', 'بدون تكلفة – الوزن بالمدة')}`}`); }).join('')}`;

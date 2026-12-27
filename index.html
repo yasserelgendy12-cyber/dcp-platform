@@ -5893,7 +5893,7 @@ table.v2t thead th{height:auto}   /* the header lines keep their own height when
 /* installed app: the title strip belongs to the frame of the portal */
 #wcoBar{background:var(--gside);color:#fff}#wcoBar i{color:rgba(255,255,255,.78)}
 /* the report page is the issued report: its accent never follows the frame */
-.rp-page,#rpPrint{--acc:#1F4C80;--acc-l:#E9EFF7}
+.rp-page,#rpPrint,.ruw-d{--acc:#1F4C80;--acc-l:#E9EFF7}
 
 /* ---------- the two readers ---------- */
 .rg-sw{display:flex;gap:3px;padding:3px;border-radius:8px;background:rgba(0,0,0,.24);flex:none;color:#fff}
@@ -6056,6 +6056,36 @@ html.ph .as-bar{flex-wrap:wrap;padding:8px 12px;gap:8px}html.ph .as-t{display:no
 html[data-thm=dark] .pt9-c .rm-pg{background:var(--card);color:var(--ink);border-color:var(--line)}html[data-thm=dark] .pt9-c .rm-pg.on{background:var(--acc-l);color:var(--ink);border-color:var(--acc)}html[data-thm=dark] .pt9-c .rm-pg i{color:var(--ink2)}
 html.ph .pt9-s,html.ph .pt9-p{grid-template-columns:1fr}html.ph .pt9-c>div:not(.pt9-h){grid-template-columns:1fr;gap:3px}
 @media print{.as-bar{display:none!important}}
+
+/* ===== DECISION 270 – platform users editor (src/pusr270.js) and the users window of the General Reports portal (src/ruw270.js) ===== */
+/* the list: the projects wrap inside their column, no sideways scroll */
+.p23 .pu-t{overflow-x:hidden}.p23 .pu-t td.usc{white-space:normal;overflow:hidden}.p23 .pu-t td{overflow-wrap:anywhere}.p23 .pu-t .p23-pt{overflow-wrap:normal}.p23 .pu-t .p23-st{white-space:normal;line-height:1.35;display:inline-block}
+.p27.pu-eb{gap:9px;padding:10px 14px 14px}.p27 .pu-f{grid-template-columns:1fr 1fr;gap:8px 12px}.p27 .f{font-size:12px;gap:3px}.p27 .in{height:32px;font-size:13px}
+.p27-h{display:flex;align-items:center;gap:8px;margin-top:8px;padding-bottom:5px;border-bottom:1px solid var(--line)}.p27-h:first-child{margin-top:0}
+.p27-h i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--pri);color:#fff;font:700 11.5px/20px inherit;font-family:inherit;font-style:normal;text-align:center}.p27-h b{font-size:13.5px;color:var(--ink)}.p27-h span{font-size:12px;color:var(--ink2);margin-inline-start:auto}
+.p27-pm{align-self:flex-start;white-space:normal;gap:9px}.p27-pm b{display:block;font-size:13px;color:var(--ink)}.p27-pm small{font-size:12px;color:var(--ink2)}
+.p27-e{border:1px dashed var(--line);border-radius:8px;padding:14px;text-align:center;font-size:12.5px;color:var(--ink2)}
+.p27-w{flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}.p27-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px}
+.p27-t th{text-align:start;padding:7px 10px;font-size:12px;color:var(--ink);background:var(--bg);border-bottom:1px solid var(--line)}.p27-t td{padding:6px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}.p27-t tbody tr:last-child td{border-bottom:0}
+.p27-t td b{display:block;font-size:12.5px;color:var(--ink);text-align:start}.p27-t td small{display:block;font-size:11.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p27-t .same td{background:var(--bg);color:var(--ink2);font-size:12px;border-bottom:1px solid var(--line)}
+.p27-t select.in{width:100%;min-width:0;height:31px;font-size:12.5px;text-overflow:ellipsis}.p27-t select.no{color:var(--ink3);font-weight:400}.p27-t select.on{border-color:#9CCBB2;font-weight:600}.p27-t select.nw{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri);font-weight:600}.p27-t select.wa{border-color:#E3A13A;color:#8A5200;font-weight:600}
+.p27-n{margin:0;font-size:12px;line-height:1.6;color:var(--ink2)}
+html[data-thm=dark] .p27-t select.wa{color:#F3C67A}
+/* the users window of the reports portal */
+.ruw{position:fixed;inset:var(--tb,0) 0 0 0;z-index:45;background:rgba(9,32,38,.5);display:flex;align-items:center;justify-content:center;padding:26px;animation:ruwIn .16s ease-out}
+@keyframes ruwIn{from{opacity:0}}
+.ruw-d{width:min(1360px,100%);height:min(840px,100%);background:#F4F7F8;color:#12202B;border-radius:12px;box-shadow:0 24px 70px rgba(6,24,30,.38);display:flex;flex-direction:column;overflow:hidden}
+.ruw-d>header{flex:none;display:flex;align-items:center;gap:9px;padding:10px 16px;background:#0E4A55;color:#fff}.ruw-d>header h2{margin:0;font-size:16px;color:#fff}.ruw-d>header>svg{width:19px;height:19px}.ruw-d>header .sp{flex:1}
+.ruw-d>header .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}.ruw-d>header .btn:hover{background:rgba(255,255,255,.24)}.ruw-d>header .btn svg{width:14px;height:14px}
+.ruw-b{flex:1;min-height:0}
+html.ph .ruw{padding:0}html.ph .ruw-d{border-radius:0;height:100%}html.ph .ruw .ru2{height:100%;overflow:auto;padding:10px}html.ph .ruw :is(.ru2-top,.ru2-tb){flex-wrap:wrap}html.ph .ruw .ru2-body{flex:none;display:block}html.ph .ruw :is(.ru2-w,.ru2-vw){display:flex;flex-direction:column}html.ph .ruw .ru2-t{max-height:46vh!important;overflow:auto}html.ph .ruw .ru2-t table{min-width:560px}html.ph .ruw .rm-tabs{overflow-x:auto}html.ph .ruw .rm-ch>div{grid-template-columns:1fr}html.ph .ruw .ueb{overflow:visible}
+@media (prefers-reduced-motion:reduce){.ruw{animation:none}}@media print{.ruw{display:none!important}}
+.ruw .ruw-d{--gsurf:#fff;color-scheme:light}.ruw-d .tw{background:#fff}
+/* the period of the visit history: one segmented control */
+.ruw .ru2-per{display:flex;border:1px solid #CBD7DE;border-radius:7px;overflow:hidden;background:#fff}.ruw .ru2-per button{border:0;border-inline-end:1px solid #DCE4E8;background:none;color:#33424F;font:500 12px/1.2 inherit;font-family:inherit;padding:7px 10px;cursor:pointer;white-space:nowrap}.ruw .ru2-per button:last-child{border-inline-end:0}.ruw .ru2-per button:hover{background:#EEF4F5}.ruw .ru2-per button.on{background:#0E4A55;color:#fff;font-weight:600}
+/* narrow screens: the list, then the user under it */
+@media (max-width:900px){.pt-um:has(>.p23){padding:8px}.p23 .pu-w{display:flex;flex-direction:column;overflow:auto}.pt-um>.p23{min-width:0}.p23 .pu-l,.p23 .pu-e{flex:none;min-width:0;width:100%;box-sizing:border-box}.p23 .usb{flex-wrap:wrap}.p23 .pu-t{max-height:44vh!important;overflow:auto}.p23 .pu-t table{min-width:540px}.p23 .p27.pu-eb{overflow:visible}.p27-t{table-layout:auto}.p27-t td{padding:6px 5px}.p27-t select.in{min-width:92px}}
 
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
@@ -20418,12 +20448,12 @@ PU.screen = lg => {
       ${boot ? `<div class="notice warn pu-boot">${ic('key')}<div>${LBL('First setup: create the platform manager account (yourself) – it signs in with its name and PIN from now on.', 'الإعداد الأول: أنشئ حساب مدير المنصة (حسابك) – يدخل باسمه والرقم السري من الآن.')}</div></div>` : ''}
       <div class="pu-w"><section class="pu-l"><div class="usb"><input class="in search" data-q placeholder="${h(LBL('Search name, title or email…', 'بحث بالاسم أو المسمى أو الإيميل…'))}" value="${h(st.q)}"><select class="in pu-pf" data-pf title="${h(LBL('Users of one project', 'مستخدمو مشروع واحد'))}"><option value="">${LBL('All projects', 'كل المشاريع')}</option>${P.map(x => `<option value="${h(x.id)}" ${st.pf === x.id ? 'selected' : ''}>${h(x.p.number || x.id)} · ${h(projTitle(x.p))}</option>`).join('')}</select><select class="in p23-sh" data-sh>${[['active', LBL('Active', 'النشطون')], ['off', LBL('Stopped', 'الموقوفون')], ['all', LBL('All', 'الكل')]].map(([a, l]) => `<option value="${a}" ${st.show === a ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
         <div class="p23-tabs" data-tabs></div><div data-note></div>
-        <div class="tw pu-t"><table class="t"><colgroup><col><col style="width:92px"><col style="width:34%"><col style="width:108px"></colgroup><thead><tr><th>${LBL('User', 'المستخدم')}</th><th>${LBL('Party', 'الجهة')}</th><th>${LBL('Projects & portals', 'المشاريع والبوابات')}</th><th>${LBL('Status', 'الحالة')}</th></tr></thead><tbody data-ub></tbody></table></div>
-        <div class="p23-lg tiny muted"><span class="p23-pj"><i class="dc">${LBL('DC', 'جمع')}</i></span> ${LBL('Data Collection', 'جمع البيانات')} · <span class="p23-pj"><i class="rp">${LBL('RP', 'تقارير')}</i></span> ${LBL('General Reports', 'التقارير العامة')} · <span class="p23-pj"><i class="dc pd">!</i></span> ${LBL('awaiting activation by the portal manager', 'بانتظار التفعيل من مدير البوابة')}</div></section>
+        <div class="tw pu-t"><table class="t"><colgroup><col><col style="width:88px"><col style="width:37%"><col style="width:100px"></colgroup><thead><tr><th>${LBL('User', 'المستخدم')}</th><th>${LBL('Party', 'الجهة')}</th><th>${LBL('Projects & portals', 'المشاريع والبوابات')}</th><th>${LBL('Status', 'الحالة')}</th></tr></thead><tbody data-ub></tbody></table></div>
+        <div class="p23-lg tiny muted"><span class="p23-pj"><i class="dc">${LBL('DC', 'جمع')}</i></span> ${LBL('Data Collection', 'جمع البيانات')} · <span class="p23-pj"><i class="rp">${LBL('RP', 'تقارير')}</i></span> ${LBL('General Reports', 'التقارير العامة')} · <span class="p23-pj"><i class="dc pd">!</i></span> ${LBL('access without a role yet: open the user and choose it', 'وصول بلا دور بعد: افتح المستخدم واختر الدور')}</div></section>
         <section class="pu-e" data-ed></section></div>
     </div></main><footer class="pt-f">${sigHTML(true)}</footer></div>`;
   ptCommon({ lg });
-  const shut = () => { document.removeEventListener('keydown', PU._esc); S.ui.front = null; S.ui.puBoot = false; showLogin(); };
+  const shut = async () => { if (!(await PU.leave(st))) return; document.removeEventListener('keydown', PU._esc); S.ui.front = null; S.ui.puBoot = false; showLogin(); };
   lg.querySelector('[data-back]').onclick = shut; lg.querySelector('[data-pux]').onclick = shut;
   document.removeEventListener('keydown', PU._esc); PU._esc = e => { if (e.key === 'Escape' && S.ui.front === 'users' && !document.querySelector('.ov')) { e.preventDefault(); shut(); } }; document.addEventListener('keydown', PU._esc);
   const chips = u => { if (u.pman) return `<span class="muted tiny">${LBL('Every project and portal', 'كل المشاريع والبوابات')}</span>`;
@@ -20439,7 +20469,7 @@ PU.screen = lg => {
     lg.querySelector('[data-ub]').innerHTML = rows.map(u => { const ls = PU.lastSeen(u);
       return `<tr data-id="${u._id}" class="cl ${st.sel === u._id ? 'sel' : ''} ${u.active === false ? 'off' : ''}"><td><div class="usn"><i class="usd ${ls && PRES.status({ at: ls }) === 'on' ? 'on' : ''}"></i><div><b dir="auto">${h(u.name)}</b>${me && me._id === u._id ? ` <span class="bdg ok">${T('u_you')}</span>` : ''}<div class="tiny muted" dir="auto">${u.pman ? `<span class="p23-pm">${PUL.pm()}</span> ` : ''}${h(u.title || '')}${PU.pty(u) === 'oth' && u.partyName ? ` · ${h(u.partyName)}` : ''}</div></div></div></td>
         <td>${PU.ptyChip(u)}</td><td class="usc">${chips(u)}</td><td>${stTxt(u)}</td></tr>`; }).join('') || `<tr><td colspan="4" class="empty">${all.length ? LBL('No user matches.', 'لا يوجد مستخدم مطابق.') : LBL('No platform user yet – add the first one (the platform manager).', 'لا يوجد مستخدم منصة بعد – أضف الأول (مدير المنصة).')}</td></tr>`;
-    lg.querySelectorAll('[data-ub] tr[data-id]').forEach(tr => tr.onclick = () => { st.sel = tr.dataset.id; drawL(); drawE(); });
+    lg.querySelectorAll('[data-ub] tr[data-id]').forEach(tr => tr.onclick = async () => { if (st.sel === tr.dataset.id || !(await PU.leave(st))) return; st.sel = tr.dataset.id; drawL(); drawE(); });
     lg.querySelectorAll('[data-tb]').forEach(b => b.onclick = () => { st.tab = b.dataset.tb; drawL(); });
     lg.querySelectorAll('[data-note] [data-cls]').forEach(b => b.onclick = () => PU.classify(lg, st));
   };
@@ -20450,7 +20480,7 @@ PU.screen = lg => {
   lg.querySelector('[data-sh]').onchange = e => { st.show = e.target.value; drawL(); };
   const mn = lg.querySelector('.p23-mn'); lg.querySelector('[data-more]').onclick = e => { e.stopPropagation(); mn.classList.toggle('op'); };
   lg.addEventListener('click', e => { if (!e.target.closest('.p23-mn')) mn.classList.remove('op'); });
-  lg.querySelector('[data-add]').onclick = () => { st.sel = 'new'; drawL(); drawE(); };
+  lg.querySelector('[data-add]').onclick = async () => { if (st.sel === 'new' || !(await PU.leave(st))) return; st.sel = 'new'; drawL(); drawE(); };
   lg.querySelector('.p23-dd [data-imp]').onclick = () => { mn.classList.remove('op'); PU.importDialog(lg); };
   lg.querySelector('.p23-dd [data-cls]').onclick = () => { mn.classList.remove('op'); PU.classify(lg, st); };
   PU.wireSy(lg, st);
@@ -20478,49 +20508,7 @@ PU.classify = (lg, st) => {
 PU.wireSy = (lg, st) => { const b = lg.querySelector('[data-psy]'); if (b) b.onclick = async () => { const ids = st.sy.filter(i => PSYNC.st[i] !== 'ok'); ids.forEach(i => delete PSYNC.st[i]); PU.syShow(lg, st); await PSYNC.run(ids, true, () => PU.syShow(lg, st)); }; };
 PU.syShow = (lg, st) => { const s = lg.querySelector('[data-sy]'); if (s) { s.innerHTML = PSYNC.chip(st.sy); PU.wireSy(lg, st); } };
 PU.push = async (ids, lg, st) => { st.sy = ids.slice(); ids.forEach(i => delete PSYNC.st[i]); PU.syShow(lg, st); await PSYNC.run(ids, false, () => PU.syShow(lg, st)); };
-PU.editor = (box, u, st, lg) => {
-  const isNew = !u, first = !PU.list().length, me = PU.me(), P = PU.projs;
-  const r = isNew ? { _id: 'pu_' + uid(), name: '', title: '', email: '', active: true, pman: first, party: first ? 'ctr' : '', access: {} } : clone(u); r.access = clone(r.access || {});
-  const cur = isNew ? '' : PU.pinOf(u);
-  const has = (pid, g) => (r.access[pid] || []).includes(g);
-  const draw = () => {
-    const self = !!me && me._id === r._id, pm = !!r.pman, pt = PU.pty(r), ls = isNew ? '' : PU.lastSeen(u);
-    const cell = (x, g) => { const on = pm || has(x.id, g); let s = null;
-      if (on) s = pm ? 'mgr' : isNew || !PU.grants(u, x.id, g) ? 'new' : PU.state(x.db, g, u).st;
-      return `<td class="c"><label class="pu-c ${on ? 'on' : ''}"><input type="checkbox" data-g="${g}" data-pj="${h(x.id)}" ${on ? 'checked' : ''} ${pm ? 'disabled' : ''}>${s ? `<span class="pu-s ${PUL.st[s][2]}">${LBL(PUL.st[s][0], PUL.st[s][1])}</span>` : ''}</label></td>`; };
-    const colOn = g => P.length && P.every(x => pm || has(x.id, g));
-    box.innerHTML = `<div class="ueh p23-fh"><h3 dir="auto">${isNew ? LBL('New platform user', 'مستخدم منصة جديد') : h(r.name)}</h3>${pt ? PU.ptyChip(r) : ''}<span class="sp"></span>
-        <label class="p23-sw"><input type="checkbox" data-k="active" ${r.active !== false ? 'checked' : ''} ${self ? 'disabled' : ''}><s></s>${LBL('Active', 'نشط')}</label>
-        <label class="p23-sw pm"${TIP.a(PUL.pm(), LBL('Every project and both portals, with every permission inside them, and the platform users. Contractor accounts only.', 'كل المشاريع والبوابتان بكل الصلاحيات داخلها، ومستخدمو المنصة. لحسابات المقاول فقط.'), { warn: LBL('At least one active platform manager must remain.', 'يجب أن يبقى مدير منصة نشط واحد على الأقل.') })}><input type="checkbox" data-pm ${pm ? 'checked' : ''} ${pt && pt !== 'ctr' ? 'disabled' : ''}><s></s>${PUL.pm()}</label></div>
-      <div class="ueb pu-eb">
-        <div class="uef pu-f p23-f"><label class="f"><span>${LBL('Name (sign-in name)', 'الاسم (اسم الدخول)')} <span class="req">*</span></span><input class="in" data-k="name" dir="auto" value="${h(r.name)}" placeholder="${h(LBL('e.g. Eng. Ahmed Ali', 'مثال: م. أحمد علي'))}"></label>
-          <label class="f"><span>${LBL('Job title', 'المسمى الوظيفي')}</span><input class="in" data-k="title" dir="auto" value="${h(r.title || '')}" placeholder="${h(LBL('e.g. Site Engineer', 'مثال: مهندس موقع'))}"></label>
-          <div class="f p23-w"><span>${LBL('Party', 'الجهة')} <span class="req">*</span></span><div class="p23-seg">${Object.entries(PU.PT).map(([k, l]) => `<button type="button" class="${k}${pt === k ? ' on' : ''}" data-pt="${k}" ${pm && k !== 'ctr' ? 'disabled' : ''}>${LBL(...l)}</button>`).join('')}</div></div>
-          ${pt === 'oth' ? `<label class="f p23-w"><span>${LBL('Name of the party', 'اسم الجهة')}</span><input class="in" data-k="partyName" dir="auto" value="${h(r.partyName || '')}" placeholder="${h(LBL('e.g. Testing laboratory', 'مثال: مختبر الجودة'))}"></label>` : ''}
-          <label class="f"><span>${LBL('Email (optional)', 'البريد الإلكتروني (اختياري)')}</span><input class="in" type="email" dir="ltr" data-k="email" value="${h(r.email || '')}" placeholder="name@company.com"></label>
-          <div class="f"><span>${isNew ? `${LBL('PIN', 'الرقم السري')} <span class="req">*</span>` : LBL('PIN (empty = keep)', 'الرقم السري (فارغ = يبقى كما هو)')}</span><div class="p23-pin"><input class="in mono" data-k="pin" autocomplete="off" value="${h(r._pin || '')}" placeholder="${h(isNew ? LBL('4 characters or more', '4 خانات أو أكثر') : '••••')}">${cur ? `<button class="btn sm ghost" data-ce title="${h(LBL('Show the current PIN', 'إظهار الرقم الحالي'))}">${ic('eye')}</button>` : ''}<button class="btn sm" data-gen>${LBL('Suggest', 'اقتراح')}</button></div><b class="mono tiny" data-cur hidden>${h(cur)}</b></div></div>
-        <div class="ru2-st">${LBL('Access to the projects', 'الوصول إلى المشاريع')}<span class="pu-sts">${LBL('Activation and the permissions inside each portal are set by its portal manager', 'التفعيل والصلاحيات داخل كل بوابة يحددها مدير البوابة')}</span></div>
-        ${pm ? `<div class="notice warn" style="margin:0">${ic('key')}<div>${LBL('Platform manager: every project, both portals and every permission inside them – nothing to activate.', 'مدير المنصة: كل المشاريع والبوابتان وكل الصلاحيات داخلها – لا يحتاج تفعيلاً.')}</div></div>`
-          : `<div class="pu-mxw"><table class="pu-mx p23-ax"><thead><tr><th>${LBL('Project', 'المشروع')}</th>${['dc', 'rp'].map(g => `<th class="c"><label class="pu-ch"><input type="checkbox" data-col="${g}" ${colOn(g) ? 'checked' : ''} ${!P.length ? 'disabled' : ''}>${LBL(...PUL.g[g])}</label></th>`).join('')}</tr></thead>
-          <tbody>${P.map(x => `<tr><td><b dir="ltr">${h(x.p.number || '')} · ${h(x.p.code || '')}</b> <span class="muted" dir="auto">${h(projTitle(x.p))}</span></td>${cell(x, 'dc')}${cell(x, 'rp')}</tr>`).join('') || `<tr><td colspan="3" class="empty">${LBL('No project on this device – link the projects first.', 'لا يوجد مشروع على هذا الجهاز – اربط المشاريع أولاً.')}</td></tr>`}</tbody></table></div>`}
-        ${pt === 'ctr' && !pm && typeof CO_PORTALS !== 'undefined' ? `<div class="ru2-st">${LBL('Company portals', 'بوابات الشركة')}<span class="pu-sts">${LBL('Contractor users only · under development', 'لمستخدمي المقاول فقط · قيد التطوير')}</span></div><div class="p23-co">${CO_PORTALS.map(p => { const on = (r.co || []).includes(p.k); return `<label class="${on ? 'on' : ''}"><input type="checkbox" data-co="${p.k}" ${on ? 'checked' : ''}>${ENT.nm(p)}</label>`; }).join('')}</div>` : ''}
-        ${isNew ? '' : `<div class="tiny muted">${u._by ? `${LBL('Last change', 'آخر تعديل')}: ${h(String(u._by))} <bdi>${h(TS(u._at, 10))}</bdi>` : ''}${ls ? `${u._by ? ' · ' : ''}${LBL('last seen', 'آخر ظهور')} ${h(agoTxt(ls))}` : ''}</div>`}</div>
-      <div class="uef2">${!isNew && !self ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}<span class="sp"></span>${isNew && PU.list().length ? `<button class="btn" data-cx>${T('cancel')}</button>` : ''}<button class="btn pri" data-sv>${ic('ok')}${T('save')}</button></div>`;
-    const keep = () => box.querySelectorAll('[data-k]').forEach(i => { if (i.dataset.k === 'pin') r._pin = i.value; else r[i.dataset.k] = i.dataset.k === 'active' ? i.checked : i.value; });
-    const set = (pid, g, on) => { const a = new Set(r.access[pid] || []); on ? a.add(g) : a.delete(g); if (a.size) r.access[pid] = ['dc', 'rp'].filter(x => a.has(x)); else delete r.access[pid]; };
-    box.querySelector('[data-pm]').onchange = e => { keep(); r.pman = e.target.checked; if (r.pman) r.party = 'ctr'; draw(); };
-    box.querySelectorAll('[data-pt]').forEach(b => b.onclick = () => { keep(); r.party = b.dataset.pt; if (r.party !== 'ctr') r.pman = false; draw(); });
-    box.querySelectorAll('[data-g]').forEach(c => c.onchange = () => { keep(); set(c.dataset.pj, c.dataset.g, c.checked); draw(); });
-    box.querySelectorAll('[data-col]').forEach(c => c.onchange = () => { keep(); P.forEach(x => set(x.id, c.dataset.col, c.checked)); draw(); });
-    box.querySelector('[data-gen]').onclick = () => { box.querySelector('[data-k=pin]').value = String(1000 + Math.floor(Math.random() * 9000)); };
-    if (typeof ENT !== 'undefined') ENT.edWire(box, r, keep, draw);   // company portals (decision 163)
-    const ce = box.querySelector('[data-ce]'); if (ce) ce.onclick = () => { const b = box.querySelector('[data-cur]'); b.hidden = !b.hidden; };
-    const cx = box.querySelector('[data-cx]'); if (cx) cx.onclick = () => { st.sel = null; PU.screen(lg); };
-    box.querySelector('[data-sv]').onclick = () => { keep(); PU.save(r, isNew, u, st, lg); };
-    const dl = box.querySelector('[data-del]'); if (dl) dl.onclick = () => PU.del(u, st, lg);
-  };
-  draw();
-};
+/* the editor of an account, with the role in every project and portal: src/pusr270.js (decision 270) */
 PU.save = async (r, isNew, u, st, lg) => {
   const me = PU.me(), L = PU.list(), name = String(r.name || '').trim(), email = PU.em(r.email), pin = String(r._pin || '').trim(), active = r.active !== false;
   if (!name) return toast(T('name_req'), 'bad');
@@ -20537,7 +20525,7 @@ PU.save = async (r, isNew, u, st, lg) => {
   if (!o.co.length) delete o.co;
   if (r.party === 'oth' && String(r.partyName || '').trim()) o.partyName = String(r.partyName).trim(); else delete o.partyName;
   if (pin) { o.pinHash = await PU.hash(o._id, pin); o.pinSetAt = nowISO(); }
-  const ids = await PU.put(o, pin);
+  const ids = await PU.put(o, pin, PU.roleWrite(r, o)); st.dirty = false;   // decision 270: the roles chosen here are written in each project with the account
   if (S.ui.puBoot && !me) { PU.setSess(o._id); S.ui.puBoot = false; }   // first setup: the new platform manager is signed in
   st.sel = o._id; toast(T('saved'), 'ok'); PU.screen(lg); PU.push(ids, lg, st);
 };
@@ -29356,7 +29344,7 @@ const THM = {
       `--gside:${dark ? (B ? THM.hex(.2, Math.min(B[1], .045), B[2]) : '#141c28') : THM.val('#0B2240', 'b', 'light', B)}`, `--gline:${dark ? 'rgba(255,255,255,.08)' : 'rgba(15,30,60,.09)'}`);
     let st = document.getElementById('thmVars'); if (!st) { st = document.createElement('style'); st.id = 'thmVars'; document.head.appendChild(st); }
     // decision 201: the report pages keep the colours of the issued report (PDF) in every theme – every token falls back to its original colour there
-    const RPS = '.rp-page,#rpPrint', RA = tok.map(t => `--T${t}:initial`).concat(Object.keys(THM.R0).map(k => `--${k}:${THM.R0[k]}`));
+    const RPS = '.rp-page,#rpPrint,.ruw-d', RA = tok.map(t => `--T${t}:initial`).concat(Object.keys(THM.R0).map(k => `--${k}:${THM.R0[k]}`));
     st.textContent = `:root{${A.join(';')}}@media print{:root{${P.join(';')}}}${RPS}{${RA.join(';')}}`;
     const mt = document.querySelector('meta[name="theme-color"]'); if (mt) mt.content = THM.val('#0E4A55', 'b', m, B);
   },
@@ -33895,7 +33883,7 @@ const RTH = {
   put(k) { const u = RTH.get(k); if (u) document.querySelectorAll(`[data-th="${k}"]`).forEach(e => { e.innerHTML = `<img src="${u}" alt="">`; }); },
   /* the next page to draw: only when the screen is quiet, and on the whole project of the current cut-off (no slicer, no combined projects) */
   next() {
-    if (RTH.off || RTH.busy || RTH.ok !== (S.db || {}).id || S.portal !== 'rp' || !S.user || S.ui.pres || S.ui.rvEdit || RP.printing || document.hidden || document.querySelector('.ov, .rpx-host') || document.documentElement.classList.contains('ph')) return null;
+    if (RTH.off || RTH.busy || RTH.ok !== (S.db || {}).id || S.portal !== 'rp' || !S.user || S.ui.pres || S.ui.rvEdit || RP.printing || document.hidden || document.querySelector('.ov, .ruw, .rpx-host') || document.documentElement.classList.contains('ph')) return null;
     if (PF.on() || CUTM.view() || Object.values(S.ui.rpF || {}).some(v => v && v.length) || Date.now() - RTH.at < (S.ui.rpHome ? 900 : 9000)) return null;
     const g = RTH.sig(); return [...RGAL.list('own'), ...RGAL.list('int')].filter(p => p.k !== 'sim4d').find(p => { const x = RTH.P[S.lang + ':' + p.k] || {}; return x.s !== g || x.h !== RTH.hid(p.k); }) || null;
   },
@@ -34006,13 +33994,13 @@ const RPAS = {
   of(u, perms) { const P = perms ? new Set(perms) : ruEff(u), p = rpPty(u); if (perms && P.has('rusers') || (!perms && ruMgr(u))) RU_ALLK().forEach(k => P.add(k));   // a manager is shown with every page, but nothing can be changed in the preview
     return { id: u._id, name: u.name, title: u.title || '', pu: u.pu || '', pty: p, perms: RPRM.clean([...P].filter(k => k !== 'rusers'), p).filter(k => k !== 'rcfg'), pv: 8, role: 'viewer' }; },
   party: p => ({ id: '', name: LBL(...PU.PT[p]), title: LBL('default access of the party', 'الصلاحيات الافتراضية للجهة'), pu: '', pty: p, perms: RPRM.def(p), pv: 8, role: 'viewer', def: 1 }),
-  start(u, back) {
-    if (!rpHas(S.user, 'rusers') || !u) return; if (!S.ui.asU) RPAS.bk = { page: S.ui.rpPage, home: S.ui.rpHome, pf: S.ui.pf, meet: RGAL.meeting() };
-    if (back) RPAS.bk.page = back; if (RPAS.bk.meet) RGAL.meetSet(false);
+  start(u) {
+    if (!rpHas(S.user, 'rusers') || !u) return; if (!S.ui.asU) RPAS.bk = { page: S.ui.rpPage, home: S.ui.rpHome, pf: S.ui.pf, meet: RGAL.meeting(), win: !!S.ui.ruWin };
+    S.ui.ruWin = false; if (RPAS.bk.meet) RGAL.meetSet(false);
     S.ui.asU = u; S.ui.pf = null; S.ui.rvEdit = false; S.ui.rpPage = null; if (typeof PJ !== 'undefined') PJ.close(); RP.render();
   },
   open(p) { const L = RPAS.users(p || 'own'); RPAS.start(L.length ? RPAS.of(L[0]) : RPAS.party(p || 'own')); },
-  end() { const b = RPAS.bk || {}; S.ui.asU = null; RPAS.bk = null; S.ui.pf = b.pf || null; if (b.meet) RGAL.meetSet(true); S.ui.rpPage = b.page || null; S.ui.rpHome = !!b.home; RGAL._k = S.ui.rpPage; RP.render(); },
+  end() { const b = RPAS.bk || {}; S.ui.asU = null; RPAS.bk = null; S.ui.pf = b.pf || null; if (b.meet) RGAL.meetSet(true); S.ui.rpPage = b.page || null; S.ui.rpHome = !!b.home; RGAL._k = S.ui.rpPage; S.ui.ruWin = !!b.win; RP.render(); },
   drop() { if (S.ui.asU) { S.ui.asU = null; RPAS.bk = null; } },
   bar() {
     const u = S.ui.asU, L = RPAS.users(u.pty), T3 = RPRM.T(), n = T3[0].ks.filter(k => rpHas(u, k)).length, int = RP_INT.filter(k => rpHas(u, k)).length, no = PU.portalUsers('rp', live(S.db.rusers || [])).some(x => x.active !== false && !x._pend && !rpPty(x)), pr = !rpHas(u, 'rprint') ? 0 : RPRM.one(u) ? 1 : 2;
@@ -34118,7 +34106,7 @@ function ruEditor(box, u, st, root, all, pmanMe) {
     Q('[data-sp]', b => b.onclick = async () => { if (b.dataset.sp === pt) return; if (dirty && !r._pend && !(await confirmBox(LBL('The changes that are not saved are dropped. Change the party?', 'ستُترك التعديلات غير المحفوظة. تغيير الجهة؟'), LBL('Change', 'تغيير')))) return; st.draft = null; RPRM.setParty(pu._id, b.dataset.sp); });
     const ac = q('[data-act]'); if (ac) ac.onchange = () => ch(() => { r.active = ac.checked; });
     const ce = q('[data-ce]'); if (ce) ce.onclick = () => { ce.textContent = cur; };
-    const as = q('[data-as]'); if (as) as.onclick = () => RPAS.start(RPAS.of(u, pman ? ['rusers'] : [...P]), 'rusers');
+    const as = q('[data-as]'); if (as) as.onclick = () => RPAS.start(RPAS.of(u, pman ? ['rusers'] : [...P]));
     const cp = q('[data-cp]'); if (cp) cp.onclick = () => ruCopy(r, P, all);
     const cx = q('[data-cx]'); if (cx) cx.onclick = () => { st.sel = null; RP.P.rusers(root); };
     const sv = q('[data-sv]'); if (sv) sv.onclick = () => { keep(); ruSave(r, P, isNew, u, st, pt); };
@@ -34211,6 +34199,124 @@ RP.printDialog = o => {
       draw(); q('[data-go]').focus();
     } });
 };
+
+/* ===== DECISION 270 (27-Dec-2026, Yasser) – Platform users: adding an account and giving its access in one place =====
+   The editor reads top to bottom: 1 the person, 2 the sign-in, 3 the role in every project and portal, 4 the company portals.
+   One choice per project and portal gives the access and the permissions together: nothing is left to activate inside the portal. The roles are the ready ones
+   of each portal (ROLE_PERMS of Data Collection, RPRM.tpl of the reports), those that fit the party. A user whose permissions were set by hand stays "Custom"
+   and is written only when another role is chosen here; the fine tuning stays in the users screen of the portal. */
+PU.ROLE = {
+  /* [key, name, description] of the roles of a portal for a party */
+  list(g, p) {
+    const mgr = p === 'ctr' ? [['mgr', LBL('Portal manager', 'مدير البوابة'), LBL('Every permission of the portal and its users', 'كل صلاحيات البوابة ومستخدموها')]] : [];
+    if (g === 'rp') { const N = { view: ['Full report, view only', 'التقرير كاملاً، عرض فقط'], viewp: ['Full report with print', 'التقرير كاملاً مع الطباعة'], sum: ['Summary pages', 'صفحات الملخص'], team: ['Planning team', 'فريق التخطيط'], mgt: ['Management, every report', 'الإدارة، كل التقارير'] }; return [...RPRM.tpl(p).map(x => [x[0], N[x[0]] ? LBL(...N[x[0]]) : x[1], x[1]]), ...mgr]; }
+    const K = Object.keys(ROLE_PERMS), L = p === 'ctr' ? K.filter(k => k !== 'consultant' && k !== 'owner') : p === 'cns' ? ['consultant', 'viewer'] : p === 'own' ? ['owner', 'viewer'] : ['viewer', 'consultant'];
+    return [...L.map(k => [k, T('r_' + k), T('r_' + k + '_d')]), ...mgr];
+  },
+  perms(g, k, p) {
+    if (g === 'rp') return RPRM.clean(k === 'mgr' ? ['rusers', ...RU_ALLK()] : (RPRM.tpl(p).find(x => x[0] === k) || [, , []])[2], p);
+    if (k === 'mgr') return [...FULL_PERMS]; const s = new Set(ROLE_PERMS[k] || []); return [...ALL_PERMS.filter(x => s.has(x) && (p === 'ctr' || !INT_PERMS.has(x))), PV];
+  },
+  /* the role a record holds now ('cus' = set by hand) */
+  now(g, rec, p) {
+    const same = (a, b) => a.length === b.length && a.every(x => b.includes(x)), L = PU.ROLE.list(g, p);
+    if (g === 'rp') { const has = ['rusers', ...RU_ALLK()].filter(k => rpHas(rec, k)), one = (rec.perms || []).includes('rpone'); if (has.includes('rusers')) return 'mgr';
+      const f = L.find(([k]) => k !== 'mgr' && !one && same(PU.ROLE.perms(g, k, p).filter(x => x !== 'rp_all'), has)); return f ? f[0] : 'cus'; }
+    const drop = k => k === PV || RM_PERMS.includes(k) || PERM_NEW172.includes(k) || (p !== 'ctr' && INT_PERMS.has(k)), has = PERMX.up(rec.perms || []).filter(k => !drop(k)); if (has.includes('users')) return 'mgr';
+    const f = L.find(([k]) => k !== 'mgr' && same(PU.ROLE.perms(g, k, p).filter(x => !drop(x)), has)); return f ? f[0] : 'cus';
+  }
+};
+/* writes the roles chosen in the editor (r._ro: 'project|portal' → role) in the project they belong to; called by PU.put for every project */
+PU.roleWrite = (r, o) => db => {
+  let n = 0; if (o.pman || !o.active && !PU.reg.has(o._id)) return false;
+  ['dc', 'rp'].forEach(g => {
+    const k = (r._ro || {})[`${db.id}|${g}`]; if (!k || !((o.access || {})[db.id] || []).includes(g)) return;
+    const c = g === 'rp' ? 'rusers' : 'users', L = db[c] = db[c] || [], perms = PU.ROLE.perms(g, k, o.party), i = L.findIndex(x => x.pu === o._id && !x._del), was = i >= 0 ? L[i] : null;
+    const rec = Object.assign(was ? clone(was) : { _id: (g === 'rp' ? 'ru_' : 'u_') + uid(), pu: o._id }, { name: o.name, title: o.title, perms, active: true, _at: nowISO(), _by: PU.by() });
+    if (g === 'rp') rec.pv = 8; else rec.role = k === 'mgr' ? 'admin' : k;
+    if (i >= 0) L[i] = rec; else L.push(rec); n++;
+    db.audit = db.audit || []; db.audit.push({ at: nowISO(), by: PU.by(), role: 'admin', action: g === 'rp' ? 'report user role' : 'user role', detail: `${o.name} · ${k}`, pg: 'pusers' });
+  });
+  return n > 0;
+};
+PU.leave = async st => { if (!st.dirty) return true; const y = await confirmBox(LBL('The changes of this user are not saved. Leave them?', 'تعديلات هذا المستخدم لم تُحفظ. هل تريد تركها؟'), LBL('Leave', 'ترك التعديلات')); if (y) st.dirty = false; return y; };
+
+PU.editor = (box, u, st, lg) => {
+  const isNew = !u, first = !PU.list().length, me = PU.me(), P = PU.projs, G = ['dc', 'rp'];
+  const r = isNew ? { _id: 'pu_' + uid(), name: '', title: '', email: '', active: true, pman: first, party: first ? 'ctr' : '', access: {} } : clone(u); r.access = clone(r.access || {}); r._ro = {};
+  const cur = isNew ? '' : PU.pinOf(u), has = (pid, g) => (r.access[pid] || []).includes(g), sec = (n, t, d) => `<div class="p27-h"><i>${n}</i><b>${t}</b>${d ? `<span>${d}</span>` : ''}</div>`;
+  st.dirty = false;
+  const draw = () => {
+    const self = !!me && me._id === r._id, pm = !!r.pman, pt = PU.pty(r), ls = isNew ? '' : PU.lastSeen(u), RL = { dc: PU.ROLE.list('dc', pt), rp: PU.ROLE.list('rp', pt) };
+    /* the state of one project and portal: no access · a role · custom · stopped · waiting */
+    const at = (x, g) => { if (!has(x.id, g)) return ''; const n = r._ro[`${x.id}|${g}`]; if (n) return n; const rec = u && PU.rec(x.db, g, u._id); return !rec ? 'pend' : rec.active === false ? 'off' : PU.ROLE.now(g, g === 'rp' ? { ...rec, pty: pt } : rec, pt); };
+    const opts = (g, v) => `<option value="" ${v ? '' : 'selected'}>${LBL('No access', 'لا وصول')}</option>${v === 'cus' ? `<option value="cus" selected>${LBL('Custom, set in the portal', 'مخصص، محدد داخل البوابة')}</option>` : v === 'off' ? `<option value="off" selected>${LBL('Stopped in the portal', 'موقوف في البوابة')}</option>` : v === 'pend' ? `<option value="pend" selected>${LBL('No role yet, choose one', 'بلا دور، اختر الدور')}</option>` : ''}${RL[g].map(([k, l, d]) => `<option value="${k}" ${v === k ? 'selected' : ''} title="${h(d)}">${h(l)}</option>`).join('')}`;
+    const cell = (x, g) => { const v = at(x, g); return `<td><select class="in ${!v ? 'no' : v === 'pend' || v === 'off' ? 'wa' : r._ro[`${x.id}|${g}`] ? 'nw' : 'on'}" data-g="${g}" data-pj="${h(x.id)}" aria-label="${h(`${x.p.number || x.id} · ${LBL(...PUL.g[g])}`)}">${opts(g, v)}</select></td>`; };
+    const nA = P.filter(x => G.some(g => has(x.id, g))).length;
+    box.innerHTML = `<div class="ueh p23-fh"><h3 dir="auto">${isNew ? LBL('New platform user', 'مستخدم منصة جديد') : h(r.name)}</h3>${pt ? PU.ptyChip(r) : ''}<span class="sp"></span>
+        <label class="p23-sw"><input type="checkbox" data-k="active" ${r.active !== false ? 'checked' : ''} ${self ? 'disabled' : ''}><s></s>${LBL('Active', 'نشط')}</label></div>
+      <div class="ueb pu-eb p27">
+        ${sec(1, LBL('The person', 'بيانات المستخدم'))}
+        <div class="uef pu-f p23-f"><label class="f"><span>${LBL('Name (sign-in name)', 'الاسم (اسم الدخول)')} <span class="req">*</span></span><input class="in" data-k="name" dir="auto" value="${h(r.name)}" placeholder="${h(LBL('e.g. Eng. Ahmed Ali', 'مثال: م. أحمد علي'))}"></label>
+          <label class="f"><span>${LBL('Job title', 'المسمى الوظيفي')}</span><input class="in" data-k="title" dir="auto" value="${h(r.title || '')}" placeholder="${h(LBL('e.g. Site Engineer', 'مثال: مهندس موقع'))}"></label>
+          <div class="f p23-w"><span>${LBL('Party', 'الجهة')} <span class="req">*</span></span><div class="p23-seg">${Object.entries(PU.PT).map(([k, l]) => `<button type="button" class="${k}${pt === k ? ' on' : ''}" data-pt="${k}" ${pm && k !== 'ctr' ? 'disabled' : ''}>${LBL(...l)}</button>`).join('')}</div></div>
+          ${pt === 'oth' ? `<label class="f p23-w"><span>${LBL('Name of the party', 'اسم الجهة')}</span><input class="in" data-k="partyName" dir="auto" value="${h(r.partyName || '')}" placeholder="${h(LBL('e.g. Testing laboratory', 'مثال: مختبر الجودة'))}"></label>` : ''}</div>
+        ${sec(2, LBL('Sign-in', 'تسجيل الدخول'))}
+        <div class="uef pu-f p23-f"><div class="f"><span>${isNew ? `${LBL('PIN', 'الرقم السري')} <span class="req">*</span>` : LBL('PIN (empty = keep)', 'الرقم السري (فارغ = يبقى كما هو)')}</span><div class="p23-pin"><input class="in mono" data-k="pin" autocomplete="off" value="${h(r._pin || '')}" placeholder="${h(isNew ? LBL('4 characters or more', '4 خانات أو أكثر') : '••••')}">${cur ? `<button class="btn sm ghost" data-ce title="${h(LBL('Show the current PIN', 'إظهار الرقم الحالي'))}">${ic('eye')}</button>` : ''}<button class="btn sm" data-gen>${LBL('Suggest', 'اقتراح')}</button></div><b class="mono tiny" data-cur hidden>${h(cur)}</b></div>
+          <label class="f"><span>${LBL('Email (optional)', 'البريد الإلكتروني (اختياري)')}</span><input class="in" type="email" dir="ltr" data-k="email" value="${h(r.email || '')}" placeholder="name@company.com"></label></div>
+        ${sec(3, LBL('Projects and permissions', 'المشاريع والصلاحيات'), pm || !P.length ? '' : `${fmtN(nA)} ${LBL('of', 'من')} ${fmtN(P.length)}`)}
+        <label class="p23-sw pm p27-pm"><input type="checkbox" data-pm ${pm ? 'checked' : ''} ${pt && pt !== 'ctr' ? 'disabled' : ''}><s></s><span><b>${PUL.pm()}</b><small>${pt && pt !== 'ctr' ? LBL('For contractor accounts only', 'لحسابات المقاول فقط') : LBL('Every project and portal with every permission, and the platform users', 'كل المشاريع والبوابات بكل الصلاحيات، ومستخدمو المنصة')}</small></span></label>
+        ${pm ? '' : !pt ? `<div class="p27-e">${LBL('Choose the party first: the roles offered follow it.', 'اختر الجهة أولاً، فالأدوار المتاحة تتبعها.')}</div>`
+          : `<div class="p27-w"><table class="p27-t"><colgroup><col><col style="width:35%"><col style="width:37%"></colgroup><thead><tr><th>${LBL('Project', 'المشروع')}</th>${G.map(g => `<th>${LBL(...PUL.g[g])}</th>`).join('')}</tr>
+            ${P.length > 1 ? `<tr class="same"><td>${LBL('Same role in every project', 'نفس الدور في كل المشاريع')}</td>${G.map(g => `<td><select class="in" data-col="${g}" aria-label="${h(LBL(...PUL.g[g]))}"><option value="-">${LBL('Choose…', 'اختر…')}</option>${opts(g, '-').replace('selected', '')}</select></td>`).join('')}</tr>` : ''}</thead>
+          <tbody>${P.map(x => `<tr><td><b><bdi dir="ltr">${h(x.p.number || x.p.code || x.id)}</bdi></b><small dir="auto">${h(projTitle(x.p))}</small></td>${G.map(g => cell(x, g)).join('')}</tr>`).join('') || `<tr><td colspan="3" class="empty">${LBL('No project on this device – link the projects first.', 'لا يوجد مشروع على هذا الجهاز – اربط المشاريع أولاً.')}</td></tr>`}</tbody></table></div>
+          <p class="p27-n">${LBL('The role works as soon as it is saved. To change single pages or permissions, open the users screen inside the portal.', 'يعمل الدور فور الحفظ. لتعديل صفحات أو صلاحيات بعينها افتح شاشة المستخدمين داخل البوابة.')}</p>`}
+        ${pt === 'ctr' && !pm && typeof CO_PORTALS !== 'undefined' ? `${sec(4, LBL('Company portals', 'بوابات الشركة'))}<div class="p23-co">${CO_PORTALS.map(p => { const on = (r.co || []).includes(p.k); return `<label class="${on ? 'on' : ''}"><input type="checkbox" data-co="${p.k}" ${on ? 'checked' : ''}>${ENT.nm(p)}</label>`; }).join('')}</div>` : ''}
+        ${isNew ? '' : `<div class="tiny muted">${u._by ? `${LBL('Last change', 'آخر تعديل')}: ${h(String(u._by))} <bdi>${h(TS(u._at, 10))}</bdi>` : ''}${ls ? `${u._by ? ' · ' : ''}${LBL('last seen', 'آخر ظهور')} ${h(agoTxt(ls))}` : ''}</div>`}</div>
+      <div class="uef2">${!isNew && !self ? `<button class="btn danger" data-del>${ic('trash')}${T('del')}</button>` : ''}<span class="sp"></span>${isNew && PU.list().length ? `<button class="btn" data-cx>${T('cancel')}</button>` : ''}<button class="btn pri" data-sv>${ic('ok')}${isNew ? LBL('Add the user', 'إضافة المستخدم') : T('save')}</button></div>`;
+    const Q = (s, f) => box.querySelectorAll(s).forEach(f), body = box.querySelector('.ueb'); body.scrollTop = draw.sc || 0; body.onscroll = () => { draw.sc = body.scrollTop; };
+    const keep = () => { st.dirty = true; Q('[data-k]', i => { if (i.dataset.k === 'pin') r._pin = i.value; else r[i.dataset.k] = i.dataset.k === 'active' ? i.checked : i.value; }); };
+    const set = (pid, g, v) => { const a = new Set(r.access[pid] || []); v ? a.add(g) : a.delete(g); if (a.size) r.access[pid] = G.filter(x => a.has(x)); else delete r.access[pid]; const k = `${pid}|${g}`; v && !['cus', 'off', 'pend'].includes(v) ? r._ro[k] = v : delete r._ro[k]; };
+    Q('[data-k]', i => i.addEventListener(i.type === 'checkbox' ? 'change' : 'input', () => { st.dirty = true; }));
+    box.querySelector('[data-pm]').onchange = e => { keep(); r.pman = e.target.checked; if (r.pman) r.party = 'ctr'; draw(); };
+    Q('[data-pt]', b => b.onclick = () => { keep(); r.party = b.dataset.pt; if (r.party !== 'ctr') r.pman = false;
+      Object.keys(r._ro).forEach(k => { const g = k.split('|').pop(), L = PU.ROLE.list(g, r.party); if (!L.some(x => x[0] === r._ro[k])) r._ro[k] = L[0][0]; }); draw(); });   // a role that the new party does not have becomes its first role
+    Q('[data-g]', c => c.onchange = () => { keep(); set(c.dataset.pj, c.dataset.g, c.value); draw(); });
+    Q('[data-col]', c => c.onchange = () => { if (c.value === '-') return; keep(); P.forEach(x => set(x.id, c.dataset.col, c.value)); draw(); });
+    box.querySelector('[data-gen]').onclick = () => { st.dirty = true; box.querySelector('[data-k=pin]').value = String(1000 + Math.floor(Math.random() * 9000)); };
+    ENT.edWire(box, r, keep, draw);   // company portals (decision 163)
+    const ce = box.querySelector('[data-ce]'); if (ce) ce.onclick = () => { const b = box.querySelector('[data-cur]'); b.hidden = !b.hidden; };
+    const cx = box.querySelector('[data-cx]'); if (cx) cx.onclick = () => { st.dirty = false; st.sel = null; PU.screen(lg); };
+    box.querySelector('[data-sv]').onclick = () => { const d = st.dirty; keep(); st.dirty = d; PU.save(r, isNew, u, st, lg); };
+    const dl = box.querySelector('[data-del]'); if (dl) dl.onclick = () => PU.del(u, st, lg);
+  };
+  draw(); if (isNew) box.querySelector('[data-k=name]').focus();
+};
+
+/* ===== DECISION 270 (27-Dec-2026, Yasser) – users and visits of the General Reports portal: a window over the page that is open =====
+   Opened from the same buttons (top bar, menu, Ctrl + K); closed by its button, Esc or a click beside it, back to the page or the home it was opened from.
+   Not a page any more: no place in the strip, the page behind stays as it is. A change that is not saved stays in the draft until the window is opened again. */
+const RUW = {
+  at: () => (S.ui.rpHome ? '@home' : S.ui.rpPage),
+  open() { if (!rpCan('rusers') || S.ui.pres || RPAS.on()) return; S.ui.ruWin = true; RUW.from = RUW.at(); RUW.draw(); },
+  close() { S.ui.ruWin = false; const w = document.querySelector('.ruw'); if (w) w.remove(); },
+  /* after every drawing of the portal (sync, save, language): the window is filled again, or leaves when another page was opened */
+  draw() {
+    let w = document.querySelector('.ruw');
+    if (!S.ui.ruWin || S.portal !== 'rp' || S.ui.pres || !rpCan('rusers') || RPAS.on() || (RUW.from && RUW.from !== RUW.at())) { S.ui.ruWin = false; if (w) w.remove(); return; }
+    RUW.from = RUW.at(); const SC = ['.ru2-t', '.ru2-vt', '.ueb'], sc = w ? SC.map(s => (w.querySelector(s) || {}).scrollTop || 0) : null;
+    if (!w) { w = document.createElement('div'); w.className = 'ruw'; w.onmousedown = e => { if (e.target === w) RUW.close(); }; document.body.appendChild(w); }
+    w.innerHTML = `<div class="ruw-d" role="dialog" aria-modal="true" aria-labelledby="ruwT"><header>${ic('users')}<h2 id="ruwT">${LBL('Users and visits', 'المستخدمون والزيارات')}</h2><span class="sp"></span><button class="btn" data-ruwx>${ic('x')}${LBL('Close', 'إغلاق')}</button></header><div class="ruw-b"></div></div>`;
+    w.querySelector('[data-ruwx]').onclick = RUW.close; RP.P.rusers(w.querySelector('.ruw-b')); if (sc) SC.forEach((s, i) => { const e = w.querySelector(s); if (e) e.scrollTop = sc[i]; });
+  }
+};
+{ const g0 = RP.go; RP.go = function (k) { if (k === 'rusers' && !S.ui.pres) return RUW.open(); return g0.apply(this, arguments); }; }
+{ const r0 = RP.render; RP.render = function () { if (S.ui.rpPage === 'rusers') { S.ui.rpPage = null; S.ui.ruWin = true; RUW.from = null; } const r = r0.apply(this, arguments); RUW.draw(); return r; }; }
+{ const s0 = showLogin; showLogin = function () { RUW.close(); return s0.apply(this, arguments); }; }
+{ const r0 = renderShell; renderShell = function () { RUW.close(); return r0.apply(this, arguments); }; }
+/* the keys of the page behind (arrows, print, presentation) wait while the window is open */
+addEventListener('keydown', e => { if (!document.querySelector('.ruw') || document.querySelector('.ov')) return; const inp = /INPUT|SELECT|TEXTAREA/.test((e.target || {}).tagName || '');
+  if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); RUW.close(); } else if (!inp && /^(Arrow|Page|Home|End)/.test(e.key)) e.stopImmediatePropagation(); else if ((e.ctrlKey || e.metaKey) && /^[pk]$/i.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 
 </script>
 </body>

@@ -1,0 +1,1 @@
+Updates of the installed program (Windows). `latest.json` names the newest version; the program reads it, checks the SHA-512 of the package and offers it to the person. The web tool (`../index.html`) does not use this folder.

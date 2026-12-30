@@ -1,9 +1,9 @@
 {
- "version": "0.2.1",
+ "version": "0.3.0",
  "engine": 1,
- "file": "0.2.1.dcpup",
- "size": 1807837,
- "sha512": "khS5IlY3byIFY1mJNMtypVLiPCkO7H0MNuQc8QSvrfnMr10lpyvo6MH/tueeFvTy9j+Kt7Nz4afBqUob6KfqQA==",
+ "file": "0.3.0.dcpup",
+ "size": 1963942,
+ "sha512": "nQmTjy6vGXJzCKuloOonNScyWaffUxkMKMOJ5s4yFntgvjHYkhjBh1v9kkBnExi8Kx8Er4UKF32BZdZzpgFnpA==",
  "date": "2026-12-30",
- "notes": "• أول تحديث يصل من داخل البرنامج\n• قائمة «مساعدة»: ما الجديد في كل إصدار"
+ "notes": "• شعار جديد للبرنامج\n• شاشة دخول جديدة: شعار الشركة واسمها ولونها حسب قاعدة البيانات المختارة\n• صفحة بوابات جديدة: القائمة بجانب البوابة المختارة، وآخر بوابة استخدمتها جاهزة للفتح"
 }

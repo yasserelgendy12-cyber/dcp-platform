@@ -1,9 +1,9 @@
 {
- "version": "0.3.1",
+ "version": "0.4.0",
  "engine": 1,
- "file": "0.3.1.dcpup",
- "size": 1970567,
- "sha512": "qg3Yr/PLsbwussSjmxezkQxCZEOwPHu/+JHXgumiIwJVWi5TZ6MqJ8X2qxNWG1FQaNkEXrpQB76jL3z4t8XZAA==",
- "date": "2026-12-30",
- "notes": "• شريط هادئ في أسفل كل صفحة: اسم المطوّر في زاوية و«سري» في الزاوية الأخرى، مع رمز صغير لبيانات التواصل\n• نافذة جديدة: مساعدة ‹ حول البرنامج"
+ "file": "0.4.0.dcpup",
+ "size": 1976829,
+ "sha512": "Z5LNS5nJX8dKpO5rs6jE2Ti64yb7BOU8hfM7tqe7D6a7vlME/fGxxKe6iS+GKpPma82+JmVFlYsYvb1eF86IFg==",
+ "date": "2026-12-31",
+ "notes": "• شعار جديد للبرنامج في كل الشاشات\n• شريط علوي واحد في كل البوابات، ورجوع وتقدم بين كل الصفحات\n• كل الصلاحيات في مكان واحد: مستخدمو المنصة"
 }

@@ -1,9 +1,9 @@
 /* Projects Control Platform – service worker of the installable app.
    The tool (index.html): network first – online it always loads the newest tool, offline it opens the copy kept on this device.
-   App files (manifest, icons): kept on the device. Fonts: kept and refreshed. OneDrive / Microsoft sign-in and every other request: not touched. */
+   App files (manifest, icons): kept on the device, taken again from the site with every change of this file (last: decision 290, the new icon). Fonts: kept and refreshed. OneDrive / Microsoft sign-in and every other request: not touched. */
 const CACHE = 'pcp-app';
 const CORE = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
 const timeout = (p, ms) => new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('timeout')), ms); p.then(v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); }); });
 self.addEventListener('fetch', e => {

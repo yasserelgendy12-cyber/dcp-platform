@@ -6453,6 +6453,14 @@ html[data-thm=dark] .lgs .lgx-go{background:#2A5268}html[data-thm=dark] .lgs .lg
 .ndb.one .ndsg button+button{border-inline-start:1px solid var(--line)}
 .ndb.one .ndsg button.on{background:color-mix(in srgb,var(--acc) 13%,var(--card));color:var(--ink);font-weight:700}
 .ndb.one .ndsg .on em{background:var(--card);color:var(--ink)}
+/* approval periods (293) */
+@media(min-width:761px){.dx-per .t tbody td.ac{white-space:nowrap}.dx-per td.ac .btn{padding-inline:7px}}
+.dx-per p{margin:0 0 10px}.dx-per .tw{max-height:min(56vh,560px);overflow:auto;margin-bottom:10px}.dx-per thead th{position:sticky;top:0;z-index:1}
+.dx-per td{vertical-align:middle}.dx-pc{font-size:11.5px;color:var(--ink3)}.dx-pd{display:inline-flex;align-items:center;gap:6px}.dx-pd .in{width:76px}
+.dx-pn{display:grid;grid-template-columns:1.3fr 1.3fr .7fr;gap:6px}.dx-pw td{background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.dx-pq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:12.5px;color:var(--warn)}.dx-pq span{flex:1 1 180px}.dx-pq svg{width:16px;height:16px;flex:none}
+.dx-per .t{table-layout:fixed;width:100%;min-width:0}.dx-per col.a{width:112px}.dx-per col.b{width:136px}.dx-per col.c{width:88px}.dx-per col.d{width:84px}.dx-per .t tbody td,.dx-per .t tbody td *{white-space:normal}.dx-per .t .btn{white-space:nowrap}.dx-per th{overflow-wrap:normal}
+@media(max-width:760px){.dx-pn{grid-template-columns:1fr}.dx-per col.a{width:84px}.dx-per col.b{width:88px}.dx-per col.c{width:0}.dx-per col.d{width:42px}.dx-per .n>*,.dx-per td.n,.dx-per th.n{padding:0;font-size:0}.dx-per .t td,.dx-per .t th{padding-inline:5px}.dx-pd .in{width:50px}.dx-pd small{display:none}.dx-per .dx-seg button{padding-inline:9px}}
 
 /* decision 201: phone view */
 html.ph #side{position:fixed;top:0;bottom:0;inset-inline-start:0;width:270px!important;flex-basis:auto;z-index:120;transform:translateX(110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);margin:0!important;height:100%!important;border-radius:0!important}
@@ -6701,7 +6709,7 @@ en: {
   // project
   proj_desc: 'Project identity, contract data and standard working hours (Intro + Project Informations).',
   // lists
-  lists_desc: 'Drop-down lists, response times, payment terms, review-code credits, weights and access PINs.',
+  lists_desc: 'Drop-down lists, payment terms, review-code credits, weights and access PINs.',
   pins: 'Access PINs', pins_note: 'PINs are a convenience lock for each role on a shared file – they are not a security system.',
   params: 'Parameters', add_item: 'Add item',
   // checks
@@ -6845,7 +6853,7 @@ en: {
   exp_json: 'تصدير ملف قاعدة البيانات (.json)', imp_json: 'استيراد / دمج ملف قاعدة بيانات', exp_tables: 'تصدير كل الجداول إلى Excel (Power BI)', audit: 'سجل النشاط',
   merged: 'تم دمج قاعدة البيانات', size: 'الحجم', records: 'السجلات', danger: 'منطقة الخطر', reset_local: 'حذف هذا المشروع من هذا المتصفح',
   proj_desc: 'بيانات المشروع والعقد وساعات العمل القياسية.',
-  lists_desc: 'القوائم المنسدلة، مدد الرد، شروط الدفع، أوزان أكواد المراجعة، والرموز السرية للأدوار.',
+  lists_desc: 'القوائم المنسدلة، شروط الدفع، أوزان أكواد المراجعة، والرموز السرية للأدوار.',
   pins: 'رموز الدخول', pins_note: 'رموز الدخول وسيلة تنظيمية لكل دور على ملف مشترك وليست نظام حماية أمني.',
   params: 'المعاملات', add_item: 'إضافة عنصر',
   checks_desc: 'فحوصات جودة تلقائية لكل الصفحات. يجب أن تكون جميع البنود "سليم" قبل تصدير P6 والتقرير الأسبوعي.',
@@ -9443,7 +9451,7 @@ const FTIPS = {
     plannedSub: ['Target submission date from the drawing programme.', 'تاريخ التقديم المستهدف من برنامج المخططات.', '', ''],
     actualSub: ['Date it was submitted to the consultant; starts the review time.', 'تاريخ تقديمه للاستشاري؛ ومنه تبدأ مدة المراجعة.', 'The date on the transmittal.', 'التاريخ المكتوب في خطاب الإرسال.'],
     transmittal: ['Number of the submission transmittal.', 'رقم خطاب التقديم.', '', ''], docLink: ['Link to the submitted copy in the drive.', 'رابط النسخة المقدَّمة على الدرايف.', '', ''],
-    reviewDue: ['Actual submission + review days (General lists).', 'التقديم الفعلي + مدة المراجعة (القوائم العامة).'],
+    reviewDue: ['Actual submission + the approval period of the drawings.', 'التقديم الفعلي + مدة اعتماد المخططات.'],
     reviewDate: ['Date the consultant returned the review.', 'تاريخ إعادة الاستشاري للمراجعة.', 'The date on the reply; not before the submission.', 'التاريخ المكتوب على الرد؛ ولا يسبق التقديم.'],
     reviewCode: ['Review result: A / B approved, C / D to revise.', 'نتيجة المراجعة: A / B معتمد، C / D للتعديل.', '', ''], replyRef: ['Reference of the review reply.', 'مرجع رد المراجعة.', '', ''], replyLink: ['Link to the copy of the review reply.', 'رابط نسخة رد المراجعة.', '', ''],
     status: ['Not submitted / late, under review / overdue, or the status of the review code.', 'لم يُقدَّم / متأخر، قيد المراجعة / متأخرة، أو حالة كود المراجعة.'],
@@ -10761,7 +10769,7 @@ PAGES.project = v => {
 /* ---------- LISTS & SETTINGS ---------- */
 const LIST_DEF = {
   resources: { en: 'Resources (labor & equipment)', ar: 'الموارد (العمالة والمعدات)', cols: [['v', 'Resource', 'المورد'], ['ar', 'Arabic name', 'الاسم العربي'], ['cat', 'Category', 'الفئة', ['Labor', 'Equipment']], ['type', 'Type', 'النوع', ['Direct', 'Indirect', 'Equipment']]] },
-  docTypes: { en: 'Document types & response days', ar: 'أنواع المستندات ومدد الرد', cols: [['v', 'Doc Type', 'نوع المستند'], ['ar', 'Arabic name', 'الاسم العربي'], ['code', 'Code', 'الكود'], ['resp', 'Response Required', 'يتطلب رداً', ['Yes', 'No']], ['days', 'Response Days', 'مدة الرد (يوم)', 'n']] },
+  docTypes: { en: 'Document types & response days', ar: 'أنواع المستندات ومدد الاعتماد', cols: [['v', 'Doc Type', 'نوع المستند'], ['ar', 'Arabic name', 'الاسم العربي'], ['code', 'Code', 'الكود'], ['resp', 'Response Required', 'يتطلب رداً', ['Yes', 'No']], ['days', 'Response Days', 'مدة الرد (يوم)', 'n']] },
   invTypes: { en: 'Invoice types & payment terms', ar: 'أنواع المستخلصات وشروط الدفع', cols: [['v', 'Invoice Type', 'نوع المستخلص'], ['ar', 'Arabic name', 'الاسم العربي'], ['ret', 'Deduct Retention', 'خصم المحتجزات', ['Yes', 'No']], ['adv', 'Deduct Advance Recovery', 'خصم استرداد المقدمة', ['Yes', 'No']], ['basis', 'Payment Basis', 'أساس الدفع', ['Submittal Date', 'Consultant Approval Date', 'Client Approval Date', 'Tax Invoice Date']], ['days', 'Payment Days', 'مدة الدفع', 'n']] },
   reviewCodes: { en: 'Review codes & credits', ar: 'أكواد المراجعة والأوزان', cols: [['v', 'Review Code', 'كود المراجعة'], ['status', 'Review Status', 'حالة المراجعة'], ['shop', 'Shop Credit', 'وزن التنفيذي', 'n'], ['design', 'Design Credit', 'وزن التصميمي', 'n']] },
   disciplines: { en: 'Disciplines', ar: 'التخصصات', cols: [['v', 'Discipline', 'التخصص'], ['ar', 'Arabic name', 'الاسم العربي']] },
@@ -11898,7 +11906,7 @@ Object.assign(NOD.D, {
     st: [['Not reviewed', 'لم يُراجع'], ['Reviewed late', 'رُوجع متأخراً'], ['reviewed', 'المراجعة']],
     letter: n => NOD_TXT(n, { subj: ["the Consultant's Review of the Contractor's Drawings", 'مراجعة الاستشاري لمخططات المقاول المقدَّمة'], one: ['drawing', 'المخطط'], many: ['drawings', 'المخططات'], arN: ['مخطط واحد', 'مخططان', 'مخططات', 'مخططاً', 'مخطط'], act: ['review and approval', 'للمراجعة والاعتماد'],
       per: ['review period', 'مدة المراجعة المحددة'], reply: ['review', 'المراجعة'], eff: ['it holds the approvals on which procurement, fabrication and the site activities depend, and affects the progress of the Works in accordance with the approved programme.', 'ويؤخر الاعتمادات التي تتوقف عليها أعمال التوريد والتصنيع وأنشطة الموقع، ويؤثر على سير الأعمال وفق البرنامج الزمني المعتمد.'],
-      req: ['the review and return of the outstanding drawings', 'بمراجعة المخططات المعلّقة وإعادتها'], fn: [`Review due date = the actual submission date + the review period of the project (${fmtN(N(S.db.params.drwReviewDays))} days, Lists › Parameters).`, `تاريخ استحقاق المراجعة = تاريخ التقديم الفعلي + مدة المراجعة في المشروع (${fmtN(N(S.db.params.drwReviewDays))} يوماً، القوائم › المعاملات).`],
+      req: ['the review and return of the outstanding drawings', 'بمراجعة المخططات المعلّقة وإعادتها'], fn: [`Review due date = the actual submission date + the review period of the project (${fmtN(N(S.db.params.drwReviewDays))} days, Documents & drawings › Approval periods).`, `تاريخ استحقاق المراجعة = تاريخ التقديم الفعلي + مدة المراجعة في المشروع (${fmtN(N(S.db.params.drwReviewDays))} يوماً، المستندات والمخططات › مدد الاعتماد).`],
       none: ['Not reviewed', 'لم يُراجع'], lateDone: ['Reviewed late', 'رُوجع متأخراً'], col: ['Drawing no. / rev. / title', 'رقم المخطط / المراجعة / العنوان'], tcol: ['Category', 'الفئة'], pcol: ['Review period (d)', 'مدة المراجعة (يوم)'], dcol: ['Review due', 'استحقاق المراجعة'], rcol: ['Reviewed on / code', 'تاريخ المراجعة / الكود'] }) }
 });
 /* ---- Word (.doc) and PDF of the letters ---- */
@@ -15558,10 +15566,11 @@ SWS.int = box => {
    imports back (preview, then apply). Phases and buildings / zones are no longer lists: they come from the P6 codes (roles zone /
    building, LISTS() in core.js). */
 const LS_GROUPS = () => [
-  [LBL('Lists of the pages', 'قوائم الصفحات'), ['resources', 'docTypes', 'invTypes', 'reviewCodes', 'disciplines', 'contractors', 'elements']],
+  [LBL('Lists of the pages', 'قوائم الصفحات'), ['resources', 'invTypes', 'reviewCodes', 'disciplines', 'contractors', 'elements']],
   [LBL('Stores & purchasing', 'المخازن والمشتريات'), ['stUnits', 'stCats']],
   [LBL('Settings', 'الإعدادات'), ['params']]
 ];   // 26-Nov-2026: the P6 activity codes have their own page (PAGES.codes); the access PINs moved to Users & permissions
+const LS_MOVED = { docTypes: 1 };   // decision 293: the document types and their approval periods are entered on the page of the documents only (DOC.periods)
 const LS_PAGE = { hse: 'hse', dc: 'dc', manpower: 'manpower', drawings: 'drawings', targets: 'drawings', invoices: 'invoices' };
 // value → {n records, pages} of a list (or of the phase / building values when key = phases / zones)
 function lsUse(key) {
@@ -15574,12 +15583,12 @@ const lsTabName = k => LIST_DEF[k] ? LBL(LIST_DEF[k].en, LIST_DEF[k].ar) : k ===
 
 PAGES.lists = v => {
   const full = hasPerm('lists');
-  if (!LIST_DEF[S.ui.lsTab] && S.ui.lsTab !== 'params') S.ui.lsTab = 'resources';
+  if ((!LIST_DEF[S.ui.lsTab] || LS_MOVED[S.ui.lsTab]) && S.ui.lsTab !== 'params') S.ui.lsTab = 'resources';
   const tab = S.ui.lsTab; const ed = full;
   const groups = LS_GROUPS();
   const cnt = k => { if (LIST_DEF[k]) { const u = lsUse(k); const it = S.db.lists[k] || []; return [it.length, it.filter(x => u.has(x.v)).length]; } return null; };
   const st = S.ui.ls = S.ui.ls || { q: '', show: 'all' };
-  v.innerHTML = `<div class="lsx">` + pageHead(LBL('General Lists', 'القوائم العامة'), LBL('The fixed lists of the data-entry pages (added or edited by hand) and the parameters. Rows used by the records of the open project are highlighted. The P6 activity codes are on their own page.', 'القوائم الثابتة لصفحات الإدخال (تُضاف وتُعدّل يدوياً) والمعايير. الصفوف المستخدمة في سجلات المشروع المفتوح مظللة. أكواد أنشطة P6 في صفحة مستقلة.'),
+  v.innerHTML = `<div class="lsx">` + pageHead(LBL('General Lists', 'القوائم العامة'), LBL('The fixed lists of the data-entry pages (added or edited by hand) and the parameters. Rows used by the records of the open project are highlighted. The P6 activity codes are on their own page; the document types and approval periods are on Documents & drawings.', 'القوائم الثابتة لصفحات الإدخال (تُضاف وتُعدّل يدوياً) والمعايير. الصفوف المستخدمة في سجلات المشروع المفتوح مظللة. أكواد أنشطة P6 في صفحة مستقلة، وأنواع المستندات ومدد الاعتماد في صفحة المستندات والمخططات.'),
       `${full ? `<button class="btn" data-lxx title="${h(LBL('All tabs in one Excel workbook (lists, P6 codes and their values, parameters)', 'كل التبويبات في ملف Excel واحد (القوائم، أكواد P6 وقيمها، المعايير)'))}">${ic('dl')}${LBL('Export Excel', 'تصدير Excel')}</button><button class="btn" data-lxi title="${h(LBL('Import the edited workbook: preview, then apply', 'استيراد الملف بعد التعديل: معاينة ثم تطبيق'))}">${ic('up')}${LBL('Import Excel', 'استيراد Excel')}</button>` : ''}${ed && LIST_DEF[tab] ? `<button class="btn" data-limp title="${h(LBL('Import this list only (template)', 'استيراد هذه القائمة فقط (قالب)'))}">${ic('up')}${T('imp_btn')} · ${LBL('this list', 'هذه القائمة')}</button>` : ''}${ed ? `<button class="btn pri" data-sv>${T('save')}</button>` : ''}`) + (ed ? '' : roNotice('lists')) +
     `<div class="lsw"><nav class="lsn">${groups.map(([g, ks]) => `<div class="lsg">${g}</div>${ks.map(k => { const c = cnt(k); return `<button class="lst ${tab === k ? 'on' : ''}" data-t="${k}"><span>${h(lsTabName(k))}</span>${c ? `<em${TIP.a(lsTabName(k), [LBL('Rows', 'الصفوف'), fmtN(c[0])], [LBL('Used in the project', 'مستخدم في المشروع'), fmtN(c[1])])}><b>${fmtN(c[1])}</b>/${fmtN(c[0])}</em>` : ''}</button>`; }).join('')}`).join('')}</nav><section class="lsc" data-tc></section></div></div>`;
   fitBox(v.querySelector('.lsx'), 480);
@@ -15610,7 +15619,7 @@ PAGES.lists = v => {
     wireBar(draw); draw();
     if (sv) sv.onclick = () => { KEEP.done('lists:' + tab); const L = clone(S.db.lists); L[tab] = items.filter(x => String(x.v || '').trim()).map(x => { Object.keys(x).forEach(k => { if (x[k] === '') delete x[k]; }); x.v = String(x.v).trim(); return x; }); S.db.lists = stamp(L); touch('lists', tab); toast(T('saved'), 'ok'); render(true); };
   } else {
-    const P = S.db.params; const prm = [['designWeight', 'Design drawings weight in engineering progress', 'وزن المخططات التصميمية في الإنجاز الهندسي'], ['shopWeight', 'Shop drawings weight in engineering progress', 'وزن المخططات التنفيذية في الإنجاز الهندسي'], ['creditURShop', 'Credit – shop drawing submitted, review pending', 'نسبة احتساب المخطط التنفيذي المقدم قيد المراجعة'], ['creditURDesign', 'Credit – design drawing submitted', 'نسبة احتساب المخطط التصميمي المقدم'], ['drwReviewDays', 'Drawing review period (calendar days)', 'مدة مراجعة المخططات (يوم تقويمي)'], ['lookahead', 'Progress look-ahead window (days)', 'نافذة النظرة المستقبلية للإنجاز (يوم)']];
+    const P = S.db.params; const prm = [['designWeight', 'Design drawings weight in engineering progress', 'وزن المخططات التصميمية في الإنجاز الهندسي'], ['shopWeight', 'Shop drawings weight in engineering progress', 'وزن المخططات التنفيذية في الإنجاز الهندسي'], ['creditURShop', 'Credit – shop drawing submitted, review pending', 'نسبة احتساب المخطط التنفيذي المقدم قيد المراجعة'], ['creditURDesign', 'Credit – design drawing submitted', 'نسبة احتساب المخطط التصميمي المقدم'], ['lookahead', 'Progress look-ahead window (days)', 'نافذة النظرة المستقبلية للإنجاز (يوم)']];
     c.innerHTML = `<div class="lsh"><h3>${T('params')}</h3></div><div class="fsec"><div class="fgrid">${prm.map(([k, en, ar]) => `<label class="f">${LBL(en, ar)}<input class="in" type="number" step="any" data-pp="${k}" value="${h(P[k] ?? '')}" ${dis}></label>`).join('')}
       <label class="f" style="grid-column:1/-1;max-width:560px">${T('pl_basis')}<select class="in" data-pb ${dis}><option value="bl" ${P.planBasis !== 'upd' ? 'selected' : ''}>${T('pl_basis_bl')}</option><option value="upd" ${P.planBasis === 'upd' ? 'selected' : ''}>${T('pl_basis_upd')}</option></select><span class="tiny muted">${T('pl_basis_d')}</span></label></div></div>`;
     if (sv) sv.onclick = () => { KEEP.saved(); const np = clone(P); c.querySelectorAll('[data-pp]').forEach(i => np[i.dataset.pp] = Number(i.value)); np.planBasis = c.querySelector('[data-pb]').value; S.db.params = stamp(np); touch('parameters'); toast(T('saved'), 'ok'); render(true); };
@@ -15781,14 +15790,14 @@ const LSX = {
   sheetOf: k => (LIST_DEF[k].en.replace(/[\\/?*[\]:]/g, '-')).slice(0, 31),
   async export() {
     const sheets = [], yn = b => b ? 'Yes' : 'No';
-    Object.keys(LIST_DEF).forEach(k => { const def = LIST_DEF[k], U = lsUse(k); sheets.push({ name: LSX.sheetOf(k), rows: [[...def.cols.map(x => x[1]), 'Used (records)'], ...(S.db.lists[k] || []).map(it => [...def.cols.map(x => it[x[0]] ?? null), U.get(it.v) ? U.get(it.v).n : 0])], styles: { headerRows: [0] }, widths: [...def.cols.map(x => Array.isArray(x[3]) || x[3] === 'n' ? 18 : 34), 14], freeze: 'A2', autoFilter: 1 }); });
+    Object.keys(LIST_DEF).filter(k => !LS_MOVED[k]).forEach(k => { const def = LIST_DEF[k], U = lsUse(k); sheets.push({ name: LSX.sheetOf(k), rows: [[...def.cols.map(x => x[1]), 'Used (records)'], ...(S.db.lists[k] || []).map(it => [...def.cols.map(x => it[x[0]] ?? null), U.get(it.v) ? U.get(it.v).n : 0])], styles: { headerRows: [0] }, widths: [...def.cols.map(x => Array.isArray(x[3]) || x[3] === 'n' ? 18 : 34), 14], freeze: 'A2', autoFilter: 1 }); });
     const s = SCH(), cf = S.db.codeCfg || {};
     if (s) {
       const roles = {}; CODE.ROLES.forEach(r => { const k = CODE.role(r[0]); if (k) roles[k] = r[2]; });
       sheets.push({ name: LSX.SH.codes, rows: [['P6 Code', 'Scope', 'Values', 'Activities', 'Display Name', 'Role', 'Filter'], ...s.codeTypes.map(k => [k, (s.codeMeta[k] || [''])[0], s.codeVals[k].size, sum([...LSC.acts(k).values()], x => x), (cf.names || {})[k] || null, roles[k] || null, yn(s.filterKeys.includes(k))])], styles: { headerRows: [0] }, widths: [30, 8, 8, 10, 34, 20, 8], freeze: 'A2', autoFilter: 1 });
       sheets.push({ name: LSX.SH.vals, rows: [['P6 Code', 'Value', 'Activities', 'Display Name'], ...s.codeTypes.flatMap(k => { const A = LSC.acts(k); return [...s.codeVals[k]].sort((a, b) => String(a).localeCompare(String(b), 'en', { numeric: true })).map(v => [k, v, A.get(v) || 0, ((cf.vals || {})[k] || {})[v] || null]); })], styles: { headerRows: [0] }, widths: [30, 34, 10, 34], freeze: 'A2', autoFilter: 1 });
     }
-    const P = S.db.params; sheets.push({ name: LSX.SH.params, rows: [['Key', 'Value'], ...['designWeight', 'shopWeight', 'creditURShop', 'creditURDesign', 'drwReviewDays', 'lookahead', 'planBasis'].map(k => [k, P[k] ?? null])], styles: { headerRows: [0] }, widths: [24, 16] });
+    const P = S.db.params; sheets.push({ name: LSX.SH.params, rows: [['Key', 'Value'], ...['designWeight', 'shopWeight', 'creditURShop', 'creditURDesign', 'lookahead', 'planBasis'].map(k => [k, P[k] ?? null])], styles: { headerRows: [0] }, widths: [24, 16] });
     sheets.push({ name: 'README', rows: [['General lists – ' + (S.db.project.code || '')], ['Edit the rows and import the workbook on General lists → Import Excel. A list sheet replaces the whole list (rows you delete are removed). "Used (records)", "Scope", "Values" and "Activities" are information only.'], ['P6 Codes: change "Display Name", "Role" (' + CODE.ROLES.map(r => r[2]).join(', ') + ') and "Filter" (Yes / No). P6 Code Values: change "Display Name". The P6 code and value columns must not change.']], widths: [140] });
     saveOutput(FN.name('lists', 'xlsx'), await XLSXW.build(sheets), 'Exports');
   },
@@ -15801,6 +15810,7 @@ const LSX = {
     const cell = v => v === null || v === undefined ? '' : (typeof v === 'object' && v.d ? v.d : String(v).trim());
     Object.keys(LIST_DEF).forEach(k => {
       const def = LIST_DEF[k], s = sh(LSX.sheetOf(k)) || sh(k); if (!s || !s.rows.length) return;
+      if (LS_MOVED[k]) { out.push({ k, name: LBL(def.en, def.ar), err: [LBL('Not imported: the types and their periods are entered on Documents & drawings › Approval periods.', 'لا تُستورد: تُسجَّل الأنواع ومددها من صفحة المستندات والمخططات › مدد الاعتماد.')] }); return; }
       const hd = s.rows[0].map(cell), idx = def.cols.map(x => hd.findIndex(h0 => [x[1], x[2], x[0]].some(n => n.toLowerCase() === h0.toLowerCase())));
       if (idx[0] < 0) { out.push({ k, name: LBL(def.en, def.ar), err: [LBL('Column not found', 'العمود غير موجود') + ': ' + def.cols[0][1]] }); return; }
       const err = [], items = [];
@@ -15823,7 +15833,7 @@ const LSX = {
         vs.rows.slice(1).forEach((r, ri) => { const k = cell(r[iK]), v = cell(r[iV]); if (!k || !v) return; if (!s.codeTypes.includes(k) || !s.codeVals[k].has(v)) { err.push(`${LSX.SH.vals} ${LBL('row', 'صف')} ${ri + 2}: “${k} / ${v}”`); return; } const n = iN >= 0 ? cell(r[iN]) : ''; const m = cfg.vals[k] = cfg.vals[k] || {}; if ((m[v] || '') !== n) chg++; if (n) m[v] = n; else delete m[v]; }); }
       out.push({ k: 'codes', name: lsTabName('codes'), cfg, filt, chg, err });
     }
-    const ps = sh(LSX.SH.params); if (ps) { const P = clone(S.db.params); let chg = 0; ps.rows.slice(1).forEach(r => { const k = cell(r[0]), v = cell(r[1]); if (!k || !['designWeight', 'shopWeight', 'creditURShop', 'creditURDesign', 'drwReviewDays', 'lookahead', 'planBasis'].includes(k)) return; const nv = k === 'planBasis' ? (v === 'upd' ? 'upd' : 'bl') : Number(v); if (k !== 'planBasis' && !isFinite(nv)) return; if (String(P[k] ?? '') !== String(nv)) chg++; P[k] = nv; }); out.push({ k: 'params', name: T('params'), P, chg, err: [] }); }
+    const ps = sh(LSX.SH.params); if (ps) { const P = clone(S.db.params); let chg = 0; ps.rows.slice(1).forEach(r => { const k = cell(r[0]), v = cell(r[1]); if (!k || !['designWeight', 'shopWeight', 'creditURShop', 'creditURDesign', 'lookahead', 'planBasis'].includes(k)) return; const nv = k === 'planBasis' ? (v === 'upd' ? 'upd' : 'bl') : Number(v); if (k !== 'planBasis' && !isFinite(nv)) return; if (String(P[k] ?? '') !== String(nv)) chg++; P[k] = nv; }); out.push({ k: 'params', name: T('params'), P, chg, err: [] }); }
     return out;
   },
   preview(book, fname) {
@@ -16250,12 +16260,12 @@ const PSET = {
     stdHours: ['Hours per man-day – day shift', 'ساعات اليوم – الوردية النهارية', 'n'], nightHours: ['Hours per man-day – night shift', 'ساعات اليوم – الوردية الليلية', 'n'] },
   PR: { designWeight: ['Design drawings weight in engineering progress', 'وزن المخططات التصميمية في الإنجاز الهندسي'], shopWeight: ['Shop drawings weight in engineering progress', 'وزن المخططات التنفيذية في الإنجاز الهندسي'],
     creditURShop: ['Credit – shop drawing submitted, review pending', 'نسبة احتساب المخطط التنفيذي المقدم قيد المراجعة'], creditURDesign: ['Credit – design drawing submitted', 'نسبة احتساب المخطط التصميمي المقدم'],
-    drwReviewDays: ['Drawing review period (calendar days)', 'مدة مراجعة المخططات (يوم تقويمي)'], lookahead: ['Progress look-ahead window (days)', 'نافذة النظرة المستقبلية للإنجاز (يوم)'],
+    lookahead: ['Progress look-ahead window (days)', 'نافذة النظرة المستقبلية للإنجاز (يوم)'],
     pourWaste: ['Concrete waste limit of a pour, % of the take-off (5 when empty)', 'حد هدر الخرسانة المسموح للصبة، % من الحصر (5 عند تركه فارغاً)'] },
   // page → its settings: pj project values, pr parameters, ls lists, apv approval paths, x extra tools
   DEF: {
     invoices: { pj: ['dpPct', 'retPct', 'workDays', 'contractValue', 'totalVO'], ls: ['invTypes'], note: ['Payment due date = the basis date of the type (submission / consultant approval / owner approval / tax invoice) + its payment days. Deductions per type: retention and advance recovery.', 'تاريخ استحقاق الدفع = تاريخ أساس النوع (التقديم / اعتماد الاستشاري / اعتماد المالك / الفاتورة الضريبية) + مدة الدفع. الاستقطاعات حسب النوع: المحتجزات واسترداد الدفعة المقدمة.'] },
-    dc: { pr: ['drwReviewDays', 'designWeight', 'shopWeight', 'creditURShop', 'creditURDesign'], ls: ['docTypes', 'reviewCodes', 'elements', 'disciplines'] },
+    dc: { pr: ['designWeight', 'shopWeight', 'creditURShop', 'creditURDesign'], ls: ['reviewCodes', 'elements', 'disciplines'] },
     manpower: { pj: ['stdHours', 'nightHours'], ls: ['resources', 'contractors'] },
     hse: { ls: ['contractors'] },
     drep: { pj: ['stdHours', 'nightHours'], ls: ['resources'] },
@@ -35293,7 +35303,7 @@ Object.assign(DOC, {
     ['title', LBL('Document', 'المستند'), '', x => x.title || '', x => `${x.title ? TRB.wrap(`<div class="clamp"${TIP.t(x.title)}>${h(x.title)}</div>`, x.title, x.w ? 'dwt' : 'dct') : ''}<div class="dx-ty">${x.inc ? `<b>${LBL('Incoming', 'وارد')}</b> · ` : ''}${h([DOC.ty(x.ty), DOC.place(x)].filter(Boolean).join(' · '))}${x.q > 1 ? ` · ×${fmtN(x.q)}` : ''}</div>`, '', LBL('Title, type and place.', 'العنوان والنوع والموقع.')],
     ['rev', LBL('Revisions', 'الإصدارات'), 176, x => x.R.length * 1000 + x.h.n, x => `<span${DOC.trTip(x)}>${DOC.trail(x)}</span>`, '', LBL('What happened to each submission: ✓ approved, ✕ returned, … awaiting, ! overdue, ○ not submitted.', 'ما حدث لكل تقديم: ✓ معتمد، ✕ مرفوض، … بانتظار الرد، ! متأخر، ○ لم يُقدَّم.')],
     ['date', LBL('Submitted', 'التقديم'), 92, x => x.h.sub || '', x => x.h.sub ? D.fmt(x.h.sub) : x.h.plan ? `<span class="muted">${D.fmt(x.h.plan)}<br><small>${LBL('planned', 'مخطط')}</small></span>` : '', 'nw', LBL('Submission date of the latest revision (planned date when not submitted).', 'تاريخ تقديم آخر إصدار (التاريخ المخطط إن لم يُقدَّم).')],
-    ['due', LBL('Reply due', 'استحقاق الرد'), 92, x => x.h.due, x => D.fmt(x.h.due), 'nw', LBL('Submission date + the reply period of the type (drawings: the review period of the project).', 'تاريخ التقديم + مدة الرد لنوع المستند (المخططات: مدة المراجعة في المشروع).')],
+    ['due', LBL('Reply due', 'استحقاق الرد'), 92, x => x.h.due, x => D.fmt(x.h.due), 'nw', LBL('Submission date + the reply period of the type ; see “Approval periods”.', 'تاريخ التقديم + مدة الاعتماد لنوع المستند (زر «مدد الاعتماد»).')],
     ['st', LBL('State', 'الموقف'), 158, x => DOC.SO.indexOf(x.st), x => DOC.bdg(x.st, x.h.code), '', LBL('State of the document by its latest revision.', 'موقف المستند حسب آخر إصدار.')],
     ['late', LBL('Delay', 'التأخير'), 96, x => DOC.delay(x).n, x => { const d = DOC.delay(x); return d.n ? `<span class="dx-dl ${d.c}"><b>${DOC.days(d.n)}</b><small>${d.t}</small></span>` : ''; }, 'nw', LBL('Delay of the latest revision only; the delay of each revision is inside the document.', 'تأخير آخر إصدار فقط؛ وتأخير كل إصدار داخل بيانات المستند.')],
     ['go', LBL('Next step', 'الخطوة التالية'), 136, x => (DOC.step(x) || ['~'])[0], x => { const s = DOC.step(x); return s ? `<button class="btn sm dx-go ${s[0]}" data-go="${s[0]}">${h(s[1])}</button>` : ''; }, 'ac', LBL('The one step the document needs now.', 'الخطوة الوحيدة المطلوبة للمستند الآن.')]
@@ -35311,13 +35321,13 @@ PAGES.dc = v => {
   const u = DOC.ui(), d = DOC.sees(false), w = DOC.sees(true), cfg = DOC.CFG; if (!(d && w)) u.kind = '';
   const add = can('dc') || can('drawings'), imp = canImp('dc') || canImp('drawings'), f = RG.st(cfg), more = u.more || f.from || f.to || cfg.defs.some(x => x.m && f[x.k].length);
   const kinds = [['', LBL('All', 'الكل')], ['d', LBL('Documents', 'المستندات')], ['w', LBL('Drawings', 'المخططات')]];
-  v.innerHTML = pageHead(T('dc'), LBL('One row per document, with what happened to each of its revisions.', 'صف واحد لكل مستند، مع ما حدث لكل إصدار من إصداراته.'), `${add ? `<button class="btn pri" data-dxn>${ic('plus')}${LBL('Record a document', 'تسجيل مستند')}</button>` : ''}${imp ? `<button class="btn" data-dxi>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn" data-dxx>${ic('dl')}${T('export_xlsx')}</button>`) + (add ? '' : `<div class="notice info">${ic('lock')}<div>${T('readonly')} – ${h(userLabel())}</div></div>`) +
+  v.innerHTML = pageHead(T('dc'), LBL('One row per document, with what happened to each of its revisions.', 'صف واحد لكل مستند، مع ما حدث لكل إصدار من إصداراته.'), `${add ? `<button class="btn pri" data-dxn>${ic('plus')}${LBL('Record a document', 'تسجيل مستند')}</button>` : ''}${imp ? `<button class="btn" data-dxi>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn" data-dper>${ic('gear')}${LBL('Approval periods', 'مدد الاعتماد')}</button><button class="btn" data-dxx>${ic('dl')}${T('export_xlsx')}</button>`) + (add ? '' : `<div class="notice info">${ic('lock')}<div>${T('readonly')} – ${h(userLabel())}</div></div>`) +
     `<div class="dx-bar">${d && w ? `<div class="dx-seg" role="group">${kinds.map(([k, l]) => `<button type="button" data-dxk="${k}" class="${u.kind === k ? 'on' : ''}" aria-pressed="${u.kind === k}">${l}</button>`).join('')}</div>` : ''}<input class="in search" data-q placeholder="${h(LBL('Search by code, title, party, letter no.…', 'بحث بالكود أو العنوان أو الجهة أو رقم الخطاب…'))}" value="${h(u.q)}">${cfg.defs.filter(x => !x.m).map(x => `<span class="fslot" data-rgs="${x.k}"></span>`).join('')}<button class="btn sm ${more ? 'on' : ''}" data-dxm aria-expanded="${!!more}">${LBL('More filters', 'فلاتر أخرى')}</button><button class="btn sm" data-rclr ${RG.active(cfg) || u.st || u.q ? '' : 'disabled'}>${ic('x')}${LBL('Clear', 'مسح')}</button></div>
     ${more ? `<div class="dx-bar dx-more"><label>${cfg.dateLbl()} <input class="in" type="date" data-fd="from" value="${h(f.from)}" aria-label="${h(LBL('From', 'من'))}"> ${LBL('to', 'إلى')} <input class="in" type="date" data-fd="to" value="${h(f.to)}" aria-label="${h(LBL('To', 'إلى'))}"></label>${cfg.defs.filter(x => x.m).map(x => `<span class="fslot" data-rgs="${x.k}"></span>`).join('')}</div>` : ''}
     <div data-dxs></div><div data-dxb></div><div data-tb></div>`;
   RG.wire(cfg, v, fn => { fn(); u.page = 0; render(true); });
   const on = (s, fn) => { const b = v.querySelector(s); if (b) b.onclick = fn; };
-  on('[data-dxn]', () => DOC.form(null)); on('[data-dxi]', () => IMP.open('docs', 'dc', { after: () => render(true) })); on('[data-dxx]', () => DOC.xl(DOC.shown())); on('[data-dxm]', () => { u.more = !more; if (more) { f.from = f.to = ''; cfg.defs.forEach(x => { if (x.m) f[x.k] = []; }); } render(true); });
+  on('[data-dper]', () => DOC.periods()); on('[data-dxn]', () => DOC.form(null)); on('[data-dxi]', () => IMP.open('docs', 'dc', { after: () => render(true) })); on('[data-dxx]', () => DOC.xl(DOC.shown())); on('[data-dxm]', () => { u.more = !more; if (more) { f.from = f.to = ''; cfg.defs.forEach(x => { if (x.m) f[x.k] = []; }); } render(true); });
   on('[data-rclr]', () => { RG.clear(cfg); u.st = u.q = ''; u.page = 0; render(true); });
   v.querySelectorAll('[data-dxk]').forEach(b => b.onclick = () => { u.kind = b.dataset.dxk; u.page = 0; u.st = ''; render(true); });
   const q = v.querySelector('[data-q]'); q.oninput = () => { u.q = q.value; u.page = 0; draw(); };
@@ -35457,7 +35467,7 @@ Object.assign(DOC, {
   note(R, C) { if (!NOD.can() || R.inc) return ''; const x = C ? C.get(R._id) : NOD.need(R, 'dc'); if (!x) return ''; return x.k === 'none' ? `<span class="bdg ${x.l.open ? 'bad' : ''}">${LBL('No notice', 'بدون إخطار')}</span>${x.l.open ? `<small>${LBL('notify by', 'الإخطار قبل')} ${D.fmt(x.dl)}</small>` : ''}` : `<span class="bdg ${x.k === 'ok' ? 'ok' : 'warn'}">${h(NOD.ref ? FN.ref(x.n.ref) : x.n.ref)}</span><small>${x.k === 'evid' ? LBL('record its delivery', 'سجّل تسليمه') : x.k === 'follow' ? LBL('follow-up due', 'إخطار لاحق مستحق') : LBL('delivered', 'سُلّم')}</small>`; },
   latePage(v, all) { const u = DOC.ui(), G = DOC.late_(all), T_ = DOC.LG(), nod = NOD.can(), ks = ['cons', 'us', 'back', 'plan', 'past'].filter(k => k !== 'plan' || DOC.sees(true)); if (all && !u.ln) { u.ln = 1; } if (!ks.includes(u.lg) && !(u.lg === 'nod' && nod)) u.lg = ks.find(k => G[k].length) || 'cons';
     const nn = nod ? NOD.all('dc').filter(n => n.status !== 'void').length : 0, wt = nod ? NOD.pending('dc').length : 0;
-    v.innerHTML = pageHead(LBL('Overdue documents and drawings', 'المستندات والمخططات المتأخرة'), LBL('Choose a group to see its documents, the longest delay first.', 'اختر المجموعة لعرض مستنداتها، والأطول تأخيراً أولاً.'), `${nod ? `<button class="btn" data-ndset>${ic('gear')}${LBL('Notice periods', 'مدد الإخطار')}: ${fmtN(NOD.days('dc'))} / ${fmtN(NOD.follow('dc'))} ${LBL('d', 'يوم')}</button>` : ''}<button class="btn" data-lx>${ic('dl')}${T('export_xlsx')}</button>`) +
+    v.innerHTML = pageHead(LBL('Overdue documents and drawings', 'المستندات والمخططات المتأخرة'), LBL('Choose a group to see its documents, the longest delay first.', 'اختر المجموعة لعرض مستنداتها، والأطول تأخيراً أولاً.'), `${nod ? `<button class="btn" data-ndset>${ic('gear')}${LBL('Notice periods', 'مدد الإخطار')}: ${fmtN(NOD.days('dc'))} / ${fmtN(NOD.follow('dc'))} ${LBL('d', 'يوم')}</button>` : ''}<button class="btn" data-dper>${ic('gear')}${LBL('Approval periods', 'مدد الاعتماد')}</button><button class="btn" data-lx>${ic('dl')}${T('export_xlsx')}</button>`) +
       `<div class="dx-lg" role="tablist">${ks.map(k => { const L = G[k]; return `<button type="button" role="tab" data-lg="${k}" class="${L.length ? T_[k][1] : ''} ${u.lg === k ? 'on' : ''}" aria-selected="${u.lg === k}"${TIP.a(T_[k][0], T_[k][2])}><b>${fmtN(L.length)}</b><span>${T_[k][0]}</span><small>${L.length ? `${LBL('longest', 'الأطول')} ${DOC.days(L[0].n)}` : LBL('none', 'لا يوجد')}</small></button>`; }).join('')}${nod ? `<button type="button" role="tab" data-lg="nod" class="nod ${u.lg === 'nod' ? 'on' : ''}" aria-selected="${u.lg === 'nod'}"${TIP.a(LBL('Notices register', 'سجل الإخطارات'), LBL('The letters issued, their print and the evidence of their delivery.', 'الخطابات الصادرة وطباعتها وإثبات تسليمها.'))}><b>${fmtN(nn)}</b><span>${LBL('Notices of delay', 'إخطارات التأخير')}</span><small>${wt ? `${fmtN(wt)} ${LBL('to record delivery', 'بانتظار إثبات التسليم')}` : LBL('letters issued', 'خطابات صادرة')}</small></button>` : ''}</div><div data-lb></div>`;
     v.querySelectorAll('[data-lg]').forEach(b => b.onclick = () => { u.lg = b.dataset.lg; u.lsel.clear(); u.lp = 0; render(true); }); const sb = v.querySelector('[data-ndset]'); if (sb) sb.onclick = () => NODV.periods(canRM('dc'), 'dc');
     const box = v.querySelector('[data-lb]'), xb = v.querySelector('[data-lx]'); if (u.lg === 'nod') { xb.hidden = true; return NODV.page(box, 'dc', { reg: 1 }); }
@@ -35515,6 +35525,43 @@ SUB.P.nods = [['n_inv'], ['n_dc'], ['devs']];
 SUB.wrap('dc'); SUB.wrap('nods');
 /* the notices of the documents and drawings = the overdue page (every row with its notice, the letters in its last group) */
 { const p0 = NODV.page; NODV.page = (v, d = 'inv', o = {}) => d === 'dc' && !o.reg ? DOC.latePage(v, true) : p0.call(NODV, v, d, o); }
+
+/* ---------- APPROVAL PERIODS (decision 293, 31-Dec-2026) ----------
+   Yasser's rule: a value is entered in one place only. The types of the documents and the period of the approval / reply of each are
+   entered here, on the page of the documents, and nowhere else (removed from General lists, its Excel workbook and the page settings).
+   Same stores as before: lists.docTypes (resp, days) and params.drwReviewDays; nothing migrated. Right: 'lists', as before.
+   The drawings have one period. A project may hold two saved values for them (the DWG type and the drawings): both stay as they are and
+   are shown until one period is entered here; it is then written to both. */
+Object.assign(DOC, {
+  pdw: () => { const t = LISTS('docTypes').find(x => x.code === 'DWG'), a = N(S.db.params.drwReviewDays), has = !!live(S.db.drawings).length || DOC.sees(true), n = t ? DOC.items().filter(x => !x.w && x.ty === 'd:' + t.v).length : 0; return { t, a, has: has || !!t, n, b: t && t.resp === 'Yes' && n && N(t.days) !== a ? N(t.days) : null }; },
+  periods() { const ed = hasPerm('lists'), L = clone(S.db.lists.docTypes || []).map(x => ({ x, o: x.v })), W = DOC.pdw(), U = lsUse('docTypes'), cnt = {}, w = { v: String(W.a), set: false }; let open = -1; DOC.items().forEach(x => { const k = x.w ? 'w' : x.ty.slice(2); cnt[k] = (cnt[k] || 0) + 1; }); if (W.t) { cnt.w = (cnt.w || 0) + W.n; }
+    const dis = ed ? '' : 'disabled', num = (a, v, d) => `<span class="dx-pd"><input class="in num" type="number" min="1" max="365" step="1" ${a} value="${h(v)}" ${d || dis} aria-label="${h(LBL('Period in days', 'المدة بالأيام'))}"><small>${LBL('days', 'يوم')}</small></span>`;
+    const row = (e, i) => { const t = e.x, y = t.resp !== 'No', used = U.has(e.o); if (t.code === 'DWG') return ''; return `<tr data-i="${i}"><td>${open === i ? `<div class="dx-pn"><input class="in" dir="auto" data-p="ar" value="${h(t.ar || '')}" placeholder="${h(LBL('Arabic name', 'الاسم العربي'))}"><input class="in" dir="ltr" data-p="v" value="${h(t.v || '')}" placeholder="${h(LBL('English name', 'الاسم الإنجليزي'))}" ${used ? `readonly title="${h(LBL('Used by recorded documents: this name stays.', 'مستخدم في مستندات مسجلة: يبقى هذا الاسم كما هو.'))}"` : ''}><input class="in" dir="ltr" data-p="code" value="${h(t.code || '')}" placeholder="${h(LBL('Code', 'الكود'))}"></div>` : `<b dir="auto">${h(LV(t))}</b>${t.code && !LV(t).includes(`(${t.code})`) ? ` <span class="mono dx-pc" dir="ltr">${h(t.code)}</span>` : ''}`}</td>
+        <td><div class="dx-seg">${[['Yes', LBL('Yes', 'نعم')], ['No', LBL('No', 'لا')]].map(([k, l]) => `<button type="button" data-rs="${k}" class="${(y ? 'Yes' : 'No') === k ? 'on' : ''}" aria-pressed="${(y ? 'Yes' : 'No') === k}" ${dis}>${l}</button>`).join('')}</div></td><td>${y ? num('data-p="days"', t.days ?? '') : '<span class="muted">—</span>'}</td><td class="n">${fmtN(cnt[e.o] || 0)}</td>
+        <td class="ac">${ed ? `${open === i ? '' : `<button type="button" class="btn sm ghost" data-ed title="${h(LBL('Edit the name', 'تعديل الاسم'))}" aria-label="${h(LBL('Edit the name', 'تعديل الاسم'))}">${ic('pen')}</button>`}${used ? '' : `<button type="button" class="btn sm ghost" data-rm title="${h(T('del'))}" aria-label="${h(T('del'))}">${ic('trash')}</button>`}` : ''}</td></tr>`; };
+    const body = () => `<div class="dx-per"><p class="tiny muted">${LBL('Calendar days from the submission to the reply. They set the due dates, the overdue items and the notices of every document, recorded ones included.', 'أيام تقويمية من التقديم حتى الرد. تُحسب عليها تواريخ الاستحقاق والمتأخرات والإخطارات لكل المستندات، بما فيها المسجلة سابقاً.')}</p>${ed ? '' : `<div class="notice info">${ic('lock')}<div>${LBL('Changed by the platform manager, or by who has the General lists right.', 'يعدّلها مدير المنصة أو من لديه صلاحية القوائم العامة.')}</div></div>`}
+      <div class="tw"><table class="t"><colgroup><col><col class="a"><col class="b"><col class="c"><col class="d"></colgroup><thead><tr><th>${LBL('Type', 'النوع')}</th><th>${LBL('Needs a reply', 'يتطلب رداً')}</th><th>${LBL('Approval / reply period', 'مدة الاعتماد / الرد')}</th><th class="n">${LBL('Documents', 'المستندات')}</th><th></th></tr></thead><tbody>
+      ${W.has ? `<tr class="dx-pw"><td><b>${LBL('Drawings', 'المخططات')}</b><div class="tiny muted">${LBL('Shop, design and as-built drawings', 'التنفيذية والتصميمية وكما نُفّذ')}</div>${W.b != null && !w.set ? `<div class="dx-pq">${ic('warn')}<span>${LBL(`Two periods are saved: ${fmtN(W.a)} days, and ${fmtN(W.b)} days for ${fmtN(W.n)} drawings entered as documents. Choose one:`, `مسجل لها مدتان: ${fmtN(W.a)} يوماً، و${fmtN(W.b)} يوم لعدد ${fmtN(W.n)} مخططاً مسجلة كمستندات. اختر مدة واحدة:`)}</span>${ed ? [W.b, W.a].map(n => `<button type="button" class="btn sm" data-pk="${n}">${DOC.days(n)}</button>`).join('') : ''}</div>` : ''}</td><td>${LBL('Yes', 'نعم')}</td><td>${num('data-w', w.v)}</td><td class="n">${fmtN(cnt.w || 0)}</td><td></td></tr>` : ''}
+      ${L.map(row).join('')}</tbody></table></div>${ed ? `<button type="button" class="btn sm" data-ad>${ic('plus')}${LBL('Add a type and its period', 'إضافة نوع ومدته')}</button>` : ''}</div>`;
+    modal({ title: LBL('Approval periods', 'مدد الاعتماد'), size: 'dx-fm', body: body(), foot: `<span class="sp"></span><button class="btn" data-c>${T(ed ? 'cancel' : 'close')}</button>${ed ? `<button class="btn pri" data-sv>${T('save')}</button>` : ''}`,
+      onMount: (el, close) => { const box = el.querySelector('.mb'), q = z => box.querySelector(z), at = b => +b.closest('tr').dataset.i;
+        const redo = () => { const s = q('.tw'), y = s ? s.scrollTop : 0; box.innerHTML = body(); if (q('.tw')) q('.tw').scrollTop = y; wire(); };
+        const wire = () => { box.querySelectorAll('[data-p]').forEach(i => i.oninput = () => { const t = L[at(i)].x, k = i.dataset.p; i.classList.remove('err'); t[k] = k === 'days' ? (i.value === '' ? '' : Number(i.value)) : i.value.trim(); });
+          box.querySelectorAll('[data-rs]').forEach(b => b.onclick = () => { L[at(b)].x.resp = b.dataset.rs; redo(); }); box.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { open = at(b); redo(); q('[data-p="ar"]').focus(); }); box.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { L.splice(at(b), 1); open = -1; redo(); });
+          const i = q('[data-w]'); if (i) i.oninput = () => { w.v = i.value; w.set = true; i.classList.remove('err'); }; box.querySelectorAll('[data-pk]').forEach(b => b.onclick = () => { w.v = b.dataset.pk; w.set = true; redo(); });
+          const a = q('[data-ad]'); if (a) a.onclick = () => { L.push({ x: { v: '', ar: '', code: '', resp: 'Yes', days: '' }, o: null }); open = L.length - 1; redo(); const f = q('[data-p="ar"]'); f.scrollIntoView({ block: 'center' }); f.focus(); }; };
+        wire(); el.querySelector('[data-c]').onclick = close; const sv = el.querySelector('[data-sv]'); if (!sv) return;
+        sv.onclick = () => { const good = n => Number.isInteger(n) && n >= 1 && n <= 365, bad = (t, i, k) => { toast(t, 'bad'); if (i >= 0 && k !== 'days' && open !== i) { open = i; redo(); } const f = i < 0 ? q('[data-w]') : q(`tr[data-i="${i}"] [data-p="${k}"]`); if (f) { f.classList.add('err'); f.focus(); } };
+          const pT = LBL('Enter the period in whole days, from 1 to 365.', 'أدخل المدة بأيام صحيحة من 1 إلى 365.'); if (w.set && !good(Number(w.v))) return bad(pT, -1);
+          const V = new Set(), C = new Set(); for (let i = 0; i < L.length; i++) { const t = L[i].x; if (t.code === 'DWG' && L[i].o) { V.add(t.v); C.add('DWG'); } }
+          for (let i = 0; i < L.length; i++) { const t = L[i].x, c = String(t.code || '').toUpperCase(); if (t.code === 'DWG' && L[i].o) continue; if (!t.v) t.v = t.ar || ''; if (!t.v) return bad(LBL('Enter the name of the type.', 'أدخل اسم النوع.'), i, 'ar'); if (V.has(t.v)) return bad(`${LBL('This type is already in the list', 'هذا النوع مسجل في القائمة')}: ${t.v}`, i, 'v'); V.add(t.v);
+            if (c === 'DWG') return bad(LBL('The drawings have their own row at the top.', 'للمخططات صف خاص بها في الأعلى.'), i, 'code'); if (c && C.has(c)) return bad(`${LBL('This code is already in the list', 'هذا الكود مسجل في القائمة')}: ${t.code}`, i, 'code'); if (c) C.add(c); if (t.resp !== 'No' && !good(t.days)) return bad(pT, i, 'days'); }
+          const O = S.db.lists.docTypes || [], od = () => DOC.vis().filter(x => x.st === 'od').length, was = od(), lg = [], dw = Number(w.v), say = t => `${t.code || t.v}`;
+          const NT = L.map(({ x, o }) => { const t = Object.assign({}, x); if (t.code === 'DWG' && o && w.set) { t.resp = 'Yes'; t.days = dw; } Object.keys(t).forEach(k => { if (t[k] === '') delete t[k]; }); const p = O.find(z => z.v === o); if (!p) lg.push(`+ ${say(t)} ${t.resp === 'No' ? '–' : t.days}`); else if (p.days !== t.days || p.resp !== t.resp) lg.push(`${say(t)} ${p.resp === 'No' ? '–' : p.days ?? '–'}→${t.resp === 'No' ? '–' : t.days}`); return t; });
+          O.forEach(p => { if (!L.some(e => e.o === p.v)) lg.push(`- ${say(p)}`); }); let ch = false;
+          if (w.set && dw !== W.a) { lg.unshift(`drawings ${W.a}→${dw}`); S.db.params = stamp(Object.assign(clone(S.db.params), { drwReviewDays: dw })); ch = true; } if (JSON.stringify(NT) !== JSON.stringify(O)) { S.db.lists = stamp(Object.assign(clone(S.db.lists), { docTypes: NT })); ch = true; }
+          if (ch) { touch('approval periods', lg.join(' · ').slice(0, 400) || 'names'); const now = od(); toast(`${T('saved')}${now !== was ? ` – ${LBL('overdue', 'المتأخرات')}: ${fmtN(was)} ← ${fmtN(now)}` : ''}`, 'ok'); } close(); render(true); }; } }); }
+});
 
 /* ===== DECISION 287 (31-Dec-2026, Yasser) – every permission is given in ONE place: Platform users =====
    His words: all the permissions of the platform and its portals from this one button of the portals page, for the platform manager only; whatever is added here leaves the

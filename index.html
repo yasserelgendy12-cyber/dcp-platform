@@ -191,19 +191,12 @@ html[dir=rtl] #toast{transform:translateX(50%)}
 .logos img{height:34px;max-width:90px;object-fit:contain;background:var(--Tbffffff,#fff);border-radius:6px;padding:3px;border:1px solid var(--Tle1e6ee,var(--line))}
 .drop{border:2px dashed var(--Tlc9d3e1,#C9D3E1);border-radius:12px;padding:22px;text-align:center;color:var(--Tf7b8698,var(--ink3));cursor:pointer;background:var(--Tbfafbfd,#FAFBFD)}
 .drop:hover,.drop.ov2{border-color:var(--Tl1d5fa8,var(--pri));background:var(--Tbe8f0fa,var(--pri-l));color:var(--Tf1d5fa8,var(--pri))}
-.mpgrid td.rn{white-space:normal;line-height:1.3}
-.mpgrid .in{width:100%;max-width:96px;text-align:center;height:28px;padding:3px 8px;display:block;margin:0 auto}
-.mpgrid tr.has td.rn{color:var(--Tf0f2a4a,var(--navy));font-weight:600}
 /* manpower & equipment page: one filter bar, compact cards, tables without horizontal scrolling */
 .mpf{background:var(--Tbffffff,#fff);border:1px solid var(--Tle1e6ee,var(--line));border-radius:var(--r);padding:8px 10px;box-shadow:var(--sh);margin-bottom:10px}
 .mpd{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--Tld3dae5,#D3DAE5);border-radius:7px;padding:0 4px 0 10px;height:32px;background:var(--Tbffffff,#fff);font-size:12px;color:var(--Tf7b8698,var(--ink3))}
 html[dir=rtl] .mpd{padding:0 10px 0 4px}
 .mpd b{color:var(--Tf4a5668,var(--ink2));font-weight:600}.mpd.on{border-color:var(--Tl1d5fa8,var(--pri));background:var(--Tbe8f0fa,var(--pri-l));box-shadow:0 0 0 2px rgba(29,95,168,.12)}
 .mpd .in{height:26px;border:0;padding:0 4px;background:transparent;width:122px}
-.mph{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--Tf4a5668,var(--ink2));font-weight:600;border:1px solid var(--Tld3dae5,#D3DAE5);border-radius:7px;padding:0 3px 0 10px;height:32px;background:var(--Tbf7f9fc,#F7F9FC)}
-html[dir=rtl] .mph{padding:0 10px 0 3px}
-.mph .in{width:50px;height:26px;text-align:center;font-weight:700;padding:2px 4px}
-.mph label{display:inline-flex;align-items:center;gap:4px}.mph label i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--Tf7b8698,var(--ink3))}.mph.ro .in{background:var(--Tbeef1f6,#EEF1F6);color:var(--Tf7b8698,var(--ink3))}.mph svg{width:13px;height:13px;color:var(--Tf7b8698,var(--ink3))}
 .mpk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .mpk .kpi{padding:7px 10px}.mpk .kpi .k{font-size:10.5px;letter-spacing:.3px}.mpk .kpi .v{font-size:17px;margin-top:1px}
 .mpk .kpi .s{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -213,7 +206,6 @@ html[dir=rtl] .mph{padding:0 10px 0 3px}
 .tabs .tb .tcnt{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:var(--Tbeef1f6,var(--line2));color:var(--Tf7b8698,var(--ink3));font-size:11px;font-weight:600;text-align:center}
 .tabs .tb.on .tcnt{background:var(--Tbe8f0fa,var(--pri-l));color:var(--Tf1d5fa8,var(--pri))}
 .tw.mpw{overflow-x:hidden;overflow-y:auto}
-.tw.mpsum,.tw.mplog,.tw.mpent{max-height:calc((100vh / var(--gz,1)) - 460px - var(--tb));min-height:240px}
 table.t.mpt{table-layout:fixed}
 table.t.mpt th{white-space:normal;line-height:1.25;vertical-align:bottom;padding:7px 8px}
 table.t.mpt td{white-space:normal;overflow-wrap:anywhere;padding:6px 8px}
@@ -235,7 +227,6 @@ table.t.mpt td.ac{white-space:nowrap;padding:3px 4px;text-align:center}
 .mpseg button{border:0;background:transparent;padding:0 12px;height:30px;font-weight:600;font-size:12px;color:var(--Tf4a5668,var(--ink2));cursor:pointer;border-inline-end:1px solid var(--Tle1e6ee,var(--line));font-family:inherit;display:inline-flex;align-items:center;gap:5px}
 .mpseg button:last-child{border-inline-end:0}.mpseg button:hover{background:var(--Tbeef1f6,var(--line2))}
 .mpseg button.on{background:var(--Tb0f2a4a,var(--navy));color:var(--Tfffffff,#fff)}.mpseg button i{font-style:normal;font-size:10.5px;opacity:.65}
-.mpgrid tr.gh td{background:var(--Tbeef2f8,#EEF2F8);font-weight:700;color:var(--Tf0f2a4a,var(--navy));position:sticky;top:33px;z-index:1}
 .pill-sel{display:flex;gap:6px;flex-wrap:wrap}
 .pill-sel .bdg{cursor:pointer;padding:4px 10px;font-size:12px}
 .pill-sel .bdg.on{background:var(--Tb0f2a4a,var(--navy));color:var(--Tfffffff,#fff)}
@@ -6659,6 +6650,84 @@ html[data-thm=dark] .lgs .lgx-go{background:#2A5268}html[data-thm=dark] .lgs .lg
 :is(.seg.ndsg,.mtsg){flex-wrap:wrap;border:0;overflow:visible}:is(.seg.ndsg,.mtsg) button{border:0;height:auto;padding:4px 11px;min-height:28px;font-size:12px}:is(.seg.ndsg,.mtsg) em{font-style:normal;font-weight:600;font-size:11px;opacity:.8;background:none;padding:0;margin-inline-start:4px}:is(.seg.ndsg,.mtsg) .on em{background:none;color:inherit}
 .dx-go.resub,.dx-go.sub{border-color:color-mix(in srgb,var(--warn) 45%,var(--card));background:color-mix(in srgb,var(--warn) 7%,var(--card));color:var(--warn)}
 
+/* ---------- manpower & equipment (decision 320) ---------- */
+.mpb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px;position:sticky;top:0;z-index:6;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.mpb .sp{flex:1}
+.mpb-d{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.mpb-d .in{width:148px}.mpb-d .btn{min-width:32px;justify-content:center;font-size:17px;line-height:1}
+.mpb-d>b{font-size:14px;margin-inline-start:4px}
+.mpb [data-nd]{font-style:normal;font-variant-numeric:tabular-nums}.mpb [data-nd]:not(:empty){background:rgba(255,255,255,.25);border-radius:8px;padding:0 6px;margin-inline-start:4px}
+.mpmiss{display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,var(--bad) 35%,var(--card));background:color-mix(in srgb,var(--bad) 7%,var(--card));color:var(--bad);border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.mpmiss svg{width:14px;height:14px}
+.mps1{display:grid;gap:10px;margin:0 0 10px}
+.mps2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}
+.mps2 button{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:5px 2px;font:inherit;color:var(--ink2);cursor:pointer}
+.mps2 i{font-style:normal;font-size:11px;color:var(--ink3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mps2 b{font-size:12.5px;color:var(--ink);white-space:nowrap}
+.mps2 small{font-size:12px;font-weight:600;color:var(--ok);font-variant-numeric:tabular-nums;min-height:1.3em}
+.mps2 .miss{border-color:color-mix(in srgb,var(--bad) 40%,var(--card))}.mps2 .miss small{color:var(--bad)}
+.mps2 .off,.mps2 .fut,.mps2 .pre{background:color-mix(in srgb,var(--ink) 4%,var(--card))}.mps2 :is(.off,.fut,.pre,.now) small{color:var(--ink3);font-weight:500}
+.mps2 .dr small{color:var(--warn)}
+.mps2 button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.mpt1{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mpt1 .kpi{padding:8px 12px}.mpt1 .kpi .v{font-size:20px}
+.mpt1 .up{color:var(--ok)}.mpt1 .dn{color:var(--bad)}
+.mpcs{display:flex;flex-wrap:wrap;gap:6px}
+.mpcs button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:5px 11px;min-height:34px;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer}
+.mpcs b{color:var(--ink);font-variant-numeric:tabular-nums}.mpcs .dr b{color:var(--warn)}
+.mpcs button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc);font-weight:600}
+.dx-bar.mpc1 .search{flex:0 1 230px;min-width:150px}
+.mph-b{white-space:nowrap}
+/* the cards of the day */
+.mpgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.mpk1{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.mpk1[hidden]{display:none}
+.mpk1 header{display:flex;align-items:center;gap:9px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.mpk1 h3{margin:0;font-size:14px;font-weight:600}
+.mpk1 header>b{font-size:17px;color:var(--acc);font-variant-numeric:tabular-nums}.mpk1 header small{font-size:11.5px;font-weight:500;color:var(--warn);margin-inline-start:6px}
+.mpk1 header .sp{flex:1}.mpk1 header select.in{width:118px;height:30px;padding-block:2px}
+.mpg{width:100%;border-collapse:collapse;table-layout:fixed}
+.mpg[hidden],.mpg tr[hidden]{display:none}
+.mpg th,.mpg td{padding:3px 6px;border-bottom:1px solid var(--line2);font-size:13px;text-align:start}
+.mpg thead th{font-size:11.5px;font-weight:600;color:var(--ink3);padding-block:6px;background:color-mix(in srgb,var(--ink) 3%,var(--card))}
+.mpg .n{width:72px;text-align:center;font-variant-numeric:tabular-nums}
+.mpg .n.pv{width:58px;color:var(--ink3)}.mpg .n.t1{width:52px;font-weight:600}
+.mpg .rn{font-weight:400;line-height:1.3;color:var(--ink2);padding-inline-start:12px;overflow-wrap:anywhere}
+.mpg tr.has .rn{color:var(--ink);font-weight:600}
+.mpg tr.dr .rn{box-shadow:inset 3px 0 0 var(--warn)}[dir=rtl] .mpg tr.dr .rn{box-shadow:inset -3px 0 0 var(--warn)}
+.mpg td .in{width:100%;height:31px;padding:2px 4px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums;display:block}
+.mpg tr.has td .in{font-weight:600}
+.mpg .mpn{display:block;width:100%;height:28px;font-size:12px;margin:4px 0 2px;font-weight:400}
+.mpg .lnk{font-size:11.5px;margin-inline-start:6px}
+.mpn-b{border:0;background:none;padding:3px;margin-inline-start:3px;color:var(--ink3);cursor:pointer;opacity:0;vertical-align:middle;border-radius:5px}
+.mpn-b svg{width:12px;height:12px;display:block}.mpn-b.on,.mpg tr:hover .mpn-b,.mpn-b:focus-visible{opacity:1}.mpn-b.on{color:var(--acc)}
+.mpg [data-pv]{border:0;background:none;font:inherit;color:var(--ink3);cursor:pointer;width:100%;border-radius:6px;padding:4px 0}.mpg [data-pv]:hover{background:var(--line2);color:var(--acc)}
+.mpg [data-pv] small{color:var(--warn);margin-inline-start:2px}
+.mpe0{padding:16px 12px;color:var(--ink3);font-size:12.5px;text-align:center}.mpe0[hidden]{display:none}
+.mpc{display:grid;gap:14px}.mpc-o{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13px;cursor:pointer}
+/* tabs of the records */
+.mpd1{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink3)}.mpd1 b{font-weight:600;color:var(--ink2)}.mpd1 i{font-style:normal}.mpd1 .in{width:136px}
+.dx-bar.mpf1 .search{flex:0 1 250px;min-width:170px}
+.tw.mpx1,.tw.mplog{max-height:max(340px,calc((100vh / var(--gz,1)) - 330px))}
+.mpx1 tr.cl{cursor:pointer}.mpx1 tr.ms td{color:var(--ink3)}
+.mpm-w{overflow:auto;max-height:max(360px,calc((100vh / var(--gz,1)) - 290px))}
+table.t.mpm{table-layout:auto;border-collapse:separate;border-spacing:0}
+.t.mpm th,.t.mpm td{padding:5px 1px;font-size:12px;white-space:nowrap}
+.t.mpm th.n,.t.mpm td.n{text-align:center;min-width:28px;font-variant-numeric:tabular-nums}
+.mpm .k{position:sticky;inset-inline-start:0;z-index:2;background:var(--card);text-align:start;font-weight:500;min-width:150px;max-width:210px;overflow:hidden;text-overflow:ellipsis}.t.mpm .k{padding-inline:10px;border-bottom:1px solid var(--line2)}
+.mpm thead .k{z-index:4}
+.t.mpm th.s,.t.mpm td.s{font-weight:600;padding-inline:6px}.t.mpm th.s{white-space:normal;line-height:1.2;min-width:44px}.mpm{width:100%}
+.mpm thead button{display:flex;flex-direction:column;align-items:center;width:100%;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:2px 0;border-radius:6px}.mpm thead button:hover{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.mpm thead i{font-style:normal;font-size:10px;font-weight:400;opacity:.8}
+.t.mpm tbody tr:not(.gh) td.n{background:color-mix(in srgb,var(--acc) var(--q,0%),var(--card))}
+.t.mpm tbody tr:not(.gh) td.off:not([style]),.mpl1 i.off{background:color-mix(in srgb,var(--ink) 6%,var(--card))}
+.t.mpm tbody tr:not(.gh) td.miss:not([style]),.mpl1 i.miss{background:color-mix(in srgb,var(--bad) 11%,var(--card))}
+.mpm .gh td.n,.mpm .gh .k,.mpm tfoot td,.mpm tfoot .k{background:color-mix(in srgb,var(--acc) 9%,var(--card))!important;font-weight:700}
+.mpl1{display:flex;flex-wrap:wrap;gap:16px}.mpl1 span{display:inline-flex;align-items:center;gap:6px}.mpl1 i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}
+@media (max-width:1180px){.mpgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.mpgs{grid-template-columns:minmax(0,1fr)}.mpt1{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.mpt1 .kpi{padding:6px 5px;min-width:0}.mpt1 .kpi .k{font-size:10px;line-height:1.2;white-space:normal}.mpt1 .kpi .v{font-size:15px}.mpt1 .kpi .s{display:none}.mps2 b{font-size:11px}.mps2{gap:3px}.mpb .btn{min-height:40px}.mpb .pri{flex:1;justify-content:center}.mpg td .in{height:38px;font-size:16px}.mpn-b{opacity:1}.mpx1,.mplog{overflow-x:auto}.mpx1 table.mpt,.mplog table.mpt{min-width:820px}.tw.mpw.mpx1,.tw.mpw.mplog{overflow-x:auto}}
+.mpcs small{font-size:11.5px;font-weight:500;color:var(--ink3)}
+
 /* decision 314: the two company reports of the Reports portal */
 .rco .gf-k b{font-size:17px}.rco .gf-t td{font-variant-numeric:tabular-nums}.rco .gf-t td:first-child b{display:block;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rco-n{color:#B3261E!important;font-weight:600}.rco-t td{font-weight:700;background:#F2F6FA}
@@ -10585,7 +10654,7 @@ function hsEntry(c, ed) {
   c.querySelector('[data-hd]').onchange = e => { const nv = e.target.value; e.target.value = date; goDate(nv); };
   c.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => { const d = D.add(date, +b.dataset.dn); if (d <= reportDate()) goDate(d); });
   const nf = c.querySelector('[data-nf]'); if (nf) nf.onclick = () => goDate(nextFree);
-  c.querySelector('[data-gmp]').onclick = async () => { if (await hsOk()) { S.ui.hsDirty = false; S.ui.mpDate = date; S.ui.mpTab = 'entry'; go('manpower'); } };
+  c.querySelector('[data-gmp]').onclick = async () => { if (await hsOk()) { S.ui.hsDirty = false; S.ui.mpDate = date; go('manpower'); } };
   const sv = c.querySelector('[data-hsv]');
   if (sv) sv.onclick = () => {
     const nr = rec ? clone(rec) : { _id: uid(), date };
@@ -10665,69 +10734,7 @@ const MP_LOGC = () => [
   { k: 'remarks', h: LBL('Remarks', 'ملاحظات'), w: '', s: r => r.remarks || '', v: r => r.remarks ? `<div class="clamp"${TIP.t(r.remarks)}>${h(r.remarks)}</div>` : '', cls: 'rm' },
   { k: 'by', h: LBL('Entered by', 'أدخلها'), w: 104, s: r => r._by || '', v: r => h((r._by || '').split(' (')[0]), cls: 'by' }
 ];
-const mpOk = async () => !S.ui.mpDirty || await confirmBox(LBL('The daily entry has unsaved changes. Continue without saving?', 'في الإدخال اليومي تعديلات غير محفوظة. هل تريد المتابعة بدون حفظ؟'), LBL('Continue', 'متابعة'), true);
-async function mpGo(fn) {   // in-page change that redraws the page: keep unsaved daily entries safe
-  if (!(await mpOk())) return;
-  S.ui.mpDirty = false; fn(); render(true);
-}
-PAGES.manpower = v => {
-  const tab = S.ui.mpTab = S.ui.mpTab || 'entry'; const ed = can('manpower'), mgr = canRM('manpower');
-  if (!mgr) S.ui.mpAdm = false; const adm = !!S.ui.mpAdm; S.ui.mpDirty = false;
-  const f = MPF.st(); const all = live(S.db.manpower).filter(r => r.date); const rows = MPF.rows(); const s = MPF.stats(rows);
-  const dates = all.map(r => r.date).sort(); const dMin = dates[0] || '', dMax = dates[dates.length - 1] || '';
-  const tOrd = { Direct: 0, Indirect: 1, Equipment: 2, Labor: 0 };
-  const mopts = k => { const o = MSEL.opts(MPF.rows(k), r => MPF.get(r, k), v => MPF.label(k, v), (a, b) => ((tOrd[a.v] ?? 9) - (tOrd[b.v] ?? 9)) || String(a.l).localeCompare(String(b.l))); f[k].forEach(x => { if (!o.some(y => y.v === x)) o.unshift({ v: x, l: MPF.label(k, x), n: 0 }); }); return o; };
-  const sel = k => `<span class="fslot" data-mfs="${k}">${MSEL.btn(k, MPF.name(k), mopts(k), f[k])}</span>`;
-  const hrsTip = mgr ? LBL('Hours of one man-day in the day shift and in the night shift: day-shift man-days × day hours + night-shift man-days × night hours = work hours of this page', 'ساعات اليومية في الوردية النهارية والليلية: يوميات النهاري × ساعات النهاري + يوميات الليلي × ساعات الليلي = ساعات العمل في هذه الصفحة') : LBL('Set by the record manager only', 'يعدّلها مدير السجلات فقط');
-  v.innerHTML = pageHead(T('manpower'), MOD.manpower.desc[S.lang], mgr ? `<button class="btn ${adm ? 'adm' : ''}" data-madm title="${h(LBL('Edit or delete any record or a whole date (record manager)', 'تعديل أو حذف أي سجل أو تاريخ كامل (مدير السجلات)'))}">${ic(adm ? 'x' : 'pen')}${adm ? LBL('Close record management', 'إنهاء إدارة السجلات') : LBL('Manage records', 'إدارة السجلات')}</button>` : '') + roNotice('manpower') +
-    (adm ? `<div class="notice warn">${ic('warn')}<div><b>${LBL('Record management is on.', 'وضع إدارة السجلات مفعّل.')}</b> ${LBL('Detailed log: edit (✎) or delete (🗑) any record, or tick several records and delete them together. Daily summary: delete every record of a date (within the current filters). Every change is kept in the activity log.', 'السجل التفصيلي: تعديل (✎) أو حذف (🗑) أي سجل، أو تحديد عدة سجلات وحذفها معاً. الملخص اليومي: حذف كل سجلات تاريخ معيّن (ضمن الفلاتر الحالية). كل تغيير يُحفظ في سجل النشاط.')}</div></div>` : '') +
-    `<div class="tbar mpf">
-      <div class="mpd ${f.from || f.to ? 'on' : ''}" title="${h(LBL('Pick a date to show that day only; add the second date for a period', 'اختر تاريخاً لعرض بيانات ذلك اليوم فقط، وأضف التاريخ الثاني لعرض فترة'))}"><b>${LBL('Date', 'التاريخ')}</b><input class="in" type="date" data-fd="from" value="${h(f.from)}" min="${dMin}" max="${dMax}" aria-label="${h(LBL('From', 'من'))}"><span>${LBL('to', 'إلى')}</span><input class="in" type="date" data-fd="to" value="${h(f.to)}" min="${dMin}" max="${dMax}" aria-label="${h(LBL('To', 'إلى'))}"></div>
-      ${sel('cat')}${sel('type')}${sel('res')}${sel('ctr')}
-      <button class="btn sm" data-mclr ${MPF.active() ? '' : 'disabled'}>${ic('x')}${LBL('Clear filters', 'مسح الفلاتر')}</button>
-      <span style="flex:1"></span>
-      <div class="mph ${mgr ? '' : 'ro'}" title="${h(hrsTip)}"><span>${LBL('Work hours / day', 'ساعات العمل / اليوم')}</span>${[['d', LBL('Day', 'نهاري')], ['n', LBL('Night', 'ليلي')]].map(([k, l]) => `<label><i>${l}</i><input class="in" type="number" min="1" max="24" step="0.5" data-mh="${k}" value="${MP_H[k]()}" ${mgr ? '' : 'disabled'} aria-label="${h(LBL('Work hours / day', 'ساعات العمل / اليوم') + ' – ' + l)}"></label>`).join('')}${mgr ? '' : ic('lock')}</div>
-    </div>
-    <div class="mpk">${MPF.cards(s).map(([k, val, sub], i) => kpi(k, val, sub ? `<span>${sub}</span>` : '', '', CTIP('mp', i))).join('')}</div>
-    <div class="tabs">${['entry', 'sum', 'log'].map(t => `<div class="tb ${tab === t ? 'on' : ''}" data-t="${t}">${T({ entry: 'day_entry', sum: 'daily_summary', log: 'detail_log' }[t])}${t === 'entry' ? '' : ` <span class="tcnt">${fmtN(t === 'sum' ? s.days.length : rows.length)}</span>`}</div>`).join('')}</div><div data-tc></div>`;
-  v.querySelectorAll('[data-t]').forEach(t => t.onclick = () => mpGo(() => { S.ui.mpTab = t.dataset.t; }));
-  MPF.KEYS.forEach(k => MSEL.wire(v, k, mopts(k), f[k], vals => mpGo(() => { f[k] = vals; if (S.ui.mpLog) S.ui.mpLog.page = 0; })));
-  v.querySelectorAll('[data-fd]').forEach(x => x.onchange = () => mpGo(() => {
-    const k = x.dataset.fd; f[k] = x.value;
-    if (k === 'from' && f.from && (!f.to || f.to < f.from)) f.to = f.from;   // one date = that day only
-    if (k === 'to' && f.to && f.from && f.from > f.to) f.from = f.to;
-    if (S.ui.mpLog) S.ui.mpLog.page = 0;
-  }));
-  v.querySelector('[data-mclr]').onclick = () => mpGo(MPF.clear);
-  if (mgr) v.querySelectorAll('[data-mh]').forEach(mh => mh.onchange = () => {
-    const k = mh.dataset.mh, n = Number(mh.value), lbl = `${LBL('Work hours / day', 'ساعات العمل / اليوم')} – ${k === 'd' ? LBL('day shift', 'نهاري') : LBL('night shift', 'ليلي')}`;
-    if (!(n > 0 && n <= 24)) { toast(LBL('Enter hours between 1 and 24', 'أدخل عدد ساعات بين 1 و 24'), 'bad'); mh.value = MP_H[k](); return; }
-    mpGo(() => { S.db.project = stamp(Object.assign(clone(S.db.project), k === 'd' ? { stdHours: n, nightHours: MP_H.n() } : { nightHours: n })); touch('work hours / day', `${k === 'd' ? 'day' : 'night'} ${n}`); toast(`${lbl}: ${n}`, 'ok'); });
-  });
-  const ab = v.querySelector('[data-madm]'); if (ab) ab.onclick = () => mpGo(() => { S.ui.mpAdm = !adm; if (S.ui.mpLog) S.ui.mpLog.sel = new Set(); });
-  const c = v.querySelector('[data-tc]');
-  if (tab === 'sum') return mpSummary(c, s, rows, adm);
-  if (tab === 'log') return mpLog(c, rows, adm, ed);
-  mpEntry(c, ed);
-};
-function mpSummary(c, s, rows, adm) {
-  const days = [...s.days].reverse(); const mx = Math.max(1, ...days.map(d => d.direct + d.indirect));
-  const lab = s.days.filter(d => d.direct + d.indirect > 0); const avg = lab.length ? sum(lab, d => d.direct + d.indirect) / lab.length : 0;
-  const W = ['9%', '7.5%', '9%', '9%', '9%', '9%', '9%', '9%', '', ...(adm ? ['5%'] : [])];
-  c.innerHTML = days.length ? `<div class="tw mpw mpsum"><table class="t mpt"><colgroup>${W.map(w => `<col${w ? ` style="width:${w}"` : ''}>`).join('')}</colgroup><thead><tr>
-      <th${TIP.a(LBL('Date', 'التاريخ'), LBL('Day with records; click a day for its daily entry.', 'يوم له سجلات؛ انقر اليوم لفتح إدخاله اليومي.'))}>${LBL('Date', 'التاريخ')}</th><th${TIP.a(LBL('Day', 'اليوم'), LBL('Day of the week.', 'يوم الأسبوع.'))}>${LBL('Day', 'اليوم')}</th><th class="n"${TIP.a(LBL('Direct labour', 'عمالة مباشرة'), LBL('Σ day + night shift of direct labour that day.', 'مجموع النهاري + الليلي للعمالة المباشرة في ذلك اليوم.'))}>${LBL('Direct labour', 'عمالة مباشرة')}</th><th class="n"${TIP.a(LBL('Indirect labour', 'عمالة غير مباشرة'), LBL('Σ day + night shift of indirect labour that day.', 'مجموع النهاري + الليلي للعمالة غير المباشرة في ذلك اليوم.'))}>${LBL('Indirect labour', 'عمالة غير مباشرة')}</th><th class="n"${TIP.a(LBL('Total labour', 'إجمالي العمالة'), LBL('Direct + indirect labour.', 'العمالة المباشرة + غير المباشرة.'))}>${LBL('Total labour', 'إجمالي العمالة')}</th><th class="n"${TIP.a(LBL('Work hours', 'ساعات العمل'), LBL('Labour man-days × day / night hours.', 'يوميات العمالة × ساعات النهاري / الليلي.'))}>${LBL('Work hours', 'ساعات العمل')}</th><th class="n"${TIP.a(LBL('Equipment working', 'معدات عاملة'), LBL('Equipment working (day + night).', 'المعدات العاملة (نهاري + ليلي).'))}>${LBL('Equipment working', 'معدات عاملة')}</th><th class="n"${TIP.a(LBL('Equipment idle', 'معدات متوقفة'), LBL('Equipment on site, not working.', 'معدات في الموقع لا تعمل.'))}>${LBL('Equipment idle', 'معدات متوقفة')}</th><th${TIP.a(LBL('Labour (direct | indirect)', 'العمالة (مباشرة | غير مباشرة)'), LBL('Bar of the day: direct (dark) and indirect (light) labour.', 'شريط اليوم: العمالة المباشرة (الداكن) وغير المباشرة (الفاتح).'))}>${LBL('Labour (direct | indirect)', 'العمالة (مباشرة | غير مباشرة)')}</th>${adm ? `<th>${LBL('Delete', 'حذف')}</th>` : ''}</tr></thead>
-    <tbody>${days.map(d => { const tot = d.direct + d.indirect; return `<tr class="cl" data-d="${d.date}" title="${h(LBL('Open this day in the daily entry', 'فتح هذا اليوم في الإدخال اليومي'))}"><td>${D.fmt(d.date)}</td><td>${D.dow(d.date)}</td><td class="n">${fmtN(d.direct)}</td><td class="n">${fmtN(d.indirect)}</td><td class="n"><b>${fmtN(tot)}</b></td><td class="n">${fmtN(d.dH + d.iH)}</td><td class="n">${fmtN(d.eqW)}</td><td class="n">${fmtN(d.eqI)}</td><td><div class="mpbar" style="width:${Math.max(2, tot / mx * 100)}%"><i class="d" style="flex:${d.direct}"></i><i class="i" style="flex:${d.indirect}"></i></div></td>${adm ? `<td class="ac"><button class="ib del" data-dd="${d.date}" title="${h(LBL('Delete the records of this date', 'حذف سجلات هذا التاريخ'))}">${ic('trash')}</button></td>` : ''}</tr>`; }).join('')}</tbody>
-    <tfoot><tr><td colspan="2">${T('total')} (${fmtN(days.length)} ${LBL('days', 'يوم')})</td><td class="n">${fmtN(s.dMD)}</td><td class="n">${fmtN(s.iMD)}</td><td class="n">${fmtN(s.dMD + s.iMD)}</td><td class="n">${fmtN(s.dMH + s.iMH)}</td><td class="n">${fmtN(s.eMD)}</td><td class="n">${fmtN(s.eI)}</td><td>${LBL('Average labour per working day', 'متوسط العمالة لكل يوم عمل')}: <b>${fmtN(avg)}</b></td>${adm ? '<td></td>' : ''}</tr></tfoot></table></div>
-    <div class="pg mpleg"><span><i class="lg d"></i>${LBL('Direct', 'مباشرة')}</span><span><i class="lg i"></i>${LBL('Indirect', 'غير مباشرة')}</span><span>· ${LBL('Click a day to open it in the daily entry', 'اضغط على يوم لفتحه في الإدخال اليومي')}</span></div>`
-    : `<div class="card empty">${T('none')}</div>`;
-  mpFit(c);
-  c.querySelectorAll('tr[data-d]').forEach(tr => tr.onclick = e => { if (e.target.closest('[data-dd]')) return; S.ui.mpDate = tr.dataset.d; S.ui.mpTab = 'entry'; render(true); });
-  c.querySelectorAll('[data-dd]').forEach(b => b.onclick = async () => {
-    const d = b.dataset.dd; const del = rows.filter(r => r.date === d); const fn = MPF.note().filter(x => !x.startsWith(LBL('Date', 'التاريخ')));
-    if (!del.length || !(await confirmBox(`${LBL('Delete every record of', 'حذف كل سجلات يوم')} <b>${D.fmt(d)}</b> (${fmtN(del.length)} ${LBL('records', 'سجل')})${fn.length ? `<div class="tiny muted" style="margin-top:6px">${LBL('Within the filters', 'ضمن الفلاتر')}: ${h(fn.join(' · '))}</div>` : ''}`, T('del'), true))) return;
-    mpDelete(del, `${D.fmt(d)}`);
-  });
-}
+// the page itself (daily entry, month sheet, summary, by trade, log): src/mp320.js (decision 320)
 function mpFit(c) {   // the table takes the rest of the window: the page itself does not need to scroll
   requestAnimationFrame(() => { const tw = c.querySelector('.tw.mpw'); if (tw) KEEP.fit(tw); });   // decision 242: exact free height; on a short screen the page scrolls instead
 }
@@ -10737,124 +10744,6 @@ function mpDelete(recs, what) {
   if (S.ui.mpLog) S.ui.mpLog.sel = new Set();
   touch('delete', `manpower: ${what} (${ids.size})`); toast(`${T('deleted')} (${fmtN(ids.size)})`, 'ok'); render(true);
 }
-function mpLog(c, rowsIn, adm, ed) {
-  const st = S.ui.mpLog = S.ui.mpLog || { q: '', sort: { k: 'date', dir: -1 }, page: 0, sel: new Set() };
-  if (!(st.sel instanceof Set)) st.sel = new Set();
-  const cols = MP_LOGC(); const C = Object.fromEntries(cols.map(x => [x.k, x]));
-  c.innerHTML = `<div class="tbar"><input class="in search" style="min-width:300px" placeholder="${h(LBL('Search resource, contractor, remarks…', 'بحث في المورد، المقاول، الملاحظات…'))}" value="${h(st.q)}" data-q>
-    ${adm ? `<button class="btn sm danger" data-dsel disabled>${ic('trash')}${LBL('Delete selected', 'حذف المحدد')} <span data-nsel>(0)</span></button>` : ''}
-    <span style="flex:1"></span>${ed ? `<button class="btn pri sm" data-add>${ic('plus')}${T('add_rec')}</button>` : ''}${canImp('manpower') ? `<button class="btn sm" data-imp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn sm" data-xl title="${h(LBL('Exports the records shown (current filters)', 'يصدّر السجلات المعروضة (حسب الفلاتر الحالية)'))}">${ic('dl')}${T('export_xlsx')}</button></div><div data-tb></div>`;
-  const draw = () => {
-    const q = st.q.trim().toLowerCase();
-    let rows = !q ? rowsIn.slice() : rowsIn.filter(r => [D.fmt(r.date), r.date, r.resource, listVal('resources', r.resource), MPF.label('ctr', MPF.get(r, 'ctr')), E(MPF.get(r, 'type')), r.remarks, r._by].some(x => String(x || '').toLowerCase().includes(q)));
-    const sk = C[st.sort.k] || C.date; rows.sort((a, b) => { const x = sk.s(a), y = sk.s(b); return (x === y ? (b.date || '').localeCompare(a.date || '') : (x > y ? 1 : -1) * st.sort.dir); });
-    st.view = rows.map(r => r._id);
-    const PS = 100, pages = Math.max(1, Math.ceil(rows.length / PS)); if (st.page >= pages) st.page = pages - 1;
-    const pr = rows.slice(st.page * PS, st.page * PS + PS);
-    const tot = k => fmtN(sum(rows, r => C[k].s(r)));
-    const allSel = pr.length && pr.every(r => st.sel.has(r._id));
-    c.querySelector('[data-tb]').innerHTML = rows.length ? `<div class="tw mpw mplog"><table class="t mpt"><colgroup>${adm ? '<col style="width:34px">' : ''}${cols.map(x => `<col${x.w ? ` style="width:${x.w}px"` : ''}>`).join('')}${adm ? '<col style="width:66px">' : ''}</colgroup><thead><tr>
-        ${adm ? `<th class="ck" title="${h(LBL('Select all on this page', 'تحديد كل سجلات الصفحة'))}"><input type="checkbox" data-sall ${allSel ? 'checked' : ''} aria-label="${h(LBL('Select', 'تحديد'))}"></th>` : ''}${cols.map(x => `<th class="srt ${x.n ? 'n' : ''}" data-s="${x.k}"${TIP.col('mp', x.k, x.h)}>${x.h}${st.sort.k === x.k ? (st.sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}${adm ? `<th>${LBL('Actions', 'إجراءات')}</th>` : ''}</tr></thead>
-      <tbody>${pr.map(r => `<tr class="cl ${st.sel.has(r._id) ? 'sel' : ''}" data-id="${r._id}">${adm ? `<td class="ck"><input type="checkbox" data-ck ${st.sel.has(r._id) ? 'checked' : ''} aria-label="${h(LBL('Select', 'تحديد'))}"></td>` : ''}${cols.map(x => `<td class="${x.n ? 'n' : ''} ${x.cls || ''}">${x.v(r)}</td>`).join('')}${adm ? `<td class="ac"><button class="ib" data-ed title="${h(T('edit'))}">${ic('pen')}</button><button class="ib del" data-del title="${h(T('del'))}">${ic('trash')}</button></td>` : ''}</tr>`).join('')}</tbody>
-      <tfoot><tr>${adm ? '<td></td>' : ''}<td colspan="5">${T('total')} (${fmtN(rows.length)} ${T('rows')})</td><td class="n">${tot('day')}</td><td class="n">${tot('night')}</td><td class="n">${tot('idle')}</td><td class="n">${tot('tw')}</td><td class="n">${tot('wh')}</td><td colspan="${adm ? 3 : 2}"></td></tr></tfoot></table></div>
-      <div class="pg">${fmtN(rows.length)} ${T('rows')} ${pages > 1 ? `· <button class="btn sm" data-pp ${st.page ? '' : 'disabled'}>${T('prev')}</button> ${T('page')} ${st.page + 1} ${T('of')} ${pages} <button class="btn sm" data-pn ${st.page < pages - 1 ? '' : 'disabled'}>${T('next')}</button>` : ''}</div>`
-      : `<div class="card empty">${T('none')}</div>`;
-    const tb = c.querySelector('[data-tb]');
-    const nsel = () => { const n = [...st.sel].filter(id => rows.some(r => r._id === id)).length; const b = c.querySelector('[data-dsel]'); if (b) { b.disabled = !n; b.querySelector('[data-nsel]').textContent = `(${fmtN(n)})`; } };
-    tb.querySelectorAll('[data-s]').forEach(th => th.onclick = () => { const k = th.dataset.s; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'date' ? -1 : 1) }; draw(); });
-    const recOf = tr => S.db.manpower.find(x => x._id === tr.dataset.id);
-    tb.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => {
-      if (e.target.closest('[data-ck],[data-del]')) return;
-      openRecord('manpower', recOf(tr), () => render(true), { ro: !adm });   // edit / delete in record management only
-    });
-    tb.querySelectorAll('[data-ck]').forEach(x => x.onchange = () => { const id = x.closest('tr').dataset.id; x.checked ? st.sel.add(id) : st.sel.delete(id); x.closest('tr').classList.toggle('sel', x.checked); nsel(); });
-    const sa = tb.querySelector('[data-sall]'); if (sa) sa.onchange = () => { pr.forEach(r => sa.checked ? st.sel.add(r._id) : st.sel.delete(r._id)); draw(); };
-    tb.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const r = recOf(b.closest('tr')); if (!(await confirmBox(`${T('confirm_del')}<div class="tiny muted" style="margin-top:6px">${D.fmt(r.date)} · ${h(listVal('resources', r.resource))}</div>`, T('del'), true))) return; mpDelete([r], `${r.date} ${r.resource}`); });
-    const pp = tb.querySelector('[data-pp]'), pn = tb.querySelector('[data-pn]');
-    if (pp) pp.onclick = () => { st.page--; draw(); }; if (pn) pn.onclick = () => { st.page++; draw(); };
-    nsel(); mpFit(c);
-  };
-  c.querySelector('[data-q]').oninput = e => { st.q = e.target.value; st.page = 0; draw(); };
-  const ds = c.querySelector('[data-dsel]');
-  if (ds) ds.onclick = async () => { const sel = rowsIn.filter(r => st.sel.has(r._id)); if (!sel.length || !(await confirmBox(`${LBL('Delete the selected records?', 'حذف السجلات المحددة؟')} (${fmtN(sel.length)})`, T('del'), true))) return; mpDelete(sel, LBL('selected records', 'سجلات محددة')); };
-  const add = c.querySelector('[data-add]'); if (add) add.onclick = () => openRecord('manpower', null, () => render(true));
-  const im = c.querySelector('[data-imp]'); if (im) im.onclick = () => IMP.open('module', 'manpower', { after: () => render(true) });
-  c.querySelector('[data-xl]').onclick = () => { const byId = new Map(rowsIn.map(r => [r._id, r])); exportModule('manpower', (st.view || []).map(id => byId.get(id)).filter(Boolean)); };
-  draw();
-}
-function mpEntry(c, ed) {
-  const ctrList = S.db.lists.contractors.length ? S.db.lists.contractors : [{ v: 'Main Contractor' }];
-  const lastMp = [...mpDaily()].reverse().find(d => d.direct + d.indirect > 0) || {};
-  const date = S.ui.mpDate = S.ui.mpDate || (lastMp.date && lastMp.date < reportDate() ? D.add(lastMp.date, 1) : reportDate());
-  const ctr = S.ui.mpCtr = S.ui.mpCtr || ctrList[0].v; const hd = MP_H.d(), hn = MP_H.n();
-  const ef = S.ui.mpEF = S.ui.mpEF || {}; ef.q = ef.q || ''; ef.g = ef.g || ''; ef.only = !!ef.only;
-  const res = (S.db.lists.resources || []).filter(r => !/^Historical Summary/.test(r.v));
-  const dayRows = live(S.db.manpower).filter(r => r.date === date && (r.contractor || ctrList[0].v) === ctr);
-  const val = (rs, k) => { const r = dayRows.find(x => x.resource === rs); return r && isNum(r[k]) ? r[k] : ''; };
-  const hist = dayRows.filter(r => /^Historical Summary/.test(r.resource));
-  const groups = [['Indirect', LBL('Indirect labour', 'عمالة غير مباشرة')], ['Direct', LBL('Direct labour', 'عمالة مباشرة')], ['Equipment', LBL('Equipment', 'المعدات')]];
-  const gCnt = g => res.filter(r => r.type === g).length;
-  c.innerHTML = `<div class="tbar mpe"><label class="small mpl"><b>${T('date')}</b><input class="in" type="date" value="${date}" data-md></label><span class="chip">${D.dow(date)}</span>
-     <label class="small mpl"><b>${T('contractor')}</b><select class="in" data-mc>${ctrList.map(x => `<option value="${h(x.v)}" ${x.v === ctr ? 'selected' : ''}>${h(LV(x))}</option>`).join('')}</select></label>
-     ${ed ? `<button class="btn" data-cp>${ic('copy')}${T('copy_prev')}</button>` : ''}${canImp('manpower') ? `<button class="btn" data-mimp>${ic('up')}${T('imp_btn')}</button>` : ''}<span style="flex:1"></span>${ed ? `<button class="btn pri" data-sd>${T('save_day')}</button>` : ''}</div>
-   <div class="tbar mpe2"><input class="in search" data-eq placeholder="${h(LBL('Find a position or equipment…', 'ابحث عن وظيفة أو معدة…'))}" value="${h(ef.q)}">
-     <div class="mpseg" role="group" aria-label="${h(LBL('Type', 'النوع'))}">${[['', LBL('All', 'الكل'), res.length], ...groups.map(([g, gl]) => [g, gl, gCnt(g)])].map(([g, gl, n]) => `<button data-eg="${g}" class="${ef.g === g ? 'on' : ''}">${gl}<i>${fmtN(n)}</i></button>`).join('')}</div>
-     <label class="small mpl ck2"><input type="checkbox" data-eo ${ef.only ? 'checked' : ''}>${LBL('Entered only', 'المُدخل فقط')}</label>
-     <span class="tiny muted" data-esh></span></div>
-   ${hist.length ? `<div class="notice info">${ic('info')}<div>${T('opening_note')} (${hist.map(r => `${listVal('resources', r.resource)}: ${fmtN(N(r.day) + N(r.night))}`).join(' · ')})</div></div>` : ''}
-   <div class="tw mpw mpent"><table class="t mpt mpgrid"><colgroup><col><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:12%"></colgroup><thead><tr><th${TIP.a(LBL('Position / equipment', 'الوظيفة / المعدة'), LBL('Positions and equipment of the resources list, grouped by type.', 'الوظائف والمعدات من قائمة الموارد، مجمّعة حسب النوع.'))}>${LBL('Position / equipment', 'الوظيفة / المعدة')}</th><th class="n"${TIP.a(LBL('Day shift', 'الوردية النهارية'), LBL('Working the day shift on this date for the chosen contractor.', 'العاملون في الوردية النهارية في هذا التاريخ للمقاول المختار.'), { how: LBL('Head count from the daily attendance sheet; empty = 0. Save day writes every row.', 'العدد من كشف الحضور اليومي؛ الفارغ = صفر. «حفظ اليوم» يحفظ كل الصفوف.') })}>${LBL('Day shift', 'الوردية النهارية')}</th><th class="n"${TIP.a(LBL('Night shift', 'الوردية الليلية'), LBL('Working the night shift on this date.', 'العاملون في الوردية الليلية في هذا التاريخ.'), { how: LBL('Head count of the night shift; empty = 0.', 'عدد الوردية الليلية؛ الفارغ = صفر.') })}>${LBL('Night shift', 'الوردية الليلية')}</th><th class="n"${TIP.a(LBL('Idle', 'متوقف'), LBL('On site but not working – mainly equipment.', 'في الموقع ولا يعملون – غالباً المعدات.'), { how: LBL('Count of idle units; empty = 0.', 'عدد الوحدات المتوقفة؛ الفارغ = صفر.') })}>${LBL('Idle', 'متوقف')}</th><th class="n"${TIP.a(LBL('Total working', 'إجمالي العاملين'), LBL('Day + night shift – calculated.', 'النهاري + الليلي – محسوب.'))}>${LBL('Total working', 'إجمالي العاملين')}</th><th class="n"${TIP.a(LBL('Work hours', 'ساعات العمل'), LBL('Day × day hours + night × night hours – calculated.', 'النهاري × ساعاته + الليلي × ساعاته – محسوب.'))}>${LBL('Work hours', 'ساعات العمل')}</th></tr></thead><tbody>
-   ${groups.map(([g, gl]) => `<tr class="gh" data-gh="${g}"><td>${gl}</td>${['day', 'night', 'idle', 'tw', 'wh'].map(k => `<td class="n" data-gt="${g}:${k}"></td>`).join('')}</tr>` + res.filter(r => r.type === g).map(r => `<tr data-r="${h(r.v)}" data-g="${g}" data-nm="${h((r.v + ' ' + (r.ar || '')).toLowerCase())}"><td class="rn">${h(LV(r))}${S.lang === 'ar' ? `<div class="tiny muted">${h(r.v)}</div>` : ''}</td>${['day', 'night', 'idle'].map(k => `<td class="n"><input class="in" type="number" min="0" step="1" data-f="${k}" value="${val(r.v, k)}" ${ed ? '' : 'disabled'} aria-label="${h(LV(r))}"></td>`).join('')}<td class="n" data-rt></td><td class="n" data-rh></td></tr>`).join('')).join('')}
-   </tbody><tfoot><tr><td>${LBL('Total of the day', 'إجمالي اليوم')} <span class="tiny muted">(${LBL('all positions', 'كل الوظائف')})</span></td>${['day', 'night', 'idle', 'tw', 'wh'].map(k => `<td class="n" data-tt="${k}"></td>`).join('')}</tr></tfoot></table></div>`;
-  const num = (tr, k) => N(tr.querySelector(`[data-f=${k}]`).value);
-  const recalc = () => {
-    const G = {}, T_ = { day: 0, night: 0, idle: 0, tw: 0, wh: 0 };
-    c.querySelectorAll('tr[data-r]').forEach(tr => {
-      const d = num(tr, 'day'), n = num(tr, 'night'), i = num(tr, 'idle'), w = d + n, wh = d * hd + n * hn;
-      tr.querySelector('[data-rt]').textContent = w ? fmtN(w) : ''; tr.querySelector('[data-rh]').textContent = w ? fmtN(wh) : '';
-      tr.classList.toggle('has', d + n + i > 0);
-      const g = G[tr.dataset.g] = G[tr.dataset.g] || { day: 0, night: 0, idle: 0, tw: 0, wh: 0 };
-      [['day', d], ['night', n], ['idle', i], ['tw', w], ['wh', wh]].forEach(([k, x]) => { g[k] += x; T_[k] += x; });
-    });
-    groups.forEach(([g]) => ['day', 'night', 'idle', 'tw', 'wh'].forEach(k => { c.querySelector(`[data-gt="${g}:${k}"]`).textContent = fmtN((G[g] || {})[k] || 0); }));
-    Object.entries(T_).forEach(([k, x]) => { c.querySelector(`[data-tt="${k}"]`).textContent = fmtN(x); });
-  };
-  const show = () => {   // quick filters of the daily entry: display only, nothing typed is lost
-    const q = ef.q.trim().toLowerCase(); let n = 0;
-    c.querySelectorAll('tr[data-r]').forEach(tr => { const ok = (!ef.g || tr.dataset.g === ef.g) && (!q || tr.dataset.nm.includes(q) || tr.querySelector('.rn').textContent.toLowerCase().includes(q)) && (!ef.only || tr.classList.contains('has')); tr.hidden = !ok; if (ok) n++; });
-    groups.forEach(([g]) => { c.querySelector(`[data-gh="${g}"]`).hidden = !c.querySelector(`tr[data-r][data-g="${g}"]:not([hidden])`); });
-    c.querySelector('[data-esh]').textContent = `${fmtN(n)} / ${fmtN(res.length)} ${LBL('shown', 'معروض')}`;
-  };
-  recalc(); show(); mpFit(c);
-  c.querySelectorAll('input[data-f]').forEach(i => i.oninput = () => { S.ui.mpDirty = true; recalc(); });
-  c.querySelector('[data-eq]').oninput = e => { ef.q = e.target.value; show(); };
-  c.querySelectorAll('[data-eg]').forEach(b => b.onclick = () => { ef.g = b.dataset.eg; c.querySelectorAll('[data-eg]').forEach(x => x.classList.toggle('on', x === b)); show(); });
-  c.querySelector('[data-eo]').onchange = e => { ef.only = e.target.checked; show(); };
-  c.querySelector('[data-md]').onchange = e => { const nv = e.target.value; e.target.value = date; mpGo(() => { S.ui.mpDate = nv; }); };
-  c.querySelector('[data-mc]').onchange = e => { const nv = e.target.value; e.target.value = ctr; mpGo(() => { S.ui.mpCtr = nv; }); };
-  const mi = c.querySelector('[data-mimp]'); if (mi) mi.onclick = async () => { if (await mpOk()) IMP.open('module', 'manpower'); };
-  const cp = c.querySelector('[data-cp]');
-  if (cp) cp.onclick = () => {
-    const prev = live(S.db.manpower).filter(r => r.date < date && (r.contractor || ctrList[0].v) === ctr && !/^Historical Summary/.test(r.resource)).map(r => r.date).sort().pop();
-    if (!prev) { toast(LBL('No previous day with detailed entries', 'لا يوجد يوم سابق بإدخالات تفصيلية'), 'bad'); return; }
-    const pr = live(S.db.manpower).filter(r => r.date === prev && (r.contractor || ctrList[0].v) === ctr);
-    c.querySelectorAll('tr[data-r]').forEach(tr => { const r = pr.find(x => x.resource === tr.dataset.r); ['day', 'night', 'idle'].forEach(k => tr.querySelector(`[data-f=${k}]`).value = r && isNum(r[k]) ? r[k] : ''); });
-    S.ui.mpDirty = true; recalc(); show(); toast(`${T('copy_prev')}: ${D.fmt(prev)}`);
-  };
-  const sd = c.querySelector('[data-sd]');
-  if (sd) sd.onclick = async () => {
-    if (date > todayISO() && !(await confirmBox(`${LBL('The day', 'اليوم')} <b dir="ltr">${D.fmt(date)}</b> ${LBL('has not come yet. Save its manpower anyway?', 'لم يأتِ بعد. هل تريد حفظ عمالته؟')}`, T('save_day')))) return;   // decision 242
-    let n = 0;
-    c.querySelectorAll('tr[data-r]').forEach(tr => {   // every position, also the ones hidden by the quick filters
-      const rs = tr.dataset.r; const vals = {}; ['day', 'night', 'idle'].forEach(k => { const x = tr.querySelector(`[data-f=${k}]`).value; if (x !== '') vals[k] = Number(x); });
-      const ex = S.db.manpower.find(r => !r._del && r.date === date && r.resource === rs && (r.contractor || ctrList[0].v) === ctr);
-      const has = Object.values(vals).some(x => x > 0);
-      if (ex) { const i = S.db.manpower.indexOf(ex); if (has) { const nr = Object.assign({}, ex); delete nr.day; delete nr.night; delete nr.idle; Object.assign(nr, vals); if (JSON.stringify([ex.day, ex.night, ex.idle]) !== JSON.stringify([nr.day, nr.night, nr.idle])) { S.db.manpower[i] = stamp(nr); n++; } } else { S.db.manpower[i] = stamp({ _id: ex._id, _del: true }); n++; } }
-      else if (has) { S.db.manpower.push(stamp(Object.assign({ _id: uid(), date, resource: rs, contractor: ctr }, vals))); n++; }
-    });
-    S.ui.mpDirty = false; touch('manpower day', `${date} ${ctr} (${n})`); toast(`${T('day_saved')} (${n})`, 'ok'); render(true);
-  };
-}
-
 /* ---------- CHECKS ---------- */
 /* ---------- DATA QUALITY (rebuilt 26-Nov-2026): one screen – the quality of the records of every page in short ----------
    Score of an area = checks passed / checks that apply (37 data checks of runChecks); every card shows its records, the last entry
@@ -16558,7 +16447,7 @@ const PSET = {
   open(pg) {
     const D0 = PSET.DEF[pg]; if (!D0) return;
     const P = clone(S.db.project), PR = clone(S.db.params || {}), L = {}; (D0.ls || []).forEach(k => { const c = (S.db.lists || {})[k] || []; L[k] = clone(c.length ? c : (typeof STO !== 'undefined' && STO.SEED[k]) || []); });
-    const edP = hasPerm('project'), edL = hasPerm('lists'), dP = edP ? '' : 'disabled', dL = edL ? '' : 'disabled';
+    const edP = hasPerm('project') || (pg === 'manpower' && canRM(pg)), edL = hasPerm('lists'), dP = edP ? '' : 'disabled', dL = edL ? '' : 'disabled';
     const pjF = k => { const [en, ar, kd] = PSET.PJ[k], v = P[k]; const val = v === '' || v == null ? '' : kd === 'pct' ? +(N(v) * 100).toFixed(4) : v;
       return `<label class="f"><span class="fll">${LBL(en, ar)}</span><div class="pset-in"><input class="in num" type="number" step="any" min="0" data-pj="${k}" value="${h(val)}" ${dP}>${kd === 'pct' ? '<em>%</em>' : ''}</div></label>`; };
     const prF = k => k === 'planBasis' ? `<label class="f"><span class="fll">${T('pl_basis')}</span><select class="in" data-pr="planBasis" ${dL}><option value="bl" ${PR.planBasis !== 'upd' ? 'selected' : ''}>${T('pl_basis_bl')}</option><option value="upd" ${PR.planBasis === 'upd' ? 'selected' : ''}>${T('pl_basis_upd')}</option></select></label>`
@@ -19106,7 +18995,7 @@ const IMP = (() => {
   function toNum(v) {
     if (v === null || v === undefined || v === '') return { v: '' };
     if (typeof v === 'number') return { v };
-    const s = String(v).trim().replace(/,/g, '').replace(/%$/, ''); const n = Number(s);
+    const s = String(v).trim().replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0) - 0x660).replace(/[\u06f0-\u06f9]/g, c => c.charCodeAt(0) - 0x6f0).replace(/,/g, '').replace(/%$/, ''); const n = Number(s);
     return s !== '' && isFinite(n) ? { v: n, pct: /%$/.test(String(v).trim()) } : { e: 'num' };
   }
   const listLookup = (items, extra) => { const m = new Map(); items.forEach(it => { [it.v, it.ar, it.code, it.code && 'code ' + it.code].forEach(x => { if (x) m.set(norm(x), it.v); }); }); (extra || []).forEach(([a, b]) => m.set(norm(a), b)); return m; };
@@ -19114,7 +19003,7 @@ const IMP = (() => {
   const RC_EXTRA = [['A', 'Code A'], ['B', 'Code B'], ['C', 'Code C'], ['D', 'Code D']];
   const ALIAS = {
     dc: { ref: ['Document Ref No', 'Document Ref', 'Ref No', 'Reference'], issueDate: ['Issue Date', 'Date'] },
-    manpower: { resource: ['Resource', 'Position', 'Equipment'] },
+    manpower: { resource: ['Resource', 'Position', 'Equipment', 'Position / equipment', 'الوظيفة / المعدة', 'الوظيفة', 'المعدة'] },
     invoices: { no: ['Inv No', 'Inv. NO.', 'Invoice No'], name: ['Invoice Name', 'اسم المستخلص', 'Description', 'Period'], amount: ['Invoice Total Amount', 'Amount'] },
     drawings: { no: ['Drawing No', 'Drawing Number'] }
   };
@@ -19180,7 +19069,7 @@ const IMP = (() => {
         if (vals.every(v => v === null || v === undefined || String(v).trim() === '')) continue;
         if (row.filter(c => typeof c === 'string' && hdrNames.has(norm(c))).length >= 2) continue; // repeated header row
         const raw = {}; ents.forEach(([ci, d]) => { raw[d.k] = row[ci]; });
-        out.push({ sheet: sh.name, rowNo: r + 1, raw });
+        out.push({ sheet: sh.name, rowNo: sh.src ? sh.src[r] : r + 1, raw });
       }
     });
     return out;
@@ -19198,7 +19087,7 @@ const IMP = (() => {
 
   /* ---------- analysis ---------- */
   function analyseModule(mk, book, mode) {
-    const defs = modDefs(mk), m = MOD[mk], keys = KEYS[mk];
+    const defs = modDefs(mk), m = MOD[mk], keys = KEYS[mk]; if (mk === 'manpower') book = MPE.unpivot(book, { norm, toDate });   // decision 320: a month sheet (days in columns) becomes rows
     const tables = locate(book, defs, [keys[0]]);
     if (!tables.length) return { tables, rows: [] };
     const rows = readRows(tables, defs);
@@ -19207,13 +19096,16 @@ const IMP = (() => {
     const ctr0 = (S.db.lists.contractors[0] || {}).v || 'Main Contractor';
     const existing = live(S.db[mk]); const kv = r => keys.map(k => String(r[k] ?? '').trim().toLowerCase()).join('|');
     const exMap = new Map(); existing.forEach(r => exMap.set(kv(mk === 'manpower' ? Object.assign({ contractor: ctr0, area: '' }, r) : r), r));
+    const byD = new Map(); if (mk === 'manpower') existing.forEach(r => { const k = kv(Object.assign({ contractor: ctr0 }, r, { area: '' })); byD.set(k, [...(byD.get(k) || []), r]); });
     const seen = new Map();
     rows.forEach(row => {
       row.rec = {}; row.err = [];
       defs.forEach(d => { if (d.calc || !(d.k in row.raw)) return; const c = convert(d, row.raw[d.k]); if (c.e) row.err.push(errTxt(d, c)); else if (c.v !== '') row.rec[d.k] = d.t === 'int' ? Math.round(c.v) : c.v; });
-      if (mk === 'manpower') { if (!row.rec.contractor) row.rec.contractor = ctr0; if (!['day', 'night', 'idle'].some(k => N(row.rec[k]) > 0) && !row.err.length) { row.st = 'skip'; row.msg = T('imp_empty'); return; } }
+      if (mk === 'manpower') { if (!row.rec.contractor) row.rec.contractor = ctr0; const Q = ['day', 'night', 'idle'], k0 = kv(Object.assign({ area: '' }, row.rec)), ex0 = exMap.get(k0) || (byD.get(k0) || [])[0]; Q.forEach(k => { const x = toNum(row.raw[k]).v; if (isNum(x) && (x < 0 || x % 1)) row.err.push(`${FL(m.F[k])}: ${LBL('a whole number, 0 or more', 'عدد صحيح، صفر أو أكثر')}`); }); if (row.rec.date > todayISO()) row.err.push(`${FL(m.F.date)}: ${LBL('after today', 'بعد تاريخ اليوم')}`);
+        if (!Q.some(k => N(row.rec[k]) > 0) && !Q.some(k => row.rec[k] === 0 && ex0 && N(ex0[k]) > 0) && !row.err.length) { row.st = 'skip'; row.msg = T('imp_empty'); return; } }   // 320: 0 over a recorded number removes it
       const key = kv(Object.assign(mk === 'manpower' ? { area: '' } : {}, row.rec));
-      const ex = row.rec[keys[0]] !== undefined ? exMap.get(key) : null;
+      let ex = row.rec[keys[0]] !== undefined ? exMap.get(key) : null;
+      if (mk === 'manpower' && !mapped.has('area') && !row.err.length) { const L = byD.get(key) || []; if (L.length > 1) row.err.push(LBL(`${L.length} records by work area on this day: change them in the detailed log`, `${L.length} سجلات حسب منطقة العمل في هذا اليوم: تُعدل من السجل التفصيلي`)); else if (L.length) ex = L[0]; }   // 320: a sheet without the work area changes the one record of the trade, whatever its area
       row.key = keys.map(k => show(row.rec[k] ?? (ex ? ex[k] : ''))).filter(x => x !== '—').join(' · ');
       if (!ex) { m.fields.forEach(f => { if (f.t !== 'calc' && f.t !== 'date' && !mapped.has(f.k) && dflt[f.k] !== undefined && row.rec[f.k] === undefined) row.rec[f.k] = dflt[f.k]; }); m.fields.forEach(f => { if (f.req && (row.rec[f.k] === undefined || row.rec[f.k] === '') && !row.err.some(e => e.startsWith(FL(f) + ':'))) row.err.push(`${FL(f)}: ${T('required')}`); }); }
       if (m.check && !row.err.length) { const chg = ex ? new Set(Object.keys(row.rec).filter(k => String(ex[k] ?? '') !== String(row.rec[k]))) : null;   // module entry limits (invoices: date order) – a new row, or the fields the row changes
@@ -19232,7 +19124,7 @@ const IMP = (() => {
     let n = 0, u = 0;
     res.rows.forEach(r => {
       if (r.st === 'new') { S.db[mk].push(stamp(Object.assign({ _id: uid() }, r.rec))); n++; }
-      else if (r.st === 'upd') { const i = S.db[mk].indexOf(r.ex); if (i < 0) return; S.db[mk][i] = stamp(Object.assign(clone(r.ex), r.rec)); u++; }
+      else if (r.st === 'upd') { const i = S.db[mk].indexOf(r.ex); if (i < 0) return; const nr = Object.assign(clone(r.ex), r.rec); S.db[mk][i] = stamp(mk === 'manpower' && !MPE.any(nr) ? { _id: nr._id, _del: true } : nr); u++; }
     });
     touch('import excel', `${mk}: +${n} / ~${u}`);
     return { n, u };
@@ -19376,8 +19268,7 @@ const IMP = (() => {
     fs.forEach((f, i) => { let vals = null; if (f.t === 'list') vals = LISTS(f.list).map(LV); else if (f.t === 'code') vals = ACTP.vals(f.role).map(x => x[1]); else if (f.t === 'enum') vals = f.opts.filter(Boolean).map(E); if (vals && vals.length) { lists.push([FL(f), ...vals]); listCols.push({ i, n: vals.length, li: lists.length - 1 }); } });
     const maxL = Math.max(0, ...lists.map(l => l.length));
     const lrows = []; for (let r = 0; r < maxL; r++) lrows.push(lists.map(l => l[r] ?? null));
-    let data = [];
-    if (mk === 'manpower') { const d = S.ui.mpDate || reportDate(); const c0 = (S.db.lists.contractors[0] || {}); data = (S.db.lists.resources || []).filter(r => !/^Historical Summary/.test(r.v)).map(r => fs.map(f => f.k === 'date' ? { d } : f.k === 'resource' ? LV(r) : f.k === 'contractor' ? LV(c0) : null)); }
+    const data = [];
     const val = listCols.map(c => ({ sqref: `${XLSXW.colName(c.i)}2:${XLSXW.colName(c.i)}2000`, ref: `Lists!$${XLSXW.colName(c.li)}$2:$${XLSXW.colName(c.li)}$${c.n + 1}` }));
     const blob = await XLSXW.build([
       { name: 'Data', rows: [head, ...data], styles: { headerRows: [0] }, widths: fs.map(f => f.t === 'area' || f.wide ? 45 : f.t === 'list' ? 30 : 16), freeze: 'A2', validations: val, rtl: S.lang === 'ar' },
@@ -19414,7 +19305,7 @@ const IMP = (() => {
     let book = null, fileName = '', res = null;
     const hasMode = kind !== 'progress';
     modal({ title: `${T('imp_title')} — ${title}`, body: `
-      <div class="step"><div class="ic">${ic('dl')}</div><div class="bd"><b>1. ${kind === 'docs' ? LBL('Get the registration sheet', 'نزّل شيت التسجيل') : T('imp_step1')}</b><span>${kind === 'docs' ? LBL('A blank form to record new documents, or the register as shown now to complete the replies and edit it. Both are the same sheet, with drop-down lists.', 'نموذج فارغ لتسجيل مستندات جديدة، أو السجل المعروض الآن لإكمال الردود وتعديله. كلاهما نفس الشيت، بقوائم اختيار جاهزة.') : kind === 'progress' ? `${fmtN((opts.rows || []).length)} ${T('imp_tpl_n')}` : T('imp_tpl_hint')}</span></div>${kind === 'docs' ? `<button class="btn sm" data-cur>${ic('dl')}${LBL('Register as shown', 'السجل المعروض')} (${fmtN(DOC.shown().length)})</button><button class="btn sm pri" data-tpl>${ic('dl')}${LBL('Blank form', 'نموذج فارغ')}</button>` : `<button class="btn sm" data-tpl>${ic('dl')}${T('imp_tpl')}</button>`}</div>
+      <div class="step"><div class="ic">${ic('dl')}</div><div class="bd"><b>1. ${kind === 'docs' ? LBL('Get the registration sheet', 'نزّل شيت التسجيل') : T('imp_step1')}</b><span>${kind === 'docs' ? LBL('A blank form to record new documents, or the register as shown now to complete the replies and edit it. Both are the same sheet, with drop-down lists.', 'نموذج فارغ لتسجيل مستندات جديدة، أو السجل المعروض الآن لإكمال الردود وتعديله. كلاهما نفس الشيت، بقوائم اختيار جاهزة.') : kind === 'progress' ? `${fmtN((opts.rows || []).length)} ${T('imp_tpl_n')}` : ref === 'manpower' ? LBL('Two forms, with the trades and contractors in use and drop-down lists: one row per trade for a day, or the whole month with the days in columns. A file exported from this page is read back the same way.', 'نموذجان بالوظائف والمقاولين المستخدمين وقوائم اختيار جاهزة: صف لكل وظيفة ليوم واحد، أو الشهر كاملاً والأيام في أعمدة. والملف المصدّر من هذه الصفحة يُستورد بنفس الطريقة.') : T('imp_tpl_hint')}</span></div>${kind === 'docs' ? `<button class="btn sm" data-cur>${ic('dl')}${LBL('Register as shown', 'السجل المعروض')} (${fmtN(DOC.shown().length)})</button><button class="btn sm pri" data-tpl>${ic('dl')}${LBL('Blank form', 'نموذج فارغ')}</button>` : ref === 'manpower' ? `<button class="btn sm" data-tpl>${ic('dl')}${LBL('Day sheet', 'كشف يومي')}</button><button class="btn sm" data-tpm>${ic('dl')}${LBL('Month sheet', 'كشف شهري')}</button>` : `<button class="btn sm" data-tpl>${ic('dl')}${T('imp_tpl')}</button>`}</div>
       <div class="step"><div class="ic">${ic('up')}</div><div class="bd"><b>2. ${T('imp_step2')}</b><span>${kind === 'docs' ? LBL('The sheet of step 1 after filling it, or any older table with the same column names. Nothing is saved before you check the result here and press Import.', 'شيت الخطوة 1 بعد تعبئته، أو أي جدول قديم بنفس أسماء الأعمدة. لا يُحفظ شيء قبل أن تراجع النتيجة هنا وتضغط استيراد.') : T('imp_accept')}</span></div></div>
       <div class="drop" data-drop style="margin:6px 0 12px">${ic('file')}<div style="margin-top:6px">${T('imp_drop')}</div><input type="file" accept=".xlsx,.xlsm,.csv" hidden data-file></div>
       <div data-prev></div>`,
@@ -19422,7 +19313,8 @@ const IMP = (() => {
       onMount: (el, close) => {
         const prev = el.querySelector('[data-prev]'), run = el.querySelector('[data-run]'), mode = el.querySelector('[data-mode]');
         el.querySelector('[data-c]').onclick = close;
-        el.querySelector('[data-tpl]').onclick = () => kind === 'progress' ? templateProgress(opts.rows || []) : kind === 'list' ? templateList(ref) : kind === 'docs' ? DOC.xlTpl() : templateModule(ref);
+        el.querySelector('[data-tpl]').onclick = () => kind === 'progress' ? templateProgress(opts.rows || []) : kind === 'list' ? templateList(ref) : kind === 'docs' ? DOC.xlTpl() : ref === 'manpower' ? MPE.xday(S.ui.mpDate || MPE.start(), 1) : templateModule(ref);
+        const tm = el.querySelector('[data-tpm]'); if (tm) tm.onclick = () => MPE.xmonth(SUB.cur('manpower') === 'mpm' ? MPE.ym() : (S.ui.mpDate || MPE.start()).slice(0, 7), 1);
         const cu = el.querySelector('[data-cur]'); if (cu) cu.onclick = () => DOC.xl(DOC.shown());
         const analyse = () => {
           const md = mode ? mode.value : 'upsert';
@@ -19589,28 +19481,7 @@ table.brk th,table.brk th.n{white-space:normal;font-size:6.4pt}table.wide.brk td
       L, [T('total'), '', m(sum(L, r => N(r.amount))), m(sum(L, r => F.retention.calc(r))), m(sum(L, r => F.advRec.calc(r))), m(sum(L, r => F.net.calc(r))), '', '', '', '', '', '', '', '']);
     return doc(T('invoices'), LBL('Invoices & payments status', 'موقف المستخلصات والمدفوعات'), rgNote(IV_CFG) + cards + pos + sec(LBL('Invoices register', 'سجل المستخلصات'), reg, L.length), 'landscape');
   };
-  R.manpower = () => {   // follows the page filters (date, category, type, resource, contractor) and the work hours / day
-    const rows = MPF.rows(), s = MPF.stats(rows), fh = x => fmtN(x, x % 1 ? 1 : 0); const tab = S.ui.mpTab || 'entry';
-    const fn = MPF.note();
-    const note = `<div class="note">${fn.length ? `${LBL('Filters applied', 'الفلاتر المطبقة')}: ${fn.map(esc).join(' · ')}` : LBL('All records – no filter applied', 'كل السجلات – بدون فلاتر')} · ${LBL('Work hours / day', 'ساعات العمل / اليوم')}: ${LBL('day shift', 'نهاري')} <b>${fh(s.hrs.d)}</b> · ${LBL('night shift', 'ليلي')} <b>${fh(s.hrs.n)}</b></div>`;
-    const cards = `<div class="kp" style="grid-template-columns:repeat(4,1fr)">${MPF.cards(s).map(([k, v, sub]) => `<div><span>${esc(k)}</span><b>${v}</b>${sub ? `<i>${sub}</i>` : ''}</div>`).join('')}</div>`;
-    const lab = s.days.filter(d => d.direct + d.indirect > 0); const avg = k => lab.length ? sum(lab, k) / lab.length : 0;
-    const sumT = table([{ h: T('date'), cls: 'nw', v: d => D.fmt(d.date) }, { h: LBL('Day', 'اليوم'), v: d => D.dow(d.date) }, { h: LBL('Direct labour', 'عمالة مباشرة'), n: 1, v: d => fmtN(d.direct) }, { h: LBL('Indirect labour', 'عمالة غير مباشرة'), n: 1, v: d => fmtN(d.indirect) }, { h: LBL('Total labour', 'إجمالي العمالة'), n: 1, v: d => `<b>${fmtN(d.direct + d.indirect)}</b>` }, { h: LBL('Work hours', 'ساعات العمل'), n: 1, v: d => fmtN(d.dH + d.iH) }, { h: LBL('Equipment working', 'معدات عاملة'), n: 1, v: d => fmtN(d.eqW) }, { h: LBL('Equipment idle', 'معدات متوقفة'), n: 1, v: d => fmtN(d.eqI) }], s.days,
-      [`${T('total')} (${fmtN(s.days.length)} ${LBL('days', 'يوم')})`, '', fmtN(s.dMD), fmtN(s.iMD), fmtN(s.dMD + s.iMD), fmtN(s.dMH + s.iMH), fmtN(s.eMD), fmtN(s.eI)]) +
-      (lab.length ? `<div class="note">${LBL('Average per working day', 'المتوسط لكل يوم عمل')}: ${LBL('direct', 'مباشرة')} ${fmtN(avg(d => d.direct))} · ${LBL('indirect', 'غير مباشرة')} ${fmtN(avg(d => d.indirect))} · ${LBL('total', 'الإجمالي')} ${fmtN(avg(d => d.direct + d.indirect))}</div>` : '');
-    const br = MPF.byRes(rows);
-    const byRes = table([{ h: LBL('Resource', 'المورد'), cls: 'w', v: x => esc(listVal('resources', x.res)) }, { h: LBL('Category', 'الفئة'), v: x => esc(E(x.cat)) }, { h: LBL('Type', 'النوع'), v: x => esc(E(x.type)) }, { h: LBL('Days recorded', 'أيام مسجلة'), n: 1, v: x => fmtN(x.n) }, { h: LBL('Man-days (day + night)', 'اليوميات (نهاري + ليلي)'), n: 1, v: x => `<b>${fmtN(x.md)}</b>` }, { h: LBL('Idle', 'متوقف'), n: 1, v: x => fmtN(x.idle) }, { h: LBL('Peak day', 'أعلى يوم'), n: 1, v: x => fmtN(x.peak) }, { h: LBL('Average / day', 'المتوسط / يوم'), n: 1, v: x => fmtN(x.avg, 1) }, { h: LBL('Work hours', 'ساعات العمل'), n: 1, v: x => fmtN(x.wh) }], br,
-      [`${T('total')} (${fmtN(br.length)})`, '', '', '', fmtN(sum(br, x => x.md)), fmtN(sum(br, x => x.idle)), '', '', fmtN(sum(br, x => x.wh))]);
-    const rng = s.days.length ? (s.days[0].date === s.lastD ? D.fmt(s.lastD) : `${D.fmt(s.days[0].date)} ${LBL('→', 'إلى')} ${D.fmt(s.lastD)}`) : '—';
-    let body = note + cards + sec(`${T('daily_summary')} — ${rng}`, sumT, s.days.length) + sec(`${LBL('Breakdown by resource', 'التفصيل حسب المورد')} — ${rng}`, byRes, br.length);
-    if (tab === 'log') {   // detailed log as shown on the page (search and sort included)
-      const st = S.ui.mpLog || {}; const byId = new Map(rows.map(r => [r._id, r])); const L = st.view ? st.view.map(id => byId.get(id)).filter(Boolean) : rows.slice().sort((a, b) => b.date.localeCompare(a.date));
-      const C = MP_LOGC().filter(x => x.k !== 'by');
-      body += sec(`${T('detail_log')}${st.q ? ` — ${LBL('Search', 'بحث')}: “${st.q}”` : ''}`, table(C.map(x => ({ h: x.h, n: x.n, cls: x.k === 'res' || x.k === 'remarks' ? 'w' : (x.k === 'date' ? 'nw' : ''), v: r => x.k === 'remarks' ? esc(r.remarks || '') : x.v(r) })), L,
-        [`${T('total')} (${fmtN(L.length)})`, '', '', '', '', ...['day', 'night', 'idle', 'tw', 'wh'].map(k => fmtN(sum(L, r => C.find(x => x.k === k).s(r)))), '']), L.length);
-    }
-    return doc(T('manpower'), LBL('Manpower & equipment report', 'تقرير العمالة والمعدات'), body, tab === 'log' ? 'landscape' : 'portrait');
-  };
+// R.manpower and the prints of its tabs: src/mp320.js (decision 320)
   R.progress = () => {
     const cut = activeCutoff() || lastCutoff(); const sch = SCH(); if (!sch || !cut) return doc(T('progress'), '', `<div class="note">${T('no_schedule')}</div>`);
     const sm = PROG.summary(cut._id); const st = S.ui.prog || {}; const byId = new Map(sm.rows.map(r => [r.a.id, r])); const rows = st.view ? st.view.map(v => byId.get(v.a.id)).filter(Boolean) : sm.rows;
@@ -19692,7 +19563,7 @@ table.brk th,table.brk th.n{white-space:normal;font-size:6.4pt}table.wide.brk td
     Promise.all(imgs.map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))).then(() => (d.fonts && d.fonts.ready ? d.fonts.ready : Promise.resolve())).then(fire);
     setTimeout(fire, 2500);
   }
-  return { build, print };
+  return { build, print, R, kit: { doc, table, sec, kp, esc } };   // kit: for the pages that keep their print in their own file (320)
 })();
 
 /* ===== DAILY REPORT (03-Dec-2026, phase 4 of the Data Collection expansion; restructured 06-Dec-2026 = decision 148) =====
@@ -20291,7 +20162,7 @@ PAGES.drep = v => {
     if (a === 'form') return DREP.formDlg(w, redo);
     if (a === 'mpall') { w._all = !w._all; return paint(); }
     if (a === 'mpprev') { const c = w._ctr || DREP.ctr0(), d = DREP.mpPrev(w, c); if (!d) return toast(L('No previous day with detailed entries', 'لا يوجد يوم سابق بإدخالات تفصيلية'), 'bad'); toast(L(`Numbers of ${D.fmt(d)} copied – check them and press Save`, `نُسخت أعداد ${D.fmt(d)} – راجعها ثم اضغط حفظ`), 'ok'); return redo(); }
-    if (a === 'go') return leave().then(y => { if (!y) return; if (k === 'manpower') { S.ui.mpDate = w.date; S.ui.mpTab = 'entry'; if (w._ctr) S.ui.mpCtr = w._ctr; } if (k === 'hse') S.ui.hsDate = w.date; go(k); });
+    if (a === 'go') return leave().then(y => { if (!y) return; if (k === 'manpower') { S.ui.mpDate = w.date; if (w._ctr) S.ui.mpCtr = w._ctr; } if (k === 'hse') S.ui.hsDate = w.date; go(k); });
     if (a === 'rdoc') { const t = k === 'qa' ? LISTS('docTypes').find(x => x.code === 'WIR') : null; return DOC.form(null, Object.assign({ date: w.date }, t && can('dc') ? { ty: 'd:' + t.v } : {})); }
     if (a === 'csadd') { const x = k === 'tb' ? { id: uid(), kind: 'tb', t: '', c: [L('Description', 'الوصف'), L('Remarks', 'ملاحظات')], r: [['', '']] } : { id: uid(), kind: 'tx', t: '', x: '' }; w.cs = [...(w.cs || []), x]; foc = `cs|${w.cs.length - 1}|t`; }
     else if (a === 'csdel') { const x = w.cs.splice(+k, 1)[0]; w.ord = (w.ord || []).filter(y => y !== 'x:' + x.id); w.hide = (w.hide || []).filter(y => y !== 'x:' + x.id); }
@@ -29948,11 +29819,11 @@ const UNDO = {
     });
     return skip;
   },
-  dirtyPage() { return !!(S.ui.hsDirty || S.ui.mpDirty || (S.ui.dr && S.ui.dr.dirty)); },
+  dirtyPage() { return !!(S.ui.hsDirty || MPE.dirty() || (S.ui.dr && S.ui.dr.dirty)); },
   async run(dir, n) { // dir 'u' (undo) | 'r' (redo), n steps
     const s = UNDO.st; UNDO.ensure(); const from = dir === 'u' ? s.u : s.r; n = Math.min(n || 1, from.length); if (!n) return;
     if (UNDO.dirtyPage() && !(await confirmBox(LBL('This page has changes that are not saved yet. Continue? They will be discarded.', 'في هذه الصفحة تعديلات لم تُحفظ بعد. هل تريد المتابعة؟ سيتم تجاهلها.'), LBL('Continue', 'متابعة'), true))) return;
-    S.ui.hsDirty = false; S.ui.mpDirty = false; if (S.ui.dr) { S.ui.dr.w = null; S.ui.dr.dirty = false; }
+    S.ui.hsDirty = false; MPE.drop(); if (S.ui.dr) { S.ui.dr.w = null; S.ui.dr.dirty = false; }
     UNDO.busy = true; let skip = 0; const done = [];
     try {
       for (let i = 0; i < n; i++) { const st = from.pop(); skip += UNDO.apply(st, dir === 'u' ? 'b' : 'a'); (dir === 'u' ? s.r : s.u).push(st); done.push(st); }
@@ -31331,8 +31202,316 @@ Object.assign(DREP, {
     try { await DREP.phPush(w, false); } catch (e) { console.warn('photos', e); } finally { st.psv = 0; } return !!S.db && S.db.id === id && S.ui.dr === st && st.w === w; }
 });
 
+/* ===== MANPOWER & EQUIPMENT – decision 320 (Yasser 02-Jan-2027) =====
+   "The page in the general look of the platform, easy to record, professional to show, to print, to export and to read from Excel, with your suggestions so that it is complete."
+   One row of tabs: daily entry · month sheet · summary · by trade and contractor · detailed log · hours on the items (308).
+   - Daily entry: strip of the last days (recorded, missing, day off), the contractors as buttons with their number, totals of the day against the last recorded day and the P6 plan; labour, staff
+     and equipment side by side with the trades in use only. What is typed waits in MPE.WS by day and contractor (this browser window only, one Save for all of it) and only the numbers that were
+     changed are written, so two users on the same day do not overwrite each other. Paste of a block from Excel, Enter / arrows down the column, copy of any day for one contractor or for all.
+   - Month sheet: trades × days. Summary by day, report week or month. Every tab prints and exports what it shows.
+   - Excel: a day sheet (one row a trade) and a month sheet (the days are columns); the export of both is read back by the import (MPE.unpivot turns the month sheet into rows, importer.js does the rest).
+   Records, rights and calculations are the ones there were (db.manpower, manpower / imp_manpower / rm_manpower, MP_H, MPF). The hours of a man-day are changed in the page settings only. */
+const MPE = {
+  FD: ['day', 'night', 'idle'], TY: ['Direct', 'Indirect', 'Equipment'],
+  ui() { const u = S.ui.mpu = S.ui.mpu || {}; u.q = u.q || ''; u.xt = u.xt || {}; u.no = u.no || {}; u.per = u.per || 'day'; u.by = u.by || 'res'; u.ms = u.ms || 'w'; return u; },
+  gl: t => ({ Direct: LBL('Direct labour', 'عمالة مباشرة'), Indirect: LBL('Indirect labour', 'عمالة غير مباشرة'), Equipment: LBL('Equipment', 'المعدات') }[t] || LBL('Not in the list', 'غير موجود في القائمة')),
+  hist: r => /^Historical Summary/.test((r && r.resource !== undefined ? r.resource : r) || ''), any: r => N(r.day) + N(r.night) + N(r.idle) > 0,
+  list: () => (S.db.lists.resources || []).filter(r => r.v && !MPE.hist(r.v)),
+  /* ---- the records by day (rebuilt when the database changes) ---- */
+  idx() {
+    const s = S.db.manpower || [], l = S.db.lists.resources, H = S.db.hse || [], C = MPE._c; if (C && C.s === s && C.n === s.length && C.v === _dbVer && C.l === l && C.H === H) return C;
+    const by = new Map(), ty = new Map((l || []).map(x => [x.v, x.type])), st = new Map(); s.forEach(r => { if (r._del || !r.date) return; (by.get(r.date) || by.set(r.date, []).get(r.date)).push(r); });
+    live(H).forEach(r => { if (r.date && r.dayStatus && r.dayStatus !== 'Opening Balance') st.set(r.date, r.dayStatus); });
+    const days = [...by.keys()].filter(d => by.get(d).some(r => !MPE.hist(r) && MPE.any(r))).sort(); return MPE._c = { s, n: s.length, v: _dbVer, l, H, by, ty, st, days, first: days[0] || '', last: days[days.length - 1] || '' };
+  },
+  ctrs(date) { const L = (S.db.lists.contractors || []).length ? S.db.lists.contractors.map(x => x.v) : [MPF.ctr0()], c0 = MPF.ctr0(); (MPE.idx().by.get(date) || []).forEach(r => { const c = r.contractor || c0; if (!L.includes(c)) L.push(c); }); return L; },
+  /* ---- typed and not saved: 'date|contractor' → { resource: { day, night, idle, remarks } } ---- */
+  WS: {}, key: () => S.db && S.user ? `${S.user.id || S.user.name}|${S.db.id}` : '',
+  W() { const k = MPE.key(); return MPE.WS[k] = MPE.WS[k] || {}; },
+  dirty() { const w = MPE.WS[MPE.key()]; return !!w && Object.keys(w).length > 0; },
+  count: () => sum(Object.values(MPE.W()), o => Object.keys(o).length),
+  drop(all) { if (all) MPE.WS = {}; else delete MPE.WS[MPE.key()]; S.ui.mpDirty = false; },
+  recs: (date, c, rs) => (MPE.idx().by.get(date) || []).filter(r => (r.contractor || MPF.ctr0()) === c && (rs === undefined ? !MPE.hist(r) : r.resource === rs)),
+  // numbers of a contractor on a day: resource → { n records, day, night, idle, remarks }, with what is typed over them (saved = the records alone)
+  vals(date, c, saved) {
+    const M = new Map(), at = rs => M.get(rs) || M.set(rs, { n: 0, day: '', night: '', idle: '', remarks: '' }).get(rs);
+    MPE.recs(date, c).forEach(r => { const y = at(r.resource); y.n++; MPE.FD.forEach(k => { if (isNum(r[k])) y[k] = N(y[k]) + N(r[k]); }); if (r.remarks) y.remarks = y.remarks ? `${y.remarks} · ${r.remarks}` : r.remarks; if (r.typeOverride) y.ty = r.typeOverride; });
+    if (!saved) Object.entries(MPE.W()[`${date}|${c}`] || {}).forEach(([rs, o]) => { Object.assign(at(rs), o, { dr: 1 }); }); return M;
+  },
+  type: (rs, y) => (y && y.ty) || MPE.idx().ty.get(rs) || '',
+  add(o, rs, y) { const t = MPE.type(rs, y), w = N(y.day) + N(y.night); if (t === 'Direct') o.d += w; else if (t === 'Indirect') o.i += w; else if (t === 'Equipment') { o.e += w; o.x += N(y.idle); } if (t === 'Direct' || t === 'Indirect') o.h += MP_H.wh(y); return o; },
+  tot(date, c, saved) { const o = { d: 0, i: 0, e: 0, x: 0, h: 0 }; (c ? [c] : MPE.ctrs(date)).forEach(k => MPE.vals(date, k, saved).forEach((y, rs) => MPE.add(o, rs, y))); o.l = o.d + o.i; return o; },
+  set(date, c, rs, f, v) {
+    const W = MPE.W(), k = `${date}|${c}`, b = (MPE.vals(date, c, true).get(rs) || {})[f], o = W[k] = W[k] || {}, r = o[rs] = o[rs] || {}; if (String(v ?? '') === String(b ?? '')) delete r[f]; else r[f] = v;
+    if (!Object.keys(r).length) delete o[rs]; if (!Object.keys(o).length) delete W[k]; S.ui.mpDirty = MPE.dirty();
+  },
+  /* ---- the days ---- */
+  before(date, c) { const I = MPE.idx(); for (let i = I.days.length - 1; i >= 0; i--) { const d = I.days[i]; if (d < date && (!c || MPE.recs(d, c).some(MPE.any))) return d; } return ''; },
+  // rec recorded · miss no record on a working day · off day off (HSE day status, else the weekly day off of the project) · fut to come · pre before the first record
+  state(d) { const I = MPE.idx(), s = I.st.get(d); if (I.days.includes(d)) return 'rec'; if (d > todayISO()) return 'fut'; if (s ? s !== 'Working' : INV.offDays().includes(new Date(D.ms(d)).getUTCDay())) return 'off'; return I.first && d > I.first ? (d === todayISO() ? 'now' : 'miss') : 'pre'; },
+  stL: (s, d) => ({ rec: LBL('Recorded', 'مسجل'), miss: LBL('Not recorded', 'غير مسجل'), now: LBL('Not recorded yet', 'لم يُسجل بعد'), off: (x => x && x !== 'Working' ? E(x) : LBL('Day off', 'يوم راحة'))(MPE.idx().st.get(d)), fut: LBL('A day to come', 'يوم لم يأتِ بعد'), pre: LBL('No record', 'لا يوجد سجل') }[s]),
+  missing(from, to) { const I = MPE.idx(), L = []; if (!I.first) return L; for (let d = from < I.first ? I.first : from, n = 0; d <= to && n < 3000; d = D.add(d, 1), n++) if (MPE.state(d) === 'miss') L.push(d); return L; },
+  start() { const l = MPE.idx().last, t = todayISO(); return l && l < t ? D.add(l, 1) : t; },
+  digits: v => String(v).replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0) - 0x660).replace(/[\u06f0-\u06f9]/g, c => c.charCodeAt(0) - 0x6f0).replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 5),
+  /* ---- save: every day and contractor typed, only the numbers that were changed ---- */
+  async save() {
+    const W = MPE.W(), K = Object.keys(W), t = todayISO(), M = S.db.manpower, c0 = MPF.ctr0(), D_ = [...new Set(K.map(k => k.slice(0, 10)))].sort(); if (!K.length) { toast(LBL('Nothing new to save', 'لا توجد تعديلات للحفظ')); return true; }
+    for (const k of K) for (const [rs, o] of Object.entries(W[k])) { const y = MPE.vals(k.slice(0, 10), k.slice(11)).get(rs); if (o.remarks && !MPE.any(y)) { S.ui.mpDate = k.slice(0, 10); S.ui.mpCtr = k.slice(11); render(true); toast(`${listVal('resources', rs)}: ${LBL('a note without a number – enter the number', 'ملاحظة بدون عدد، أدخل العدد')}`, 'bad'); return false; } }
+    const fut = D_.filter(d => d > t); if (fut.length && !(await confirmBox(`${LBL('The day', 'اليوم')} <b>${fut.map(D.fmt).join('، ')}</b> ${LBL('has not come yet. Save its manpower anyway?', 'لم يأتِ بعد. هل تريد حفظ عمالته؟')}`, T('save')))) return false;   // decision 242
+    let n = 0; const log = [];
+    K.forEach(k => { const date = k.slice(0, 10), c = k.slice(11); let m = 0; Object.entries(W[k]).forEach(([rs, o]) => { const L = M.filter(r => !r._del && r.date === date && r.resource === rs && (r.contractor || c0) === c); if (L.length > 1) return; const ex = L[0], nr = Object.assign({}, ex || { _id: uid(), date, resource: rs, contractor: c });
+      Object.entries(o).forEach(([f, v]) => { if (v === '' || v == null) delete nr[f]; else nr[f] = f === 'remarks' ? String(v).trim() : Number(v); }); const has = MPE.any(nr); if (!ex && !has) return; if (ex) M[M.indexOf(ex)] = has ? stamp(nr) : stamp({ _id: ex._id, _del: true }); else M.push(stamp(nr)); m++; }); n += m; if (m) log.push(`${date} ${c} (${m})`); });
+    MPE.drop(); touch('manpower day', log.join(' · ').slice(0, 400)); toast(`${T('day_saved')}: ${D_.map(D.fmt).join('، ')} (${fmtN(n)})`, 'ok'); return true;
+  },
+  // one day → the entry of another: rep = replace what is there, else the empty ones only
+  copy(from, to, cs, rep) { let n = 0; cs.forEach(c => { const A = MPE.vals(from, c, true), B = MPE.vals(to, c); if (rep) B.forEach((y, rs) => { if (!A.has(rs) && y.n < 2) MPE.FD.forEach(f => MPE.set(to, c, rs, f, '')); }); A.forEach((a, rs) => { const b = B.get(rs); if (!MPE.any(a) || (b && (b.n > 1 || (!rep && MPE.any(b))))) return; MPE.FD.forEach(f => MPE.set(to, c, rs, f, N(a[f]) ? N(a[f]) : '')); n++; }); }); return n; },
+  copyDlg(date, c) {
+    const prev = MPE.before(date, c) || MPE.before(date), all = MPE.ctrs(date), L = LBL; if (!prev) return toast(L('No previous day with detailed entries', 'لا يوجد يوم سابق بإدخالات تفصيلية'), 'bad');
+    modal({ title: `${L('Copy a recorded day to', 'نسخ يوم مسجل إلى')} ${D.fmt(date)}`, size: 'sm', body: `<div class="mpc"><label class="f"><span class="fll">${L('Day to copy', 'اليوم المنسوخ')}</span><input class="in" type="date" data-k="d" value="${prev}"></label>
+      <div class="f"><span class="fll">${L('For', 'لمن')}</span><label class="mpc-o"><input type="radio" name="mpcw" value="1" checked> ${h(listVal('contractors', c))}</label>${all.length > 1 ? `<label class="mpc-o"><input type="radio" name="mpcw" value="a"> ${L('Every contractor', 'كل المقاولين')}</label>` : ''}</div>
+      <div class="f"><span class="fll">${L('What is recorded already', 'المسجل مسبقاً في اليوم')}</span><label class="mpc-o"><input type="radio" name="mpcr" value="" checked> ${L('Stays, only the empty trades are filled', 'يبقى كما هو، وتُملأ الوظائف الفارغة فقط')}</label><label class="mpc-o"><input type="radio" name="mpcr" value="1"> ${L('Is replaced', 'يُستبدل')}</label></div><div class="tiny muted" data-n></div></div>`,
+      foot: `<span class="sp"></span><button class="btn" data-c>${T('cancel')}</button><button class="btn pri" data-ok>${ic('copy')}${L('Copy', 'نسخ')}</button>`,
+      onMount: (el, close) => { const q = s => el.querySelector(s), cs = () => q('[name=mpcw]:checked').value === 'a' ? all : [c], say = () => { const d = q('[data-k=d]').value, n = d ? sum(cs(), k => [...MPE.vals(d, k, true).values()].filter(MPE.any).length) : 0; q('[data-n]').textContent = n ? `${fmtN(n)} ${L('trades and equipment on this day. Nothing is saved before you press Save.', 'وظيفة ومعدة في هذا اليوم. لا يُحفظ شيء قبل الضغط على «حفظ».')}` : L('Nothing is recorded on this day.', 'لا يوجد تسجيل في هذا اليوم.'); q('[data-ok]').disabled = !n || d === date; };
+        el.querySelectorAll('input').forEach(i => i.onchange = say); say(); q('[data-c]').onclick = close; q('[data-ok]').onclick = () => { const d = q('[data-k=d]').value, n = MPE.copy(d, date, cs(), q('[name=mpcr]:checked').value === '1'); close(); render(true); toast(`${L('Copied from', 'نُسخ من')} ${D.fmt(d)} (${fmtN(n)}) · ${L('press Save to record it', 'اضغط «حفظ» لتسجيله')}`, 'ok'); }; } });
+  },
+  hoursBtn: () => `<button type="button" class="btn sm ghost mph-b" data-hrs title="${h(LBL('Hours of one man-day, changed in the page settings', 'ساعات اليومية الواحدة، وتُعدل من إعدادات الصفحة'))}">${ic('gear')}${LBL('Man-day', 'اليومية')}: ${LBL('day', 'نهاري')} ${fmtN(MP_H.d(), MP_H.d() % 1 ? 1 : 0)} · ${LBL('night', 'ليلي')} ${fmtN(MP_H.n(), MP_H.n() % 1 ? 1 : 0)} ${LBL('h', 'س')}</button>`,
+  head(v, desc, o = {}) {   // the title of a tab, with the same buttons in the same place
+    const mgr = canRM('manpower'); if (!mgr) S.ui.mpAdm = false; const adm = !!S.ui.mpAdm && o.adm;
+    return pageHead(o.t || T('manpower'), desc, `${o.adm && mgr ? `<button class="btn ${adm ? 'adm' : ''}" data-madm title="${h(LBL('Edit or delete any record or a whole date (record manager)', 'تعديل أو حذف أي سجل أو تاريخ كامل (مدير السجلات)'))}">${ic(adm ? 'x' : 'pen')}${adm ? LBL('Close record management', 'إنهاء إدارة السجلات') : LBL('Manage records', 'إدارة السجلات')}</button>` : ''}${canImp('manpower') ? `<button class="btn" data-mimp>${ic('up')}${T('imp_btn')}</button>` : ''}<button class="btn" data-mxl>${ic('dl')}${T('export_xlsx')}</button>`) + roNotice('manpower')
+      + (adm ? `<div class="notice warn">${ic('warn')}<div><b>${LBL('Record management is on.', 'وضع إدارة السجلات مفعّل.')}</b> ${LBL('Detailed log: edit or delete a record, or several together. Summary by day: delete every record of a date. Every change is kept in the activity log.', 'السجل التفصيلي: تعديل أو حذف سجل أو عدة سجلات معاً. الملخص حسب اليوم: حذف كل سجلات تاريخ معيّن. كل تغيير يُحفظ في سجل النشاط.')}</div></div>` : '');
+  },
+  wire(v, xl) { const on = (s, f) => { const b = v.querySelector(s); if (b) b.onclick = f; }; on('[data-madm]', () => { S.ui.mpAdm = !S.ui.mpAdm; if (S.ui.mpLog) S.ui.mpLog.sel = new Set(); render(true); }); on('[data-mimp]', () => IMP.open('module', 'manpower', { after: () => render(true) })); on('[data-mxl]', xl); on('[data-hrs]', () => PSET.open('manpower')); },
+  open(date, c) { S.ui.mpDate = date; if (c) S.ui.mpCtr = c; go('manpower'); },
+  log(date, rs) { MPF.clear(); const f = MPF.st(); f.from = f.to = date; if (rs) f.res = [rs]; go('mpl'); },
+  seg: (k, cur, O) => `<div class="dx-seg" role="group">${O.map(([x, l]) => `<button type="button" data-${k}="${x}" class="${x === cur ? 'on' : ''}" aria-pressed="${x === cur}">${l}</button>`).join('')}</div>`,
+  /* ---- filters shared by the tabs of the records (MPF) ---- */
+  bar(keys, pre = '', post = '') {
+    const f = MPF.st(), o = { Direct: 0, Indirect: 1, Equipment: 2, Labor: 0 }; MPE._o = {};
+    keys.forEach(k => { const O = MSEL.opts(MPF.rows(k), r => MPF.get(r, k), x => MPF.label(k, x), (a, b) => ((o[a.v] ?? 9) - (o[b.v] ?? 9)) || String(a.l).localeCompare(String(b.l))); f[k].forEach(x => { if (!O.some(y => y.v === x)) O.unshift({ v: x, l: MPF.label(k, x), n: 0 }); }); MPE._o[k] = O; });
+    return `<div class="dx-bar mpf1">${pre}${keys.map(k => `<span class="fslot" data-mfs="${k}">${MSEL.btn(k, MPF.name(k), MPE._o[k], f[k])}</span>`).join('')}<button class="btn sm" data-mclr ${MPF.active() ? '' : 'disabled'}>${ic('x')}${LBL('Clear filters', 'مسح الفلاتر')}</button><span class="sp" style="flex:1"></span>${post}${MPE.hoursBtn()}</div>`;
+  },
+  dates() { const f = MPF.st(), I = MPE.idx(), a = [...I.by.keys()].sort(), m = `min="${a[0] || ''}" max="${a[a.length - 1] || ''}"`; return `<span class="mpd1" title="${h(LBL('Pick a date to show that day only; add the second date for a period', 'اختر تاريخاً لعرض ذلك اليوم فقط، وأضف التاريخ الثاني لعرض فترة'))}"><b>${LBL('Date', 'التاريخ')}</b><input class="in" type="date" data-fd="from" value="${h(f.from)}" ${m} aria-label="${h(LBL('From', 'من'))}"><i>${LBL('to', 'إلى')}</i><input class="in" type="date" data-fd="to" value="${h(f.to)}" ${m} aria-label="${h(LBL('To', 'إلى'))}"></span>`; },
+  wbar(v, keys) {
+    const f = MPF.st(), r0 = () => { if (S.ui.mpLog) S.ui.mpLog.page = 0; render(true); }; keys.forEach(k => MSEL.wire(v, k, MPE._o[k], f[k], x => { f[k] = x; r0(); })); v.querySelector('[data-mclr]').onclick = () => { MPF.clear(); r0(); };
+    v.querySelectorAll('[data-fd]').forEach(x => x.onchange = () => { const k = x.dataset.fd; f[k] = x.value; if (k === 'from' && f.from && (!f.to || f.to < f.from)) f.to = f.from; if (k === 'to' && f.to && f.from && f.from > f.to) f.from = f.to; r0(); });
+  },
+  /* ---- one description of the columns for the screen, the print and Excel: { h, n number, w width, v(row) shown, x(row) plain, f total, t explanation } ---- */
+  tbl: (C, R, o = {}) => `<div class="tw mpw mpx1"><table class="t mpt"><colgroup>${C.map(c => `<col${c.w ? ` style="width:${c.w}"` : ''}>`).join('')}</colgroup><thead><tr>${C.map(c => `<th class="${c.n ? 'n' : ''}"${c.t ? TIP.a(c.h, c.t) : ''}>${c.h}</th>`).join('')}</tr></thead><tbody>${R.map(r => `<tr class="${o.cls ? o.cls(r) : ''}" ${o.at ? o.at(r) : ''}>${C.map(c => `<td class="${c.n ? 'n' : ''} ${c.c || ''}">${c.v(r) ?? ''}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr>${C.map(c => `<td class="${c.n ? 'n' : ''}">${c.f ?? ''}</td>`).join('')}</tr></tfoot></table></div>`,
+  ptb: (C, R, cls) => RPT.kit.table(C.filter(c => c.x).map(c => ({ h: c.h, n: c.n, cls: c.n ? '' : 'w', v: c.v })), R, C.filter(c => c.x).map(c => c.f ?? ''), cls),
+  async xtb(fn, title, C0, R, ref) { const C = C0.filter(c => c.x), rtl = S.lang === 'ar', cell = x => ({ v: x, x: x && x.d ? 15 : 16 }), plain = s => String(s ?? '').replace(/<[^>]*>/g, ''), ft = c => { const p = plain(c.f), n = Number(p.replace(/,/g, '')); return p === '' ? { v: '', x: 20 } : { v: c.n && isFinite(n) ? n : p, x: 20 }; };
+    const rows = [[{ v: title, s: 'ttl' }], [{ v: [`${S.db.project.number} · ${S.db.project.code}`, ...MPF.note()].join(' · ').replace(/[\u2066-\u2069]/g, ''), s: 'note' }], C.map(c => ({ v: plain(c.h), x: 17 })), ...R.map(r => C.map(c => cell(c.x(r)))), C.map(ft)];
+    saveOutput(FN.name(fn, 'xlsx', ref), await XLSXW.build([{ name: plain(title).slice(0, 31).replace(/[\\/?*:[\]]/g, ' '), rows, widths: C.map(c => c.xw || (c.n ? 13 : 24)), heights: { 2: 30 }, freeze: 'A4', rtl, land: 1 }]), 'Exports'); }
+};
+/* ================= daily entry ================= */
+PAGES.manpower = v => {
+  const u = MPE.ui(), ed = can('manpower'), L = LBL, I = MPE.idx(), today = todayISO(), date = S.ui.mpDate = S.ui.mpDate || MPE.start(), CL = MPE.ctrs(date); if (!CL.includes(S.ui.mpCtr)) S.ui.mpCtr = CL[0]; const c = S.ui.mpCtr;
+  S.ui.mpDirty = MPE.dirty(); const V = MPE.vals(date, c), pd = MPE.before(date, c), P = pd ? MPE.vals(pd, c, true) : new Map(), pa = MPE.before(date), pT = pa ? MPE.tot(pa, '', true) : null, phone = document.documentElement.classList.contains('ph') || innerWidth <= 640;
+  const res = MPE.list(), known = new Set(res.map(r => r.v)), used = new Set(DREP.trades({ date }, c, MPE.TY, false, u.xt[c] || []).A.map(r => r.v)), other = [...V].filter(([rs]) => !known.has(rs)).map(([rs]) => ({ v: rs, type: MPE.type(rs, V.get(rs)) || 'x' })), all = [...res, ...other];
+  const A = [...V.values()], nt = !!u.nt || A.some(y => N(y.night) > 0), il = !!u.il || [...V].some(([rs, y]) => N(y.idle) > 0 && MPE.type(rs, y) !== 'Equipment'), plan = (() => { try { const p = DREP.mpPlan(date); return p && p.has ? Math.round(p.tot) : null; } catch (e) { return null; } })();
+  const end = date > today ? date : D.add(date, 3) > today ? today : D.add(date, 3), strip = Array.from({ length: phone ? 7 : 14 }, (_, i, n = phone ? 7 : 14) => D.add(end, i - n + 1)), lost = MPE.missing(D.add(today, -30), D.add(today, -1)), hist = (I.by.get(date) || []).filter(r => MPE.hist(r) && (r.contractor || CL[0]) === c);
+  const cols = g => ['day', ...(nt ? ['night'] : []), ...(g === 'Equipment' || il ? ['idle'] : [])], hd = { day: () => g => g === 'Equipment' ? L('Working', 'عاملة') : nt ? L('Day', 'نهاري') : L('Number', 'العدد'), night: () => () => L('Night', 'ليلي'), idle: () => g => g === 'Equipment' ? L('Idle', 'متوقفة') : L('Idle', 'متوقف') };
+  const row = (r, g) => { const y = V.get(r.v) || {}, p = P.get(r.v), many = y.n > 1, pv = p ? N(p.day) + N(p.night) : 0, open = y.remarks || (u.no[c] || []).includes(r.v);
+    return `<tr data-r="${h(r.v)}" data-g="${h(g)}" data-day="${date}" data-who="${h(c)}" class="${y.dr ? 'dr' : ''}"><th scope="row" class="rn"><span title="${h(r.v)}">${h(listVal('resources', r.v))}</span>${many ? `<button type="button" class="lnk" data-many>${fmtN(y.n)} ${L('records', 'سجلات')}</button>` : ed ? `<button type="button" class="mpn-b ${y.remarks ? 'on' : ''}" data-nb tabindex="-1" title="${h(L('Note', 'ملاحظة'))}" aria-label="${h(L('Note', 'ملاحظة'))}">${ic('pen')}</button>` : ''}${open && !many ? `<input class="in mpn" dir="auto" data-f="remarks" maxlength="300" placeholder="${h(L('Note', 'ملاحظة'))}" value="${h(y.remarks || '')}" ${ed ? '' : 'disabled'}>` : ''}</th>
+      ${cols(g).map(k => `<td class="n"><input class="in" type="text" inputmode="numeric" autocomplete="off" data-f="${k}" value="${h(y[k] ?? '')}" ${ed && !many ? '' : 'disabled'} aria-label="${h(`${listVal('resources', r.v)} – ${hd[k]()(g)}`)}"></td>`).join('')}${nt ? '<td class="n t1" data-rt></td>' : ''}${pd ? `<td class="n pv">${p && MPE.any(p) ? (ed && !many ? `<button type="button" data-pv tabindex="-1" title="${h(L('Take this number', 'استخدام هذا العدد'))}">${fmtN(pv)}${N(p.idle) ? `<small>+${fmtN(p.idle)}</small>` : ''}</button>` : fmtN(pv)) : ''}</td>` : ''}</tr>`; };
+  const card = (g, R) => `<section class="mpk1 g-${h(g)}" data-gc="${h(g)}"><header><h3>${MPE.gl(g)}</h3><b data-sub1="${h(g)}"></b><span class="sp"></span>${ed && g !== 'x' ? `<select class="in" data-addr aria-label="${h(L('Add from the list', 'إضافة من القائمة'))}"></select>` : ''}</header>
+      <table class="mpg"><thead><tr><th>${g === 'Equipment' ? L('Equipment', 'المعدة') : L('Position', 'الوظيفة')}</th>${cols(g).map(k => `<th class="n">${hd[k]()(g)}</th>`).join('')}${nt ? `<th class="n">${T('total')}</th>` : ''}${pd ? `<th class="n pv"${TIP.a(L('Last recorded day', 'آخر يوم مسجل'), `${D.fmt(pd)} · ${D.dow(pd)}`, L('Click a number to take it.', 'اضغط على الرقم لاستخدامه.'))}><bdi dir="ltr">${h(D.dm(pd))}</bdi></th>` : ''}</tr></thead><tbody>${R.map(r => row(r, g)).join('')}</tbody></table><div class="mpe0" data-e0 hidden>${L('Nothing in use: add from the list above.', 'لا يوجد مستخدم حالياً: أضف من القائمة أعلاه.')}</div></section>`;
+  v.innerHTML = MPE.head(v, L('Actual manpower by trade and equipment by type, for every contractor and day.', 'العمالة الفعلية حسب الوظيفة والمعدات حسب النوع، لكل مقاول ولكل يوم.')) +
+    `<div class="mpb"><div class="mpb-d"><button type="button" class="btn sm" data-dn="-1" aria-label="${h(L('The day before', 'اليوم السابق'))}">${S.lang === 'ar' ? '›' : '‹'}</button><input class="in" type="date" value="${date}" data-md aria-label="${h(T('date'))}"><button type="button" class="btn sm" data-dn="1" aria-label="${h(L('The next day', 'اليوم التالي'))}">${S.lang === 'ar' ? '‹' : '›'}</button><b>${D.dow(date)}</b><span data-dst></span></div>
+      ${lost.length ? `<button type="button" class="mpmiss" data-lost="${lost[lost.length - 1]}"${TIP.a(L('Working days without a record', 'أيام عمل بدون تسجيل'), ...lost.slice(-12).map(d => `${D.fmt(d)} · ${D.dow(d)}`))}>${ic('warn')}${L('Not recorded in 30 days', 'غير مسجل خلال 30 يوماً')}: <b>${fmtN(lost.length)}</b></button>` : ''}<span class="sp"></span>
+      ${ed ? `<button class="btn" data-cp>${ic('copy')}${L('Copy a day', 'نسخ يوم')}</button><button class="btn pri" data-sd>${ic('check')}${T('save')}<i data-nd></i></button><button class="btn" data-sn title="${h(L('Save and open the next day', 'حفظ وفتح اليوم التالي'))}">${L('Save, next day', 'حفظ والتالي')}</button>` : ''}</div>
+    <div class="mps1"><div class="mps2" role="group" aria-label="${h(L('Days', 'الأيام'))}">${strip.map(d => `<button type="button" data-dd="${d}" class="${d === date ? 'on' : ''}"><i>${D.dow(d)}</i><b dir="ltr">${D.dm(d)}</b><small></small></button>`).join('')}</div><div class="mpt1" data-tl></div></div>
+    <div class="dx-bar mpc1">${CL.length > 1 ? CL.length < 9 && !phone ? `<div class="mpcs" role="group" aria-label="${h(T('contractor'))}">${CL.map(x => `<button type="button" data-ctr="${h(x)}" class="${x === c ? 'on' : ''}" aria-pressed="${x === c}">${h(listVal('contractors', x))}<b data-cn="${h(x)}"></b></button>`).join('')}</div>` : `<select class="in" data-mc aria-label="${h(T('contractor'))}">${CL.map(x => `<option value="${h(x)}" ${x === c ? 'selected' : ''}>${h(listVal('contractors', x))}</option>`).join('')}</select>` : ''}
+      <input class="in search" data-eq placeholder="${h(L('Find a position or equipment…', 'ابحث عن وظيفة أو معدة…'))}" value="${h(u.q)}">${[['all', L('Whole list', 'كل القائمة'), !!u.all, 0], ['nt', L('Night shift', 'وردية ليلية'), nt, nt && !u.nt], ['il', L('Idle labour', 'عمالة متوقفة'), il, il && !u.il]].map(([k, l, on, lock]) => `<button type="button" class="dx-sw ${on ? 'on' : ''}" data-tg="${k}" aria-pressed="${on}" ${lock ? 'disabled' : ''}><i></i>${l}</button>`).join('')}<span class="sp" style="flex:1"></span>${MPE.hoursBtn()}</div>
+    ${hist.length ? `<div class="notice info">${ic('info')}<div>${T('opening_note')} (${hist.map(r => `${listVal('resources', r.resource)}: ${fmtN(N(r.day) + N(r.night))}`).join(' · ')})</div></div>` : ''}
+    <div class="mpgs">${MPE.TY.map(g => card(g, all.filter(r => MPE.type(r.v, V.get(r.v)) === g))).join('')}${(x => x.length ? card('x', x) : '')(all.filter(r => !MPE.TY.includes(MPE.type(r.v, V.get(r.v)))))}</div>`;
+  const qa = s => [...v.querySelectorAll(s)], q1 = s => v.querySelector(s), on = (s, f) => { const b = q1(s); if (b) b.onclick = f; }, TR = qa('tr[data-r]');
+  const paint = () => {   // everything that is counted from the numbers on screen
+    const W = MPE.W(), Y = MPE.vals(date, c), t = MPE.tot(date), G = {}, df = (a, b) => b === undefined ? '' : a === b ? L('as the last day', 'مثل آخر يوم') : `<span class="${a > b ? 'up' : 'dn'}" dir="ltr">${a > b ? '+' : '−'}${fmtN(Math.abs(a - b))}</span> ${L('on', 'عن')} <bdi dir="ltr">${D.dm(pa)}</bdi>`, p = pT || {};
+    TR.forEach(tr => { const y = Y.get(tr.dataset.r) || {}, w = N(y.day) + N(y.night), g = G[tr.dataset.g] = G[tr.dataset.g] || { w: 0, x: 0 }, e = tr.querySelector('[data-rt]'); g.w += w; g.x += N(y.idle); if (e) e.textContent = w ? fmtN(w) : ''; tr.classList.toggle('has', MPE.any(y)); tr.classList.toggle('dr', !!y.dr); });
+    qa('[data-sub1]').forEach(e => { const g = G[e.dataset.sub1] || { w: 0, x: 0 }; e.innerHTML = `${fmtN(g.w)}${g.x ? `<small>${L('idle', 'متوقف')} ${fmtN(g.x)}</small>` : ''}`; });
+    q1('[data-tl]').innerHTML = [[L('Direct labour', 'عمالة مباشرة'), t.d, df(t.d, p.d)], [L('Indirect labour', 'عمالة غير مباشرة'), t.i, df(t.i, p.i)], [L('Total labour', 'إجمالي العمالة'), t.l, plan === null ? df(t.l, p.l) : `${L('P6 plan', 'مخطط P6')} ${fmtN(plan)}`], [L('Equipment working', 'معدات عاملة'), t.e, t.x ? `${L('idle', 'متوقفة')} ${fmtN(t.x)}` : df(t.e, p.e)], [L('Work hours', 'ساعات العمل'), t.h, L('labour', 'العمالة')]].map(([k, n, s]) => kpi(k, fmtN(n), s)).join('');
+    qa('[data-cn]').forEach(e => { const x = MPE.tot(date, e.dataset.cn); e.innerHTML = x.l || x.e || x.x ? `${fmtN(x.l)}${x.e + x.x ? ` <small>+ ${fmtN(x.e + x.x)} ${L('equip.', 'معدة')}</small>` : ''}` : '—'; e.parentNode.classList.toggle('dr', !!W[`${date}|${e.dataset.cn}`]); });
+    qa('[data-dd]').forEach(b => { const d = b.dataset.dd, dr = Object.keys(W).some(k => k.startsWith(d)), s = MPE.state(d), x = s === 'rec' || dr ? MPE.tot(d) : null; b.className = `${s} ${d === date ? 'on' : ''} ${dr ? 'dr' : ''}`; b.querySelector('small').textContent = x ? fmtN(x.l || x.e) : s === 'off' ? L('off', 'راحة') : s === 'fut' ? '' : '—'; b.title = `${MPE.stL(s, d)}${dr ? ` · ${L('not saved', 'غير محفوظ')}` : ''}`; });
+    const s = MPE.state(date), n = MPE.count(), days = [...new Set(Object.keys(W).map(k => k.slice(0, 10)))].sort(); q1('[data-dst]').innerHTML = `<span class="bdg ${{ rec: 'ok', miss: 'bad', now: 'warn' }[s] || ''}">${h(MPE.stL(s, date))}</span>${n ? ` <span class="bdg warn">${L('Not saved', 'غير محفوظ')}${days.length > 1 || days[0] !== date ? `: ${days.map(D.fmt).join('، ')}` : ''}</span>` : ''}`;
+    const nd = q1('[data-nd]'); if (nd) nd.textContent = n ? fmtN(n) : '';
+  };
+  const show = () => { const q = IMP.norm(u.q); qa('[data-gc]').forEach(k => { let n = 0; const rest = []; k.querySelectorAll('tr[data-r]').forEach(tr => { const rs = tr.dataset.r, on_ = q ? IMP.norm(rs).includes(q) || IMP.norm(listVal('resources', rs)).includes(q) : u.all || used.has(rs) || V.has(rs) || tr.classList.contains('has'); tr.hidden = !on_; if (on_) n++; else rest.push(rs); });
+      k.querySelector('.mpg').hidden = !n; k.querySelector('[data-e0]').hidden = !!n || !!q; k.hidden = !!q && !n; const s = k.querySelector('[data-addr]'); if (s) { s.hidden = !rest.length || !!q; s.innerHTML = `<option value="">+ ${L('Add', 'إضافة')}</option>` + rest.map(x => `<option value="${h(x)}">${h(listVal('resources', x))}</option>`).join(''); } }); };
+  paint(); show();
+  const put = (i, x) => { const rs = i.closest('tr').dataset.r, f = i.dataset.f; x = f === 'remarks' ? x : MPE.digits(x); if (i.value !== x) i.value = x; MPE.set(date, c, rs, f, x === '' ? '' : f === 'remarks' ? x : Number(x)); };
+  const nums = f => qa(`tr[data-r]:not([hidden]) input[data-f${f ? `="${f}"` : ''}]:not(:disabled)`).filter(i => i.dataset.f !== 'remarks');
+  qa('input[data-f]').forEach(i => { i.oninput = () => { put(i, i.value); paint(); }; if (i.dataset.f === 'remarks') return; i.onfocus = () => i.select();
+    i.onkeydown = e => { const up = e.key === 'ArrowUp'; if (!up && e.key !== 'ArrowDown' && e.key !== 'Enter') return; e.preventDefault(); const A_1 = nums(i.dataset.f), n = A_1[A_1.indexOf(i) + (up ? -1 : 1)]; if (n) n.focus(); else if (e.key === 'Enter' && q1('[data-sd]')) q1('[data-sd]').focus(); };
+    i.onpaste = e => { const t = (e.clipboardData || window.clipboardData).getData('text'); if (!/[\t\n]/.test(t.trim())) return; e.preventDefault(); const R = t.replace(/\r/g, '').replace(/\n$/, '').split('\n').map(x => x.split('\t')), T_ = [...i.closest('tbody').querySelectorAll('tr[data-r]:not([hidden])')], a = T_.indexOf(i.closest('tr')); let n = 0, out = 0;
+      R.forEach((r, j) => { const tr = T_[a + j]; if (!tr) { out++; return; } const B = [...tr.querySelectorAll('td input[data-f]')], b = B.findIndex(x => x.dataset.f === i.dataset.f); r.forEach((x, k) => { const y = B[b + k]; if (y && !y.disabled) { put(y, x); n++; } }); }); paint(); toast(`${L('Pasted', 'تم لصق')} ${fmtN(n)}${out ? ` · ${fmtN(out)} ${L('rows did not fit', 'صف زائد لم يُلصق')}` : ''}`, out ? 'warn' : 'ok'); }; });
+  const day = d => { if (!D.valid(d) || d === date) return; S.ui.mpDate = d; render(true); };
+  qa('[data-dd]').forEach(b => b.onclick = () => day(b.dataset.dd)); qa('[data-dn]').forEach(b => b.onclick = () => day(D.add(date, Number(b.dataset.dn)))); q1('[data-md]').onchange = e => day(e.target.value); on('[data-lost]', () => day(q1('[data-lost]').dataset.lost));
+  const ctr = x => { S.ui.mpCtr = x; render(true); }; qa('[data-ctr]').forEach(b => b.onclick = () => ctr(b.dataset.ctr)); if (q1('[data-mc]')) q1('[data-mc]').onchange = e => ctr(e.target.value);
+  q1('[data-eq]').oninput = e => { u.q = e.target.value; show(); }; qa('[data-tg]').forEach(b => b.onclick = () => { const k = b.dataset.tg; u[k] = !u[k]; render(true); });
+  qa('[data-addr]').forEach(s => s.onchange = () => { const x = s.value; if (!x) return; (u.xt[c] = u.xt[c] || []).push(x); used.add(x); show(); const tr = TR.find(t => t.dataset.r === x); if (tr) tr.querySelector('td input').focus(); });
+  qa('[data-nb]').forEach(b => b.onclick = () => { const tr = b.closest('tr'), i = tr.querySelector('.mpn'); if (i) return i.focus(); (u.no[c] = u.no[c] || []).push(tr.dataset.r); render(true); const j = [...document.querySelectorAll('#view tr[data-r]')].find(t => t.dataset.r === tr.dataset.r); if (j && j.querySelector('.mpn')) j.querySelector('.mpn').focus(); });
+  qa('[data-pv]').forEach(b => b.onclick = () => { const tr = b.closest('tr'), p = P.get(tr.dataset.r); MPE.FD.forEach(f => { const i = tr.querySelector(`[data-f=${f}]`), x = N(p[f]) ? N(p[f]) : ''; if (i) i.value = x; MPE.set(date, c, tr.dataset.r, f, x); }); if (N(p.night) && !nt) return render(true); paint(); });
+  qa('[data-many]').forEach(b => b.onclick = () => MPE.log(date, b.closest('tr').dataset.r));
+  on('[data-cp]', () => MPE.copyDlg(date, c)); on('[data-sd]', async () => { if (await MPE.save()) render(true); }); on('[data-sn]', async () => { if (MPE.dirty() && !await MPE.save()) return; S.ui.mpDate = D.add(date, 1); render(true); });
+  MPE.wire(v, () => MPE.xday(date));
+};
+/* ================= month sheet: trades × days ================= */
+Object.assign(MPE, {
+  month(ym) {
+    const f = MPF.st(), ms = MPE.ui().ms, rows = MPF.rows('date').filter(r => r.date.startsWith(ym) && !MPE.hist(r)), n = Number(monthEnd(ym + '-01').slice(8)), days = Array.from({ length: n }, (_, i) => `${ym}-${String(i + 1).padStart(2, '0')}`), M = new Map(), at = r => ms === 'h' ? MP_H.wh(r) : ms === 'i' ? N(r.idle) : N(r.day) + N(r.night);
+    rows.forEach(r => { const x = at(r); if (!x) return; const k = r.resource, y = M.get(k) || M.set(k, { rs: k, t: MPF.get(r, 'type'), v: new Map() }).get(k); y.v.set(r.date, (y.v.get(r.date) || 0) + x); });
+    const fin = y => { const a = [...y.v.values()]; y.sum = a.reduce((p, q) => p + q, 0); y.avg = a.length ? y.sum / a.length : 0; y.max = Math.max(0, ...a); return y; }, tot = (l, L) => { const y = { l, v: new Map() }; L.forEach(r => r.v.forEach((x, d) => y.v.set(d, (y.v.get(d) || 0) + x))); return fin(y); }, ord = new Map(MPE.list().map((r, i) => [r.v, i]));
+    const G = [...MPE.TY, 'Not in list'].map(t => ({ t, R: [...M.values()].filter(y => y.t === t).map(fin).sort((a, b) => (ord.get(a.rs) ?? 999) - (ord.get(b.rs) ?? 999)) })).filter(g => g.R.length); G.forEach(g => { g.T = tot(MPE.gl(g.t), g.R); });
+    return { ym, days, G, lab: tot(LBL('Total labour', 'إجمالي العمالة'), G.filter(g => g.t === 'Direct' || g.t === 'Indirect').flatMap(g => g.R)), mx: Math.max(1, ...G.flatMap(g => g.R.map(r => r.max))), f };
+  },
+  ym() { const u = MPE.ui(); return u.ym = u.ym || (MPE.idx().last || todayISO()).slice(0, 7); },
+  ymL: ym => `${S.lang === 'ar' ? ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'][+ym.slice(5) - 1] : D.MON[+ym.slice(5) - 1]} ${ym.slice(0, 4)}`,
+  msL: () => ({ w: LBL('Working', 'العاملون'), h: LBL('Work hours', 'ساعات العمل'), i: LBL('Idle', 'المتوقف') }[MPE.ui().ms])
+});
+PAGES.mpm = v => {
+  const u = MPE.ui(), ym = MPE.ym(), L = LBL, K = ['type', 'res', 'ctr'], X = MPE.month(ym), fx = (x, d = 0) => x ? fmtN(x, d) : '', mv = n => { const d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5) - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+  const cells = (y, heat) => X.days.map(d => { const x = y.v.get(d); return `<td class="n ${MPE.state(d)}"${heat && x ? ` style="--q:${Math.round(6 + 26 * x / X.mx)}%"` : ''}>${fx(x)}</td>`; }).join('') + `<td class="n s">${fx(y.sum)}</td><td class="n s">${fx(y.avg, 1)}</td><td class="n s">${fx(y.max)}</td>`;
+  v.innerHTML = MPE.head(v, L('The whole month on one sheet; click a day to open it in the daily entry.', 'الشهر كاملاً في كشف واحد؛ اضغط على أي يوم لفتحه في الإدخال اليومي.'), { t: `${L('Month sheet', 'كشف الشهر')} · ${MPE.ymL(ym)}` }) +
+    MPE.bar(K, `<span class="mpb-d"><button type="button" class="btn sm" data-ym="${mv(-1)}" aria-label="${h(L('The month before', 'الشهر السابق'))}">${S.lang === 'ar' ? '›' : '‹'}</button><input class="in" type="month" data-ymi value="${ym}" aria-label="${h(L('Month', 'الشهر'))}"><button type="button" class="btn sm" data-ym="${mv(1)}" aria-label="${h(L('The next month', 'الشهر التالي'))}">${S.lang === 'ar' ? '‹' : '›'}</button></span>${MPE.seg('ms', u.ms, [['w', L('Working', 'العاملون')], ['h', L('Work hours', 'ساعات العمل')], ['i', L('Idle', 'المتوقف')]])}`) +
+    (X.G.length ? `<div class="tw mpw mpm-w"><table class="t mpm"><thead><tr><th class="k">${L('Position / equipment', 'الوظيفة / المعدة')}</th>${X.days.map(d => `<th class="n ${MPE.state(d)}"><button type="button" data-dd="${d}" title="${h(`${D.dow(d)} · ${MPE.stL(MPE.state(d), d)}`)}"><i>${D.dow(d).replace(/^ال/, '').slice(0, S.lang === 'ar' ? 3 : 2)}</i>${+d.slice(8)}</button></th>`).join('')}<th class="n s">${T('total')}</th><th class="n s">${L('Avg / day', 'متوسط اليوم')}</th><th class="n s">${L('Peak', 'أعلى يوم')}</th></tr></thead>
+      <tbody>${X.G.map(g => `<tr class="gh"><th class="k">${h(g.T.l)}</th>${cells(g.T)}</tr>${g.R.map(r => `<tr><th class="k" title="${h(r.rs)}">${h(listVal('resources', r.rs))}</th>${cells(r, 1)}</tr>`).join('')}`).join('')}</tbody><tfoot><tr><th class="k">${h(X.lab.l)}</th>${cells(X.lab)}</tr></tfoot></table></div><div class="pg mpl1"><span><i class="miss"></i>${L('Working day without a record', 'يوم عمل بدون تسجيل')}</span><span><i class="off"></i>${L('Day off', 'يوم راحة')}</span><span>${L('Average = over the days recorded', 'المتوسط على الأيام المسجلة')}</span></div>`
+      : `<div class="card empty">${L('Nothing recorded in this month within the filters.', 'لا يوجد تسجيل في هذا الشهر ضمن الفلاتر الحالية.')}</div>`);
+  const set = x => { if (/^\d{4}-\d{2}$/.test(x)) { u.ym = x; render(true); } }; MPE.wbar(v, K); v.querySelectorAll('[data-ym]').forEach(b => b.onclick = () => set(b.dataset.ym)); v.querySelector('[data-ymi]').onchange = e => set(e.target.value); v.querySelectorAll('[data-ms]').forEach(b => { if (b.closest('.dx-seg')) b.onclick = () => { u.ms = b.dataset.ms; render(true); }; });
+  v.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => MPE.open(b.dataset.dd, MPF.st().ctr.length === 1 ? MPF.st().ctr[0] : '')); MPE.wire(v, () => MPE.xmonth(ym)); mpFit(v);
+};
+/* ================= summary by day, report week, month ================= */
+Object.assign(MPE, {
+  sums(rows) {
+    const per = MPE.ui().per, f = MPF.st(), A = MPF.daily(rows); if (per === 'day') { if (MPF.KEYS.some(k => f[k].length) || !A.length) return A; const t = D.add(todayISO(), -1), to = f.to && f.to < t ? f.to : t; return [...A, ...MPE.missing(f.from || A[0].date, to).filter(d => !A.some(x => x.date === d)).map(date => ({ date, miss: 1, direct: 0, indirect: 0, dH: 0, iH: 0, eqW: 0, eqI: 0 }))].sort((a, b) => a.date.localeCompare(b.date)); }
+    const G = new Map(); A.forEach(d => { const p = HSF.period(d.date, per), x = G.get(p.k) || G.set(p.k, { from: p.from, to: p.to, n: 0, pk: 0, direct: 0, indirect: 0, dH: 0, iH: 0, eqW: 0, eqI: 0 }).get(p.k), l = d.direct + d.indirect; if (l > 0) x.n++; x.pk = Math.max(x.pk, l); ['direct', 'indirect', 'dH', 'iH', 'eqW', 'eqI'].forEach(k => { x[k] += d[k]; }); }); return [...G.values()].sort((a, b) => a.from.localeCompare(b.from));
+  },
+  scols(R, s) { const per = MPE.ui().per, day = per === 'day', L = LBL, n = (t, k, w, tip, f) => ({ h: t, n: 1, w, v: r => r.miss ? '' : fmtN(k(r)), x: r => r.miss ? '' : k(r), f: f === undefined ? fmtN(sum(R, k)) : f, t: tip }), lab = R.filter(r => r.direct + r.indirect > 0), nd = s.days.filter(d => d.direct + d.indirect > 0).length, avg = nd ? (s.dMD + s.iMD) / nd : 0;
+    return [day ? { h: L('Date', 'التاريخ'), w: '10%', v: r => D.fmt(r.date), x: r => ({ d: r.date }), xw: 13, f: `${T('total')} (${fmtN(s.days.length)} ${L('days', 'يوم')})`, t: L('Day with records; click a day for its daily entry.', 'يوم له سجلات؛ انقر اليوم لفتح إدخاله اليومي.') } : { h: per === 'month' ? L('Month', 'الشهر') : L('Report week', 'أسبوع التقرير'), w: '17%', v: r => per === 'month' ? MPE.ymL(r.from.slice(0, 7)) : `${D.fmt(r.from)} ${L('→', 'إلى')} ${D.fmt(r.to)}`, x: r => per === 'month' ? MPE.ymL(r.from.slice(0, 7)) : `${r.from} – ${r.to}`, f: `${T('total')} (${fmtN(R.length)})` },
+      day ? { h: L('Day', 'اليوم'), w: '11%', v: r => r.miss ? `${D.dow(r.date)} <span class="bdg bad">${L('Not recorded', 'غير مسجل')}</span>` : D.dow(r.date), x: r => r.miss ? `${D.dow(r.date)} – ${L('Not recorded', 'غير مسجل')}` : D.dow(r.date), f: '' } : n(L('Days recorded', 'أيام مسجلة'), r => r.n, '8%'),
+      n(L('Direct labour', 'عمالة مباشرة'), r => r.direct, '9%', L('Σ day + night shift of direct labour.', 'مجموع النهاري + الليلي للعمالة المباشرة.')), n(L('Indirect labour', 'عمالة غير مباشرة'), r => r.indirect, '9%', L('Σ day + night shift of indirect labour.', 'مجموع النهاري + الليلي للعمالة غير المباشرة.')),
+      Object.assign(n(L('Total labour', 'إجمالي العمالة'), r => r.direct + r.indirect, '9%'), { v: r => r.miss ? '' : `<b>${fmtN(r.direct + r.indirect)}</b>` }), ...(day ? [] : [n(L('Average / day', 'المتوسط / يوم'), r => r.n ? Math.round((r.direct + r.indirect) / r.n) : 0, '8%', L('Man-days ÷ days recorded.', 'اليوميات ÷ الأيام المسجلة.'), fmtN(avg)), n(L('Peak day', 'أعلى يوم'), r => r.pk, '8%', '', fmtN(Math.max(0, ...lab.map(r => r.pk))))]),
+      n(L('Work hours', 'ساعات العمل'), r => r.dH + r.iH, '9%', L('Labour man-days × day / night hours.', 'يوميات العمالة × ساعات النهاري / الليلي.')), n(L('Equipment working', 'معدات عاملة'), r => r.eqW, '8%'), n(L('Equipment idle', 'معدات متوقفة'), r => r.eqI, '8%')]; }
+});
+PAGES.mps = v => {
+  const u = MPE.ui(), L = LBL, K = MPF.KEYS, rows = MPF.rows(), s = MPF.stats(rows), R = MPE.sums(rows), day = u.per === 'day'; v.innerHTML = MPE.head(v, L('Totals of the records within the filters.', 'إجماليات السجلات ضمن الفلاتر.'), { adm: 1, t: L('Summary', 'الملخص') }); const adm = !!S.ui.mpAdm, mx = Math.max(1, ...R.map(r => r.direct + r.indirect)), nd = s.days.filter(d => d.direct + d.indirect > 0).length;
+  const C = [...MPE.scols(R, s), { h: L('Labour (direct | indirect)', 'العمالة (مباشرة | غير مباشرة)'), v: r => r.miss ? '' : `<div class="mpbar" style="width:${Math.max(2, (r.direct + r.indirect) / mx * 100)}%"><i class="d" style="flex:${r.direct}"></i><i class="i" style="flex:${r.indirect}"></i></div>`, f: `${L('Average per working day', 'متوسط يوم العمل')}: <b>${fmtN(nd ? (s.dMD + s.iMD) / nd : 0)}</b>` }, ...(adm && day ? [{ h: L('Delete', 'حذف'), w: '5%', c: 'ac', v: r => r.miss ? '' : `<button class="ib del" data-del="${r.date}" title="${h(L('Delete the records of this date', 'حذف سجلات هذا التاريخ'))}">${ic('trash')}</button>` }] : [])];
+  v.insertAdjacentHTML('beforeend', MPE.bar(K, MPE.seg('per', u.per, [['day', L('By day', 'باليوم')], ['week', L('By report week', 'بأسبوع التقرير')], ['month', L('By month', 'بالشهر')]]) + MPE.dates()) + `<div class="mpk">${MPF.cards(s).map(([k, x, y], i) => kpi(k, x, y ? `<span>${y}</span>` : '', '', CTIP('mp', i))).join('')}</div>` +
+    (R.length ? MPE.tbl(C, R.slice().reverse(), { cls: r => r.miss ? 'cl ms' : 'cl', at: r => day ? `data-d="${r.date}"` : `data-a="${r.from}" data-b="${r.to}"` }) : `<div class="card empty">${T('none')}</div>`)); MPE.wbar(v, K); MPE.wire(v, () => MPE.xtb('mps', `${L('Manpower and equipment summary', 'ملخص العمالة والمعدات')}`, MPE.scols(R, s), R));
+  v.querySelectorAll('.dx-seg [data-per]').forEach(b => b.onclick = () => { u.per = b.dataset.per; render(true); }); mpFit(v);
+  v.querySelectorAll('tr[data-d]').forEach(t => t.onclick = e => { if (!e.target.closest('[data-del]')) MPE.open(t.dataset.d); }); v.querySelectorAll('tr[data-a]').forEach(t => t.onclick = () => { const f = MPF.st(); f.from = t.dataset.a; f.to = t.dataset.b; u.per = 'day'; render(true); });
+  v.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const d = b.dataset.del, del = rows.filter(r => r.date === d), fn = MPF.note().filter(x => !x.startsWith(L('Date', 'التاريخ')));
+    if (!del.length || !(await confirmBox(`${L('Delete every record of', 'حذف كل سجلات يوم')} <b>${D.fmt(d)}</b> (${fmtN(del.length)} ${L('records', 'سجل')})${fn.length ? `<div class="tiny muted" style="margin-top:6px">${L('Within the filters', 'ضمن الفلاتر')}: ${h(fn.join(' · '))}</div>` : ''}`, T('del'), true))) return; mpDelete(del, `${D.fmt(d)}`); });
+};
+/* ================= by trade / equipment, by contractor ================= */
+Object.assign(MPE, {
+  byCtr(rows) { const M = new Map(); rows.forEach(r => { if (MPE.hist(r)) return; const k = MPF.get(r, 'ctr'), x = M.get(k) || M.set(k, { k, L: [] }).get(k); x.L.push(r); }); return [...M.values()].map(x => { const s = MPF.stats(x.L), l = s.days.filter(d => d.direct + d.indirect > 0); return Object.assign(x, { s, n: s.days.length, md: s.dMD + s.iMD, h: s.dMH + s.iMH, avg: l.length ? (s.dMD + s.iMD) / l.length : 0, pk: Math.max(0, ...l.map(d => d.direct + d.indirect)) }); }).sort((a, b) => b.md - a.md || b.s.eMD - a.s.eMD); },
+  tcols(R) { const L = LBL, n = (t, k, w, f, d = 0, tip) => ({ h: t, n: 1, w, v: r => fmtN(k(r), d), x: r => d ? +k(r).toFixed(d) : k(r), f: f === undefined ? fmtN(sum(R, k)) : f, t: tip });
+    return MPE.ui().by === 'ctr' ? [{ h: L('Contractor', 'المقاول'), v: r => h(MPF.label('ctr', r.k)), x: r => MPF.label('ctr', r.k), xw: 30, f: `${T('total')} (${fmtN(R.length)})` }, n(L('Days recorded', 'أيام مسجلة'), r => r.n, '8%', ''), n(L('Direct man-days', 'يوميات مباشرة'), r => r.s.dMD, '9%'), n(L('Indirect man-days', 'يوميات غير مباشرة'), r => r.s.iMD, '9%'), n(L('Total man-days', 'إجمالي اليوميات'), r => r.md, '9%'), n(L('Work hours', 'ساعات العمل'), r => r.h, '9%'), n(L('Average / day', 'المتوسط / يوم'), r => r.avg, '9%', '', 1, L('Man-days ÷ days with labour.', 'اليوميات ÷ الأيام التي بها عمالة.')), n(L('Peak day', 'أعلى يوم'), r => r.pk, '8%', ''), n(L('Equipment-days', 'يوميات المعدات'), r => r.s.eMD, '9%'), n(L('Equipment idle', 'معدات متوقفة'), r => r.s.eI, '9%')]
+      : [{ h: L('Position / equipment', 'الوظيفة / المعدة'), v: r => h(listVal('resources', r.res)), x: r => listVal('resources', r.res), xw: 34, f: `${T('total')} (${fmtN(R.length)})` }, { h: L('Type', 'النوع'), w: '12%', v: r => `<span class="bdg ${r.type === 'Not in list' ? 'bad' : ''}">${h(E(r.type))}</span>`, x: r => E(r.type), xw: 16, f: '' }, n(L('Days recorded', 'أيام مسجلة'), r => r.n, '9%', ''), n(L('Man-days', 'اليوميات'), r => r.md, '10%', undefined, 0, L('Day + night shift.', 'النهاري + الليلي.')), n(L('Average / day', 'المتوسط / يوم'), r => r.avg, '9%', '', 1, L('Man-days ÷ days recorded.', 'اليوميات ÷ الأيام المسجلة.')), n(L('Peak day', 'أعلى يوم'), r => r.peak, '9%', ''), n(L('Work hours', 'ساعات العمل'), r => r.wh, '10%'), n(L('Idle', 'متوقف'), r => r.idle, '8%')]; },
+  trows: rows => MPE.ui().by === 'ctr' ? MPE.byCtr(rows) : MPF.byRes(rows.filter(r => !MPE.hist(r)))
+});
+PAGES.mpt = v => {
+  const u = MPE.ui(), L = LBL, K = MPF.KEYS, rows = MPF.rows(), R = MPE.trows(rows), C = MPE.tcols(R), ttl = u.by === 'ctr' ? L('Manpower by contractor', 'العمالة والمعدات حسب المقاول') : L('Manpower by trade', 'العمالة والمعدات حسب الوظيفة');
+  v.innerHTML = MPE.head(v, L('Man-days, average and peak within the filters; click a row for its records.', 'اليوميات والمتوسط والذروة ضمن الفلاتر؛ اضغط على الصف لعرض سجلاته.'), { t: ttl }) + MPE.bar(K, MPE.seg('by', u.by, [['res', L('By trade', 'حسب الوظيفة')], ['ctr', L('By contractor', 'حسب المقاول')]]) + MPE.dates()) + (R.length ? MPE.tbl(C, R, { cls: () => 'cl', at: r => `data-k="${h(r.res ?? r.k)}"` }) : `<div class="card empty">${T('none')}</div>`);
+  MPE.wbar(v, K); MPE.wire(v, () => MPE.xtb('mpt', ttl, C, R)); v.querySelectorAll('.dx-seg [data-by]').forEach(b => b.onclick = () => { u.by = b.dataset.by; render(true); }); v.querySelectorAll('tr[data-k]').forEach(t => t.onclick = () => { MPF.st()[u.by] = [t.dataset.k]; go('mpl'); }); mpFit(v);
+};
+/* ================= detailed log ================= */
+PAGES.mpl = v => {
+  const ed = can('manpower'), K = MPF.KEYS, rowsIn = MPF.rows(); v.innerHTML = MPE.head(v, LBL('Every record as entered: one row per trade, contractor and day.', 'كل سجل كما أُدخل: صف لكل وظيفة ومقاول ويوم.'), { adm: 1, t: T('detail_log') }); const adm = !!S.ui.mpAdm;
+  const st = S.ui.mpLog = S.ui.mpLog || { q: '', sort: { k: 'date', dir: -1 }, page: 0, sel: new Set() }; if (!(st.sel instanceof Set)) st.sel = new Set(); const cols = MP_LOGC(), C = Object.fromEntries(cols.map(x => [x.k, x]));
+  v.insertAdjacentHTML('beforeend', MPE.bar(K, `<input class="in search" placeholder="${h(LBL('Search resource, contractor, remarks…', 'بحث في المورد، المقاول، الملاحظات…'))}" value="${h(st.q)}" data-q>${MPE.dates()}`, `${adm ? `<button class="btn sm danger" data-dsel disabled>${ic('trash')}${LBL('Delete selected', 'حذف المحدد')} <span data-nsel>(0)</span></button>` : ''}${ed ? `<button class="btn sm" data-add>${ic('plus')}${T('add_rec')}</button>` : ''}`) + '<div data-tb></div>');
+  const c = v, draw = () => {
+    const q = st.q.trim().toLowerCase(); const rows = !q ? rowsIn.slice() : rowsIn.filter(r => [D.fmt(r.date), r.date, r.resource, listVal('resources', r.resource), MPF.label('ctr', MPF.get(r, 'ctr')), E(MPF.get(r, 'type')), r.remarks, r._by].some(x => String(x || '').toLowerCase().includes(q)));
+    const sk = C[st.sort.k] || C.date; rows.sort((a, b) => { const x = sk.s(a), y = sk.s(b); return (x === y ? (b.date || '').localeCompare(a.date || '') : (x > y ? 1 : -1) * st.sort.dir); }); st.view = rows.map(r => r._id);
+    const PS = 100, pages = Math.max(1, Math.ceil(rows.length / PS)); if (st.page >= pages) st.page = pages - 1; const pr = rows.slice(st.page * PS, st.page * PS + PS), tot = k => fmtN(sum(rows, r => C[k].s(r))), allSel = pr.length && pr.every(r => st.sel.has(r._id)), tb = c.querySelector('[data-tb]');
+    tb.innerHTML = rows.length ? `<div class="tw mpw mplog"><table class="t mpt"><colgroup>${adm ? '<col style="width:34px">' : ''}${cols.map(x => `<col${x.w ? ` style="width:${x.w}px"` : ''}>`).join('')}${adm ? '<col style="width:66px">' : ''}</colgroup><thead><tr>
+        ${adm ? `<th class="ck" title="${h(LBL('Select all on this page', 'تحديد كل سجلات الصفحة'))}"><input type="checkbox" data-sall ${allSel ? 'checked' : ''} aria-label="${h(LBL('Select', 'تحديد'))}"></th>` : ''}${cols.map(x => `<th class="srt ${x.n ? 'n' : ''}" data-s="${x.k}"${TIP.col('mp', x.k, x.h)}>${x.h}${st.sort.k === x.k ? (st.sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}${adm ? `<th>${LBL('Actions', 'إجراءات')}</th>` : ''}</tr></thead>
+      <tbody>${pr.map(r => `<tr class="cl ${st.sel.has(r._id) ? 'sel' : ''}" data-id="${r._id}">${adm ? `<td class="ck"><input type="checkbox" data-ck ${st.sel.has(r._id) ? 'checked' : ''} aria-label="${h(LBL('Select', 'تحديد'))}"></td>` : ''}${cols.map(x => `<td class="${x.n ? 'n' : ''} ${x.cls || ''}">${x.v(r)}</td>`).join('')}${adm ? `<td class="ac"><button class="ib" data-ed title="${h(T('edit'))}">${ic('pen')}</button><button class="ib del" data-del title="${h(T('del'))}">${ic('trash')}</button></td>` : ''}</tr>`).join('')}</tbody>
+      <tfoot><tr>${adm ? '<td></td>' : ''}<td colspan="5">${T('total')} (${fmtN(rows.length)} ${T('rows')})</td><td class="n">${tot('day')}</td><td class="n">${tot('night')}</td><td class="n">${tot('idle')}</td><td class="n">${tot('tw')}</td><td class="n">${tot('wh')}</td><td colspan="${adm ? 3 : 2}"></td></tr></tfoot></table></div>
+      <div class="pg">${fmtN(rows.length)} ${T('rows')} ${pages > 1 ? `· <button class="btn sm" data-pp ${st.page ? '' : 'disabled'}>${T('prev')}</button> ${T('page')} ${st.page + 1} ${T('of')} ${pages} <button class="btn sm" data-pn ${st.page < pages - 1 ? '' : 'disabled'}>${T('next')}</button>` : ''}</div>` : `<div class="card empty">${T('none')}</div>`;
+    const nsel = () => { const n = [...st.sel].filter(id => rows.some(r => r._id === id)).length, b = c.querySelector('[data-dsel]'); if (b) { b.disabled = !n; b.querySelector('[data-nsel]').textContent = `(${fmtN(n)})`; } }, recOf = tr => S.db.manpower.find(x => x._id === tr.dataset.id);
+    tb.querySelectorAll('[data-s]').forEach(th => th.onclick = () => { const k = th.dataset.s; st.sort = { k, dir: st.sort.k === k ? -st.sort.dir : (k === 'date' ? -1 : 1) }; draw(); });
+    tb.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = e => { if (e.target.closest('[data-ck],[data-del]')) return; openRecord('manpower', recOf(tr), () => render(true), { ro: !adm }); });   // edit / delete in record management only
+    tb.querySelectorAll('[data-ck]').forEach(x => x.onchange = () => { const id = x.closest('tr').dataset.id; x.checked ? st.sel.add(id) : st.sel.delete(id); x.closest('tr').classList.toggle('sel', x.checked); nsel(); });
+    const sa = tb.querySelector('[data-sall]'); if (sa) sa.onchange = () => { pr.forEach(r => sa.checked ? st.sel.add(r._id) : st.sel.delete(r._id)); draw(); };
+    tb.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { const r = recOf(b.closest('tr')); if (!(await confirmBox(`${T('confirm_del')}<div class="tiny muted" style="margin-top:6px">${D.fmt(r.date)} · ${h(listVal('resources', r.resource))}</div>`, T('del'), true))) return; mpDelete([r], `${r.date} ${r.resource}`); });
+    const pp = tb.querySelector('[data-pp]'), pn = tb.querySelector('[data-pn]'); if (pp) pp.onclick = () => { st.page--; draw(); }; if (pn) pn.onclick = () => { st.page++; draw(); }; nsel(); mpFit(c);
+  };
+  MPE.wbar(v, K); c.querySelector('[data-q]').oninput = e => { st.q = e.target.value; st.page = 0; draw(); }; const ds = c.querySelector('[data-dsel]'), ad = c.querySelector('[data-add]'); if (ad) ad.onclick = () => openRecord('manpower', null, () => render(true));
+  if (ds) ds.onclick = async () => { const sel = rowsIn.filter(r => st.sel.has(r._id)); if (!sel.length || !(await confirmBox(`${LBL('Delete the selected records?', 'حذف السجلات المحددة؟')} (${fmtN(sel.length)})`, T('del'), true))) return; mpDelete(sel, LBL('selected records', 'سجلات محددة')); };
+  MPE.wire(v, () => { const byId = new Map(rowsIn.map(r => [r._id, r])); exportModule('manpower', (st.view || []).map(id => byId.get(id)).filter(Boolean)); }); draw();
+};
+/* ================= Excel: the day sheet and the month sheet, both read back by the import ================= */
+Object.assign(MPE, {
+  SH: () => [['day', LBL('Day', 'نهاري')], ['night', LBL('Night', 'ليلي')], ['idle', LBL('Idle', 'متوقف')]],
+  // contractors and trades in use on a date (last 30 days), for the blank sheets
+  inUse(date) { const o = []; MPE.ctrs(date).forEach(c => { const t = DREP.trades({ date }, c, MPE.TY, false, []), a = MPE.recs(date, c).length || (t.more > 0); if (a) t.A.forEach(r => o.push([c, r.v])); }); if (o.length) return o; const c = S.ui.mpCtr || MPF.ctr0(); return MPE.list().map(r => [c, r.v]); },
+  how: () => S.lang === 'ar' ? ['طريقة التعبئة', '1. اختر الوظيفة أو المعدة والمقاول من القوائم المنسدلة، واكتب الأعداد بأرقام صحيحة.', '2. كشف اليوم: صف لكل وظيفة ومقاول. كشف الشهر: كل يوم في عمود، والشهر مكتوب أعلى الكشف ويمكن تغييره.', '3. الخانة الفارغة لا تغيّر المسجل في المنصة. لحذف عدد مسجل اكتب 0.', '4. يمكن إضافة صفوف جديدة أسفل الجدول، ولا يهم ترتيبها.', '5. في المنصة: العمالة والمعدات ← استيراد Excel، ثم راجع النتيجة قبل الضغط على «استيراد».']
+    : ['How to fill the sheet', '1. Choose the position or equipment and the contractor from the drop-down lists, and type whole numbers.', '2. Day sheet: one row per trade and contractor. Month sheet: every day is a column; the month stands above the table and may be changed.', '3. An empty cell changes nothing in the platform. To remove a recorded number, type 0.', '4. New rows may be added under the table, in any order.', '5. On the platform: Manpower & Equipment → Import Excel, check the result, then press Import.'],
+  async book(fn, ref, sh, sub) {   // the sheet + its lists + the instructions; sh.li = [column of the contractor, column of the resource, column of the shift]
+    const rtl = S.lang === 'ar', A = [[LBL('Contractor', 'المقاول'), ...MPE.ctrs('').map(c => listVal('contractors', c))], [LBL('Position / equipment', 'الوظيفة / المعدة'), ...MPE.list().map(r => listVal('resources', r.v))], [LBL('Shift', 'البيان'), ...MPE.SH().map(x => x[1])]], mx = Math.max(...A.map(a => a.length)), cn = XLSXW.colName, last = sh.rows.length + 500, a = sh.top + 1, no = LBL('This value is not in the lists of the platform; the row will not be imported.', 'هذه القيمة ليست في قوائم المنصة ولن يُستورد الصف.');
+    sh.rows.slice(0, sh.top - 1).forEach(r => { while (r.length < sh.widths.length) r.push({ v: null, x: 0 }); });   // the title rows without the boxes of the columns
+    sh.validations = [...sh.li.map((k, i) => k === null ? null : { sqref: `${cn(k)}${a}:${cn(k)}${last}`, ref: `Lists!$${cn(i)}$2:$${cn(i)}$${A[i].length}`, warn: 1, err: no, ttl: A[i][0] }).filter(Boolean), { type: 'whole', op: 'greaterThanOrEqual', sqref: `${cn(sh.num[0])}${a}:${cn(sh.num[1])}${last}`, ref: '0', err: LBL('A whole number, 0 or more.', 'عدد صحيح، صفر أو أكثر.'), ttl: LBL('Number', 'العدد') }];
+    const blob = await XLSXW.build([Object.assign({ rtl, land: 1 }, sh), { name: LBL('Instructions', 'التعليمات'), rows: MPE.how().map((x, i) => [{ v: x, x: i ? 24 : 25 }]), widths: [110], rtl, rtlView: rtl }, { name: 'Lists', rows: Array.from({ length: mx }, (_, i) => A.map(l => l[i] ?? null)), styles: { headerRows: [0] }, widths: [32, 40, 14], rtl, rtlView: rtl }]); saveOutput(FN.name(fn, 'xlsx', ref), blob, sub);
+  },
+  xday(date, blank) {
+    if (!blank && MPE.dirty()) toast(LBL('Entries not saved yet are not in the file', 'الإدخالات غير المحفوظة لا تظهر في الملف'), 'warn'); const F_ = MOD.manpower.F, R = blank ? MPE.inUse(date).map(([c, rs]) => [c, rs, {}]) : MPE.ctrs(date).flatMap(c => [...MPE.vals(date, c, true)].map(([rs, y]) => [c, rs, y])), o = new Map(MPE.list().map((r, i) => [r.v, i])), hd = [FL(F_.date), FL(F_.contractor), LBL('Position / equipment', 'الوظيفة / المعدة'), FL(F_.type), FL(F_.day), FL(F_.night), FL(F_.idle), FL(F_.remarks)]; if (!R.length) return toast(LBL('Nothing recorded on this day', 'لا يوجد تسجيل في هذا اليوم'), 'bad');
+    if (!blank) { const C = MPE.ctrs(date); R.sort((a, b) => C.indexOf(a[0]) - C.indexOf(b[0]) || (o.get(a[1]) ?? 999) - (o.get(b[1]) ?? 999)); } const n = x => isNum(x) ? N(x) : null;
+    return MPE.book('mpd', D.fmt(date).replace(/[\u2066-\u2069]/g, ''), { name: LBL('Day sheet', 'كشف اليوم'), top: 3, li: [1, 2, null], num: [4, 6], rows: [[{ v: `${LBL('Daily manpower and equipment', 'كشف العمالة والمعدات اليومي')} – ${D.dow(date)}`, s: 'ttl' }], [{ v: `${S.db.project.number} · ${S.db.project.code}`, s: 'note' }], hd.map((x, i) => ({ v: x, x: i === 3 ? 20 : i > 3 && i < 7 ? 18 : 17 })), ...R.map(([c, rs, y]) => [{ d: date }, listVal('contractors', c), listVal('resources', rs), { v: E(MPE.type(rs, y) || 'Not in list'), x: 21 }, n(y.day), n(y.night), n(y.idle), y.remarks || null])], from: 3, colStyles: [15, 14, 14, 21, 7, 7, 7, 14], widths: [13, 26, 34, 16, 12, 12, 12, 40], heights: { 2: 30 }, freeze: 'D4', titles: [1, 3] }, blank ? 'Templates' : 'Exports');
+  },
+  xmonth(ym, blank) {
+    const n = Number(monthEnd(ym + '-01').slice(8)), days = Array.from({ length: n }, (_, i) => `${ym}-${String(i + 1).padStart(2, '0')}`), M = new Map(), sh = MPE.SH(), o = new Map(MPE.list().map((r, i) => [r.v, i])); let R;
+    if (blank) { const t = todayISO(), e = days[n - 1] < t ? days[n - 1] : t; R = MPE.inUse(e).map(([c, rs]) => ({ c, rs, f: 'day', v: {} })); }
+    else { MPF.rows('date').forEach(r => { if (!r.date.startsWith(ym) || MPE.hist(r)) return; const c = MPF.get(r, 'ctr'); MPE.FD.forEach(f => { if (!N(r[f])) return; const k = `${c}|${r.resource}|${f}`, x = M.get(k) || M.set(k, { c, rs: r.resource, f, v: {} }).get(k); x.v[r.date] = N(x.v[r.date]) + N(r[f]); }); }); const C = MPE.ctrs(''); R = [...M.values()].sort((a, b) => C.indexOf(a.c) - C.indexOf(b.c) || (o.get(a.rs) ?? 999) - (o.get(b.rs) ?? 999) || MPE.FD.indexOf(a.f) - MPE.FD.indexOf(b.f)); if (!R.length) return toast(LBL('Nothing recorded in this month within the filters.', 'لا يوجد تسجيل في هذا الشهر ضمن الفلاتر الحالية.'), 'bad'); }
+    const hd = [{ v: LBL('Contractor', 'المقاول'), x: 17 }, { v: LBL('Position / equipment', 'الوظيفة / المعدة'), x: 17 }, { v: LBL('Shift', 'البيان'), x: 17 }, ...days.map(d => ({ v: +d.slice(8), x: MPE.state(d) === 'off' ? 20 : 18 })), ...(blank ? [] : [{ v: T('total'), x: 17 }])];
+    return MPE.book('mpm', `${D.MON[+ym.slice(5) - 1]}-${ym.slice(2, 4)}`, { name: LBL('Month sheet', 'كشف الشهر'), top: 3, li: [0, 1, 2], num: [3, n + 2], rows: [[{ v: `${LBL('Monthly manpower and equipment', 'كشف العمالة والمعدات الشهري')} – ${S.db.project.number} · ${S.db.project.code}`, s: 'ttl' }], [{ v: LBL('Month', 'الشهر'), x: 20 }, { v: { d: days[0] }, x: 15 }], hd, ...R.map(r => [listVal('contractors', r.c), listVal('resources', r.rs), sh.find(x => x[0] === r.f)[1], ...days.map(d => r.v[d] ?? null), ...(blank ? [] : [{ v: sum(Object.values(r.v), x => x), x: 16 }])])], from: 3, colStyles: [14, 14, 14, ...days.map(() => 7), ...(blank ? [] : [16])], widths: [24, 32, 10, ...days.map(() => 5.5), ...(blank ? [] : [9])], heights: { 2: 26 }, freeze: 'D4', titles: [1, 3] }, blank ? 'Templates' : 'Exports');
+  },
+  // a sheet whose heading holds the days of a month → the same numbers as rows (date, resource, contractor, day, night, idle); any other sheet stays as it is. I = { norm, toDate } of the importer
+  unpivot(book, I) {
+    const F_ = MOD.manpower.F, nm = L => new Set(L.map(I.norm)), RS = nm(['Position / equipment', 'الوظيفة / المعدة', 'Resource', 'Position', 'Equipment', 'المورد', 'الوظيفة', 'المعدة', 'البند', 'Trade']), CT = nm(['Contractor', 'المقاول']), SF = nm(['Shift', 'البيان', 'الوردية']), ng = nm(['Night', 'ليلي', 'ليل', 'Night Shift', 'الوردية الليلية']), dl = nm(['Idle', 'متوقف', 'متوقفة', 'Idle labour']), blank = x => x === null || x === undefined || String(x).trim() === '';
+    const mon = x => { if (typeof x === 'number') return x > 20000 ? (I.toDate(x).v || '').slice(0, 7) : ''; if (typeof x !== 'string' || !/\d/.test(x)) return ''; const a = I.toDate(x).v || I.toDate('1 ' + x.trim()).v || ''; return a.slice(0, 7); };
+    return Object.assign({}, book, { sheets: book.sheets.map(sh => {
+      for (let r = 0; r < Math.min(40, sh.rows.length); r++) {
+        const H = sh.rows[r] || [], rc = H.findIndex(x => typeof x === 'string' && RS.has(I.norm(x))); if (rc < 0) continue; const col = S_ => H.findIndex(x => typeof x === 'string' && S_.has(I.norm(x))), cc = col(CT), sc = col(SF), dc = [];
+        H.forEach((x, i) => { if (blank(x) || i === rc || i === cc || i === sc) return; const k = Number(x); if (Number.isInteger(k) && k >= 1 && k <= 31) dc.push([i, k]); else { const d = (typeof x === 'number' && x > 20000) || (typeof x === 'string' && /\d/.test(x)) ? I.toDate(x).v : ''; if (d) dc.push([i, d]); } }); if (dc.length < 5) continue;
+        let ym = ''; for (let j = 0; j < r && !ym; j++) for (const x of sh.rows[j] || []) { ym = mon(x); if (ym) break; }
+        const out = [[F_.date, F_.resource, F_.contractor, F_.day, F_.night, F_.idle].map(f => f.en)], src = [r + 1], at = new Map();
+        for (let j = r + 1; j < sh.rows.length; j++) { const R = sh.rows[j] || [], rs = R[rc]; if (blank(rs)) continue; const c = cc < 0 ? '' : R[cc], s = sc < 0 ? '' : I.norm(R[sc]), f = ng.has(s) ? 4 : dl.has(s) ? 5 : 3;
+          dc.forEach(([i, d]) => { if (blank(R[i])) return; const dt = typeof d === 'string' ? d : ym ? `${ym}-${String(d).padStart(2, '0')}` : '', k = [I.norm(rs), I.norm(c), dt || d].join('|'); let o = at.get(k); if (!o) { o = [dt, rs, c ?? '', null, null, null]; at.set(k, o); out.push(o); src.push(j + 1); } o[f] = R[i]; }); }
+        return { name: sh.name, rows: out, src };
+      } return sh; }) });
+  }
+});
+/* ================= print: every tab prints what it shows ================= */
+Object.assign(RPT.R, {
+  manpower() {   // the sheet of the day, every contractor
+    const { kp, sec, doc, table, esc } = RPT.kit, L = LBL, date = S.ui.mpDate || MPE.start(), A = MPE.ctrs(date).map(c => [c, MPE.vals(date, c, true)]).filter(([, V]) => [...V.values()].some(MPE.any)), t = MPE.tot(date, '', true), o = new Map(MPE.list().map((r, i) => [r.v, i])), one = A.length < 2, wide = A.length > 5; if (MPE.dirty()) toast(L('Entries not saved yet are not printed', 'الإدخالات غير المحفوظة لا تظهر في الطباعة'), 'warn');
+    const part = (T_, eq) => { const M = new Map(); A.forEach(([c, V]) => V.forEach((y, rs) => { if (!MPE.any(y) || !T_.includes(MPE.type(rs, y) || 'x')) return; const r = M.get(rs) || M.set(rs, { rs, t: MPE.type(rs, y), by: new Map(), d: 0, n: 0, i: 0, nt: [] }).get(rs); r.by.set(c, y); r.d += N(y.day); r.n += N(y.night); r.i += N(y.idle); if (y.remarks) r.nt.push((one ? '' : `${listVal('contractors', c)}: `) + y.remarks); })); const R = [...M.values()].sort((a, b) => T_.indexOf(a.t) - T_.indexOf(b.t) || (o.get(a.rs) ?? 999) - (o.get(b.rs) ?? 999)); if (!R.length) return '';
+      const nz = x => x ? fmtN(x) : '', col = (t_, k, b) => ({ h: t_, n: 1, v: r => b ? `<b>${nz(k(r))}</b>` : nz(k(r)), f: nz(sum(R, k)) }), ny = R.some(r => r.n), iy = eq || R.some(r => r.i), rem = R.some(r => r.nt.length), C = [{ h: '#', v: r => R.indexOf(r) + 1, f: '' }, { h: eq ? L('Equipment', 'المعدة') : L('Position', 'الوظيفة'), cls: 'w', v: r => esc(listVal('resources', r.rs)), f: T('total') }, ...(eq ? [] : [{ h: L('Type', 'النوع'), v: r => esc(E(r.t)), f: '' }]), ...(one ? [] : A.map(([c]) => col(listVal('contractors', c), r => (y => y ? N(y.day) + N(y.night) : 0)(r.by.get(c))))), ...(ny ? [col(L('Day', 'نهاري'), r => r.d), col(L('Night', 'ليلي'), r => r.n)] : []), col(eq ? L('Working', 'عاملة') : T('total'), r => r.d + r.n, 1), ...(iy ? [col(L('Idle', 'متوقف'), r => r.i)] : []), ...(eq ? [] : [col(L('Work hours', 'ساعات العمل'), r => MP_H.wh({ day: r.d, night: r.n }))]), ...(rem ? [{ h: L('Notes', 'ملاحظات'), cls: 'w', v: r => esc(r.nt.join(' · ')), f: '' }] : [])];
+      return table(C, R, C.map(c => c.f)); };
+    const lb = part(['Direct', 'Indirect', 'x']), eq = part(['Equipment'], 1);
+    return doc(L('Daily manpower and equipment sheet', 'كشف العمالة والمعدات اليومي'), `${D.dow(date)} ${D.fmt(date)}${one && A.length ? ` · ${esc(listVal('contractors', A[0][0]))}` : ''}`, kp([[L('Direct labour', 'عمالة مباشرة'), fmtN(t.d)], [L('Indirect labour', 'عمالة غير مباشرة'), fmtN(t.i)], [L('Total labour', 'إجمالي العمالة'), fmtN(t.l)], [L('Work hours', 'ساعات العمل'), fmtN(t.h)], [L('Equipment working', 'معدات عاملة'), fmtN(t.e)], [L('Equipment idle', 'معدات متوقفة'), fmtN(t.x)]]) + (lb ? sec(L('Manpower', 'العمالة'), lb) : '') + (eq ? sec(L('Equipment', 'المعدات'), eq) : '') + (lb || eq ? '' : `<div class="note">${L('Nothing is recorded on this day.', 'لا يوجد تسجيل في هذا اليوم.')}</div>`), wide ? 'landscape' : 'portrait');
+  },
+  mpm() {
+    const { doc, esc } = RPT.kit, L = LBL, ym = MPE.ym(), X = MPE.month(ym), fx = (x, d = 0) => x ? fmtN(x, d) : '', fn = MPF.KEYS.filter(k => X.f[k].length).map(k => `${MPF.name(k)}: ${X.f[k].map(x => MPF.label(k, x)).join(' / ')}`), cells = y => X.days.map(d => `<td class="${MPE.state(d)}">${fx(y.v.get(d))}</td>`).join('') + `<td><b>${fx(y.sum)}</b></td><td>${fx(y.avg, 1)}</td><td>${fx(y.max)}</td>`;
+    return doc(L('Monthly manpower and equipment sheet', 'كشف العمالة والمعدات الشهري'), `${MPE.ymL(ym)} · ${MPE.msL()}`, `<style>table.mm{table-layout:fixed;font-size:6.3pt}.mm td,.mm th{padding:.8mm .3mm;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}.mm .k{width:44mm;text-align:start;padding-inline:1.2mm;white-space:normal}.mm .s{width:9.5mm}.mm td.off{background:#EEF1F6!important}.mm td.miss{background:#FDEDED!important}.mm tr.g td{background:#DFE7F1!important;font-weight:700;color:#0F2A4A}</style>${fn.length ? `<div class="note">${L('Filters applied', 'الفلاتر المطبقة')}: ${fn.map(esc).join(' · ')}</div>` : ''}
+      <table class="mm"><thead><tr><th class="k">${L('Position / equipment', 'الوظيفة / المعدة')}</th>${X.days.map(d => `<th>${+d.slice(8)}</th>`).join('')}<th class="s">${T('total')}</th><th class="s">${L('Average', 'المتوسط')}</th><th class="s">${L('Peak', 'الأعلى')}</th></tr></thead><tbody>${X.G.map(g => `<tr class="g"><td class="k">${esc(g.T.l)}</td>${cells(g.T)}</tr>${g.R.map(r => `<tr><td class="k">${esc(listVal('resources', r.rs))}</td>${cells(r)}</tr>`).join('')}`).join('')}<tr class="g"><td class="k">${esc(X.lab.l)}</td>${cells(X.lab)}</tr></tbody></table><div class="note">${L('Grey: day off. Red: working day without a record. Average over the days recorded.', 'الرمادي: يوم راحة. الأحمر: يوم عمل بدون تسجيل. المتوسط على الأيام المسجلة.')}</div>`, 'landscape');
+  },
+  _mp(rows, s) { const { esc } = RPT.kit, fn = MPF.note(), fh = x => fmtN(x, x % 1 ? 1 : 0), L = LBL; return `<div class="note">${fn.length ? `${L('Filters applied', 'الفلاتر المطبقة')}: ${fn.map(esc).join(' · ')}` : L('All records – no filter applied', 'كل السجلات – بدون فلاتر')} · ${L('Work hours / day', 'ساعات العمل / اليوم')}: ${L('day shift', 'نهاري')} <b>${fh(s.hrs.d)}</b> · ${L('night shift', 'ليلي')} <b>${fh(s.hrs.n)}</b></div><div class="kp" style="grid-template-columns:repeat(4,1fr)">${MPF.cards(s).map(([k, v, sub]) => `<div><span>${esc(k)}</span><b>${v}</b>${sub ? `<i>${sub}</i>` : ''}</div>`).join('')}</div>`; },
+  rng: s => s.days.length ? (s.days[0].date === s.lastD ? D.fmt(s.lastD) : `${D.fmt(s.days[0].date)} ${LBL('→', 'إلى')} ${D.fmt(s.lastD)}`) : '—',
+  mps() { const rows = MPF.rows(), s = MPF.stats(rows), { sec, doc } = RPT.kit, R = MPE.sums(rows), u = MPE.ui(), by = u.by; u.by = 'res'; let t; try { const B = MPE.trows(rows); t = sec(LBL('Breakdown by trade and equipment', 'التفصيل حسب الوظيفة والمعدة'), MPE.ptb(MPE.tcols(B), B), B.length); } finally { u.by = by; } return doc(T('manpower'), `${LBL('Manpower & equipment report', 'تقرير العمالة والمعدات')} · ${RPT.R.rng(s)}`, RPT.R._mp(rows, s) + sec({ day: LBL('By day', 'باليوم'), week: LBL('By report week', 'بأسبوع التقرير'), month: LBL('By month', 'بالشهر') }[u.per], MPE.ptb(MPE.scols(R, s), R), R.length) + t, 'portrait'); },
+  mpt() { const rows = MPF.rows(), s = MPF.stats(rows), R = MPE.trows(rows), c = MPE.ui().by === 'ctr'; return RPT.kit.doc(c ? LBL('Manpower by contractor', 'العمالة والمعدات حسب المقاول') : LBL('Manpower by trade', 'العمالة والمعدات حسب الوظيفة'), RPT.R.rng(s), RPT.R._mp(rows, s) + MPE.ptb(MPE.tcols(R), R), c ? 'landscape' : 'portrait'); },
+  mpl() {   // as shown: search and sort included
+    const rows = MPF.rows(), s = MPF.stats(rows), { esc, table, doc, sec } = RPT.kit, st = S.ui.mpLog || {}, byId = new Map(rows.map(r => [r._id, r])), A = st.view ? st.view.map(id => byId.get(id)).filter(Boolean) : rows.slice().sort((a, b) => b.date.localeCompare(a.date)), C = MP_LOGC().filter(x => x.k !== 'by');
+    return doc(T('manpower'), `${T('detail_log')} · ${RPT.R.rng(s)}`, RPT.R._mp(rows, s) + sec(`${T('detail_log')}${st.q ? ` — ${LBL('Search', 'بحث')}: “${st.q}”` : ''}`, table(C.map(x => ({ h: x.h, n: x.n, cls: x.k === 'res' || x.k === 'remarks' ? 'w' : (x.k === 'date' ? 'nw' : ''), v: r => x.k === 'remarks' ? esc(r.remarks || '') : x.v(r) })), A, [`${T('total')} (${fmtN(A.length)})`, '', '', '', '', ...['day', 'night', 'idle', 'tw', 'wh'].map(k => fmtN(sum(A, r => C.find(x => x.k === k).s(r)))), '']), A.length), 'landscape');
+  },
+  mpx: () => RPT.R.mps()
+});
+['mpm', 'mps', 'mpt', 'mpl'].forEach(k => { PAGE_ALIAS[k] = 'manpower'; });
+Object.assign(FN.N, { mpd: 'Manpower Daily Sheet', mpm: 'Manpower Monthly Sheet', mps: 'Manpower Summary', mpt: 'Manpower by Trade and Contractor', mpl: 'Manpower Detailed Log', mpx: 'Manpower Summary' });
+
 /* ---------- decision 242 (24-Dec-2026): moving and typing on the Data Collection pages ----------
-   1. Typed and not saved yet (Manpower day, HSE day, Project setup, Lists, P6 codes): kept when the page is drawn again (sync with the other
+   1. Typed and not saved yet (HSE day, Project setup, Lists, P6 codes): kept when the page is drawn again (sync with the other
       users, language, a panel over the page) and when the user opens another page and comes back; asked for before leaving the portal or closing.
    2. The table, its scroll and the box being typed in stay in place when the page is drawn again.
    3. Table height: exactly the free height of the window; on a short screen (laptop) the table opens in full and the page itself scrolls,
@@ -31342,11 +31521,10 @@ const KEEP = {
   D: {},   // unsaved fields: key (user | project | page | day …) → { selector: value }
   H: {},   // working copies of the lists / P6 codes: key → { b: as read, w: working copy }
   cur: null, FIT: null, pend: 0,
-  SEL: { manpower: 'tr[data-r] input[data-f]', hse: '#view .hse-e [data-k]', project: '#view [data-p]', lists: '#view [data-pp], #view [data-pb]' },
+  SEL: { hse: '#view .hse-e [data-k]', project: '#view [data-p]', lists: '#view [data-pp], #view [data-pb]' },
   key(p) {   // what the fields of the page belong to; '' = the page has no such fields
     const u = S.ui, b = S.db && S.user ? `${S.user.id || S.user.name}|${S.db.id}|${p}|` : ''; if (!b) return '';
     if (SUB.P[p] && SUB.cur(p) !== p) return '';   // decision 243: another tab of the page is open
-    if (p === 'manpower') return (u.mpTab || 'entry') === 'entry' ? b + u.mpDate + '|' + u.mpCtr : '';
     if (p === 'hse') return (u.hsTab || 'entry') === 'entry' ? b + u.hsDate : '';
     if (p === 'project') return b;
     if (p === 'lists') return u.lsTab === 'params' ? b + 'params' : '';
@@ -31361,7 +31539,7 @@ const KEEP = {
   /* ---- unsaved fields ---- */
   take() {   // read them from the page on screen
     const c = KEEP.cur; if (!c || !c.k || !c.v.isConnected) return;
-    const off = c.p === 'manpower' ? !S.ui.mpDirty : c.p === 'hse' ? !S.ui.hsDirty : KEEP._sv; KEEP._sv = false;
+    const off = c.p === 'hse' ? !S.ui.hsDirty : KEEP._sv; KEEP._sv = false;
     const o = {}; if (!off) document.querySelectorAll(KEEP.SEL[c.p]).forEach(e => { if (!e.disabled && e.value !== KEEP.def(e)) { const s = KEEP.sel(e); if (s) o[s] = e.value; } });
     if (Object.keys(o).length) KEEP.D[c.k] = o; else delete KEEP.D[c.k];
   },
@@ -31383,9 +31561,9 @@ const KEEP = {
   },
   changed: d => KEEP.norm(d.w) !== d.b,
   done(k) { delete KEEP.H[KEEP.hk(k)]; },
-  any() { KEEP.live(); return Object.keys(KEEP.D).length > 0 || Object.values(KEEP.H).some(KEEP.changed) || !!(S.ui.dr && S.ui.dr.dirty); },
+  any() { KEEP.live(); return Object.keys(KEEP.D).length > 0 || Object.values(KEEP.H).some(KEEP.changed) || MPE.dirty() || !!(S.ui.dr && S.ui.dr.dirty); },
   live() { if (KEEP.cur && KEEP.cur.k && KEEP.cur.v.isConnected && S.db) { const s = KEEP._sv; KEEP.take(); KEEP._sv = s; } },
-  clear() { KEEP.D = {}; KEEP.H = {}; KEEP._sv = true; S.ui.mpDirty = S.ui.hsDirty = false; if (S.ui.dr) { if (S.ui.dr.dirty && S.ui.dr.w) DREP.draftDrop(S.ui.dr.w._id); S.ui.dr.dirty = false; } },
+  clear() { KEEP.D = {}; KEEP.H = {}; KEEP._sv = true; S.ui.hsDirty = false; MPE.drop(true); if (S.ui.dr) { if (S.ui.dr.dirty && S.ui.dr.w) DREP.draftDrop(S.ui.dr.w._id); S.ui.dr.dirty = false; } },
   /* ---- scroll and the box in use ---- */
   sig(p) {   // filters, tab, page number of the table: when one of them changes the table starts from its first row
     const u = S.ui, L = [p]; try { Object.keys(u).forEach(k => { if (/^(prog|sum|cloud|check|last|dd|pf|dr|io|mpDate|hsDate)/.test(k)) return; const x = u[k];
@@ -37986,8 +38164,8 @@ PAGES.iqty = v => { IQ.load(); const ed = can('ctr') || canRM('progress'), R = I
     ${L.length ? `<div class="fnx-h"><b>${LBL('Records', 'السجلات')}</b></div>${FUI.tbl(['120px', '', '140px', '24%', '18%'], [['Date', 'التاريخ'], ['Item', 'البند'], ['Quantity', 'الكمية', 'n'], ['Place', 'الموقع'], ['Entered by', 'المُدخل']], L.slice(0, 300).map(r => `<tr class="${ed ? 'clk' : ''}" data-r="${h(r._id)}"><td class="nw">${D.fmt(r.date)}</td><td dir="auto">${h(nm(r.it))}</td><td class="n">${fmtN(r.q, 2)}</td><td dir="auto">${h(r.loc || '')}${r.n ? `<small>${h(r.n)}</small>` : ''}</td><td dir="auto">${h(r._by || '')}</td></tr>`).join(''))}` : ''}</section>`;
   FTP.on(v, 'nw', () => IQ.form({})); FTP.all(v, 'ai', it => IQ.form({ it })); if (ed) FTP.all(v, 'r', id => IQ.form(L.find(r => r._id === id))); FTP.on(v, 'xl', () => STO.xl('Executed Quantities', [['الكود', 'البند', 'الوحدة', 'كمية العقد', 'المنفذ', 'آخر تاريخ'], ...R.map(r => [r.it, nm(r.it), u(r), (r.c || {}).q || '', r.q, r.last])], [14, 44, 10, 16, 16, 14])); };
 
-SUB.P.manpower = [['manpower'], ['mpx']]; SUB.P.progress = [['progress'], ['iqty']]; PAGE_ALIAS.mpx = 'manpower'; PAGE_ALIAS.iqty = 'progress';
-{ const l0 = SUB.lab, L = { manpower: () => LBL('Daily record', 'السجل اليومي'), mpx: () => LBL('Hours on the items', 'الساعات على البنود'), progress: () => LBL('Progress of the activities', 'تقدم الأنشطة'), iqty: () => LBL('Executed quantities', 'الكميات المنفذة') }; SUB.lab = k => L[k] ? L[k]() : l0(k);
+SUB.P.manpower = [['manpower'], ['mpm'], ['mps'], ['mpt'], ['mpl'], ['mpx']]; SUB.P.progress = [['progress'], ['iqty']]; PAGE_ALIAS.mpx = 'manpower'; PAGE_ALIAS.iqty = 'progress';
+{ const l0 = SUB.lab, L = { manpower: () => LBL('Daily entry', 'الإدخال اليومي'), mpm: () => LBL('Month sheet', 'كشف الشهر'), mps: () => LBL('Summary', 'الملخص'), mpt: () => LBL('By trade and contractor', 'حسب الوظيفة والمقاول'), mpl: () => LBL('Detailed log', 'السجل التفصيلي'), mpx: () => LBL('Hours on the items', 'الساعات على البنود'), progress: () => LBL('Progress of the activities', 'تقدم الأنشطة'), iqty: () => LBL('Executed quantities', 'الكميات المنفذة') }; SUB.lab = k => L[k] ? L[k]() : l0(k);
   const v0 = SUB.leave; SUB.leave = async () => { if (!await v0()) return false; if (S.page === 'manpower' && SUB.cur('manpower') === 'mpx' && MPX.ui().dirty) { if (!await confirmBox(LBL('Leave the day without saving?', 'مغادرة اليوم دون حفظ؟'), LBL('Leave', 'مغادرة'), true)) return false; } if (S.ui.mpx) { S.ui.mpx.dirty = 0; S.ui.mpx.W = null; } return true; }; }
 SUB.wrap('manpower'); { const k0 = PAGES.progress.keep; SUB.wrap('progress'); PAGES.progress.keep = k0; }
 
